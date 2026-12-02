@@ -1,3 +1,5 @@
+import type { ExecutionCatalog, ExecutionSelection } from "./scienceGoals";
+
 /** Display and admission helpers for this workspace's free-model policy. */
 export function isFreeResearchModel(model: { free?: boolean; provider?: string; model?: string; id?: string }): boolean {
   return model.free === true;
@@ -38,6 +40,17 @@ export function modelAvailability(choices: ExecutionChoice[], harness: string, m
 export function preferredModel(choices: ExecutionChoice[], harness: string, current = "", fallback = "") {
   const ready = choices.filter(c => c.harness === harness && c.ready);
   return ready.find(c => c.model_id === current)?.model_id || ready.find(c => c.model_id === fallback)?.model_id || ready[0]?.model_id || "";
+}
+
+/** Repair a restored draft without silently switching a user's harness or opting into a paid route. */
+export function restoreScientistExecution(saved: ExecutionSelection, catalog: ExecutionCatalog): ExecutionSelection {
+  const { combinations } = catalog;
+  if (combinations.some(c => c.ready && c.harness === saved.harness && c.model_id === saved.model_id)) return saved;
+
+  const harness = catalog.harnesses.some(h => h.id === saved.harness) ? saved.harness : catalog.default.harness;
+  const free = new Set(catalog.models.filter(model => model.free).map(model => model.id));
+  const model_id = preferredModel(combinations.filter(c => free.has(c.model_id)), harness, saved.model_id, catalog.default.model_id);
+  return model_id ? { harness, model_id } : saved;
 }
 
 /** Labels never carry routing or pricing metadata; IDs still identify the route. */

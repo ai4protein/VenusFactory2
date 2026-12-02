@@ -35,6 +35,29 @@ test("model availability keeps missing keys disabled and switches to a compatibl
   assert.equal(preferredModel(choices, "codex", "openrouter"), "openrouter");
 });
 
+test('Scientist restores a ready draft pair without switching a valid choice or enabling a paid fallback', async () => {
+  const { restoreScientistExecution } = await import('../src/lib/researchUi.ts');
+  const harness = 'expert-deepseek-harness';
+  const primary = { harness, model_id: 'glm' };
+  const other = { harness, model_id: 'other-free' };
+  const paid = { harness, model_id: 'paid' };
+  const catalog = {
+    default: primary,
+    harnesses: [{ id: harness }],
+    models: [{ id: 'glm', free: true }, { id: 'other-free', free: true }, { id: 'paid', free: false }],
+    combinations: [paid, other, primary].map(pair => ({ ...pair, ready: true, reasons: [] })),
+  };
+  for (const model_id of ['', 'retired']) {
+    assert.deepEqual(restoreScientistExecution({ harness, model_id }, catalog), primary);
+  }
+  assert.deepEqual(restoreScientistExecution({ harness: 'retired-harness', model_id: '' }, catalog), primary);
+  assert.equal(restoreScientistExecution(other, catalog), other);
+  assert.equal(restoreScientistExecution(paid, catalog), paid);
+  const incomplete = { harness, model_id: '' };
+  const paidOnly = { ...catalog, combinations: catalog.combinations.filter(c => c.model_id === 'paid') };
+  assert.equal(restoreScientistExecution(incomplete, paidOnly), incomplete);
+});
+
 test('model menus keep model names and stable route IDs', async () => {
   const { modelName } = await import('../src/lib/researchUi.ts');
   assert.equal(modelName({ label: 'Unisound U2 Flash · DMXAPI Free' }), 'Unisound U2 Flash');

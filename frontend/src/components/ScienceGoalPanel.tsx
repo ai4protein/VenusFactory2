@@ -20,7 +20,7 @@ import { ChatNotice, useDismissibleError } from "./ChatNotice";
 import { executionModelItems } from "./ExecutionModelOptions";
 import { ComposerSelect } from "./ComposerSelect";
 import { useDismissibleDetails } from "../lib/useDismissibleDetails";
-import { preferredModel } from "../lib/researchUi";
+import { preferredModel, restoreScientistExecution } from "../lib/researchUi";
 import "./ScienceGoalPanel.css";
 import { ResearchInputs } from "./ResearchInputs";
 import { ResearchRevision } from "./ResearchRevision";
@@ -53,9 +53,10 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
   const [draft, setDraft] = useResearchDraft("scientist:" + (sessionId || "draft"), {
     objective: "", attachments: [] as ResearchAttachment[], reply: "",
     execution: { harness: "", model_id: "" },
-    budget: { max_cycles: 8, model_calls: 192, tool_calls: 96, wall_seconds: 7200 } as GoalBudget,
+    budget: null as GoalBudget | null,
   });
-  const { objective, attachments, reply, execution, budget } = draft;
+  const { objective, attachments, reply, execution } = draft;
+  const budget = draft.budget ?? catalog?.default_budget ?? { max_cycles: 8, model_calls: 192, tool_calls: 96, wall_seconds: 7200 };
   const setObjective = (objective: string) => setDraft(d => ({ ...d, objective }));
   const setAttachments = (attachments: ResearchAttachment[]) => setDraft(d => ({ ...d, attachments }));
   const setReply = (reply: string) => setDraft(d => ({ ...d, reply }));
@@ -68,7 +69,9 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
     setDraft(d => ({ ...d, objective: "", attachments: [], reply: "" })); setError("");
   }, [draftRevision]);
   const [uploading, setUploading] = useState(false);
-  const [pending, setPending] = useState(false); const [loaded, setLoaded] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [loadedSession, setLoadedSession] = useState<string | null>(null);
+  const loaded = !sessionId || loadedSession === sessionId;
   const [error, setError, dismissError] = useDismissibleError();
   const startLock = useRef(false);
   const callbacks = useRef({ onRunning, onChanged, onGoalStatus, onHistoryActivity });
@@ -77,7 +80,7 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
 
   function applyGoals(sid: string, next: ScienceGoal[]) {
     if (currentSession.current !== sid) return;
-    setGoals(next); setLoaded(true);
+    setGoals(next); setLoadedSession(sid);
     callbacks.current.onRunning(next.some(g => isRunActive(g.status)));
     callbacks.current.onGoalStatus(sid, (next.find(g => g.worker_alive || g.status === "active") || next[0])?.status || "");
   }
@@ -90,14 +93,16 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
     }).catch(e => { if (alive) setError(e.message); });
     return () => { alive = false; };
   }, [science, readOnly, catalog]);
+  const currentGoal = goals.find(g => g.worker_alive || g.status === "active") || goals.find(g => unfinished.has(g.status));
+  const active = Boolean(currentGoal);
   useEffect(() => {
-    if (!catalog?.execution || execution.harness) return;
-    const c = catalog.execution;
-    setDraft(d => ({ ...d, execution: { harness: c.default.harness, model_id: preferredModel(c.combinations, c.default.harness, "", c.default.model_id) }, budget: catalog.default_budget || d.budget }));
-  }, [catalog, sessionId, execution.harness]);
+    if (!science || readOnly || active || !loaded || !catalog?.execution) return;
+    const selection = restoreScientistExecution(execution, catalog.execution);
+    if (selection !== execution) setExecution(selection);
+  }, [science, readOnly, active, loaded, catalog, sessionId, execution.harness, execution.model_id]);
   useEffect(() => {
     let alive = true; let timer: ReturnType<typeof setTimeout>;
-    setGoals([]); setLoaded(!sessionId); callbacks.current.onRunning(false);
+    setGoals([]); setLoadedSession(null); callbacks.current.onRunning(false);
     if (!sessionId) return;
     let polling = false; let hasRunningGoal = true;
     const poll = async () => {
@@ -159,8 +164,6 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
     catch (e) { setError((e as Error).message); }
     finally { setDownloading(""); }
   }
-  const currentGoal = goals.find(g => g.worker_alive || g.status === "active") || goals.find(g => unfinished.has(g.status));
-  const active = Boolean(currentGoal);
   const awaitingInteraction = Boolean(currentGoal?.research?.pending_interaction);
 
   if (!science) return null;
