@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isFreeResearchModel, sessionMatches, availabilityReason, projectFileListing } from '../src/lib/researchUi.ts';
+import { isFreeResearchModel, sessionMatches, availabilityReason, modelStopText, projectFileListing } from '../src/lib/researchUi.ts';
 
 test('project file navigation distinguishes complete, previewed and bounded counts', () => {
   assert.deepEqual(projectFileListing({ file_count: 200, truncated: false, file_count_is_exact: true }, 200), { total: '200', partial: false });
@@ -91,4 +91,18 @@ test('connection notices are short and preserve actionable validation messages',
   assert.equal(connectionNotice('TypeError: Failed to fetch', false), 'Connection lost. Please try again.');
   assert.equal(connectionNotice('Connection lost. Please reconnect and retry.', true), '连接已中断，请重试。');
   assert.equal(connectionNotice('Each file must be 10 MB or smaller.', false), 'Each file must be 10 MB or smaller.');
+});
+
+
+test('terminal provider failure shows the SC outcome and the specific run limit in either language', () => {
+  const reason = { code: 'rate_limit', http_status: 429, cycle: 1, sc_review_recorded: false, limits_reached: ['max_cycles'] };
+  const en = modelStopText(reason, 'en');
+  assert.match(en.title, /rate limit.*HTTP 429/);
+  assert.match(en.detail, /SC review was not completed/);
+  assert.match(en.detail, /Run limits reached: iterations/);
+  const zh = modelStopText(reason, 'zh');
+  assert.match(zh.title, /HTTP 429/);
+  assert.match(zh.detail, /SC.*未完成/);
+  assert.match(zh.detail, /轮数/);
+  assert.equal(modelStopText({ ...reason, cycle: 2, sc_review_recorded: true, limits_reached: [] }, 'en').detail, 'Iteration 2.');
 });

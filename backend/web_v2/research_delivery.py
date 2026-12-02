@@ -49,7 +49,55 @@ def project_summary(folder, state):
             'file_count_is_exact': len(names) <= PROJECT_FILE_COUNT_LIMIT}
 
 
-def report(state):
+def model_stop_reason(state, folder=None):
+    """Project the final cycle's host-recorded failure separately from its budget status."""
+    cycles = state.get("cycles") or []
+    if state["status"] not in {"budget_exhausted", "interrupted"} or not cycles:
+        return None
+    last = cycles[-1]
+    index = last.get("index")
+    events = state.get("events") or []
+    if not events or type(index) is not int or index < 0:
+        return None
+    event = events[-1]
+    if event.get("event") != "model_service_unavailable" or event.get("index") != index:
+        return None
+    http = event.get("http_status")
+    from agent.harness.model_availability import model_service_failure
+    issue = model_service_failure(http, ("quota",) if event.get("code") == "quota" else ())
+    if not issue or issue["code"] != event.get("code"):
+        return None
+    goal = state["definition"]["goal"]
+    usage = {"max_cycles": len(cycles), **state.get("usage", {})}
+    limits = [key for key in ("max_cycles", "model_calls", "tool_calls", "wall_seconds")
+              if key in goal and key in usage and usage[key] >= goal[key]]
+    # A past cycle's verdict may still be present in progress when a later cycle stops.
+    review = None
+    if folder is not None:
+        record = Path(folder) / "episodes" / f"cycle_{index:03d}" / "review.json"
+        review = record.is_file() and not record.is_symlink()
+    return {"source": "model_gateway", "code": issue["code"], "http_status": http, "cycle": index + 1,
+            "limits_reached": limits, "sc_review_recorded": review}
+
+
+_LIMIT_NAMES = {"max_cycles": "iterations", "model_calls": "model requests",
+                "tool_calls": "tool calls", "wall_seconds": "elapsed time"}
+
+
+def model_stop_text(reason):
+    cause = {"quota": "Model provider quota exhausted", "authentication": "Model provider authentication failed",
+             "access": "Model provider denied access", "rate_limit": "Model provider rate limit",
+             "configuration": "Model provider route unavailable"}[reason["code"]]
+    parts = [f'{cause} (HTTP {reason["http_status"]}) in iteration {reason["cycle"]}.']
+    if reason["sc_review_recorded"] is False:
+        parts.append("SC review was not completed for this iteration.")
+    if reason["limits_reached"]:
+        parts.append("Run limits reached: " + ", ".join(_LIMIT_NAMES[key] for key in reason["limits_reached"]) + ".")
+    return " ".join(parts)
+
+
+def report(state, folder=None):
+    stop = model_stop_reason(state, folder)
     progress = state.get('progress', {})
     goal = state['definition']['goal']
     checks = (state.get('assessment') or {}).get('criteria') or {}
@@ -61,7 +109,8 @@ def report(state):
     completion = progress.get('research_completed')
     steps = (progress.get('plan') or {}).get('steps', [])
     lines = ['# Research report', '', '## Objective', '', goal['objective'], '',
-             '## Current outcome', '', f"Run status: **{state['status']}**.",
+             '## Current outcome', '', *([model_stop_text(stop), ''] if stop else []),
+             f"Run status: **{state['status']}**.",
              {True: 'Research tracker: complete.', False: 'Research tracker: incomplete.'}.get(
                  completion, 'Research completion was not recorded.'),
              assessment, '', '## Research plan', '']
@@ -76,7 +125,8 @@ def report(state):
     for cycle in state.get('cycles', []):
         label = f"Iteration {cycle['index'] + 1}"
         lines += [f"- {label}: {cycle.get('status', 'unknown')}"]
-        notes.append((label, cycle.get('summary')))
+        if not (stop and cycle['index'] + 1 == stop['cycle'] and cycle.get('summary') == (cycle.get('execution_blocker') or {}).get('message')):
+            notes.append((label, cycle.get('summary')))
     if any(summary for _, summary in notes):
         lines += ['', '## Role notes (unverified)', '']
         for label, summary in notes:
@@ -105,6 +155,7 @@ def export_project(folder, state, *, include_working_files=False):
     checksums = {}
     progress = state.get('progress', {})
     deliveries = selected_deliveries(progress.get('deliveries', []))
+    stop = model_stop_reason(state, folder)
     try:
         with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, allowZip64=True) as out:
             def write(name, content):
@@ -121,11 +172,14 @@ def export_project(folder, state, *, include_working_files=False):
                   '## Reproduce\n\nOpen a release in `deliverables/` and follow its README. A draft without admitted releases uses `project/`. '
                   'Use the supplied training, inference and test entry points. If these are absent, the project is incomplete; '
                   'the export does not invent execution commands or successful tests.\n\n'
-                  f"Run status: **{state['status']}**. See REPORT.md before using any result.\n")
-            write('REPORT.md', report(state))
+                  f"Run status: **{state['status']}**. See REPORT.md before using any result.\n"
+                  + (f"\n{model_stop_text(stop)}\n" if stop else ""))
+            write('REPORT.md', report(state, folder))
             data = {'status': state['status'], 'objective': state['definition']['goal']['objective'],
                     'budget': state['definition']['goal'], 'usage': state.get('usage', {}),
                     'assessment': state.get('assessment'), 'research_completed': progress.get('research_completed', False)}
+            if stop:
+                data['stop_reason'] = stop
             write('research/status.json', json.dumps(data, ensure_ascii=False, indent=2))
             for key in ['plan', 'development', 'publication_reviews', 'deliveries']:
                 write(f'research/{key}.json', json.dumps(progress.get(key), ensure_ascii=False, indent=2))

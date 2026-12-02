@@ -1,5 +1,25 @@
 import type { ExecutionCatalog, ExecutionSelection, ScienceGoal } from "./scienceGoals";
 
+export function modelStopText(reason: NonNullable<ScienceGoal["stop_reason"]>, lang: string) {
+  const zh = lang === "zh";
+  const labels: Record<string, [string, string]> = {
+    rate_limit: ["Model provider rate limit", "模型服务限流"], quota: ["Model provider quota exhausted", "模型服务额度已用完"],
+    access: ["Model provider denied access", "模型服务拒绝访问"], authentication: ["Model provider authentication failed", "模型服务认证失败"],
+    configuration: ["Model route unavailable", "模型服务线路不可用"],
+  };
+  const limitLabels: Record<string, [string, string]> = {
+    max_cycles: ["iterations", "轮数"], model_calls: ["model requests", "模型调用次数"],
+    tool_calls: ["tool calls", "工具调用次数"], wall_seconds: ["elapsed time", "运行时间"],
+  };
+  const language = zh ? 1 : 0;
+  const title = (labels[reason.code] ?? ["Model service unavailable", "模型服务不可用"])[language] + ` (HTTP ${reason.http_status})`;
+  const details = [zh ? `第 ${reason.cycle} 轮。` : `Iteration ${reason.cycle}.`];
+  if (reason.sc_review_recorded === false) details.push(zh ? "本轮 SC 评审未完成。" : "SC review was not completed for this iteration.");
+  const limits = reason.limits_reached.map(key => limitLabels[key]?.[language] ?? key);
+  if (limits.length) details.push(zh ? `已达上限：${limits.join("、")}。` : `Run limits reached: ${limits.join(", ")}.`);
+  return { title, detail: details.join(zh ? "" : " ") };
+}
+
 export function projectFileListing(project: ScienceGoal["project"], visible: number) {
   if (!project) return { total: String(visible), partial: false };
   // Older summaries marked truncation only when the counting scan hit its cap.

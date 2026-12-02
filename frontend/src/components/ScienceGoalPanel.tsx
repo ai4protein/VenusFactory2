@@ -20,7 +20,7 @@ import { ChatNotice, useDismissibleError } from "./ChatNotice";
 import { executionModelItems } from "./ExecutionModelOptions";
 import { ComposerSelect } from "./ComposerSelect";
 import { useDismissibleDetails } from "../lib/useDismissibleDetails";
-import { preferredModel, projectFileListing, restoreScientistExecution } from "../lib/researchUi";
+import { modelStopText, preferredModel, projectFileListing, restoreScientistExecution } from "../lib/researchUi";
 import "./ScienceGoalPanel.css";
 import { ResearchInputs } from "./ResearchInputs";
 import { ResearchRevision } from "./ResearchRevision";
@@ -44,6 +44,7 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
 }) {
   const { lang } = useLang(); const zh = lang === "zh";
   const formId = useId();
+  const goalLabel = (goal: ScienceGoal) => goal.stop_reason ? modelStopText(goal.stop_reason, lang).title : label(goal.status);
   const settingsRef = useRef<HTMLDetailsElement>(null);
   useDismissibleDetails(settingsRef, science);
   const say = (en: string, cn: string) => zh ? cn : en;
@@ -193,12 +194,12 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
     {readOnly && <p className="goal-note">{say("Read-only history. Run Scientist in a local deployment.", "历史研究可供查阅。请在本地部署中运行 Scientist。")}</p>}
     {!readOnly && (!sessionId || (loaded && !goals.length)) && <ScientistWelcome lang={lang} disabled={pending || busy || uploading} onExample={prompt => { setObjective(prompt); composerTarget?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); }}/>}
     {goals.map(g => <article className="science-goal-card" key={g.id}>
-      <div className="goal-heading"><span className={`goal-status goal-status-${g.status}`}>{isRunActive(g.status) && <RunSpinner lang={lang}/>} {g.queue?.status === "queued" ? say("Queued", "排队中") : label(g.status)}</span><small>{say("RSI iteration", "RSI 迭代")} {g.research?.live?.phase?.episode || g.cycles?.length || 0}</small></div>
+      <div className="goal-heading"><span className={`goal-status goal-status-${g.status}`}>{isRunActive(g.status) && <RunSpinner lang={lang}/>} {g.queue?.status === "queued" ? say("Queued", "排队中") : goalLabel(g)}</span><small>{say("RSI iteration", "RSI 迭代")} {g.research?.live?.phase?.episode || g.cycles?.length || 0}</small></div>
       <QueueState queue={g.queue}/><h3>{g.objective.length > 120 ? (g.research?.plan?.summary || g.objective).slice(0,120) + "…" : g.objective}</h3>
       {g.objective.length > 120 && <details className="research-original-goal"><summary>{say("Original goal", "原始目标")}</summary><p>{g.objective}</p></details>}
       <ResearchWorkbench goal={g} sessionId={sessionId} lang={lang}/>
       {g.project && <section className="research-project" aria-label={say("Research project", "研究项目")}>
-        <div><strong>{say("Research project", "研究项目")}</strong><span>{projectFileListing(g.project, g.project.files?.length ?? 0).total} {say("files", "个文件")} · {label(g.status)}</span></div>
+        <div><strong>{say("Research project", "研究项目")}</strong><span>{projectFileListing(g.project, g.project.files?.length ?? 0).total} {say("files", "个文件")} · {goalLabel(g)}</span></div>
         <div className="research-project-actions">
           <button type="button" disabled={!!downloading || g.worker_alive} onClick={() => void downloadProject(g.id, "zip")}>{say("Download project (.zip)", "下载项目 (.zip)")}</button>
           <button type="button" disabled={!!downloading} onClick={() => void downloadProject(g.id, "report")}>{say("Research report", "研究报告")}</button>

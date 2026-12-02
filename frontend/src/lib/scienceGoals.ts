@@ -45,6 +45,7 @@ export type CodeStepProgress = {
   completed_inputs?: number; required_inputs?: number; capability_id?: string; source_sha256?: string; entry_id?: string;
 };
 export type ScienceGoal = {
+  stop_reason?: { source: "model_gateway"; code: string; http_status: number; cycle: number; limits_reached: string[]; sc_review_recorded: boolean | null } | null;
   queue?: { id:string; resource:string; status:string; position:number; cancel_requested:boolean };
   id: string; status: string; objective: string; driver: string; worker_alive: boolean;
   created_at: number; model?: string; budget?: GoalBudget;

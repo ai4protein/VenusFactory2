@@ -6,7 +6,7 @@ process identity and API lifecycle, independently of model/harness selection.
 
 from __future__ import annotations
 
-from backend.web_v2.research_delivery import project_summary
+from backend.web_v2.research_delivery import model_stop_reason, model_stop_text, project_summary
 
 import fcntl
 import hashlib
@@ -641,10 +641,16 @@ class ScienceGoalService:
             from backend.web_v2.job_queue import JobQueue
             schedule = JobQueue().public(json.loads((folder/'queue.json').read_text())['id'])
         state = self.reconcile(folder)
+        stop = model_stop_reason(state, folder)
+        blocker = state["progress"].get("execution_blocker")
+        if stop and state["status"] == "budget_exhausted" and (blocker or {}).get("source") == "model_gateway":
+            blocker = {key: value for key, value in blocker.items() if key != "resume"}
+            blocker["message"] = model_stop_text(stop)
         checks = (state.get("assessment") or {}).get("criteria", {})
         return {
             "id": goal_id,
             "status": state["status"],
+            "stop_reason": stop,
             "queue": schedule,
             "driver": meta["spec"]["driver"],
             "objective": state["definition"]["goal"]["objective"],
@@ -668,7 +674,10 @@ class ScienceGoalService:
             ],
             "cycles": [
                 {
-                    **{k: c.get(k) for k in ["index", "phase", "status", "summary", "usage", "generation"]},
+                    **{k: c.get(k) for k in ["index", "phase", "status", "usage", "generation"]},
+                    "summary": (model_stop_text(stop) if stop and c["index"] + 1 == stop["cycle"]
+                                and c.get("summary") == (c.get("execution_blocker") or {}).get("message")
+                                else c.get("summary")),
                     "phase": c.get("phase")
                     or ("import" if meta["spec"]["driver"] == "paper_step_transfer.v1" and c["index"] == 0 else None),
                 }
@@ -680,7 +689,7 @@ class ScienceGoalService:
             "parameters": meta["spec"]["parameters"],
             "activity": goal_activity(folder, state),
             "project": project_summary(folder, state),
-            "research": {**{k: state["progress"].get(k) for k in ["pending_interaction", "plan", "questions", "artifacts", "capabilities", "last_review", "inputs", "publication_reviews", "research_completed", "development", "deliveries", "selected_deliveries", "delivery_pending", "execution_blocker"]}, "pending_updates": len(state.get("pending_research_updates", [])), "live": research_live(folder, state)} if meta["spec"]["driver"] == "autonomous_research.v1" else None,
+            "research": {**{k: state["progress"].get(k) for k in ["pending_interaction", "plan", "questions", "artifacts", "capabilities", "last_review", "inputs", "publication_reviews", "research_completed", "development", "deliveries", "selected_deliveries", "delivery_pending"]}, "execution_blocker": blocker, "pending_updates": len(state.get("pending_research_updates", [])), "live": research_live(folder, state)} if meta["spec"]["driver"] == "autonomous_research.v1" else None,
             "reproduction_recipes": public_reproduction_recipes(folder, state),
             "papers": public_paper_progress(folder, state),
             "code_step": public_step(folder, state),

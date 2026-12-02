@@ -1,5 +1,6 @@
 import type { ScienceGoal } from "../lib/scienceGoals";
 import { isRunActive, planProgress } from "../lib/runProgress";
+import { modelStopText } from "../lib/researchUi";
 import { RunSpinner } from "./RunSpinner";
 import { openResearchFile } from "./SessionFilesPanel";
 const roles: Record<string, [string, string]> = { PI: ["Defining direction", "明确研究方向"], CB: ["Planning experiments", "制定实验计划"], MLS: ["Running experiments", "执行代码与实验"], SC: ["Reviewing results", "审核实验结果"], REVIEW: ["Reviewing tool admission", "独立准入审核"] };
@@ -8,6 +9,7 @@ export function ResearchProgress({ goal: g, lang }: { goal: ScienceGoal; lang: s
   const live = g.research?.live, steps = g.research?.plan?.steps || [];
   const { complete, total, reviewing } = planProgress(steps, live?.checkpoint);
   const running = isRunActive(g.status), role = live?.phase?.role;
+  const stop = !running && g.stop_reason ? modelStopText(g.stop_reason, lang) : null;
   const blocker = !running && g.research?.execution_blocker;
   const blockerText = blocker ? ({
     quota: say("The selected model quota is exhausted. Continue when access is restored.", "所选大模型额度已用完，可在服务恢复后继续。"),
@@ -25,7 +27,7 @@ export function ResearchProgress({ goal: g, lang }: { goal: ScienceGoal; lang: s
       {total > 0 && <span>{complete} / {total} {say("steps complete", "项已完成")}</span>}</div>
       {running && <div className="research-stage-row">{Object.entries(roles).map(([id, names]) => <span key={id} className={id === role ? "is-current" : ""} aria-current={id === role ? "step" : undefined}>{id} · {names[zh ? 1 : 0]}</span>)}</div>}
       {running && live?.tool && role === "MLS" && <p className="research-current-tool">{live.tool.tool.replace(/_/g, " ")}</p>}
-      {blocker && <p className="goal-note">{blockerText}</p>}
+      {(stop || blocker) && <p className="goal-note">{stop ? stop.detail : blockerText}</p>}
       {total > 0 && <progress aria-label={say("Completed plan steps", "已完成计划项")} value={complete} max={total}/>}
     </div>
     {total > 0 && <details className="research-plan" open><summary>{say("Research plan", "研究计划")}</summary><ol>{steps.map(s => <li key={s.id} className={s.status === "completed" ? "is-complete" : reviewing.has(s.id) ? "is-reviewing" : ""}><span aria-hidden="true">{s.status === "completed" ? "✓" : reviewing.has(s.id) ? "◷" : "○"}</span><div><strong>{s.title}</strong>{reviewing.has(s.id) && <small className="plan-review-label">{say("Awaiting review", "待审核")}</small>}<p>{s.acceptance}</p></div></li>)}</ol></details>}

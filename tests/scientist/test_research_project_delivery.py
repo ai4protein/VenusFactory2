@@ -124,3 +124,58 @@ def test_nested_adapter_reuses_slot_without_gpu_deadlock(tmp_path, monkeypatch):
     q = JobQueue()
     assert q.get(identity)['status'] == 'completed'
     with q.connection() as c: assert c.execute('SELECT COUNT(*) FROM jobs').fetchone()[0] == 1
+
+
+
+def test_final_gateway_failure_is_reported_separately_from_budget(tmp_path):
+    from copy import deepcopy
+    from agent.harness.model_availability import model_service_blocker
+
+    receipts = tmp_path / "gateway.jsonl"
+    receipts.write_text(json.dumps({"event": "response", "call": 6, "status": 429, "completed": False}))
+    failure = model_service_blocker(receipts)
+    saved = state()
+    saved["status"] = "budget_exhausted"
+    saved["usage"] = {"model_calls": 6, "tool_calls": 3, "wall_seconds": 27}
+    saved["definition"]["goal"].update(max_cycles=1, model_calls=24, tool_calls=32, wall_seconds=300)
+    saved["cycles"][0].update(status="failed", summary=failure["message"], execution_blocker=failure)
+    saved["events"] = [{"event": "model_service_unavailable", "index": 0, "code": failure["code"],
+                        "http_status": failure["http_status"]}]
+    original = deepcopy(saved)
+    reason = {"source": "model_gateway", "code": "rate_limit", "http_status": 429, "cycle": 1,
+              "limits_reached": ["max_cycles"], "sc_review_recorded": False}
+    assert research_delivery.model_stop_reason(saved, tmp_path) == reason
+    with export_project(tmp_path, saved) as stream, zipfile.ZipFile(stream) as archive:
+        status = json.loads(archive.read("research/status.json"))
+        assert status["stop_reason"] == reason
+        assert status["status"] == "budget_exhausted" and status["usage"] == original["usage"]
+        assert status["budget"]["model_calls"] == 24
+        for name in ("README.md", "REPORT.md"):
+            text = archive.read(name).decode()
+            assert "HTTP 429" in text and "SC review was not completed" in text
+            assert "Run limits reached: iterations." in text and "continue when" not in text
+    assert saved == original
+
+    saved["status"] = "interrupted"
+    saved["definition"]["goal"]["max_cycles"] = 2
+    reviewed = tmp_path / "episodes" / "cycle_000" / "review.json"
+    reviewed.parent.mkdir(parents=True)
+    reviewed.write_text("{}")
+    interrupted = research_delivery.model_stop_reason(saved, tmp_path)
+    assert interrupted["limits_reached"] == [] and interrupted["sc_review_recorded"] is True
+    assert "SC review was not completed" not in report(saved, tmp_path)
+
+
+@pytest.mark.parametrize("events", [
+    [],
+    [{"event": "model_service_unavailable", "index": 1, "http_status": 429, "code": "rate_limit"}],
+    [{"event": "model_service_unavailable", "index": 0, "http_status": 429, "code": "access"}],
+    [{"event": "model_service_unavailable", "index": 0, "http_status": 429, "code": "rate_limit"},
+     {"event": "insufficient_cycle_model_calls"}],
+])
+def test_ordinary_budget_stop_does_not_inherit_a_gateway_cause(tmp_path, events):
+    saved = state()
+    saved.update(status="budget_exhausted", events=events)
+    assert research_delivery.model_stop_reason(saved, tmp_path) is None
+    text = report(saved, tmp_path)
+    assert "budget_exhausted" in text and "HTTP 429" not in text
