@@ -49,6 +49,32 @@ def model_goal(objective):
         objective, re.I | re.S))
 
 
+def reusable_tool_goal(objective):
+    """Recognize direct requests to create reusable software, not merely use it."""
+    for clause in re.split(r"[.;!?\n。；！？]", objective.casefold()):
+        clause = clause.strip()
+        creation = re.match(
+            r"(?:(?:please|can you|could you|please help me)\s+)?"
+            r"(?:build|write|create|develop|implement|design)"
+            r"(?:\s+and\s+test)?\s+(?:(?:an?|the)\s+)?(?:new\s+)?reusable\s+", clause)
+        if creation:
+            # The requested object ends before its use, input or purpose.
+            obj = re.split(r"[,:]|\s+(?:using|with|from|to|for|about|that|which|"
+                           r"without|via|of|based|describing|listing|comparing|and)\b", clause[creation.end():], maxsplit=1)[0]
+            if re.search(r"\b(?:tools?|scripts?|utilities|utility|programs?|software|packages?|"
+                         r"libraries|library|cli|checkers?|validators?|pipelines?|plugins?)$", obj.strip()):
+                return True
+        creation = re.match(
+            r"(?:请(?:你|帮我)?|帮我|能否)?\s*(?:开发|研发|编写|构建|创建|实现|写|制作)"
+            r"(?:并测试)?(?:一[个款套份])?(?:可复用|可重用|可重复使用)(?:的)?", clause)
+        if creation:
+            obj = re.split(r"[,，:：]|用于|以便",
+                           clause[creation.end():], maxsplit=1)[0]
+            if re.search(r"(?:工具|脚本|程序|软件|命令行|插件|流水线)$", obj.strip()):
+                return True
+    return False
+
+
 def guide():
     from agent.rsi.artifacts.contract import guide as artifact_guide
     return {'artifact_contract':artifact_guide(), 'strategies':STRATEGIES, 'plm_training_required':False,

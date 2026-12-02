@@ -28,7 +28,7 @@ from .research_request_budget import MIN_EPISODE_CALLS, REVIEW_RESERVE, request_
 from .research_workspace import ResearchWorkspace, publish_proposals, safe_file
 
 from .capability_review import REVIEW_PROMPT, review_proposal
-from .research_development import Development, model_goal, build_delivery
+from .research_development import Development, model_goal, reusable_tool_goal, build_delivery
 from .research_topic import SCIENTIST_PURPOSE, topic_context
 from . import scientific_acceptance as sc_acceptance
 from .tool_disclosure import ToolDisclosure, CONTROLS, GUIDANCE
@@ -200,6 +200,10 @@ def parse_plan(text, previous=None, *, objective='', live_proposal=False):
                          "Choose tool for reusable software or analysis for a result. If the objective "
                          "requires a fitted predictor, include the milestone verifying its measured model or revision.")
     elif previous_deliverable=='tool' and value.get('deliverable')!='model':value['deliverable']='tool'
+    elif (live_proposal and not previous and value.get('deliverable', 'analysis') == 'analysis'
+          and reusable_tool_goal(objective)):
+        # A report may accompany a reusable program; it cannot satisfy its admission gate.
+        value['deliverable'] = 'tool'
     else:value.setdefault('deliverable','analysis')
     if value['deliverable']=='analysis':
         for row in value['steps']:

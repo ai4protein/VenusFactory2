@@ -49,6 +49,46 @@ def test_first_live_model_plan_with_only_generic_evidence_goes_back_to_planner(v
     assert parse_plan(json.dumps(proposal), objective="Estimate a value from examples.", live_proposal=True)["deliverable"] == "model"
 
 
+@pytest.mark.parametrize(("objective", "expected"), [
+    ("Write and test a reusable Python file checker. Return the script and a short report.", "tool"),
+    ("Please build a reusable command-line utility for these files.", "tool"),
+    ("请开发并测试一个可复用的命令行工具，附上报告。", "tool"),
+    ("Use a reusable checker to inspect the files and return a report.", "analysis"),
+    ("Write a reusable report about the available scripts.", "analysis"),
+    ("Write a reusable tool guide for the lab.", "analysis"),
+    ("编写一个可复用工具的使用说明。", "analysis"),
+    ("Do not develop a reusable checker; only return the results.", "analysis"),
+    ("请使用已有的可复用工具分析数据，返回报告。", "analysis"),
+    ("不要开发任何可复用脚本。请提交报告。", "analysis"),
+    ("Write an exploratory report on this data.", "analysis"),
+    ("Develop a reusable model and a packaging tool for it.", "model"),
+])
+def test_initial_live_plan_preserves_explicit_software_deliverable(objective, expected):
+    proposal = plan()
+    proposal['deliverable'] = 'analysis'
+    assert parse_plan(json.dumps(proposal), objective=objective, live_proposal=True)['deliverable'] == expected
+
+
+def test_reusable_software_requires_method_delivery_and_leaves_saved_plans_compatible(tmp_path):
+    objective = "Write and test a reusable Python validator for instrument files."
+    proposal = plan()
+    proposal['deliverable'] = 'analysis'
+    text = json.dumps(proposal)
+    previous = parse_plan(text, objective=objective)
+    assert previous['deliverable'] == 'analysis'
+    assert parse_plan(text, previous, objective=objective, live_proposal=True)['deliverable'] == 'analysis'
+
+    corrected = parse_plan(text, objective=objective, live_proposal=True)
+    corrected['steps'][0]['status'] = 'completed'
+    store = create(tmp_path/'goal', profile(), objective,
+                   dict(max_cycles=3, model_calls=36, tool_calls=36, wall_seconds=360))
+    state = store.read()
+    state['progress'].update(plan=corrected, reviewed_episode=0)
+    assessment = AutonomousResearch(store, 'fixture', {}, tools=[]).evaluate(state)
+    assert assessment['delivery_pending']
+    assert not any(item['passed'] for item in assessment['criteria'].values())
+
+
 def test_workspace_rejects_paths_outside_the_goal(tmp_path):
     outside=tmp_path/'secret';outside.write_text('private');work=tmp_path/'work';work.mkdir()
     (work/'link').symlink_to(outside)
