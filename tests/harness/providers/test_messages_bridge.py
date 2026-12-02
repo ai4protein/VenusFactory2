@@ -373,3 +373,13 @@ def test_exact_dmx_alias_preserves_request_and_records_response_identity(tmp_pat
         assert receipt["response_model_alias_used"] is True
 
     asyncio.run(run())
+
+
+def test_native_environment_message_keeps_its_position_and_role():
+    body = request()
+    body["messages"].append({"role": "system", "content": [{"type": "text", "text": "Session environment"}]})
+    converted, _ = messages_to_chat(body, policy())
+    assert converted["messages"][-2:] == [body["messages"][0], {"role": "system", "content": "Session environment"}]
+    body["messages"][-1]["content"] = [{"type": "tool_result", "tool_use_id": "unpaired", "content": "example"}]
+    with pytest.raises(ValueError):
+        messages_to_chat(body, policy())

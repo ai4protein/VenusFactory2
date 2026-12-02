@@ -125,7 +125,7 @@ def messages_to_chat(body, policy):
     used, pending = set(), set()
     for message in history:
         message = _object(message)
-        if set(message) != {"role", "content"} or message["role"] not in {"user", "assistant"}:
+        if set(message) != {"role", "content"} or message["role"] not in {"user", "assistant", "system"}:
             raise ValueError("Unsupported conversation role or fields")
         content = message["content"]
         if isinstance(content, str):
@@ -177,7 +177,7 @@ def messages_to_chat(body, policy):
                 pending = {c["id"] for c in calls}
             messages.append(row)
         elif text:
-            messages.append({"role": "user", "content": "\n".join(text)})
+            messages.append({"role": message["role"], "content": "\n".join(text)})
     if pending:
         raise ValueError("Conversation ends with unfinished tools")
     payload = {"model": policy.model, "messages": messages, "stream": False, "max_tokens": policy.max_tokens}
