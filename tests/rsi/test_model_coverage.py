@@ -9,7 +9,7 @@ from test_research_project_catalog import manifest as manifest
 from test_research_project_catalog import save, task_of
 from test_scientist_model_campaign import checkpoint
 
-from agent.harness import Budget, ModelBinding, Profile
+from agent.harness import Budget, Profile
 from agent.harness.contracts import digest, file_hash
 from agent.rsi import scientist_model_campaign as campaign
 from agent.rsi.engine.model_coverage import (
@@ -23,18 +23,22 @@ from agent.rsi.datasets.research_project_catalog import build_catalog, campaign_
 from agent.rsi.engine.scientist_model_library import ScientistModelLibrary
 
 
-def export(manifest, tmp_path, name="manifest"):
-    reference = save(tmp_path / f"{name}.json", manifest)
-    profile = Profile(
-        "science_expert",
-        "expert-kimi-code",
-        ModelBinding("dmx", "glm-4-flash", "https://www.dmxapi.cn/v1"),
-        Budget(wall_seconds=10, request_seconds=5, model_calls=3, tool_calls=2, output_tokens=4096),
-    ).public()
-    goal_budget = {"max_cycles": 4, "model_calls": 12, "tool_calls": 8, "wall_seconds": 60}
-    plan = campaign_plan(manifest, build_catalog(manifest), profile, goal_budget, reference)
-    assert plan["counting_policy"] == SCIENTIFIC_SCOPES
-    return plan["allocations"][0]
+@pytest.fixture
+def export_allocation(tmp_path, free_scientist_model):
+    def export(manifest, name="manifest"):
+        reference = save(tmp_path / f"{name}.json", manifest)
+        profile = Profile(
+            "science_expert",
+            "expert-kimi-code",
+            free_scientist_model,
+            Budget(wall_seconds=10, request_seconds=5, model_calls=3, tool_calls=2, output_tokens=4096),
+        ).public()
+        goal_budget = {"max_cycles": 4, "model_calls": 12, "tool_calls": 8, "wall_seconds": 60}
+        plan = campaign_plan(manifest, build_catalog(manifest), profile, goal_budget, reference)
+        assert plan["counting_policy"] == SCIENTIFIC_SCOPES
+        return plan["allocations"][0]
+
+    return export
 
 
 def variant(manifest, tmp_path, dimension):
@@ -66,8 +70,8 @@ def variant(manifest, tmp_path, dimension):
     return changed
 
 
-def test_bound_scope_is_independent_of_algorithm_budget_and_task_program(manifest, tmp_path):
-    allocation = export(manifest, tmp_path)
+def test_bound_scope_is_independent_of_algorithm_budget_and_task_program(manifest, export_allocation):
+    allocation = export_allocation(manifest)
     scope = resolve_scope(allocation)
     other = copy.deepcopy(allocation)
     other.update(id="renamed_allocation", generations=3)
@@ -81,9 +85,9 @@ def test_bound_scope_is_independent_of_algorithm_budget_and_task_program(manifes
 @pytest.mark.parametrize(
     "dimension,expected", [("protein", 2), ("property", 2), ("scenario", 2), ("unit", 1), ("task_name", 1)]
 )
-def test_count_user_defined_axes_but_not_units_or_renamed_tasks(manifest, tmp_path, dimension, expected):
-    first = export(manifest, tmp_path)
-    second = export(variant(manifest, tmp_path, dimension), tmp_path, name=dimension)
+def test_count_user_defined_axes_but_not_units_or_renamed_tasks(manifest, tmp_path, dimension, expected, export_allocation):
+    first = export_allocation(manifest)
+    second = export_allocation(variant(manifest, tmp_path, dimension), name=dimension)
     result = summarize_scopes([{"entry_id": digest(i), **resolve_scope(a)} for i, a in enumerate([first, second])])
     assert result["primary_count"] == expected
 
@@ -112,8 +116,8 @@ def test_transitive_scope_and_measurement_duplicates_cannot_inflate_coverage():
         "rebound_data",
     ],
 )
-def test_reject_unbound_or_mismatched_scope_claims(manifest, tmp_path, attack):
-    allocation = export(manifest, tmp_path)
+def test_reject_unbound_or_mismatched_scope_claims(manifest, tmp_path, attack, export_allocation):
+    allocation = export_allocation(manifest)
     if attack == "missing_binding":
         allocation.pop("coverage")
     elif attack == "unknown_candidate":
@@ -173,9 +177,9 @@ def make_store(tmp_path, allocations, monkeypatch, *, target=2):
 
 
 @pytest.mark.asyncio
-async def test_completion_requires_distinct_scopes_not_distinct_programs(manifest, tmp_path, monkeypatch):
-    original = export(manifest, tmp_path)
-    other = export(variant(manifest, tmp_path, "protein"), tmp_path, "other_manifest")
+async def test_completion_requires_distinct_scopes_not_distinct_programs(manifest, tmp_path, monkeypatch, export_allocation):
+    original = export_allocation(manifest)
+    other = export_allocation(variant(manifest, tmp_path, "protein"), "other_manifest")
     allocations = [
         {**copy.deepcopy(a), "id": f"allocation_{i}"} for i, a in enumerate([original, original, other, other])
     ]
@@ -192,8 +196,8 @@ async def test_completion_requires_distinct_scopes_not_distinct_programs(manifes
 
 
 @pytest.mark.asyncio
-async def test_same_scope_remains_incomplete_and_changed_provenance_invalidates_count(manifest, tmp_path, monkeypatch):
-    allocation = export(manifest, tmp_path)
+async def test_same_scope_remains_incomplete_and_changed_provenance_invalidates_count(manifest, tmp_path, monkeypatch, export_allocation):
+    allocation = export_allocation(manifest)
     store = make_store(tmp_path, [{**allocation, "id": f"allocation_{i}"} for i in range(2)], monkeypatch)
 
     async def execute(allocation, goal):
@@ -212,8 +216,8 @@ async def test_same_scope_remains_incomplete_and_changed_provenance_invalidates_
     )
 
 
-def test_default_new_campaign_rejects_missing_coverage_and_old_definition_stays_legacy(manifest, tmp_path, monkeypatch):
-    allocation = export(manifest, tmp_path)
+def test_default_new_campaign_rejects_missing_coverage_and_old_definition_stays_legacy(manifest, tmp_path, monkeypatch, export_allocation):
+    allocation = export_allocation(manifest)
     allocation.pop("coverage")
     with pytest.raises(ValueError, match="bound project manifest"):
         make_store(tmp_path, [allocation], monkeypatch)

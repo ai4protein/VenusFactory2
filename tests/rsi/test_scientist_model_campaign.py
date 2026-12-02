@@ -3,6 +3,7 @@
 import asyncio
 import copy
 import importlib
+from dataclasses import asdict
 from pathlib import Path
 
 import pytest
@@ -46,7 +47,7 @@ def task(tmp_path):
 
 
 @pytest.fixture
-def setup(tmp_path, task, monkeypatch):
+def setup(tmp_path, task, monkeypatch, free_scientist_model):
     repo = tmp_path / "repository"
     repo.mkdir()
     source = repo / "worker.py"
@@ -54,7 +55,7 @@ def setup(tmp_path, task, monkeypatch):
     profile = Profile(
         "science_expert",
         "expert-kimi-code",
-        ModelBinding("dmx", "glm-4-flash", "https://www.dmxapi.cn/v1"),
+        free_scientist_model,
         Budget(wall_seconds=10, request_seconds=5, model_calls=3, tool_calls=2, output_tokens=4096, thinking=None),
     ).public()
     base = {
@@ -367,14 +368,22 @@ async def test_executor_cannot_substitute_a_different_goal(setup, attack):
     assert state["usage"]["model_calls"] == 12
 
 
+@pytest.fixture
+def runner(monkeypatch, native_harness_paths):
+    """Exercise the CLI preflight with a local test executable."""
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts/rsi"))
+    module = importlib.import_module("run_scientist_model_campaign")
+    paths = native_harness_paths("1.0.0")
+    monkeypatch.setattr(module, "default_runtimes", lambda: paths)
+    return module
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize("http_status", [401, 403])
-async def test_real_goal_loop_stops_after_one_auth_failure(setup, monkeypatch, http_status):
+async def test_real_goal_loop_stops_after_one_auth_failure(setup, monkeypatch, http_status, runner):
     create, *_ = setup
     store = create()
     store.mutate(lambda s: s.update(status="active"))
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts/rsi"))
-    runner = importlib.import_module("run_scientist_model_campaign")
     calls = []
 
     class Driver:
@@ -416,13 +425,11 @@ def test_process_identity_uses_live_pid_start_and_boot():
 
 
 @pytest.mark.asyncio
-async def test_cli_missing_credential_leaves_allocation_and_budget_untouched(setup, monkeypatch):
+async def test_cli_missing_credential_leaves_allocation_and_budget_untouched(setup, monkeypatch, runner):
     from types import SimpleNamespace
 
     create, *_ = setup
     store = create()
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts/rsi"))
-    runner = importlib.import_module("run_scientist_model_campaign")
     monkeypatch.setattr(runner, "credential_from_toml", lambda *args: None)
     args = SimpleNamespace(action="run", output=store.root, credential_toml=Path("unused"))
     with pytest.raises(ValueError, match="no resources reserved"):
@@ -434,16 +441,15 @@ async def test_cli_missing_credential_leaves_allocation_and_budget_untouched(set
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("action", ["run", "resume"])
-async def test_paid_model_is_rejected_before_credentials_or_budget(setup, monkeypatch, action):
+async def test_paid_model_is_rejected_before_credentials_or_budget(setup, monkeypatch, action, runner):
     from types import SimpleNamespace
 
     from agent.rsi.engine.model_access import ModelAccessDenied
 
     create, base, *_ = setup
-    base["profile"]["model"]["model"] = "glm-5.2"
+    base["profile"]["model"] = asdict(ModelBinding("dmx", "glm-5.2", "https://www.dmxapi.cn/v1"))
     store = create()
     before = store.read()
-    runner = importlib.import_module("run_scientist_model_campaign")
 
     def credentials_must_not_be_read(*args):
         pytest.fail("Rejected allocation attempted credential resolution")
@@ -457,13 +463,11 @@ async def test_paid_model_is_rejected_before_credentials_or_budget(setup, monkey
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("policy", memory.POLICIES)
-async def test_campaign_memory_selection_reaches_prepared_goal_and_binding(setup, monkeypatch, policy):
+async def test_campaign_memory_selection_reaches_prepared_goal_and_binding(setup, monkeypatch, policy, runner):
     create, base, *_ = setup
     base[memory.FIELD] = policy
     store = create(count=1, target=1, calls=12)
     store.mutate(lambda s: s.update(status="active"))
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts/rsi"))
-    runner = importlib.import_module("run_scientist_model_campaign")
     monkeypatch.setattr(runner, "credential_from_toml", lambda *args: "synthetic-credential")
     called = []
 
