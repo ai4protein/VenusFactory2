@@ -2,7 +2,6 @@ import { ModelLabDataSource, ModelLabFileInput } from "../components/ModelLabSet
 import { JobHistory } from '../components/JobHistory';
 import { useEffect, useMemo, useState } from "react";
 import {
-  abortEvaluation,
   fetchDatasetConfigDefaults,
   fetchCustomModelMeta,
   fetchModelConfig,
@@ -10,13 +9,13 @@ import {
   fetchModelsInFolder,
   previewDataset,
   previewEvaluation,
-  startEvaluationStream,
   uploadCustomModelDatasetFile,
   type CustomModelMeta,
   type DatasetConfigDefaults,
   type DatasetPreviewResult,
   type ModelOption
 } from "../lib/customModelApi";
+import { jobFailure, useCustomJobRun } from "../lib/useCustomJobRun";
 import { SegmentedSwitch } from "../components/SegmentedSwitch";
 import { WorkspaceFilePicker } from "../components/WorkspaceFilePicker";
 import { useLang } from "../lib/i18n";
@@ -238,7 +237,7 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
   const [modelOptions, setModelOptions] = useState<ModelOption[]>([]);
   const [modelPath, setModelPath] = useState("");
 
-  const [running, setRunning] = useState(false);
+  const { run, running, canCancel, cancelling } = useCustomJobRun("evaluation");
   const [statusText, setStatusText] = useState("");
   const [progress, setProgress] = useState(0);
   const [logs, setLogs] = useState<string[]>([]);
@@ -570,16 +569,16 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
   }
 
   async function onStart() {
+    if (run.busy) return;
     if (evaluationRuleError) {
       setError(evaluationRuleError);
       return;
     }
-    setRunning(true);
     setStatusText(t.statusStarting);
     setProgress(0);
     setLogs([]);
     try {
-      await startEvaluationStream(args, (evt) => {
+      await run.start(args, (evt) => {
         if (evt.type === "start") {
           setCommandPreview(evt.data.command || "");
           setStatusText(t.statusRunning);
@@ -611,17 +610,15 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
         }
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.errEvalStartFailed);
-      setStatusText(t.statusFailed);
-    } finally {
-      setRunning(false);
+      const failure = jobFailure(err, lang, t.errEvalStartFailed, t.statusFailed);
+      setError(failure.message);
+      setStatusText(failure.status);
     }
   }
 
   async function onAbort() {
-    await abortEvaluation();
-    setStatusText(t.statusAborted);
-    setRunning(false);
+    try { await run.cancel(); }
+    catch (err) { setError(err instanceof Error ? err.message : t.errEvaluationFailed); }
   }
 
   function toggleStructureSeqOption(option: string) {
@@ -641,7 +638,7 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
         </div>
         <div className={`run-status-bar ${running ? "running" : "stopped"}`}>
           <span className="run-status-dot" />
-          <span className="run-status-text">{statusText || t.statusIdle}</span>
+          <span className="run-status-text">{cancelling ? (lang === "zh" ? "正在取消…" : "Cancelling…") : statusText || t.statusIdle}</span>
         </div>
       </header><JobHistory customTask="evaluation"/>
       {readonly && (
@@ -885,15 +882,16 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
                 )}
               </div>
 
-              <div className="custom-actions-inline-status">
-                <div className="custom-row custom-actions">
-                  <button type="button" className="custom-btn-secondary" disabled={running || !meta} onClick={() => void onPreviewCommand()}>{t.previewCommand}</button>
-                  <button type="button" className="custom-btn-primary" disabled={running || !meta || !modelPath} onClick={() => void onStart()}>{t.startEvaluation}</button>
-                  <button type="button" className="custom-btn-danger" disabled={!running} onClick={() => void onAbort()}>{t.abort}</button>
-                </div>
-              </div>
             </section>
             </fieldset>
+
+            <div className="custom-actions-inline-status">
+              <div className="custom-row custom-actions">
+                <button type="button" className="custom-btn-secondary" disabled={readonly || running || !meta} onClick={() => void onPreviewCommand()}>{t.previewCommand}</button>
+                <button type="button" className="custom-btn-primary" disabled={readonly || running || !meta || !modelPath} onClick={() => void onStart()}>{t.startEvaluation}</button>
+                <button type="button" className="custom-btn-danger" disabled={!canCancel} onClick={() => void onAbort()}>{t.abort}</button>
+              </div>
+            </div>
           </aside>
 
           <div className="chat-panel right custom-model-output custom-bottom-right">

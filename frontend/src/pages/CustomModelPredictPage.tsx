@@ -1,19 +1,18 @@
 import { ModelLabFileInput } from "../components/ModelLabSetup";
 import { JobHistory } from '../components/JobHistory';
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  abortPredict,
   fetchCustomModelMeta,
   fetchModelConfig,
   fetchModelFolders,
   fetchModelsInFolder,
   previewPredict,
-  startPredictStream,
   uploadCustomModelPredictBatchFile,
   uploadCustomModelPredictBatchText,
   type CustomModelMeta,
   type ModelOption
 } from "../lib/customModelApi";
+import { jobFailure, useCustomJobRun } from "../lib/useCustomJobRun";
 import { SegmentedSwitch } from "../components/SegmentedSwitch";
 import { WorkspaceFilePicker } from "../components/WorkspaceFilePicker";
 import { useLang } from "../lib/i18n";
@@ -225,8 +224,7 @@ export function CustomModelPredictPage({ readonly = false, workspaceEnabled = fa
   const [ss8Seq, setSs8Seq] = useState("");
   const [pdbDir, setPdbDir] = useState("");
 
-  const [running, setRunning] = useState(false);
-  const submitPending = useRef(false);
+  const { run, running, canCancel, cancelling } = useCustomJobRun("predict");
   const [uploading, setUploading] = useState(false);
   const [statusText, setStatusText] = useState("");
   const [progress, setProgress] = useState(0);
@@ -455,20 +453,17 @@ export function CustomModelPredictPage({ readonly = false, workspaceEnabled = fa
   }
 
   async function onStart() {
-    if (readonly || running || !formReady || submitPending.current) return;
+    if (readonly || run.busy || !formReady) return;
     if (predictRuleError) {
       setError(predictRuleError);
       return;
     }
     setError("");
-    submitPending.current = true;
-    setRunning(true);
     setLogs([]);
     setProgress(0);
     setStatusText(t.statusStarting);
     try {
-      const resolvedInputFile = await resolveBatchInputFile();
-      await startPredictStream({ ...predictArgs, input_file: resolvedInputFile }, (evt) => {
+      await run.start(async () => ({ ...predictArgs, input_file: await resolveBatchInputFile() }), (evt) => {
         if (evt.type === "start") {
           setCommandPreview(evt.data.command || "");
           setStatusText(t.statusRunning);
@@ -500,20 +495,15 @@ export function CustomModelPredictPage({ readonly = false, workspaceEnabled = fa
         }
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.errPredictStartFailed);
-      setStatusText(t.statusFailed);
-    } finally {
-      submitPending.current = false;
-      setRunning(false);
+      const failure = jobFailure(err, lang, t.errPredictStartFailed, t.statusFailed);
+      setError(failure.message);
+      setStatusText(failure.status);
     }
   }
 
   async function onAbort() {
-    if (readonly) return;
-    try {
-      await abortPredict();
-      setStatusText(lang === "zh" ? "正在取消…" : "Cancelling…");
-    } catch (err) { setError(err instanceof Error ? err.message : t.errPredictFailed); }
+    try { await run.cancel(); }
+    catch (err) { setError(err instanceof Error ? err.message : t.errPredictFailed); }
   }
 
   function toggleStructureSeqOption(option: string) {
@@ -573,7 +563,7 @@ export function CustomModelPredictPage({ readonly = false, workspaceEnabled = fa
         </div>
         <div className={`run-status-bar ${running ? "running" : "stopped"}`}>
           <span className="run-status-dot" />
-          <span className="run-status-text">{statusText || t.statusIdle}</span>
+          <span className="run-status-text">{cancelling ? (lang === "zh" ? "正在取消…" : "Cancelling…") : statusText || t.statusIdle}</span>
         </div>
       </header><JobHistory customTask="predict"/>
       {readonly && (
@@ -766,7 +756,7 @@ export function CustomModelPredictPage({ readonly = false, workspaceEnabled = fa
 
           <div className="chat-panel right custom-model-output custom-bottom-right">
             <h3 className="custom-output-panel-title custom-panel-title">{t.outputPanel}</h3>
-            {running && <button type="button" className="custom-btn-danger" onClick={() => void onAbort()}>{t.abort}</button>}
+            {running && <button type="button" className="custom-btn-danger" disabled={!canCancel} onClick={() => void onAbort()}>{t.abort}</button>}
             {visibleError && <div className="error-box">{visibleError}</div>}
             <div className="custom-inline-status-panel custom-inline-status-panel-compact">
               <details className="custom-preview-collapse custom-command-preview-collapse">

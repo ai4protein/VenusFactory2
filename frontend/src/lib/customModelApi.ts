@@ -42,7 +42,6 @@ export type UploadedDatasetFile = {
   run_id?: string;
 };
 
-const activeJobs: Record<string,string> = {};
 export type StreamEventPayload =
   | { type: "queue"; data: QueueStatus }
   | { type: "start"; data: { run_id: string; job_number?: string; title?: string; command: string; task: string } }
@@ -190,18 +189,6 @@ export async function previewPredict(args: Record<string, unknown>) {
   });
 }
 
-export async function abortTraining() {
-  return requestJSON<{ aborted: boolean }>("/api/custom-model/training/abort?job_id=" + encodeURIComponent(activeJobs.training || ""), { method: "POST" });
-}
-
-export async function abortEvaluation() {
-  return requestJSON<{ aborted: boolean }>("/api/custom-model/evaluation/abort?job_id=" + encodeURIComponent(activeJobs.evaluation || ""), { method: "POST" });
-}
-
-export async function abortPredict() {
-  return requestJSON<{ aborted: boolean }>("/api/custom-model/predict/abort?job_id=" + encodeURIComponent(activeJobs.predict || ""), { method: "POST" });
-}
-
 function parseEventData(data: string) {
   if (!data) return {};
   try {
@@ -211,88 +198,89 @@ function parseEventData(data: string) {
   }
 }
 
-export async function startTrainingStream(
-  args: Record<string, unknown>,
-  onEvent: (payload: StreamEventPayload) => void,
-  signal?: AbortSignal
-) {
-  await ensureJobSession('custom');
-  await streamSSEFromPost(
-    "/api/custom-model/training/start",
-    { args },
-    ({ event, data }) => {
-      const payload = parseEventData(data);
-      if (['start', 'done', 'error'].includes(event)) notifyJobs('custom');
-      if(event === 'start')activeJobs.training=String(payload.run_id);
-      if(event === 'queue')onEvent({type:'queue',data:payload as QueueStatus});
-      if (event === "start") onEvent({ type: "start", data: payload as Extract<StreamEventPayload, { type: "start" }>["data"] });
-      else if (event === "progress") onEvent({ type: "progress", data: payload as Extract<StreamEventPayload, { type: "progress" }>["data"] });
-      else if (event === "log") onEvent({ type: "log", data: payload as Extract<StreamEventPayload, { type: "log" }>["data"] });
-      else if (event === "training_metrics") onEvent({ type: "training_metrics", data: payload as Extract<StreamEventPayload, { type: "training_metrics" }>["data"] });
-      else if (event === "test_results") onEvent({ type: "test_results", data: payload as Extract<StreamEventPayload, { type: "test_results" }>["data"] });
-      else if (event === "error") onEvent({ type: "error", data: payload as Extract<StreamEventPayload, { type: "error" }>["data"] });
-      else if (event === "done") onEvent({ type: "done", data: payload as Extract<StreamEventPayload, { type: "done" }>["data"] });
-    },
-    signal
-  );
+export type CustomJobTask = "training" | "evaluation" | "predict";
+export type CustomJobPhase = "idle" | "submitting" | "running" | "cancelling";
+export class CustomJobUpdatesInterrupted extends Error {}
+type OnJobEvent = (event: StreamEventPayload) => void;
+
+const jobEvents = new Set(["start", "queue", "progress", "log", "training_metrics", "test_results", "error", "done"]);
+
+async function streamCustomJob(url: string, body: object, onEvent: OnJobEvent, signal?: AbortSignal) {
+  await ensureJobSession("custom");
+  await streamSSEFromPost(url, body, ({ event, data }) => {
+    if (signal?.aborted || !jobEvents.has(event)) return;
+    if (["start", "done", "error"].includes(event)) notifyJobs("custom");
+    onEvent({ type: event, data: parseEventData(data) } as StreamEventPayload);
+  }, signal);
 }
 
-export async function startEvaluationStream(
-  args: Record<string, unknown>,
-  onEvent: (payload: StreamEventPayload) => void,
-  signal?: AbortSignal
-) {
-  await ensureJobSession('custom');
-  await streamSSEFromPost(
-    "/api/custom-model/evaluation/start",
-    { args },
-    ({ event, data }) => {
-      const payload = parseEventData(data);
-      if (['start', 'done', 'error'].includes(event)) notifyJobs('custom');
-      if(event === 'start')activeJobs.evaluation=String(payload.run_id);
-      if(event === 'queue')onEvent({type:'queue',data:payload as QueueStatus});
-      if (event === "start") onEvent({ type: "start", data: payload as Extract<StreamEventPayload, { type: "start" }>["data"] });
-      else if (event === "progress") onEvent({ type: "progress", data: payload as Extract<StreamEventPayload, { type: "progress" }>["data"] });
-      else if (event === "log") onEvent({ type: "log", data: payload as Extract<StreamEventPayload, { type: "log" }>["data"] });
-      else if (event === "error") onEvent({ type: "error", data: payload as Extract<StreamEventPayload, { type: "error" }>["data"] });
-      else if (event === "done") onEvent({ type: "done", data: payload as Extract<StreamEventPayload, { type: "done" }>["data"] });
+export function createCustomJobRun(task: CustomJobTask, setPhase: (phase: CustomJobPhase) => void) {
+  let current: { subscription: AbortController; id: string; cancelling: boolean } | undefined;
+  const base = "/api/custom-model/" + task;
+
+  return {
+    get busy() { return Boolean(current); },
+
+    async start(args: Record<string, unknown> | (() => Promise<Record<string, unknown>>), onEvent: OnJobEvent) {
+      if (current) return;
+      const run = { subscription: new AbortController(), id: "", cancelling: false };
+      current = run;
+      setPhase("submitting");
+      try {
+        const input = typeof args === "function" ? await args() : args;
+        if (current !== run) return;
+        let finished = false;
+        await streamCustomJob(base + "/start", { args: input }, event => {
+          if (current !== run) return;
+          if (event.type === "start") {
+            if (run.id || !event.data.run_id) return;
+            run.id = event.data.run_id;
+            setPhase("running");
+          } else if (event.type === "done") {
+            if (run.id && event.data.run_id !== run.id) throw new Error("Job response ID changed.");
+            finished = true;
+          }
+          onEvent(event);
+        }, run.subscription.signal);
+        if (!finished && current === run) throw new CustomJobUpdatesInterrupted();
+      } catch (error) {
+        if (current !== run) return;
+        if (run.id || error instanceof CustomJobUpdatesInterrupted) throw new CustomJobUpdatesInterrupted();
+        throw error;
+      } finally {
+        if (current === run) {
+          current = undefined;
+          setPhase("idle");
+        }
+      }
     },
-    signal
-  );
+
+    async cancel() {
+      const run = current;
+      if (!run?.id || run.cancelling) return;
+      run.cancelling = true;
+      setPhase("cancelling");
+      try {
+        await requestJSON(base + "/abort?job_id=" + encodeURIComponent(run.id), { method: "POST" });
+      } catch (error) {
+        if (current !== run) return;
+        run.cancelling = false;
+        setPhase("running");
+        throw error;
+      }
+    },
+
+    detach() {
+      current?.subscription.abort();
+      current = undefined;
+    }
+  };
 }
 
-export async function startPredictStream(
-  args: Record<string, unknown>,
-  onEvent: (payload: StreamEventPayload) => void,
-  signal?: AbortSignal
-) {
-  await ensureJobSession('custom');
-  await streamSSEFromPost(
-    "/api/custom-model/predict/start",
-    { args },
-    ({ event, data }) => {
-      const payload = parseEventData(data);
-      if (['start', 'done', 'error'].includes(event)) notifyJobs('custom');
-      if(event === 'start')activeJobs.predict=String(payload.run_id);
-      if(event === 'queue')onEvent({type:'queue',data:payload as QueueStatus});
-      if (event === "start") onEvent({ type: "start", data: payload as Extract<StreamEventPayload, { type: "start" }>["data"] });
-      else if (event === "progress") onEvent({ type: "progress", data: payload as Extract<StreamEventPayload, { type: "progress" }>["data"] });
-      else if (event === "log") onEvent({ type: "log", data: payload as Extract<StreamEventPayload, { type: "log" }>["data"] });
-      else if (event === "error") onEvent({ type: "error", data: payload as Extract<StreamEventPayload, { type: "error" }>["data"] });
-      else if (event === "done") onEvent({ type: "done", data: payload as Extract<StreamEventPayload, { type: "done" }>["data"] });
-    },
-    signal
-  );
+export function watchCustomJob(id: string, onEvent: OnJobEvent, signal?: AbortSignal) {
+  return streamCustomJob("/api/custom-model/jobs/" + encodeURIComponent(id) + "/stream", {}, onEvent, signal);
 }
 
 export function buildArtifactDownloadUrl(path: string) {
   return `/api/custom-model/artifacts/download?path=${encodeURIComponent(path)}`;
-}
-
-export async function watchCustomJob(id:string,onEvent:(event:StreamEventPayload)=>void,signal?:AbortSignal){
-  await ensureJobSession('custom');
-  await streamSSEFromPost('/api/custom-model/jobs/'+encodeURIComponent(id)+'/stream',{},({event,data})=>{
-    if (['start','done','error'].includes(event)) notifyJobs('custom');
-    if(['start','queue','progress','log','training_metrics','test_results','error','done'].includes(event))onEvent({type:event,data:parseEventData(data)} as StreamEventPayload);
-  },signal);
 }

@@ -7,7 +7,6 @@ import "../training-workspace.css";
 import { JobHistory } from '../components/JobHistory';
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  abortTraining,
   fetchCustomModelMeta,
   fetchDatasetConfigDefaults,
   fetchModelConfig,
@@ -15,13 +14,13 @@ import {
   fetchModelsInFolder,
   previewDataset,
   previewTraining,
-  startTrainingStream,
   uploadCustomModelDatasetFile,
   type CustomModelMeta,
   type DatasetConfigDefaults,
   type DatasetPreviewResult,
   type ModelOption
 } from "../lib/customModelApi";
+import { jobFailure, useCustomJobRun } from "../lib/useCustomJobRun";
 import { SegmentedSwitch } from "../components/SegmentedSwitch";
 import { WorkspaceFilePicker } from "../components/WorkspaceFilePicker";
 import { useLang } from "../lib/i18n";
@@ -505,7 +504,6 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
   const [meta, setMeta] = useState<CustomModelMeta | null>(null);
   const [queueStatus, setQueueStatus] = useState<QueueStatus>();
   const [jobNumber, setJobNumber] = useState("");
-  const submitLock = useRef(false);
   const datasetRevision = useRef(0);
   const [uploadingFiles, setUploadingFiles] = useState(0);
   const [trainingMode, setTrainingMode] = useState<"From Scratch" | "Continue Training">("From Scratch");
@@ -559,7 +557,7 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
   const [datasetPreview, setDatasetPreview] = useState<DatasetPreviewResult | null>(null);
   const [datasetRowsExpanded, setDatasetRowsExpanded] = useState(false);
   const [commandPreview, setCommandPreview] = useState("");
-  const [running, setRunning] = useState(false);
+  const { run, running, canCancel, cancelling } = useCustomJobRun("training");
   const [statusText, setStatusText] = useState("");
   const [progress, setProgress] = useState(0);
   const [logs, setLogs] = useState<string[]>([]);
@@ -1098,8 +1096,7 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
   }
 
   async function onStart() {
-    if (submitLock.current || !formReady) return;
-    submitLock.current = true;
+    if (run.busy || !formReady) return;
     setQueueStatus(undefined); setJobNumber("");
     setError("");
     setLogs([]);
@@ -1111,9 +1108,8 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
     setValMetricSeries({});
     setTestMetrics({});
     setTestCsvUrl("");
-    setRunning(true);
     try {
-      await startTrainingStream(trainingArgs, (evt) => {
+      await run.start(trainingArgs, (evt) => {
         if (evt.type === "start") {
           setCommandPreview(evt.data.command || "");
           setJobNumber(evt.data.job_number || evt.data.run_id);
@@ -1171,20 +1167,15 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
         }
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.errTrainingFailed);
-      setStatusText(t.statusFailed);
-    } finally {
-      setRunning(false);
-      submitLock.current = false;
+      const failure = jobFailure(err, lang, t.errTrainingFailed, t.statusFailed);
+      setError(failure.message);
+      setStatusText(failure.status);
     }
   }
 
   async function onAbort() {
-    try {
-      await abortTraining();
-      setQueueStatus(previous => previous ? { ...previous, cancel_requested: true } : previous);
-      setStatusText(lang === "zh" ? "正在取消…" : "Cancelling…");
-    } catch (err) { setError(err instanceof Error ? err.message : t.errTrainingFailed); }
+    try { await run.cancel(); }
+    catch (err) { setError(err instanceof Error ? err.message : t.errTrainingFailed); }
   }
 
   return (
@@ -1196,7 +1187,7 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
         </div>
         <div className={`run-status-bar ${running ? "running" : "stopped"}`}>
           <span className="run-status-dot" />
-          <span className="run-status-text">{statusText || t.statusIdle}</span>
+          <span className="run-status-text">{cancelling ? (lang === "zh" ? "正在取消…" : "Cancelling…") : statusText || t.statusIdle}</span>
         </div>
       </header><JobHistory customTask="training"/>
       {meta?.online_training && <div className="training-model-note">ESM2 8M</div>}
@@ -1565,7 +1556,7 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
         <div className="chat-panel right custom-model-output custom-bottom-right">
           <div className="training-monitor-heading"><h3 className="custom-output-panel-title custom-panel-title">{t.outputPanel}</h3>{jobNumber && <JobNumber number={jobNumber}/>}</div>
           <QueueState queue={queueStatus}/>
-          {running && <button type="button" className="custom-btn-danger" disabled={Boolean(queueStatus?.cancel_requested) || !jobNumber} onClick={() => void onAbort()}>{queueStatus?.cancel_requested ? (lang === "zh" ? "正在取消…" : "Cancelling…") : (lang === "zh" ? "取消作业" : "Cancel job")}</button>}
+          {running && <button type="button" className="custom-btn-danger" disabled={!canCancel || Boolean(queueStatus?.cancel_requested)} onClick={() => void onAbort()}>{cancelling || queueStatus?.cancel_requested ? (lang === "zh" ? "正在取消…" : "Cancelling…") : (lang === "zh" ? "取消作业" : "Cancel job")}</button>}
           {visibleError && <div className="error-box">{visibleError}</div>}
           <div className="custom-inline-status-panel custom-inline-status-panel-compact">
             <details className="custom-preview-collapse custom-command-preview-collapse">
