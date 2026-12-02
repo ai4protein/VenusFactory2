@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import threading
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -166,14 +167,35 @@ def test_attempt_cannot_acquire_a_second_parent(context):
 
 def test_heartbeat_survives_blocked_event_loop(context, monkeypatch):
     record, store, queue = context
-    monkeypatch.setattr(JobQueue, "lease_seconds", staticmethod(lambda: 0.3))
+    lease_seconds = 0.3
+    monkeypatch.setattr(JobQueue, "lease_seconds", staticmethod(lambda: lease_seconds))
+    renewed = threading.Condition()
+    heartbeat = JobQueue.heartbeat
+
+    def observe_renewal(self, identity, lease):
+        heartbeat(self, identity, lease)
+        with renewed:
+            renewed.notify()
+
+    monkeypatch.setattr(JobQueue, "heartbeat", observe_renewal)
+
+    def lease_row(identity):
+        with queue.connection() as connection:
+            return connection.execute(
+                "SELECT lease,heartbeat,lease_until FROM jobs WHERE id=?", (identity,)
+            ).fetchone()
+
     async def exercise():
         async with subject.queue_run(record) as run:
-            initial = queue.get(run["id"])["heartbeat"]
-            time.sleep(0.55)  # Simulate a synchronous evaluation in the research task.
-            with queue.connection() as connection:
-                row = connection.execute("SELECT heartbeat,lease_until FROM jobs WHERE id=?", (run["id"],)).fetchone()
-            assert row["heartbeat"] > initial and row["lease_until"] > time.time()
+            initial_expiry = lease_row(run["id"])["lease_until"]
+            # Hold the event loop through the original expiry. The real heartbeat
+            # thread signals after its SQLite transaction has committed.
+            with renewed:
+                assert renewed.wait_for(lambda: lease_row(run["id"])["heartbeat"] > initial_expiry, timeout=10)
+            row = lease_row(run["id"])
+            assert row["lease"] == run["lease"]
+            assert row["heartbeat"] > initial_expiry
+            assert row["lease_until"] == row["heartbeat"] + lease_seconds
             store.mutate(lambda value: value.update(status="completed"))
     asyncio.run(exercise())
 
