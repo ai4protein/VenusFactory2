@@ -78,11 +78,13 @@ print("offline cache miss")
 
 
 @pytest.mark.asyncio
-async def test_goal_persists_method_revision_before_replacing_the_previous_plan(tmp_path):
-    from agent.harness import Budget, ModelBinding, Profile
+async def test_goal_persists_method_revision_before_replacing_the_previous_plan(
+    tmp_path, free_scientist_model,
+):
+    from agent.harness import Budget, Profile
     from agent.harness.autonomous_research import AutonomousResearch, create
     profile=Profile("science_expert","expert-deepseek-harness",
-        ModelBinding("dmx","glm-4-flash","https://www.dmxapi.cn/v1"),
+        free_scientist_model,
         Budget(model_calls=12,tool_calls=6,wall_seconds=30,output_tokens=4096,thinking="disabled"))
     store=create(tmp_path/"goal",profile,"Inspect protein measurements",
                  dict(max_cycles=2,model_calls=24,tool_calls=12,wall_seconds=90))

@@ -182,14 +182,16 @@ async def test_tampered_or_unbound_receipts_never_resolve_failure(tmp_path,monke
 
 
 @pytest.mark.asyncio
-async def test_coordinator_reaches_independent_review_after_measured_replacement(tmp_path,monkeypatch):
-    from agent.harness import Budget, ModelBinding, Profile
+async def test_coordinator_reaches_independent_review_after_measured_replacement(
+    tmp_path, monkeypatch, free_scientist_model,
+):
+    from agent.harness import Budget, Profile
     from agent.harness import autonomous_research as ar
     from agent.harness.research_data_store import store_for_goal
 
     monkeypatch.setenv("VENUS_JOB_QUEUE_ROOT",str(tmp_path/"queue"))
     profile=Profile("science_expert","expert-deepseek-harness",
-                    ModelBinding("dmx","unisound-u2-flash","https://www.dmxapi.cn/v1"),
+                    free_scientist_model,
                     Budget(model_calls=16,tool_calls=10,wall_seconds=120))
     store=ar.create(tmp_path/"goal",profile,"Develop a predictive model",
                     {"max_cycles":2,"model_calls":32,"tool_calls":20,"wall_seconds":240})

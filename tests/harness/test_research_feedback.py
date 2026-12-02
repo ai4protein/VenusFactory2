@@ -1,7 +1,7 @@
 import json
 import pytest
 
-from agent.harness import Budget, ModelBinding, Profile
+from agent.harness import Budget, Profile
 from agent.harness.autonomous_research import AutonomousResearch, CRITERIA, execution_feedback
 from agent.science_goal import GoalSpec, GoalStore
 
@@ -50,9 +50,11 @@ def test_failure_feedback_is_bounded_and_excludes_arguments(tmp_path):
     "    counts = [part.count(residue) for residue in AMINO_ACIDS]]\n"
     "                                                         ^",
 ])
-async def test_next_iteration_receives_actual_failures_not_only_critic_summary(tmp_path, diagnostic):
+async def test_next_iteration_receives_actual_failures_not_only_critic_summary(
+    tmp_path, diagnostic, free_scientist_model,
+):
     profile=Profile("science_expert","expert-deepseek-harness",
-                    ModelBinding("dmx","unisound-u2-flash","https://www.dmxapi.cn/v1"),
+                    free_scientist_model,
                     Budget(model_calls=12,tool_calls=6,wall_seconds=30))
     store=GoalStore.create(tmp_path/"goal",GoalSpec("Inspect a peptide dataset",CRITERIA,
                            max_cycles=2,model_calls=24,tool_calls=12,wall_seconds=90),profile)
@@ -97,10 +99,12 @@ def test_successful_retry_clears_only_the_matching_invocation(tmp_path):
 @pytest.mark.parametrize("tamper", [False, True])
 @pytest.mark.parametrize("completed_steps", [[], ["draft"], ["draft", "review"]])
 @pytest.mark.parametrize("critic_ready", [False, True])
-async def test_sc_gate_blocks_rejection_without_requiring_completed_review_steps(tmp_path, monkeypatch, tamper, completed_steps, critic_ready):
+async def test_sc_gate_blocks_rejection_without_requiring_completed_review_steps(
+    tmp_path, monkeypatch, tamper, completed_steps, critic_ready, free_scientist_model,
+):
     from agent.harness import autonomous_research as ar
     profile=Profile("science_expert","expert-deepseek-harness",
-                    ModelBinding("dmx","unisound-u2-flash","https://www.dmxapi.cn/v1"),
+                    free_scientist_model,
                     Budget(model_calls=12,tool_calls=6,wall_seconds=30))
     store=GoalStore.create(tmp_path/"goal",GoalSpec("Create a reusable peptide analysis tool",CRITERIA,
                            max_cycles=1,model_calls=12,tool_calls=6,wall_seconds=90),profile)

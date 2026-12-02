@@ -96,3 +96,13 @@ def native_harness_paths(tmp_path):
         bundle.chmod(0o755)
         return {**{key: str(bundle) for key in ('dsh_bin','kimi_bin','codex_bin','claude_bin')}, 'dsh_site': str(site)}
     return make
+
+
+@pytest.fixture
+def free_scientist_model():
+    """Use the configured free model for tests that supply their own role callbacks."""
+    import json
+    from agent.harness import Profile
+
+    path = ROOT / "configs/harness/free_science_goal.json"
+    return Profile.from_dict(json.loads(path.read_text(encoding="utf-8"))).model

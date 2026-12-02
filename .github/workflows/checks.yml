@@ -232,6 +232,8 @@ jobs:
           tests/harness/test_web_native_context_recovery.py
           tests/harness/providers/test_claude_host.py
           tests/harness/test_private_research_capabilities.py
+          tests/harness/test_research_feedback.py tests/harness/test_research_methods.py
+          tests/harness/test_training_attempt_resolution.py
           tests/harness/test_training_stagnation.py
       - name: Report registry test failures
         if: failure()
