@@ -136,7 +136,11 @@ def activate(root, name, version, report_path):
             if old['paths'] == record['paths'] and old.get('verification') == 'accepted':
                 return old
             old.pop('previous', None)
-        active = {**record, 'verification': 'accepted', 'acceptance_sha256': hashlib.sha256(raw).hexdigest(), 'previous': old}
+        accepted = {**record, 'verification': 'accepted', 'acceptance_sha256': hashlib.sha256(raw).hexdigest()}
+        # Preserve verified admission for resumable tasks bound to this exact
+        # install after a later activation or rollback changes the active receipt.
+        atomic_json(base / 'versions' / version / 'installation.json', accepted)
+        active = {**accepted, 'previous': old}
         atomic_json(path, active)
         return active
 

@@ -36,9 +36,10 @@ def response(payload, tool=False):
     return httpx.Response(200, content="".join("data: " + json.dumps(c) + "\n\n" for c in chunks) + "data: [DONE]\n\n", headers={"content-type": "text/event-stream"})
 
 
-def fixture_case(tmp_path, binary):
+def fixture_case(tmp_path, binary, version):
     runtimes = default_runtimes(ROOT)
     runtimes["kimi_bin"] = binary
+    runtimes["kimi_candidate_version"] = version
     work, caps, output = [tmp_path / n for n in ["workspace", "capabilities", "execution"]]
     for path in (work, caps, output): path.mkdir()
     (caps / "generated_tools.py").write_text(
@@ -57,8 +58,10 @@ def fixture_case(tmp_path, binary):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("version,disconnect", [("2.5.2", False), ("2.5.2", True), ("0.19.2", False)])
-async def test_actual_kimi_system_binding_tool_use_and_cleanup(tmp_path, monkeypatch, version, disconnect):
+@pytest.mark.parametrize("web,disconnect", [(True, False), (True, True), (False, False)],
+                         ids=["web-tool", "web-reconnect", "legacy-tool"])
+async def test_actual_kimi_system_binding_tool_use_and_cleanup(tmp_path, monkeypatch, web, disconnect):
+    version = os.environ.get("VENUS_TEST_KIMI_VERSION", "2.5.2") if web else "0.19.2"
     interrupted = []
     original = KimiWebClient._wire_frames
     async def unstable(self, sid, since=0):
@@ -73,15 +76,15 @@ async def test_actual_kimi_system_binding_tool_use_and_cleanup(tmp_path, monkeyp
         finally:
             await stream.aclose()
     monkeypatch.setattr(KimiWebClient, "_wire_frames", unstable)
-    binary = os.environ.get("VENUS_TEST_KIMI_BIN" if version == "2.5.2" else "VENUS_TEST_KIMI_LEGACY_BIN")
+    binary = os.environ.get("VENUS_TEST_KIMI_BIN" if web else "VENUS_TEST_KIMI_LEGACY_BIN")
     if not binary: pytest.skip("Native Kimi binary is opt-in")
-    runtimes, work, caps, output, instructions, task, profile = fixture_case(tmp_path, binary)
+    runtimes, work, caps, output, instructions, task, profile = fixture_case(tmp_path, binary, version)
     calls = []
     def upstream(request):
         payload = json.loads(request.content); calls.append(payload)
         system = "\n".join(str(m.get("content", "")) for m in payload["messages"] if m["role"] == "system")
         user = "\n".join(str(m.get("content", "")) for m in payload["messages"] if m["role"] == "user")
-        if version == "2.5.2":
+        if web:
             assert instructions in system and instructions not in user
         else:
             assert instructions in user
@@ -97,7 +100,7 @@ async def test_actual_kimi_system_binding_tool_use_and_cleanup(tmp_path, monkeyp
     assert len(calls) == 2 and result["tool_calls"] == 1
     assert bool(interrupted) == disconnect
     assert result["native_version"] == version
-    if version == "2.5.2":
+    if web:
         assert result["instruction_binding"] == "private SYSTEM.md"
         snapshot = result["runtime_session_usage"]
         if not (snapshot.get("input_tokens") or snapshot.get("output_tokens")):
@@ -125,7 +128,8 @@ async def test_actual_native_cancellation_reaps_children_and_removes_credentials
     from agent.harness.kimi_web_sandbox import KimiWebSandbox
     binary = os.environ.get("VENUS_TEST_KIMI_BIN")
     if not binary: pytest.skip("Native Kimi binary is opt-in")
-    runtimes, work, caps, output, instructions, task, profile = fixture_case(tmp_path, binary)
+    runtimes, work, caps, output, instructions, task, profile = fixture_case(
+        tmp_path, binary, os.environ.get("VENUS_TEST_KIMI_VERSION", "2.5.2"))
     ready, release = asyncio.Event(), asyncio.Event()
     instances = []
     original = KimiWebSandbox.start

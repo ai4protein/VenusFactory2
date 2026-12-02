@@ -80,7 +80,8 @@ def test_rollback_first_activation_restores_default_resolver(tmp_path, installs)
     harnesses.activate(tmp_path, 'codex', '0.20.0', report(tmp_path, v))
     assert harnesses.rollback(tmp_path, 'codex')['status'] == 'default_resolution'
     assert not receipt_path(tmp_path).exists()
-    assert harnesses.candidate_receipt(tmp_path, 'codex', '0.20.0') == v
+    admitted = harnesses.candidate_receipt(tmp_path, 'codex', '0.20.0')
+    assert admitted['verification'] == 'accepted' and admitted['binary_sha256'] == v['binary_sha256']
 
 
 def test_retries_use_a_fresh_nonrelocated_prefix(tmp_path, monkeypatch):

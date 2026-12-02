@@ -107,3 +107,38 @@ async def test_adapter_does_not_overwrite_existing_private_configuration(tmp_pat
     with pytest.raises(FileExistsError):
         await kimi_adapter.KimiAdapter(runtimes).run(RuntimeContext(profile, task, relay, runtimes))
     assert config.read_text() == "existing configuration"
+
+
+@pytest.mark.asyncio
+async def test_new_kimi_requires_matching_candidate_or_accepted_install(tmp_path, monkeypatch):
+    from scripts.bootstrap import harnesses
+    from scripts.bootstrap.common import atomic_json, digest
+    from agent.harness.kimi_adapter import native_version
+
+    version = '2.99.1'
+    folder = tmp_path / 'runtime/local/harnesses/kimi-code/versions' / version
+    binary = folder / 'install-test/package/kimi'
+    binary.parent.mkdir(parents=True)
+    binary.write_text('#!/bin/sh\necho ' + version + '\n')
+    binary.chmod(0o700)
+    tested = {'id': 'kimi-code', 'version': version, 'binary_sha256': digest(binary),
+              'paths': {'kimi_bin': str(binary.relative_to(tmp_path))}, 'verification': 'cli_only'}
+    atomic_json(folder / 'installation.json', tested)
+    monkeypatch.setenv('VENUS_TEST_KIMI_VERSION', version)
+    with pytest.raises(ValueError, match='Unsupported Kimi'):
+        await native_version(binary, tmp_path)
+    assert await native_version(binary, tmp_path, version) == version
+    with pytest.raises(ValueError, match='Unsupported Kimi'):
+        await native_version(binary, tmp_path, '2.99.2')
+
+    report = tmp_path / 'acceptance.json'
+    atomic_json(report, {'schema': 'venus.harness-acceptance.v1', 'harness': 'kimi-code',
+                         'version': version, 'binary_sha256': tested['binary_sha256'],
+                         'status': 'passed', 'offline': {'status': 'passed'}, 'live': {'status': 'passed'}})
+    harnesses.activate(tmp_path, 'kimi-code', version, report)
+    assert await native_version(binary, tmp_path) == version
+    harnesses.rollback(tmp_path, 'kimi-code')
+    assert await native_version(binary, tmp_path) == version
+    binary.write_text(binary.read_text() + '# changed\n')
+    with pytest.raises(ValueError, match='Unsupported Kimi'):
+        await native_version(binary, tmp_path)

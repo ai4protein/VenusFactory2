@@ -12,7 +12,34 @@ import time
 from pathlib import Path
 
 
-async def native_version(binary, output):
+def _accepted_web_release(binary, version):
+    """Check the shipped pin or a previous, explicitly admitted immutable install."""
+    manifest = Path(__file__).resolve().parents[3] / "configs/harness/versions.json"
+    if json.loads(manifest.read_text())["kimi-code"] == version:
+        return True
+    from .contracts import file_hash
+
+    binary = Path(binary).resolve()
+    suffix = ("runtime", "local", "harnesses", "kimi-code", "versions", version)
+    for folder in binary.parents:
+        if folder.parts[-len(suffix):] != suffix:
+            continue
+        receipt = folder / "installation.json"
+        if not receipt.is_file():
+            return False
+        record = json.loads(receipt.read_text())
+        expected_path = str(binary.relative_to(folder.parents[len(suffix) - 1]))
+        return (
+            record.get("id") == "kimi-code" and record.get("version") == version
+            and record.get("verification") == "accepted"
+            and re.fullmatch(r"[0-9a-f]{64}", record.get("acceptance_sha256", "")) is not None
+            and record.get("paths") == {"kimi_bin": expected_path}
+            and record.get("binary_sha256") == file_hash(binary)
+        )
+    return False
+
+
+async def native_version(binary, output, candidate_version=None):
     """Probe only the configured executable, with an empty private home."""
     with tempfile.TemporaryDirectory(prefix="kimi-version-", dir=output) as folder:
         process = await asyncio.create_subprocess_exec(str(binary), "--version", cwd=folder,
@@ -21,8 +48,16 @@ async def native_version(binary, output):
         try:
             stdout, _ = await asyncio.wait_for(process.communicate(), 10)
             match = re.fullmatch(r"(?:kimi(?:-code)?\s+)?(\d+\.\d+\.\d+)\s*", stdout.decode().strip())
-            if process.returncode or not match or match[1] not in {"0.19.2", "2.5.2"}:
+            if process.returncode or not match:
                 raise ValueError("Unsupported Kimi runtime version")
+            major, minor, _ = map(int, match[1].split("."))
+            if candidate_version is not None and match[1] != candidate_version:
+                raise ValueError("Unsupported Kimi runtime version for this candidate")
+            if match[1] in {"0.19.2", "2.5.2"}:
+                return match[1]
+            if major != 2 or minor < 5 or (match[1] != candidate_version and not
+                    await asyncio.to_thread(_accepted_web_release, binary, match[1])):
+                raise ValueError("Unsupported Kimi runtime version; verify the candidate before activation")
             return match[1]
         finally:
             if process.returncode is None:
@@ -43,8 +78,8 @@ class KimiAdapter:
         from agent.rsi.engine.sandbox import SandboxKimi
 
         p, t = ctx.profile, ctx.task
-        version = await native_version(self.runtimes["kimi_bin"], t.output)
-        web_protocol = version == "2.5.2"
+        version = await native_version(self.runtimes["kimi_bin"], t.output, self.runtimes.get("kimi_candidate_version"))
+        web_protocol = version != "0.19.2"
         if web_protocol:
             from .kimi_web_sandbox import KimiWebSandbox
             sandbox_class = KimiWebSandbox
@@ -97,7 +132,7 @@ class KimiAdapter:
                 mcp_startup_timeout_s=startup_limit,
                 mcp_tool_timeout_s=p.budget.wall_seconds,
                 prepare_mcp=True,
-                **({"system_prompt": t.instructions} if web_protocol else {}),
+                **({"system_prompt": t.instructions, "native_version": version} if web_protocol else {}),
             )
             stage = "server_startup"
             async with sandbox:

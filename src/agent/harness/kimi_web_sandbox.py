@@ -17,7 +17,7 @@ from .prepared_mcp import PreparedMcp
 class KimiWebSandbox:
     def __init__(self, *, workspace, control_dir, capability_dir, kimi_bin, config_path,
                  python_root, expected_model, mcp_entry, relay, startup_timeout_s,
-                 mcp_startup_timeout_s, mcp_tool_timeout_s, prepare_mcp, system_prompt):
+                 mcp_startup_timeout_s, mcp_tool_timeout_s, prepare_mcp, system_prompt, native_version="2.5.2"):
         if prepare_mcp is not True or not system_prompt.strip():
             raise ValueError("Kimi Web requires prepared MCP and explicit system instructions")
         if mcp_entry not in {"pilot_tools.py", "protein_tools.py", "generated_tools.py", "web_tools.py"}:
@@ -29,6 +29,7 @@ class KimiWebSandbox:
         self.capability, self.python_root, self.binary = Path(capability_dir), Path(python_root), Path(kimi_bin)
         self.config_path, self.expected_model, self.relay = config_path, expected_model, relay
         self.entry, self.system_prompt = mcp_entry, system_prompt
+        self.native_version = native_version
         self.startup_timeout_s = startup_timeout_s
         self.mcp_startup_timeout_s, self.mcp_tool_timeout_s = mcp_startup_timeout_s, mcp_tool_timeout_s
         self.port = free_port()
@@ -79,7 +80,7 @@ class KimiWebSandbox:
                     if self.client is not None and await self.client.healthz():
                         response = await self.client._http.get("/api/v1/meta")
                         response.raise_for_status()
-                        if response.json().get("data", {}).get("server_version") != "2.5.2":
+                        if response.json().get("data", {}).get("server_version") != self.native_version:
                             raise RuntimeError("Kimi Web runtime version differs from the verified protocol")
                         if response.json()["data"].get("dangerous_bypass_auth") is not False:
                             raise RuntimeError("Kimi Web authentication must remain enabled")
