@@ -68,6 +68,8 @@ def _key(name, arguments):
         value = None
     elif isinstance(arguments,dict) and fields and fields[0] in arguments:
         value={key:arguments.get(key,"auto" if key=="variant" else "") for key in fields}
+        if name == "run_research_python" and arguments.get("argv"):
+            value["argv"] = arguments["argv"]
         if "variant" in value and value["variant"] == "auto":
             value["variant"] = "candidate" if value["parent_experiment_id"] else "baseline"
     else:value=arguments

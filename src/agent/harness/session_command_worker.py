@@ -1,5 +1,7 @@
 """Mounted read-only; no application imports or credentials in the child."""
 import os
+import base64
+import json
 import resource
 import runpy
 import sys
@@ -25,7 +27,8 @@ os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
 policy=runpy.run_path('/sandbox_seccomp.py')
 policy['install']()
 if kind=='python':
-    sys.path.insert(0,'/workspace');sys.argv=[payload]
+    arguments = json.loads(base64.urlsafe_b64decode(sys.argv[4])) if len(sys.argv) > 4 else []
+    sys.path.insert(0,'/workspace');sys.argv=[payload, *arguments]
     runpy.run_path(payload,run_name='__main__')
 elif kind=='shell':
     # A plain external command can replace the runner; /bin/sh would fork even

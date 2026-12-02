@@ -18,7 +18,7 @@ def plan(kind="model"):
 @pytest.mark.asyncio
 async def test_stub_execution_and_critic_approval_cannot_complete_model_step(tmp_path,monkeypatch):
     profile=Profile("science_expert","expert-kimi-code",
-                    ModelBinding("dmx","glm-4-flash","https://www.dmxapi.cn/v1"),
+                    ModelBinding("openrouter","nvidia/nemotron-3.5-lightning:free","https://openrouter.ai/api/v1"),
                     Budget(model_calls=12,tool_calls=8,wall_seconds=60,output_tokens=2048))
     store=ar.create(tmp_path/"goal",profile,"Develop a protein model from supplied measurements",
                     dict(max_cycles=1,model_calls=12,tool_calls=8,wall_seconds=90))

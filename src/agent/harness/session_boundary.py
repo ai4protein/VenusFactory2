@@ -20,7 +20,7 @@ SECURITY_INSTRUCTIONS = (
     'by a session tool. Code and shell run only through the isolated session tools; '
     'there is no host shell. Refer to files by relative names or /workspace paths.'
     ' For custom analysis, write the actual source with write_session_file(path, content), '
-    'then run_session_python(path, timeout_seconds). Read saved code and use edit_session_file for focused changes. Use run_session_shell only when '
+    'then run_session_python(path, timeout_seconds, argv) with optional CLI arguments. Read saved code and use edit_session_file for focused changes. Use run_session_shell only when '
     'it is supplied. Inspect exit_code and actual output files before reporting success. '
     'Networking and platform model jobs use the registered scientific tools.'
     ' Session analysis uses one process with bounded memory; subprocesses, background jobs '
@@ -140,9 +140,9 @@ def prepare_tool_arguments(name, tool, arguments, workspace):
                 raise ToolArgumentError(str(exc) + " The session workspace is assigned by the server.") from None
             if (name in {"run_session_python", "run_research_python"} and isinstance(arguments, dict)
                     and "path" in arguments and {"arguments", "args", "kwargs"}.intersection(arguments)):
-                raise ToolArgumentError(str(exc) + " This tool runs the saved script from top to bottom. "
-                                        "Edit the script to call its function with the session input path and "
-                                        "print the result or write the requested file. Then pass only path and optional timeout_seconds.") from None
+                raise ToolArgumentError(str(exc) + " For a CLI, pass argv as an ordered array of strings after the script name. "
+                                        "For a function-only module, call the function from a saved script and "
+                                        "print the result or write the requested file.") from None
             raise
         args = relative_workspace_arguments(arguments)
         validate_tool_arguments(tool, args)

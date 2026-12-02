@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import os
 from pathlib import Path
 import shutil
@@ -55,7 +56,34 @@ def check_workspace(workspace):
                 if total > limit: raise ValueError('Session storage limit reached')
 
 
-def validate_execution(kind, payload, timeout, *, gpu=False):
+def validate_argv(argv):
+    if argv is None:
+        return
+    if not isinstance(argv, list) or len(argv) > 64:
+        raise ValueError("argv must be an array of at most 64 strings")
+    size = 0
+    for value in argv:
+        if not isinstance(value, str) or chr(0) in value:
+            raise ValueError("argv entries must be strings without NUL bytes")
+        size += len(value.encode("utf-8"))
+        if size > 8192:
+            raise ValueError("argv exceeds 8192 UTF-8 bytes")
+
+
+def guest_arguments(kind, timeout, payload, argv):
+    arguments = [kind, str(timeout), payload]
+    if argv:
+        # The SDK backends accept a command string. Keep user arguments out of
+        # that command's syntax and restore the original vector inside the guest.
+        encoded = json.dumps(argv, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        arguments.append(base64.urlsafe_b64encode(encoded).decode("ascii"))
+    return arguments
+
+
+def validate_execution(kind, payload, timeout, *, gpu=False, argv=None):
+    validate_argv(argv)
+    if argv and kind != "python":
+        raise ValueError("argv applies only to Python scripts")
     if kind not in {'python', 'shell'}: raise ValueError('Unsupported session execution')
     maximum = 300
     if gpu:
@@ -71,8 +99,8 @@ def validate_execution(kind, payload, timeout, *, gpu=False):
 
 
 
-def command(workspace, kind, payload, timeout, *, scratch, memory, gpu=None):
-    validate_execution(kind, payload, timeout, gpu=gpu is not None)
+def command(workspace, kind, payload, timeout, *, scratch, memory, gpu=None, argv=None):
+    validate_execution(kind, payload, timeout, gpu=gpu is not None, argv=argv)
     cmd = [shutil.which('bwrap') or 'bwrap', '--unshare-all', '--new-session', '--die-with-parent', '--as-pid-1', '--hostname', 'session', '--cap-drop', 'ALL']
     for p in ['/usr/bin','/usr/lib','/usr/lib64','/usr/share/zoneinfo','/usr/share/fonts','/bin','/lib','/lib64']:
         if Path(p).exists(): cmd += ['--ro-bind',p,p]
@@ -110,7 +138,7 @@ def command(workspace, kind, payload, timeout, *, scratch, memory, gpu=None):
         cmd[position:position]=mounts
         cmd+=['--setenv','CUDA_VISIBLE_DEVICES',gpu.gpu_uuid,
               '--setenv','VENUS_SANDBOX_MEMORY_POLICY','pbs']
-    return cmd+['--','/opt/venus-runtime/bin/python','-I','-u','/runner.py',kind,str(timeout),payload]
+    return cmd+['--','/opt/venus-runtime/bin/python','-I','-u','/runner.py',*guest_arguments(kind, timeout, payload, argv)]
 
 
 def tail(path, limit=12000):
@@ -118,8 +146,8 @@ def tail(path, limit=12000):
         f.seek(max(0,Path(path).stat().st_size-limit));return f.read(limit).decode(errors='replace')
 
 
-async def execute(workspace, control, kind, payload, timeout=120, *, on_progress=None, device="cpu"):
-    validate_execution(kind, payload, timeout, gpu=device == "cuda")
+async def execute(workspace, control, kind, payload, timeout=120, *, on_progress=None, device="cpu", argv=None):
+    validate_execution(kind, payload, timeout, gpu=device == "cuda", argv=argv)
     if os.getenv('VENUS_SCIENTIST_ONLINE') == '1' or os.getenv('WEBUI_V2_MODE') == 'online': timeout=min(timeout,60)
     assert_active_job()
     selected=backend()
@@ -130,16 +158,16 @@ async def execute(workspace, control, kind, payload, timeout=120, *, on_progress
     check_workspace(workspace)
     if selected == 'cubesandbox':
         from .session_cube import execute as cube_execute
-        return await cube_execute(workspace,control,kind,payload,timeout,on_progress=on_progress)
+        return await cube_execute(workspace,control,kind,payload,timeout,on_progress=on_progress,argv=argv)
     if selected == 'e2b':
         from .session_e2b import execute as e2b_execute
-        return await e2b_execute(workspace,control,kind,payload,timeout,on_progress=on_progress)
+        return await e2b_execute(workspace,control,kind,payload,timeout,on_progress=on_progress,argv=argv)
     async with admission(workspace,on_progress=on_progress) as (store,identity,limits):
         gpu=None
         if device=='cuda':
             from .pbs_gpu import capture
             gpu=capture(limits)
-        return await _execute_bwrap(workspace,control,kind,payload,timeout,store,identity,limits,on_progress,gpu=gpu)
+        return await _execute_bwrap(workspace,control,kind,payload,timeout,store,identity,limits,on_progress,gpu=gpu,argv=argv)
 
 
 async def _settle(task, *, propagate=False):
@@ -153,7 +181,7 @@ async def _settle(task, *, propagate=False):
     return result
 
 
-async def _execute_bwrap(workspace, control, kind, payload, timeout, store, identity, limits, on_progress, *, gpu=None):
+async def _execute_bwrap(workspace, control, kind, payload, timeout, store, identity, limits, on_progress, *, gpu=None, argv=None):
     from backend.web_v2.job_queue import QueueCancelled
     if Path(control).resolve().is_relative_to(Path(workspace).resolve()):
         raise ValueError('Sandbox control must be outside the session mount')
@@ -188,12 +216,14 @@ async def _execute_bwrap(workspace, control, kind, payload, timeout, store, iden
     try:
         store.scratch(identity,scratch.name)
         kwargs={'gpu':gpu} if gpu else {}
-        argv=command(workspace,kind,payload,timeout,scratch=scratch.name,memory=limits.memory,**kwargs)
+        if argv:
+            kwargs['argv'] = argv
+        command_line=command(workspace,kind,payload,timeout,scratch=scratch.name,memory=limits.memory,**kwargs)
         with out.open('wb') as stdout, err.open('wb') as stderr:
             # Clearing only the guest environment leaves the bwrap supervisor's
             # inherited credentials readable through procfs. Sanitize at launch.
             assert_active_job()
-            spawning=asyncio.create_task(asyncio.create_subprocess_exec(*argv,stdin=asyncio.subprocess.DEVNULL,
+            spawning=asyncio.create_task(asyncio.create_subprocess_exec(*command_line,stdin=asyncio.subprocess.DEVNULL,
                 stdout=asyncio.subprocess.PIPE,stderr=asyncio.subprocess.PIPE,
                 env={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8'},close_fds=True,start_new_session=True))
             try:

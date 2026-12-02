@@ -15,7 +15,7 @@ import tarfile
 import uuid
 from urllib.parse import urlsplit
 
-from .session_sandbox import SandboxUnavailable, check_workspace
+from .session_sandbox import SandboxUnavailable, check_workspace, guest_arguments, validate_execution
 
 
 def configuration():
@@ -59,7 +59,8 @@ def import_outputs(data, workspace):
                 stage.chmod(0o600);stage.replace(dest)
 
 
-async def execute(workspace, control, kind, payload, timeout, *, on_progress=None):
+async def execute(workspace, control, kind, payload, timeout, *, on_progress=None, argv=None):
+    validate_execution(kind,payload,timeout,argv=argv)
     opts,template=configuration()
     try:from e2b import AsyncSandbox
     except ImportError:raise SandboxUnavailable('Install the optional self-hosted E2B SDK') from None
@@ -77,7 +78,7 @@ async def execute(workspace, control, kind, payload, timeout, *, on_progress=Non
                 if p.is_file() and not any(x.startswith('.') for x in p.relative_to(workspace).parts):
                     await sbx.files.write('/workspace/'+p.relative_to(workspace).as_posix(),p.read_bytes())
             await sbx.files.write('/tmp/venus-runner.py',Path(__file__).with_name('session_command_worker.py').read_text())
-            cmd='env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/home/user OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VENUS_SCIENTIST_ONLINE=1 python3 -I -u /tmp/venus-runner.py '+shlex.join([kind,str(timeout),payload])
+            cmd='env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/home/user OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VENUS_SCIENTIST_ONLINE=1 python3 -I -u /tmp/venus-runner.py '+shlex.join(guest_arguments(kind, timeout, payload, argv))
             result=await sbx.commands.run(cmd,cwd='/workspace',user='user',timeout=timeout)
             # Export a bounded snapshot, never extract a sandbox-authored path on host.
             await sbx.commands.run('tar --format=ustar -cf /tmp/venus-output.tar -C /workspace .',user='user',timeout=15)

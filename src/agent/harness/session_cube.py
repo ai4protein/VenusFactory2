@@ -14,7 +14,7 @@ import time
 import uuid
 from urllib.parse import urlsplit
 
-from .session_sandbox import SandboxUnavailable, check_workspace, validate_execution
+from .session_sandbox import SandboxUnavailable, check_workspace, guest_arguments, validate_execution
 
 
 def configuration():
@@ -61,8 +61,8 @@ async def _destroy(sandbox):
             await asyncio.sleep(.2)
 
 
-async def execute(workspace, control, kind, payload, timeout, *, on_progress=None):
-    validate_execution(kind,payload,timeout)
+async def execute(workspace, control, kind, payload, timeout, *, on_progress=None, argv=None):
+    validate_execution(kind,payload,timeout,argv=argv)
     online=os.getenv('VENUS_SCIENTIST_ONLINE')=='1' or os.getenv('WEBUI_V2_MODE')=='online'
     if online:timeout=min(timeout,60)
     check_workspace(workspace)
@@ -102,7 +102,7 @@ async def execute(workspace, control, kind, payload, timeout, *, on_progress=Non
             output='/tmp/venus-'+identity
             cmd='env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/home/user OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 '
             if online:cmd+='VENUS_SCIENTIST_ONLINE=1 '
-            cmd+='python3 -I -u '+shlex.join([runner,kind,str(timeout),payload])+' > '+output+'.out 2> '+output+'.err'
+            cmd+='python3 -I -u '+shlex.join([runner, *guest_arguments(kind, timeout, payload, argv)])+' > '+output+'.out 2> '+output+'.err'
             phase('executing');progress('executing')
             pending=asyncio.create_task(asyncio.to_thread(sbx.commands.run,cmd,cwd='/workspace',user='user',timeout=timeout))
             while not pending.done():

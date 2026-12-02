@@ -144,7 +144,7 @@ async def test_python_rejects_function_kwargs_and_runs_the_corrected_entrypoint(
     service = ResearchWorkspace(workspace, tmp_path / "control", {"steps": []})
     tools = {tool.name: tool for tool in service.workspace_tools()}
     runner = tools["run_session_python"]
-    with pytest.raises(ValueError, match="Edit the script to call its function") as exc:
+    with pytest.raises(ValueError, match="pass argv as an ordered array") as exc:
         prepare_tool_arguments(runner.name, runner, {"path": "src/run.py",
                                "arguments": {"file_path": "private-sample.csv"}}, workspace)
     assert "private-sample" not in str(exc.value)
@@ -165,3 +165,47 @@ async def test_partial_checkpoint_lists_remaining_steps_and_does_not_complete_th
     assert result["unclaimed_step_ids"] == ["report"]
     assert service.checkpoint["completed_steps"] == ["compute"]
     assert plan["steps"][2]["status"] == "pending"
+
+
+
+@pytest.mark.asyncio
+async def test_scientist_python_cli_round_trip_and_receipt(tmp_path):
+    import json
+    from agent.harness.research_execution_feedback import _key
+
+    sandbox = tmp_path / "workspace"
+    research = ResearchWorkspace(sandbox, tmp_path / "control", {"steps": []})
+    tools = {tool.name: tool for tool in research.workspace_tools()}
+    runner = tools["run_session_python"]
+    assert "argv" in runner.args
+    assert "run_session_shell" not in tools
+    source = ("import json, sys\nfrom pathlib import Path\n"
+              "value = Path(sys.argv[2]).read_text() if len(sys.argv) > 1 else None\n"
+              "print(json.dumps([sys.argv[1:], value]))\n")
+    (sandbox / "check.py").write_text(source)
+    filename = "input with spaces \u6570\u636e.txt"
+    (sandbox / filename).write_text("row")
+    args = ["--input", filename, "--flag", "", "$HOME;echo literal"]
+
+    async def call(fields):
+        params = prepare_tool_arguments(runner.name, runner, {"path": "check.py", **fields}, sandbox)
+        return await runner.ainvoke(params)
+
+    plain = await call({})
+    assert json.loads(plain["stdout"]) == [[], None]
+    result = await call({"argv": args})
+    assert json.loads(result["stdout"]) == [args, "row"]
+    invocation = result["invocation"]
+    assert json.loads((await call(invocation))["stdout"]) == [args, "row"]
+    assert research.receipts[0]["arguments_sha256"] != research.receipts[1]["arguments_sha256"]
+    assert research.receipts[1]["arguments_sha256"] == research.receipts[2]["arguments_sha256"]
+    assert _key(runner.name, {"path": "check.py"}) == _key(runner.name, {"path": "check.py", "argv": []})
+    assert _key(runner.name, invocation) != _key(runner.name, {**invocation, "argv": ["--help"]})
+
+
+@pytest.mark.parametrize("argv", ["text", [1], ["bad\x00value"], [""] * 65, ["\u6d4b" * 2731]])
+def test_python_cli_validates_arguments_before_execution(argv):
+    from agent.harness.session_sandbox import validate_execution
+
+    with pytest.raises(ValueError, match="argv"):
+        validate_execution("python", "check.py", 120, argv=argv)

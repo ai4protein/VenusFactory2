@@ -60,20 +60,20 @@ def safe_file(root, name, *, exists=True):
 def workspace_hash(root, name):
     return hashlib.sha256(read_bytes(root,name)).hexdigest()
 
-async def _run_python(workspace, control, script, timeout=120, *, on_progress=None):
+async def _run_python(workspace, control, script, timeout=120, *, on_progress=None, argv=None):
     """Use the same isolated execution service as Agent session coding."""
     from .session_sandbox import execute
     safe_file(workspace, script)
-    result = await execute(workspace, control, 'python', script, timeout, on_progress=on_progress)
+    result = await execute(workspace, control, 'python', script, timeout, on_progress=on_progress, argv=argv)
     result['script_sha256'] = workspace_hash(workspace, script)
     return result
 
-async def run_python(workspace, control, script, timeout=120, *, on_progress=None):
+async def run_python(workspace, control, script, timeout=120, *, on_progress=None, argv=None):
     from backend.web_v2.job_queue import resource_slot
     def waiting(job):
         if on_progress:on_progress({'status':'queued','tool':'run_research_python','script':script,'elapsed_seconds':0,'stdout_tail':'','stderr_tail':'','queue':job})
     async with resource_slot('cpu',kind='research:python',on_wait=waiting):
-        return await _run_python(workspace,control,script,timeout,on_progress=on_progress)
+        return await _run_python(workspace,control,script,timeout,on_progress=on_progress,argv=argv)
 
 class ResearchWorkspace:
     def __init__(self, workspace, control, plan, *, runner=run_python, development_root=None, data_store=None, registered_inputs=None):
@@ -161,16 +161,23 @@ class ResearchWorkspace:
             'new_text':new_text, 'expected_sha256':expected_sha256}, result)
 
     @guard_operation('run_research_python')
-    async def run_research_python(self, path: str, timeout_seconds: int=120) -> dict:
-        """Execute a saved .py script, not a data file, in an isolated, memory-bounded single process without networking or subprocesses. Call your functions in the script and print or save their results. Scientific Python packages are available. Use n_jobs=1; model training needing subprocesses uses queued MCP tools. Save relative outputs; inspect exit_code."""
+    async def run_research_python(self, path: str, timeout_seconds: int=120,
+            argv: Annotated[list[str] | None, Field(max_length=64, description="Optional CLI arguments after the saved script name, in order, e.g. [\"--input\", \"measurements.csv\"]. Maximum 8192 UTF-8 bytes.")]=None) -> dict:
+        """Execute a saved .py script, not a data file, in an isolated, memory-bounded single process without networking or subprocesses. Use argv to run a CLI exactly as documented. Scripts may print or save results. Scientific Python packages are available. Use n_jobs=1; model training needing subprocesses uses queued MCP tools. Save relative outputs; inspect exit_code."""
         from .session_sandbox import validate_execution
-        validate_execution('python', path, timeout_seconds)
+        validate_execution('python', path, timeout_seconds, argv=argv)
         source_hash=workspace_hash(self.workspace,path)
         kwargs={'on_progress':lambda value:write_json(self.control/'execution.json',progress_view(value))} if self.runner is run_python else {}
+        if argv:
+            kwargs["argv"] = argv
         result=await self.runner(self.workspace,self.control/'python',path,timeout_seconds,**kwargs)
         if result['script_sha256'] != source_hash:raise ValueError('Script changed during execution')
         result['submitted_source_sha256']=source_hash
-        self.record('run_research_python',{'path':path,'timeout':timeout_seconds},result)
+        invocation = {'path': path, 'timeout': timeout_seconds}
+        if argv:
+            invocation['argv'] = list(argv)
+            result['invocation'] = {'path': path, 'timeout_seconds': timeout_seconds, 'argv': list(argv)}
+        self.record('run_research_python', invocation, result)
         from .execution_outcome import execution_error
         from .tool_diagnostics import bounded_message
         error=execution_error(result)

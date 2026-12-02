@@ -43,7 +43,7 @@ async def test_python_failure_is_recorded_before_it_is_raised(tmp_path):
 @pytest.mark.asyncio
 async def test_critic_approval_cannot_complete_a_failed_training_checkpoint(tmp_path,monkeypatch):
     profile=Profile("science_expert","expert-kimi-code",
-                    ModelBinding("dmx","glm-4-flash","https://www.dmxapi.cn/v1"),
+                    ModelBinding("openrouter","nvidia/nemotron-3.5-lightning:free","https://openrouter.ai/api/v1"),
                     Budget(model_calls=12,tool_calls=8,wall_seconds=60,output_tokens=2048))
     store=ar.create(tmp_path/"goal",profile,"Analyze the supplied observations",
                     dict(max_cycles=1,model_calls=12,tool_calls=8,wall_seconds=90))

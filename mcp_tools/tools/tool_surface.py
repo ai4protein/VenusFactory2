@@ -16,5 +16,5 @@ WORKSPACE_PRIMITIVES = frozenset(WORKSPACE_ALIASES.values())
 
 CODE_MIGRATION_MESSAGE = (
     'Write the Python source with write_session_file(path, content), then call '
-    'run_session_python(path, timeout_seconds). The server assigns the session workspace.'
+    'run_session_python(path, timeout_seconds, argv). The optional argv array holds CLI arguments. The server assigns the session workspace.'
 )
