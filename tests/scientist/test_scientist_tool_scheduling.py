@@ -14,9 +14,9 @@ from backend.web_v2.science_goals import ROOT, ScienceGoalService
 from mcp_tools.scheduler.jobs import ToolJobs
 
 
-@pytest.fixture(params=[None, "browser-owner"], ids=["local-owner", "online-owner"])
-def web_goal(tmp_path, monkeypatch, request):
-    monkeypatch.setenv("WEBUI_V2_MODE", "online" if request.param else "local")
+@pytest.fixture
+def web_goal(tmp_path, monkeypatch):
+    monkeypatch.setenv("WEBUI_V2_MODE", "local")
     monkeypatch.setenv("VENUS_WORKER_AUTOSTART", "0")
     monkeypatch.setenv("VENUS_JOB_QUEUE_ROOT", str(tmp_path / "queue"))
     monkeypatch.setenv("VENUS_RUNTIME_ROOT", str(tmp_path / "runtime"))
@@ -31,7 +31,7 @@ def web_goal(tmp_path, monkeypatch, request):
     workspace = folder / "workspace"
     workspace.mkdir(parents=True)
     (workspace / "protein.fasta").write_text(">fixture\nMKWVTFISLLFLFSSAYS\n")
-    metadata.write_text(json.dumps({"session_id": session, "online_owner": request.param}))
+    metadata.write_text(json.dumps({"session_id": session, "online_owner": None}))
     profile = Profile(
         "science_agent", "deepseek-harness", ModelBinding("fixture", "fixture", "http://127.0.0.1:1/v1"), Budget()
     )
@@ -43,7 +43,7 @@ def web_goal(tmp_path, monkeypatch, request):
     row = queue.get(identity)
     claimed = queue.claim_next(row["namespace"], "research")
     assert claimed and claimed["id"] == identity
-    assert row["owner"] == (request.param or hashlib.sha256(session.encode()).hexdigest())
+    assert row["owner"] == hashlib.sha256(session.encode()).hexdigest()
     assert row["metadata"]["session_id"] == session
     assert folder.parent.name != session
     yield queue, claimed, workspace
@@ -60,6 +60,22 @@ def submit_read(queue, parent):
         session_id="native-goal-session",
         parent_job=parent["id"],
     )
+
+
+def test_online_scientist_refuses_to_spawn_before_allocating_resources(tmp_path, monkeypatch):
+    from fastapi import HTTPException
+
+    queue_root = tmp_path / "queue"
+    monkeypatch.setenv("WEBUI_V2_MODE", "online")
+    monkeypatch.setenv("VENUS_JOB_QUEUE_ROOT", str(queue_root))
+    service = ScienceGoalService(ROOT, state_root=tmp_path / "scientist")
+    folder, _ = service.paths("session-owner", "c" * 32)
+    driver = SimpleNamespace(run_command=lambda *args: pytest.fail("A blocked job reached the driver"))
+    with pytest.raises(HTTPException) as rejected:
+        service.spawn(folder, driver, "run")
+    assert rejected.value.status_code == 403
+    assert not queue_root.exists()
+    assert not (folder / "queue.json").exists()
 
 
 def test_web_scientist_queues_and_executes_a_real_registered_tool(web_goal):
