@@ -199,3 +199,36 @@ def test_project_retains_current_sc_verdict_separately_from_host(tmp_path, decis
     saved["cycles"].append({"index": 1, "status": "failed"})
     assert research_delivery.latest_sc_review(saved, tmp_path) is None
     assert "Independent SC review" not in report(saved, tmp_path)
+
+@pytest.mark.parametrize("role", ["PI", "CB", "SC"])
+def test_rate_limited_role_is_bound_to_the_last_physical_request(tmp_path, role):
+    saved = state()
+    saved.update(status="budget_exhausted", events=[{"event": "model_service_unavailable",
+                 "index": 0, "code": "rate_limit", "http_status": 429}])
+    ledger = tmp_path / "episodes/cycle_000/model_requests.jsonl"
+    ledger.parent.mkdir(parents=True)
+    request = {"event": "request", "call": 2, "role_output": role}
+    rejection = {"event": "upstream_rejection", "call": 2, "status": 429}
+    response = {"event": "response", "call": 2, "status": 429, "completed": False}
+
+    def check(rows):
+        ledger.write_text("\n".join(json.dumps(row) for row in rows))
+        return research_delivery.model_stop_reason(saved, tmp_path)
+
+    rows = [request, rejection, response]
+    assert check([*rows, {"event": "upstream_retry_suppressed", "status": 429}])["role"] == role
+    with export_project(tmp_path, saved) as stream, zipfile.ZipFile(stream) as archive:
+        assert json.loads(archive.read("research/status.json"))["stop_reason"]["role"] == role
+        assert f"The {role} request was rate-limited." in archive.read("REPORT.md").decode()
+
+    invalid = [
+        [request, response], [request, response, rejection],
+        [request, {**rejection, "call": 1}, response], [request, rejection, {**response, "call": True}],
+        [request, {**rejection, "status": 403}, response], [request, rejection, {**response, "completed": True}],
+        [request, request, rejection, response], [*rows, {"event": "request", "call": 3}],
+        [{"event": "request", "call": 2, "text": "SC"}, rejection, response],
+        [{**request, "role_output": "unknown"}, rejection, response],
+        [*rows, {"event": "request", "call": 3}, {**rejection, "call": 3}, {**response, "call": 3}],
+    ]
+    for invalid_rows in invalid:
+        assert "role" not in check(invalid_rows)

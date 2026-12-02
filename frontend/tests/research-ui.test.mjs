@@ -106,3 +106,10 @@ test('terminal provider failure shows the SC outcome and the specific run limit 
   assert.match(zh.detail, /轮数/);
   assert.equal(modelStopText({ ...reason, cycle: 2, sc_review_recorded: true, limits_reached: [] }, 'en').detail, 'Iteration 2.');
 });
+
+test('renders only the gateway-attributed research role in the rate-limit notice', () => {
+  const stop = { code: 'rate_limit', http_status: 429, cycle: 1, limits_reached: [], sc_review_recorded: false };
+  assert.match(modelStopText({ ...stop, role: 'PI' }, 'en').detail, /The PI request was rate-limited/);
+  assert.match(modelStopText({ ...stop, role: 'SC' }, 'zh').detail, /SC 的请求受到限流/);
+  assert.doesNotMatch(modelStopText(stop, 'en').detail, /request was rate-limited/);
+});

@@ -69,6 +69,43 @@ def latest_sc_review(state, folder):
     return {"cycle": index + 1, **review}
 
 
+def _rate_limited_role(folder, index):
+    """Attribute only the final rejected physical request in the trusted episode ledger."""
+    try:
+        with open_file(folder, f"episodes/cycle_{index:03d}/model_requests.jsonl") as stream:
+            size = stream.seek(0, 2)
+            stream.seek(max(0, size - 65536))
+            tail = stream.read(65536).splitlines()
+        if size > 65536:
+            tail = tail[1:]  # The first receipt may be partial.
+        chain = []
+        last_call = 0
+        for line in tail:
+            row = json.loads(line)
+            if not isinstance(row, dict):
+                return None
+            event, call = row.get("event"), row.get("call")
+            if event == "request":
+                if type(call) is not int or call <= last_call:
+                    return None
+                last_call, chain = call, [row]
+            elif event in ("upstream_rejection", "response"):
+                if type(call) is not int or call != last_call or len(chain) >= 3:
+                    chain = []
+                elif chain:
+                    chain.append(row)
+    except (OSError, ValueError, RecursionError):
+        return None
+    if len(chain) == 3:
+        request, rejection, response = chain
+        role = request.get("role_output")
+        if (role in ("PI", "CB", "SC") and rejection["event"] == "upstream_rejection"
+                and response["event"] == "response" and response.get("completed") is False
+                and rejection.get("status") == response.get("status") == 429):
+            return role
+    return None
+
+
 def model_stop_reason(state, folder=None):
     """Project the final cycle's host-recorded failure separately from its budget status."""
     cycles = state.get("cycles") or []
@@ -93,8 +130,13 @@ def model_stop_reason(state, folder=None):
               if key in goal and key in usage and usage[key] >= goal[key]]
     # A past cycle's verdict may still be present in progress when a later cycle stops.
     review = latest_sc_review(state, folder) is not None if folder is not None else None
-    return {"source": "model_gateway", "code": issue["code"], "http_status": http, "cycle": index + 1,
-            "limits_reached": limits, "sc_review_recorded": review}
+    reason = {"source": "model_gateway", "code": issue["code"], "http_status": http, "cycle": index + 1,
+              "limits_reached": limits, "sc_review_recorded": review}
+    if http == 429 and folder is not None:
+        role = _rate_limited_role(folder, index)
+        if role:
+            reason["role"] = role
+    return reason
 
 
 _LIMIT_NAMES = {"max_cycles": "iterations", "model_calls": "model requests",
@@ -106,6 +148,8 @@ def model_stop_text(reason):
              "access": "Model provider denied access", "rate_limit": "Model provider rate limit",
              "configuration": "Model provider route unavailable"}[reason["code"]]
     parts = [f'{cause} (HTTP {reason["http_status"]}) in iteration {reason["cycle"]}.']
+    if role := reason.get("role"):
+        parts.append(f"The {role} request was rate-limited.")
     if reason["sc_review_recorded"] is False:
         parts.append("SC review was not completed for this iteration.")
     if reason["limits_reached"]:

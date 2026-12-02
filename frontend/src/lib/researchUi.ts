@@ -14,6 +14,7 @@ export function modelStopText(reason: NonNullable<ScienceGoal["stop_reason"]>, l
   const language = zh ? 1 : 0;
   const title = (labels[reason.code] ?? ["Model service unavailable", "模型服务不可用"])[language] + ` (HTTP ${reason.http_status})`;
   const details = [zh ? `第 ${reason.cycle} 轮。` : `Iteration ${reason.cycle}.`];
+  if (reason.role) details.push(zh ? `${reason.role} 的请求受到限流。` : `The ${reason.role} request was rate-limited.`);
   if (reason.sc_review_recorded === false) details.push(zh ? "本轮 SC 评审未完成。" : "SC review was not completed for this iteration.");
   const limits = reason.limits_reached.map(key => limitLabels[key]?.[language] ?? key);
   if (limits.length) details.push(zh ? `已达上限：${limits.join("、")}。` : `Run limits reached: ${limits.join(", ")}.`);
