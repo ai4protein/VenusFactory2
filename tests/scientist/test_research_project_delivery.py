@@ -34,6 +34,34 @@ def test_project_exports_tree_evidence_and_checksums_without_control_files(tmp_p
         assert json.loads(z.read('research/status.json'))['research_completed'] is False
 
 
+@pytest.mark.parametrize(('run_status', 'completed', 'passed', 'expected'), [
+    ('budget_exhausted', False, False, 'Host assessment: 0/3 recorded criteria passed.'),
+    ('completed', True, True, 'Host assessment: 3/3 recorded criteria passed.'),
+    ('interrupted', None, None, 'No host assessment is recorded.'),
+])
+def test_export_separates_assessment_from_role_claims(tmp_path, run_status, completed, passed, expected):
+    saved = state()
+    saved['status'] = run_status
+    criteria = ['research_plan_completed', 'research_outputs_reviewed', 'capability_admission_resolved']
+    saved['definition']['goal']['criteria'] = criteria
+    if passed is not None:
+        saved['assessment'] = {'criteria': {key: {'passed': passed} for key in criteria}}
+        saved['progress']['research_completed'] = completed
+    steps = saved['progress']['plan']['steps']
+    steps[:] = [dict(steps[0], status='completed' if completed or i == 0 else 'pending') for i in range(7)]
+    saved['progress']['last_review'] = {'summary': 'Reported that all tests passed.'}
+    saved['cycles'][0]['summary'] = 'A model and final report were delivered.'
+    with export_project(tmp_path, saved) as stream, zipfile.ZipFile(stream) as z:
+        contents = z.read('REPORT.md').decode()
+        recorded, notes = contents.split('## Role notes (unverified)')
+        assert expected in recorded
+        assert ('7/7' if completed else '1/7') + ' plan steps marked complete.' in recorded
+        for claim in [saved['progress']['last_review']['summary'], saved['cycles'][0]['summary']]:
+            assert claim not in recorded and '    ' + claim in notes
+        assert 'ready to use' not in z.read('README.md').decode()
+        assert json.loads(z.read('research/status.json'))['assessment'] == saved.get('assessment')
+
+
 def test_hardlink_cannot_export_other_session_file(tmp_path):
     (tmp_path / 'workspace').mkdir()
     secret = tmp_path / 'another-session.txt'; secret.write_text('not mine')

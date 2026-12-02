@@ -46,18 +46,38 @@ def project_summary(folder, state):
 
 def report(state):
     progress = state.get('progress', {})
-    lines = ['# Research report', '', '## Objective', '', state['definition']['goal']['objective'], '',
-             '## Current outcome', '', f"Research status: **{state['status']}**.", '',
-             (progress.get('last_review') or {}).get('summary', 'No scientific review has been completed yet.'), '',
-             '## Research plan', '']
-    for step in progress.get('plan', {}).get('steps', []):
+    goal = state['definition']['goal']
+    checks = (state.get('assessment') or {}).get('criteria') or {}
+    if checks:
+        passed = sum(isinstance(check, dict) and check.get('passed') is True for check in checks.values())
+        assessment = f'Host assessment: {passed}/{len(checks)} recorded criteria passed.'
+    else:
+        assessment = 'No host assessment is recorded.'
+    completion = progress.get('research_completed')
+    steps = (progress.get('plan') or {}).get('steps', [])
+    lines = ['# Research report', '', '## Objective', '', goal['objective'], '',
+             '## Current outcome', '', f"Run status: **{state['status']}**.",
+             {True: 'Research tracker: complete.', False: 'Research tracker: incomplete.'}.get(
+                 completion, 'Research completion was not recorded.'),
+             assessment, '', '## Research plan', '']
+    if steps:
+        completed = sum(step.get('status') == 'completed' for step in steps)
+        lines += [f'{completed}/{len(steps)} plan steps marked complete.', '']
+    for step in steps:
         lines += [f"- [{'x' if step.get('status') == 'completed' else ' '}] {step['title']}",
                   f"  Acceptance: {step['acceptance']}"]
     lines += ['', '## Experiments and revisions', '']
+    notes = [('Latest role review', (progress.get('last_review') or {}).get('summary'))]
     for cycle in state.get('cycles', []):
-        lines += [f"### Iteration {cycle['index'] + 1} — {cycle.get('status', 'unknown')}", '',
-                  cycle.get('summary', ''), '']
-    lines += ['## Model and tool admission', '']
+        label = f"Iteration {cycle['index'] + 1}"
+        lines += [f"- {label}: {cycle.get('status', 'unknown')}"]
+        notes.append((label, cycle.get('summary')))
+    if any(summary for _, summary in notes):
+        lines += ['', '## Role notes (unverified)', '']
+        for label, summary in notes:
+            if summary:
+                lines += [label, '', *['    ' + line for line in summary.splitlines()], '']
+    lines += ['', '## Model and tool admission', '']
     reviews = progress.get('publication_reviews') or []
     if not reviews:
         lines += ['No independently approved model or tool is evidenced in this export.', '']
@@ -90,13 +110,13 @@ def export_project(folder, state, *, include_working_files=False):
             write('README.md', '# Scientist research project\n\n' + state['definition']['goal']['objective'] + '\n\n'
                   '## Contents\n\n- `project/`: working files, included for drafts or when explicitly requested. Relative paths are preserved.\n'
                   '- `REPORT.md`: research outcome, iterations and outstanding limitations.\n'
-                  '- `deliverables/`: selected reviewed models or methods, ready to use.\n'
+                  '- `deliverables/`: selected reviewed models or methods, when available.\n'
                   '- `research/`: plan, recorded evaluation and admission evidence.\n'
                   '- `checksums.json`: SHA-256 for every exported file.\n\n'
                   '## Reproduce\n\nOpen a release in `deliverables/` and follow its README. A draft without admitted releases uses `project/`. '
                   'Use the supplied training, inference and test entry points. If these are absent, the project is incomplete; '
                   'the export does not invent execution commands or successful tests.\n\n'
-                  f"Current research status: **{state['status']}**. See REPORT.md before using any result.\n")
+                  f"Run status: **{state['status']}**. See REPORT.md before using any result.\n")
             write('REPORT.md', report(state))
             data = {'status': state['status'], 'objective': state['definition']['goal']['objective'],
                     'budget': state['definition']['goal'], 'usage': state.get('usage', {}),
