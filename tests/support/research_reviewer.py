@@ -7,6 +7,8 @@ import pytest
 def install_catalog(monkeypatch, tmp_path, identities=("writer", "reviewer", "other")):
     monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "1")
     monkeypatch.setenv("WEBUI_V2_MODE", "local")
+    # This fixture deliberately selects a synthetic provider outside OpenRouter.
+    monkeypatch.setenv("VENUS_LLM_ROUTE_POLICY", "configured")
     monkeypatch.setenv("VENUS_RUNTIME_ROOT", str(tmp_path / "runtime"))
     monkeypatch.setenv("VENUS_JOB_QUEUE_ROOT", str(tmp_path / "queue"))
     monkeypatch.setenv("VENUS_USAGE_DB", str(tmp_path / "usage.sqlite3"))
