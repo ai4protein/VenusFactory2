@@ -19,6 +19,8 @@ from starlette.routing import Mount, Route
 from mcp_tools.scheduler.catalog import catalog, classify
 from mcp_tools.scheduler.jobs import ToolJobs
 from mcp_tools.common.tool_arguments import ToolArgumentError
+from mcp_tools.tools.capability_policy import CapabilityDisabled
+from mcp_tools.tools.runtime_tool_policy import ToolPolicyDenied
 from mcp_tools.scheduler.service import identity, service_key
 
 scheduler=FastMCP('VenusFactory Tool Scheduler')
@@ -33,6 +35,8 @@ async def operation(fn, *args, **kwargs):
         detail = exc.detail
         message = detail.get('message', 'Computation is unavailable') if isinstance(detail, dict) else str(detail)
         return {'error': {'code': exc.status_code, 'message': message, 'detail': detail}}
+    except (CapabilityDisabled, ToolPolicyDenied) as exc:
+        return {'error': {'code': 403, 'message': str(exc)}}
     except ToolArgumentError as exc:
         return {'error': {'code': 422, 'message': str(exc)}}
     except ValueError as exc:

@@ -80,7 +80,7 @@ class ToolJobs:
         self.records.register('mcp',identity,owner,'mcp:'+policy['category'],name,self.queue.get(identity,owner)['created'])
         return self.get(identity,owner)
 
-    def get(self, identity, owner):
+    def get(self, identity, owner, *, include_result=True):
         if identity.startswith('VF-'):identity=self.records.resolve('mcp',identity,owner)
         row=self.queue.get(identity,owner)
         if not row['kind'].startswith('mcp:'):raise FileNotFoundError('Task not found')
@@ -93,6 +93,8 @@ class ToolJobs:
         if progress.is_file():public['progress']=json.loads(progress.read_text())
         # The worker can finish between the metadata read and public(). Bind
         # result delivery to the status actually returned to the caller.
+        if not include_result:
+            return public
         if public['status'] in TERMINAL and result.is_file():
             public['result']=json.loads(result.read_text())
         elif public['status'] == 'completed':
@@ -105,7 +107,7 @@ class ToolJobs:
         rows=[]
         for row in self.queue.list(owner):
             if row['kind'].startswith('mcp:'):
-                item=self.get(row['id'],owner);item.pop('result',None);rows.append(item)
+                rows.append(self.get(row['id'], owner, include_result=False))
         return rows
 
     def cancel(self, identity, owner):

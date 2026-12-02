@@ -72,3 +72,28 @@ def test_another_owner_cannot_read_a_ready_result(queued_tool, use_job_number):
     queue.finish(claimed["id"], "completed", lease=claimed["lease"])
     with pytest.raises(FileNotFoundError):
         jobs.get(number if use_job_number else claimed["id"], "owner-b")
+
+
+def test_list_jobs_leaves_results_on_disk(tmp_path, monkeypatch):
+    from pathlib import Path
+    from backend.web_v2.job_queue import JobQueue
+    from mcp_tools.scheduler.jobs import ToolJobs, save_json
+
+    queue = JobQueue(tmp_path / 'queue')
+    jobs = ToolJobs(queue)
+    identity = queue.submit('alice', 'mcp:platform_help',
+                            metadata={'tool': 'query_platform_manual', 'category': 'platform_help'})
+    result = queue.files(identity) / 'mcp-result.json'
+    save_json(result, {'value': {'guide': 'Getting started'}})
+    queue.finish(identity, 'completed')
+    expected = jobs.get(identity, 'alice')
+    expected.pop('result')
+    read_text = Path.read_text
+
+    def metadata_only(path, *args, **kwargs):
+        assert path != result, 'Listing jobs must not parse their tool output'
+        return read_text(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, 'read_text', metadata_only)
+    assert jobs.list('alice') == [expected]
+    assert jobs.list('bob') == []

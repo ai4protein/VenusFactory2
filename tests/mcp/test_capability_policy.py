@@ -16,6 +16,25 @@ def isolated(tmp_path,monkeypatch):
     monkeypatch.setattr('mcp_tools.tools.runtime_tool_policy.is_online_mode',lambda:False)
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("online", [False, True])
+async def test_scheduler_distinguishes_disabled_tools_from_invalid_arguments(tmp_path, monkeypatch, online):
+    from backend.web_v2.job_queue import JobQueue
+    from mcp_tools.scheduler.jobs import ToolJobs
+    from mcp_tools.scheduler.mcp_service import operation
+    monkeypatch.setattr('mcp_tools.tools.runtime_tool_policy.is_online_mode', lambda: online)
+    name = 'query_platform_manual'
+    if online:
+        name = 'bindcraft_design'
+    else:
+        close('tool:' + name)
+    jobs = ToolJobs(JobQueue(tmp_path / 'queue'))
+    result = await operation(jobs.submit, name, {}, owner='fixture')
+    assert result['error']['code'] == 403
+    assert ('online' if online else 'administrator') in result['error']['message'].lower()
+    assert jobs.list('fixture') == []
+
+
 def close(key,spec=None):
     store=CapabilityStore();revision=store.rows().get(key,{}).get('revision',0)
     store.set(key,False,revision,spec or {},'test@example.org')
