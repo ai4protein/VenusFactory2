@@ -15,7 +15,7 @@ from mcp_tools.models.factory.prediction import fintuned_operations as operation
 from mcp_tools.models.factory.prediction.output_scale import output_scale
 from mcp_tools.models.factory.runners import finetuned
 from mcp_tools.tools.capability_policy import CapabilityDisabled, CapabilityStore, selector
-from mcp_tools.tools.predict.tools_agent import predict_protein_function_tool
+from mcp_tools.scheduler.catalog import native_tools
 from mcp_tools.tools.runtime_tool_policy import is_tool_allowed
 
 
@@ -38,7 +38,7 @@ def private_roots(tmp_path, monkeypatch):
 
 
 def catalog(harness="kimi-code"):
-    tool = predict_protein_function_tool
+    tool = native_tools()["predict_protein_function"]
     name = web_tool_name(tool.name, harness)
     return ToolDisclosure({name: tool}, schema=mcp_input_schema,
                           allowed=lambda value: is_tool_allowed(value.name)), name
