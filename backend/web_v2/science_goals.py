@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -379,8 +380,25 @@ def research_live(folder, state):
             try: result[key] = json.loads(path.read_text())
             except ValueError: pass
     workspace = folder / "workspace"
-    if workspace.is_dir():
-        result["files"] = [{"path": str(p.relative_to(workspace)), "bytes": p.stat().st_size} for p in sorted(workspace.rglob("*")) if p.is_file() and not p.is_symlink() and not any(part.startswith(".") for part in p.relative_to(workspace).parts)][:200]
+    if workspace.is_dir() and not workspace.is_symlink():
+        files = []
+        for path in sorted(workspace.rglob("*")):
+            relative = path.relative_to(workspace)
+            if any(part.startswith(".") for part in relative.parts):
+                continue
+            try:
+                info = path.lstat()
+            except FileNotFoundError:
+                continue
+            if stat.S_ISREG(info.st_mode):
+                files.append({
+                    "path": relative.as_posix(),
+                    "bytes": info.st_size,
+                    "version": f"{info.st_mtime_ns:x}-{info.st_ctime_ns:x}-{info.st_size:x}",
+                })
+                if len(files) == 200:
+                    break
+        result["files"] = files
     from agent.harness.session_boundary import public_value
     return public_value(result, workspace)
 

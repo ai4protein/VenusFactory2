@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ScienceGoal } from "../lib/scienceGoals";
 import { getChatSessionAuthHeaders } from "../lib/api";
+import { projectFileListing } from "../lib/researchUi";
 import { renderMarkdown } from "../lib/markdown";
 import { openResearchFile } from "./SessionFilesPanel";
 import { ResearchProgress } from "./ResearchProgress";
@@ -11,10 +12,10 @@ import "./ResearchWorkbench.css";
 
 type Tree = { files: string[]; folders: Record<string, Tree> };
 function treeOf(paths: string[]) {
-  const root: Tree = { files: [], folders: {} };
+  const root: Tree = { files: [], folders: Object.create(null) };
   for (const path of paths) {
     const parts = path.split("/").filter((part,i,all) => !(all[0] === 'inputs' && i === 1 && /^[a-f0-9-]{24,36}$/i.test(part))); let node = root;
-    for (const part of parts.slice(0,-1)) node = node.folders[part] ||= { files: [], folders: {} };
+    for (const part of parts.slice(0,-1)) node = node.folders[part] ||= { files: [], folders: Object.create(null) };
     node.files.push(path);
   }
   return root;
@@ -36,7 +37,11 @@ export function ResearchWorkbench({ goal: g, sessionId, lang }: { goal: ScienceG
   const chosen = selected && files.includes(selected) ? selected : readme || files[0] || "";
   const textFile = /\.(md|txt|csv|tsv|json|py|yaml|yml|toml|log|r|fasta|fa)$/i.test(chosen);
   const fileKey = `${sessionId}/${g.id}/${chosen}`;
-  const revision = live?.files?.find(f => f.path === chosen)?.bytes;
+  const liveFile = live?.files?.find(f => f.path === chosen);
+  const revision = liveFile?.version ?? liveFile?.bytes;
+  const listing = projectFileListing(g.project, files.length);
+  const searchLabel = listing.partial ? say("Search previewed files", "搜索预览文件") : say("Find a file", "查找文件");
+  const matchingFiles = files.filter(path => path.toLowerCase().includes(search.toLowerCase()));
   useEffect(() => {
     if (!chosen || !textFile || tab === 'logs') return;
     const abort = new AbortController();
@@ -68,12 +73,19 @@ export function ResearchWorkbench({ goal: g, sessionId, lang }: { goal: ScienceG
       })}
     </nav>
     <div className="research-tabs" role="tablist" aria-label={say('Research workspace','研究工作区')}>
-      {[["plan",say("Plan & results","计划与结果")],["project",say("Project","项目文件")],["logs",say("Activity","过程记录")]].map(([id,title]) => <button type="button" role="tab" aria-selected={tab===id} key={id} onClick={() => { setTab(id); if (id === 'logs') setStage('all'); }}>{title}{id==='project' && files.length ? ` · ${files.length}` : ''}</button>)}
+      {[["plan",say("Plan & results","计划与结果")],["project",say("Project","项目文件")],["logs",say("Activity","过程记录")]].map(([id,title]) => <button type="button" role="tab" aria-selected={tab===id} key={id} onClick={() => { setTab(id); if (id === 'logs') setStage('all'); }}>{title}{id === 'project' && listing.total !== '0' ? ` · ${listing.partial ? files.length + ' / ' : ''}${listing.total}` : ''}</button>)}
       <span>{say('Iteration','第')} {live?.phase?.episode || (g.cycles?.length || 0) + (running ? 1 : 0)}{zh ? ' 轮' : ''}</span>
     </div>
     {tab === 'plan' && <div className="research-plan-view"><ResearchProgress goal={g} lang={lang}/><ResearchEvolution goal={g} lang={lang}/>{readme && <button className="research-open-readme" type="button" onClick={() => { setSelected(readme); setTab('project'); }}>README.md ↗</button>}</div>}
     {tab === 'project' && <div className="research-project-browser">
-      <aside aria-label={say('Project directory','项目目录')}><input aria-label={say('Find a file','查找文件')} placeholder={say('Find a file…','查找文件…')} value={search} onChange={e => setSearch(e.target.value)}/><FileTree node={treeOf(files.filter(p => p.toLowerCase().includes(search.toLowerCase())))} selected={chosen} choose={setSelected}/>{!files.length && <p>{say('Files appear as research progresses.','研究产出的文件将在这里显示。')}</p>}</aside>
+      <aside aria-label={say('Project directory','项目目录')}>
+        <input aria-label={searchLabel} placeholder={searchLabel + '…'} value={search} onChange={e => setSearch(e.target.value)}/>
+        <FileTree node={treeOf(matchingFiles)} selected={chosen} choose={setSelected}/>
+        {search && !matchingFiles.length && <p role="status">{listing.partial
+          ? say('No matches in the preview.', '预览文件中无匹配结果。')
+          : say('No matching files.', '没有匹配的文件。')}</p>}
+        {!search && !files.length && <p>{say('Files appear as research progresses.','研究产出的文件将在这里显示。')}</p>}
+      </aside>
       <div className="research-file-preview"><header><strong title={chosen}>{chosen || say('Project','研究项目')}</strong>{chosen && <button type="button" onClick={() => openResearchFile(g.id, chosen)}>{say('Open','打开')} ↗</button>}</header>
         {!chosen ? <p>{say('Your README, code, models and report will appear here.','README、代码、模型和报告将在这里显示。')}</p> : !textFile ? <button type="button" onClick={() => openResearchFile(g.id,chosen)}>{say('Preview file','预览文件')}</button> : preview.key !== fileKey ? <p role="status">{say('Loading…','加载中…')}</p> : preview.error ? <p>{preview.error}</p> : /\.md$/i.test(chosen) ? <div className="markdown-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(preview.text) }}/>: <pre>{preview.text}</pre>}
       </div>

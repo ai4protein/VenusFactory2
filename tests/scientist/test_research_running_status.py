@@ -1,4 +1,5 @@
 import json
+import os
 from backend.web_v2.chat_history import include_research_content
 from backend.web_v2.science_goals import research_live
 
@@ -22,3 +23,21 @@ def test_live_phase_and_checkpoint_are_visible_without_accepting_plan_steps(tmp_
     result=research_live(tmp_path,state)
     assert result["phase"]["role"] == "SC" and result["checkpoint"]["completed_steps"] == ["s1"]
     assert state["progress"]["plan"]["steps"][0]["status"] == "pending"
+
+def test_live_preview_version_changes_on_same_size_write(tmp_path):
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+    report = workspace / "report.md"
+    state = {"cycles": [], "inflight": {"index": 0}}
+
+    report.write_text("old")
+    os.utime(report, ns=(1000000000, 1000000000))
+    first, = research_live(tmp_path, state)["files"]
+    assert research_live(tmp_path, state)["files"] == [first]
+
+    report.write_text("new")
+    os.utime(report, ns=(2000000000, 2000000000))
+    second, = research_live(tmp_path, state)["files"]
+    assert first["path"] == second["path"] == "report.md"
+    assert first["bytes"] == second["bytes"] == 3
+    assert first["version"] != second["version"]

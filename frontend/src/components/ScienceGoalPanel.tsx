@@ -20,7 +20,7 @@ import { ChatNotice, useDismissibleError } from "./ChatNotice";
 import { executionModelItems } from "./ExecutionModelOptions";
 import { ComposerSelect } from "./ComposerSelect";
 import { useDismissibleDetails } from "../lib/useDismissibleDetails";
-import { preferredModel, restoreScientistExecution } from "../lib/researchUi";
+import { preferredModel, projectFileListing, restoreScientistExecution } from "../lib/researchUi";
 import "./ScienceGoalPanel.css";
 import { ResearchInputs } from "./ResearchInputs";
 import { ResearchRevision } from "./ResearchRevision";
@@ -198,7 +198,7 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
       {g.objective.length > 120 && <details className="research-original-goal"><summary>{say("Original goal", "原始目标")}</summary><p>{g.objective}</p></details>}
       <ResearchWorkbench goal={g} sessionId={sessionId} lang={lang}/>
       {g.project && <section className="research-project" aria-label={say("Research project", "研究项目")}>
-        <div><strong>{say("Research project", "研究项目")}</strong><span>{g.project.file_count} {say("files", "个文件")} · {label(g.status)}</span></div>
+        <div><strong>{say("Research project", "研究项目")}</strong><span>{projectFileListing(g.project, g.project.files?.length ?? 0).total} {say("files", "个文件")} · {label(g.status)}</span></div>
         <div className="research-project-actions">
           <button type="button" disabled={!!downloading || g.worker_alive} onClick={() => void downloadProject(g.id, "zip")}>{say("Download project (.zip)", "下载项目 (.zip)")}</button>
           <button type="button" disabled={!!downloading} onClick={() => void downloadProject(g.id, "report")}>{say("Research report", "研究报告")}</button>

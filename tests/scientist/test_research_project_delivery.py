@@ -6,7 +6,8 @@ import zipfile
 from pathlib import Path
 import pytest
 
-from backend.web_v2.research_delivery import export_project, report
+from backend.web_v2 import research_delivery
+from backend.web_v2.research_delivery import export_project, project_summary, report
 from backend.web_v2.science_goals import ScienceGoalService, ROOT
 
 
@@ -15,6 +16,33 @@ def state():
             'progress': {'plan': {'steps': [{'title': 'Collect measurements', 'acceptance': 'Measured labels', 'status': 'pending'}]},
                          'questions': ['Please supply measured solubility data.']},
             'cycles': [{'index': 0, 'status': 'completed', 'summary': 'No measured labels found.'}]}
+
+
+@pytest.mark.parametrize("file_count", [200, 201])
+def test_project_summary_marks_an_incomplete_file_preview(tmp_path, file_count):
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+    for i in range(file_count):
+        (workspace / f"{i:03d}.txt").touch()
+    summary = project_summary(tmp_path, state())
+    assert len(summary["files"]) == 200
+    assert summary["truncated"] is (file_count == 201)
+    assert summary["file_count"] == file_count
+    assert summary["file_count_is_exact"] is True
+
+
+@pytest.mark.parametrize("file_count, counted, exact", [(3, 3, True), (4, 4, False), (5, 4, False)])
+def test_project_summary_bounds_the_count_independently_of_the_preview(tmp_path, monkeypatch, file_count, counted, exact):
+    monkeypatch.setattr(research_delivery, "PROJECT_FILE_COUNT_LIMIT", 3)
+    monkeypatch.setattr(research_delivery, "PROJECT_PREVIEW_LIMIT", 2)
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+    for i in range(file_count):
+        (workspace / f"{i}.txt").touch()
+    summary = project_summary(tmp_path, state())
+    assert summary["file_count"] == counted
+    assert summary["file_count_is_exact"] is exact
+    assert summary["truncated"] and len(summary["files"]) == 2
 
 
 def test_project_exports_tree_evidence_and_checksums_without_control_files(tmp_path):

@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isFreeResearchModel, sessionMatches, availabilityReason } from '../src/lib/researchUi.ts';
+import { isFreeResearchModel, sessionMatches, availabilityReason, projectFileListing } from '../src/lib/researchUi.ts';
+
+test('project file navigation distinguishes complete, previewed and bounded counts', () => {
+  assert.deepEqual(projectFileListing({ file_count: 200, truncated: false, file_count_is_exact: true }, 200), { total: '200', partial: false });
+  assert.deepEqual(projectFileListing({ file_count: 201, truncated: true, file_count_is_exact: true }, 200), { total: '201', partial: true });
+  assert.deepEqual(projectFileListing({ file_count: 10001, truncated: true, file_count_is_exact: false }, 200), { total: '10001+', partial: true });
+  assert.deepEqual(projectFileListing({ file_count: 201, truncated: false }, 200), { total: '201', partial: true });
+  assert.deepEqual(projectFileListing({ file_count: 10001, truncated: true }, 200), { total: '10001+', partial: true });
+});
 
 test('use backend free-route admission without guessing from provider or model name', () => {
   assert.ok(isFreeResearchModel({ provider:'custom', model:'configured-model', free:true }));

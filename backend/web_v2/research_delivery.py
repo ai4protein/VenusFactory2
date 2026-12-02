@@ -15,7 +15,11 @@ from utils.scoped_files import open_file
 EXCLUDED = {'.git', '.env', '__pycache__', 'node_modules', '.venv', 'venv', 'logs', 'tmp', 'cache'}
 
 
-def project_files(workspace, *, limit=10000):
+PROJECT_FILE_COUNT_LIMIT = 10000
+PROJECT_PREVIEW_LIMIT = 200
+
+
+def project_files(workspace, *, limit=PROJECT_FILE_COUNT_LIMIT):
     workspace = Path(workspace)
     if not workspace.is_dir() or workspace.is_symlink():
         return []
@@ -37,11 +41,12 @@ def project_files(workspace, *, limit=10000):
 
 
 def project_summary(folder, state):
-    names = project_files(Path(folder) / 'workspace', limit=10001)
+    names = project_files(Path(folder) / 'workspace', limit=PROJECT_FILE_COUNT_LIMIT + 1)
     return {'file_count': len(names), 'available': True, 'status': state['status'],
             'selected_deliveries': selected_deliveries(state.get('progress', {}).get('deliveries', [])),
             'research_completed': bool(state.get('progress', {}).get('research_completed')),
-            'files': names[:200], 'truncated': len(names) > 10000}
+            'files': names[:PROJECT_PREVIEW_LIMIT], 'truncated': len(names) > PROJECT_PREVIEW_LIMIT,
+            'file_count_is_exact': len(names) <= PROJECT_FILE_COUNT_LIMIT}
 
 
 def report(state):
@@ -154,8 +159,8 @@ def export_project(folder, state, *, include_working_files=False):
                                     dest.write(chunk); checksum.update(chunk)
                             checksums[name] = checksum.hexdigest()
             if include_working_files or not deliveries:
-                names = project_files(workspace, limit=10001)
-                if len(names) > 10000:
+                names = project_files(workspace, limit=PROJECT_FILE_COUNT_LIMIT + 1)
+                if len(names) > PROJECT_FILE_COUNT_LIMIT:
                     raise ValueError('Too many files for one project export')
                 for name in names:
                     if name.startswith('deliveries/'):

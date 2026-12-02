@@ -1,4 +1,16 @@
-import type { ExecutionCatalog, ExecutionSelection } from "./scienceGoals";
+import type { ExecutionCatalog, ExecutionSelection, ScienceGoal } from "./scienceGoals";
+
+export function projectFileListing(project: ScienceGoal["project"], visible: number) {
+  if (!project) return { total: String(visible), partial: false };
+  // Older summaries marked truncation only when the counting scan hit its cap.
+  const exact = project.file_count_is_exact ?? !project.truncated;
+  const count = Math.max(visible, project.file_count);
+  const lowerBound = !exact || visible > project.file_count;
+  return {
+    total: `${count}${lowerBound ? "+" : ""}`,
+    partial: Boolean(project.truncated) || lowerBound || visible < count,
+  };
+}
 
 /** Display and admission helpers for this workspace's free-model policy. */
 export function isFreeResearchModel(model: { free?: boolean; provider?: string; model?: string; id?: string }): boolean {
