@@ -235,7 +235,7 @@ jobs:
           tests/harness/test_research_feedback.py tests/harness/test_research_methods.py
           tests/harness/test_training_attempt_resolution.py
           tests/rsi/test_library_experience_campaign.py tests/rsi/test_model_coverage.py
-          tests/rsi/test_scientist_model_campaign.py
+          tests/rsi/test_scientist_model_campaign.py tests/rsi/test_screened_research_batch.py
           tests/harness/test_training_stagnation.py
       - name: Report registry test failures
         if: failure()

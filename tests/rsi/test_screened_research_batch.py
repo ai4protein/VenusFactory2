@@ -2,6 +2,7 @@
 
 import json
 from copy import deepcopy
+from dataclasses import asdict
 from pathlib import Path
 
 import pytest
@@ -20,7 +21,7 @@ from agent.rsi.engine.storage import atomic_json
 
 
 @pytest.fixture
-def fixture(tmp_path, request):
+def fixture(tmp_path, request, free_scientist_model):
     selection, target, _, _, parts = request.getfixturevalue("context_fixture")
     target = deepcopy(target)
     group_ref = next(x for x in target["references"] if Path(x["path"]).name == "groups.json")
@@ -71,7 +72,7 @@ def fixture(tmp_path, request):
     profile = Profile(
         "science_expert",
         "expert-kimi-code",
-        ModelBinding("dmx", "unisound-u2-flash", "https://www.dmxapi.cn/v1", credential_env="DMXAPI_API_KEY"),
+        free_scientist_model,
         Budget(wall_seconds=10, request_seconds=5, model_calls=3, tool_calls=2),
     )
     declaration = {
@@ -161,7 +162,9 @@ def test_invalid_requests_fail_before_output(fixture, tmp_path, change):
     elif change == "unknown":
         request["extra"] = True
     elif change == "paid":
-        request["profile"]["model"]["model"] = "glm-5.2"
+        request["profile"]["model"] = asdict(
+            ModelBinding("dmx", "glm-5.2", "https://www.dmxapi.cn/v1", credential_env="DMXAPI_API_KEY")
+        )
     elif change == "memory":
         request["training_attempt_memory"] = "unsupported"
     else:
