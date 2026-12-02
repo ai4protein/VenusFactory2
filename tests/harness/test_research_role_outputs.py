@@ -152,7 +152,7 @@ def test_private_response_creates_missing_control_tree_without_following_ancesto
     assert stat.S_IMODE(control.parent.stat().st_mode) == 0o700
     outside = tmp_path / "outside"
     outside.mkdir()
-    link = tmp_path / "linked-parent"
+    link = tmp_path / ".local"
     link.symlink_to(outside, target_is_directory=True)
     with pytest.raises((ValueError, OSError)):
         outputs.record_response(link / "missing-episode", "SC", 0, "Must not escape")

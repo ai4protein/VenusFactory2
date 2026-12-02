@@ -68,13 +68,14 @@ async def test_structured_records_original_and_lossless_adjustment_without_secon
     runner.consult = consult
     runner.activity = lambda *args: None
     profile = SimpleNamespace(model=SimpleNamespace(protocol="chat_completions"), budget=SimpleNamespace(model_calls=16))
-    result = await runner.structured("CB", {}, profile, SimpleNamespace(calls=1), tmp_path, json.loads)
+    control = tmp_path / ".local" / "state" / "episode"
+    result = await runner.structured("CB", {}, profile, SimpleNamespace(calls=1), control, json.loads)
     assert len(calls) == 1
     assert result["needs_input"] == ["Confirm assay units"]
     assert result["steps"][0]["acceptance"] == "Measure held-out error"
-    original_files = list((tmp_path / "role_outputs").glob("*.txt"))
+    original_files = list((control / "role_outputs").glob("*.txt"))
     assert len(original_files) == 1 and original_files[0].read_text() == raw
-    records = list((tmp_path / "role_normalizations").glob("*.json"))
+    records = list((control / "role_normalizations").glob("*.json"))
     assert len(records) == 1
     record = json.loads(records[0].read_text())
     assert record["original_response"]["response_sha256"] == hashlib.sha256(raw.encode()).hexdigest()

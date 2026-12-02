@@ -3,11 +3,9 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import uuid
-from pathlib import Path
 
-from utils.scoped_files import write_bytes
+from utils.scoped_files import write_control_bytes
 
 
 def remove_empty_step_inputs(raw, protocol):
@@ -55,6 +53,5 @@ def record_adjustment(folder, original_receipt, adjustment):
              "removed_empty_fields": adjustment["removed_empty_fields"],
              "canonical_text": text, "canonical_sha256": hashlib.sha256(text.encode()).hexdigest(),
              "scientific_fields_changed": False}
-    control = Path(os.path.abspath(folder))
-    relative = control.relative_to(control.anchor).as_posix() + "/role_normalizations/" + uuid.uuid4().hex + ".json"
-    write_bytes(control.anchor, relative, (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode())
+    relative = "role_normalizations/" + uuid.uuid4().hex + ".json"
+    write_control_bytes(folder, relative, (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode())

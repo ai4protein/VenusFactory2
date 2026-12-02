@@ -21,8 +21,14 @@ def parts(relative):
 
 
 @contextmanager
-def parent_fd(root, relative, *, create=False):
+def parent_fd(root, relative, *, create=False, walk_root=False):
     names = parts(relative)
+    if walk_root:
+        # Trusted control directories can live under .local. Open each component
+        # from the filesystem anchor without resolving symlinks.
+        control = Path(os.path.abspath(root))
+        root = control.anchor
+        names = (*control.parts[1:], *names)
     if not hasattr(os, 'O_NOFOLLOW') or os.open not in os.supports_dir_fd:
         raise RuntimeError('Secure session file access is unavailable on this host')
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
@@ -70,8 +76,8 @@ def open_absolute(path, *, max_bytes=None):
 
 
 @contextmanager
-def atomic_writer(root, relative, *, expected_sha256=None, max_bytes=100*1024**2):
-    with parent_fd(root, relative, create=expected_sha256 is None) as (directory, name):
+def atomic_writer(root, relative, *, expected_sha256=None, max_bytes=100*1024**2, walk_root=False):
+    with parent_fd(root, relative, create=expected_sha256 is None, walk_root=walk_root) as (directory, name):
         # Serialize cooperating writers across API/worker processes. The lock
         # stays on the directory descriptor and is released when it closes.
         import fcntl
@@ -102,6 +108,12 @@ def atomic_writer(root, relative, *, expected_sha256=None, max_bytes=100*1024**2
 
 def write_bytes(root, relative, data):
     with atomic_writer(root, relative) as stream:
+        stream.write(data)
+
+
+def write_control_bytes(root, relative, data):
+    """Write private episode evidence beneath a host-selected directory."""
+    with atomic_writer(root, relative, walk_root=True) as stream:
         stream.write(data)
 
 

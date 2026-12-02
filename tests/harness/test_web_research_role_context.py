@@ -103,10 +103,11 @@ async def test_actual_consult_entry_projects_before_override_and_appends_private
         seen.append((role, context))
         return "response"
     runner = AutonomousResearch(SimpleNamespace(), "unused", {}, consult=consult)
+    control = tmp_path / ".local" / "state" / "episode"
     original = task()
     for role in ["PI", "CB", "SC"]:
-        assert await runner.consult(role, original, None, None, tmp_path) == "response"
-    assert len(list((tmp_path / "role_contexts").glob("*.json"))) == 3
+        assert await runner.consult(role, original, None, None, control) == "response"
+    assert len(list((control / "role_contexts").glob("*.json"))) == 3
     assert all(value["role_context"]["role"] == role for role, value in seen)
     assert "handoffs" not in seen[-1][1]
     assert original["PI"] == "PI_FULL_TRANSCRIPT"

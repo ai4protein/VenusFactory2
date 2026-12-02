@@ -8,12 +8,10 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 import time
 import uuid
-from pathlib import Path
 
-from utils.scoped_files import write_bytes
+from utils.scoped_files import write_control_bytes
 
 ROLES = frozenset({"PI", "CB", "SC", "REVIEW"})
 MAX_SAVED_CHARACTERS = 256000
@@ -49,14 +47,9 @@ def record_response(folder, role, attempt, text):
         "limits": {"characters": MAX_SAVED_CHARACTERS, "bytes": MAX_SAVED_BYTES},
         "scope": "private_episode_control",
     }
-    # Anchor at the filesystem root so missing control directories are created
-    # with mode 0700 and every ancestor is opened without following symlinks.
-    # abspath is lexical: resolve() would silently accept linked ancestors.
-    control = Path(os.path.abspath(folder))
-    prefix = control.relative_to(control.anchor).as_posix()
-    write_bytes(control.anchor, prefix + "/" + relative, saved)
-    write_bytes(control.anchor, prefix + "/role_outputs/" + identity + ".json",
-                (json.dumps(metadata, ensure_ascii=False, indent=2) + "\n").encode())
+    write_control_bytes(folder, relative, saved)
+    write_control_bytes(folder, "role_outputs/" + identity + ".json",
+                        (json.dumps(metadata, ensure_ascii=False, indent=2) + "\n").encode())
     return metadata
 
 

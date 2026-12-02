@@ -3,8 +3,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
-from pathlib import Path
 import uuid
 
 from .role_context import POLICY, build_role_context
@@ -148,14 +146,12 @@ def project_role_context(role, context):
 
 def record_context(folder, role, original, projected):
     """Append a private role-input snapshot without changing earlier output/audit files."""
-    from utils.scoped_files import write_bytes
-    control = Path(os.path.abspath(folder))
-    prefix = control.relative_to(control.anchor).as_posix()
+    from utils.scoped_files import write_control_bytes
     source = json.dumps(original, ensure_ascii=False, allow_nan=False, sort_keys=True).encode()
     record = {"policy": POLICY, "role": role, "source_sha256": hashlib.sha256(source).hexdigest(),
               "context": projected, "scope": "private_episode_control",
               "boundary": "Original role outputs and host evidence remain in their existing audit files."}
     relative = "role_contexts/" + role.lower() + "-" + uuid.uuid4().hex + ".json"
-    write_bytes(control.anchor, prefix + "/" + relative,
-                (json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode())
+    write_control_bytes(folder, relative,
+                        (json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode())
     return relative
