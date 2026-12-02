@@ -134,13 +134,28 @@ proteinmpnn。`predict-all` 指各类任务头/adapter，不等于所有底座�
 Harness 独立放在 `runtime/local/harnesses/<名称>/`，平台自动发现安装回执。
 DeepSeek 使用官方 `deepseek-harness-sdk`，不是 PyPI 上另一个同名 `deepseek-harness` 包；
 Codex/Claude 使用官方 npm 包的原生执行文件，Kimi 使用官方 release。
-版本固定在 `scripts/bootstrap/harnesses.py`。显式 `VENUS_KIMI_BIN`、`VENUS_CODEX_BIN`、
+版本固定在 `configs/harness/versions.json`。显式 `VENUS_KIMI_BIN`、`VENUS_CODEX_BIN`、
 `VENUS_CLAUDE_BIN`、`VENUS_DSH_BIN`、`VENUS_DSH_SITE` 配置优先。
 安装只检查 CLI/SDK，不调用 LLM、不配置密钥，也不会改变免费模型路由和管理员禁用策略。
 
-Kimi 适配层支持已验证的 0.19.2 和 2.5.2 协议，可用 `VENUS_KIMI_BIN` 指定管理员安装的
-执行文件；未支持的版本会明确拒绝运行。2.5.2 在会话沙箱内启动带鉴权的 Web 服务。
-安装其他版本不会替换已经运行的服务。
+### 更新 Harness
+
+默认分支每天北京时间 10:23 检查官方发行渠道，每种 Harness 单独创建升级草稿 PR 并运行原生测试。仓库需允许 GitHub Actions 创建 PR。也可以在平台 Python 环境中从仓库根目录手动操作。下面以 Codex 为例，使用时请选取实际候选版本和后台已启用的 OpenRouter 免费模型。
+
+```sh
+python scripts/harness/check_releases.py --harness codex
+python scripts/harness/manage_runtime.py status codex
+python scripts/harness/manage_runtime.py stage codex 0.173.0
+python scripts/harness/verify_candidate.py codex 0.173.0 \
+  --live-model or-nvidia-nemotron-3-5-lightning-free --output runtime/local/acceptance/codex-0.173.0
+python scripts/harness/manage_runtime.py activate codex 0.173.0 \
+  --report runtime/local/acceptance/codex-0.173.0/report.json
+python scripts/harness/manage_runtime.py rollback codex
+```
+
+`stage` 将指定版本装到独立目录。验收先用真实客户端连接隔离环境中的模拟模型。省略 `--live-model` 可以只做这一步。选定免费模型后，第二步通过 Web 的工具调用链测试合成的残基计数题，每组合最多六次免费请求。每次验收使用新的输出目录。供应商返回 429 时，真实线路标记为待复测。激活需要管理员保管的验收报告，报告中的两项测试都须通过，二进制 SHA-256 须与安装文件一致。
+
+新的 Agent 会话和 Scientist 任务绑定生效版本，恢复已有任务会核查原来的执行文件。有任务仍需恢复时请保留它所用的版本目录。服务环境中显式设置的执行文件路径优先于托管版本。使用托管切换前需移除相应覆盖配置。`rollback` 为新任务恢复上一个选择。
 
 ProteinMPNN 下载 vanilla、soluble、CA 三类权重；LigandMPNN 下载设计和侧链 packing 权重；
 AntiBMPNN 使用官方 Zenodo 权重。三个工具执行小规模序列设计，S4PRED 对 76 个残基做实际预测，

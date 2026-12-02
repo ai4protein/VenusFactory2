@@ -33,6 +33,9 @@ jobs:
           tests/models/test_esm3_runtime.py tests/models/test_scientific_contracts.py
           tests/platform/test_deployment_services.py tests/mcp/test_mcp_service_lifecycle.py
           tests/platform/test_runtime_identity.py tests/harness/providers/test_runtime_discovery.py
+          tests/platform/test_harness_versions.py tests/platform/test_harness_candidate_acceptance.py
+          tests/platform/test_kimi_release_download.py
+          tests/harness/providers/test_runtime_binding.py
       - name: Verify isolated virtualenv mount layout
         env:
           PYTHONPATH: src

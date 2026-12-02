@@ -1,0 +1,120 @@
+name: Harness release watch
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/harness-updates.yml
+      - .github/workflows/harness-candidate.yml
+  pull_request:
+    paths:
+      - 'scripts/harness/check_releases.py'
+      - 'scripts/harness/open_update_pr.py'
+      - 'configs/harness/versions.json'
+      - 'tests/platform/test_harness_release_watch.py'
+      - '.github/workflows/harness-updates.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: harness-release-watch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test-watcher:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'packaging==25.0' 'pytest>=8,<10'
+      - run: python -m pytest -q --confcutdir=tests/platform tests/platform/test_harness_release_watch.py
+
+  discover:
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      candidates: ${{ steps.report.outputs.candidates }}
+      failed: ${{ steps.report.outputs.failed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'packaging==25.0'
+      - name: Check official channels
+        id: report
+        run: |
+          set -euo pipefail
+          report="$RUNNER_TEMP/releases.json"
+          result=0
+          python scripts/harness/check_releases.py --output "$report" || result=$?
+          jq -c '[.[] | select(.status == "update") | {harness, version:.candidate, pinned}]' "$report" > "$RUNNER_TEMP/candidates.json"
+          echo "candidates=$(cat "$RUNNER_TEMP/candidates.json")" >> "$GITHUB_OUTPUT"
+          echo "failed=$result" >> "$GITHUB_OUTPUT"
+          jq -r '.[] | "- \(.harness): \(.pinned) → \(.candidate // "—") (\(.status))"' "$report" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: harness-release-inventory
+          path: ${{ runner.temp }}/releases.json
+          retention-days: 30
+
+  upstream-health:
+    needs: discover
+    if: needs.discover.outputs.failed != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "::error::Failed to read a release source. See the inventory artifact." && exit 1
+
+  validate:
+    needs: discover
+    if: needs.discover.outputs.candidates != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.discover.outputs.candidates) }}
+    uses: ./.github/workflows/harness-candidate.yml
+    with:
+      harness: ${{ matrix.harness }}
+      version: ${{ matrix.version }}
+
+  propose:
+    needs: discover
+    if: github.event_name != 'push' && needs.discover.outputs.candidates != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.discover.outputs.candidates) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'packaging==25.0'
+      - name: Open a draft only for a new candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          HARNESS: ${{ matrix.harness }}
+          VERSION: ${{ matrix.version }}
+          PINNED: ${{ matrix.pinned }}
+        run: |
+          gh auth setup-git
+          python scripts/harness/open_update_pr.py "$HARNESS" "$VERSION" "$PINNED"

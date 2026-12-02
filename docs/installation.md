@@ -167,7 +167,7 @@ by these public-model downloads.
 
 ## Runtime scope
 
-Harness clients are optional and pinned in `scripts/bootstrap/harnesses.py`.
+Harness clients are optional and pinned in `configs/harness/versions.json`.
 DeepSeek uses the official `deepseek-harness-sdk` (not the unrelated PyPI package
 named `deepseek-harness`); Codex/Claude use their official npm packages with native
 executables; Kimi uses its official release archive. Each gets its own
@@ -177,10 +177,26 @@ receipts automatically. `VENUS_KIMI_BIN`, `VENUS_CODEX_BIN`, `VENUS_CLAUDE_BIN`,
 An install/version check does not make an LLM request, configure credentials or
 override the administrator's permitted model routes.
 
-The Kimi adapter supports the verified 0.19.2 and 2.5.2 protocols. Select an
-administrator-installed binary with `VENUS_KIMI_BIN`; unsupported versions fail
-explicitly. Version 2.5.2 uses the authenticated Web server inside the same session
-sandbox. Installing another binary does not replace an already running service.
+### Updating a Harness
+
+The default branch checks official releases daily at 02:23 UTC. Each Harness gets its own draft update PR and native test run. The repository must allow GitHub Actions to create pull requests for draft creation to succeed. Local checks also work independently of GitHub Actions.
+
+Run these commands from the checkout with the platform Python environment active. Replace the example version and model ID with the candidate and an enabled free OpenRouter model.
+
+```sh
+python scripts/harness/check_releases.py --harness codex
+python scripts/harness/manage_runtime.py status codex
+python scripts/harness/manage_runtime.py stage codex 0.173.0
+python scripts/harness/verify_candidate.py codex 0.173.0 \
+  --live-model or-nvidia-nemotron-3-5-lightning-free --output runtime/local/acceptance/codex-0.173.0
+python scripts/harness/manage_runtime.py activate codex 0.173.0 \
+  --report runtime/local/acceptance/codex-0.173.0/report.json
+python scripts/harness/manage_runtime.py rollback codex
+```
+
+Staging downloads an exact version into a separate directory. Verification runs the real client with an isolated loopback provider. Omitting `--live-model` performs just that offline check. With a model selected, a second check uses the Web tool path and sends a synthetic residue-count task, with at most six free requests. Use a fresh output directory for each attempt. A provider rate limit leaves live verification pending. Activation requires both checks to pass for the installed binary's SHA-256. Treat reports as administrator-owned files.
+
+New Agent conversations and Scientist tasks bind to the selected executable. Resuming a bound task verifies its original runtime, so retain version directories for as long as those tasks need to resume. An explicit executable override in the service environment takes precedence over the managed selection. To use managed activation, remove that override from the service configuration. `rollback` restores the previous selection for new work.
 
 Official installation references: [Codex CLI](https://developers.openai.com/codex/cli/),
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness),
