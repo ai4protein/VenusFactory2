@@ -149,6 +149,9 @@ def run_record(record_path):
         if not free_model(profile.model):
             raise ValueError("PBS research requires an enabled free model route")
         runtimes = default_runtimes(Path(record["execution"]["runtime_root"]))
+        if pin := record.get("harness_runtime"):
+            from .runtime_binding import bind_runtime
+            runtimes.update(bind_runtime(profile.harness, runtimes, pin)["paths"])
         from . import builtin_registry
         if not builtin_registry().preflight(profile, runtimes)["ready"]:
             raise ValueError("The selected research harness is unavailable")

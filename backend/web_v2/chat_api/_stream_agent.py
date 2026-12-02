@@ -53,7 +53,9 @@ async def stop_process(proc):
 
 
 async def _stream_agent(state, text, attachment_paths, *, retry=False, interaction_response=None):
-    binding, credential = admit(state)
+    binding, credential = await asyncio.to_thread(admit, state)
+    if binding.get("runtime"):
+        state["agent_execution"] = binding
     profile = Profile.from_dict(binding["profile"])
     sid, turn_id = state["session_id"], uuid.uuid4().hex
     workspace = Path(state["agent_session_dir"]).resolve()
@@ -161,7 +163,7 @@ async def _stream_agent(state, text, attachment_paths, *, retry=False, interacti
     proc, completed, tools, outcome = None, None, [], "runtime_error"
     (control / "events.jsonl").touch()
     write_json(
-        control / "profile.json", {"profile": profile.public(), "binding_sha256": binding["sha256"], "turn_id": turn_id}
+        control / "profile.json", {"profile": profile.public(), "binding_sha256": binding["sha256"], "runtime": binding.get("runtime"), "turn_id": turn_id}
     )
     started_at = time.monotonic()
     try:
@@ -212,7 +214,7 @@ async def _stream_agent(state, text, attachment_paths, *, retry=False, interacti
                 request = {
                     "session_id": sid,
                     "profile": profile.public(),
-                    "runtimes": runtime_paths(),
+                    "runtimes": {**runtime_paths(), **(binding.get("runtime") or {}).get("paths", {})},
                     "control": str(control),
                     "python_paths": sys.path,
                     "model": profile.model.model,

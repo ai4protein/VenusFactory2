@@ -77,3 +77,22 @@ def durable_chat_driver(monkeypatch, tmp_path):
             return original_response(q, identity, owner, sid, cursor)
         monkeypatch.setattr(chat_runs, 'response', response)
     return install
+
+@pytest.fixture
+def native_harness_paths(tmp_path):
+    """Small executable installations to exercise real path selection and hashing."""
+    import platform
+
+    def make(version):
+        root = tmp_path / version
+        site = root / 'site'
+        arch = {'aarch64': 'arm64', 'x86_64': 'x64'}.get(platform.machine(), platform.machine())
+        bundle = site / 'deepseek_harness_runtime/runtime' / ('deepseek-harness-sdk-runtime-linux-' + arch)
+        bundle.parent.mkdir(parents=True)
+        sdk = site / 'deepseek_harness/__init__.py'
+        sdk.parent.mkdir()
+        sdk.write_text('')
+        bundle.write_text('#!/bin/sh\necho ' + version + '\n')
+        bundle.chmod(0o755)
+        return {**{key: str(bundle) for key in ('dsh_bin','kimi_bin','codex_bin','claude_bin')}, 'dsh_site': str(site)}
+    return make

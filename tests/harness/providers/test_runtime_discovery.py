@@ -18,7 +18,7 @@ def environment(tmp_path, monkeypatch):
         monkeypatch.delenv(variable, raising=False)
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path / "home"))
     monkeypatch.setattr(installation.sys, "executable", str(tmp_path / "python/bin/python"))
-    monkeypatch.setattr(installation.shutil, "which", lambda name: None)
+    monkeypatch.setattr(installation.shutil, "which", lambda name, path=None: None)
     return tmp_path
 
 
@@ -43,7 +43,7 @@ def test_existing_legacy_binary_precedes_path(environment, monkeypatch):
     legacy = environment / "home/.kimi-code/bin/kimi"
     legacy.parent.mkdir(parents=True)
     legacy.touch()
-    monkeypatch.setattr(installation.shutil, "which", lambda name: str(environment / "bin" / name))
+    monkeypatch.setattr(installation.shutil, "which", lambda name, path=None: str(environment / "bin" / name))
     paths = installation.default_runtimes(root)
     assert paths["kimi_bin"] == str(legacy)
     assert paths["codex_bin"] == str(environment / "bin/codex")
@@ -57,7 +57,7 @@ def test_receipt_and_environment_precedence_is_checkout_scoped(environment, monk
     binary.touch()
     receipt = binary.parent.parent / "installation.json"
     receipt.write_text(json.dumps({"paths": {"codex_bin": str(binary.relative_to(root))}}))
-    monkeypatch.setattr(installation.shutil, "which", lambda name: str(environment / "bin" / name))
+    monkeypatch.setattr(installation.shutil, "which", lambda name, path=None: str(environment / "bin" / name))
     assert installation.default_runtimes(root)["codex_bin"] == str(binary)
     assert installation.default_runtimes(environment / "two")["codex_bin"] == str(environment / "bin/codex")
     monkeypatch.setenv("VENUS_CODEX_BIN", str(environment / "explicit/codex"))
@@ -100,7 +100,7 @@ assert 'scripts.rsi.run_harness_probe' not in sys.modules
 
 
 @pytest.mark.parametrize("action", ["run", "resume"])
-def test_standalone_scientist_uses_shared_discovery_without_web_service(tmp_path, monkeypatch, capsys, action):
+def test_standalone_scientist_uses_shared_discovery_without_web_service(tmp_path, monkeypatch, capsys, action, native_harness_paths):
     from scripts.rsi import run_autonomous_research as runner
 
     profile = json.loads((ROOT / "configs/harness/free_science_goal.json").read_text())
@@ -111,7 +111,7 @@ def test_standalone_scientist_uses_shared_discovery_without_web_service(tmp_path
             observed["folder"] = folder
 
         def read(self):
-            return {"definition": {"profile": profile}}
+            return {"definition": {"profile": profile}, "definition_sha256": "test-definition"}
 
         def resume(self):
             observed["resumed"] = True
@@ -125,6 +125,10 @@ def test_standalone_scientist_uses_shared_discovery_without_web_service(tmp_path
 
     resources = tmp_path / "installation"
     folder = tmp_path / "goal"
+    folder.mkdir()
+    paths = native_harness_paths("1.2.3")
+    for key, value in paths.items():
+        monkeypatch.setenv(installation.ENV_KEYS[key], value)
     monkeypatch.setattr(runner, "ROOT", resources)
     monkeypatch.setattr(runner, "GoalStore", Store)
     monkeypatch.setattr(runner, "AutonomousResearch", Research)
@@ -137,4 +141,5 @@ def test_standalone_scientist_uses_shared_discovery_without_web_service(tmp_path
     assert observed.get("resumed", False) is (action == "resume")
     assert observed["runtimes"] == installation.default_runtimes(resources)
     assert json.loads(capsys.readouterr().out) == {"status": "completed", "cycles": 1}
-    assert not resources.exists()
+    receipts = list((resources / "runtime/local/state/harness-bindings").glob("*.json"))
+    assert len(receipts) == 1 and json.loads(receipts[0].read_text())["version"] == "1.2.3"

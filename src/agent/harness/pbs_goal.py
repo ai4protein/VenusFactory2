@@ -293,6 +293,11 @@ class Controller:
                     raise ValueError("An unresolved PBS assignment already owns this goal")
                 store = GoalStore(goal)
                 state = store.read()
+                from .installation import default_runtimes
+                from .runtime_binding import bind_goal
+                installation = Path(self.settings["runtime_root"])
+                paths = default_runtimes(installation, environ=self.settings["environment"])
+                runtime = bind_goal(installation, goal, state, paths)
                 if resume:
                     if state["status"] not in {"paused", "interrupted", "waiting_for_input"}:
                         raise ValueError("Goal is not resumable")
@@ -311,6 +316,7 @@ class Controller:
                           "nonce": nonce, "goal": str(goal), "definition_sha256": state["definition_sha256"],
                           "record_path": str(attempt / "submission.json"), "control_root": str(self.root),
                           "settings": self.settings, "resources": resource, "profile": profile,
+                          "harness_runtime": runtime,
                           "execution": {key: self.settings[key] for key in ("python", "runtime_root", "credential_toml", "env_file", "environment", "extra_python_paths")},
                           "state": "preparing", "job_id": None, "cancel_requested": False, "created_at": time.time()}
                 _save(record)

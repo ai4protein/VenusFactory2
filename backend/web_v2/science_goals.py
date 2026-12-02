@@ -26,6 +26,7 @@ from agent.harness.catalog import ExecutionCatalog, resolve_credential
 from agent.harness.provider_config import online as provider_online
 from agent.harness.contracts import digest
 from agent.harness.installation import default_runtimes
+from agent.harness.runtime_binding import PIN_ENV, bind_runtime
 from agent.rsi.campaigns.case_plugins import PLUGINS
 from agent.rsi.campaigns.paper_campaign import SUITES, admitted_campaign, campaign_cases
 from agent.rsi.engine.reproduction_goal_contract import CASES, CRITERIA, allocation
@@ -470,7 +471,7 @@ class ScienceGoalService:
             self.root, self.profile(), path=self.catalog_path, legacy_credential=self.credential_path, free_only=provider_online(), include_configured=True
         )
 
-    def admission(self, profile=None, credential_path=None):
+    def admission(self, profile=None, credential_path=None, saved_runtime=None):
         profile = profile or self.profile()
         if profile.mode != "science_expert":
             raise ValueError("Science goals require an expert-team profile")
@@ -483,9 +484,14 @@ class ScienceGoalService:
         from agent.harness.llm_policy import assert_listed
         assert_listed(profile.model.model, profile.model.base_url)
         resolve_credential(profile.model, credential_path)
-        check = builtin_registry().preflight(profile, self.runtime_paths())
+        paths = self.runtime_paths()
+        runtime = bind_runtime(profile.harness, paths, saved_runtime)
+        if runtime:
+            paths.update(runtime["paths"])
+        check = builtin_registry().preflight(profile, paths, include_runtime_digest=False)
         if not check["ready"]:
             raise ValueError("Configured goal execution profile is unsupported")
+        return runtime
 
     def prepared_profile(self, folder):
         return folder.parent / ".execution" / (folder.name + ".json")
@@ -665,6 +671,7 @@ class ScienceGoalService:
                 "model": state["definition"]["profile"]["model"]["model"],
                 "protocol": state["definition"]["profile"]["model"]["protocol"],
                 "profile_sha256": digest(state["definition"]["profile"]),
+                "harness_version": (meta.get("harness_runtime") or {}).get("version"),
             },
             "criteria": [
                 {
@@ -757,6 +764,13 @@ class ScienceGoalService:
                 env[name] = os.environ[name]
         return env
 
+    def resume_admission(self, folder):
+        path = folder.parent / (folder.name + ".json")
+        meta = json.loads(path.read_text())
+        runtime = self.admission(self.frozen_profile(folder), self.frozen_credential_path(folder), meta.get("harness_runtime"))
+        if runtime and not meta.get("harness_runtime"):
+            atomic_json(path, {**meta, "harness_runtime": runtime})
+
     def spawn(self, folder, driver, action):
         online_access.require_local_scientist()
         if self.live(folder):
@@ -770,11 +784,15 @@ class ScienceGoalService:
                 raise GoalConflict("Goal worker is still running") from exc
             from backend.web_v2.job_queue import launch
             meta = json.loads((folder.parent / (folder.name + ".json")).read_text())
+            profile = self.frozen_profile(folder)
+            env = self.environment(profile)
+            if pin := meta.get("harness_runtime"):
+                env[PIN_ENV] = json.dumps(pin, sort_keys=True)
             queue_id, proc = launch(driver.run_command(self, folder, action),owner=meta.get("online_owner") or str(folder.parent.name),
-                kind='scientist',resource='research',cwd=self.root,env=self.environment(self.frozen_profile(folder)),
+                kind='scientist',resource='research',cwd=self.root,env=env,
                 stdout=log,pass_fds=(lease.fileno(),),timeout=int(os.getenv('VENUS_QUEUE_RESEARCH_TIMEOUT','2419200')),
                 session_key='chat:'+meta['session_id'],
-                metadata={'goal_id':folder.name, 'goal_folder':str(folder), 'session_id':meta['session_id'], 'mode':'scientist', 'harness':self.frozen_profile(folder).harness})
+                metadata={'goal_id':folder.name, 'goal_folder':str(folder), 'session_id':meta['session_id'], 'mode':'scientist', 'harness':profile.harness})
             atomic_json(folder/'queue.json',{'id':queue_id})
         self.children[str(folder)] = proc
         identity = process_identity(proc.pid) if not getattr(proc, 'identity', None) else None
@@ -819,7 +837,7 @@ class ScienceGoalService:
             ):
                 raise GoalConflict("This session already has an unfinished goal")
             profile, model = self.execution_catalog().select(spec.get("execution"))
-            self.admission(profile, model.credential_toml)
+            runtime = self.admission(profile, model.credential_toml)
             snapshot = self.prepared_profile(folder)
             snapshot.parent.mkdir(parents=True, exist_ok=True)
             atomic_json(snapshot, profile.public())
@@ -830,14 +848,18 @@ class ScienceGoalService:
                 "status": "preparing",
                 "credential_toml": str(model.credential_toml) if model.credential_toml else None,
                 "profile_sha256": digest(profile.public()),
+                "harness_runtime": runtime,
             }
             atomic_json(meta_path, meta)
             try:
                 with (base / (gid + ".prepare.log")).open("wb") as log:
+                    env = self.environment(profile)
+                    if runtime:
+                        env[PIN_ENV] = json.dumps(runtime, sort_keys=True)
                     subprocess.run(
                         command,
                         cwd=self.root,
-                        env=self.environment(profile),
+                        env=env,
                         stdout=log,
                         stderr=subprocess.STDOUT,
                         check=True,
@@ -876,7 +898,7 @@ class ScienceGoalService:
                     raise GoalConflict("Wait for the current worker to stop before resuming")
                 if state["status"] not in {"paused", "interrupted", "waiting_for_input"}:
                     raise GoalConflict("Only a stopped unfinished goal can resume")
-                self.admission(self.frozen_profile(folder), self.frozen_credential_path(folder))
+                self.resume_admission(folder)
                 self.spawn(folder, self.drivers[meta["spec"]["driver"]], "resume")
             elif action == "publish":
                 raise GoalConflict("Request platform publication by email; only the platform operator can publish reviewed models")
@@ -906,7 +928,7 @@ class ScienceGoalService:
             inputs = stage_inputs(folder.parent, folder / "workspace", attachments or [],data_store=store_for_goal(folder))
             queue_revision(GoalStore(folder), text, plan, inputs, interaction)
             if not self.live(folder) and state["status"] in {"waiting_for_input", "paused", "interrupted"}:
-                self.admission(self.frozen_profile(folder), self.frozen_credential_path(folder))
+                self.resume_admission(folder)
                 self.spawn(folder, self.drivers[meta["spec"]["driver"]], "resume")
             return self.public(session_id, goal_id)
 

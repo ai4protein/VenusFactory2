@@ -128,7 +128,7 @@ def test_local_execution_guard_and_explicit_resume_order(cli, monkeypatch, capsy
 
         def read(self):
             calls.append(("read",))
-            return {"definition": {"profile": {}}}
+            return {"definition": {"profile": {"harness": "role-graph"}}}
 
         def resume(self):
             calls.append(("resume",))

@@ -12,7 +12,7 @@ from backend.web_v2.online_access import AccessStore, VisitorMiddleware
 
 
 @pytest.fixture
-def client(tmp_path, monkeypatch, durable_chat_driver):
+def client(tmp_path, monkeypatch, durable_chat_driver, native_harness_paths):
     monkeypatch.setenv('WEBUI_V2_MODE', 'online')
     monkeypatch.setenv('WEBUI_V2_ONLINE_DAILY_CHAT_LIMIT', '3')
     # A test run may cross midnight; quota admission here stays on one day.
@@ -34,6 +34,8 @@ def client(tmp_path, monkeypatch, durable_chat_driver):
         yield 'event: done\ndata: {}\n\n'
     # The executable/runtime is irrelevant to HTTP admission; model resolution,
     # credential checks, selected-profile freezing and quota transactions are real.
+    paths = native_harness_paths("1.0.0")
+    monkeypatch.setattr(agent_execution, "runtime_paths", lambda: paths)
     real_catalog = agent_execution.catalog
     def catalog():
         cat = real_catalog()
@@ -97,3 +99,23 @@ def test_online_rejects_paid_unregistered_and_unconfigured_models(client, monkey
     assert r.status_code == 409
     assert http.get('/api/quota').json()['used'] == 0
     assert 'agent_execution' not in states['rejected']
+
+
+def test_admitted_session_uses_original_release_after_activation(client, monkeypatch, native_harness_paths):
+    http, states = client
+    pair = next(c for c in http.get("/api/chat/agent-execution-options").json()["combinations"]
+                if c["harness"] == "codex" and c["ready"])
+    selected = {k: pair[k] for k in ("model_id", "harness")}
+    def ask(session):
+        return http.post("/api/chat/sessions/" + session + "/messages/stream",
+                         json={"text": "Hello", "execution": selected})
+    assert ask("first").status_code == 200
+    original = states["first"]["agent_execution"]["runtime"]
+    assert original["version"] == "1.0.0"
+    newer = native_harness_paths("2.0.0")
+    monkeypatch.setattr(agent_execution, "runtime_paths", lambda: newer)
+    assert ask("first").status_code == 200
+    assert states["first"]["agent_execution"]["runtime"] == original
+    assert ask("second").status_code == 200
+    assert states["second"]["agent_execution"]["runtime"]["version"] == "2.0.0"
+    assert "paths" not in agent_execution.public_execution(states["first"])

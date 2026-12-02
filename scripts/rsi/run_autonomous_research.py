@@ -13,6 +13,7 @@ from agent.harness import Profile
 from agent.harness.autonomous_research import AutonomousResearch, create
 from agent.harness.catalog import resolve_credential
 from agent.harness.installation import default_runtimes
+from agent.harness.runtime_binding import bind_goal
 from agent.science_goal import GoalStore
 
 
@@ -86,12 +87,17 @@ def main(argv=None):
 
     assert_execution_allowed(args.output)
     store = GoalStore(args.output)
-    profile = Profile.from_dict(store.read()["definition"]["profile"])
+    state = store.read()
+    profile = Profile.from_dict(state["definition"]["profile"])
+    paths = default_runtimes(ROOT)
+    pin = bind_goal(ROOT, args.output, state, paths)
+    if pin:
+        paths.update(pin["paths"])
     if args.action == "resume":
         store.resume()
     runtime = AutonomousResearch(
         store, resolve_credential(profile.model, args.credential_toml),
-        default_runtimes(ROOT),
+        paths,
     )
     result = asyncio.run(runtime.run())
     print(json.dumps({"status": result["status"], "cycles": len(result["cycles"])}))

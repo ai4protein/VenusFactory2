@@ -12,6 +12,7 @@ from agent.harness.catalog import ExecutionCatalog, free_model, ready_default, r
 from agent.harness.contracts import digest
 from agent.harness.free_catalog import openrouter_only
 from agent.harness.installation import default_runtimes
+from agent.harness.runtime_binding import bind_runtime
 from agent.harness.provider_config import online
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -89,7 +90,12 @@ def admit(state, selection=None):
             raise ValueError("Unsupported stored Agent profile")
         if (online() or openrouter_only()) and not free_model(profile.model):
             raise ValueError("Select a free model in a new conversation")
-        return saved, resolve_credential(profile.model, saved.get("credential_toml"))
+        key = resolve_credential(profile.model, saved.get("credential_toml"))
+        pin = bind_runtime(profile.harness, {} if saved.get("runtime") else runtime_paths(), saved.get("runtime"))
+        if pin is not None and "runtime" not in saved:
+            payload["runtime"] = pin
+            saved = {**payload, "sha256": digest(payload)}
+        return saved, key
     migrating = selection is None
     if migrating:
         defaults = options()
@@ -105,7 +111,8 @@ def admit(state, selection=None):
     profile, model = catalog().select(selection)
     if (online() or openrouter_only()) and not free_model(profile.model):
         raise ValueError("Select a free model")
-    if not catalog().registry.preflight(profile, runtime_paths(), include_runtime_digest=False)["ready"]:
+    paths = runtime_paths()
+    if not catalog().registry.preflight(profile, paths, include_runtime_digest=False)["ready"]:
         raise ValueError("Selected harness and model are unavailable")
     key = resolve_credential(profile.model, model.credential_toml)
     binding = {
@@ -113,6 +120,9 @@ def admit(state, selection=None):
         "profile": profile.public(),
         "credential_toml": str(model.credential_toml) if model.credential_toml else None,
     }
+    pin = bind_runtime(profile.harness, paths)
+    if pin is not None:
+        binding["runtime"] = pin
     binding["sha256"] = digest(binding)
     return binding, key
 
@@ -127,4 +137,5 @@ def public_execution(state):
         "provider": model["provider"],
         "model": model["model"],
         "profile_sha256": binding["sha256"],
+        "harness_version": (binding.get("runtime") or {}).get("version"),
     }

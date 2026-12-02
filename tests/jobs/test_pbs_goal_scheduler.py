@@ -146,7 +146,7 @@ class FakePBS:
 
 
 @pytest.fixture
-def prepared(tmp_path, monkeypatch):
+def prepared(tmp_path, monkeypatch, native_harness_paths):
     monkeypatch.setenv("WEBUI_V2_MODE", "local")
     monkeypatch.setenv("VENUS_SCIENTIST_ONLINE", "0")
     monkeypatch.setenv("PBS_FAULT_TEST_SECRET", "must-not-reach-qsub")
@@ -187,7 +187,9 @@ def prepared(tmp_path, monkeypatch):
         binary = commands / command
         binary.write_text("#!/bin/sh\nexit 99\n")
         binary.chmod(0o700)
+    paths = native_harness_paths("0.1.5")
     settings = {
+        "environment": {"VENUS_DSH_BIN": paths["dsh_bin"], "VENUS_DSH_SITE": paths["dsh_site"]},
         "schema": "venusfactory.pbs-config.v1",
         "repository": str(repository),
         "control_root": str(tmp_path / "control"),
@@ -231,7 +233,10 @@ def recoverable_call(fn):
 def test_submit_is_held_before_release_and_preserves_goal_budget(prepared):
     settings, store, server = prepared
     before = store.read()
-    result = Controller(settings, runner=server).submit(store.root)
+    controller = Controller(settings, runner=server)
+    result = controller.submit(store.root)
+    receipt = controller._current(controller._folder(store.root))["harness_runtime"]
+    assert receipt["version"] == "0.1.5" and receipt["paths"]["dsh_site"] == settings["environment"]["VENUS_DSH_SITE"]
     assert result["job_id"] and result["attempt_id"]
     commands = [Path(call[0]).name for call in server.read()["calls"]]
     assert commands.count("qsub") == 1 and commands.count("qrls") == 1

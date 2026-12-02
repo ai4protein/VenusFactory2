@@ -97,7 +97,7 @@ async def submit(state, request, payload=None, *, retry=False, interaction=None)
                 data.update(text=text,interaction_response=interaction.model_dump())
             elif pending:raise HTTPException(409,'Respond to the pending question first')
             if not text.strip() and not paths:raise HTTPException(400,'Enter a message or attach a file')
-            binding,_=admit(state,selection)
+            binding,_=await asyncio.to_thread(admit,state,selection)
             profile=binding['profile']
             check_admission(state,text,ContextPolicy.load(),profile['model']['context_tokens'],profile['budget']['output_tokens'],retry=retry or bool(interaction),lang=lang)
             await _consume_online_chat_quota_or_429(request,sid)

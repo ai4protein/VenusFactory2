@@ -12,7 +12,8 @@ ENV_KEYS = {'kimi_bin': 'VENUS_KIMI_BIN', 'codex_bin': 'VENUS_CODEX_BIN',
             'claude_bin': 'VENUS_CLAUDE_BIN', 'dsh_bin': 'VENUS_DSH_BIN', 'dsh_site': 'VENUS_DSH_SITE'}
 
 
-def discover(root, defaults=None):
+def discover(root, defaults=None, *, environ=None):
+    environ = os.environ if environ is None else environ
     root = Path(root).resolve()
     result = dict(defaults or {})
     for name in ('kimi-code', 'deepseek-harness', 'codex', 'claude-code'):
@@ -33,18 +34,19 @@ def discover(root, defaults=None):
         except (OSError, ValueError, TypeError):
             continue
     for key, variable in ENV_KEYS.items():
-        if os.getenv(variable):
-            result[key] = str(Path(os.environ[variable]).expanduser().absolute())
+        if environ.get(variable):
+            result[key] = str(Path(environ[variable]).expanduser().absolute())
     return result
 
 
-def default_runtimes(root: Path) -> dict[str, str]:
+def default_runtimes(root: Path, *, environ=None) -> dict[str, str]:
     """Resolve shared Web/CLI paths without importing services or probe scripts.
 
     Explicit environment settings override managed installation receipts, then
     existing research installations and PATH. No SDK or credential is loaded.
     """
     root = Path(root).resolve()
+    environ = os.environ if environ is None else environ
     python_root = Path(sys.executable).absolute().parent.parent
     dsh_site = root / "research_runs/rsi/envs/dsh-0.1.5rc1/lib/python3.12/site-packages"
     defaults = {
@@ -57,7 +59,13 @@ def default_runtimes(root: Path) -> dict[str, str]:
     }
     for key, name in (("kimi_bin", "kimi"), ("codex_bin", "codex"), ("claude_bin", "claude")):
         if not Path(defaults[key]).is_file():
-            executable = shutil.which(name)
+            executable = shutil.which(name, path=environ.get("PATH", os.defpath))
             if executable:
                 defaults[key] = executable
-    return discover(root, defaults)
+    paths = discover(root, defaults, environ=environ)
+    from .runtime_binding import PIN_ENV, bind_runtime
+    if receipt := environ.get(PIN_ENV):
+        saved = json.loads(receipt)
+        binding = bind_runtime(saved["harness"], paths, saved)
+        paths.update(binding["paths"])
+    return paths
