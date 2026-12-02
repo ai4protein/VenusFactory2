@@ -11,6 +11,9 @@ import stat
 from agent.rsi.artifacts.contract import selected_deliveries
 
 from utils.scoped_files import open_file
+from .research_outcome import model_stop_text, research_outcome
+# Existing consumers import these evidence readers from research_delivery.
+from .research_outcome import latest_sc_review as latest_sc_review, model_stop_reason as model_stop_reason
 
 EXCLUDED = {'.git', '.env', '__pycache__', 'node_modules', '.venv', 'venv', 'logs', 'tmp', 'cache'}
 
@@ -49,116 +52,11 @@ def project_summary(folder, state):
             'file_count_is_exact': len(names) <= PROJECT_FILE_COUNT_LIMIT}
 
 
-def latest_sc_review(state, folder):
-    """Read the independent role's verdict for the latest recorded iteration."""
-    cycles = state.get("cycles") or []
-    index = cycles[-1].get("index") if cycles else None
-    if folder is None or type(index) is not int or index < 0:
-        return None
-    try:
-        with open_file(folder, f"episodes/cycle_{index:03d}/review.json", max_bytes=1024 * 1024) as stream:
-            raw = json.load(stream)
-        if not isinstance(raw, dict):
-            return None
-        # Model and study reviews also carry scientific evidence. Expose just
-        # the shared, validated verdict fields in the UI and portable status.
-        from agent.harness.native_expert_team import critic_decision
-        review = critic_decision(json.dumps({key: raw[key] for key in ("decision", "summary", "issues")}, ensure_ascii=False))
-    except (OSError, ValueError, KeyError, RecursionError):
-        return None
-    return {"cycle": index + 1, **review}
-
-
-def _rate_limited_role(folder, index):
-    """Attribute only the final rejected physical request in the trusted episode ledger."""
-    try:
-        with open_file(folder, f"episodes/cycle_{index:03d}/model_requests.jsonl") as stream:
-            size = stream.seek(0, 2)
-            stream.seek(max(0, size - 65536))
-            tail = stream.read(65536).splitlines()
-        if size > 65536:
-            tail = tail[1:]  # The first receipt may be partial.
-        chain = []
-        last_call = 0
-        for line in tail:
-            row = json.loads(line)
-            if not isinstance(row, dict):
-                return None
-            event, call = row.get("event"), row.get("call")
-            if event == "request":
-                if type(call) is not int or call <= last_call:
-                    return None
-                last_call, chain = call, [row]
-            elif event in ("upstream_rejection", "response"):
-                if type(call) is not int or call != last_call or len(chain) >= 3:
-                    chain = []
-                elif chain:
-                    chain.append(row)
-    except (OSError, ValueError, RecursionError):
-        return None
-    if len(chain) == 3:
-        request, rejection, response = chain
-        role = request.get("role_output")
-        if (role in ("PI", "CB", "SC") and rejection["event"] == "upstream_rejection"
-                and response["event"] == "response" and response.get("completed") is False
-                and rejection.get("status") == response.get("status") == 429):
-            return role
-    return None
-
-
-def model_stop_reason(state, folder=None):
-    """Project the final cycle's host-recorded failure separately from its budget status."""
-    cycles = state.get("cycles") or []
-    if state["status"] not in {"budget_exhausted", "interrupted"} or not cycles:
-        return None
-    last = cycles[-1]
-    index = last.get("index")
-    events = state.get("events") or []
-    if not events or type(index) is not int or index < 0:
-        return None
-    event = events[-1]
-    if event.get("event") != "model_service_unavailable" or event.get("index") != index:
-        return None
-    http = event.get("http_status")
-    from agent.harness.model_availability import model_service_failure
-    issue = model_service_failure(http, ("quota",) if event.get("code") == "quota" else ())
-    if not issue or issue["code"] != event.get("code"):
-        return None
-    goal = state["definition"]["goal"]
-    usage = {"max_cycles": len(cycles), **state.get("usage", {})}
-    limits = [key for key in ("max_cycles", "model_calls", "tool_calls", "wall_seconds")
-              if key in goal and key in usage and usage[key] >= goal[key]]
-    # A past cycle's verdict may still be present in progress when a later cycle stops.
-    review = latest_sc_review(state, folder) is not None if folder is not None else None
-    reason = {"source": "model_gateway", "code": issue["code"], "http_status": http, "cycle": index + 1,
-              "limits_reached": limits, "sc_review_recorded": review}
-    if http == 429 and folder is not None:
-        role = _rate_limited_role(folder, index)
-        if role:
-            reason["role"] = role
-    return reason
-
-
-_LIMIT_NAMES = {"max_cycles": "iterations", "model_calls": "model requests",
-                "tool_calls": "tool calls", "wall_seconds": "elapsed time"}
-
-
-def model_stop_text(reason):
-    cause = {"quota": "Model provider quota exhausted", "authentication": "Model provider authentication failed",
-             "access": "Model provider denied access", "rate_limit": "Model provider rate limit",
-             "configuration": "Model provider route unavailable"}[reason["code"]]
-    parts = [f'{cause} (HTTP {reason["http_status"]}) in iteration {reason["cycle"]}.']
-    if role := reason.get("role"):
-        parts.append(f"The {role} request was rate-limited.")
-    if reason["sc_review_recorded"] is False:
-        parts.append("SC review was not completed for this iteration.")
-    if reason["limits_reached"]:
-        parts.append("Run limits reached: " + ", ".join(_LIMIT_NAMES[key] for key in reason["limits_reached"]) + ".")
-    return " ".join(parts)
-
-
 def report(state, folder=None):
-    stop = model_stop_reason(state, folder)
+    return _format_report(state, **research_outcome(state, folder))
+
+
+def _format_report(state, *, sc_review, stop_reason):
     progress = state.get('progress', {})
     goal = state['definition']['goal']
     checks = (state.get('assessment') or {}).get('criteria') or {}
@@ -170,17 +68,16 @@ def report(state, folder=None):
     completion = progress.get('research_completed')
     steps = (progress.get('plan') or {}).get('steps', [])
     lines = ['# Research report', '', '## Objective', '', goal['objective'], '',
-             '## Current outcome', '', *([model_stop_text(stop), ''] if stop else []),
+             '## Current outcome', '', *([model_stop_text(stop_reason), ''] if stop_reason else []),
              f"Run status: **{state['status']}**.",
              {True: 'Research tracker: complete.', False: 'Research tracker: incomplete.'}.get(
                  completion, 'Research completion was not recorded.'),
              assessment, '']
-    sc = latest_sc_review(state, folder)
-    if sc:
-        outcome = "Revision requested" if sc["decision"] == "needs_revision" else "Ready for host validation"
-        lines += [f"## Independent SC review (iteration {sc['cycle']})", "", outcome, "",
-                   *["    " + line for line in sc["summary"].splitlines()]]
-        for issue in sc["issues"]:
+    if sc_review:
+        outcome = "Revision requested" if sc_review["decision"] == "needs_revision" else "Ready for host validation"
+        lines += [f"## Independent SC review (iteration {sc_review['cycle']})", "", outcome, "",
+                   *["    " + line for line in sc_review["summary"].splitlines()]]
+        for issue in sc_review["issues"]:
             lines += ["", *["    " + line for line in issue.splitlines()]]
         lines.append("")
     lines += ["## Research plan", ""]
@@ -195,7 +92,7 @@ def report(state, folder=None):
     for cycle in state.get('cycles', []):
         label = f"Iteration {cycle['index'] + 1}"
         lines += [f"- {label}: {cycle.get('status', 'unknown')}"]
-        if not (stop and cycle['index'] + 1 == stop['cycle'] and cycle.get('summary') == (cycle.get('execution_blocker') or {}).get('message')):
+        if not (stop_reason and cycle['index'] + 1 == stop_reason['cycle'] and cycle.get('summary') == (cycle.get('execution_blocker') or {}).get('message')):
             notes.append((label, cycle.get('summary')))
     if any(summary for _, summary in notes):
         lines += ['', '## Role notes (unverified)', '']
@@ -221,11 +118,12 @@ def export_project(folder, state, *, include_working_files=False):
     """Export selected reviewed releases; full working files are an explicit option."""
     folder = Path(folder)
     workspace = folder / 'workspace'
-    archive = tempfile.SpooledTemporaryFile(max_size=8 * 1024 * 1024)
     checksums = {}
     progress = state.get('progress', {})
     deliveries = selected_deliveries(progress.get('deliveries', []))
-    stop = model_stop_reason(state, folder)
+    outcome = research_outcome(state, folder)
+    stop = outcome['stop_reason']
+    archive = tempfile.SpooledTemporaryFile(max_size=8 * 1024 * 1024)
     try:
         with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, allowZip64=True) as out:
             def write(name, content):
@@ -244,15 +142,11 @@ def export_project(folder, state, *, include_working_files=False):
                   'the export does not invent execution commands or successful tests.\n\n'
                   f"Run status: **{state['status']}**. See REPORT.md before using any result.\n"
                   + (f"\n{model_stop_text(stop)}\n" if stop else ""))
-            write('REPORT.md', report(state, folder))
+            write('REPORT.md', _format_report(state, **outcome))
             data = {'status': state['status'], 'objective': state['definition']['goal']['objective'],
                     'budget': state['definition']['goal'], 'usage': state.get('usage', {}),
                     'assessment': state.get('assessment'), 'research_completed': progress.get('research_completed', False)}
-            sc = latest_sc_review(state, folder)
-            if sc:
-                data['sc_review'] = sc
-            if stop:
-                data['stop_reason'] = stop
+            data.update((key, value) for key, value in outcome.items() if value is not None)
             write('research/status.json', json.dumps(data, ensure_ascii=False, indent=2))
             for key in ['plan', 'development', 'publication_reviews', 'deliveries']:
                 write(f'research/{key}.json', json.dumps(progress.get(key), ensure_ascii=False, indent=2))

@@ -232,3 +232,33 @@ def test_rate_limited_role_is_bound_to_the_last_physical_request(tmp_path, role)
     ]
     for invalid_rows in invalid:
         assert "role" not in check(invalid_rows)
+
+
+def test_export_uses_one_review_snapshot_even_if_a_verdict_arrives_later(tmp_path, monkeypatch):
+    from collections import Counter
+    from utils import scoped_files
+
+    saved = state()
+    saved.update(status="budget_exhausted", events=[{"event": "model_service_unavailable",
+                 "index": 0, "http_status": 429, "code": "rate_limit"}])
+    episode = tmp_path / "episodes/cycle_000"
+    episode.mkdir(parents=True)
+    verdict = {"decision": "needs_revision", "summary": "Check the totals.", "issues": []}
+    reads = Counter()
+    open_at = scoped_files._open_at
+
+    def count_reads(directory, name, **kwargs):
+        reads[name] += 1
+        if name == "review.json" and reads[name] == 2:
+            (episode / name).write_text(json.dumps(verdict))
+        return open_at(directory, name, **kwargs)
+
+    monkeypatch.setattr(scoped_files, "_open_at", count_reads)
+    with export_project(tmp_path, saved) as file, zipfile.ZipFile(file) as archive:
+        status = json.loads(archive.read("research/status.json"))
+        assert status["stop_reason"]["sc_review_recorded"] is False
+        assert "sc_review" not in status
+        assert "Independent SC review" not in archive.read("REPORT.md").decode()
+        assert reads == {"review.json": 1, "model_requests.jsonl": 1}
+    # A later independent request must see the newly available verdict.
+    assert verdict["summary"] in report(saved, tmp_path)

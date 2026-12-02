@@ -6,7 +6,8 @@ process identity and API lifecycle, independently of model/harness selection.
 
 from __future__ import annotations
 
-from backend.web_v2.research_delivery import latest_sc_review, model_stop_reason, model_stop_text, project_summary
+from backend.web_v2.research_delivery import project_summary
+from backend.web_v2.research_outcome import model_stop_text, research_outcome
 
 import fcntl
 import hashlib
@@ -641,7 +642,8 @@ class ScienceGoalService:
             from backend.web_v2.job_queue import JobQueue
             schedule = JobQueue().public(json.loads((folder/'queue.json').read_text())['id'])
         state = self.reconcile(folder)
-        stop = model_stop_reason(state, folder)
+        outcome = research_outcome(state, folder)
+        stop = outcome["stop_reason"]
         blocker = state["progress"].get("execution_blocker")
         if stop and state["status"] == "budget_exhausted" and (blocker or {}).get("source") == "model_gateway":
             blocker = {key: value for key, value in blocker.items() if key != "resume"}
@@ -650,8 +652,7 @@ class ScienceGoalService:
         return {
             "id": goal_id,
             "status": state["status"],
-            "stop_reason": stop,
-            "sc_review": latest_sc_review(state, folder),
+            **outcome,
             "queue": schedule,
             "driver": meta["spec"]["driver"],
             "objective": state["definition"]["goal"]["objective"],
