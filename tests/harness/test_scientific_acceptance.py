@@ -61,6 +61,48 @@ def accepted(context):
     }
 
 
+@pytest.mark.parametrize("executed", [False, True])
+def test_reusable_tool_sc_checks_observed_behavior_and_keeps_technical_review(tmp_path, executed):
+    from agent.harness.native_expert_team import critic_decision
+    from agent.harness.research_plan_evidence import checkpoint_steps
+    from agent.harness.web_research_role_context import project_role_context
+
+    source = b"print(2 + 2)"
+    (tmp_path / "sum.py").write_bytes(source)
+    sha = hashlib.sha256(source).hexdigest()
+    checkpoint = {"completed_steps": ["test"], "artifacts": [{"path": "sum.py", "sha256": sha}]}
+    plan = {"deliverable": "tool", "steps": [{"id": "test", "title": "Test addition", "verification": "execution"}]}
+    receipts = [{"tool": "run_research_python", "result": {"submitted_source_sha256": sha,
+                 "exit_code": 0, "stdout": "4"}}] if executed else []
+    checks = checkpoint_steps(plan, checkpoint, workspace=tmp_path, receipts=receipts, experiments=[], progress={})
+    assert checks[0]["passed"] is executed
+    packet = project_role_context("SC", {
+        "objective": "Deliver an addition tool.",
+        "plan": plan,
+        "execution": {"checkpoint": checkpoint, "receipts": receipts, "step_checks": checks},
+        "scientific_acceptance": {"models": []},
+    })
+    prompt = sc.prompt_for_review(packet)
+    assert prompt == sc.TOOL_PROMPT
+    assert "actual outputs" in prompt and "successful exit alone" in prompt and "technical Review" in prompt
+    response = {"decision": "ready_for_host_validation" if executed else "needs_revision",
+                "summary": "The example produced 4." if executed else "The script was supplied without a recorded test.",
+                "issues": [] if executed else ["Run the script and verify its output."]}
+    assert sc.assess(critic_decision(json.dumps(response)), packet)["passed"] is executed
+
+
+@pytest.mark.parametrize(("step", "acceptance", "expected"), [
+    ({"verification": "revision"}, {"models": []}, sc.PROMPT),
+    ({"verification": "data_partition"}, {"models": []}, sc.PROMPT),
+    ({"title": "Use train_research_model", "verification": "execution"}, {"models": []}, sc.PROMPT),
+    ({"verification": "execution"}, {"models": [{"candidate_id": "a"}]}, sc.PROMPT),
+    ({"verification": "execution"}, {"models": [], "study_evidence_required": True}, sc.STUDY_PROMPT),
+])
+def test_reusable_tool_with_model_work_retains_scientific_review(step, acceptance, expected):
+    context = {"plan": {"deliverable": "tool", "steps": [step]}, "scientific_acceptance": acceptance}
+    assert sc.prompt_for_review(context) == expected
+
+
 @pytest.mark.parametrize("protocol", ["chat_completions", "responses"])
 def test_model_sc_schema_is_typed_without_changing_historical_critic_contract(protocol):
     spec = specification("SC", protocol, model_acceptance=True)
