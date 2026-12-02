@@ -68,7 +68,7 @@ class PublicTextStream:
                 for field in ("id", "type"):
                     if call.get(field):
                         target[field] = call[field]
-                for field, value in call.get("function", {}).items():
+                for field, value in (call.get("function") or {}).items():
                     if value is not None:
                         target["function"][field] = target["function"].get(field, "") + value
             if choice.get("finish_reason"):

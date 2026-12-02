@@ -33,11 +33,26 @@ def normalize(raw, streaming, tools):
             raise ValueError('Discovered tool arguments must be an object')
         return json.dumps({'name': target, 'arguments': value}, ensure_ascii=False)
 
+    def calls(choice, field):
+        message = choice.get(field)
+        if field == 'delta' and message is None:
+            return []
+        if not isinstance(message, dict):
+            raise ValueError('Malformed provider message')
+        value = message.get('tool_calls')
+        if value is None:
+            return []
+        if not isinstance(value, list) or any(not isinstance(item, dict) for item in value):
+            raise ValueError('Malformed provider tool calls')
+        return value
+
     if not streaming:
         obj = json.loads(raw)
         for choice in obj.get('choices', []):
-            for call in choice.get('message', {}).get('tool_calls', []):
-                fn = call['function']
+            for call in calls(choice, 'message'):
+                fn = call.get('function')
+                if not isinstance(fn, dict) or not isinstance(fn.get('name'), str):
+                    raise ValueError('Malformed provider function call')
                 fn['name'], target = canonical(fn['name'])
                 if target is not None:
                     fn['arguments'] = envelope(target, fn.get('arguments'))
@@ -52,12 +67,16 @@ def normalize(raw, streaming, tools):
             continue
         obj = objects[i] = json.loads(data)
         for choice in obj.get('choices', []):
-            for call in choice.get('delta', {}).get('tool_calls', []):
-                fn = call.setdefault('function', {})
+            for call in calls(choice, 'delta'):
+                fn = call.get('function')
+                if fn is None:
+                    fn = call['function'] = {}
+                if not isinstance(fn, dict):
+                    raise ValueError('Malformed provider function delta')
                 groups.setdefault((choice.get('index', 0), call.get('index', 0)), []).append(fn)
     for pieces in groups.values():
-        full, target = canonical(''.join(p.get('name', '') for p in pieces))
-        arguments = envelope(target, ''.join(p.get('arguments', '') for p in pieces)) if target else None
+        full, target = canonical(''.join(p['name'] for p in pieces if p.get('name') is not None))
+        arguments = envelope(target, ''.join(p['arguments'] for p in pieces if p.get('arguments') is not None)) if target else None
         pieces[0]['name'] = full
         if target:
             pieces[0]['arguments'] = arguments

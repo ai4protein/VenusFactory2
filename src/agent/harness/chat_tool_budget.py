@@ -65,7 +65,7 @@ class ChatToolBudget:
                     continue
                 obj = objects[i] = json.loads(data)
                 for choice in obj.get("choices", []):
-                    for call in choice.get("delta", {}).get("tool_calls") or []:
+                    for call in (choice.get("delta") or {}).get("tool_calls") or []:
                         key = (choice.get("index", 0), call.get("index", 0))
                         groups.setdefault(key, len(groups))
             total = len(groups)
@@ -75,8 +75,8 @@ class ChatToolBudget:
             allowed = set(list(groups)[:kept])
             for i, obj in objects.items():
                 for choice in obj.get("choices", []):
-                    delta = choice.get("delta", {})
-                    if "tool_calls" in delta:
+                    delta = choice.get("delta") or {}
+                    if delta.get("tool_calls") is not None:
                         delta["tool_calls"] = [
                             c for c in delta["tool_calls"]
                             if (choice.get("index", 0), c.get("index", 0)) in allowed

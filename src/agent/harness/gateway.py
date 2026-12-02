@@ -229,7 +229,7 @@ class EvidenceGateway(ModelGateway):
                     error_type = "CancelledError"
                     self.record({"event": "transport_error", "call": call, "error_type": error_type})
                     raise
-                except (httpx.HTTPError, ValueError, OSError, TimeoutError) as exc:
+                except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError, OSError, TimeoutError) as exc:
                     completed = False
                     error_type = type(exc).__name__
                     self.record({"event": "transport_error", "call": call, "error_type": error_type,

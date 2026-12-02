@@ -202,3 +202,62 @@ def test_stream_terminal_requires_a_complete_protocol_frame():
     assert not parser.feed(b'NE]\r\n')
     assert parser.feed(b'\r\n')
     assert not StreamTerminal().feed(b'data: [DONE]\ndata: other\n\n')
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("streaming", [False, True])
+@pytest.mark.parametrize("calls,expected", [(None, 200), ("bad", 502), ([{}], 502)])
+async def test_nullable_or_malformed_tool_calls_at_chat_boundary(tmp_path, streaming, calls, expected):
+    model = "fixture-model"
+    part = {"role": "assistant", "content": "hello", "tool_calls": calls}
+    choice = {"index": 0, "finish_reason": "stop", ("delta" if streaming else "message"): part}
+    value = {"id": "fixture", "model": model, "choices": [choice]}
+    raw = sse(value) + b"data: [DONE]\n\n" if streaming else json.dumps(value).encode()
+
+    log = tmp_path / "requests.jsonl"
+    async with EvidenceGateway(policy=GatewayPolicy(model=model, mode="science_agent", scientific_tools=set()),
+            upstream_url="https://fixture.invalid/v1", api_key="fixture", output=log,
+            transport=httpx.MockTransport(lambda _: httpx.Response(200, content=raw)),
+            tool_budget=3) as relay:
+        async with httpx.AsyncClient(trust_env=False) as client:
+            answer = await client.post(relay.base_url + "/chat/completions", headers={"Authorization": "Bearer " + relay.token},
+                    json={"model": model, "messages": [{"role": "user", "content": "hello"}], "stream": streaming})
+    assert answer.status_code == expected
+    if expected == 200:
+        assert "hello" in answer.text
+    assert audit_requests(log)["passed"] == (expected == 200)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("deliver_stream", [False, True])
+async def test_tool_call_fragments_with_optional_null_fields(tmp_path, deliver_stream):
+    name = "mcp__venusfactory__echo_value"
+    pieces = [{"index": 0, "id": "call_1", "type": "function", "function": None},
+              {"index": 0, "function": {"name": name, "arguments": None}},
+              {"index": 0, "function": {"name": None, "arguments": '{"value":"ok"}'}}]
+    parts = [chunk(tools=[p]) for p in pieces]
+    parts[-1]["choices"][0]["finish_reason"] = "tool_calls"
+    raw = b"".join(sse(p) for p in parts) + b"data: [DONE]\n\n"
+    async def preview(call, text):
+        pytest.fail("Tool arguments should stay inside the harness")
+    log = tmp_path / "requests.jsonl"
+    model = "fixture-model"
+    tool = {"type": "function", "function": {"name": name, "parameters": {"type": "object"}}}
+    async with EvidenceGateway(policy=GatewayPolicy(model=model, mode="science_agent", scientific_tools={"echo_value"}),
+            upstream_url="https://fixture.invalid/v1", api_key="fixture", output=log, on_text=preview,
+            transport=httpx.MockTransport(lambda _: httpx.Response(200, content=raw)), tool_budget=3) as relay:
+        async with httpx.AsyncClient(trust_env=False) as client:
+            answer = await client.post(relay.base_url + "/chat/completions", headers={"Authorization": "Bearer " + relay.token},
+                    json={"model": model, "messages": [{"role": "user", "content": "echo"}],
+                          "tools": [tool], "stream": deliver_stream})
+    assert answer.status_code == 200
+    if deliver_stream:
+        parser = PublicTextStream(preview, 1)
+        await parser.feed(answer.content)
+        result = json.loads(parser.completion())
+    else:
+        result = answer.json()
+    call, = result["choices"][0]["message"]["tool_calls"]
+    assert call["id"] == "call_1" and call["function"]["name"] == name
+    assert json.loads(call["function"]["arguments"]) == {"value": "ok"}
+    assert audit_requests(log)["passed"]
