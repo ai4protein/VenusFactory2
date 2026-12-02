@@ -48,11 +48,18 @@ class JobRecords:
         with self.queue.connection() as c:
             return [dict(r) for r in c.execute('SELECT identity,kind,title,number,created FROM job_records WHERE source=? AND owner=? ORDER BY created DESC,serial DESC', (source, owner))]
 
-    def metadata(self, source, identity, owner):
+    def metadata_for(self, source, identities, owner):
+        if not identities:
+            return {}
+        placeholders = ','.join('?' for _ in identities)
         with self.queue.connection() as c:
-            row = c.execute('SELECT number,title FROM job_records WHERE source=? AND identity=? AND owner=?',
-                            (source, identity, owner)).fetchone()
-        return {'job_number': row['number'], 'title': row['title']} if row and row['number'] else None
+            rows = c.execute(f"""SELECT identity,number,title FROM job_records
+                WHERE source=? AND owner=? AND number IS NOT NULL AND identity IN ({placeholders})""",
+                (source, owner, *identities))
+            return {r['identity']: {'job_number': r['number'], 'title': r['title']} for r in rows}
+
+    def metadata(self, source, identity, owner):
+        return self.metadata_for(source, [identity], owner).get(identity)
 
     def protect(self, path):
         with self.queue.connection(True) as c:

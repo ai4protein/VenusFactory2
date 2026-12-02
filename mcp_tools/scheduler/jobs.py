@@ -77,43 +77,49 @@ class ToolJobs:
                                metadata={'tool':name,'category':policy['category'],'route':route,'parent_job':parent_job,'session_id':session_id,'arguments_sha256':value_digest(arguments)})
         except BaseException:
             spec.unlink(missing_ok=True);raise
-        self.records.register('mcp',identity,owner,'mcp:'+policy['category'],name,self.queue.get(identity,owner)['created'])
-        return self.get(identity,owner)
+        return self.get(identity, owner)
+
+    def _owned_row(self, identity, owner):
+        if identity.startswith('VF-'):
+            identity = self.records.resolve('mcp', identity, owner)
+        row = self.queue.get(identity, owner)
+        if not row['kind'].startswith('mcp:'):
+            raise FileNotFoundError('Task not found')
+        return row
+
+    def _summary(self, row, record):
+        identity, meta = row['id'], row['metadata']
+        if not record:
+            record = self.records.register('mcp', identity, row['owner'], row['kind'], meta['tool'], row['created'])
+        public = self.queue.public_row(row)
+        public.update(record, tool=meta['tool'], category=meta['category'])
+        public.update({key: meta[key] for key in ('arguments_sha256', 'parent_job', 'session_id') if key in meta})
+        progress = self.queue.files(identity, create=False) / 'mcp-progress.json'
+        if progress.is_file():
+            public['progress'] = json.loads(progress.read_text())
+        return public
 
     def get(self, identity, owner, *, include_result=True):
-        if identity.startswith('VF-'):identity=self.records.resolve('mcp',identity,owner)
-        row=self.queue.get(identity,owner)
-        if not row['kind'].startswith('mcp:'):raise FileNotFoundError('Task not found')
-        public=self.queue.public(identity,owner)
-        public.update(self.records.register('mcp',identity,owner,row['kind'],row['metadata']['tool'],row['created']))
-        public.update(tool=row['metadata']['tool'],category=row['metadata']['category'])
-        public.update({key:row['metadata'][key] for key in ('arguments_sha256','parent_job','session_id') if key in row['metadata']})
-        result=self.queue.files(identity)/'mcp-result.json'
-        progress=self.queue.files(identity)/'mcp-progress.json'
-        if progress.is_file():public['progress']=json.loads(progress.read_text())
-        # The worker can finish between the metadata read and public(). Bind
-        # result delivery to the status actually returned to the caller.
-        if not include_result:
-            return public
-        if public['status'] in TERMINAL and result.is_file():
-            public['result']=json.loads(result.read_text())
-        elif public['status'] == 'completed':
-            # Never manufacture success or rerun a completed computation when
-            # its worker failed to persist a usable result.
-            public['result']={'is_error':True,'message':'Completed tool task has no stored result'}
+        row = self._owned_row(identity, owner)
+        identity = row['id']
+        public = self._summary(row, self.records.metadata('mcp', identity, owner))
+        if include_result and public['status'] in TERMINAL:
+            result = self.queue.files(identity, create=False) / 'mcp-result.json'
+            if result.is_file():
+                public['result'] = json.loads(result.read_text())
+            elif public['status'] == 'completed':
+                public['result'] = {'is_error': True, 'message': 'Completed tool task has no stored result'}
         return public
 
     def list(self, owner):
-        rows=[]
-        for row in self.queue.list(owner):
-            if row['kind'].startswith('mcp:'):
-                rows.append(self.get(row['id'], owner, include_result=False))
-        return rows
+        rows = self.queue.list_rows(owner, kind_prefix='mcp:')
+        records = self.records.metadata_for('mcp', [r['id'] for r in rows], owner)
+        return [self._summary(r, records.get(r['id'])) for r in rows]
 
     def cancel(self, identity, owner):
-        job=self.get(identity,owner)
-        self.queue.cancel(job['id'],owner)
-        return self.get(job['id'],owner)
+        identity = self._owned_row(identity, owner)['id']
+        self.queue.cancel(identity, owner)
+        return self.get(identity, owner)
 
     async def wait(self, identity, owner, on_status=None):
         previous=None

@@ -184,29 +184,72 @@ class JobQueue(DurableJobsMixin):
             c.execute("UPDATE jobs SET status='running',started=?,message='Running' WHERE id=?",(time.time(),identity))
             return True
 
+    @staticmethod
+    def _positioned_rows(c, rows):
+        positions = {}
+        wanted = {}
+        for r in rows:
+            if r['status'] == 'queued':
+                wanted.setdefault(r['resource'], set()).add(r['id'])
+        now = time.time()
+        for resource, ids in wanted.items():
+            waiting = c.execute("""
+                SELECT id FROM jobs WHERE resource=? AND status='queued'
+                ORDER BY (priority + (? - created)/60.0) DESC,created,id
+            """, (resource, now))
+            for rank, row in enumerate(waiting, 1):
+                if row['id'] in ids:
+                    positions[row['id']] = rank
+                    ids.remove(row['id'])
+                    if not ids:
+                        break
+        results = []
+        for row in rows:
+            item = dict(row)
+            item['metadata'] = json.loads(item['metadata'])
+            item['position'] = positions.get(item['id'], 0)
+            if item['position']:
+                item['message'] = 'Waiting for ' + item['resource'].split(':')[0].upper()
+            results.append(item)
+        return results
+
     def get(self, identity, owner=None):
         with self.connection(True) as c:
             self._recover(c)
-            r = c.execute('SELECT * FROM jobs WHERE id=?',(identity,)).fetchone()
-            if not r or (owner is not None and r['owner']!=owner): raise FileNotFoundError(identity)
-            result = dict(r)
-            result['metadata'] = json.loads(result['metadata'])
-            result['position'] = 0
-            if r['status']=='queued':
-                waiting = c.execute("SELECT id FROM jobs WHERE resource=? AND status='queued' ORDER BY (priority + (? - created)/60.0) DESC,created,id",(r['resource'],time.time())).fetchall()
-                result['position'] = next(i+1 for i,row in enumerate(waiting) if row['id']==identity)
-                result['message'] = 'Waiting for ' + r['resource'].split(':')[0].upper()
-            return result
+            row = c.execute('SELECT * FROM jobs WHERE id=?', (identity,)).fetchone()
+            if not row or (owner is not None and row['owner'] != owner):
+                raise FileNotFoundError(identity)
+            return self._positioned_rows(c, [row])[0]
+
+    @staticmethod
+    def public_row(row):
+        fields = ('id', 'kind', 'resource', 'status', 'created', 'started', 'finished',
+                  'position', 'message', 'exit_code', 'heartbeat', 'attempt')
+        return {**{key: row[key] for key in fields}, 'cancel_requested': bool(row['cancel_requested'])}
 
     def public(self, identity, owner=None):
-        r=self.get(identity,owner)
-        r['cancel_requested']=bool(r['cancel_requested'])
-        return {k:r[k] for k in ['id','kind','resource','status','created','started','finished','position','message','cancel_requested','exit_code','heartbeat','attempt']}
+        return self.public_row(self.get(identity, owner))
+
+    def list_rows(self, owner, kind=None, *, kind_prefix=None):
+        """Read one owner-scoped scheduler snapshot, including internal metadata."""
+        query = """
+            SELECT * FROM jobs WHERE owner=? AND (? IS NULL OR kind=?)
+                AND (? IS NULL OR substr(kind,1,length(?))=?)
+            ORDER BY created DESC LIMIT 100
+        """
+        args = (owner, kind, kind, kind_prefix, kind_prefix, kind_prefix)
+        with self.connection() as c:
+            rows = c.execute(query, args).fetchall()
+            if all(r['status'] in TERMINAL for r in rows):
+                return self._positioned_rows(c, rows)
+        # Active jobs may have lost their leases. Re-read the page after
+        # recovery so its status, message and queue position agree.
+        with self.connection(True) as c:
+            self._recover(c)
+            return self._positioned_rows(c, c.execute(query, args).fetchall())
 
     def list(self, owner, kind=None):
-        with self.connection() as c:
-            ids=[r[0] for r in c.execute('SELECT id FROM jobs WHERE owner=? AND (? IS NULL OR kind=?) ORDER BY created DESC LIMIT 100',(owner,kind,kind))]
-        return [self.public(i,owner) for i in ids]
+        return [self.public_row(row) for row in self.list_rows(owner, kind)]
 
     def cancel(self, identity, owner=None):
         with self.connection(True) as c:
@@ -229,9 +272,12 @@ class JobQueue(DurableJobsMixin):
             c.execute("UPDATE jobs SET status=?,finished=?,message=?,exit_code=?,lease=NULL,lease_until=NULL WHERE id=?",(status,time.time(),message or status.capitalize(),exit_code,identity))
             self._event(c,identity,'run',{'run_id':identity,'status':status,'message':message or status.capitalize()})
 
-    def files(self, identity):
+    def files(self, identity, *, create=True):
         if not re.fullmatch('[a-f0-9]{32}',identity): raise ValueError('Invalid job ID')
-        p=self.root/'work'/identity;p.mkdir(parents=True,exist_ok=True,mode=0o700);return p
+        p = self.root / 'work' / identity
+        if create:
+            p.mkdir(parents=True, exist_ok=True, mode=0o700)
+        return p
 
 
 def launch(command, *, owner, kind, resource='cpu', env=None, cwd=PROJECT, stdout=None, pass_fds=(), timeout=3600, priority=0, metadata=None, queue=None,

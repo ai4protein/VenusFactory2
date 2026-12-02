@@ -27,17 +27,19 @@ def queued_tool(tmp_path):
 async def test_completion_between_status_reads_delivers_persisted_result(queued_tool, monkeypatch, terminal, is_error):
     queue, jobs, claimed, _ = queued_tool
     result = {"value": json.dumps({"status": "error" if is_error else "success", "value": 7}), "is_error": is_error}
-    original = queue.public
+    with monkeypatch.context() as patch:
+        metadata = jobs.records.metadata
 
-    def finish_before_public(identity, owner=None):
-        # This is the real worker ordering: save its result, then finish the
-        # leased SQLite job after ToolJobs.get's first read saw "running".
-        assert queue.get(identity, owner)["status"] == "running"
-        save_json(queue.files(identity) / "mcp-result.json", result)
-        queue.finish(identity, terminal, lease=claimed["lease"])
-        return original(identity, owner)
+        def finish_after_snapshot(*args):
+            # The queue snapshot is already running. A concurrent worker saves
+            # its result and finishes before display metadata is attached.
+            save_json(queue.files(claimed["id"]) / "mcp-result.json", result)
+            queue.finish(claimed["id"], terminal, lease=claimed["lease"])
+            return metadata(*args)
 
-    monkeypatch.setattr(queue, "public", finish_before_public)
+        patch.setattr(jobs.records, "metadata", finish_after_snapshot)
+        running = jobs.get(claimed["id"], "owner-a")
+        assert running["status"] == "running" and "result" not in running
     observed = jobs.get(claimed["id"], "owner-a")
     assert observed["status"] == terminal
     assert observed.get("result") == result
@@ -97,3 +99,56 @@ def test_list_jobs_leaves_results_on_disk(tmp_path, monkeypatch):
     monkeypatch.setattr(Path, 'read_text', metadata_only)
     assert jobs.list('alice') == [expected]
     assert jobs.list('bob') == []
+
+def test_list_selects_tool_jobs_before_limit_and_reads_one_snapshot(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+
+    queue = JobQueue(tmp_path / "queue")
+    jobs = ToolJobs(queue)
+    spec = {"tool": "query_platform_manual", "category": "platform_help"}
+    older = queue.submit("alice", "mcp:platform_help", metadata=spec)
+    newer = queue.submit("alice", "mcp:platform_help", metadata=spec, priority=2)
+    queue.submit("bob", "mcp:platform_help", metadata=spec, priority=5)
+    for _ in range(100):
+        identity = queue.submit("alice", "model")
+        queue.finish(identity, "completed")
+
+    # Include legacy jobs without an index entry; retain the same VF number
+    # on all subsequent reads. Positions are global within the resource.
+    first = jobs.list("alice")
+    assert [r["id"] for r in first] == [newer, older]
+    assert [r["position"] for r in first] == [2, 3]
+    assert all(jobs.get(r["job_number"], "alice") == r for r in first)
+    with pytest.raises(FileNotFoundError):
+        jobs.get(first[0]["job_number"], "bob")
+
+    connections = []
+    connect = queue.connection
+
+    @contextmanager
+    def count_connections(write=False):
+        connections.append(write)
+        with connect(write) as db:
+            yield db
+
+    monkeypatch.setattr(queue, "connection", count_connections)
+    assert jobs.list("alice") == first
+    assert connections == [False, True, False]
+    assert not queue.files(newer, create=False).exists()
+
+    number = first[0]["job_number"]
+    with pytest.raises(FileNotFoundError):
+        jobs.cancel(number, "bob")
+    assert jobs.cancel(number, "alice")["status"] == "cancelled"
+    other = queue.submit("alice", "non-tool")
+    with pytest.raises(FileNotFoundError):
+        jobs.cancel(other, "alice")
+    assert queue.get(other, "alice")["status"] == "queued"
+
+    queue.finish(older, "completed")
+    connections.clear()
+    assert len(jobs.list("alice")) == 2
+    assert connections == [False, False]
+    connections.clear()
+    assert jobs.list("empty") == []
+    assert connections == [False]
