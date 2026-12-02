@@ -235,7 +235,7 @@ def test_http_visitors_keep_balances_separate_across_proxy_and_modes(store, monk
     assert restored.get('/api/quota',headers={'X-Forwarded-For':'203.0.113.9'}).json()['remaining']==0
 
 
-def test_real_mode_routes_share_admission_and_retries(tmp_path,store,monkeypatch,durable_chat_driver):
+def test_real_mode_routes_share_admission_and_retries(tmp_path,store,monkeypatch,durable_chat_driver,native_harness_paths):
     """Exercise real FastAPI route wiring; replace only computation, never admission."""
     import asyncio
     from types import SimpleNamespace
@@ -256,12 +256,8 @@ def test_real_mode_routes_share_admission_and_retries(tmp_path,store,monkeypatch
     durable_chat_driver(SimpleNamespace(get=state, save=noop), stream)
     from backend.web_v2 import agent_execution
     monkeypatch.setenv('OPENROUTER_API_KEY', 'offline-placeholder')
-    real_catalog = agent_execution.catalog
-    def catalog():
-        cat=real_catalog()
-        cat.registry=SimpleNamespace(specs=cat.registry.specs,preflight=lambda *a,**kw: {'ready':True,'reasons':[]})
-        return cat
-    monkeypatch.setattr(agent_execution,'catalog',catalog)
+    paths = native_harness_paths("1.0.0")
+    monkeypatch.setattr(agent_execution, "runtime_paths", lambda: paths)
     monkeypatch.setattr(messages,'_resolve_engine',lambda *_:'kimi-code')
     monkeypatch.setattr(messages,'_record_access_event',lambda *_:None)
     monkeypatch.setattr(science_goals,'_get_session_or_404',state)
@@ -278,7 +274,9 @@ def test_real_mode_routes_share_admission_and_retries(tmp_path,store,monkeypatch
     app=FastAPI();app.add_middleware(VisitorMiddleware)
     app.include_router(messages.router,prefix='/api/chat');app.include_router(science_goals.router,prefix='/api/chat');app.include_router(sessions.router,prefix='/api/chat');app.include_router(report_api.router)
     client=TestClient(app)
-    assert client.post('/api/chat/sessions/agent-one/messages/stream',json={'text':'Explain this protein'}).status_code==200
+    first=client.post('/api/chat/sessions/agent-one/messages/stream',json={'text':'Explain this protein'})
+    assert first.status_code==200, first.text
+    assert states["agent-one"]["agent_execution"]["runtime"]["version"] == "1.0.0"
     assert client.post('/api/chat/sessions/science-one/science-goals',json={'request_id':'goal-12345','objective':'Analyze my protein'}).status_code==403
     assert client.post('/api/chat/sessions',json={'chat_mode':'science_expert'}).status_code==403
     report={'request_id':'report-12345','model_id':'free','reviewer_model_id':'or-nvidia-nemotron-3-5-lightning-free','accession':'P69905','analyses':['properties']}
