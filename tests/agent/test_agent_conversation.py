@@ -4,7 +4,9 @@ import json
 import pytest
 
 from agent.session_store import persistable_state
-from backend.web_v2.agent_conversation import continuation_messages, record_tool_observation, completed_messages
+from backend.web_v2.agent_conversation import (
+    completed_messages, continuation_messages, record_tool_observation, record_user_input,
+)
 
 
 @pytest.mark.parametrize('harness', ['deepseek-harness', 'kimi-code', 'codex', 'claude-code', 'langgraph'])
@@ -59,3 +61,25 @@ def test_completed_turn_replaces_pending_checkpoint_without_changing_originals()
     saved=completed_messages(earlier, 'Measure it', obs, '42 units', 'kimi-code')
     saved[0]['content']='changed'
     assert earlier[0]['content']=='Protein A' and len(obs)==1
+
+
+def test_retry_preserves_visible_user_input_across_reload():
+    state = {}
+    for index in range(2):
+        # Identical text explicitly sent again is a separate submission. A worker
+        # may stop before writing it, so even its first attempt can be a retry.
+        state["agent_input_recorded"] = False
+        record_user_input(state, "Same question", f"turn-{index}", retry=index > 0)
+        state = persistable_state(state)
+        record_user_input(state, "Same question", f"retry-{index}", retry=True)
+        for field in ("history", "conversation_log"):
+            assert [row["content"] for row in state[field]] == ["Same question"] * (index + 1)
+
+
+@pytest.mark.parametrize("missing", ["history", "conversation_log"])
+def test_retry_restores_only_the_missing_legacy_transcript(missing):
+    state = {field: [{"role": "user", "content": "Question"}]
+             for field in ("history", "conversation_log") if field != missing}
+    record_user_input(state, "Question", "legacy-retry", retry=True)
+    assert [row["content"] for row in state["history"]] == ["Question"]
+    assert [row["content"] for row in state["conversation_log"]] == ["Question"]

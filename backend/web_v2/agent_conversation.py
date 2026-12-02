@@ -4,8 +4,26 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+from datetime import datetime
 
 from backend.web_v2.agent_context import clip
+
+
+def record_user_input(state, text, turn_id, *, retry):
+    """Keep one visible user message per submission across worker retries."""
+    recorded = state.get("agent_input_recorded")
+    if retry and recorded is True:
+        return
+    for field, metadata in (("history", {"turn_id": turn_id}),
+                            ("conversation_log", {"timestamp": datetime.now().isoformat()})):
+        rows = state.setdefault(field, [])
+        if retry and recorded is None:
+            # Older sessions did not mark which submission reached the transcript.
+            last_user = next((row for row in reversed(rows) if row.get("role") == "user"), None)
+            if last_user and last_user.get("content") == text:
+                continue
+        rows.append({"role": "user", "content": text, **metadata})
+    state["agent_input_recorded"] = True
 
 
 def message(role, content, harness):

@@ -60,7 +60,7 @@ _PERSISTABLE_KEYS: frozenset[str] = frozenset({
     # Dual-chat mode: science_agent (kimi-code) | science_expert (graph).
     "chat_mode", "engine",
     "_agent_run_id", "_agent_event_seq",
-    "agent_execution", "agent_messages", "agent_retry_base", "agent_last_outcome", "agent_pending_turn",
+    "agent_execution", "agent_messages", "agent_retry_base", "agent_input_recorded", "agent_last_outcome", "agent_pending_turn",
     "agent_memory", "agent_retry_memory", "agent_context", "agent_turn_count", "kimi_compacted_turns",
     # Expert optional flags (SC is paper-level by default; full_manuscript kept for compat).
     "review_sub_reports", "full_manuscript",

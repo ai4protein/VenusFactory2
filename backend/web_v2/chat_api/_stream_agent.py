@@ -20,7 +20,9 @@ from agent.harness.host import write_json
 from agent.kimi_client import KimiEvent
 from agent.rsi.engine.model_gateway import GatewayPolicy
 from backend.web_v2.agent_execution import ROOT, admit, runtime_paths
-from backend.web_v2.agent_conversation import continuation_messages, record_tool_observation, completed_messages, record_model_result
+from backend.web_v2.agent_conversation import (
+    completed_messages, continuation_messages, record_model_result, record_tool_observation, record_user_input,
+)
 from backend.web_v2.agent_context import ContextPolicy, prepare_context, summarize_via_relay, turn_count, cancellable
 from backend.web_v2.chat_api._hooks_runtime import _is_cancelled, _session_store
 from backend.web_v2.chat_api._shared import _snapshot, _to_json, clear_expert_gates
@@ -107,10 +109,7 @@ async def _stream_agent(state, text, attachment_paths, *, retry=False, interacti
     clear_expert_gates(state)
     for key in ["kimi_pending_question", "kimi_pending_approval", "kimi_context", "approval_prompt", "plan_markdown"]:
         state.pop(key, None)
-    state.setdefault("history", []).append({"role": "user", "content": display, "turn_id": turn_id})
-    state.setdefault("conversation_log", []).append(
-        {"role": "user", "content": display, "timestamp": datetime.now().isoformat()}
-    )
+    record_user_input(state, display, turn_id, retry=retry)
     for frame in _apply_event(state, KimiEvent(kind="turn_started", turn_id=turn_id)):
         yield frame
     await _session_store.save(sid)

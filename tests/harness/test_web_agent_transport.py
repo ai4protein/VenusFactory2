@@ -176,6 +176,11 @@ def test_web_native_lifecycle(tmp_path, monkeypatch, durable_chat_driver):
                 retry = await client.post(url + "/messages/retry/stream")
                 assert retry.status_code == 200
                 assert len(calls[-1]["messages"]) == 4  # retry does not duplicate the previous turn
+                store._mem.clear()
+                snapshot = (await client.get(url)).json()
+                for field in ("history", "conversation_log"):
+                    assert sum(row.get("role") == "user" and row.get("content") == "Explain that domain."
+                               for row in snapshot[field]) == 1
                 monkeypatch.setenv("WEBUI_V2_AGENT_RECENT_TURNS", "2")
                 for index in range(4):
                     result = await client.post(url + "/messages/stream", json={"text": f"Follow-up {index}", "execution": selection})

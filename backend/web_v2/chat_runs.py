@@ -103,7 +103,8 @@ async def submit(state, request, payload=None, *, retry=False, interaction=None)
             await _consume_online_chat_quota_or_429(request,sid)
             await _set_cancel(sid,False)
             state.update(agent_execution=binding,client_ip=_extract_client_ip(request),owner_key=owner,user_lang=lang,status='queued')
-            if not retry:state.update(last_user_text=text,last_attachment_paths=paths)
+            if not retry:
+                state.update(last_user_text=text, last_attachment_paths=paths, agent_input_recorded=False)
             await _session_store.save(sid)
             identity,_=await asyncio.to_thread(launch,[sys.executable,'-u','-m','backend.web_v2.chat_runs','worker',sid],owner=owner,
                 kind='agent',resource='api:agent',timeout=int(profile['budget']['wall_seconds'])+60,queue=q,
