@@ -1,6 +1,7 @@
 """An accepted runtime switches by receipt; existing tasks keep their immutable paths."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from shutil import copytree
 import threading
 
 import pytest
@@ -24,7 +25,7 @@ def receipt_path(root):
 
 def report(root, candidate):
     path = root / 'qa.json'
-    atomic_json(path, {'schema': 'venus.harness-acceptance.v1', 'harness': 'codex', 'status': 'passed',
+    atomic_json(path, {'schema': 'venus.harness-acceptance.v1', 'harness': candidate['id'], 'status': 'passed',
                        'version': candidate['version'], 'binary_sha256': candidate['binary_sha256'],
                        'offline': {'status': 'passed'}, 'live': {'status': 'passed'}})
     return path
@@ -127,3 +128,39 @@ def test_parallel_stage_and_reader_never_see_partial_candidate(tmp_path, monkeyp
     ('1.2.3-canary.1','1.2.3',False)])
 def test_release_channels_are_exact(observed, pinned, ok):
     assert harnesses.version_matches(observed, pinned) is ok
+
+
+def test_sdk_source_fingerprint_is_required_for_admission(tmp_path, monkeypatch, native_harness_paths):
+    name, version = 'deepseek-harness', '1.2.3'
+    source = native_harness_paths(version)
+
+    def sdk(root, name, version, prefix, env):
+        site = copytree(source['dsh_site'], prefix / 'site')
+        binary = site / Path(source['dsh_bin']).relative_to(source['dsh_site'])
+        return {'id': name, 'version': version, 'verification': 'cli_only',
+                'paths': {'dsh_site': str(site.relative_to(root)), 'dsh_bin': str(binary.relative_to(root))}}
+
+    monkeypatch.setattr(harnesses, 'install_package', sdk)
+    candidate = harnesses.stage(tmp_path, None, name, version)
+    path = report(tmp_path, candidate)
+    with pytest.raises(ValueError, match='passing offline and live'):
+        harnesses.activate(tmp_path, name, version, path)
+    # An older staged receipt can still be tested. Only a new report binds the SDK.
+    legacy = dict(candidate)
+    legacy.pop('sdk_sha256')
+    base = tmp_path / 'runtime/local/harnesses' / name
+    atomic_json(base / 'versions' / version / 'installation.json', legacy)
+    atomic_json(base / 'installation.json', legacy)
+    assert harnesses.health(tmp_path, name)['status'] == 'ready'
+    assert harnesses.candidate_receipt(tmp_path, name, version)['sdk_sha256'] == candidate['sdk_sha256']
+    source_file = tmp_path / candidate['paths']['dsh_site'] / 'deepseek_harness/__init__.py'
+    source_file.write_text('# changed since evaluation')
+    atomic_json(path, {**read_json(path), 'sdk_sha256': candidate['sdk_sha256']})
+    with pytest.raises(ValueError, match='passing offline and live'):
+        harnesses.activate(tmp_path, name, version, path)
+    source_file.write_text('')
+    assert harnesses.activate(tmp_path, name, version, path)['sdk_sha256'] == candidate['sdk_sha256']
+    source_file.write_text('# changed after approval')
+    assert harnesses.health(tmp_path, name)['status'] == 'failed'
+    with pytest.raises(ValueError, match='SDK checksum mismatch'):
+        harnesses.candidate_receipt(tmp_path, name, version)

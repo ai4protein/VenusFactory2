@@ -47,17 +47,61 @@ def offline_result(xml, returncode):
             "tests": len(cases), "skipped": skipped, "failed": failed, "exit_code": returncode}
 
 
-def offline(name, version, paths, root, output):
+def offline_sandbox(name, paths, output):
+    from agent.harness.python_runtime_mounts import python_runtime_mounts
+    from agent.harness.system_mounts import system_mounts
+
+    # Build a new root. A staged installation is often below the production
+    # repository or an operator's home; neither parent belongs in the test.
+    command = ["bwrap", "--die-with-parent", "--new-session", "--unshare-user",
+               "--unshare-net", "--unshare-pid", "--unshare-ipc", "--unshare-uts",
+               "--cap-drop", "ALL", *system_mounts(), *python_runtime_mounts(sys.prefix),
+               "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
+               "--dir", "/tmp/private-home"]
+    project = Path("/project")
+    sources = (
+        "src/agent/harness", "src/agent/rsi/engine", "src/agent/kimi_client.py",
+        "src/agent/rsi/layout.py", "src/agent/rsi/_compat.py",
+        "backend/compute/access.py", "backend/web_v2/job_queue.py", "backend/web_v2/task_store.py",
+        "backend/web_v2/runtime_paths.py", "backend/web_v2/usage_store.py", "mcp_tools/scheduler/receipt_binding.py",
+        "src/utils/scoped_files.py", "src/config.py", "src/logger.py", "scripts/rsi/run_harness_probe.py",
+        "configs/harness/versions.json", "model-config.yaml.example", "tests/conftest.py",
+        "tests/harness/providers/" + SUITES[name],
+    )
+    for relative in sources:
+        command.extend(["--ro-bind", str(ROOT / relative), str(project / relative)])
+    # The CLI is self-contained and the optional SDK has its own import tree.
+    # Preserve the SDK executable's relative path for its native worker.
+    mapped = {}
+    site = paths.get("dsh_site")
+    for key, value in paths.items():
+        source = Path(value).resolve(strict=True)
+        if key == "dsh_bin" and site and source.is_relative_to(Path(site).resolve()):
+            mapped[key] = str(Path("/candidate/site") / source.relative_to(Path(site).resolve()))
+            continue
+        if key == "codex_bin":
+            command.extend(["--ro-bind", str(source.parent.parent), "/candidate/codex"])
+            mapped[key] = "/candidate/codex/bin/" + source.name
+            continue
+        destination = "/candidate/site" if key == "dsh_site" else "/candidate/" + source.name
+        command.extend(["--ro-bind", str(source), destination])
+        mapped[key] = destination
+    command.extend(["--bind", str(output), "/tmp/results", "--chdir", str(project), "--"])
+    return command, mapped
+
+
+def offline(name, version, paths, output):
     from agent.harness.installation import ENV_KEYS
-    binary = str(paths[harnesses.RECIPES[name]["key"]])
+    command, inside = offline_sandbox(name, paths, output)
+    binary = inside[harnesses.RECIPES[name]["key"]]
     env = {
-        "PATH": os.pathsep.join([str(Path(sys.executable).parent), "/usr/local/bin", "/usr/bin", "/bin"]),
-        "LANG": "C.UTF-8", "HOME": "/tmp/private-home", "PYTHONPATH": f"{ROOT / 'src'}:{ROOT}",
+        "PATH": "/opt/venus-runtime/bin:/usr/bin:/bin",
+        "LANG": "C.UTF-8", "HOME": "/tmp/private-home", "PYTHONPATH": "/project/src:/project",
         "PYTHONDONTWRITEBYTECODE": "1", "PYTHON_DOTENV_DISABLED": "1",
         "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "WEBUI_V2_MODE": "local",
-        "VENUS_USAGE_DB": "/tmp/usage.db", "VENUS_RUNTIME_ROOT": "/tmp/runtime",
+        "VENUS_USAGE_DB": "/tmp/usage.db", "VENUS_RUNTIME_ROOT": "/tmp/runtime", "VENUS_JOB_QUEUE_ROOT": "/tmp/queue",
         "OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1",
-        **{ENV_KEYS[k]: str(v) for k, v in paths.items()},
+        **{ENV_KEYS[k]: v for k, v in inside.items()},
     }
     if name == "kimi-code":
         env["VENUS_TEST_KIMI_LEGACY_BIN" if version == "0.19.2" else "VENUS_TEST_KIMI_BIN"] = binary
@@ -67,12 +111,7 @@ def offline(name, version, paths, root, output):
     else:
         env["VENUS_TEST_NATIVE_CODEX" if name == "codex" else "VENUS_TEST_NATIVE_DSH"] = "1"
     # The mock provider and the real CLI share loopback. There is no upstream route.
-    command = ["bwrap", "--die-with-parent", "--unshare-net", "--ro-bind", "/", "/", "--dev", "/dev",
-               "--proc", "/proc", "--tmpfs", "/tmp", "--dir", "/tmp/private-home"]
-    for source in dict.fromkeys([ROOT, root, Path(sys.prefix)]):
-        if source.is_relative_to("/tmp"):
-            command.extend(["--ro-bind", str(source), str(source)])
-    command.extend(["--bind", str(output), "/tmp/results", "--chdir", str(ROOT), "--", sys.executable,
+    command.extend(["/opt/venus-runtime/bin/python",
                     "-m", "pytest", "-q", "-p", "no:cacheprovider", "--tb=short",
                     "--basetemp=/tmp/results/native-work", "--junitxml=/tmp/results/native.xml", *test_nodes(name, version)])
     with (output / "offline.log").open("w") as log:
@@ -129,14 +168,16 @@ def main(argv=None):
     try:
         record = harnesses.candidate_receipt(root, args.harness, args.version)
         report.update(binary_sha256=record["binary_sha256"], paths=record["paths"])
+        if "sdk_sha256" in record:
+            report["sdk_sha256"] = record["sdk_sha256"]
         paths = {k: root / v for k, v in record["paths"].items()}
-        report["offline"] = offline(args.harness, args.version, paths, root, out)
+        report["offline"] = offline(args.harness, args.version, paths, out)
         atomic_json(out / "report.json", report)
         if report["offline"]["status"] == "passed" and args.live_model:
             section = "live"
             report["live"] = asyncio.run(live(args.harness, args.live_model, paths, out, args.version))
         checked = harnesses.candidate_receipt(root, args.harness, args.version)
-        if checked["binary_sha256"] != record["binary_sha256"] or checked["paths"] != record["paths"]:
+        if any(checked.get(k) != record.get(k) for k in ("paths", "binary_sha256", "sdk_sha256")):
             raise ValueError("Staged runtime changed during acceptance.")
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as exc:
         report[section] = {"status": "failed", "reason": type(exc).__name__}

@@ -127,6 +127,7 @@ jobs:
           tests/jobs/test_compute_pbs.py tests/jobs/test_compute_slurm.py
           tests/jobs/test_cluster_*.py tests/jobs/test_pbs_*.py
           tests/jobs/test_job_queue.py tests/jobs/test_durable_tasks.py
+          tests/platform/test_harness_candidate_sandbox.py
       - name: Require executed sandbox coverage without skipped tests
         id: cluster-results
         run: |

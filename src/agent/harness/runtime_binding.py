@@ -53,7 +53,7 @@ def _sdk_digest(manifest):
     return result.hexdigest()
 
 
-def _sdk_identity(site, binary):
+def sdk_identity(site, binary):
     # The SDK launches its bundled runtime from this mounted site-packages.
     arch = {"aarch64": "arm64", "x86_64": "x64"}.get(platform.machine(), platform.machine())
     bundled = site / "deepseek_harness_runtime/runtime" / ("deepseek-harness-sdk-runtime-linux-" + arch)
@@ -86,7 +86,7 @@ def bind_runtime(harness, runtimes, saved=None):
         if key == "dsh_bin":
             site = Path(paths["dsh_site"]).resolve(strict=True)
             binding["paths"]["dsh_site"] = str(site)
-            binding["sdk_sha256"] = _sdk_identity(site, binary)
+            binding["sdk_sha256"] = sdk_identity(site, binary)
     except (KeyError, OSError) as exc:
         raise ValueError("The selected Harness installation is unavailable") from exc
     if saved is not None and saved != binding:

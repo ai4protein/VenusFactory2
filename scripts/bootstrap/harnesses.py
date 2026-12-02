@@ -41,8 +41,15 @@ def _verified(root, name, record, directory, *, initial=False):
         if not inside(directory, root / value).exists():
             raise FileNotFoundError(value)
     binary = root / paths[recipe['key']]
-    if recipe['kind'] == 'sdk' and not binary.resolve().is_relative_to((root / paths['dsh_site']).resolve()):
-        raise ValueError('SDK runtime is outside its site-packages')
+    if recipe['kind'] == 'sdk':
+        from src.agent.harness.runtime_binding import sdk_identity
+        site = (root / paths['dsh_site']).resolve()
+        if not binary.resolve().is_relative_to(site):
+            raise ValueError('SDK runtime is outside its site-packages')
+        sdk_checksum = sdk_identity(site, binary.resolve())
+        if 'sdk_sha256' in record and record['sdk_sha256'] != sdk_checksum:
+            raise ValueError(f'{name} SDK checksum mismatch')
+        record = {**record, 'sdk_sha256': sdk_checksum}
     if not binary.is_file():
         raise FileNotFoundError(binary)
     checksum = digest(binary)
@@ -126,14 +133,18 @@ def activate(root, name, version, report_path):
         report = json.loads(raw)
         expected = {'schema': 'venus.harness-acceptance.v1', 'harness': name, 'version': version,
                     'binary_sha256': record['binary_sha256'], 'status': 'passed'}
+        if 'sdk_sha256' in record:
+            expected['sdk_sha256'] = record['sdk_sha256']
         if (not isinstance(report, dict) or any(report.get(k) != v for k, v in expected.items())
                 or not all(isinstance(report.get(k), dict) and report[k].get('status') == 'passed' for k in ('offline', 'live'))):
             raise ValueError('Activation requires passing offline and live evidence for this exact binary')
         path = base / 'installation.json'
         old = read_json(path)
         if old is not None:
+            previous_record = old
             old = _verified(root, name, old, base)
-            if old['paths'] == record['paths'] and old.get('verification') == 'accepted':
+            if (old['paths'] == record['paths'] and old.get('verification') == 'accepted'
+                    and previous_record.get('sdk_sha256') == record.get('sdk_sha256')):
                 return old
             old.pop('previous', None)
         accepted = {**record, 'verification': 'accepted', 'acceptance_sha256': hashlib.sha256(raw).hexdigest()}

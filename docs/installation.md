@@ -194,7 +194,7 @@ python scripts/harness/manage_runtime.py activate codex 0.173.0 \
 python scripts/harness/manage_runtime.py rollback codex
 ```
 
-Staging downloads an exact version into a separate directory. Verification runs the real client with an isolated loopback provider. Omitting `--live-model` performs just that offline check. With a model selected, a second check uses the Web tool path and sends a synthetic residue-count task, with at most six free requests. Use a fresh output directory for each attempt. A provider rate limit leaves live verification pending. Activation requires both checks to pass for the installed binary's SHA-256. Treat reports as administrator-owned files.
+Staging downloads an exact version into a separate directory. Verification runs the real client with an isolated loopback provider. Omitting `--live-model` performs just that offline check. With a model selected, a second check uses the Web tool path and sends a synthetic residue-count task, with at most six free requests. Use a fresh output directory for each attempt. A provider rate limit leaves live verification pending. Activation requires both checks to pass for the installed binary's SHA-256. For DeepSeek, the Python SDK must also match the digest recorded by the tests. Treat reports as administrator-owned files.
 
 New Agent conversations and Scientist tasks bind to the selected executable. Resuming a bound task verifies its original runtime, so retain version directories for as long as those tasks need to resume. An explicit executable override in the service environment takes precedence over the managed selection. To use managed activation, remove that override from the service configuration. `rollback` restores the previous selection for new work.
 

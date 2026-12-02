@@ -43,3 +43,13 @@ def test_candidate_change_during_acceptance_blocks_activation(tmp_path, monkeypa
     out = tmp_path / "result"
     assert verify.main(["codex", "0.173.0", "--output", str(out)]) == 1
     assert json.loads((out/"report.json").read_text())["status"] == "failed"
+
+def test_changed_sdk_invalidates_an_unchanged_executable(tmp_path, monkeypatch):
+    records = iter([{"binary_sha256": "a" * 64, "sdk_sha256": char * 64,
+                     "paths": {"dsh_bin": "bin/dsh", "dsh_site": "site"}} for char in "bc"])
+    monkeypatch.setattr(verify.harnesses, "candidate_receipt", lambda *_: next(records))
+    monkeypatch.setattr(verify, "offline", lambda *_: {"status": "passed"})
+    out = tmp_path / "result"
+    assert verify.main(["deepseek-harness", "0.2.2rc2", "--output", str(out)]) == 1
+    report = json.loads((out / "report.json").read_text())
+    assert report["sdk_sha256"] == "b" * 64 and report["status"] == "failed"
