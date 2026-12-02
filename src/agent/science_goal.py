@@ -215,6 +215,7 @@ async def run_goal(
     *,
     pause_poll_seconds=0.25,
     cycle_wall_seconds=None,
+    min_cycle_model_calls=1,
     on_checkpoint=None,
     stop_on_uncheckpointed_failure=False,
 ):
@@ -224,6 +225,8 @@ async def run_goal(
     goal context). It returns a host-constructed outcome with usage, summary
     and progress. Unknown/interrupted usage keeps the full reservation.
     """
+    if type(min_cycle_model_calls) is not int or min_cycle_model_calls < 1:
+        raise ValueError("Minimum model calls per cycle must be a positive integer")
     if type(stop_on_uncheckpointed_failure) is not bool:
         raise ValueError("Invalid checkpoint failure policy")
     if cycle_wall_seconds is not None and (
@@ -305,9 +308,22 @@ async def run_goal(
             remaining = {k: getattr(spec, k) - state["usage"][k] for k in state["usage"]}
             if len(state["cycles"]) >= spec.max_cycles or any(n <= 0 for n in remaining.values()):
                 return store.mutate(lambda s: s.update(status="budget_exhausted"))
+            model_calls = min(base.budget.model_calls, remaining["model_calls"])
+            if model_calls < min_cycle_model_calls:
+                def stop_before_cycle(s):
+                    if s["status"] == "active":
+                        s["status"] = "budget_exhausted"
+                        s["events"].append({
+                            "event": "insufficient_cycle_model_calls",
+                            "remaining_model_calls": remaining["model_calls"],
+                            "available_model_calls": model_calls,
+                            "required_model_calls": min_cycle_model_calls,
+                        })
+
+                return store.mutate(stop_before_cycle)
             budget = replace(
                 base.budget,
-                model_calls=min(base.budget.model_calls, remaining["model_calls"]),
+                model_calls=model_calls,
                 tool_calls=min(base.budget.tool_calls, remaining["tool_calls"]),
                 wall_seconds=min(base.budget.wall_seconds, remaining["wall_seconds"]),
             )

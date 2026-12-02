@@ -24,7 +24,7 @@ from .research_plan_evidence import VERIFICATION_KINDS, checkpoint_steps
 from .research_verification_contract import canonical_verification
 from .research_focus import selected_tools, repair_action, instructions as execution_instructions
 from .research_questions import validate_input_questions
-from .research_request_budget import REVIEW_RESERVE, request_ceiling
+from .research_request_budget import MIN_EPISODE_CALLS, REVIEW_RESERVE, request_ceiling
 from .research_workspace import ResearchWorkspace, publish_proposals, safe_file
 
 from .capability_review import REVIEW_PROMPT, review_proposal
@@ -951,4 +951,7 @@ class AutonomousResearch:
         return result
 
     async def run(self):
-        return await run_goal(self.store,self.episode,self.evaluate,stop_on_uncheckpointed_failure=True)
+        return await run_goal(
+            self.store, self.episode, self.evaluate,
+            min_cycle_model_calls=MIN_EPISODE_CALLS, stop_on_uncheckpointed_failure=True,
+        )
