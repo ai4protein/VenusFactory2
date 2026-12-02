@@ -18,7 +18,7 @@ permissions:
 jobs:
   native:
     name: Native ${{ inputs.harness }} ${{ inputs.version }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       HARNESS: ${{ inputs.harness }}
@@ -30,15 +30,32 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - name: Prepare the CPU-only native test environment
+      - name: Install the Ubuntu sandbox and loader tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends bubblewrap patchelf
-          bwrap --unshare-net --ro-bind / / -- bwrap --unshare-user --ro-bind / / -- /usr/bin/true
-          sudo patchelf --set-rpath '$ORIGIN/../lib' "$(realpath "$(command -v python)")"
-          python -m pip install -c requirements/service-security.txt \
-            pytest pytest-asyncio httpx aiohttp python-dotenv PyYAML fastmcp websockets \
-            fastapi psutil jsonschema langchain-core
+          sudo apt-get install -y --no-install-recommends bubblewrap apparmor-profiles apparmor-utils patchelf
+          sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+      - name: Verify nested unprivileged sandboxes
+        run: |
+          if ! diagnostic=$(bwrap --unshare-all --ro-bind / / --proc /proc -- bwrap --unshare-all --ro-bind / / --proc /proc -- /usr/bin/true 2>&1); then
+            echo "::error::Bubblewrap preflight failed: $diagnostic"
+            exit 1
+          fi
+      - name: Prepare the Python interpreter for relocation
+        run: |
+          runtime_python=$(python -c 'import os,sys; print(os.path.realpath(sys.executable))')
+          sudo patchelf --set-rpath '$ORIGIN/../lib' "$runtime_python"
+          python --version
+      - name: Install native test dependencies
+        run: >-
+          python -m pip install -c requirements/service-security.txt
+          "pytest>=8,<10" "pytest-asyncio>=1" httpx httpx2 aiohttp python-dotenv PyYAML fastmcp
+          websockets fastapi psutil jsonschema langchain-core
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: inputs.harness == 'codex' || inputs.harness == 'claude-code'
+        with:
+          node-version: '24'
       - name: Stage the exact release
         run: python scripts/harness/manage_runtime.py stage "$HARNESS" "$VERSION" --root "$RUNNER_TEMP/staged" --manager uv
       - name: Verify the real client with isolated loopback inference
