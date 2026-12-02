@@ -10,6 +10,7 @@ import zipfile
 from utils.scoped_files import open_file, parts
 from backend.web_v2.research_delivery import project_files, report
 
+CASE_DOCUMENTS = ('README.md', 'REPORT.md')
 MAX_PREVIEW = 200_000
 MAX_ARCHIVE = 256 * 1024**2
 
@@ -125,10 +126,12 @@ class RsiPlaza:
         return result
 
     @staticmethod
-    def _documents(card, data, folder):
-        readme = '# ' + card['title'] + '\n\n' + card['summary'] + '\n\nThis RSI case contains research code and evidence. Follow its recorded evaluation and limitations when reproducing it.\n'
-        summary = report(data) if folder is not None else '# Research review\n\n' + json.dumps(data.get('review_spec', {}), ensure_ascii=False, indent=2)
-        return {'README.md': readme, 'REPORT.md': summary}
+    def _document(name, card, data, folder):
+        if name == 'README.md':
+            return '# ' + card['title'] + '\n\n' + card['summary'] + '\n\nThis RSI case contains research code and evidence. Follow its recorded evaluation and limitations when reproducing it.\n'
+        if folder is not None:
+            return report(data, folder)
+        return '# Research review\n\n' + json.dumps(data.get('review_spec', {}), ensure_ascii=False, indent=2)
 
     def detail(self, identity, sessions):
         if identity.startswith('scientist:'):
@@ -138,10 +141,11 @@ class RsiPlaza:
                     'readme': 'README.md', 'report': 'REPORT.md', 'download_url': '/api/rsi-plaza/cases/' + identity + '/download'}
         card, workspace, data, folder = self.resolve(identity, sessions)
         files = self._names(workspace, data, folder)
-        docs = self._documents(card, data, folder)
         files = [r for r in files if r['path'] != 'REPORT.md']
-        for name, text in docs.items():
-            if name not in {r['path'] for r in files}:
+        existing = {r['path'] for r in files}
+        for name in CASE_DOCUMENTS:
+            if name not in existing:
+                text = self._document(name, card, data, folder)
                 files.insert(0, {'path': name, 'size': len(text.encode())})
         from urllib.parse import quote
         return {**card, 'files': files, 'readme': 'README.md', 'report': 'REPORT.md',
@@ -162,9 +166,8 @@ class RsiPlaza:
             raise FileNotFoundError('File not found')
         if folder is None and path not in {data['source'], *data.get('files', {}), 'README.md', 'REPORT.md'}:
             raise FileNotFoundError('File not found')
-        docs = self._documents(card, data, folder)
         if path == 'REPORT.md' or (path == 'README.md' and folder is None and path not in {data['source'], *data.get('files', {})}):
-            raw = docs[path].encode()
+            raw = self._document(path, card, data, folder).encode()
             size = len(raw)
         else:
             try:
@@ -174,7 +177,7 @@ class RsiPlaza:
                     raw = stream.read(MAX_PREVIEW + 1)
             except FileNotFoundError:
                 if path != 'README.md': raise
-                raw = docs[path].encode()
+                raw = self._document(path, card, data, folder).encode()
                 size = len(raw)
         if b'\x00' in raw:
             return {'path': path, 'text': '', 'size': size, 'truncated': False, 'binary': True}
@@ -205,11 +208,12 @@ class RsiPlaza:
         files = [r for r in files if r['path'] != 'REPORT.md']
         archive = tempfile.SpooledTemporaryFile(max_size=8*1024**2)
         try:
-            docs = self._documents(card, data, folder)
+            existing = {r['path'] for r in files}
             with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as out:
                 total = 0
-                for name, text in docs.items():
-                    if name not in {r['path'] for r in files}:
+                for name in CASE_DOCUMENTS:
+                    if name not in existing:
+                        text = self._document(name, card, data, folder)
                         total += len(text.encode())
                         if total > MAX_ARCHIVE: raise ValueError('Case exceeds the archive budget')
                         out.writestr(name, text)

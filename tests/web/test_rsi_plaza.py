@@ -188,3 +188,28 @@ def test_local_legacy_model_exports_recorded_artifacts_without_execution(tmp_pat
         assert z.read('model.py').decode() == source
         assert json.loads(z.read('model.json'))['parameters']['bias'] == 0
     archive.close()
+
+
+def test_private_case_report_matches_scientist_and_other_files_skip_report_rendering(case, monkeypatch):
+    from backend.web_v2.research_delivery import report
+
+    service, identity, workspace = case
+    folder = workspace.parent
+    goal_file = folder / 'goal.json'
+    state = json.loads(goal_file.read_text())
+    state['cycles'] = [{'index': 0, 'status': 'completed'}]
+    goal_file.write_text(json.dumps(state))
+    episode = folder / 'episodes/cycle_000'
+    episode.mkdir(parents=True)
+    (episode / 'review.json').write_text(json.dumps({
+        'decision': 'needs_revision', 'summary': 'Check empty rows.', 'issues': ['Verify missing data.']}))
+    expected = report(state, folder)
+    assert 'Check empty rows.' in expected
+    assert service.preview(identity, {'alice'}, 'REPORT.md')['text'] == expected
+    with service.download(identity, {'alice'}) as archive, zipfile.ZipFile(archive) as project:
+        assert project.read('REPORT.md').decode() == expected
+    with pytest.raises(FileNotFoundError):
+        service.preview(identity, {'another-session'}, 'REPORT.md')
+    monkeypatch.setattr('backend.web_v2.rsi_plaza.report',
+                        lambda *args: pytest.fail('Source preview must not read the case review'))
+    assert service.preview(identity, {'alice'}, 'model.py')['text'] == (workspace / 'model.py').read_text()
