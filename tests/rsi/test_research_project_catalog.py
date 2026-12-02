@@ -212,12 +212,16 @@ def test_controls_ignore_future_labels_and_do_not_train_on_validation(manifest):
 
 def test_export_binds_manifest_and_uses_existing_campaign_admission(manifest, tmp_path):
     from agent.harness import Budget, ModelBinding, Profile
+    from agent.harness.free_catalog import free_routes
+    from agent.rsi.engine.openrouter_policy import is_openrouter
 
+    routes, _ = free_routes()
+    route = next(row for row in routes if row["protocol"] == "chat_completions" and is_openrouter(row["base_url"]))
     profile = Profile(
         "science_expert",
         "expert-kimi-code",
-        ModelBinding("dmxapi", "glm-4-flash", "https://www.dmxapi.cn/v1"),
-        Budget(wall_seconds=100, model_calls=10, tool_calls=10, output_tokens=4096),
+        ModelBinding("openrouter", route["model"], route["base_url"]),
+        Budget(wall_seconds=100, model_calls=10, tool_calls=10, output_tokens=min(4096, route["max_output_tokens"])),
     ).public()
     budget = {"max_cycles": 4, "model_calls": 40, "tool_calls": 40, "wall_seconds": 400}
     reference = save(tmp_path / "manifest.json", manifest)
