@@ -261,6 +261,7 @@ class Platform:
                 'model_type':'trained', 'runtime_id':'tabular', 'provenance':'user_training'}
 
     def model(self, owner, identity, detail=False):
+        require(isinstance(identity, str), 'Select a model')
         from mcp_tools.models.evolved.policy import is_rsi_model
         if is_rsi_model(identity):
             raise FileNotFoundError("RSI cases are available in RSI Plaza")
@@ -628,8 +629,19 @@ class Platform:
         return output
 
     def execute(self, identity):
+        from agent.rsi.engine.storage import file_lock
+
         path = self.path('jobs', identity)
-        job = read(path)
+        # Submission holds this lock until the durable queue handle is saved.
+        # A queued command can have no PID until a worker claims it.
+        with file_lock(self.root / '.jobs.lock'):
+            job = read(path)
+            queue_id = os.environ.get('VENUS_QUEUE_JOB_ID')
+            if queue_id and not job.get('queue_id'):
+                scheduled = self.queue.get(queue_id, job['owner'])
+                require(scheduled['metadata'].get('platform_job_id') == identity,
+                        'Queue record does not match the model job')
+                job['queue_id'] = queue_id
         def update(progress, message):
             job.update(status='running', progress=progress, message=message)
             write(path, job)

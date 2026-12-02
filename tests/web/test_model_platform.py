@@ -74,6 +74,28 @@ class ModelPlatformTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.p.upload(self.owner,'model.pkl',b'weights')
         with self.assertRaises(ValueError): self.p.upload(self.owner,'bad.json',b'[{"x":1},{"y":2}]')
 
+    def test_prediction_errors_are_actionable_and_owner_scoped(self):
+        app = FastAPI()
+        app.include_router(api.router)
+        with patch.object(api, 'service', self.p), TestClient(app) as visitor, TestClient(app) as other:
+            visitor.get('/api/model-platform/session')
+            owner = self.p.session(visitor.cookies[cookie_name('platform')])[1]
+            for invalid in (None, 1, ['example']):
+                response = visitor.post('/api/model-platform/predict', json={'model_id': invalid})
+                self.assertEqual(response.status_code, 422)
+            self.assertEqual(self.p.jobs(owner), [])
+            data = self.p.upload(owner, 'fixture.fasta', b'>sample\nACDEFGHIK')
+            model = next(m for m in self.p.official() if m['adapter'] == 'descriptors')
+            job = self.p.start(owner, 'predict', {'dataset_id': data['id'], 'model_id': model['id']}, launch=False)
+            url = '/api/model-platform/jobs/' + job['job_number'] + '/result'
+            self.assertEqual(visitor.get(url).status_code, 409)
+            self.p.execute(job['id'])
+            response = visitor.get(url)
+            self.assertEqual(response.json()['rows'][0]['length'], 9)
+            (self.p.root / 'results' / (job['id'] + '.json')).unlink()
+            self.assertEqual(visitor.get(url).status_code, 410)
+            self.assertEqual(other.get(url).status_code, 404)
+
     def test_http_cookie_ownership_and_csrf(self):
         app=FastAPI();app.include_router(api.router)
         with patch.object(api,'service',self.p):

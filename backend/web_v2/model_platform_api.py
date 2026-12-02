@@ -109,7 +109,10 @@ async def result(identity: str, who=Depends(owner)):
     j = await call(service.owned, 'jobs', identity, who)
     if j['status'] != 'completed':
         raise HTTPException(409, 'Results are not ready')
-    return FileResponse(service.root / 'results' / (identity + '.json'), media_type='application/json', filename='results.json', headers={'Cache-Control': 'no-store'})
+    path = service.root / 'results' / (identity + '.json')
+    if not await run_in_threadpool(path.is_file):
+        raise HTTPException(410, 'The result file is no longer available', headers={'Cache-Control': 'no-store'})
+    return FileResponse(path, media_type='application/json', filename='results.json', headers={'Cache-Control': 'no-store'})
 
 
 @router.get('/jobs')
