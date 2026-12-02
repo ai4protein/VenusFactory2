@@ -308,7 +308,7 @@ class AutonomousResearch:
         async with httpx.AsyncClient(timeout=profile.budget.request_seconds+30,trust_env=False) as client:
             headers = {'Authorization': 'Bearer ' + relay.token}
             for attempt in range(2):
-                calls_before = relay.calls if getattr(relay, 'sc_rate_limit_retry', None) else None
+                calls_before = relay.calls if getattr(relay, 'role_rate_limit_retry', None) else None
                 try:
                     with relay.policy.role_output(spec) if spec else nullcontext():
                         if payload.get('stream'):
@@ -327,8 +327,8 @@ class AutonomousResearch:
                     break
                 except (httpx.HTTPStatusError,httpx.TransportError) as exc:
                     if getattr(relay, '_rate_limited', False):
-                        retry = getattr(relay, 'sc_rate_limit_retry', None)
-                        if role != 'SC' or attempt or retry is None or relay.calls >= request_ceiling(role, profile.budget.model_calls):
+                        retry = getattr(relay, 'role_rate_limit_retry', None)
+                        if attempt or spec is None or retry is None or retry.role != role or relay.calls >= request_ceiling(role, profile.budget.model_calls):
                             raise
                         ticket = await retry.authorize(relay, calls_before)
                         if ticket is None:
@@ -530,7 +530,10 @@ class AutonomousResearch:
             if event.get('kind')=='research_tool_status':
                 timeline.tool(event)
                 self.record_development_progress(event, development)
+        from .review_rate_limit import RETRY_ROLES, RoleRateLimitRetry
         def phase(role):
+            relay.role_rate_limit_retry = (RoleRateLimitRetry(role, started + profile.budget.wall_seconds)
+                                           if role in RETRY_ROLES else None)
             timeline.phase(role)
         try:
             async with gateway(policy=policy,upstream_url=profile.model.base_url,api_key=self.credential,output=folder/'model_requests.jsonl',timeout_s=profile.budget.request_seconds,stop_on_rate_limit=True) as relay:
@@ -725,8 +728,6 @@ class AutonomousResearch:
                 context['execution']['step_checks']=step_checks
                 progress['step_checks']=step_checks
                 phase('SC')
-                from .review_rate_limit import ReviewRateLimitRetry
-                relay.sc_rate_limit_retry = ReviewRateLimitRetry(started + profile.budget.wall_seconds)
                 progress.pop('reviewed_episode',None)
                 progress['research_completed']=False
                 declared_plans=user_plan_revisions(context)

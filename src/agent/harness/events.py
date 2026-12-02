@@ -186,14 +186,16 @@ def audit_requests(path, *, native_context=None):
     native_recovery = audit_native_context_recovery(native_context, records, requests, responses)
     recovered = {row["failed_call"] for row in native_recovery["recovered_calls"]} if native_recovery and native_recovery["valid"] else set()
     from .review_rate_limit import audit_retry
-    sc_retry = audit_retry(records, requests, responses)
-    if sc_retry and sc_retry["valid"]:
+    role_retry = audit_retry(records, requests, responses)
+    if role_retry and role_retry["valid"]:
         native_calls = {call for row in (native_recovery or {}).get("recovered_calls", ())
                         for call in (row["failed_call"], row["successful_call"])}
-        if {sc_retry["failed_call"], sc_retry["successful_call"]} & native_calls:
-            sc_retry = {"valid": False}
+        role_pairs = role_retry["recovered_calls"]
+        role_calls = {call for row in role_pairs for call in (row["failed_call"], row["successful_call"])}
+        if role_calls & native_calls:
+            role_retry = {"valid": False}
         else:
-            recovered.add(sc_retry["failed_call"])
+            recovered.update(row["failed_call"] for row in role_pairs)
     # Keep the source log and physical accounting intact. Existing recovery rules
     # independently audit the remaining calls; neither mechanism can mask errors
     # or claim the same failed attempt twice.
@@ -221,7 +223,11 @@ def audit_requests(path, *, native_context=None):
         result["uninterrupted_passed"] = False
         result["total_failed_attempts"] = sum(row.get("status") != 200 or row.get("completed") is not True for row in responses)
         result["passed"] = bool(result["passed"] and native_recovery["valid"])
-    if sc_retry is not None:
-        result.update(sc_rate_limit_recovery=sc_retry, uninterrupted_passed=False)
-        result["passed"] = bool(result["passed"] and sc_retry["valid"])
+    if role_retry is not None:
+        result.update(role_rate_limit_recovery=role_retry, uninterrupted_passed=False)
+        if any(row["event"] == "sc_rate_limit_backoff" for row in records):
+            legacy = next((r for r in role_retry.get("recovered_calls", []) if r["role"] == "SC"), {})
+            result["sc_rate_limit_recovery"] = {"valid": role_retry["valid"],
+                                                **{k: v for k, v in legacy.items() if k != "role"}}
+        result["passed"] = bool(result["passed"] and role_retry["valid"])
     return result

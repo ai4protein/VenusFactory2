@@ -60,11 +60,11 @@ class ModelGateway(HistoricalModelGateway):
     def rate_limit_blocks(self, request):
         if not self._rate_limited:
             return False
-        retry = getattr(self, "sc_rate_limit_retry", None)
+        retry = getattr(self, "role_rate_limit_retry", None)
         return retry is None or not retry.consume(request, self.calls)
 
     async def record_upstream_rejection(self, response, call):
-        retry = getattr(self, "sc_rate_limit_retry", None)
+        retry = getattr(self, "role_rate_limit_retry", None)
         if retry is None or response.status_code != 429:
             return await super().record_upstream_rejection(response, call)
         from agent.harness.review_rate_limit import classify_throttle
@@ -74,9 +74,9 @@ class ModelGateway(HistoricalModelGateway):
         return evidence
 
     def record(self, value):
-        retry = getattr(self, "sc_rate_limit_retry", None)
+        retry = getattr(self, "role_rate_limit_retry", None)
         if retry is not None:
-            if value.get("event") == "request" and value.get("role_output") == "SC":
+            if value.get("event") == "request" and value.get("role_output") == retry.role:
                 value = {**value, **retry.request_evidence(self, value["call"])}
             elif retry.completed(value):
                 self._rate_limited = False
