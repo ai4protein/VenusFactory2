@@ -122,7 +122,7 @@ CRITERIA=('research_plan_executed','research_outputs_reviewed','capability_admis
 ROLES={
  'REVIEW':REVIEW_PROMPT,
  'PI':"You are the Principal Investigator. Interpret the user's protein, property, materials and research objective. Choose one testable next experiment using the available data, tools and budget. For model development, propose a plausible feature representation, learning method and conventional comparison, and explain the scientific reason for the next revision using measured feedback. State assumptions that data inspection must check. Preserve the actual target and observed measurements. Return a concise public research direction; execution results come from the implementation phase.",
- 'CB':'You are the Computational Biologist. Turn the PI direction into 1..6 meaningful milestones (maximum 24) for this objective and its supplied materials. Return one JSON object: {"summary":"...","deliverable":"model","steps":[{"id":"step1","title":"...","acceptance":"measured endpoint and evidence","approach":"specific method and comparison","verification":"model"}],"needs_input":[]}. For each training or revision step, name the feature representation, learner or training procedure, comparison and scientific rationale in approach. Choose a conventional baseline suited to the data; get_research_baseline provides sequence regression and multilabel controls when applicable, with reference provenance. Use enabled tools and inspect actual inputs before setting sample counts or performance requirements. Acceptance fixes the research endpoint, observed data, splits and required evidence; approach records the method and may change after failed experiments. Preserve existing step IDs, acceptance criteria and verified completed steps. The host manages status and evidence. Use progress.user_updates and revision_history when replanning. Place needs_input only at the plan top level, for specific missing information that blocks every useful next step and cannot be obtained from supplied materials or public sources. Choose reasonable assumptions for optional preferences. Seek public measured data through enabled tools when necessary; never replace missing measurements with invented data or a different property\'s proxy labels. Describe prospective work; do not claim experiments or results before execution.',
+ 'CB':'You are the Computational Biologist. Turn the PI direction into 1..6 meaningful milestones (maximum 24) for this objective and its supplied materials. Return one JSON object with summary, deliverable, steps and needs_input. Give each milestone an id, title, acceptance criteria, approach and verification kind aligned with the requested outcome. For each training or revision step, name the feature representation, learner or training procedure, comparison and scientific rationale in approach. Choose a conventional baseline suited to the data; get_research_baseline provides sequence regression and multilabel controls when applicable, with reference provenance. Use enabled tools and inspect actual inputs before setting sample counts or performance requirements. Acceptance fixes the research endpoint, observed data, splits and required evidence; approach records the method and may change after failed experiments. Preserve existing step IDs, acceptance criteria and verified completed steps. The host manages status and evidence. Use progress.user_updates and revision_history when replanning. Place needs_input only at the plan top level, for specific missing information that blocks every useful next step and cannot be obtained from supplied materials or public sources. Choose reasonable assumptions for optional preferences. Seek public measured data through enabled tools when necessary; never replace missing measurements with invented data or a different property\'s proxy labels. Describe prospective work; do not claim experiments or results before execution.',
  'SC':sc_acceptance.PROMPT,
 }
 
@@ -192,6 +192,13 @@ def parse_plan(text, previous=None, *, objective='', live_proposal=False):
     # model/tool development into an analysis-only completion.
     previous_deliverable=(previous or {}).get('deliverable')
     if model_goal(objective) or previous_deliverable=='model':value['deliverable']='model'
+    elif (live_proposal and not previous and value.get('deliverable') == 'model'
+          and not value['needs_input']
+          and all(step.get('verification') in {'artifact', 'execution'} for step in value['steps'])):
+        # Repair an inconsistent first plan before switching the attached inputs to a training-only view.
+        raise ValueError("The proposed model plan only verifies files or ordinary computations. "
+                         "Choose tool for reusable software or analysis for a result. If the objective "
+                         "requires a fitted predictor, include the milestone verifying its measured model or revision.")
     elif previous_deliverable=='tool' and value.get('deliverable')!='model':value['deliverable']='tool'
     else:value.setdefault('deliverable','analysis')
     if value['deliverable']=='analysis':
@@ -260,10 +267,11 @@ class AutonomousResearch:
             from .research_verification_contract import VERIFICATION_DESCRIPTION
             instruction += ' For each step, choose verification: ' + VERIFICATION_DESCRIPTION + ' Host records must support completion. '
             instruction += (' Include deliverable in the plan JSON: model, tool or analysis. '
-                'Choose model for predictive-model development from wet-lab data or a paper extension, '
-                'even when the short user topic does not use the word model. Choose tool for a reusable '
-                'method or workflow. Analysis is a final deliverable only when the research goal itself '
-                'asks for an analysis; data inspection is not a substitute for a requested model. '
+                'Choose tool for a reusable program or procedure with specified behavior, and analysis '
+                'for a one-off finding or report. Choose model when the outcome requires learning a '
+                'predictive relationship from data. Include the measured model or revision milestone '
+                'in that case, even if the topic does not name an algorithm. Supplied data and a request '
+                'to test software do not by themselves imply model training. '
                 'Use the supplied materials and subsequent observations to choose a feasible strategy; '
                 'the first plan is provisional until inputs have been inspected. '
                 'Group related measurements into one computation milestone, not one step per reported scalar. '

@@ -33,6 +33,22 @@ def test_plan_cannot_replace_the_target_steps_or_self_declare_success():
     changed=plan();changed['steps'][0]['acceptance']='Just say done'
     assert parse_plan(json.dumps(changed),first)['steps'][0]['acceptance']==first['steps'][0]['acceptance']
 
+@pytest.mark.parametrize("verification", ["artifact", "execution"])
+def test_first_live_model_plan_with_only_generic_evidence_goes_back_to_planner(verification):
+    proposal = plan()
+    proposal["deliverable"] = "model"
+    proposal["steps"][0]["verification"] = verification
+    objective = "Build a reusable measurement checking script."
+    with pytest.raises(ValueError, match="Choose tool for reusable software"):
+        parse_plan(json.dumps(proposal), objective=objective, live_proposal=True)
+
+    proposal["deliverable"] = "tool"
+    assert parse_plan(json.dumps(proposal), objective=objective, live_proposal=True)["deliverable"] == "tool"
+    proposal["deliverable"] = "model"
+    proposal["steps"][0]["verification"] = "model"
+    assert parse_plan(json.dumps(proposal), objective="Estimate a value from examples.", live_proposal=True)["deliverable"] == "model"
+
+
 def test_workspace_rejects_paths_outside_the_goal(tmp_path):
     outside=tmp_path/'secret';outside.write_text('private');work=tmp_path/'work';work.mkdir()
     (work/'link').symlink_to(outside)
