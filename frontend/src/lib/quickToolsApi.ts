@@ -50,7 +50,7 @@ const DEFAULT_META: QuickToolsMeta = {
     "SASA value (PDB only)",
     "Secondary structure (PDB only)"
   ],
-  llm_models: ["DeepSeek", "ChatGPT", "Gemini"],
+  llm_models: [],
   mode: "local",
   online_fasta_limit: 50,
   online_sequence_design_limit: 50,

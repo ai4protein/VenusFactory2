@@ -27,6 +27,7 @@ from langchain_core.callbacks import CallbackManagerForLLMRun
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.outputs import ChatGeneration, ChatResult
 
+from agent.model_config import endpoint_api_key, load_model_config, require_model_route
 from agent.model_registry import get_default_model_id, resolve_endpoint
 from logger import get_logger
 
@@ -93,8 +94,8 @@ class ChatAnthropicLLM(BaseChatModel):
         # Honor a fully-specified (base_url + api_key) pair verbatim — this is
         # the "custom Anthropic-compat endpoint" path and must not be overridden
         # by registry resolution.
-        if explicit_base_url and explicit_api_key:
-            self.api_key = explicit_api_key
+        if explicit_base_url:
+            self.api_key = explicit_api_key or endpoint_api_key(explicit_base_url, load_model_config())
             self.base_url = explicit_base_url
             self.model_name = model_name
         else:
@@ -255,6 +256,7 @@ class ChatAnthropicLLM(BaseChatModel):
         safe_extra = {k: v for k, v in kwargs.items() if k not in ("model", "api_key", "anthropic-version")}
         payload.update(safe_extra)
 
+        require_model_route(self.model_name, self.base_url)
         url = f"{self.base_url.rstrip('/')}/messages"
         response = requests.post(url, headers=self._build_headers(), json=payload, timeout=300)
         if response.status_code != 200:
@@ -282,6 +284,7 @@ class ChatAnthropicLLM(BaseChatModel):
         safe_extra = {k: v for k, v in kwargs.items() if k not in ("model", "api_key", "anthropic-version")}
         payload.update(safe_extra)
 
+        require_model_route(self.model_name, self.base_url)
         url = f"{self.base_url.rstrip('/')}/messages"
         timeout = aiohttp.ClientTimeout(total=300)
         async with aiohttp.ClientSession(timeout=timeout) as session:

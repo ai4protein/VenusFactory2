@@ -9,13 +9,22 @@
 # Re-read on every page load / Science Expert request.
 # Override path: VENUS_MODEL_CONFIG=/abs/path/model-config.yaml
 
-active: dmx
+active: openrouter
 
 temperature: 0.2
 max_tokens: 8192
 code_max_tokens: 10000
 
 endpoints:
+  openrouter:
+    model: nvidia/nemotron-3.5-lightning:free
+    label: Nemotron 3.5 Lightning
+    provider: openrouter
+    base_url: https://openrouter.ai/api/v1
+    api_compatible: openai
+    api_key_env: OPENROUTER_API_KEY
+
+  # Additional endpoints require VENUS_LLM_ROUTE_POLICY=configured.
   dmx:
     model: glm-4-flash
     label: GLM 4 Flash (DMXAPI)

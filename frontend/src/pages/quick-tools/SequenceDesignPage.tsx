@@ -91,7 +91,7 @@ const DEFAULT_META: QuickToolsMeta = {
   dataset_mapping_function: [],
   residue_mapping_function: [],
   protein_properties_function: [],
-  llm_models: ["DeepSeek", "ChatGPT", "Gemini"]
+  llm_models: []
 };
 
 type SequenceDesignPageProps = {
@@ -126,7 +126,7 @@ export function SequenceDesignPage({ workspaceEnabled = false }: SequenceDesignP
   const [resultPayload, setResultPayload] = useState<Record<string, unknown> | null>(null);
   const [aiSummary, setAiSummary] = useState("");
   const [enableAi, setEnableAi] = useState(false);
-  const [llmProvider, setLlmProvider] = useState(DEFAULT_META.llm_models[0]);
+  const [llmProvider, setLlmProvider] = useState("");
   const [progress, setProgress] = useState(0);
   const [progressMessage, setProgressMessage] = useState("");
   const onlineSequenceDesignLimit = meta.online_limit_enabled ? Math.max(1, meta.online_sequence_design_limit ?? 50) : 512;

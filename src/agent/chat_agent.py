@@ -42,7 +42,7 @@ from agent.prompts import (
     SC_PROMPT,
 )
 from agent.hooks import get_default_hooks
-from agent.model_config import applies_to_model, apply_to_llm, load_model_config
+from agent.model_config import applies_to_model, apply_to_llm, endpoint_api_key, load_model_config, prepare_chat_payload, require_model_route
 from agent.model_registry import get_default_model_id, resolve_endpoint
 from agent.skills import get_skills_metadata_string
 from agent.tracing import LLMSpanData, start_span
@@ -164,28 +164,21 @@ class Chat_LLM(BaseChatModel):
         explicit_api_key = kwargs.get("api_key")
         # Legacy env / config override: CHAT_BASE_URL pinned a single endpoint.
         cfg_base_url = llm_cfg.base_url or ""
-        cfg_api_key = llm_cfg.api_key or ""
 
         runtime = load_model_config()
         model_name = explicit_model or llm_cfg.model_name or runtime.model or get_default_model_id()
-        self._uses_runtime_config = applies_to_model(model_name)
-
-        # If caller (or legacy .env) fully specifies both base_url and api_key,
-        # honor that pair verbatim — this is the "custom OpenAI-style endpoint" path
-        # and must not be silently overridden by registry resolution.
         forced_base_url = explicit_base_url or cfg_base_url
-        forced_api_key = explicit_api_key or cfg_api_key
-
-        if forced_base_url and forced_api_key and not self._uses_runtime_config:
-            self.api_key = forced_api_key
-            self.base_url = forced_base_url
+        self._uses_runtime_config = not forced_base_url and not explicit_api_key and applies_to_model(model_name)
+        if forced_base_url:
+            require_model_route(model_name, forced_base_url)
             self.model_name = model_name
+            self.base_url = forced_base_url
+            self.api_key = explicit_api_key or endpoint_api_key(forced_base_url, runtime)
         else:
             resolved = resolve_endpoint(model_name, api_key=explicit_api_key or "")
-            self.api_key = explicit_api_key or cfg_api_key or resolved.api_key
-            self.base_url = forced_base_url or resolved.base_url
-            # resolved.model_id may differ from model_name when routed through a gateway alias.
-            self.model_name = resolved.model_id or model_name
+            self.api_key = resolved.api_key
+            self.base_url = resolved.base_url
+            self.model_name = resolved.model_id
         if self._uses_runtime_config:
             apply_to_llm(self)
         if "max_tokens" not in kwargs and llm_cfg.max_tokens:
@@ -222,6 +215,7 @@ class Chat_LLM(BaseChatModel):
         }
         if getattr(self, "_bound_tools", None):
             payload["tools"] = _tools_to_openai_schema(self._bound_tools)
+        payload = prepare_chat_payload(self.base_url, payload)
 
         with start_span("llm.generate", LLMSpanData(model_name=self.model_name)) as _span:
             import requests
@@ -310,6 +304,7 @@ class Chat_LLM(BaseChatModel):
         }
         if getattr(self, "_bound_tools", None):
             payload["tools"] = _tools_to_openai_schema(self._bound_tools)
+        payload = prepare_chat_payload(self.base_url, payload)
 
         import requests as req_lib
         response = req_lib.post(
@@ -378,6 +373,7 @@ class Chat_LLM(BaseChatModel):
         }
         if getattr(self, "_bound_tools", None):
             payload["tools"] = _tools_to_openai_schema(self._bound_tools)
+        payload = prepare_chat_payload(self.base_url, payload)
 
         timeout = aiohttp.ClientTimeout(total=300)
         async with aiohttp.ClientSession(timeout=timeout) as session:
@@ -514,6 +510,7 @@ class Chat_LLM(BaseChatModel):
         }
         if getattr(self, "_bound_tools", None):
             payload["tools"] = _tools_to_openai_schema(self._bound_tools)
+        payload = prepare_chat_payload(self.base_url, payload)
 
         with start_span("llm.agenerate", LLMSpanData(model_name=self.model_name)) as _span:
             timeout = aiohttp.ClientTimeout(total=300)
@@ -590,7 +587,7 @@ def make_llm(model_name: str | None = None, **kwargs: Any) -> BaseChatModel:
     multiple LLM classes.
 
     Each model uses its ``base_url`` from ``models.yaml``
-    (glm-4-flash goes through DMXAPI; others stay on official endpoints).
+    subject to the deployment route policy.
     """
     effective = model_name or get_default_model_id()
     resolved = resolve_endpoint(effective, api_key=kwargs.get("api_key", "") or "")

@@ -11,6 +11,11 @@ from pydantic import BaseModel, Field
 from agent.chat_anthropic import ChatAnthropicLLM, _tools_to_anthropic_schema
 
 
+@pytest.fixture(autouse=True)
+def private_provider_policy(monkeypatch):
+    monkeypatch.setenv("VENUS_LLM_ROUTE_POLICY", "configured")
+
+
 # ---------------------------------------------------------------------------
 # _build_payload
 # ---------------------------------------------------------------------------

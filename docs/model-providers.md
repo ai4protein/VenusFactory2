@@ -1,6 +1,8 @@
 # Configure conversational model APIs
 
-For a local deployment, fill in a provider's API key and exact model ID in the repository's `.env`, or in **Administration → Environment → LLMs**. Expand the provider card to edit its API key, model IDs, endpoint and limits. Restart the backend and workers together, then start a new conversation and choose that model. Existing conversations keep their original model binding.
+The bundled deployment uses OpenRouter free models. Set `OPENROUTER_API_KEY` and restart the service. Its default model is `nvidia/nemotron-3.5-lightning:free`.
+
+To use private API providers locally, set `VENUS_LLM_ROUTE_POLICY=configured` and fill in the provider's API key and exact model ID in the repository's `.env`, or in **Administration → Environment → LLMs**. Expand the provider card to edit its API key, model IDs, endpoint and limits. Restart the backend and workers together, then start a new conversation and choose that model. Existing conversations keep their original model binding.
 
 ```dotenv
 OPENAI_API_KEY=your-api-key
@@ -37,7 +39,7 @@ Keys remain in the host backend. Isolated harnesses receive a temporary local re
 
 ## Online deployments and existing free routes
 
-Online mode continues to use only the enabled zero-price routes in `configs/harness/free_execution_catalog.json` (or `VENUS_EXECUTION_CATALOG`). Official API environment settings do not add paid models to online selectors or permit paid execution. DMXAPI and OpenRouter keys, default selections, quota limits and zero-cost checks are unchanged. There is no automatic fallback to an official paid API.
+Online mode continues to use only the enabled zero-price routes in `configs/harness/free_execution_catalog.json` (or `VENUS_EXECUTION_CATALOG`). Official API environment settings do not add paid models to online selectors or permit paid execution. With `VENUS_LLM_ROUTE_POLICY=openrouter_free`, both deployments admit only OpenRouter free routes. The bundled catalog uses this policy by default. This applies to new selections, saved execution bindings, legacy endpoints and model requests. An explicit custom catalog retains its configured providers unless the operator sets the strict policy.
 
 `model-config.yaml` remains available for legacy callers; new Web conversations use the shared execution catalog and these environment settings.
 

@@ -12,10 +12,9 @@ from typing import Any, Dict, List, Generator, Optional, Tuple
 import pandas as pd
 import numpy as np
 import plotly.graph_objects as go
-from mcp_tools.common.constants import LLM_MODELS
 from mcp_tools.common.common_utils import create_tar_archive, get_save_path
 from mcp_tools.common.file_handlers import process_fasta_file
-from mcp_tools.common.llm_helpers import LLMConfig, call_llm_api, format_expert_response, generate_mutation_ai_prompt, get_api_key, get_chat_base_url
+from mcp_tools.common.llm_helpers import LLMConfig, call_llm_api, format_expert_response, generate_mutation_ai_prompt, get_api_key, get_chat_base_url, summary_models
 from mcp_tools.common.data_processors import get_total_residues_count, prepare_top_residue_heatmap_data
 from mcp_tools.common.visualization import generate_plotly_heatmap
 from mcp_tools.common.prediction_runners import run_zero_shot_prediction
@@ -147,7 +146,7 @@ def handle_mutation_prediction_advance(
             llm_config = LLMConfig(
                 api_key, llm_model,
                 get_chat_base_url(),
-                LLM_MODELS.get(llm_model, "")
+                summary_models().get(llm_model, "")
             )
             prompt = generate_mutation_ai_prompt(display_df, model_name, effective_function_selection)
             ai_summary = call_llm_api(llm_config, prompt)

@@ -8,37 +8,29 @@ import pandas as pd
 
 from .constants import LLM_MODELS
 
-def get_chat_base_url() -> str:
-    """API base URL for chat/LLM (CHAT_BASE_URL, else model-config.yaml)."""
-    env_url = os.getenv("CHAT_BASE_URL", "").strip()
-    if env_url:
-        return env_url
-    try:
+def summary_models() -> dict[str, str]:
+    from agent.harness.free_catalog import openrouter_only
+    if openrouter_only():
         from agent.model_config import load_model_config
-        return load_model_config().base_url or "https://www.dmxapi.cn/v1"
-    except Exception:
-        return "https://www.dmxapi.cn/v1"
+        model = load_model_config().model
+        return {model: model}
+    return LLM_MODELS
+
+
+def get_chat_base_url() -> str:
+    from agent.harness.free_catalog import openrouter_only
+    from agent.model_config import load_model_config
+    runtime = load_model_config()
+    if openrouter_only():
+        return runtime.base_url
+    return os.getenv("CHAT_BASE_URL", "").strip() or runtime.base_url
 
 
 def get_api_key(llm_provider: str, user_input_key: str = "") -> Optional[str]:
-    """Get API key from .env (OPENAI_API_KEY) or user input."""
-    try:
-        from agent.model_config import load_model_config
-        runtime_key = load_model_config().resolve_api_key()
-    except Exception:
-        runtime_key = ""
-    env_api_key = (
-        os.getenv("CHAT_API_KEY")
-        or runtime_key
-        or os.getenv("DMXAPI_API_KEY")
-        or os.getenv("OPENAI_API_KEY")
-        or os.getenv("DEEPSEEK_API_KEY")
-    )
-    if env_api_key and env_api_key.strip():
-        return env_api_key.strip()
-    if user_input_key and user_input_key.strip():
-        return user_input_key.strip()
-    return None
+    from agent.model_config import endpoint_api_key, load_model_config
+    key = endpoint_api_key(get_chat_base_url(), load_model_config())
+    return key or user_input_key.strip() or None
+
 
 
 @dataclass
@@ -52,32 +44,14 @@ class LLMConfig:
 
 def call_llm_api(config: LLMConfig, prompt: str) -> str:
     """Make API call to LLM service."""
-    if config.llm_name == "ChatGPT":
-        headers = {
-            "Authorization": f"Bearer {config.api_key}",
-            "Content-Type": "application/json"
-        }
-        data = {
-            "model": config.model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": "You are an expert protein scientist. Provide clear, structured, and insightful analysis based on the data provided. Do not ask interactive questions."
-                },
-                {
-                    "role": "user",
-                    "content": prompt
-                }
-            ],
-            "temperature": 0.3,
-            "max_tokens": 2000
-        }
-        endpoint = f"{config.api_base}/chat/completions"
-
-    elif config.llm_name == "Gemini":
-        headers = {
-            "Content-Type": "application/json"
-        }
+    from agent.model_config import prepare_chat_payload, require_model_route
+    from agent.rsi.engine.openrouter_policy import free_model_id, is_openrouter, verify_free_response
+    require_model_route(config.model, config.api_base)
+    base = config.api_base.rstrip("/")
+    openrouter = is_openrouter(base)
+    native_gemini = config.llm_name == "Gemini" and not openrouter and not base.endswith("/openai")
+    if native_gemini:
+        headers = {"Content-Type": "application/json", "x-goog-api-key": config.api_key}
         data = {
             "contents": [{
                 "parts": [{
@@ -89,7 +63,7 @@ def call_llm_api(config: LLMConfig, prompt: str) -> str:
                 "maxOutputTokens": 2000
             }
         }
-        endpoint = f"{config.api_base}/models/{config.model}:generateContent?key={config.api_key}"
+        endpoint = f"{base}/models/{config.model}:generateContent"
 
     else:
         headers = {
@@ -111,19 +85,22 @@ def call_llm_api(config: LLMConfig, prompt: str) -> str:
             "temperature": 0.3,
             "max_tokens": 2000
         }
-        endpoint = f"{config.api_base}/chat/completions"
+        endpoint = f"{base}/chat/completions"
 
+        data = prepare_chat_payload(base, data)
     try:
         response = requests.post(
             endpoint,
             headers=headers,
             json=data,
-            timeout=60
+            timeout=60, allow_redirects=False
         )
         response.raise_for_status()
+        if openrouter and free_model_id(config.model):
+            verify_free_response(response.content, False, config.model)
         response_json = response.json()
 
-        if config.llm_name == "Gemini":
+        if native_gemini:
             if "candidates" in response_json and len(response_json["candidates"]) > 0:
                 return response_json["candidates"][0]["content"]["parts"][0]["text"]
             else:

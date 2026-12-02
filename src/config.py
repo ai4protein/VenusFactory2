@@ -111,37 +111,22 @@ class LLMConfig:
     def from_env(cls) -> LLMConfig:
         # Import here to avoid a circular import at module load time (config <- agent.*).
         try:
-            from agent.model_config import load_model_config
-            runtime = load_model_config()
-            default_model = runtime.model
-            runtime_key = runtime.resolve_api_key()
-            default_temperature = runtime.temperature
-            default_max_tokens = runtime.max_tokens
-            default_code_max_tokens = runtime.code_max_tokens
-        except Exception:
-            default_model = "glm-4-flash"
-            runtime_key = ""
-            default_temperature = 0.2
-            default_max_tokens = 8192
-            default_code_max_tokens = 10000
-        # API key: env > model-config.yaml > legacy provider envs.
-        api_key = (
-            _env("CHAT_API_KEY")
-            or runtime_key
-            or _env("DMXAPI_API_KEY")
-            or _env("OPENAI_API_KEY")
-            or _env("DEEPSEEK_API_KEY")
-        )
-        # base_url: empty (default) = let Chat_LLM resolve per-model via registry.
-        # An explicit CHAT_BASE_URL still forces a single endpoint (legacy / gateway mode).
-        base_url = _env("CHAT_BASE_URL", "")
+            from agent.harness.free_catalog import openrouter_only
+            from agent.model_config import endpoint_api_key, load_model_config
+        except ImportError:
+            # Standalone tools may omit optional Agent dependencies.
+            return cls()
+        runtime = load_model_config()
+        strict = openrouter_only()
+        base_url = "" if strict else _env("CHAT_BASE_URL")
+        api_key = endpoint_api_key(base_url or runtime.base_url, runtime)
         return cls(
             api_key=api_key,
             base_url=base_url,
-            model_name=_env("CHAT_MODEL_NAME") or default_model,
-            temperature=_env_float("CHAT_TEMPERATURE", default_temperature),
-            max_tokens=_env_int("CHAT_MAX_TOKENS", default_max_tokens),
-            code_max_tokens=_env_int("CHAT_CODE_MAX_TOKENS", default_code_max_tokens),
+            model_name=runtime.model if strict else (_env("CHAT_MODEL_NAME") or runtime.model),
+            temperature=_env_float("CHAT_TEMPERATURE", runtime.temperature),
+            max_tokens=_env_int("CHAT_MAX_TOKENS", runtime.max_tokens),
+            code_max_tokens=_env_int("CHAT_CODE_MAX_TOKENS", runtime.code_max_tokens),
         )
 
     def with_overrides(self, **kwargs: Any) -> LLMConfig:

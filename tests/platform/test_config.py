@@ -78,7 +78,8 @@ class TestLLMConfig:
         assert overridden.model_name == "gpt-4"
 
     def test_from_env(self, monkeypatch):
-        monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+        monkeypatch.setenv("VENUS_LLM_ROUTE_POLICY", "configured")
+        monkeypatch.setenv("CHAT_API_KEY", "sk-test")
         monkeypatch.setenv("CHAT_MODEL_NAME", "test-model")
         cfg = LLMConfig.from_env()
         assert cfg.api_key == "sk-test"

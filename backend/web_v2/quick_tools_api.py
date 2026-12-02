@@ -17,6 +17,7 @@ import pandas as pd
 from backend.web_v2.compute_access import metered_prediction
 from fastapi import Request, APIRouter, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
+from agent.model_config import default_summary_provider
 from pydantic import BaseModel, ConfigDict, Field
 
 from mcp_tools.tools.runtime_tool_policy import assert_local_feature
@@ -31,8 +32,7 @@ from mcp_tools.common.common_utils import (
     resolve_web_v2_client_path,
     to_web_v2_public_path,
 )
-from mcp_tools.common.constants import LLM_MODELS
-from mcp_tools.common.llm_helpers import LLMConfig, call_llm_api, get_api_key, get_chat_base_url
+from mcp_tools.common.llm_helpers import LLMConfig, call_llm_api, get_api_key, get_chat_base_url, summary_models
 from mcp_tools.common.file_handlers import validate_and_normalize_fasta_content
 from mcp_tools.common.prediction_runners import run_zero_shot_prediction
 from mcp_tools.common.data_processors import prepare_top_residue_heatmap_data
@@ -427,7 +427,7 @@ async def quick_tools_meta():
         "dataset_mapping_function": list(web_ui.get("dataset_mapping_function", {}).keys()),
         "residue_mapping_function": list(web_ui.get("residue_mapping_function", {}).keys()),
         "protein_properties_function": web_ui.get("protein_properties_function", []),
-        "llm_models": list(LLM_MODELS.keys()),
+        "llm_models": list(summary_models()),
         "mode": _runtime_mode(),
         "online_fasta_limit": _ONLINE_FASTA_LIMIT,
         "online_sequence_design_limit": _ONLINE_SEQUENCE_DESIGN_LIMIT,
@@ -530,7 +530,7 @@ async def download_quick_tool_result(request: Request, file_path: str, inline: b
 class QuickToolAiSummaryBody(BaseModel):
     tool: str = Field(..., description="Tool name, such as mutation/function/residue/properties.")
     task: str = Field(default="", description="Task name selected by user.")
-    llm_provider: str = Field(default="DeepSeek", description="LLM provider name.")
+    llm_provider: str = Field(default_factory=default_summary_provider, description="LLM provider name.")
     user_api_key: str = Field(default="", description="Optional user provided API key.")
     result_payload: dict = Field(default_factory=dict, description="API result JSON payload.")
 
@@ -541,10 +541,11 @@ def quick_tool_ai_summary(body: QuickToolAiSummaryBody):
     api_key = get_api_key(body.llm_provider, body.user_api_key)
     if not api_key:
         raise HTTPException(status_code=400, detail="No API key available. Set OPENAI_API_KEY or provide key.")
-    if body.llm_provider not in LLM_MODELS:
+    models = summary_models()
+    if body.llm_provider not in models:
         raise HTTPException(status_code=400, detail=f"Unsupported LLM provider: {body.llm_provider}")
 
-    model = LLM_MODELS[body.llm_provider]
+    model = models[body.llm_provider]
     prompt = (
         "You are an expert protein scientist.\n"
         f"Tool: {body.tool}\n"

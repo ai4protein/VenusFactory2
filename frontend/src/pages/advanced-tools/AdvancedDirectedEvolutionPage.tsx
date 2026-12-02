@@ -67,7 +67,7 @@ const DEFAULT_META: AdvancedToolsMeta = {
   residue_model_mapping_function: ["ESM2-650M"],
   dataset_mapping_function: { Solubility: ["DeepSol"] },
   residue_mapping_function: { "Activity Site": ["Protein_Mutation"] },
-  llm_models: ["DeepSeek", "ChatGPT", "Gemini"]
+  llm_models: []
 };
 
 type AdvancedDirectedEvolutionPageProps = {
@@ -86,7 +86,7 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
   const [error, setError] = useState("");
   const [resultPayload, setResultPayload] = useState<Record<string, unknown> | null>(null);
   const [enableAi, setEnableAi] = useState(false);
-  const [llmProvider, setLlmProvider] = useState(DEFAULT_META.llm_models[0]);
+  const [llmProvider, setLlmProvider] = useState("");
   const [progress, setProgress] = useState(0);
   const [progressMessage, setProgressMessage] = useState("");
 

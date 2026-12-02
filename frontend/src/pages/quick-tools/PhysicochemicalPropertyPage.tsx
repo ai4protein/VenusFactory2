@@ -62,7 +62,7 @@ const DEFAULT_META: QuickToolsMeta = {
     "SASA value (PDB only)",
     "Secondary structure (PDB only)"
   ],
-  llm_models: ["DeepSeek", "ChatGPT", "Gemini"]
+  llm_models: []
 };
 
 type PhysicochemicalPropertyPageProps = {
@@ -84,7 +84,7 @@ export function PhysicochemicalPropertyPage({ workspaceEnabled = false }: Physic
   const [resultPayload, setResultPayload] = useState<Record<string, unknown> | null>(null);
   const [aiSummary, setAiSummary] = useState("");
   const [enableAi, setEnableAi] = useState(false);
-  const [llmProvider, setLlmProvider] = useState(DEFAULT_META.llm_models[0]);
+  const [llmProvider, setLlmProvider] = useState("");
   const [progress, setProgress] = useState(0);
   const [progressMessage, setProgressMessage] = useState("");
 

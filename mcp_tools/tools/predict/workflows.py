@@ -10,9 +10,9 @@ from pathlib import Path
 from typing import Any, List, Generator, Optional
 import pandas as pd
 import plotly.graph_objects as go
-from mcp_tools.common.constants import DATASET_MAPPING_FUNCTION, DATASET_TO_TASK_MAP, LABEL_MAPPING_FUNCTION, LLM_MODELS, MODEL_ADAPTER_MAPPING_FUNCTION, MODEL_MAPPING_FUNCTION, REGRESSION_TASKS_FUNCTION, RESIDUE_MAPPING_FUNCTION
+from mcp_tools.common.constants import DATASET_MAPPING_FUNCTION, DATASET_TO_TASK_MAP, LABEL_MAPPING_FUNCTION, MODEL_ADAPTER_MAPPING_FUNCTION, MODEL_MAPPING_FUNCTION, REGRESSION_TASKS_FUNCTION, RESIDUE_MAPPING_FUNCTION
 from mcp_tools.common.common_utils import create_tar_archive, ensure_project_ckpt, get_save_path
-from mcp_tools.common.llm_helpers import LLMConfig, call_llm_api, format_expert_response, generate_ai_summary_prompt, generate_expert_analysis_prompt_residue, get_api_key, get_chat_base_url
+from mcp_tools.common.llm_helpers import LLMConfig, call_llm_api, format_expert_response, generate_ai_summary_prompt, generate_expert_analysis_prompt_residue, get_api_key, get_chat_base_url, summary_models
 from mcp_tools.common.label_mappers import map_labels
 from mcp_tools.common.report_fragments import load_html_template
 from mcp_tools.common.results import ignore_progress, result_patch
@@ -177,7 +177,7 @@ def handle_protein_function_prediction_advance(
         if not api_key:
             ai_summary = f"❌ No API key found for {llm_model}."
         else:
-            llm_config = LLMConfig(api_key, llm_model, get_chat_base_url(), LLM_MODELS.get(llm_model, ""))
+            llm_config = LLMConfig(api_key, llm_model, get_chat_base_url(), summary_models().get(llm_model, ""))
             prompt = generate_ai_summary_prompt(display_df, task, model)
             ai_summary = call_llm_api(llm_config, prompt)
             expert_analysis = format_expert_response(ai_summary)
@@ -397,7 +397,7 @@ def handle_protein_residue_function_prediction(
         if not api_key:
             ai_summary = f"❌ No API key found for {llm_model}."
         else:
-            llm_config = LLMConfig(api_key, llm_model, get_chat_base_url(), LLM_MODELS.get(llm_model, ""))
+            llm_config = LLMConfig(api_key, llm_model, get_chat_base_url(), summary_models().get(llm_model, ""))
             prompt = generate_expert_analysis_prompt_residue(display_df, task)
             ai_response = call_llm_api(llm_config, prompt)
             expert_analysis = format_expert_response(ai_response)

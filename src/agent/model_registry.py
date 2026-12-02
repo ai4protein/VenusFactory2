@@ -27,6 +27,9 @@ from typing import Any, Optional
 
 import yaml
 
+from agent.harness.free_catalog import deployment_route_allowed, openrouter_only
+from agent.model_config import endpoint_api_key, require_model_route
+from agent.rsi.engine.openrouter_policy import BASE_URL
 from logger import get_logger
 
 _logger = get_logger("agent.model_registry")
@@ -121,6 +124,9 @@ class ResolvedEndpoint:
     api_compatible: str
     via_gateway: Optional[str] = None  # gateway id if routed through one
     spec: Optional[ModelSpec] = None
+
+    def __post_init__(self):
+        require_model_route(self.model_id, self.base_url)
 
 
 # ---------------------------------------------------------------------------
@@ -227,6 +233,8 @@ def _runtime_overlay_spec(spec: Optional[ModelSpec], model_id: str) -> Optional[
 def get_default_model_id() -> str:
     raw = _load_yaml()
     from agent.model_config import get_expert_model_id
+    if openrouter_only():
+        return get_expert_model_id()
     return raw.get("default_model") or get_expert_model_id()
 
 
@@ -236,6 +244,8 @@ def list_models(include_hidden: bool = False) -> list[ModelSpec]:
     seen: dict[str, ModelSpec] = {}
     for spec in _load_models().values():
         overlaid = _runtime_overlay_spec(spec, spec.id) or spec
+        if not deployment_route_allowed(overlaid.id, overlaid.base_url):
+            continue
         if not include_hidden and overlaid.hidden:
             continue
         seen[overlaid.id] = overlaid
@@ -452,21 +462,23 @@ def resolve_endpoint(model_id: str, api_key: str = "") -> ResolvedEndpoint:
         1. explicit ``api_key`` argument
         2. user key store (~/.venusfactory/keys.json) keyed by provider/gateway id
         3. env var named by ``api_key_env`` on the model/gateway
-        4. legacy fallback: OPENAI_API_KEY (for backward-compat with old single-key setups)
+        4. a credential explicitly configured for the effective endpoint
     """
     from agent.model_config import load_model_config
 
     cfg = load_model_config()
+    if openrouter_only():
+        require_model_route(model_id, BASE_URL)
+        return ResolvedEndpoint(
+            model_id=model_id,
+            base_url=BASE_URL,
+            api_key=api_key or cfg.resolve_api_key(),
+            api_compatible="openai",
+            spec=get_model(model_id),
+        )
     if model_id in cfg.model_ids():
         spec = get_model(cfg.model)
-        resolved_key = (
-            api_key
-            or cfg.resolve_api_key()
-            or (get_user_key(cfg.provider) if cfg.provider else "")
-            or (os.getenv(cfg.api_key_env) if cfg.api_key_env else "")
-            or os.getenv("CHAT_API_KEY", "")
-            or os.getenv("OPENAI_API_KEY", "")
-        )
+        resolved_key = api_key or get_user_key(cfg.provider) or endpoint_api_key(cfg.base_url, cfg)
         return ResolvedEndpoint(
             model_id=cfg.model,
             base_url=cfg.base_url or (spec.base_url if spec else ""),
@@ -486,7 +498,7 @@ def resolve_endpoint(model_id: str, api_key: str = "") -> ResolvedEndpoint:
                 api_key
                 or get_user_key(gw.id)
                 or (os.getenv(gw.api_key_env) if gw.api_key_env else "")
-                or os.getenv("OPENAI_API_KEY", "")
+                or endpoint_api_key(gw.base_url, cfg)
             )
             return ResolvedEndpoint(
                 model_id=effective_model,
@@ -500,13 +512,11 @@ def resolve_endpoint(model_id: str, api_key: str = "") -> ResolvedEndpoint:
     if spec is None:
         # Unknown model id: fall back to env-only (legacy behaviour).
         _logger.warning("resolve_endpoint: unknown model_id=%s; using env-only fallback", model_id)
+        base_url = os.getenv("CHAT_BASE_URL") or cfg.base_url or BASE_URL
         return ResolvedEndpoint(
             model_id=model_id,
-            base_url=os.getenv("CHAT_BASE_URL") or cfg.base_url or "https://www.dmxapi.cn/v1",
-            api_key=api_key
-            or cfg.resolve_api_key()
-            or os.getenv("OPENAI_API_KEY", "")
-            or os.getenv("DEEPSEEK_API_KEY", ""),
+            base_url=base_url,
+            api_key=api_key or endpoint_api_key(base_url, cfg),
             api_compatible="openai",
             via_gateway=None,
             spec=None,
@@ -516,8 +526,7 @@ def resolve_endpoint(model_id: str, api_key: str = "") -> ResolvedEndpoint:
         api_key
         or get_user_key(spec.provider)
         or (os.getenv(spec.api_key_env) if spec.api_key_env else "")
-        or os.getenv("CHAT_API_KEY", "")
-        or os.getenv("OPENAI_API_KEY", "")
+        or endpoint_api_key(spec.base_url, cfg)
     )
     return ResolvedEndpoint(
         model_id=model_id,

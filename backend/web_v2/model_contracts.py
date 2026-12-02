@@ -1,6 +1,7 @@
 """Shared model request contracts, independent of API and inference imports."""
 from pathlib import Path
 from typing import List, Optional
+from agent.model_config import default_summary_provider
 from pydantic import BaseModel, Field
 
 _PROTEINMPNN_CKPT_ROOT = Path(__file__).resolve().parents[2] / 'ckpt/ProteinMPNN'
@@ -15,7 +16,7 @@ class DirectedEvolutionBody(BaseModel):
     sequence: Optional[str] = Field(default=None)
     model_name: str = Field(default="ESM2-650M")
     enable_ai: bool = Field(default=False)
-    llm_provider: str = Field(default="DeepSeek")
+    llm_provider: str = Field(default_factory=default_summary_provider)
     user_api_key: str = Field(default="")
 
 

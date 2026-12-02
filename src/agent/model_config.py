@@ -20,7 +20,11 @@ from typing import Any, Optional
 
 import yaml
 
+from agent.harness.free_catalog import deployment_route_allowed, openrouter_only
+from agent.rsi.engine.openrouter_policy import BASE_URL
 from logger import get_logger
+
+DEFAULT_MODEL = "nvidia/nemotron-3.5-lightning:free"
 
 _logger = get_logger("agent.model_config")
 
@@ -60,14 +64,14 @@ class EndpointSpec:
 class ModelRuntimeConfig:
     """Resolved active endpoint. Edit ``model-config.yaml`` to change."""
 
-    endpoint_id: str = "dmx"
-    model: str = "glm-4-flash"
-    label: str = "GLM 4 Flash"
-    provider: str = "dmx"
-    base_url: str = "https://www.dmxapi.cn/v1"
+    endpoint_id: str = "openrouter"
+    model: str = DEFAULT_MODEL
+    label: str = "Nemotron 3.5 Lightning"
+    provider: str = "openrouter"
+    base_url: str = BASE_URL
     api_compatible: str = "openai"
     api_key: str = ""
-    api_key_env: str = "DMXAPI_API_KEY"
+    api_key_env: str = "OPENROUTER_API_KEY"
     temperature: float = 0.2
     max_tokens: int = 8192
     code_max_tokens: int = 10000
@@ -79,6 +83,8 @@ class ModelRuntimeConfig:
             object.__setattr__(self, "expert_model", self.model)
 
     def resolve_api_key(self) -> str:
+        if openrouter_only():
+            return os.getenv("OPENROUTER_API_KEY", "").strip()
         if self.api_key:
             return self.api_key
         if self.api_key_env:
@@ -87,6 +93,9 @@ class ModelRuntimeConfig:
                 return from_env
         if self.api_key_env:
             return ""
+        pinned_url = os.getenv("CHAT_BASE_URL", "").strip().rstrip("/")
+        if pinned_url and pinned_url != self.base_url.rstrip("/"):
+            return ""
         return os.getenv("CHAT_API_KEY", "").strip()
 
     def model_ids(self) -> set[str]:
@@ -94,6 +103,52 @@ class ModelRuntimeConfig:
 
     def endpoint_ids(self) -> tuple[str, ...]:
         return tuple(ep.id for ep in self.endpoints)
+
+
+def require_model_route(model: str, base_url: str) -> None:
+    if not deployment_route_allowed(model, base_url):
+        raise ValueError("This deployment requires a free OpenRouter model")
+    if openrouter_only():
+        from agent.harness.llm_policy import assert_listed
+        assert_listed(model, base_url)
+
+
+def endpoint_api_key(base_url: str, runtime: ModelRuntimeConfig) -> str:
+    """Read a configured key only for its selected destination."""
+    from agent.harness.provider_config import PROVIDERS
+    url = base_url.rstrip("/")
+    if openrouter_only():
+        return os.getenv("OPENROUTER_API_KEY", "").strip() if url == BASE_URL else ""
+    configured_url = (os.getenv("CHAT_BASE_URL") or runtime.base_url).strip().rstrip("/")
+    if url == configured_url and os.getenv("CHAT_API_KEY", "").strip():
+        return os.environ["CHAT_API_KEY"].strip()
+    if url == runtime.base_url.rstrip("/"):
+        key = runtime.resolve_api_key()
+        if key:
+            return key
+    for endpoint in runtime.endpoints:
+        if url == endpoint.base_url.rstrip("/"):
+            key = endpoint.api_key or os.getenv(endpoint.api_key_env, "")
+            if key.strip():
+                return key.strip()
+    if url == BASE_URL:
+        return os.getenv("OPENROUTER_API_KEY", "").strip()
+    if url == "https://www.dmxapi.cn/v1":
+        return os.getenv("DMXAPI_API_KEY", "").strip()
+    for provider in PROVIDERS:
+        if url == (os.getenv(provider.prefix + "_BASE_URL") or provider.base_url).rstrip("/"):
+            return next((os.environ[key].strip() for key in (provider.prefix + "_API_KEY", *provider.aliases)
+                         if os.getenv(key, "").strip()), "")
+    return ""
+
+
+def prepare_chat_payload(base_url: str, payload: dict) -> dict:
+    from agent.rsi.engine.openrouter_policy import enforce_free_request, free_model_id, is_openrouter
+    model = payload.get("model")
+    require_model_route(model, base_url)
+    if is_openrouter(base_url) and free_model_id(model):
+        return enforce_free_request(payload, {})[0]
+    return payload
 
 
 def _expand(value: str) -> str:
@@ -136,7 +191,7 @@ def _as_int(value: Any, default: int) -> int:
 
 
 def _parse_endpoint(endpoint_id: str, raw: dict[str, Any], defaults: dict[str, Any]) -> EndpointSpec:
-    model = str(raw.get("model") or defaults.get("model") or "glm-4-flash").strip()
+    model = str(raw.get("model") or defaults.get("model") or DEFAULT_MODEL).strip()
     return EndpointSpec(
         id=str(endpoint_id).strip(),
         model=model,
@@ -173,7 +228,7 @@ def _parse_raw(raw: dict[str, Any]) -> ModelRuntimeConfig:
                     requested,
                     [ep.id for ep in parsed_endpoints],
                 )
-        if active_ep is None:
+        if active_ep is None and parsed_endpoints:
             active_ep = parsed_endpoints[0]
     else:
         # Legacy flat file: treat the whole mapping as one endpoint.
@@ -181,6 +236,19 @@ def _parse_raw(raw: dict[str, Any]) -> ModelRuntimeConfig:
         active_ep = _parse_endpoint(fallback_id, data, {})
         parsed_endpoints = [active_ep]
 
+    if openrouter_only():
+        parsed_endpoints = [
+            ep for ep in parsed_endpoints
+            if deployment_route_allowed(ep.model, ep.base_url)
+            and ep.api_compatible == "openai"
+        ]
+        if active_ep not in parsed_endpoints:
+            active_ep = next(iter(parsed_endpoints), None)
+    if active_ep is None:
+        return ModelRuntimeConfig()
+    expert_model = str(data.get("expert_model") or active_ep.expert_model or active_ep.model).strip()
+    if not deployment_route_allowed(expert_model, active_ep.base_url):
+        expert_model = active_ep.model
     temperature = (
         active_ep.temperature
         if active_ep.temperature is not None
@@ -203,7 +271,7 @@ def _parse_raw(raw: dict[str, Any]) -> ModelRuntimeConfig:
         temperature=temperature,
         max_tokens=max(1, max_tokens),
         code_max_tokens=max(1, _as_int(data.get("code_max_tokens", 10000), 10000)),
-        expert_model=str(data.get("expert_model") or active_ep.expert_model or active_ep.model).strip(),
+        expert_model=expert_model,
         endpoints=tuple(parsed_endpoints),
     )
 
@@ -222,6 +290,10 @@ def load_model_config() -> ModelRuntimeConfig:
     except Exception:
         _logger.exception("Failed to read model-config.yaml at %s; using defaults", path)
         return ModelRuntimeConfig()
+
+
+def default_summary_provider() -> str:
+    return load_model_config().model if openrouter_only() else "DeepSeek"
 
 
 def get_expert_model_id() -> str:
@@ -248,9 +320,7 @@ def apply_to_llm(llm: Any) -> None:
     llm.model_name = cfg.model
     if cfg.base_url:
         llm.base_url = cfg.base_url
-    key = cfg.resolve_api_key()
-    if key:
-        llm.api_key = key
+    llm.api_key = cfg.resolve_api_key()
     llm._uses_runtime_config = True
 
 

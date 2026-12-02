@@ -19,6 +19,7 @@ import pandas as pd
 from backend.web_v2.compute_access import metered_prediction
 from fastapi import Request, APIRouter, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
+from agent.model_config import default_summary_provider
 from pydantic import BaseModel, Field
 
 from mcp_tools.tools.runtime_tool_policy import assert_local_feature
@@ -38,9 +39,8 @@ from mcp_tools.common.common_utils import (
     resolve_web_v2_client_path,
     to_web_v2_public_path,
 )
-from mcp_tools.common.constants import LLM_MODELS
 from mcp_tools.common.file_handlers import validate_and_normalize_fasta_content
-from mcp_tools.common.llm_helpers import LLMConfig, call_llm_api, get_api_key, get_chat_base_url
+from mcp_tools.common.llm_helpers import LLMConfig, call_llm_api, get_api_key, get_chat_base_url, summary_models
 from mcp_tools.models.pretrained.design.proteinmpnn.protein_mpnn_run import proteinmpnn_run
 
 
@@ -185,7 +185,7 @@ class ProteinFunctionBody(BaseModel):
     model_name: str = Field(default="ESM2-650M")
     datasets: List[str] = Field(default_factory=list)
     enable_ai: bool = Field(default=False)
-    llm_provider: str = Field(default="DeepSeek")
+    llm_provider: str = Field(default_factory=default_summary_provider)
     user_api_key: str = Field(default="")
 
 
@@ -195,7 +195,7 @@ class FunctionalResidueBody(BaseModel):
     sequence: Optional[str] = Field(default=None)
     model_name: str = Field(default="ESM2-650M")
     enable_ai: bool = Field(default=False)
-    llm_provider: str = Field(default="DeepSeek")
+    llm_provider: str = Field(default_factory=default_summary_provider)
     user_api_key: str = Field(default="")
 
 
@@ -206,7 +206,7 @@ class FunctionalResidueBody(BaseModel):
 class AdvancedAiSummaryBody(BaseModel):
     tool: str = Field(..., description="Tool name such as directed-evolution/function/residue.")
     task: str = Field(default="", description="Task name selected by user.")
-    llm_provider: str = Field(default="DeepSeek", description="LLM provider.")
+    llm_provider: str = Field(default_factory=default_summary_provider, description="LLM provider.")
     user_api_key: str = Field(default="", description="Optional user API key.")
     result_payload: Dict[str, Any] = Field(default_factory=dict, description="Merged result payload.")
 
@@ -665,7 +665,7 @@ def _advanced_tools_meta():
         "residue_model_mapping_function": list(web_ui.get("model_residue_mapping_function", {}).keys()),
         "dataset_mapping_function": web_ui.get("dataset_mapping_function", {}),
         "residue_mapping_function": web_ui.get("residue_mapping_function", {}),
-        "llm_models": list(LLM_MODELS.keys()),
+        "llm_models": list(summary_models()),
         "mode": _runtime_mode(),
         "online_fasta_limit": _ONLINE_FASTA_LIMIT,
         "online_sequence_design_limit": _ONLINE_SEQUENCE_DESIGN_LIMIT,
@@ -749,10 +749,11 @@ def advanced_ai_summary(body: AdvancedAiSummaryBody):
     api_key = get_api_key(body.llm_provider, body.user_api_key)
     if not api_key:
         raise HTTPException(status_code=400, detail="No API key available. Set provider key or provide user key.")
-    if body.llm_provider not in LLM_MODELS:
+    models = summary_models()
+    if body.llm_provider not in models:
         raise HTTPException(status_code=400, detail=f"Unsupported LLM provider: {body.llm_provider}")
 
-    model = LLM_MODELS[body.llm_provider]
+    model = models[body.llm_provider]
     prompt = (
         "You are an expert protein scientist.\n"
         f"Tool: {body.tool}\n"

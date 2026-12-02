@@ -28,7 +28,7 @@ export type ChatMode = "science_agent" | "science_expert";
 export const CHAT_MODE_STORAGE_KEY = "vf.chatMode";
 export const SCIENCE_AGENT_MODEL_ID = "kimi-code";
 /** Fallback only — live pin comes from GET /api/models `expert_model`. */
-export const ONLINE_FIXED_EXPERT_MODEL_ID = "glm-4-flash";
+export const ONLINE_FIXED_EXPERT_MODEL_ID = "nvidia/nemotron-3.5-lightning:free";
 
 export function getExpertModelId(registry?: ModelRegistryResponse | null): string {
   const fromApi = (registry?.expert_model || "").trim();
@@ -138,11 +138,11 @@ export type ModelRegistryResponse = {
 // rather than crashing. Should mirror the backend default as closely as possible.
 export const FALLBACK_REGISTRY: ModelRegistryResponse = {
   default_model: "kimi-code",
-  expert_model: "glm-4-flash",
-  runtime_model: "glm-4-flash",
-  runtime_base_url: "https://www.dmxapi.cn/v1",
-  runtime_provider: "dmx",
-  runtime_label: "GLM 4 Flash (DMXAPI)",
+  expert_model: ONLINE_FIXED_EXPERT_MODEL_ID,
+  runtime_model: ONLINE_FIXED_EXPERT_MODEL_ID,
+  runtime_base_url: "https://openrouter.ai/api/v1",
+  runtime_provider: "openrouter",
+  runtime_label: "Nemotron 3.5 Lightning",
   models: [
     {
       id: "kimi-code",
@@ -161,17 +161,17 @@ export const FALLBACK_REGISTRY: ModelRegistryResponse = {
       chat_mode: "science_agent",
     },
     {
-      id: "glm-4-flash",
-      label: "GLM 4 Flash (DMXAPI)",
-      provider: "dmx",
-      base_url: "https://www.dmxapi.cn/v1",
+      id: ONLINE_FIXED_EXPERT_MODEL_ID,
+      label: "Nemotron 3.5 Lightning",
+      provider: "openrouter",
+      base_url: "https://openrouter.ai/api/v1",
       api_compatible: "openai",
-      api_key_env: "DMXAPI_API_KEY",
+      api_key_env: "OPENROUTER_API_KEY",
       supports_tool_use: true,
       supports_json_schema: false,
       supports_prompt_caching: false,
-      max_context_tokens: 128000,
-      max_output_tokens: 4096,
+      max_context_tokens: 1000000,
+      max_output_tokens: 12288,
       requires_adapter: false,
       engine: "graph",
       chat_mode: "science_expert",
@@ -179,7 +179,7 @@ export const FALLBACK_REGISTRY: ModelRegistryResponse = {
   ],
   gateways: [],
   active_gateway: null,
-  key_status: { dmx: false },
+  key_status: { openrouter: false },
 };
 
 export function useModelRegistry() {
