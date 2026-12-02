@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import BinaryIO
 
-from utils.scoped_files import open_absolute, parent_fd
+from utils.scoped_files import open_file, parent_fd
 
 from .host import write_json
 
@@ -60,7 +60,8 @@ def prepare_inputs(paths):
     with ExitStack() as stack:
         prepared = []
         for source, name in sources:
-            stream = stack.enter_context(open_absolute(source))
+            # The local operator selects the parent; open every ancestor without following links.
+            stream = stack.enter_context(open_file(source.parent, name, walk_root=True))
             info = os.fstat(stream.fileno())
             if info.st_size == 0:
                 raise ValueError("Choose nonempty input files")

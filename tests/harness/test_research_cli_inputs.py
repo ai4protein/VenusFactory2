@@ -55,6 +55,22 @@ def create_argv(tmp_path, *inputs, action="create"):
     return args
 
 
+def test_explicit_cli_input_allows_hidden_parent_and_rejects_linked_ancestor(tmp_path):
+    parent = tmp_path / ".cache" / "measurements"
+    parent.mkdir(parents=True)
+    source = parent / "data.csv"
+    source.write_bytes(b"count\n1\n")
+    with prepare_inputs([source]) as prepared:
+        item, = prepared
+        assert item.name == "data.csv"
+        assert item.stream.read() == source.read_bytes()
+
+    alias = tmp_path / "alias"
+    alias.symlink_to(parent.parent, target_is_directory=True)
+    with pytest.raises(OSError), prepare_inputs([alias / "measurements" / "data.csv"]):
+        pass
+
+
 def test_cli_copies_only_declared_files_and_records_relative_web_compatible_metadata(tmp_path, cli):
     source = tmp_path / "source"
     source.mkdir()

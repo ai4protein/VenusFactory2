@@ -58,8 +58,8 @@ def _open_at(directory, name, *, max_bytes=None):
         raise
 
 
-def open_file(root, relative, *, max_bytes=None):
-    with parent_fd(root, relative) as (directory, name):
+def open_file(root, relative, *, max_bytes=None, walk_root=False):
+    with parent_fd(root, relative, walk_root=walk_root) as (directory, name):
         return _open_at(directory, name, max_bytes=max_bytes)
 
 def read_bytes(root, relative, *, max_bytes=100*1024**2):
