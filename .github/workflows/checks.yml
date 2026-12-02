@@ -193,7 +193,7 @@ jobs:
           OMP_NUM_THREADS: '1'
           OPENBLAS_NUM_THREADS: '1'
         run: >-
-          python -m pytest -q tests/rsi/test_inference_audit.py
+          python -m pytest -q --junitxml="$RUNNER_TEMP/model-registry.xml" tests/rsi/test_inference_audit.py
           tests/rsi/test_model_library_verification.py tests/rsi/test_atomic_json.py
           tests/rsi/test_model_lifecycle.py tests/rsi/test_prediction_replay.py tests/rsi/test_prediction_batches.py
           tests/rsi/test_prediction_result_delivery.py tests/rsi/test_scoped_model_discovery.py
@@ -232,6 +232,9 @@ jobs:
           tests/harness/providers/test_claude_host.py
           tests/harness/test_private_research_capabilities.py
           tests/harness/test_training_stagnation.py
+      - name: Report registry test failures
+        if: failure()
+        run: python .github/scripts/report_pytest.py "$RUNNER_TEMP/model-registry.xml"
 
   source-and-frontend:
     runs-on: ubuntu-latest
