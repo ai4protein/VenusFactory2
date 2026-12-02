@@ -306,9 +306,10 @@ class AutonomousResearch:
             payload.pop('response_format', None);payload.pop('text', None)
             payload.update(request_fields(spec))
         async with httpx.AsyncClient(timeout=profile.budget.request_seconds+30,trust_env=False) as client:
+            headers = {'Authorization': 'Bearer ' + relay.token}
             for attempt in range(2):
+                calls_before = relay.calls if getattr(relay, 'sc_rate_limit_retry', None) else None
                 try:
-                    headers = {'Authorization': 'Bearer ' + relay.token}
                     with relay.policy.role_output(spec) if spec else nullcontext():
                         if payload.get('stream'):
                             from .role_stream import read_role_stream
@@ -325,6 +326,15 @@ class AutonomousResearch:
                             answer = json.loads(answer)['direction']
                     break
                 except (httpx.HTTPStatusError,httpx.TransportError) as exc:
+                    if getattr(relay, '_rate_limited', False):
+                        retry = getattr(relay, 'sc_rate_limit_retry', None)
+                        if role != 'SC' or attempt or retry is None or relay.calls >= request_ceiling(role, profile.budget.model_calls):
+                            raise
+                        ticket = await retry.authorize(relay, calls_before)
+                        if ticket is None:
+                            raise
+                        headers[retry.header] = ticket
+                        continue
                     # Some free routes have no endpoint supporting native JSON
                     # mode. Retry the same model without that optional transport
                     # hint; structured() still enforces the complete host schema.
@@ -715,6 +725,8 @@ class AutonomousResearch:
                 context['execution']['step_checks']=step_checks
                 progress['step_checks']=step_checks
                 phase('SC')
+                from .review_rate_limit import ReviewRateLimitRetry
+                relay.sc_rate_limit_retry = ReviewRateLimitRetry(started + profile.budget.wall_seconds)
                 progress.pop('reviewed_episode',None)
                 progress['research_completed']=False
                 declared_plans=user_plan_revisions(context)

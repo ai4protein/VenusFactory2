@@ -116,7 +116,7 @@ class EvidenceGateway(ModelGateway):
         except (ValueError, KeyError, TypeError):
             self.record({"event": "policy_rejected"})
             return web.json_response({"error": "request policy rejected"}, status=400)
-        if self._rate_limited:
+        if self.rate_limit_blocks(request):
             self.record({"event": "upstream_retry_suppressed", "status": 429})
             return web.json_response({"error": "upstream_http_429"}, status=400)
         from urllib.parse import urlsplit
@@ -183,7 +183,8 @@ class EvidenceGateway(ModelGateway):
                                     # autonomous research runs; retain the real upstream
                                     # status in evidence for an explicit later resume.
                                     client_status = 400 if status == 429 and (self.on_text is not None or self.stop_on_rate_limit) else status
-                                    self._rate_limited = client_status != status
+                                    if client_status != status:
+                                        self._rate_limited = True
                                     public_error = context_limit_error(evidence, status)
                                     return web.json_response(public_error if public_error is not None else
                                                              {"error": "upstream_http_" + str(status)}, status=client_status)

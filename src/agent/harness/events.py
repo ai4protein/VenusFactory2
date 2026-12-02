@@ -185,6 +185,15 @@ def audit_requests(path, *, native_context=None):
 
     native_recovery = audit_native_context_recovery(native_context, records, requests, responses)
     recovered = {row["failed_call"] for row in native_recovery["recovered_calls"]} if native_recovery and native_recovery["valid"] else set()
+    from .review_rate_limit import audit_retry
+    sc_retry = audit_retry(records, requests, responses)
+    if sc_retry and sc_retry["valid"]:
+        native_calls = {call for row in (native_recovery or {}).get("recovered_calls", ())
+                        for call in (row["failed_call"], row["successful_call"])}
+        if {sc_retry["failed_call"], sc_retry["successful_call"]} & native_calls:
+            sc_retry = {"valid": False}
+        else:
+            recovered.add(sc_retry["failed_call"])
     # Keep the source log and physical accounting intact. Existing recovery rules
     # independently audit the remaining calls; neither mechanism can mask errors
     # or claim the same failed attempt twice.
@@ -199,7 +208,8 @@ def audit_requests(path, *, native_context=None):
         if recovered:
             # Removing a proved recovered attempt from the old recovery view
             # must not reduce the original physical-budget accounting.
-            lock = json.loads((path.parent / "profile.lock.json").read_text())
+            lockfile = path.parent / "profile.lock.json"
+            lock = json.loads(lockfile.read_text()) if lockfile.is_file() else {}
             limit = lock.get("profile", {}).get("budget", {}).get("model_calls")
             if type(limit) is not int or len(requests) > limit:
                 result["passed"] = False
@@ -211,4 +221,7 @@ def audit_requests(path, *, native_context=None):
         result["uninterrupted_passed"] = False
         result["total_failed_attempts"] = sum(row.get("status") != 200 or row.get("completed") is not True for row in responses)
         result["passed"] = bool(result["passed"] and native_recovery["valid"])
+    if sc_retry is not None:
+        result.update(sc_rate_limit_recovery=sc_retry, uninterrupted_passed=False)
+        result["passed"] = bool(result["passed"] and sc_retry["valid"])
     return result
