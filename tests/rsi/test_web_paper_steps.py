@@ -60,7 +60,7 @@ def install_task(root, name, offset=0):
 
 
 @pytest.fixture
-def service(tmp_path, monkeypatch):
+def service(tmp_path, monkeypatch, isolated_scientist_queue):
     monkeypatch.setenv("VENUS_LLM_ROUTE_POLICY", "configured")
     root = tmp_path / "repository"
     root.mkdir()
