@@ -77,6 +77,7 @@ jobs:
           tests/harness/providers/test_dsh_compaction.py tests/harness/test_gateway_diagnostics.py
           tests/harness/providers/test_native_context_recovery.py
           tests/harness/test_scientist_runtime_matrix.py
+          tests/rsi/test_openrouter_policy.py tests/rsi/test_model_access.py
 
 
   cluster-runtime:
@@ -100,8 +101,8 @@ jobs:
           python-version: '3.12'
       - name: Install and verify the CPU sandbox
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends bubblewrap apparmor-profiles apparmor-utils patchelf
+          sudo apt-get update -o Acquire::Retries=3 -qq
+          sudo apt-get install -o Acquire::Retries=3 -y --no-install-recommends bubblewrap apparmor-profiles apparmor-utils patchelf
           sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
           sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
           bwrap --unshare-all --die-with-parent --ro-bind / / -- /usr/bin/true
@@ -153,8 +154,8 @@ jobs:
           python-version: '3.12'
       - name: Install and verify the generated-code sandbox
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends bubblewrap apparmor-profiles apparmor-utils patchelf
+          sudo apt-get update -o Acquire::Retries=3 -qq
+          sudo apt-get install -o Acquire::Retries=3 -y --no-install-recommends bubblewrap apparmor-profiles apparmor-utils patchelf
           sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
           sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
           bwrap --unshare-all --die-with-parent --ro-bind / / -- /usr/bin/true
