@@ -4,12 +4,13 @@ import asyncio
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Request, Response, UploadFile, File
+from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from backend.web_v2.chat_api._hooks_runtime import _get_lock, _session_store
 from backend.web_v2.chat_api._shared import _assert_session_access, _get_session_or_404, _redact_obj, _runtime_mode
 from backend.web_v2.science_goals import GoalConflict, service
-from backend.web_v2.online_access import AccessStore, require_local_scientist
+from backend.web_v2.online_access import AccessStore, online, require_local_scientist
 from backend.web_v2.job_access import require_same_origin
 
 router = APIRouter()
@@ -48,6 +49,24 @@ async def access(session_id, request):
     return state
 
 
+class LocalScientistBodyRoute(APIRoute):
+    """Check disabled writes before FastAPI consumes JSON or multipart bodies."""
+
+    def get_route_handler(self):
+        handle = super().get_route_handler()
+
+        async def handle_request(request: Request):
+            if online():
+                await access(request.path_params["session_id"], request)
+                require_local_scientist()
+            return await handle(request)
+
+        return handle_request
+
+
+local_body_routes = APIRouter(route_class=LocalScientistBodyRoute)
+
+
 async def call(fn, *args):
     try:
         return _redact_obj(await asyncio.to_thread(fn, *args))
@@ -84,7 +103,7 @@ async def generated_steps(session_id: str, case: str, request: Request, response
     return {"entries": await call(service.generated_steps, session_id, case)}
 
 
-@router.post("/sessions/{session_id}/science-goals/uploads")
+@local_body_routes.post("/sessions/{session_id}/science-goals/uploads")
 async def upload_research_inputs(session_id: str, request: Request, files: list[UploadFile] = File(...)):
     await access(session_id, request)
     require_local_scientist()
@@ -106,7 +125,7 @@ async def upload_research_inputs(session_id: str, request: Request, files: list[
             await file.close()
 
 
-@router.post("/sessions/{session_id}/science-goals")
+@local_body_routes.post("/sessions/{session_id}/science-goals")
 async def create_goal(session_id: str, payload: CreateGoal, request: Request):
     await access(session_id, request)
     require_local_scientist()
@@ -141,7 +160,7 @@ class ResearchInput(BaseModel):
     attachments: list[str] = Field(default_factory=list, max_length=32)
 
 
-@router.post("/sessions/{session_id}/science-goals/{goal_id}/input")
+@local_body_routes.post("/sessions/{session_id}/science-goals/{goal_id}/input")
 async def provide_input(session_id: str, goal_id: str, payload: ResearchInput, request: Request):
     await access(session_id, request)
     require_local_scientist()
@@ -150,6 +169,9 @@ async def provide_input(session_id: str, goal_id: str, payload: ResearchInput, r
         raise HTTPException(409, "This session is busy.")
     async with lock:
         return await call(service.provide_input, session_id, goal_id, payload.text, payload.plan, payload.attachments, payload.interaction.model_dump() if payload.interaction else None)
+
+
+router.include_router(local_body_routes)
 
 
 @router.post("/sessions/{session_id}/science-goals/{goal_id}/{action}")

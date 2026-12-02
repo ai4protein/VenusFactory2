@@ -104,3 +104,64 @@ def test_local_scientist_saves_file_above_online_limit(scientist_upload, monkeyp
     record, = response["files"]
     assert record["size"] == len(data)
     assert (tmp_path / "uploads" / record["id"] / "input.csv").read_bytes() == data
+
+
+@pytest.mark.parametrize("mode", ["local", "online"])
+def test_scientist_http_upload_enforces_mode_before_multipart(scientist_upload, monkeypatch, tmp_path, mode):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from starlette.formparsers import MultiPartParser
+
+    from backend.web_v2.chat_api import science_goals
+    from backend.web_v2.online_access import SCIENTIST_LOCAL_ONLY
+
+    monkeypatch.setenv("WEBUI_V2_MODE", mode)
+    parse = AsyncMock()
+    original_parse = MultiPartParser.parse
+
+    async def record_parse(parser):
+        await parse()
+        return await original_parse(parser)
+
+    monkeypatch.setattr(MultiPartParser, "parse", record_parse)
+    app = FastAPI()
+    app.include_router(science_goals.router)
+    with TestClient(app) as client:
+        response = client.post(
+            "/sessions/owned/science-goals/uploads",
+            files={"files": ("counts.csv", b"n\n1\n", "text/csv")},
+        )
+
+    if mode == "online":
+        assert response.status_code == 403
+        assert response.json()["detail"] == SCIENTIST_LOCAL_ONLY
+        parse.assert_not_awaited()
+        assert not list(tmp_path.iterdir())
+    else:
+        assert response.status_code == 200
+        parse.assert_awaited_once()
+        record, = response.json()["files"]
+        assert (tmp_path / "uploads" / record["id"] / "counts.csv").read_bytes() == b"n\n1\n"
+    science_goals.access.assert_awaited_once()
+
+
+def test_online_scientist_body_routes_keep_access_and_method_checks(scientist_upload, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from backend.web_v2.chat_api import science_goals
+    from backend.web_v2.online_access import SCIENTIST_LOCAL_ONLY
+
+    monkeypatch.setenv("WEBUI_V2_MODE", "online")
+    app = FastAPI()
+    app.include_router(science_goals.router)
+    base = "/sessions/owned/science-goals"
+    with TestClient(app) as client:
+        for path in [base, base + "/example/input"]:
+            response = client.post(path, json={})
+            assert response.status_code == 403
+            assert response.json()["detail"] == SCIENTIST_LOCAL_ONLY
+
+        science_goals.access.side_effect = HTTPException(404, "Unknown session")
+        assert client.post(base + "/uploads").status_code == 404
+        assert client.get(base + "/uploads").status_code == 405
