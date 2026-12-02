@@ -14,6 +14,7 @@ import httpx
 from aiohttp import web
 
 from .context_limit_error import context_limit_error
+from .sse_frames import data_events
 from .sse_terminal import read_provider_body
 from .provider_config import request_headers
 from .provider_response_diagnostics import response_evidence
@@ -29,10 +30,8 @@ def inspect_response(raw, streaming):
             raise ValueError("Incomplete provider response")
         return obj.get("usage")
     done, seen, finished, usage = False, set(), set(), None
-    for line in raw.splitlines():
-        if not line.startswith(b"data:"):
-            continue
-        data = line[5:].strip()
+    for data in data_events(raw):
+        data = data.strip()
         if done and data:
             raise ValueError("Provider data after chat terminator")
         if data == b"[DONE]":

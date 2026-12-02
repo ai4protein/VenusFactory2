@@ -3,6 +3,8 @@ from __future__ import annotations
 import hashlib
 import json
 
+from .sse_frames import data_events
+
 _REASONS = {"stop", "length", "tool_calls", "function_call", "content_filter", "error"}
 
 def response_evidence(raw, streaming):
@@ -13,7 +15,7 @@ def response_evidence(raw, streaming):
               "reasoning_present": False, "refusal_present": False,
               "usage_present": False, "finish_reasons": []}
     reasons = set()
-    frames = (line[5:].strip() for line in raw.splitlines() if line.startswith(b"data:")) if streaming else [raw]
+    frames = (data.strip() for data in data_events(raw)) if streaming else [raw]
     for frame in frames:
         if frame == b"[DONE]":
             result["done"] = True

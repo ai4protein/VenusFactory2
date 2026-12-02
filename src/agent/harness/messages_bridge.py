@@ -441,6 +441,9 @@ class MessagesBridge(EvidenceGateway):
             self.record({"event": "transport_error", "call": call, "error_type": error_type})
             return self.error("api_error", "Incomplete or inadmissible upstream response", 502)
         finally:
+            if not usage and raw:
+                from .provider_usage import reported_usage
+                usage = reported_usage(bytes(raw), bool(payload.get("stream")))
             self.record(
                 {
                     "event": "response",

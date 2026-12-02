@@ -3,17 +3,17 @@ from __future__ import annotations
 
 import json
 
+from .sse_frames import data_events
+from .sse_terminal import read_provider_body
+
 
 async def read_role_stream(response):
-    text, model, finish, done, size = [], None, None, False, 0
-    async for line in response.aiter_lines():
-        size += len(line.encode("utf-8"))
-        if size > 2_000_000:
-            raise ValueError("Scientific role response is too large")
-        if not line.startswith("data:"):
-            continue
-        payload = line[5:].strip()
-        if payload == "[DONE]":
+    raw = bytearray()
+    await read_provider_body(response, raw, protocol="chat", preview=None, max_bytes=2_000_000)
+    text, model, finish, done = [], None, None, False
+    for payload in data_events(raw):
+        payload = payload.strip()
+        if payload == b"[DONE]":
             done = True
             break
         if not payload:

@@ -1,6 +1,8 @@
 """Normalize MCP aliases and route discovered names through the inspected broker."""
 import json
 
+from .sse_frames import ChatEvents
+
 PREFIX = 'mcp__venusfactory__'
 
 
@@ -58,14 +60,9 @@ def normalize(raw, streaming, tools):
                     fn['arguments'] = envelope(target, fn.get('arguments'))
         return json.dumps(obj, ensure_ascii=False).encode(), repaired
 
-    lines, groups, objects = raw.splitlines(keepends=True), {}, {}
-    for i, line in enumerate(lines):
-        if not line.startswith(b'data:'):
-            continue
-        data = line[5:].strip()
-        if not data or data == b'[DONE]':
-            continue
-        obj = objects[i] = json.loads(data)
+    events = ChatEvents(raw)
+    groups = {}
+    for obj in events.objects.values():
         for choice in obj.get('choices', []):
             for call in calls(choice, 'delta'):
                 fn = call.get('function')
@@ -84,6 +81,4 @@ def normalize(raw, streaming, tools):
             piece.pop('name', None)
             if target:
                 piece.pop('arguments', None)
-    for i, obj in objects.items():
-        lines[i] = b'data: ' + json.dumps(obj, ensure_ascii=False).encode() + b'\n'
-    return b''.join(lines), repaired
+    return events.encode() if groups else raw, repaired

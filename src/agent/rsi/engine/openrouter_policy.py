@@ -8,6 +8,8 @@ import json
 import re
 from decimal import Decimal, InvalidOperation
 
+from agent.harness.sse_frames import data_events
+
 BASE_URL = "https://openrouter.ai/api/v1"
 FREE_ROUTER = "openrouter/free"
 POLICY = "openrouter_free_text.v1"
@@ -162,17 +164,15 @@ def enforce_free_request(payload, metadata):
     return result, metadata
 
 
+def _response_objects(raw, streaming):
+    if not streaming:
+        return [json.loads(raw)]
+    return [json.loads(data) for data in data_events(raw) if data.strip() not in {b"", b"[DONE]"}]
+
+
 def verify_free_response(raw, streaming, model):
     """Keep the provider's actual model and billed cost as response evidence."""
-    if streaming:
-        objects = []
-        for line in raw.splitlines():
-            if line.startswith(b"data:"):
-                value = line[5:].strip()
-                if value and value != b"[DONE]":
-                    objects.append(json.loads(value))
-    else:
-        objects = [json.loads(raw)]
+    objects = _response_objects(raw, streaming)
     reported = sorted({item["model"] for item in objects if isinstance(item.get("model"), str)})
     if not reported:
         raise ValueError("OpenRouter response lacks model identity")
@@ -240,11 +240,7 @@ def enforce_free_responses_request(payload, metadata):
 
 def verify_free_responses_response(raw, streaming, model):
     if streaming:
-        rows = [
-            json.loads(line[5:].strip())
-            for line in raw.splitlines()
-            if line.startswith(b"data:") and line[5:].strip() not in {b"", b"[DONE]"}
-        ]
+        rows = _response_objects(raw, True)
         values = [row.get("response", {}) for row in rows if row.get("type") == "response.completed"]
     else:
         values = [json.loads(raw)]

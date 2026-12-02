@@ -154,6 +154,8 @@ async def test_messages_preview_still_requires_the_complete_provider_stream(tmp_
             result = await client.post(gateway.base_url + "/messages", json=request(), headers={"Authorization": "Bearer " + gateway.token})
     assert seen == ["partial"] and result.status_code == 502
     assert not audit_requests(log)["passed"]
+    reported = json.loads(log.read_text().splitlines()[-1])["usage"]
+    assert reported == {"input_tokens": 31, "output_tokens": 10, "total_tokens": 41}
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("protocol",["chat","messages","responses"])
@@ -176,6 +178,8 @@ async def test_complete_protocol_frame_does_not_wait_for_http_eof(tmp_path,proto
         config=GatewayPolicy(model="unisound-u2-flash",mode="science_agent",scientific_tools=set())
         body={"model":"unisound-u2-flash","messages":[{"role":"user","content":"fixture"}],"stream":True}
         gateway_type,route=EvidenceGateway,"/chat/completions"
+    # Each JSON event spans two SSE data fields and many transport chunks.
+    raw = raw.replace(b"data: {", b"data: {\r\ndata: ")
     class CompletedButOpen(httpx.AsyncByteStream):
         async def __aiter__(self):
             # Includes chunk boundaries inside the terminal marker.

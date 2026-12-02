@@ -1,6 +1,8 @@
 """Read only provider-reported token counts, including interrupted responses."""
 import json
 
+from .sse_frames import data_events
+
 
 def reported_usage(raw: bytes, streaming: bool, *, responses=False):
     """Return known counters without interpreting text or inventing missing usage.
@@ -9,22 +11,11 @@ def reported_usage(raw: bytes, streaming: bool, *, responses=False):
     ones; cache/reasoning breakdowns are already included in provider totals.
     """
     counters = {}
-    def objects():
-        if streaming:
-            for line in raw.splitlines():
-                if not line.startswith(b'data:'):
-                    continue
-                try:
-                    yield json.loads(line[5:].strip())
-                except (ValueError, UnicodeError):
-                    continue
-        else:
-            try:
-                yield json.loads(raw)
-            except (ValueError, UnicodeError):
-                return
-
-    for value in objects():
+    for data in data_events(raw) if streaming else (raw,):
+        try:
+            value = json.loads(data)
+        except (ValueError, UnicodeError):
+            continue
         if not isinstance(value, dict):
             continue
         parent = value.get('response') if responses else value

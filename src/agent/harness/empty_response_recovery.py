@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 from .contracts import digest
+from .sse_frames import data_events
 
 POLICY = "empty_length_once_v1"
 
@@ -44,10 +45,8 @@ def response_shape(raw, streaming):
         if streaming:
             objects = []
             done = False
-            for line in raw.splitlines():
-                if not line.startswith(b"data:"):
-                    continue
-                value = line[5:].strip()
+            for value in data_events(raw):
+                value = value.strip()
                 if value == b"[DONE]":
                     done = True
                 elif value:

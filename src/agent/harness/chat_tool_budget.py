@@ -4,6 +4,8 @@ from __future__ import annotations
 import copy
 import json
 
+from .sse_frames import ChatEvents
+
 
 class ChatToolBudget:
     def __init__(self, limit):
@@ -55,15 +57,9 @@ class ChatToolBudget:
                 kept += len(selected)
             result = json.dumps(obj, ensure_ascii=False).encode()
         else:
-            lines = raw.splitlines(keepends=True)
-            objects, groups = {}, {}
-            for i, line in enumerate(lines):
-                if not line.startswith(b"data:"):
-                    continue
-                data = line[5:].strip()
-                if not data or data == b"[DONE]":
-                    continue
-                obj = objects[i] = json.loads(data)
+            events = ChatEvents(raw)
+            groups = {}
+            for obj in events.objects.values():
                 for choice in obj.get("choices", []):
                     for call in (choice.get("delta") or {}).get("tool_calls") or []:
                         key = (choice.get("index", 0), call.get("index", 0))
@@ -73,7 +69,7 @@ class ChatToolBudget:
                 raise ValueError("Tool budget exhausted")
             kept = min(total, remaining)
             allowed = set(list(groups)[:kept])
-            for i, obj in objects.items():
+            for obj in events.objects.values():
                 for choice in obj.get("choices", []):
                     delta = choice.get("delta") or {}
                     if delta.get("tool_calls") is not None:
@@ -81,7 +77,6 @@ class ChatToolBudget:
                             c for c in delta["tool_calls"]
                             if (choice.get("index", 0), c.get("index", 0)) in allowed
                         ]
-                lines[i] = b"data: " + json.dumps(obj, ensure_ascii=False).encode() + b"\n"
-            result = b"".join(lines)
+            result = events.encode() if kept < total else raw
         self.used += kept
         return result, {"admitted": kept, "not_dispatched": total - kept, "used": self.used}

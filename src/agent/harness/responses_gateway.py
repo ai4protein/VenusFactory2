@@ -18,6 +18,7 @@ import httpx
 from aiohttp import web
 
 from .context_limit_error import context_limit_error
+from .sse_frames import frames, payload
 from .sse_terminal import read_provider_body
 from .provider_config import request_headers, matches_snapshot
 
@@ -275,16 +276,13 @@ def _completed(response, *, model, allowed_tools, max_output_tokens, allow_reaso
 
 
 def _sse(raw):
-    text = raw.decode("utf-8").replace("\r\n", "\n")
-    if not text.endswith("\n\n"):
-        raise ValueError("Unterminated provider SSE event")
-    for block in text.split("\n\n"):
-        fields = block.splitlines()
-        data = "\n".join(line[5:].lstrip(" ") for line in fields if line.startswith("data:"))
-        event = [line[6:].strip() for line in fields if line.startswith("event:")]
+    raw.decode("utf-8")  # Reject invalid encoding in metadata as well as JSON.
+    for fields in frames(raw, require_terminated=True):
+        data = payload(fields)
+        event = [line[6:].strip().decode() for line in fields if line.startswith(b"event:")]
         if not data:
             continue
-        if data == "[DONE]":
+        if data == b"[DONE]":
             yield None
             continue
         obj = json.loads(data)
