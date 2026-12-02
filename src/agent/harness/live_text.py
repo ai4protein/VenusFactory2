@@ -8,29 +8,23 @@ from __future__ import annotations
 
 import json
 
+from .sse_terminal import StreamTerminal
+
 
 class PublicTextStream:
     def __init__(self, callback, call, *, protocol="chat"):
         self.callback = callback
         self.call = call
         self.protocol = protocol
-        self.pending = b""
-        self.data = []
+        self.stream = StreamTerminal(protocol)
         self.metadata = {}
         self.choices = {}
         self.response = None
 
     async def feed(self, chunk):
-        self.pending += chunk
-        while b"\n" in self.pending:
-            line, self.pending = self.pending.split(b"\n", 1)
-            line = line.rstrip(b"\r")
-            if line.startswith(b"data:"):
-                self.data.append(line[5:].lstrip(b" "))
-            elif not line and self.data:
-                data, self.data = b"\n".join(self.data), []
-                if data != b"[DONE]":
-                    await self.event(json.loads(data))
+        for data in self.stream.events(chunk):
+            await self.event(json.loads(data))
+        return self.stream.done
 
     async def emit(self, text):
         if isinstance(text, str) and text:

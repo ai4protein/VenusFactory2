@@ -17,7 +17,7 @@ import httpx
 from aiohttp import web
 
 from .context_limit_error import context_limit_error
-from .sse_terminal import StreamTerminal
+from .sse_terminal import read_provider_body
 from .provider_config import request_headers, matches_snapshot, local_route
 
 from .contracts import digest
@@ -409,15 +409,7 @@ class MessagesBridge(EvidenceGateway):
                         return web.json_response(public_error, status=client_status)
                     return self.error("api_error", "upstream_http_" + str(status), client_status)
                 preview = PublicTextStream(self.on_text, call) if self.on_text is not None else None
-                terminal = StreamTerminal('chat') if payload.get('stream') else None
-                async for chunk in response.aiter_bytes():
-                    raw.extend(chunk)
-                    if len(raw) > 16_000_000:
-                        raise ValueError("Provider response exceeds byte budget")
-                    if preview is not None:
-                        await preview.feed(chunk)
-                    if terminal is not None and terminal.feed(chunk):
-                        break
+                await read_provider_body(response, raw, protocol='chat' if payload.get('stream') else None, preview=preview)
                 if preview is not None:
                     inspect_response(bytes(raw), True)
                 chat_raw = preview.completion() if preview is not None else bytes(raw)

@@ -18,7 +18,7 @@ import httpx
 from aiohttp import web
 
 from .context_limit_error import context_limit_error
-from .sse_terminal import StreamTerminal
+from .sse_terminal import read_provider_body
 from .provider_config import request_headers, matches_snapshot
 
 from agent.rsi.engine.live_model_gateway import ModelGateway
@@ -496,15 +496,7 @@ class ResponsesGateway(ModelGateway):
                                              {"error": "upstream_http_" + str(status)}, status=client_status)
                 raw = bytearray()
                 preview = PublicTextStream(self.on_text, call, protocol="responses") if self.on_text is not None else None
-                terminal = StreamTerminal('responses') if payload.get('stream') else None
-                async for chunk in response.aiter_bytes():
-                    raw.extend(chunk)
-                    if len(raw) > 16_000_000:
-                        raise ValueError("Provider response exceeds byte budget")
-                    if preview is not None:
-                        await preview.feed(chunk)
-                    if terminal is not None and terminal.feed(chunk):
-                        break
+                await read_provider_body(response, raw, protocol='responses' if payload.get('stream') else None, preview=preview)
                 provider_evidence = self.verify_provider_response(bytes(raw), payload.get("stream", False))
                 evidence = inspect_responses(
                     bytes(raw),

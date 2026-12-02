@@ -14,7 +14,7 @@ import httpx
 from aiohttp import web
 
 from .context_limit_error import context_limit_error
-from .sse_terminal import StreamTerminal
+from .sse_terminal import read_provider_body
 from .provider_config import request_headers
 from .provider_response_diagnostics import response_evidence
 
@@ -28,11 +28,13 @@ def inspect_response(raw, streaming):
         if obj.get("error") or not obj.get("choices") or not all(c.get("finish_reason") and c.get("finish_reason") != "error" for c in obj["choices"]):
             raise ValueError("Incomplete provider response")
         return obj.get("usage")
-    done, finished, usage = False, set(), None
+    done, seen, finished, usage = False, set(), set(), None
     for line in raw.splitlines():
         if not line.startswith(b"data:"):
             continue
         data = line[5:].strip()
+        if done and data:
+            raise ValueError("Provider data after chat terminator")
         if data == b"[DONE]":
             done = True
         elif data:
@@ -41,11 +43,12 @@ def inspect_response(raw, streaming):
                 raise ValueError("Provider stream error")
             usage = obj.get("usage") or usage
             for choice in obj.get("choices", []):
+                seen.add(choice.get("index", 0))
                 if choice.get("finish_reason") == "error":
                     raise ValueError("Provider stream terminated with an error")
                 if choice.get("finish_reason"):
                     finished.add(choice.get("index", 0))
-    if not done or not finished:
+    if not done or not finished or seen != finished:
         raise ValueError("Incomplete provider stream")
     return usage
 
@@ -191,15 +194,7 @@ class EvidenceGateway(ModelGateway):
                             else:
                                 raw = bytearray()
                                 preview = PublicTextStream(self.on_text, call) if self.on_text is not None else None
-                                terminal = StreamTerminal('chat') if payload.get('stream') else None
-                                async for chunk in response.aiter_bytes():
-                                    raw.extend(chunk)
-                                    if len(raw) > 16_000_000:
-                                        raise ValueError("Provider response exceeds byte budget")
-                                    if preview is not None:
-                                        await preview.feed(chunk)
-                                    if terminal is not None and terminal.feed(chunk):
-                                        break
+                                await read_provider_body(response, raw, protocol='chat' if payload.get('stream') else None, preview=preview)
                                 validation_stage = "response_completion"
                                 usage = inspect_response(bytes(raw), bool(payload.get("stream")))
                                 validation_stage = "free_pricing"
