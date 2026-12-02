@@ -14,6 +14,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from .contracts import ModelBinding
+from .free_catalog import free_routes, openrouter_only
 from .registry import builtin_registry
 
 
@@ -116,7 +117,7 @@ class ExecutionCatalog:
             # unrelated pre-existing API key or an example catalog placeholder.
             placeholders = {'openai-official', 'deepseek-official', 'google-official', 'alibaba-official'}
             self.models = {mid: m for mid, m in self.models.items() if mid not in placeholders}
-            if not free_only:
+            if not free_only and not openrouter_only():
                 from .provider_config import configured_models
                 for row in configured_models():
                     self.models[row['id']] = ModelOption(
@@ -145,6 +146,14 @@ class ExecutionCatalog:
             self.default_model = configured_default["model_id"]
             self.default_profile = replace(default_profile, harness=configured_default["harness"], model=self.models[self.default_model].binding)
 
+        if include_configured and openrouter_only():
+            routes, _ = free_routes(path, include_unlisted=True)
+            allowed = {(route["model"], route["base_url"]) for route in routes}
+            self.models = {
+                mid: option for mid, option in self.models.items()
+                if option.binding.provider == "openrouter"
+                and (option.binding.model, option.binding.base_url.rstrip("/")) in allowed
+            }
         if not include_unlisted:
             from .llm_policy import listed
             from mcp_tools.tools.capability_policy import CapabilityStore

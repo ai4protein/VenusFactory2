@@ -11,7 +11,7 @@ from agent.rsi.engine.openrouter_policy import enforce_free_responses_request, v
 
 
 def test_missing_key_visible_free_key_selectable_and_paid_key_not_enough(tmp_path, monkeypatch):
-    binding = ModelBinding("dmx", "glm-4-flash", "https://www.dmxapi.cn/v1", credential_env="WEB_TEST_FREE_KEY")
+    binding = ModelBinding("openrouter", "nvidia/nemotron-3.5-lightning:free", "https://openrouter.ai/api/v1", credential_env="WEB_TEST_FREE_KEY")
     profile = Profile("science_agent", "langgraph", binding, Budget(thinking="disabled"))
     catalog_path = tmp_path / "models.json"
     official = replace(

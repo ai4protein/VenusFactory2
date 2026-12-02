@@ -7,6 +7,18 @@ import os
 
 DEFAULT_PATH = Path(__file__).resolve().parents[3] / 'configs/harness/free_execution_catalog.json'
 
+def openrouter_only():
+    """Alternate providers require an explicit operator opt-in."""
+    return os.environ.get('VENUS_LLM_ROUTE_POLICY', '').strip().lower() != 'configured'
+
+
+def deployment_route_allowed(model, base_url):
+    if not openrouter_only():
+        return True
+    from agent.rsi.engine.openrouter_policy import free_model_id, is_openrouter
+    return is_openrouter(base_url) and free_model_id(model)
+
+
 def catalog_path():
     return Path(os.environ.get('VENUS_EXECUTION_CATALOG') or DEFAULT_PATH)
 
@@ -17,9 +29,11 @@ def free_routes(path=None, *, include_unlisted=False):
     identities = set()
     from .llm_policy import listed
     from mcp_tools.tools.capability_policy import CapabilityStore
-    saved = CapabilityStore().rows()
+    saved = {} if include_unlisted else CapabilityStore().rows()
     for row in data['models']:
         binding = row['binding']
+        if not deployment_route_allowed(binding['model'], binding['base_url']):
+            continue
         if not include_unlisted and not listed(binding['model'], binding['base_url'], row.get('enabled', True) is True, rows=saved):
             continue
         price = row.get('pricing')

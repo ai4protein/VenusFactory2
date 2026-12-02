@@ -44,7 +44,7 @@ def test_snapshot_imports_scientist_without_original_checkout(tmp_path):
         "assert agent.prompts.PLANNER_SYSTEM_PROMPT_TEMPLATE; "
         "from agent.rsi.engine.model_access import authorize_model, POLICY_PATH; "
         "assert POLICY_PATH.resolve().is_relative_to(Path.cwd()); "
-        "assert authorize_model(model='glm-4-flash', base_url='https://www.dmxapi.cn/v1', "
+        "assert authorize_model(model='nvidia/nemotron-3.5-lightning:free', base_url='https://openrouter.ai/api/v1', "
         "protocol='chat_completions', output_tokens=4096)"
     )
     proc = subprocess.run(

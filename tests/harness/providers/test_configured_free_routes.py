@@ -7,6 +7,7 @@ from agent.harness import Profile
 from agent.rsi import model_access
 
 def setup_config(tmp_path,monkeypatch):
+    monkeypatch.setenv("VENUS_LLM_ROUTE_POLICY", "configured")
     binding={'provider':'custom','model':'free-science','base_url':'https://inference.example/v1','credential_env':'TEST_FREE_KEY'}
     data={'models':[{'id':'free-one','label':'Free science','binding':binding,'enabled':True,'pricing':{'input_per_million':0,'output_per_million':0},'max_output_tokens':4096,'protocols':['chat_completions']}],'defaults':{'science_agent':{'harness':'deepseek-harness','model_id':'free-one'}},'harnesses':{'science_agent':['kimi-code','deepseek-harness','codex','claude-code']}}
     path=tmp_path/'catalog.json';path.write_text(json.dumps(data));monkeypatch.setenv('VENUS_EXECUTION_CATALOG',str(path))
@@ -34,3 +35,46 @@ def test_paid_pricing_never_enables_a_model(tmp_path,monkeypatch):
     path,data,binding=setup_config(tmp_path,monkeypatch)
     data['models'][0]['pricing']['output_per_million']=0.01;path.write_text(json.dumps(data))
     assert not configured_free('free-science',binding['base_url'],'chat_completions')
+
+@pytest.mark.parametrize("mode", ["online", "local"])
+def test_default_web_modes_admit_only_openrouter_free(tmp_path, monkeypatch, mode):
+    from agent.harness.free_catalog import DEFAULT_PATH, free_routes
+    from backend.web_v2 import agent_execution, research_report
+    from backend.web_v2.science_goals import ScienceGoalService
+
+    monkeypatch.setenv("WEBUI_V2_MODE", mode)
+    monkeypatch.setenv("VENUS_RUNTIME_ROOT", str(tmp_path))
+    monkeypatch.delenv("VENUS_LLM_ROUTE_POLICY", raising=False)
+    copied = json.loads(DEFAULT_PATH.read_text())
+    copied["models"].append({
+        "id": "dmx-glm4-free", "label": "Legacy free model",
+        "binding": {"provider": "dmx", "model": "glm-4-flash", "base_url": "https://www.dmxapi.cn/v1"},
+        "pricing": {"input_per_million": 0, "output_per_million": 0}, "max_output_tokens": 4096,
+    })
+    copied["models"].append({
+        "id": "unverified-free", "label": "Mispriced catalog entry",
+        "binding": {"provider": "openrouter", "model": "vendor/old-model:free",
+                    "base_url": "https://openrouter.ai/api/v1"},
+        "pricing": {"input_per_million": 0, "output_per_million": 1}, "max_output_tokens": 4096,
+    })
+    path = tmp_path / "private-catalog.json"
+    path.write_text(json.dumps(copied))
+    monkeypatch.setenv("VENUS_EXECUTION_CATALOG", str(path))
+    monkeypatch.setenv("OPENAI_MODEL", "paid-model")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only")
+    monkeypatch.setenv("DMXAPI_API_KEY", "test-only")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-only")
+    routes, _ = free_routes()
+    assert routes and all(r["base_url"] == "https://openrouter.ai/api/v1" and
+                          r["model"].endswith(":free") for r in routes)
+    for catalog in (agent_execution.catalog(), ScienceGoalService().execution_catalog()):
+        assert catalog.models and all(option.binding.provider == "openrouter"
+                                      for option in catalog.models.values())
+        assert "unverified-free" not in catalog.models
+        assert catalog.default_model in catalog.models
+    assert research_report.model_option(agent_execution.catalog().default_model)[0].binding.provider == "openrouter"
+    with pytest.raises(ValueError):
+        research_report.model_option("dmx-glm4-free")
+    with pytest.raises(model_access.ModelAccessDenied):
+        model_access.authorize_model(model="glm-4-flash", base_url="https://www.dmxapi.cn/v1",
+                                     protocol="chat_completions", output_tokens=128)

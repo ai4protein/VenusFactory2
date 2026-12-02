@@ -457,8 +457,9 @@ class ScienceGoalService:
             raise ValueError("Science goals require an expert-team profile")
         from agent.harness.catalog import free_model
 
+        from agent.harness.free_catalog import openrouter_only
         from agent.harness.provider_config import online
-        if online() and not free_model(profile.model):
+        if (online() or openrouter_only()) and not free_model(profile.model):
             raise ValueError("Select a free model")
         from agent.harness.llm_policy import assert_listed
         assert_listed(profile.model.model, profile.model.base_url)
@@ -712,7 +713,7 @@ class ScienceGoalService:
         from backend.web_v2.runtime_paths import AREAS
         from agent.harness.installation import ENV_KEYS
         runtime_keys = {*AREAS, *ENV_KEYS.values(), 'VENUS_RUNTIME_ROOT', 'WEBUI_V2_MODE', 'MCP_HTTP_PORT',
-                        'VENUS_EXECUTION_CATALOG', 'VENUS_MODEL_RUNTIMES_CONFIG',
+                        'VENUS_EXECUTION_CATALOG', 'VENUS_LLM_ROUTE_POLICY', 'VENUS_MODEL_RUNTIMES_CONFIG',
                         'VENUS_CAPABILITY_DB', 'VENUS_SANDBOX_BACKEND',
                         'VENUS_SANDBOX_PYTHON', 'VENUS_SANDBOX_BWRAP', 'VENUS_SESSION_SANDBOX',
                         'VENUS_SANDBOX_CONTROL_ROOT', 'VENUS_SANDBOX_LOCAL_MEMORY_MB', 'VENUS_SANDBOX_ONLINE_MEMORY_MB',

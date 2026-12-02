@@ -89,11 +89,11 @@ def test_online_rejects_paid_unregistered_and_unconfigured_models(client, monkey
     http, states = client
     monkeypatch.setenv('OPENAI_API_KEY', 'test-paid-key-is-not-enough')
     endpoint = '/api/chat/sessions/rejected/messages/stream'
-    for mid in ['openai-official', 'unregistered-model']:
+    for mid in ['openai-official', 'dmx-u2-free', 'unregistered-model']:
         r = http.post(endpoint, json={'text': 'hello', 'execution': {'harness': 'deepseek-harness', 'model_id': mid}})
         assert r.status_code == 409
-    monkeypatch.delenv('DMXAPI_API_KEY')
-    r = http.post(endpoint, json={'text': 'hello', 'execution': {'harness': 'deepseek-harness', 'model_id': 'dmx-u2-free'}})
+    monkeypatch.delenv('OPENROUTER_API_KEY')
+    r = http.post(endpoint, json={'text': 'hello', 'execution': {'harness': 'deepseek-harness', 'model_id': 'or-nvidia-nemotron-3-5-lightning-free'}})
     assert r.status_code == 409
     assert http.get('/api/quota').json()['used'] == 0
     assert 'agent_execution' not in states['rejected']

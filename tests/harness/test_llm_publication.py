@@ -20,11 +20,16 @@ def isolated(monkeypatch, tmp_path):
     monkeypatch.setattr('mcp_tools.tools.runtime_tool_policy.is_online_mode', provider_config.online)
     for key in provider_config.configuration_keys():
         monkeypatch.delenv(key, raising=False)
-    monkeypatch.setenv('DMXAPI_API_KEY', 'test-key-only')
+    monkeypatch.setenv('VENUS_LLM_ROUTE_POLICY', 'configured')
+    directory = json.loads((agent_execution.ROOT / 'configs/harness/free_execution_catalog.json').read_text())
+    directory['models'][-1]['enabled'] = False
+    path = tmp_path / 'catalog.json'
+    path.write_text(json.dumps(directory))
+    monkeypatch.setenv('VENUS_EXECUTION_CATALOG', str(path))
     monkeypatch.setenv('OPENROUTER_API_KEY', 'test-key-only')
 
 
-def row(identity='dmx-u2-free'):
+def row(identity='or-nvidia-nemotron-3-5-lightning-free'):
     return next(r for r in llm_admin.inventory()['items'] if r['id']==identity)
 
 
@@ -76,7 +81,7 @@ def test_no_paid_online_publication_or_credential_bypass(monkeypatch):
     official=next(r for r in llm_admin.inventory()['items'] if r['provider']=='anthropic')
     assert official['reason']=='free_model_required' and not official['can_publish']
     with pytest.raises(PermissionError): llm_admin.publish(official['key'], True, 0, 'test')
-    monkeypatch.delenv('DMXAPI_API_KEY')
+    monkeypatch.delenv('OPENROUTER_API_KEY')
     with pytest.raises(PermissionError): llm_admin.publish(row()['key'], True, 0, 'test')
     with pytest.raises(LookupError): llm_admin.publish('llm:unknown', True, 0, 'test')
     assert 'test-claude-key' not in json.dumps(llm_admin.inventory())
@@ -99,7 +104,7 @@ def test_running_gateway_rechecks_before_next_provider_request(protocol,tmp_path
     from agent.harness.gateway import EvidenceGateway
     from agent.harness.responses_gateway import ResponsesGateway, ResponsesPolicy
     from agent.rsi.engine.model_gateway import GatewayPolicy
-    identity='dmx-u2-free' if protocol=='chat_completions' else 'or-nvidia-nemotron-3-5-lightning-free'
+    identity='or-nvidia-nemotron-3-5-lightning-free'
     option=agent_execution.catalog().models[identity]; b=option.binding
     seen=[]
     def upstream(request):
@@ -133,7 +138,7 @@ def test_admin_auth_csrf_and_revision(tmp_path):
     result=client.get('/api/admin/llms')
     assert result.status_code==200 and 'test-key-only' not in result.text
     assert result.headers['cache-control']=='no-store'
-    r=next(r for r in result.json()['items'] if r['id']=='dmx-u2-free')
+    r=next(r for r in result.json()['items'] if r['id']=='or-nvidia-nemotron-3-5-lightning-free')
     payload={'key':r['key'],'enabled':False,'revision':0}
     assert client.put('/api/admin/llms',json=payload).status_code==403
     assert client.put('/api/admin/llms',headers={**headers,'Origin':'https://foreign.example'},json=payload).status_code==403

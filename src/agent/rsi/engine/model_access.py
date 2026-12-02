@@ -19,6 +19,9 @@ class ModelAccessDenied(ValueError):
 
 
 def authorize_model(*, model, base_url, protocol, output_tokens):
+    from agent.harness.free_catalog import deployment_route_allowed
+    if not deployment_route_allowed(model, base_url):
+        raise ModelAccessDenied("This deployment requires an OpenRouter free model")
     from agent.harness.llm_policy import assert_listed
     try:
         assert_listed(model, base_url)

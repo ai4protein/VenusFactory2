@@ -17,12 +17,21 @@ from agent.rsi.engine.model_gateway import GatewayPolicy
 @pytest.fixture
 def access_file(tmp_path, monkeypatch):
     path = tmp_path / "model_access.json"
+    # An explicitly configured host may authorize a different zero-price provider.
+    monkeypatch.setenv("VENUS_LLM_ROUTE_POLICY", "configured")
     # Copy both parts of the server configuration so the relative route path
     # remains valid after moving the policy into an isolated test directory.
     policy = json.loads(model_access.POLICY_PATH.read_bytes())
     if policy.get("schema") == 2:
         catalog = model_access.POLICY_PATH.parent / policy["catalog"]
-        (tmp_path / "catalog.json").write_bytes(catalog.read_bytes())
+        data = json.loads(catalog.read_bytes())
+        for name, ceiling in [("glm-4-flash", 4096), ("unisound-u2-flash", 131072)]:
+            data["models"].append({
+                "binding": {"model": name, "base_url": "https://www.dmxapi.cn/v1"},
+                "pricing": {"input_per_million": 0, "output_per_million": 0},
+                "max_output_tokens": ceiling,
+            })
+        (tmp_path / "catalog.json").write_text(json.dumps(data))
         policy["catalog"] = "catalog.json"
     path.write_text(json.dumps(policy))
     monkeypatch.setattr(model_access, "POLICY_PATH", path)

@@ -2,11 +2,11 @@
   "mode": "science_expert",
   "harness": "expert-deepseek-harness",
   "model": {
-    "provider": "dmx",
-    "model": "unisound-u2-flash",
-    "base_url": "https://www.dmxapi.cn/v1",
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "base_url": "https://openrouter.ai/api/v1",
     "protocol": "chat_completions",
-    "credential_env": "DMXAPI_API_KEY",
+    "credential_env": "OPENROUTER_API_KEY",
     "context_tokens": 1000000
   },
   "budget": {

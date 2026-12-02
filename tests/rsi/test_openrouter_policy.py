@@ -21,7 +21,7 @@ from agent.rsi.engine.openrouter_policy import (
     verify_free_response,
 )
 
-MODEL = "cohere/north-mini-code:free"
+MODEL = "nvidia/nemotron-3.5-lightning:free"
 
 
 @pytest.fixture
@@ -42,7 +42,7 @@ def example(**updates):
 
 
 @pytest.mark.parametrize(
-    "value", ["cohere/north-mini-code", "openrouter/auto", MODEL + ":online", "other/free", "x:free", None]
+    "value", ["nvidia/nemotron-3.5-lightning", "openrouter/auto", MODEL + ":online", "other/free", "x:free", None]
 )
 def test_paid_or_ambiguous_ids_are_not_free(value):
     assert not free_model_id(value)
@@ -188,7 +188,7 @@ async def test_cost_or_identity_failure_blocks_later_requests(access, tmp_path, 
 
 @pytest.mark.asyncio
 async def test_paid_and_legacy_streaming_routes_fail_before_upstream(access, tmp_path):
-    for number, (model, kind) in enumerate([("cohere/north-mini-code", EvidenceGateway), (MODEL, ModelGateway)]):
+    for number, (model, kind) in enumerate([("nvidia/nemotron-3.5-lightning", EvidenceGateway), (MODEL, ModelGateway)]):
         transport = Upstream()
         relay = gateway(tmp_path / str(number), transport, model=model, kind=kind)
         with pytest.raises(model_access.ModelAccessDenied):
@@ -208,7 +208,7 @@ def test_openrouter_paid_entry_cannot_be_enabled_by_allowlist_edit(access):
                  "pricing_source": "test", "allowed": routes}
     value["allowed"].append(
         {
-            "model": "cohere/north-mini-code",
+            "model": "nvidia/nemotron-3.5-lightning",
             "base_url": BASE_URL,
             "protocol": "chat_completions",
             "max_output_tokens": 8192,
@@ -217,7 +217,7 @@ def test_openrouter_paid_entry_cannot_be_enabled_by_allowlist_edit(access):
     access.write_text(json.dumps(value))
     with pytest.raises(model_access.ModelAccessDenied):
         model_access.authorize_model(
-            model="cohere/north-mini-code", base_url=BASE_URL, protocol="chat_completions", output_tokens=128
+            model="nvidia/nemotron-3.5-lightning", base_url=BASE_URL, protocol="chat_completions", output_tokens=128
         )
 
 

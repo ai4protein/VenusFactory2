@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 @pytest.fixture(autouse=True)
 def isolated(monkeypatch):
+    monkeypatch.setenv('VENUS_LLM_ROUTE_POLICY', 'configured')
     for key in pc.configuration_keys():
         monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv('WEBUI_V2_MODE', 'local')

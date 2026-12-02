@@ -10,6 +10,7 @@ from pathlib import Path
 from agent.harness import Profile
 from agent.harness.catalog import ExecutionCatalog, free_model, ready_default, resolve_credential
 from agent.harness.contracts import digest
+from agent.harness.free_catalog import openrouter_only
 from agent.harness.installation import default_runtimes
 from agent.harness.provider_config import online
 
@@ -86,7 +87,7 @@ def admit(state, selection=None):
         assert_listed(profile.model.model, profile.model.base_url)
         if profile.harness not in WEB_HARNESSES or profile.mode != "science_agent":
             raise ValueError("Unsupported stored Agent profile")
-        if online() and not free_model(profile.model):
+        if (online() or openrouter_only()) and not free_model(profile.model):
             raise ValueError("Select a free model in a new conversation")
         return saved, resolve_credential(profile.model, saved.get("credential_toml"))
     migrating = selection is None
@@ -102,7 +103,7 @@ def admit(state, selection=None):
     if not migrating and any(row.get("role") == "user" for row in state.get("history", [])):
         raise ValueError("Start a new conversation to choose an Agent harness")
     profile, model = catalog().select(selection)
-    if online() and not free_model(profile.model):
+    if (online() or openrouter_only()) and not free_model(profile.model):
         raise ValueError("Select a free model")
     if not catalog().registry.preflight(profile, runtime_paths(), include_runtime_digest=False)["ready"]:
         raise ValueError("Selected harness and model are unavailable")

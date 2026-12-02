@@ -36,7 +36,8 @@ class FixtureDriver:
 
 
 @pytest.fixture
-def service(tmp_path):
+def service(tmp_path, monkeypatch):
+    monkeypatch.setenv("VENUS_LLM_ROUTE_POLICY", "configured")
     worker = tmp_path / "worker.py"
     worker.write_text("""import asyncio,json,sys
 from pathlib import Path

@@ -255,7 +255,7 @@ def test_real_mode_routes_share_admission_and_retries(tmp_path,store,monkeypatch
     monkeypatch.setattr(messages,'_stream_kimi',stream)
     durable_chat_driver(SimpleNamespace(get=state, save=noop), stream)
     from backend.web_v2 import agent_execution
-    monkeypatch.setenv('DMXAPI_API_KEY', 'offline-placeholder')
+    monkeypatch.setenv('OPENROUTER_API_KEY', 'offline-placeholder')
     real_catalog = agent_execution.catalog
     def catalog():
         cat=real_catalog()
@@ -281,7 +281,7 @@ def test_real_mode_routes_share_admission_and_retries(tmp_path,store,monkeypatch
     assert client.post('/api/chat/sessions/agent-one/messages/stream',json={'text':'Explain this protein'}).status_code==200
     assert client.post('/api/chat/sessions/science-one/science-goals',json={'request_id':'goal-12345','objective':'Analyze my protein'}).status_code==403
     assert client.post('/api/chat/sessions',json={'chat_mode':'science_expert'}).status_code==403
-    report={'request_id':'report-12345','model_id':'free','reviewer_model_id':'dmx-glm4-free','accession':'P69905','analyses':['properties']}
+    report={'request_id':'report-12345','model_id':'free','reviewer_model_id':'or-nvidia-nemotron-3-5-lightning-free','accession':'P69905','analyses':['properties']}
     created=client.post('/api/report/jobs',json=report)
     assert created.status_code==202,created.text
     again=client.post('/api/report/generate',json=report)
