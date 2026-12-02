@@ -1,27 +1,15 @@
-"""Optional, pinned Harness clients. Installation never invokes an LLM."""
+"""Stage immutable Harness releases and select the active release atomically."""
 from __future__ import annotations
 
-import os
-import platform
-import re
+import hashlib
+import json
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
-from urllib.parse import quote
 
-from .assets import download, extract, fetch_json
-from .common import atomic_json, capture, digest, inside, read_json
-from .system import node_runtime
-
-
-RECIPES = {
-    'deepseek-harness': {'kind': 'sdk', 'package': 'deepseek-harness-sdk', 'version': '0.1.5rc1', 'key': 'dsh_bin',
-                         'source': 'https://github.com/deepseek-ai/deepseek-harness'},
-    'codex': {'kind': 'npm', 'package': '@openai/codex', 'version': '0.163.0', 'key': 'codex_bin',
-              'source': 'https://developers.openai.com/codex/cli/'},
-    'claude-code': {'kind': 'npm', 'package': '@anthropic-ai/claude-code', 'version': '2.1.312', 'key': 'claude_bin',
-                    'source': 'https://code.claude.com/docs/en/setup'},
-    'kimi-code': {'kind': 'release', 'version': '0.19.2', 'key': 'kimi_bin',
-                  'source': 'https://github.com/MoonshotAI/kimi-code'},
-}
+from .common import InstallLock, atomic_json, capture, digest, inside, read_json
+from .harness_packages import RECIPES, check_version_id, install_package, version_matches
 
 
 def names(value):
@@ -32,85 +20,148 @@ def names(value):
     return result
 
 
-def version_matches(output, version):
-    normalize = lambda value: re.sub(r'[^a-z0-9]', '', value.lower())
-    return normalize(version) in [normalize(v) for v in re.findall(r'\d+(?:\.\d+)+(?:-?rc\.?\d+)?', output)]
+def _base(root, name):
+    if name not in RECIPES:
+        raise ValueError(f'Unknown harness: {name}')
+    return inside(root, Path('runtime/local/harnesses') / name)
+
+
+def _verified(root, name, record, directory, *, initial=False):
+    recipe = RECIPES[name]
+    if not isinstance(record, dict) or record.get('id') != name:
+        raise ValueError(f'Invalid {name} installation receipt')
+    check_version_id(record.get('version'))
+    paths = record.get('paths')
+    expected = {recipe['key'], 'dsh_site'} if recipe['kind'] == 'sdk' else {recipe['key']}
+    if not isinstance(paths, dict) or set(paths) != expected:
+        raise ValueError('Incomplete or unexpected Harness paths')
+    for value in paths.values():
+        if not isinstance(value, str) or Path(value).is_absolute():
+            raise ValueError('Expected a project-relative Harness path')
+        if not inside(directory, root / value).exists():
+            raise FileNotFoundError(value)
+    binary = root / paths[recipe['key']]
+    if recipe['kind'] == 'sdk' and not binary.resolve().is_relative_to((root / paths['dsh_site']).resolve()):
+        raise ValueError('SDK runtime is outside its site-packages')
+    if not binary.is_file():
+        raise FileNotFoundError(binary)
+    checksum = digest(binary)
+    if not initial and checksum != record.get('binary_sha256'):
+        raise ValueError(f'{name} executable checksum mismatch')
+    observed = capture([binary, '--version'], timeout=30)
+    if not version_matches(observed, record['version']):
+        raise ValueError(f'{name} executable version mismatch')
+    return {**record, 'binary_sha256': checksum, 'observed_version': observed}
+
+
+def candidate_receipt(root, name, version):
+    root = Path(root).resolve()
+    directory = inside(_base(root, name), Path('versions') / check_version_id(version))
+    record = read_json(directory / 'installation.json')
+    if not isinstance(record, dict) or record.get('version') != version:
+        raise ValueError(f'No staged receipt for {name} {version}')
+    return _verified(root, name, record, directory)
 
 
 def health(root, name):
-    base = root / 'runtime/local/harnesses' / name
+    root = Path(root).resolve()
+    base = _base(root, name)
     try:
-        record = read_json(base / 'installation.json', {})
-        binary = inside(base, root / record.get('paths', {}).get(RECIPES[name]['key'], '__missing__')) if record else base / '__missing__'
-        if not record or not binary.is_file() or digest(binary) != record.get('binary_sha256'):
+        raw = read_json(base / 'installation.json')
+        if raw is None:
             return {'status': 'missing', 'id': name}
-        text = capture([binary, '--version'], timeout=30)
-        if not version_matches(text, RECIPES[name]['version']):
-            raise ValueError('Version mismatch')
-    except Exception:
-        return {'status': 'failed', 'id': name, 'message': 'Executable/version check failed'}
-    return {'status': 'ready', 'version': record['version'], 'verification': 'cli_only'}
+        record = _verified(root, name, raw, base)
+    except (OSError, ValueError, TypeError, RuntimeError, subprocess.SubprocessError) as exc:
+        return {'status': 'failed', 'id': name, 'message': type(exc).__name__}
+    return {'status': 'ready', 'version': record['version'], 'verification': record.get('verification', 'cli_only')}
+
+
+def _stage_locked(root, env, name, version):
+    directory = inside(_base(root, name), Path('versions') / check_version_id(version))
+    receipt = directory / 'installation.json'
+    if receipt.exists():
+        return candidate_receipt(root, name, version)
+    directory.mkdir(parents=True, exist_ok=True)
+    # Venv scripts and Conda prefixes embed their absolute path. Keep this
+    # unique directory in place, and publish only the receipt upon success.
+    prefix = Path(tempfile.mkdtemp(prefix='install-', dir=directory))
+    try:
+        record = install_package(root, name, version, prefix, env=env)
+        checked = _verified(root, name, record, prefix, initial=True)
+        atomic_json(receipt, checked)
+    except BaseException:
+        shutil.rmtree(prefix)
+        raise
+    return checked
+
+
+def stage(root, env, name, version):
+    root = Path(root).resolve()
+    with InstallLock(_base(root, name) / '.versions.lock'):
+        return _stage_locked(root, env, name, version)
 
 
 def install(root, env, name):
-    recipe = RECIPES[name]
-    base = inside(root, 'runtime/local/harnesses/' + name)
-    record_path = base / 'installation.json'
-    if record_path.exists():
-        checked = health(root, name)
-        if checked['status'] != 'ready':
-            raise ValueError(f'{name}: managed files changed; inspect the installation before replacing it')
-        return {**checked, 'reused': True}
-    base.mkdir(parents=True, exist_ok=True)
-    paths = {}
-    if recipe['kind'] == 'sdk':
-        python = env.create(base / 'env', '3.12')
-        env.pip(python, recipe['package'] + '==' + recipe['version'])
-        env.run([python, '-c', 'from deepseek_harness import DeepSeekHarness'])
-        sites = list((base / 'env/lib').glob('python*/site-packages'))
-        if len(sites) != 1:
-            raise ValueError('Unexpected DeepSeek SDK environment layout')
-        site = sites[0]
-        arch = {'x86_64': 'x64', 'aarch64': 'arm64'}[platform.machine()]
-        binary = site / f'deepseek_harness_runtime/runtime/deepseek-harness-sdk-runtime-linux-{arch}'
-        paths['dsh_site'] = str(site.relative_to(root))
-    elif recipe['kind'] == 'npm':
-        node, npm = node_runtime(root)
-        env.run([npm, 'install', '--prefix', base, '--no-audit', '--no-fund', '--save-exact',
-                 '--registry=https://registry.npmjs.org', recipe['package'] + '@' + recipe['version']],
-                extra_env={'PATH': str(node.parent) + os.pathsep + os.environ.get('PATH', '')})
-        # The sandbox mounts a native executable, not an npm shim requiring host Node.
-        candidates = []
-        for p in (base / 'node_modules').rglob('*'):
-            if p.is_file() and not p.is_symlink() and p.name in ('codex', 'claude', 'claude.exe'):
-                with p.open('rb') as f:
-                    if f.read(4) == b'\x7fELF':
-                        candidates.append(p)
-        canonical = base / 'node_modules/@anthropic-ai/claude-code/bin/claude.exe'
-        if name == 'claude-code' and canonical in candidates:
-            candidates = [canonical]
-        if len(candidates) != 1:
-            raise ValueError(f'{name}: expected one native runtime, found {len(candidates)}')
-        binary = candidates[0]
-    else:
-        tag = '@moonshot-ai/kimi-code@' + recipe['version']
-        release = fetch_json('https://api.github.com/repos/MoonshotAI/kimi-code/releases/tags/' + quote(tag, safe=''))
-        arch = {'x86_64': 'x64', 'aarch64': 'arm64'}[platform.machine()]
-        filename = f'kimi-code-linux-{arch}.zip'
-        assets = {a['name']: a for a in release['assets']}
-        checksum = download(assets[filename + '.sha256']['browser_download_url'], base / (filename + '.sha256'), max_bytes=4096)
-        archive = download(assets[filename]['browser_download_url'], base / filename, expected=checksum.read_text().split()[0])
-        if not (base / 'package').exists():
-            extract(archive, base / 'package')
-        matches = [p for p in (base / 'package').rglob('kimi') if p.is_file()]
-        if len(matches) != 1:
-            raise ValueError('Unexpected Kimi release layout')
-        binary = matches[0]
-    binary.chmod(binary.stat().st_mode | 0o111)
-    version = capture([binary, '--version'], timeout=30)
-    if not version_matches(version, recipe['version']):
-        raise ValueError(f'{name}: installed CLI version differs from the pinned recipe')
-    paths[recipe['key']] = str(binary.relative_to(root))
-    atomic_json(record_path, {'id': name, **recipe, 'paths': paths, 'binary_sha256': digest(binary),
-                              'verification': 'cli_only', 'llm_requests': 0})
-    return {'status': 'ready', 'version': recipe['version'], 'verification': 'cli_only'}
+    """Bootstrap the pin on first install; preserve a previously selected release."""
+    root = Path(root).resolve()
+    base = _base(root, name)
+    active = base / 'installation.json'
+    with InstallLock(base / '.versions.lock'):
+        if active.exists():
+            result = health(root, name)
+            if result['status'] != 'ready':
+                raise ValueError(f'{name}: managed files changed; inspect the installation before replacing it')
+            return {**result, 'reused': True}
+        record = _stage_locked(root, env, name, RECIPES[name]['version'])
+        atomic_json(active, record)
+        return {'status': 'ready', 'version': record['version'], 'verification': record['verification']}
+
+
+def activate(root, name, version, report_path):
+    root = Path(root).resolve()
+    base = _base(root, name)
+    with InstallLock(base / '.versions.lock'):
+        record = candidate_receipt(root, name, version)
+        raw = Path(report_path).read_bytes()
+        report = json.loads(raw)
+        expected = {'schema': 'venus.harness-acceptance.v1', 'harness': name, 'version': version,
+                    'binary_sha256': record['binary_sha256'], 'status': 'passed'}
+        if (not isinstance(report, dict) or any(report.get(k) != v for k, v in expected.items())
+                or not all(isinstance(report.get(k), dict) and report[k].get('status') == 'passed' for k in ('offline', 'live'))):
+            raise ValueError('Activation requires passing offline and live evidence for this exact binary')
+        path = base / 'installation.json'
+        old = read_json(path)
+        if old is not None:
+            old = _verified(root, name, old, base)
+            if old['paths'] == record['paths'] and old.get('verification') == 'accepted':
+                return old
+            old.pop('previous', None)
+        active = {**record, 'verification': 'accepted', 'acceptance_sha256': hashlib.sha256(raw).hexdigest(), 'previous': old}
+        atomic_json(path, active)
+        return active
+
+
+def rollback(root, name):
+    root = Path(root).resolve()
+    base = _base(root, name)
+    path = base / 'installation.json'
+    with InstallLock(base / '.versions.lock'):
+        active = read_json(path)
+        if not isinstance(active, dict) or 'previous' not in active:
+            raise ValueError('No previous Harness selection')
+        if active['previous'] is None:
+            path.unlink()
+            return {'id': name, 'status': 'default_resolution'}
+        old = _verified(root, name, active['previous'], base)
+        atomic_json(path, old)
+        return old
+
+
+def status(root, name):
+    root = Path(root).resolve()
+    base = _base(root, name)
+    active = read_json(base / 'installation.json') or {}
+    versions = sorted(p.parent.name for p in (base / 'versions').glob('*/installation.json'))
+    previous = active.get('previous') or {}
+    return {'id': name, 'pinned': RECIPES[name]['version'], 'active': health(root, name),
+            'previous': previous.get('version'), 'staged': versions}

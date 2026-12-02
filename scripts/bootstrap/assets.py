@@ -21,7 +21,7 @@ def fetch_json(url):
         return json.load(response)
 
 
-def download(url, path: Path, *, expected=None, algorithm="sha256", max_bytes=16 * 2**30):
+def download(url, path: Path, *, expected=None, algorithm="sha256", max_bytes=16 * 2**30, accept=None):
     """Atomic bounded download; checksum-backed partial files survive interruptions."""
     if not url.startswith("https://"):
         raise ValueError("Downloads must use HTTPS")
@@ -56,6 +56,8 @@ def download(url, path: Path, *, expected=None, algorithm="sha256", max_bytes=16
     started = time.monotonic()
     try:
         headers = {'User-Agent': 'VenusFactory2-initialize', 'Accept-Encoding': 'identity'}
+        if accept:
+            headers['Accept'] = accept
         if initial:
             headers['Range'] = f'bytes={initial}-'
         request = urllib.request.Request(url, headers=headers)
