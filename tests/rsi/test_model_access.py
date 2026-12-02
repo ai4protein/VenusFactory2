@@ -89,7 +89,9 @@ class RecordingTransport(httpx.AsyncBaseTransport):
 
     async def handle_async_request(self, request):
         self.requests.append(json.loads(request.content))
-        return httpx.Response(200, json={"choices": [{"finish_reason": "stop"}]})
+        return httpx.Response(200, json={
+            "choices": [{"message": {"role": "assistant", "content": "OK"}, "finish_reason": "stop"}],
+        })
 
 
 def relay(kind, tmp_path, transport, model="glm-4-flash", output=4096):
