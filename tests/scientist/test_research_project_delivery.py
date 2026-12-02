@@ -161,6 +161,8 @@ def test_final_gateway_failure_is_reported_separately_from_budget(tmp_path):
     reviewed = tmp_path / "episodes" / "cycle_000" / "review.json"
     reviewed.parent.mkdir(parents=True)
     reviewed.write_text("{}")
+    assert research_delivery.model_stop_reason(saved, tmp_path)["sc_review_recorded"] is False
+    reviewed.write_text(json.dumps({"decision": "needs_revision", "summary": "Check the result.", "issues": []}))
     interrupted = research_delivery.model_stop_reason(saved, tmp_path)
     assert interrupted["limits_reached"] == [] and interrupted["sc_review_recorded"] is True
     assert "SC review was not completed" not in report(saved, tmp_path)
@@ -179,3 +181,21 @@ def test_ordinary_budget_stop_does_not_inherit_a_gateway_cause(tmp_path, events)
     assert research_delivery.model_stop_reason(saved, tmp_path) is None
     text = report(saved, tmp_path)
     assert "budget_exhausted" in text and "HTTP 429" not in text
+
+
+@pytest.mark.parametrize(("decision", "label"), [
+    ("needs_revision", "Revision requested"), ("ready_for_host_validation", "Ready for host validation")])
+def test_project_retains_current_sc_verdict_separately_from_host(tmp_path, decision, label):
+    saved = state()
+    saved["progress"]["last_review"] = {"decision": "needs_revision", "summary": "Host checks are pending."}
+    folder = tmp_path / "episodes" / "cycle_000"
+    folder.mkdir(parents=True)
+    verdict = {"decision": decision, "summary": "Compared two fixtures.", "issues": ["Recheck blank values."]}
+    (folder / "review.json").write_text(json.dumps({**verdict, "evidence_ids": ["test"]}))
+    with export_project(tmp_path, saved) as output, zipfile.ZipFile(output) as archive:
+        assert json.loads(archive.read("research/status.json"))["sc_review"] == {"cycle": 1, **verdict}
+        text = archive.read("REPORT.md").decode()
+        assert label in text and verdict["issues"][0] in text and "Host checks are pending." in text
+    saved["cycles"].append({"index": 1, "status": "failed"})
+    assert research_delivery.latest_sc_review(saved, tmp_path) is None
+    assert "Independent SC review" not in report(saved, tmp_path)

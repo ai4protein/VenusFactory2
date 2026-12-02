@@ -49,6 +49,26 @@ def project_summary(folder, state):
             'file_count_is_exact': len(names) <= PROJECT_FILE_COUNT_LIMIT}
 
 
+def latest_sc_review(state, folder):
+    """Read the independent role's verdict for the latest recorded iteration."""
+    cycles = state.get("cycles") or []
+    index = cycles[-1].get("index") if cycles else None
+    if folder is None or type(index) is not int or index < 0:
+        return None
+    try:
+        with open_file(folder, f"episodes/cycle_{index:03d}/review.json", max_bytes=1024 * 1024) as stream:
+            raw = json.load(stream)
+        if not isinstance(raw, dict):
+            return None
+        # Model and study reviews also carry scientific evidence. Expose just
+        # the shared, validated verdict fields in the UI and portable status.
+        from agent.harness.native_expert_team import critic_decision
+        review = critic_decision(json.dumps({key: raw[key] for key in ("decision", "summary", "issues")}, ensure_ascii=False))
+    except (OSError, ValueError, KeyError, RecursionError):
+        return None
+    return {"cycle": index + 1, **review}
+
+
 def model_stop_reason(state, folder=None):
     """Project the final cycle's host-recorded failure separately from its budget status."""
     cycles = state.get("cycles") or []
@@ -72,10 +92,7 @@ def model_stop_reason(state, folder=None):
     limits = [key for key in ("max_cycles", "model_calls", "tool_calls", "wall_seconds")
               if key in goal and key in usage and usage[key] >= goal[key]]
     # A past cycle's verdict may still be present in progress when a later cycle stops.
-    review = None
-    if folder is not None:
-        record = Path(folder) / "episodes" / f"cycle_{index:03d}" / "review.json"
-        review = record.is_file() and not record.is_symlink()
+    review = latest_sc_review(state, folder) is not None if folder is not None else None
     return {"source": "model_gateway", "code": issue["code"], "http_status": http, "cycle": index + 1,
             "limits_reached": limits, "sc_review_recorded": review}
 
@@ -113,7 +130,16 @@ def report(state, folder=None):
              f"Run status: **{state['status']}**.",
              {True: 'Research tracker: complete.', False: 'Research tracker: incomplete.'}.get(
                  completion, 'Research completion was not recorded.'),
-             assessment, '', '## Research plan', '']
+             assessment, '']
+    sc = latest_sc_review(state, folder)
+    if sc:
+        outcome = "Revision requested" if sc["decision"] == "needs_revision" else "Ready for host validation"
+        lines += [f"## Independent SC review (iteration {sc['cycle']})", "", outcome, "",
+                   *["    " + line for line in sc["summary"].splitlines()]]
+        for issue in sc["issues"]:
+            lines += ["", *["    " + line for line in issue.splitlines()]]
+        lines.append("")
+    lines += ["## Research plan", ""]
     if steps:
         completed = sum(step.get('status') == 'completed' for step in steps)
         lines += [f'{completed}/{len(steps)} plan steps marked complete.', '']
@@ -178,6 +204,9 @@ def export_project(folder, state, *, include_working_files=False):
             data = {'status': state['status'], 'objective': state['definition']['goal']['objective'],
                     'budget': state['definition']['goal'], 'usage': state.get('usage', {}),
                     'assessment': state.get('assessment'), 'research_completed': progress.get('research_completed', False)}
+            sc = latest_sc_review(state, folder)
+            if sc:
+                data['sc_review'] = sc
             if stop:
                 data['stop_reason'] = stop
             write('research/status.json', json.dumps(data, ensure_ascii=False, indent=2))

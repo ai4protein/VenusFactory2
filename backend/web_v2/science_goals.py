@@ -6,7 +6,7 @@ process identity and API lifecycle, independently of model/harness selection.
 
 from __future__ import annotations
 
-from backend.web_v2.research_delivery import model_stop_reason, model_stop_text, project_summary
+from backend.web_v2.research_delivery import latest_sc_review, model_stop_reason, model_stop_text, project_summary
 
 import fcntl
 import hashlib
@@ -651,6 +651,7 @@ class ScienceGoalService:
             "id": goal_id,
             "status": state["status"],
             "stop_reason": stop,
+            "sc_review": latest_sc_review(state, folder),
             "queue": schedule,
             "driver": meta["spec"]["driver"],
             "objective": state["definition"]["goal"]["objective"],

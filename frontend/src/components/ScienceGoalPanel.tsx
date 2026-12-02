@@ -207,7 +207,12 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
 
       </section>}
       {!g.research?.execution_blocker && !g.research?.last_review && !!g.cycles?.length && g.cycles[g.cycles.length - 1].status === "failed" && <p className="goal-note">{g.cycles[g.cycles.length - 1].summary}</p>}
-      {g.research?.last_review && <details className="research-review-summary"><summary>{say("Latest review", "最近一次审阅")}</summary><p>{g.research.last_review.summary}</p></details>}
+      {g.sc_review && <details className="research-review-summary" open>
+        <summary>SC · {say("Iteration", "轮次")} {g.sc_review.cycle} · {g.sc_review.decision === "needs_revision" ? say("Revision requested", "退回修订") : say("Ready for host validation", "提交系统验证")}</summary>
+        <p>{g.sc_review.summary}</p>
+        {g.sc_review.issues.length > 0 && <ul>{g.sc_review.issues.map((issue, i) => <li key={i}>{issue}</li>)}</ul>}
+      </details>}
+      {g.research?.last_review && g.research.last_review.summary !== g.sc_review?.summary && <details className="research-review-summary"><summary>{say("Latest review", "最近一次审阅")}</summary><p>{g.research.last_review.summary}</p></details>}
       {!!g.research?.capabilities?.length && <div className="goal-capabilities"><h4>{say("Reusable capabilities", "可复用能力")}</h4>{g.research.capabilities.map(c => <p key={c.id}>{c.name}</p>)}</div>}
       {!readOnly && g.driver === "autonomous_research.v1" && unfinished.has(g.status) && <>{!g.research?.pending_interaction && !!g.research?.questions?.length && <ul className="research-questions">{g.research.questions.map((q, i) => <li key={i}>{q}</li>)}</ul>}{g.research?.pending_interaction ? <InteractionCard key={g.research.pending_interaction.id} interaction={g.research.pending_interaction} sessionId={sessionId} disabled={pending || g.worker_alive} onSubmit={response => answerInteraction(g.id, response)}/> : <ResearchRevision goal={g} sessionId={sessionId} onSaved={() => update(sessionId)}/>}</>}
       <div className="goal-actions">
