@@ -6,10 +6,6 @@ the complete tool chain, job artifacts and domain evidence independently.
 
 import json
 
-from .case_evidence import validate_review
-from .protein_model import digest
-from .tool_contracts import _equal, _read
-
 SUPPORTED = frozenset(
     {
         "inspect_registered_reproduction",
@@ -28,6 +24,10 @@ SUPPORTED = frozenset(
 
 
 def validate_reproduction_result(name, raw, *, workspace, capability):
+    from .case_evidence import validate_review
+    from .protein_model import digest
+    from .tool_contracts import _equal, _read
+
     if name in {
         "inspect_paper_step_task",
         "evaluate_paper_step",

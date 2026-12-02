@@ -300,11 +300,12 @@ def validate_tool_result(task, name, data):
         return
 
     from agent.rsi.engine.reproduction_tool_contracts import SUPPORTED, validate_reproduction_result
-    from agent.rsi.engine.tool_contracts import validate_generated_result
 
     if name in SUPPORTED:
         validate_reproduction_result(name, data, workspace=task.workspace, capability=task.capability)
     elif task.mcp_entry == "generated_tools.py" and task.phase in {"develop", "reuse"}:
+        from agent.rsi.engine.tool_contracts import validate_generated_result
+
         validate_generated_result(name, data, workspace=task.workspace, capability=task.capability)
 
 
