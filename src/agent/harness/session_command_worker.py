@@ -28,7 +28,12 @@ policy=runpy.run_path('/sandbox_seccomp.py')
 policy['install']()
 if kind=='python':
     arguments = json.loads(base64.urlsafe_b64decode(sys.argv[4])) if len(sys.argv) > 4 else []
-    sys.path.insert(0,'/workspace');sys.argv=[payload, *arguments]
+    # Match Python's script imports while keeping the session root available.
+    workspace = os.getcwd()
+    script_dir = os.path.dirname(os.path.abspath(payload))
+    import_roots = [script_dir] if script_dir == workspace else [script_dir, workspace]
+    sys.path[:] = import_roots + [entry for entry in sys.path if entry not in import_roots]
+    sys.argv = [payload, *arguments]
     runpy.run_path(payload,run_name='__main__')
 elif kind=='shell':
     # A plain external command can replace the runner; /bin/sh would fork even

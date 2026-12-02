@@ -209,3 +209,34 @@ def test_python_cli_validates_arguments_before_execution(argv):
 
     with pytest.raises(ValueError, match="argv"):
         validate_execution("python", "check.py", 120, argv=argv)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("script", "argv", "expected"), [
+    ("tools/count.py", None, "sibling"),
+    ("tools/count.py", ["sample"], "sibling"),
+    ("count.py", ["root"], "root"),
+])
+async def test_session_python_uses_script_directory_and_workspace(tmp_path, script, argv, expected):
+    import json
+
+    workspace = tmp_path / "workspace"
+    service = ResearchWorkspace(workspace, tmp_path / "control", {"steps": []})
+    (workspace / "tools").mkdir()
+    (workspace / "helper.py").write_text("origin = 'root'\n")
+    (workspace / "tools/helper.py").write_text("origin = 'sibling'\n")
+    (workspace / "shared_value.py").write_text("value = 7\n")
+    (workspace / script).write_text(
+        "import json, os, sys\n"
+        "from helper import origin\n"
+        "from shared_value import value\n"
+        "roots = [entry for entry in sys.path if entry in ('/workspace', '/workspace/tools')]\n"
+        "print(json.dumps([origin, value, os.getcwd(), roots, sys.argv[1:]]))\n"
+    )
+    tool = next(t for t in service.workspace_tools() if t.name == "run_session_python")
+    fields = {"path": script}
+    if argv is not None:
+        fields["argv"] = argv
+    result = await tool.ainvoke(prepare_tool_arguments(tool.name, tool, fields, workspace))
+    roots = ["/workspace/tools", "/workspace"] if expected == "sibling" else ["/workspace"]
+    assert json.loads(result["stdout"]) == [expected, 7, "/workspace", roots, argv or []]
