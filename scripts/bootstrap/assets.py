@@ -21,12 +21,16 @@ def fetch_json(url):
         return json.load(response)
 
 
-def download(url, path: Path, *, expected=None, algorithm="sha256", max_bytes=16 * 2**30, accept=None):
+def download(url, path: Path, *, expected=None, algorithm="sha256", max_bytes=16 * 2**30, accept=None, range_size=None):
     """Atomic bounded download; checksum-backed partial files survive interruptions."""
     if not url.startswith("https://"):
         raise ValueError("Downloads must use HTTPS")
+    if range_size is not None and (not expected or type(range_size) is not int or range_size <= 0 or max_bytes <= 0):
+        raise ValueError('Ranged assets require a known size, digest and positive chunk size')
     if path.exists():
-        if path.is_file() and path.stat().st_size and (not expected or digest(path, algorithm) == expected):
+        size = path.stat().st_size
+        if (path.is_file() and size and (range_size is None or size == max_bytes)
+                and (not expected or digest(path, algorithm) == expected)):
             progress.ui.line(f'  {path.name}: already downloaded')
             return path
         raise ValueError(f"Existing asset failed verification: {path}; move it aside and retry")
@@ -47,7 +51,7 @@ def download(url, path: Path, *, expected=None, algorithm="sha256", max_bytes=16
     if initial > max_bytes:
         raise ValueError('Partial download exceeds size limit')
     # A process can exit after receiving the last byte but before atomic rename.
-    if initial and expected and digest(temp, algorithm) == expected:
+    if initial and expected and (range_size is None or initial == max_bytes) and digest(temp, algorithm) == expected:
         os.replace(temp, path)
         atomic_json(path.with_name(path.name + '.source.json'), {'url': url, 'bytes': initial, algorithm: expected})
         receipt.unlink(missing_ok=True)
@@ -58,32 +62,40 @@ def download(url, path: Path, *, expected=None, algorithm="sha256", max_bytes=16
         headers = {'User-Agent': 'VenusFactory2-initialize', 'Accept-Encoding': 'identity'}
         if accept:
             headers['Accept'] = accept
-        if initial:
-            headers['Range'] = f'bytes={initial}-'
-        request = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(request, timeout=90) as source:
-            source_headers = getattr(source, 'headers', {})
-            if getattr(source, 'status', 200) == 206:
-                match = re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)', source_headers.get('Content-Range', ''))
-                if not match or int(match[1]) != initial or int(match[2]) < initial or int(match[3]) <= int(match[2]):
-                    raise ValueError('Invalid partial download response')
-                total = int(match[3])
-            else:
-                initial = 0  # Server ignored Range: restart instead of appending.
-                total = int(source_headers.get('Content-Length', 0)) or None
-            if total and total > max_bytes:
-                raise ValueError('Download exceeded the declared size limit')
-            count = initial
-            progress.ui.update(path.name, 0, count, total, force=True, initial=initial)
-            with temp.open('ab' if initial else 'wb') as target:
-                for chunk in iter(lambda: source.read(1024 * 1024), b''):
-                    count += len(chunk)
-                    if count > max_bytes:
-                        raise ValueError('Download exceeded the declared size limit')
-                    target.write(chunk)
-                    progress.ui.update(path.name, time.monotonic() - started, count, total, initial=initial)
-            if total and count != total:
-                raise OSError('Incomplete download; rerun the same command to resume')
+        if range_size is not None:
+            from .range_transfer import fill_ranges
+
+            def report(count):
+                progress.ui.update(path.name, time.monotonic() - started, count, max_bytes, initial=initial)
+
+            count = fill_ranges(url, temp, headers, initial, max_bytes, range_size, report)
+        else:
+            if initial:
+                headers['Range'] = f'bytes={initial}-'
+            request = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(request, timeout=90) as source:
+                source_headers = getattr(source, 'headers', {})
+                if getattr(source, 'status', 200) == 206:
+                    match = re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)', source_headers.get('Content-Range', ''))
+                    if not match or int(match[1]) != initial or int(match[2]) < initial or int(match[3]) <= int(match[2]):
+                        raise ValueError('Invalid partial download response')
+                    total = int(match[3])
+                else:
+                    initial = 0  # Server ignored Range: restart instead of appending.
+                    total = int(source_headers.get('Content-Length', 0)) or None
+                if total and total > max_bytes:
+                    raise ValueError('Download exceeded the declared size limit')
+                count = initial
+                progress.ui.update(path.name, 0, count, total, force=True, initial=initial)
+                with temp.open('ab' if initial else 'wb') as target:
+                    for chunk in iter(lambda: source.read(1024 * 1024), b''):
+                        count += len(chunk)
+                        if count > max_bytes:
+                            raise ValueError('Download exceeded the declared size limit')
+                        target.write(chunk)
+                        progress.ui.update(path.name, time.monotonic() - started, count, total, initial=initial)
+                if total and count != total:
+                    raise OSError('Incomplete download; rerun the same command to resume')
         checksum = digest(temp, algorithm)
         if not count or (expected and checksum != expected):
             temp.unlink(missing_ok=True)

@@ -95,7 +95,12 @@ def install_package(root, name, version, base, env):
             expected = checksum.read_text().split()[0]
         if not re.fullmatch(r'[a-fA-F0-9]{64}', expected):
             raise ValueError('Kimi release has no valid SHA256')
-        archive = download(asset['url'] + '?download=1', base / filename, expected=expected.lower(),
+        size = asset['size']
+        if type(size) is not int or not 0 < size <= 2**30:
+            raise ValueError('Invalid Kimi release archive size')
+        # Failed installs discard their prefixes; the version directory retains verified download progress.
+        archive = download(asset['url'] + '?download=1', inside(root, base.parent / 'downloads' / filename),
+                           expected=expected.lower(), max_bytes=size, range_size=1024 * 1024,
                            accept='application/octet-stream')
         if not (base / 'package').exists():
             extract(archive, base / 'package')
