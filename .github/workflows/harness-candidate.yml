@@ -18,7 +18,7 @@ permissions:
 jobs:
   native:
     name: Native ${{ inputs.harness }} ${{ inputs.version }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 25
     env:
       HARNESS: ${{ inputs.harness }}
@@ -33,9 +33,7 @@ jobs:
       - name: Install the Ubuntu sandbox and loader tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends bubblewrap apparmor-profiles apparmor-utils patchelf
-          sudo install -m 0644 /usr/share/apparmor/extra-profiles/bwrap-userns-restrict /etc/apparmor.d/bwrap-userns-restrict
-          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          sudo apt-get install -y --no-install-recommends bubblewrap patchelf
       - name: Verify nested unprivileged sandboxes
         run: |
           if ! diagnostic=$(bwrap --unshare-all --ro-bind / / --proc /proc -- bwrap --unshare-all --ro-bind / / --proc /proc -- /usr/bin/true 2>&1); then
