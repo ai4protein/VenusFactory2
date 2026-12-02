@@ -199,9 +199,11 @@ def configuration(ctx):
         "shell_tool = false",
         "shell_snapshot = false",
         "remote_plugin = false",
-        "multi_agent = false",
+        "multi_agent_v2 = false",
         "goals = false",
         "hooks = false",
+        "[agents]",
+        "enabled = false",
         "[analytics]",
         "enabled = false",
         "[feedback]",
@@ -213,9 +215,6 @@ def configuration(ctx):
         'env_key = "VENUS_RELAY_TOKEN"',
         "requires_openai_auth = false",
         "supports_websockets = false",
-        # The gateway exposes ordinary Responses; Codex owns local compaction.
-        # Unsupported remote compaction selects the native local algorithm.
-        'capabilities.remote_compaction = "unsupported"',
         "request_max_retries = 0",
         "stream_max_retries = 0",
         f"stream_idle_timeout_ms = {int((p.budget.request_seconds + 5) * 1000)}",

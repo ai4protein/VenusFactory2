@@ -42,10 +42,12 @@ def test_config_uses_only_host_admitted_tools_and_gateway():
     assert cfg["model"] == p.model.model
     assert cfg["model_providers"]["venus_research"]["base_url"] == ctx.relay.base_url
     assert cfg["model_providers"]["venus_research"]["stream_max_retries"] == 0
-    assert cfg["model_providers"]["venus_research"]["capabilities"]["remote_compaction"] == "unsupported"
+    # Older strict-config clients reject a capabilities table on custom providers.
+    assert "capabilities" not in cfg["model_providers"]["venus_research"]
     assert cfg["model_context_window"] == p.model.context_tokens
     assert "model_auto_compact_token_limit" not in cfg  # Preserve native thresholds.
-    assert cfg["features"]["multi_agent"] is False and cfg["features"]["shell_tool"] is False
+    assert cfg["agents"]["enabled"] is False and cfg["features"]["multi_agent_v2"] is False
+    assert cfg["features"]["shell_tool"] is False
     assert cfg["mcp_servers"]["venusfactory"]["enabled_tools"] == ["inspect_task"]
     assert cfg["mcp_servers"]["venusfactory"]["tools"]["inspect_task"]["approval_mode"] == "approve"
 

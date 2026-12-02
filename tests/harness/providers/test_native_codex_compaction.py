@@ -99,14 +99,23 @@ async def test_native_context_handling_preserves_sdk_behavior(tmp_path, monkeypa
     assert result['status'] == 'completed', result
     assert result['sandbox_stopped'] and result['audit']['passed']
     assert len(normal) == 3 and len(summaries) == 1
-    assert result['tool_calls'] == 2 and result['native_compaction_notices'] == 1
+    assert result['tool_calls'] == 2
+    # New Codex builds compact locally without printing the older advisory.
+    # Verify the summary crosses the model boundary and reaches the next turn.
+    assert seen.index(normal[0]) < seen.index(summaries[0]) < seen.index(normal[1])
+    assert 'The first probe completed. Run the second probe' in str(normal[1]['messages'])
     assert rejected == (trigger == 'overflow')
     assert 'another LLM that will resume' in str(summaries[0]['messages'][-1])
     rows = [json.loads(line) for line in (task.output / 'events.jsonl').read_text().splitlines()]
-    notice = next(i for i, row in enumerate(rows) if row['kind'] == 'context_compaction')
-    after = rows[notice + 1:]
-    starts = {r['tool_call_id'] for r in after if r['kind'] == 'tool_call_start'}
-    assert any(r['kind'] == 'tool_result' and not r['is_error'] and r['tool_call_id'] in starts for r in after)
+    from agent.harness.codex_adapter import COMPACTION_NOTICE
+    native = [json.loads(line) for line in (task.output / 'native_events.jsonl').read_text().splitlines()]
+    native_notices = [r for r in native if r.get('item', {}).get('message') == COMPACTION_NOTICE]
+    notices = [i for i, row in enumerate(rows) if row['kind'] == 'context_compaction']
+    assert len(notices) == result['native_compaction_notices'] == len(native_notices)
+    second = next(i for i, r in enumerate(rows) if r['kind'] == 'tool_call_start' and r['args'] == {'step': 2})
+    assert all(i < second for i in notices)
+    assert any(r['kind'] == 'tool_result' and not r['is_error'] and r['tool_call_id'] == rows[second]['tool_call_id']
+               for r in rows[second + 1:])
     assert all(r['session_id'] == result['session_id'] for r in rows)
     assert rows[-1]['kind'] == 'native_terminal' and rows[-1]['gateway_calls'] == len(seen)
     assert [json.loads(line) for line in (workspace / 'receipts.jsonl').read_text().splitlines()] == [
