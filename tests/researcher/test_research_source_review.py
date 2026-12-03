@@ -30,6 +30,25 @@ def state():
     return {"sources":[copy.deepcopy(SOURCE)],"model_calls":0,"model_call_limit":18}
 
 
+def test_review_packet_supplies_exact_unanswered_rows_for_only_requested_units():
+    document = {**DOCUMENT, "text": DOCUMENT["text"] + "\n\nUnrelated measurements were collected. [S1]"}
+    units = sr.units(document, [SOURCE])
+    request = sr.packet(units, [SOURCE])
+    rows = request["response_template"]["assessments"]
+    assert [row["unit_id"] for row in rows] == ["identity:1", "identity:2"]
+    assert all(row == {"unit_id": unit["id"], "classification": None, "verdict": None,
+                       "issues": [], "evidence": []} for row, unit in zip(rows, units, strict=True))
+    with pytest.raises(ValueError):
+        validation.validate_assessments(json.dumps(request["response_template"]), request, [SOURCE])
+    rows[0].update(classification="factual", verdict="supported", evidence=[request["unit_refs"]["identity:1"][0]])
+    rows[1].update(classification="factual", verdict="uncertain",
+                   issues=[{"claim": "identity:2", "reason": "The source does not report these measurements."}])
+    accepted = validation.validate_assessments(json.dumps(request["response_template"]), request, [SOURCE])
+    assert [row["passed"] for row in accepted] == [True, False]
+    retry = sr.recovery_packet(units[1:], [SOURCE], {"validation_errors": {"identity:2": "wrong ID"}})
+    assert [row["unit_id"] for row in retry["response_template"]["assessments"]] == ["identity:2"]
+
+
 def test_json_and_plain_anchors_match_original_saved_evidence():
     source={**SOURCE,"text":json.dumps({"filler":"background "*900,
                                       "features":[{"type":"Initiator methionine","description":"Removed"}]})}

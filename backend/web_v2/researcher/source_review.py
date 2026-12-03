@@ -28,17 +28,20 @@ General assay knowledge does not establish that an assay was performed on this p
 Issues are ERRORS or missing support, never reasons supporting a claim. Supported means issues=[].
 A protein name in a source cannot support claims about its function, stability, expression or research gaps.
 A source value of 1.8 does not support a claimed value of 1.7; matching the protein name is insufficient.
-For "Protein X is stable at 80 C" with only "Protein X" in the source, return uncertain,
-issues=[{"claim":"Protein X is stable at 80 C","reason":"No temperature or stability observation is supplied."}],
-evidence=[]. Choose only references listed for this unit in unit_refs, such as S4.1. Read that passage first. The host resolves its original text; do not copy quotes or use a bare source ID.
-An excerpt's silence is not evidence of absence. Mixed factual/proposed blocks are factual.
-Return JSON only: {"assessments":[{"unit_id":"...","classification":"factual" or "proposal",
-"verdict":"supported" or "unsupported" or "uncertain",
-"issues":[{"claim":"exact substring of the unit","reason":"brief source-specific explanation"}],
-"evidence":[{"passage_id":"S1.1"}]}]}.
-Cover each unit exactly once. For a supported factual unit, select passages that jointly support ALL its factual assertions.
-A passage ID is a locator, not proof by itself. Read its content and reject unsupported assertions.
-Passage IDs may be returned as strings or as objects with passage_id. For an issue affecting the whole unit, set claim to its unit_id and give the specific reason. The host expands that ID to the original text only for a negative verdict.
+If a unit claims thermal stability but the source gives only a name, mark it uncertain and
+identify the unsupported claim in issues. An excerpt's silence is not evidence of absence.
+Mixed factual/proposed blocks are factual.
+
+Return the single JSON object in response_template with its rows completed. Copy each unit_id
+verbatim, in order. Replace every null classification with "factual" or "proposal", and every
+null verdict with "supported", "unsupported" or "uncertain". Keep exactly the keys shown in
+each row. Each key occurs once; put multiple findings in its array. Do not add row-level explanation
+or rationale fields, IDs of your own, Markdown fences, or an outer response_template key.
+For issues, use only {"claim": "...", "reason": "..."} objects. Copy the affected claim exactly
+from the unit, or use its unit_id for a whole-unit issue, and give the specific reason there.
+For evidence, use only passage reference strings from unit_refs[unit_id]. Read each selected
+passage first. A supported factual unit needs passages that jointly support all its assertions.
+The host resolves passage IDs to their original text. A locator alone is not proof.
 Use proposal only for an explicitly proposed future action containing no claimed observations.
 If any assertion lacks support, mark the unit unsupported or uncertain and identify that assertion.
 A correction field contains validator feedback on the previous attempt. Correct only the supplied
@@ -101,7 +104,13 @@ def packet(selected, sources):
             refs[source["id"]].append(passage["ref"])
     allowed = {unit["id"]: [ref for source_id in unit["citations"] for ref in refs.get(source_id, [])]
                for unit in selected}
-    return {"policy":VERSION,"units":selected,"sources":evidence,"unit_refs":allowed}
+    # Supply actual IDs and one empty row per unit without preselecting a verdict.
+    template = {"assessments": [
+        {"unit_id": unit["id"], "classification": None, "verdict": None, "issues": [], "evidence": []}
+        for unit in selected
+    ]}
+    return {"policy": VERSION, "units": selected, "sources": evidence,
+            "unit_refs": allowed, "response_template": template}
 
 
 def packets(pending,sources):

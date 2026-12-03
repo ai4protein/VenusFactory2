@@ -205,6 +205,46 @@ def test_legacy_review_generation_is_archived_without_recomputing_results(catalo
 
 
 @pytest.mark.asyncio
+async def test_lightning_review_sends_current_unit_template_over_ordinary_free_chat(catalog, monkeypatch):
+    model = "nvidia/nemotron-3.5-lightning:free"
+    change_catalog(catalog, lambda data: data["models"][1]["binding"].update(
+        provider="openrouter", model=model, base_url="https://openrouter.ai/api/v1"))
+    selected = binding.bind_payload(payload(reviewer_model_id="reviewer"))
+    state = {"reviewer_binding": selected["reviewer_binding"], "sources": [],
+             "model_calls": 0, "model_call_limit": 4}
+    doc = {"id": "scope", "title": "Evidence limits", "text": "Unverified measurement."}
+    calls = []
+
+    def transport(request):
+        body = json.loads(request.content)
+        calls.append(body)
+        assert body["model"] == model
+        assert "response_format" not in body and "tools" not in body
+        assert body["provider"]["allow_fallbacks"] is False and body["provider"]["require_parameters"] is True
+        assert body["messages"][0] == {"role": "system", "content": review.SYSTEM}
+        packet = json.loads(body["messages"][1]["content"])
+        result = packet["response_template"]
+        row, = result["assessments"]
+        assert row["unit_id"] == packet["units"][0]["id"] == "scope:1"
+        assert row["classification"] is None and row["verdict"] is None
+        row.update(classification="factual", verdict="uncertain",
+                   issues=[{"claim": "scope:1", "reason": "No source documents the measurement."}])
+        return httpx.Response(200, json={"model": model,
+            "choices": [{"message": {"content": json.dumps(result)}, "finish_reason": "stop"}],
+            "usage": {"cost": 0, "prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}})
+
+    client = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **kw: client(transport=httpx.MockTransport(transport), **kw))
+    @asynccontextmanager
+    async def slot(*args, **kwargs):
+        yield
+    monkeypatch.setattr("backend.web_v2.job_queue.resource_slot", slot)
+    await review.review_documents(state, selected, [doc], report.complete, lambda: None)
+    assert len(calls) == 1
+    assert state["source_review"]["units"]["scope:1"]["passed"] is False
+
+
+@pytest.mark.asyncio
 async def test_complete_resolves_once_uses_that_binding_and_records_one_usage(catalog, tmp_path, monkeypatch):
     selected = binding.bind_payload(payload(reviewer_model_id="reviewer"))["reviewer_binding"]
     actual_option = report.model_option
