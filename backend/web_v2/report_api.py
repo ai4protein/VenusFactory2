@@ -152,7 +152,9 @@ async def cancel(identity: str, who=Depends(owner)):
 @router.get('/jobs/{identity}/download')
 async def download(identity: str, format: Literal['md', 'html', 'json', 'zip'] = 'md', who=Depends(owner)):
     from functools import partial
-    result = await call(partial(ResearchJobs().get, include_evidence=format in {'zip', 'json'}), who, identity)
+    read_report = partial(ResearchJobs().get, include_evidence=format in {'zip', 'json'},
+                          standalone=format in {'md', 'html'})
+    result = await call(read_report, who, identity)
     if not result.get('report'):
         raise HTTPException(409, 'The report is not ready yet')
     if format == 'zip':

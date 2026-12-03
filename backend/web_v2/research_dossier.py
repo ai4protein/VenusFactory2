@@ -33,9 +33,9 @@ def build_dossier(report, inputs=None, prediction_files=None):
             def data(name, value):
                 add(name, json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False))
 
-            from .research_documents import assemble
+            from .research_documents import assemble, report_status_markdown
             body = assemble(report, lang) if report.get("workflow") == "specialist_research_v2" else report["report"]
-            add("report.md", body)
+            add("report.md", report_status_markdown(body, report, lang))
             from .research_documents import editor_audit, review_ready
             if report.get("review") and not review_ready(report, lang):
                 add("drafts/editor.md", report["review"])

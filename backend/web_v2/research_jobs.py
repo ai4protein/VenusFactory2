@@ -126,7 +126,7 @@ class ResearchJobs:
         write(folder/'request.json', row)
         return self.get(owner, identity)
 
-    def get(self, owner, identity, *, include_evidence=False):
+    def get(self, owner, identity, *, include_evidence=False, standalone=False):
         identity, row = self.owned(owner, identity)
         folder = self.folder(identity)
         state = json.loads((folder/'state.json').read_text()) if (folder/'state.json').exists() else {}
@@ -138,12 +138,14 @@ class ResearchJobs:
             status = 'incomplete'
         # Internal task parameters and owner bindings never leave the checkpoint.
         state.pop('tool_receipts', None)
-        from .research_documents import assemble, report_view
+        from .research_documents import assemble, report_status_markdown, report_view
         lang = row['payload'].get('lang', 'en')
         state = report_view({**state, 'status': status}, lang)
         status = state['status']
         if state.get('chapters') and state.get('report'):
             state['report'] = assemble(state, lang)
+        if standalone and state.get('report'):
+            state['report'] = report_status_markdown(state['report'], state, lang)
         from backend.web_v2.research_longform import report_model_call_limit
         unfinished = any(c.get('status') != 'completed' for c in state.get('chapters', []))
         retry_sections = status == 'completed' and (

@@ -37,7 +37,7 @@ def accepted():
     return {**value, "status": "completed", "id": "a" * 32}
 
 
-def owner_job(tmp_path, state):
+def owner_job(tmp_path, state, lang="en"):
     queue = JobQueue(tmp_path / "queue")
     jobs = ResearchJobs(tmp_path / "reports", queue)
     identity = state["id"]
@@ -46,7 +46,7 @@ def owner_job(tmp_path, state):
     jobs.records.register("report", identity, "alice", "research", "Fixture protein", 1)
     write(jobs.folder(identity) / "request.json", {
         "id": identity, "owner": "alice", "created": 1, "title": "Fixture protein",
-        "queue_id": qid, "payload": {"model_id": "fixture", "analyses": ["properties"], "lang": "en"}})
+        "queue_id": qid, "payload": {"model_id": "fixture", "analyses": ["properties"], "lang": lang}})
     write(jobs.folder(identity) / "state.json", state)
     return jobs, identity
 
@@ -120,11 +120,45 @@ def test_report_level_review_policy_also_applies_to_legacy_chapter_rows(tmp_path
     assert PROSE not in result["report"]
 
 
+@pytest.mark.parametrize(("lang", "notice"), [
+    ("en", "> **Incomplete report** · 4 chapters passed review. At least 5 are required."),
+    ("zh", "> **报告未完成** · 已通过审核 4 章，最低要求 5 章。"),
+])
+def test_stale_report_downloads_show_current_acceptance_after_title(tmp_path, monkeypatch, accepted, lang, notice):
+    from backend.web_v2 import report_api
+
+    jobs, identity = owner_job(tmp_path, invalidate_chapters(accepted, 4), lang)
+    checkpoint = jobs.folder(identity) / "state.json"
+    original = checkpoint.read_bytes()
+    report = jobs.get("alice", identity, include_evidence=True)
+    monkeypatch.setattr(report_api, "ResearchJobs", lambda: jobs)
+    markdown = asyncio.run(report_api.download(identity, "md", "alice")).body.decode()
+    assert notice not in report["report"]
+    assert markdown.splitlines()[:3] == ["# Fixture protein", "", notice]
+    assert "NEW_UNREVIEWED_CLAIM" not in markdown
+    with build_dossier(report, {"lang": lang}) as handle, zipfile.ZipFile(handle) as archive:
+        assert archive.read("report.md") == markdown.encode()
+        assert markdown.count(notice) == 1
+        assert b"NEW_UNREVIEWED_CLAIM" in archive.read("drafts/01.md")
+    assert checkpoint.read_bytes() == original
+
+
+def test_unstructured_partial_report_keeps_its_body_without_an_invented_count():
+    from backend.web_v2.research_documents import report_status_markdown
+
+    body = "# Legacy report\n\nOriginal observations."
+    state = {"status": "interrupted", "partial": True}
+    marked = report_status_markdown(body, state, "en")
+    assert marked == "# Legacy report\n\n> **Interrupted report**\n\nOriginal observations."
+    assert report_status_markdown(marked, state, "en") == marked
+
+
 def test_accepted_report_has_identical_api_and_archive_completion(tmp_path, accepted):
     original = copy.deepcopy(accepted)
     jobs, identity = owner_job(tmp_path, accepted)
     result = jobs.get("alice", identity, include_evidence=True)
     assert result["status"] == "completed" and not result["partial"]
+    assert result["report"].splitlines()[:3] == ["# Fixture protein", "", "## Contents"]
     assert result["completed_chapters"] == 8 and result["minimum_met"]
     assert not result["resumable"]
     with build_dossier(result) as handle, zipfile.ZipFile(handle) as bundle:

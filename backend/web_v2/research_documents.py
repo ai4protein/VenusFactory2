@@ -247,6 +247,41 @@ def report_view(state, lang):
     return value
 
 
+def report_status_markdown(body, view, lang):
+    """Label downloads from the reconciled owner view without changing a saved report."""
+    status = view.get("status")
+    labels = {
+        "queued": ("Queued report", "报告排队中"),
+        "running": ("Report in progress", "报告生成中"),
+        "cancelled": ("Cancelled report", "报告已取消"),
+        "interrupted": ("Interrupted report", "报告已中断"),
+        "failed": ("Report stopped", "报告已停止"),
+        "incomplete": ("Incomplete report", "报告未完成"),
+    }
+    label = labels.get(status)
+    if not label:
+        if not view.get("partial"):
+            return body
+        label = labels["incomplete"]
+
+    zh = lang == "zh"
+    notice = "> **" + (label[1] if zh else label[0]) + "**"
+    if isinstance(view.get("chapters"), list):
+        accepted, minimum = view["completed_chapters"], view["minimum_chapters"]
+        if zh:
+            notice += f" · 已通过审核 {accepted} 章，最低要求 {minimum} 章。"
+        else:
+            noun = "chapter" if accepted == 1 else "chapters"
+            notice += f" · {accepted} {noun} passed review. At least {minimum} are required."
+
+    title, _, rest = body.partition("\n")
+    prefix = title + "\n\n" if title.startswith("# ") else ""
+    content = (rest if prefix else body).lstrip("\n")
+    if content.split("\n", 1)[0] == notice:
+        return body
+    return prefix + notice + ("\n\n" + content if content else "")
+
+
 def assemble(state, lang):
     from mcp_tools.tools.research import services as public_services
 
