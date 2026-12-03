@@ -109,6 +109,80 @@ def test_legacy_resume_preserves_inputs_and_budget_but_binds_original_writer(cat
     assert list((jobs.folder(identity) / "attempts").glob("*.json"))
 
 
+def test_owner_can_resume_retired_route_via_http_without_resetting_evidence_or_budget(catalog, tmp_path, monkeypatch):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from unittest.mock import Mock
+    from backend.web_v2 import report_api
+
+    jobs = ResearchJobs(tmp_path / "reports", JobQueue(tmp_path / "queue"))
+    def enqueue(command, **kwargs):
+        return jobs.queue.submit(kwargs["owner"], kwargs["kind"], kwargs["resource"]), None
+    monkeypatch.setattr("backend.web_v2.research_jobs.launch", enqueue)
+    original = payload(request_id="retired-route")
+    identity = jobs.start("alice", dict(original))["id"]
+    row = jobs.read(identity)
+    row["resume_count"] = 1
+    write(jobs.folder(identity) / "request.json", row)
+    jobs.queue.finish(row["queue_id"], "failed", "Writer unavailable")
+    state = {"model_calls": 4, "model_call_limit": 48, "report": "Saved report",
+             "predictions": [{"id": "preserved"}], "stop_reason": "model_service"}
+    write(jobs.folder(identity) / "state.json", state)
+    change_catalog(catalog, lambda data: data["models"].pop(0))  # writer and its implicit reviewer retired
+    change_catalog(catalog, lambda data: data["models"][1]["pricing"].update(output_per_million=1))
+
+    admit = Mock()
+    monkeypatch.setattr("backend.web_v2.online_access.admit", admit)
+    monkeypatch.setattr(report_api, "ResearchJobs", lambda: jobs)
+    app = FastAPI()
+    app.include_router(report_api.router)
+    client = TestClient(app)
+    url = "/api/report/jobs/" + identity + "/resume"
+    app.dependency_overrides[report_api.owner] = lambda: "bob"
+    safe = {"model_id": "reviewer", "reviewer_model_id": "reviewer"}
+    assert client.post(url, json=safe).status_code == 404
+    app.dependency_overrides[report_api.owner] = lambda: "alice"
+    for invalid in (None, {"model_id": "reviewer"}, {**safe, "model_id": "other"},
+                    {**safe, "reviewer_model_id": "other"}, {**safe, "reviewer_binding": {}}):
+        assert client.post(url, json=invalid).status_code == 422
+    assert jobs.read(identity) == row
+    assert not (jobs.folder(identity) / "attempts").exists()
+    admit.assert_not_called()
+
+    response = client.post(url, json=safe)
+    assert response.status_code == 202, response.text
+    result = response.json()
+    assert result["id"] == identity and result["model_calls"] == 4 and result["model_call_limit"] == 48
+    history = result["model_route_history"]
+    assert len(history) == 1 and history[0]["attempt"] == 2
+    assert history[0]["from"]["model_id"] == history[0]["from"]["reviewer_model_id"] == "writer"
+    assert history[0]["to"]["reviewer_binding_sha256"] == result["reviewer_binding"]["sha256"]
+    assert result["model_id"] == result["reviewer_model_id"] == "reviewer"
+    assert history[0]["to"]["writer_binding_sha256"] == result["writer_binding"]["sha256"]
+    assert jobs.read(identity)["submitted_payload"] == row["submitted_payload"]
+    assert json.loads((jobs.folder(identity) / "state.json").read_text()) == state
+    assert client.post(url, json=safe).json()["model_route_history"] == history
+    admit.assert_called_once()
+    jobs.queue.finish(jobs.read(identity)["queue_id"], "failed")
+    assert client.post(url, json=safe).status_code == 422  # the last attempt was consumed exactly once
+
+
+def test_changing_only_writer_preserves_independent_reviewer_and_draft_attribution(catalog):
+    from backend.web_v2.research_documents import remember_chapter
+
+    saved = binding.bind_payload(payload(reviewer_model_id="reviewer"))
+    changed = binding.resume_payload(saved, model_id="other")
+    assert changed["model_id"] == "other" and changed["reviewer_binding"] == saved["reviewer_binding"]
+    chapter = {"model_id": "writer", "attempts": 1}
+    remember_chapter(chapter, "Original text", {})
+    remember_chapter(chapter, "Proposed revision", {}, model_id="other")
+    assert [item["model_id"] for item in chapter["draft_history"]] == ["writer", "other"]
+    assert chapter["model_id"] == "writer"
+    change_catalog(catalog, lambda data: data["models"][2]["pricing"].update(input_per_million=1))
+    with pytest.raises(binding.ReviewerBindingUnavailable):
+        binding.resume_payload(changed)
+
+
 def test_legacy_review_generation_is_archived_without_recomputing_results(catalog):
     doc = {"id": "one", "title": "One", "text": "Measured observation. [S1]"}
     sources = [{"id": "S1", "text": "Measured observation."}]

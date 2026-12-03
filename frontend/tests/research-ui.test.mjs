@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isFreeResearchModel, sessionMatches, availabilityReason, modelStopText, projectFileListing } from '../src/lib/researchUi.ts';
+import { isFreeResearchModel, reportResumeModels, sessionMatches, availabilityReason, modelStopText, projectFileListing } from '../src/lib/researchUi.ts';
 
 test('project file navigation distinguishes complete, previewed and bounded counts', () => {
   assert.deepEqual(projectFileListing({ file_count: 200, truncated: false, file_count_is_exact: true }, 200), { total: '200', partial: false });
@@ -112,4 +112,17 @@ test('renders only the gateway-attributed research role in the rate-limit notice
   assert.match(modelStopText({ ...stop, role: 'PI' }, 'en').detail, /The PI request was rate-limited/);
   assert.match(modelStopText({ ...stop, role: 'SC' }, 'zh').detail, /SC 的请求受到限流/);
   assert.doesNotMatch(modelStopText(stop, 'en').detail, /request was rate-limited/);
+});
+
+test('resuming a report offers ready free replacements for this job only', () => {
+  const free = { id: 'new', ready: true, free: true };
+  const models = [free, { id: 'paid', ready: true, free: false }, { id: 'old', ready: false, free: true }];
+  const job = { id: 'one', model_id: 'old' };
+  assert.deepEqual(reportResumeModels(models, job), { available: [free], canReuse: false, replacement: undefined });
+  for (const choice of [{ jobId: 'two', modelId: 'new' }, { jobId: 'one', modelId: 'paid' }]) {
+    assert.equal(reportResumeModels(models, job, choice).replacement, undefined);
+  }
+  assert.equal(reportResumeModels(models, job, { jobId: 'one', modelId: 'new' }).replacement, 'new');
+  assert.equal(reportResumeModels(models, { ...job, model_id: 'new' }).canReuse, true);
+  assert.equal(reportResumeModels(models, { ...job, model_id: 'new', reviewer_model_id: 'old' }).canReuse, false);
 });

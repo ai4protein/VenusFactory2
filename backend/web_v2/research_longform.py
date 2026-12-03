@@ -173,12 +173,15 @@ async def run_long_report(payload, update, *, service_cache=None, checkpoint=Non
         if attempt is not None:
             attempt['attempts'] = int(attempt.get('attempts', 0)) + 1
         publish()
+        is_writer = 'review_binding' not in kwargs
+        if is_writer and payload.get('writer_binding'):
+            kwargs['review_binding'] = payload['writer_binding']
         try:
             return await research.complete(*args, **kwargs)
         except (ModelServiceUnavailable, ReviewerBindingUnavailable) as exc:
             service_error = exc
             state['execution_blocker'] = dict(exc.diagnostic)
-            state['stop_reason'] = 'reviewer_configuration' if isinstance(exc, ReviewerBindingUnavailable) else 'model_service'
+            state['stop_reason'] = 'reviewer_configuration' if isinstance(exc, ReviewerBindingUnavailable) and not is_writer else 'model_service'
             publish()
             raise
     def collect_update(value):
@@ -306,6 +309,9 @@ async def run_long_report(payload, update, *, service_cache=None, checkpoint=Non
                 draft, truncated = await model_call(payload['model_id'], messages, 6000, attempt=chapter)
                 draft = normalize_source_citations(draft, evidence)
                 audit = audit_chapter(draft, chapter['source_ids'], lang)
+                if chapter.get('draft'):
+                    remember_chapter(chapter, chapter['draft'], chapter.get('audit', {}))
+                chapter['model_id'] = payload['model_id']
                 remember_chapter(chapter, draft, audit, truncated)
                 chapter.update(draft=draft, audit=audit, length=audit['length'])
                 if incomplete_chapter(audit, truncated, bool(evidence)):

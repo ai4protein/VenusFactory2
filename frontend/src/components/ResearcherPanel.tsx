@@ -13,7 +13,7 @@ import { createPortal } from 'react-dom';
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import { ChatNotice, useDismissibleError } from "./ChatNotice";
-import { modelName } from "../lib/researchUi";
+import { modelName, reportResumeModels } from "../lib/researchUi";
 import { ComposerSelect } from './ComposerSelect';
 import { ResearchReportReader } from './ResearchReportReader';
 import { ResearchActivity, PredictionResults, type Prediction } from './ResearchActivity';
@@ -25,7 +25,7 @@ type Chapter = { id: string; title: string; status: string; length: number; draf
 type Options = { online?: boolean; chapters?: { id: string; label: string; label_zh: string }[]; minimum_chapters?: number; web_search?: { provider: string; tavily_configured: boolean }; models: { id: string; label: string; provider: string; ready: boolean; free: boolean }[]; default_model: string; analyses: Scope[] };
 type Source = { id: string; title: string; url: string; text: string; kind: string; evidence_level: string; year?: string };
 type RemoteService = { id: string; label: string; label_zh: string; status: string; url: string; count?: number; job_id?: string; summary?: string; data?: unknown };
-type Report = { materials?: Material[]; resumable?: boolean; stop_reason?: string; predictions?: Prediction[]; activity?: { id: number; at: number; kind: string; key: string; status: string; label: string; job_number?: string }[]; remote_services?: RemoteService[]; chapters?: Chapter[]; phase?: string; minimum_met?: boolean; completed_chapters?: number; id: string; title: string; created: number; job_number: string; status: string; model_id?: string; partial?: boolean; report?: string; message?: string; focus?: string; sources?: Source[]; sections?: { id: string; title: string; data?: unknown; text?: string }[]; steps?: { id: string; status: string; message: string }[]; queries?: string[]; plan?: { id: string; label: string }[]; queue?: { position: number; cancel_requested: boolean } };
+type Report = { materials?: Material[]; resumable?: boolean; reviewer_model_id?: string; stop_reason?: string; predictions?: Prediction[]; activity?: { id: number; at: number; kind: string; key: string; status: string; label: string; job_number?: string }[]; remote_services?: RemoteService[]; chapters?: Chapter[]; phase?: string; minimum_met?: boolean; completed_chapters?: number; id: string; title: string; created: number; job_number: string; status: string; model_id?: string; partial?: boolean; report?: string; message?: string; focus?: string; sources?: Source[]; sections?: { id: string; title: string; data?: unknown; text?: string }[]; steps?: { id: string; status: string; message: string }[]; queries?: string[]; plan?: { id: string; label: string }[]; queue?: { position: number; cancel_requested: boolean } };
 const proteinId = (protein?: Protein) => protein?.id || protein?.accession || '';
 const proteinLabel = (protein: Protein) => protein.pdb_id ? `${protein.pdb_id} · ${protein.structure_chain}${protein.accession ? ' · ' + protein.accession : ''}` : protein.accession;
 const pending = (r?: Report) => Boolean(r && ['queued', 'running'].includes(r.status));
@@ -93,6 +93,7 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
   const setMaterials = field('materials'), setModel = field('model'), setScopes = field('scopes'), setQuery = field('query'), setProtein = field('protein'), setSequences = field('sequences'), setChain = field('chain'), setFileName = field('fileName'), setStructurePdb = field('structurePdb'), setFocus = field('focus'), setPaste = field('paste'), setPasteOpen = field('pasteOpen');
   const [matches, setMatches] = useState<Protein[]>([]);
   const [job, setJob] = useState<Report>(), [history, setHistory] = useState<Report[]>([]);
+  const [resumeSelection, setResumeSelection] = useState<{ jobId: string; modelId: string }>();
   const [error, setError, dismissError] = useDismissibleError();
   const [busy, setBusy] = useState(false), [searched, setSearched] = useState(false), [view, setView] = useState<'report' | 'sources'>('report');
   const attachments = useRef<HTMLInputElement>(null), input = useRef<HTMLInputElement>(null), lock = useRef(false), lookupRevision = useRef(0), viewRevision = useRef(0);
@@ -270,12 +271,16 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
     } catch (e) { setError((e as Error).message); } finally { callbacks.current.onHistoryActivity(activityKey, null); historyRevision.current++; setBusy(false); lock.current = false; }
   }
   async function resume() {
-    if (!job || busy || !job.resumable) return;
+    if (!job?.resumable || busy || !resumeReady) return;
     const id = job.id, revision = selection.current.revision;
     setBusy(true); setError('');
     try {
-      const r = await request<Report>('/jobs/' + id + '/resume', { method: 'POST' });
-      if (selection.current.current(id, revision)) setJob(r);
+      const body = replacement ? JSON.stringify({ model_id: replacement, reviewer_model_id: replacement }) : undefined;
+      const r = await request<Report>('/jobs/' + id + '/resume', { method: 'POST', body });
+      if (selection.current.current(id, revision)) {
+        setResumeSelection(undefined);
+        setJob(r);
+      }
       await loadHistory();
     } catch (e) { if (selection.current.current(id, revision)) setError((e as Error).message); }
     finally { setBusy(false); }
@@ -301,15 +306,22 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
     finally { setBusy(false); }
   }
   const visibleModels = options?.models.filter(m => m.ready && (!options.online || m.free)) || [];
+  const { available: resumeModels, canReuse, replacement } = reportResumeModels(visibleModels, job, resumeSelection);
+  const resumeReady = Boolean(options && (replacement || canReuse));
+  const modelItems = job?.resumable
+    ? [...(canReuse ? [{ value: '', label: tr('Keep saved models', '沿用原模型') }] : []),
+       ...resumeModels.map(m => ({ value: m.id, label: modelName(m) }))]
+    : visibleModels.map(m => ({ value: m.id, label: modelName(m) }));
   const label = protein ? `${proteinLabel(protein)} · ${protein.organism}` : sequences[chain] ? `${fileName} · ${sequences[chain].length} aa` : '';
   const visibleMatches = matches.length ? matches : protein ? [protein] : [];
   return <>
-    {toolbarTarget && createPortal(<ComposerSelect label={tr('Model', '模型')} ariaLabel={tr('Research model', '研究模型')} helpText={tr('API response times vary. Please allow some time for a response.', '根据API反馈速度不一可能需要耐心等待')} value={job?.model_id || model}
-      disabled={busy || !!job || !visibleModels.length} onChange={setModel}
-      placeholder={!options ? tr('Loading…', '加载中…') : tr('No models available', '暂无可用模型')}
-      items={visibleModels.map(m => ({ value: m.id, label: modelName(m) }))}/>, toolbarTarget)}
+    {toolbarTarget && createPortal(<ComposerSelect label={job?.resumable ? tr('Writer & reviewer', '撰写与审阅') : tr('Model', '模型')} ariaLabel={job?.resumable ? tr('Resume writing and review model', '续写和审阅模型') : tr('Research model', '研究模型')} helpText={job?.resumable ? tr('Choose a free model to continue writing and reviewing from the saved report.', '选择免费模型，从已保存的报告继续撰写和审阅。') : tr('API response times vary. Please allow some time for a response.', '根据API反馈速度不一可能需要耐心等待')} value={job?.resumable ? replacement || '' : job?.model_id || model}
+      disabled={busy || Boolean(job && !job.resumable) || !modelItems.length}
+      onChange={id => job?.resumable ? setResumeSelection({ jobId: job.id, modelId: id }) : setModel(id)}
+      placeholder={!options ? tr('Loading…', '加载中…') : job?.resumable && modelItems.length ? tr('Choose a model', '选择模型') : tr('No models available', '暂无可用模型')}
+      items={modelItems}/>, toolbarTarget)}
     {composerTarget && createPortal(<textarea className="rr-composer" aria-label={tr('Research focus', '研究重点')} placeholder={tr('What would you like to learn about this protein? (optional)', '希望重点了解这个蛋白的哪些方面？（可选）')} rows={4} maxLength={3000} value={job ? (job.focus || '') : focus} disabled={loadingJob || running || busy || !!job} onChange={e => setFocus(e.target.value)}/>, composerTarget)}
-    {actionsTarget && createPortal(<div className="rr-actions"><input ref={input} type="file" hidden accept=".fa,.fasta,.faa,.pdb,.ent,.txt" onChange={e => { const files = Array.from(e.target.files || []); e.target.value = ''; if (files.length) void parseInput(files[0]); }}/><input ref={attachments} type="file" hidden multiple accept=".fa,.fasta,.faa,.pdb,.ent,.pdf,.csv,.tsv,.xlsx,.txt,.md,.json" onChange={e => { const files = Array.from(e.target.files || []); e.target.value = ''; void receiveFiles(files); }}/>{!job && <button type="button" className="rr-attach" aria-label={tr('Attach research files', '添加研究文件')} title="FASTA · PDB · PDF · CSV · XLSX" disabled={busy} onClick={() => attachments.current?.click()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9M7 13l7-7"/></svg></button>}{running ? <button className="rr-primary" onClick={() => void cancel()} disabled={busy || job?.queue?.cancel_requested}>{job?.queue?.cancel_requested ? tr('Stopping…', '正在停止…') : tr('Stop', '停止')}</button> : job?.resumable ? <button className="rr-primary" disabled={busy} onClick={() => void resume()}>{tr('Continue research', '继续研究')}</button> : job ? <button className="rr-primary" disabled={busy} onClick={() => window.dispatchEvent(new Event(OPEN_NEW_CHAT))}>{tr('New Chat', '新对话')}</button> : <button className="rr-primary" disabled={loadingJob || !!selection.current.id || busy || !options || !model || !options.models.find(m => m.id === model)?.ready || (!protein && !sequences[chain]) || !scopes.length} onClick={() => void start()}>{busy ? tr('Preparing…', '准备中…') : tr('Research', '开始研究')} ↑</button>}</div>, actionsTarget)}
+    {actionsTarget && createPortal(<div className="rr-actions"><input ref={input} type="file" hidden accept=".fa,.fasta,.faa,.pdb,.ent,.txt" onChange={e => { const files = Array.from(e.target.files || []); e.target.value = ''; if (files.length) void parseInput(files[0]); }}/><input ref={attachments} type="file" hidden multiple accept=".fa,.fasta,.faa,.pdb,.ent,.pdf,.csv,.tsv,.xlsx,.txt,.md,.json" onChange={e => { const files = Array.from(e.target.files || []); e.target.value = ''; void receiveFiles(files); }}/>{!job && <button type="button" className="rr-attach" aria-label={tr('Attach research files', '添加研究文件')} title="FASTA · PDB · PDF · CSV · XLSX" disabled={busy} onClick={() => attachments.current?.click()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9M7 13l7-7"/></svg></button>}{running ? <button className="rr-primary" onClick={() => void cancel()} disabled={busy || job?.queue?.cancel_requested}>{job?.queue?.cancel_requested ? tr('Stopping…', '正在停止…') : tr('Stop', '停止')}</button> : job?.resumable ? <button className="rr-primary" disabled={busy || !resumeReady} onClick={() => void resume()}>{tr('Continue research', '继续研究')}</button> : job ? <button className="rr-primary" disabled={busy} onClick={() => window.dispatchEvent(new Event(OPEN_NEW_CHAT))}>{tr('New Chat', '新对话')}</button> : <button className="rr-primary" disabled={loadingJob || !!selection.current.id || busy || !options || !model || !options.models.find(m => m.id === model)?.ready || (!protein && !sequences[chain]) || !scopes.length} onClick={() => void start()}>{busy ? tr('Preparing…', '准备中…') : tr('Research', '开始研究')} ↑</button>}</div>, actionsTarget)}
     {footerTarget && createPortal(<span className="rr-footer">{job ? `${job.job_number} · ${status(job.status)}${job.status === 'queued' ? ' · ' + tr('Position ', '队列位置 ') + (job.queue?.position ?? '—') : ''}` : label || tr('Choose a protein to get started.', '先选择要研究的蛋白。')}</span>, footerTarget)}
     <div className="rr-panel">
       {loadingJob ? <p role="status">{tr('Loading research…', '正在恢复研究…')}</p> : !job && selection.current.id ? <button type="button" onClick={() => void selectJob(selection.current.id, true)}>{tr('Reload research', '重新加载研究')}</button> : !job ? <div className="rr-start"><div className="rr-intro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><h1>{tr('Understand your protein', '全面了解你的蛋白')}</h1><p>{tr('An in-depth report, researched and written by specialist agents.', '专题智能体协作检索与撰写，生成深入、全面的蛋白研究报告。')}</p></div>

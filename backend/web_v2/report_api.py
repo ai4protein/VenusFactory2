@@ -36,6 +36,12 @@ class ResearchRequest(BaseModel):
     material_ids: list[str] = Field(default_factory=list,max_length=12)
 
 
+class ResumeRequest(BaseModel):
+    model_config = {"extra": "forbid"}
+    model_id: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_-]{1,80}$")
+    reviewer_model_id: str | None = Field(default=None, pattern=r"^[a-zA-Z0-9_-]{1,80}$")
+
+
 class ParseRequest(BaseModel):
     content: str
 
@@ -130,10 +136,12 @@ async def delete_job(identity: str, who=Depends(owner)):
 
 
 @router.post('/jobs/{identity}/resume', status_code=202)
-async def resume(identity: str, request: Request, who=Depends(owner)):
+async def resume(identity: str, request: Request, changes: ResumeRequest | None = None, who=Depends(owner)):
     from functools import partial
     from backend.web_v2.online_access import admit
-    return await call(partial(ResearchJobs().resume, admit=lambda ident: admit(request, "report:"+ident, "researcher")), who, identity)
+    overrides = changes.model_dump(exclude_none=True) if changes else {}
+    return await call(partial(ResearchJobs().resume, **overrides,
+                              admit=lambda ident: admit(request, "report:"+ident, "researcher")), who, identity)
 
 
 @router.post('/jobs/{identity}/cancel')

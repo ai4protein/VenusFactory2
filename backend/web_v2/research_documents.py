@@ -97,10 +97,11 @@ def refresh_review_progress(state):
     return changed
 
 
-def remember_chapter(chapter, draft, audit, truncated=False):
+def remember_chapter(chapter, draft, audit, truncated=False, *, model_id=None):
     history = chapter.setdefault("draft_history", [])
     if not history or history[-1]["draft"] != draft:
         history.append({"draft": draft, "audit": audit, "truncated": bool(truncated),
+                        "model_id": model_id or chapter.get("model_id"),
                         "attempt": chapter.get("attempts", 0), "recorded": time.time()})
 
 

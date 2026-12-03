@@ -57,6 +57,7 @@ class ResearchJobs:
         payload=dict(payload)
         payload.pop('material_sources',None)  # Only owner-checked server snapshots can supply evidence.
         payload.pop('reviewer_binding', None)  # Never accept a caller-supplied route attestation.
+        payload.pop('writer_binding', None)
         submitted = dict(payload)
         self.validate(payload)
         identity = hashlib.sha256((owner + ":" + request_id).encode()).hexdigest()[:32]
@@ -166,6 +167,8 @@ class ResearchJobs:
                 'queue': queue, 'model_id': row['payload']['model_id'], 'analyses': row['payload']['analyses'],
                 'reviewer_model_id': row['payload'].get('reviewer_model_id'),
                 'reviewer_binding': row['payload'].get('reviewer_binding'),
+                'writer_binding': row['payload'].get('writer_binding'),
+                'model_route_history': row.get('model_route_history', []),
                 'focus': row['payload'].get('focus', ''),
                 'materials':[{k:r[k] for k in ('id','name','bytes','extraction','url')} for r in row['payload'].get('material_sources',[])]}
 
@@ -191,7 +194,7 @@ class ResearchJobs:
         OnlineVisibility().hide('report', identity, [self.folder(identity), get_web_v2_root_dir() / 'results' / 'researcher' / identity])
         return {'success': True, 'id': identity}
 
-    def resume(self, owner, identity, *, admit=None):
+    def resume(self, owner, identity, *, model_id=None, reviewer_model_id=None, admit=None):
         from agent.rsi.engine.storage import file_lock
         identity, _ = self.owned(owner, identity)
         folder = self.folder(identity)
@@ -200,9 +203,16 @@ class ResearchJobs:
             current = self.get(owner, identity)
             if current['status'] in {'queued', 'running'}: return current
             if not current['resumable']: raise ValueError('This research cannot resume within its run budget')
-            self.validate(dict(row['payload']))  # same free route and current online policy
-            from backend.web_v2.research_review_binding import bind_payload
-            row['payload'] = bind_payload(row['payload'])
+            from backend.web_v2.research_review_binding import resume_payload, selected_routes
+            saved = row['payload']
+            payload = resume_payload(saved, model_id, reviewer_model_id)
+            self.validate(dict(payload))
+            before, after = selected_routes(saved), selected_routes(payload)
+            if (model_id is not None or reviewer_model_id is not None) and before != after:
+                row.setdefault('model_route_history', []).append({
+                    'attempt': int(row.get('resume_count', 0)) + 1, 'from': before, 'to': after})
+            row.setdefault('submitted_payload', saved)
+            row['payload'] = payload
             if admit: admit(identity)
             # Keep the exact previous state before a new writer changes drafts.
             previous = folder / 'state.json'
@@ -239,8 +249,11 @@ class ResearchJobs:
 
 def worker(identity):
     service = ResearchJobs()
-    row = service.read(identity)
+    from agent.rsi.engine.storage import file_lock
     folder = service.folder(identity)
+    # A fast worker may start before resume has persisted its queue ID and routes.
+    with file_lock(folder / '.resume.lock'):
+        row = service.read(identity)
     from backend.web_v2.research_activity import ActivityJournal
     checkpoint = json.loads((folder/'state.json').read_text()) if (folder/'state.json').exists() else None
     journal = ActivityJournal((checkpoint or {}).get('activity'))

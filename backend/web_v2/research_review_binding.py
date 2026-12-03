@@ -84,6 +84,33 @@ def bind_payload(payload, *, new=False):
     return value
 
 
+def resume_payload(saved, model_id=None, reviewer_model_id=None):
+    """Only an explicit replacement can change the saved route on continuation."""
+    payload = dict(saved)
+    # Older reports used their writer as the reviewer. Preserve that choice
+    # when only the writer changes.
+    payload["reviewer_model_id"] = saved.get("reviewer_model_id") or saved["model_id"]
+    if model_id is not None:
+        _, _, payload["writer_binding"] = resolve_reviewer(model_id)
+        payload["model_id"] = model_id
+    elif payload.get("writer_binding"):
+        resolve_reviewer(payload["model_id"], payload["writer_binding"])
+    if reviewer_model_id is not None:
+        if payload.get("reviewer_binding"):
+            binding_digest(payload["reviewer_binding"])
+        payload.pop("reviewer_binding", None)
+        payload["reviewer_model_id"] = reviewer_model_id
+    return bind_payload(payload)
+
+
+def selected_routes(payload):
+    reviewer = payload.get("reviewer_binding") or {}
+    return {"model_id": payload["model_id"],
+            "reviewer_model_id": payload.get("reviewer_model_id") or payload["model_id"],
+            "writer_binding_sha256": (payload.get("writer_binding") or {}).get("sha256"),
+            "reviewer_binding_sha256": reviewer.get("sha256")}
+
+
 def align_review_state(state, binding):
     """Re-audit changed/legacy reviewer generations without repeating data or predictions."""
     identity = binding_digest(binding)

@@ -73,10 +73,10 @@ async def repair_chapters(state, payload, chapters, model_call, publish):
             stage = "audit"
             text = normalize_source_citations(text, state["sources"])
             audit = audit_chapter(text, chapter["source_ids"], payload.get("lang", "en"))
-            remember_chapter(chapter, text, audit)
+            remember_chapter(chapter, text, audit, model_id=payload["model_id"])
             if incomplete_chapter(audit):
                 raise ValueError("Revised chapter did not pass the draft checks")
-            chapter.update(draft=text, audit=audit, length=audit["length"],
+            chapter.update(draft=text, audit=audit, length=audit["length"], model_id=payload["model_id"],
                            draft_status="completed", status="reviewing")
             publish()
             stage = "review"

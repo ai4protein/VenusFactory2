@@ -54,7 +54,7 @@ def build_dossier(report, inputs=None, prediction_files=None):
                 data("drafts/editor/index.json", review_attempts)
             metadata = {k: report.get(k) for k in (
                 "id", "job_number", "title", "created", "protein", "focus", "model_id",
-                "reviewer_model_id", "reviewer_binding",
+                "reviewer_model_id", "reviewer_binding", "writer_binding", "model_route_history",
                 "status", "partial", "completed_chapters", "minimum_met", "analyses",
                 "model_calls", "model_call_limit", "queries", "literature_queries", "input_snapshot", "evidence_review_required")}
             metadata["steps"] = [
@@ -79,7 +79,7 @@ def build_dossier(report, inputs=None, prediction_files=None):
                 if attempts:
                     data(f"drafts/chapters/{i:02d}/index.json", attempts)
                 index.append({**{k: chapter.get(k) for k in (
-                    "id", "title", "status", "attempts", "audit", "source_ids",
+                    "id", "title", "status", "model_id", "attempts", "audit", "source_ids",
                     "literature_query", "web_query", "retrieval", "source_review", "draft_status")}, "file": name,
                     "unaccepted_draft": draft_file})
             data("chapters/index.json", index)

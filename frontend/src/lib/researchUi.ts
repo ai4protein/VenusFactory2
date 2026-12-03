@@ -38,6 +38,18 @@ export function isFreeResearchModel(model: { free?: boolean; provider?: string; 
   return model.free === true;
 }
 
+export function reportResumeModels<T extends { id: string; free: boolean; ready: boolean }>(
+  visible: T[], job?: { id: string; model_id?: string; reviewer_model_id?: string },
+  selection?: { jobId: string; modelId: string },
+) {
+  const available = visible.filter(item => item.ready && item.free);
+  const canReuse = Boolean(job && visible.some(item => item.ready && item.id === job.model_id) &&
+    available.some(item => item.id === (job.reviewer_model_id || job.model_id)));
+  const replacement = job && selection?.jobId === job.id && available.some(item => item.id === selection.modelId)
+    ? selection.modelId : undefined;
+  return { available, canReuse, replacement };
+}
+
 export function availabilityReason(reason: string | undefined, zh: boolean): string {
   const reasons: Record<string, [string, string]> = {
     web_interactions_pending: ["Not available in Web yet.", "暂未开放 Web 使用。"],
