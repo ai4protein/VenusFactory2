@@ -177,6 +177,13 @@ def document_receipt(document, sources, cached, reviewer_sha256=None):
             "unresolved": [row["unit_id"] for row in current if not row.get("passed")]}
 
 
+def unassessed_units(receipts):
+    """Count outstanding assessments across all recorded documents, including the editor."""
+    return sum(max(0, row["units"] - row["assessed"]) for row in receipts.values()
+               if isinstance(row, dict) and type(row.get("units")) is int
+               and type(row.get("assessed")) is int)
+
+
 def feedback(state, document):
     review = state.get("source_review", {})
     cached = review.get("units", {})
@@ -241,14 +248,19 @@ async def review_documents(state, payload, documents, model_call, publish, *, re
         return (row.get("input_sha256") == unit["input_sha256"]
                 and (reviewer_sha is None or row.get("reviewer_binding_sha256") == reviewer_sha))
     pending = [unit for unit in required if not current(unit)]
-    review.update(status="checking" if pending else "completed", pending=len(pending))
+    def settled_status():
+        receipts = review["documents"]
+        return "completed" if receipts and all(row["status"] == "completed" for row in receipts.values()) else "partial"
+
     def checkpoint():
         receipts = {document["id"]: document_receipt(document, sources, cached, reviewer_sha) for document in documents}
         review.setdefault("documents", {}).update(receipts)
-        review["pending"] = sum(not current(unit) for unit in required)
+        # A chapter revision or editor review revisits only part of the dossier.
+        review["pending"] = unassessed_units(review["documents"])
         return receipts
 
     checkpoint()
+    review["status"] = "checking" if pending else settled_status()
     publish()
     queue = deque((request, 0, None) for request in packets(pending, sources))
     stop_at = state["model_call_limit"]
@@ -341,6 +353,6 @@ async def review_documents(state, payload, documents, model_call, publish, *, re
             checkpoint()
             publish()
     receipts = checkpoint()
-    review["status"] = "completed" if review["documents"] and all(row["status"] == "completed" for row in review["documents"].values()) else "partial"
+    review["status"] = settled_status()
     publish()
     return receipts

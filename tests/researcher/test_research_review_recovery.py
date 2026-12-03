@@ -31,6 +31,33 @@ def answer(request):
 
 
 @pytest.mark.asyncio
+async def test_single_chapter_review_preserves_other_unassessed_units():
+    current, docs = state(), documents(2)
+    payload = {"model_id": "fixture"}
+
+    async def complete(model, messages, tokens):
+        request = json.loads(messages[-1]["content"])
+        response = json.loads(answer(request))
+        for row in response["assessments"]:
+            row.update(verdict="uncertain", issues=[{"claim": row["unit_id"], "reason": "Evidence is insufficient."}])
+        current["model_calls"] += 1
+        return json.dumps(response), False
+
+    await sr.review_documents(current, payload, docs, complete, lambda: None, max_calls=0)
+    await sr.review_documents(current, payload, docs[:1], complete, lambda: None)
+    review = current["source_review"]
+    assert review["documents"]["chapter_0"]["assessed"] == 1
+    assert review["documents"]["chapter_0"]["passed"] == 0
+    assert review["pending"] == 1
+
+    snapshots = []
+    await sr.review_documents(current, payload, docs[:1], complete,
+                              lambda: snapshots.append((review["status"], review["pending"])))
+    assert set(snapshots) == {("partial", 1)}
+    assert current["model_calls"] == 1
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("failure", ["timeout", "truncated", "malformed"])
 async def test_failed_batch_is_split_after_independent_packets_without_rewriting(failure, monkeypatch):
     monkeypatch.setattr(sr, "MAX_UNITS", 2)

@@ -159,6 +159,11 @@ class ResearchJobs:
             state.pop("source_review_history", None)
             if review:
                 summary = {k: review.get(k) for k in ("policy", "status", "pending", "documents")}
+                # Older workers saved the last chapter's count in the report-wide summary.
+                if isinstance(summary["documents"], dict) and summary["documents"]:
+                    from .researcher.source_review import unassessed_units
+                    saved = summary["pending"]
+                    summary["pending"] = max(saved if type(saved) is int else 0, unassessed_units(summary["documents"]))
                 if status in TERMINAL | {"incomplete"} and summary["status"] == "checking":
                     summary["status"] = "interrupted"
                 state["source_review_summary"] = summary

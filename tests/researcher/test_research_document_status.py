@@ -239,3 +239,17 @@ def test_terminal_job_view_does_not_report_a_live_source_review_or_rewrite_its_a
     audit = jobs.get("alice", identity, include_evidence=True)
     assert audit["source_review"] == original["source_review"]
     assert checkpoint.read_bytes() == saved
+
+
+def test_legacy_report_summary_recovers_outstanding_units_without_rewriting_audit(tmp_path, accepted):
+    review = accepted["source_review"]
+    first, second = list(review["documents"].values())[:2]
+    first.update(units=5, assessed=2, passed=1, status="partial")
+    second.update(units=4, assessed=2, passed=2, status="partial")
+    review.update(pending=2, status="partial")
+    jobs, identity = owner_job(tmp_path, accepted)
+    checkpoint = jobs.folder(identity) / "state.json"
+    original = checkpoint.read_bytes()
+    assert jobs.get("alice", identity)["source_review_summary"]["pending"] == 5
+    assert jobs.get("alice", identity, include_evidence=True)["source_review"]["pending"] == 2
+    assert checkpoint.read_bytes() == original
