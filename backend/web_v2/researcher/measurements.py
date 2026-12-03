@@ -44,6 +44,7 @@ _RANGE = re.compile(
 _SCALAR = re.compile(
     _BOUNDARY + r"(?P<low>" + _NUMBER + r")\s*(?P<unit>" + _UNIT + ")" + _END
 )
+_ATTRIBUTIVE_COUNT = re.compile(_BOUNDARY + r"(?P<count>[0-9]+)[-\u2011](?i:residue|amino-acid)\b")
 _PH = re.compile(
     r"\bpH(?:\s+(?:value|optimum))?"
     r"(?:\s+(?:of|for)\s+[^.;\n]{1,160}?\s+(?:is|was|=)\s*"
@@ -54,8 +55,13 @@ _PH = re.compile(
 # it can identify a chain, alanine or electric current and must not become length.
 _RESOLUTION_VALUE = (_BOUNDARY + r"(?P<low>" + _NUMBER + r")"
                      + r"(?:\s*" + _SEPARATOR + r"\s*(?P<high>" + _NUMBER + r"))?\s*A" + _END)
+# Match the RCSB target resolver. The lexical token is broader so an invalid
+# explicit ID is rejected rather than retried as an anonymous measurement.
+_PDB_ID = r"(?a:[1-9][A-Za-z0-9]{3}|(?i:pdb_)[A-Za-z0-9]{8})"
+_PDB_TOKEN = r"(?a:[0-9][A-Za-z0-9]{3}|(?i:pdb_)[A-Za-z0-9]+)"
+_PDB_SUBJECT = rf"(?:PDB\s+(?:(?:ID|entry|structure)\b\s*:\s*|(?:ID|entry|structure)\s+)?)?(?P<id>{_PDB_TOKEN})"
 _ASCII_RESOLUTION = (
-    re.compile(r"\b(?i:resolution)(?:\s+(?i:is|was|of|at|to))?\s*[:=]?\s*" + _RESOLUTION_VALUE),
+    re.compile(rf"\b(?i:resolution)(?:\s+(?i:of|for)\s+(?i:{_PDB_SUBJECT}))?(?:\s+(?i:is|was|of|at|to))?\s*[:=]?\s*" + _RESOLUTION_VALUE),
     re.compile(_RESOLUTION_VALUE + r"\s+(?i:(?:spatial\s+)?resolution)\b"),
 )
 _JSON = json.JSONDecoder(parse_float=Decimal)
@@ -112,6 +118,8 @@ def measurements(text, *, strict=False):
         if match["unit"] == "M" and match.start("unit") == match.end("low"):
             continue
         add(match["low"], match["low"], match["unit"])
+    for match in _ATTRIBUTIVE_COUNT.finditer(text):
+        add(match["count"], match["count"], "aa")
     for match in _PH.finditer(text):
         add(match["low"], match["high"] or match["low"], "pH")
     for pattern in _ASCII_RESOLUTION:
@@ -187,8 +195,108 @@ def _quoted_measurements(quote):
     return found
 
 
+
+# A structured PDB record establishes a scalar attached to one entry. It cannot
+# by itself establish interpretation, rankings or another protein's properties.
+_PDB_FIELD = r"(?P<field>resolution|observed (?:chain )?length|entity length)"
+_PDB_READING = rf"(?P<number>{_NUMBER})\s*(?P<unit>Å|angstroms?|nm|aa|residues?|amino acids?|A)"
+_PDB_STATEMENTS = tuple(re.compile(pattern, re.IGNORECASE) for pattern in (
+    rf"(?:the )?{_PDB_FIELD}(?: (?:of|for) {_PDB_SUBJECT})?\s*(?:(?:is|was|of)\s+|[:=]\s*)?{_PDB_READING}",
+    rf"{_PDB_SUBJECT} (?:has|reports) (?:an? )?{_PDB_FIELD}(?: of|:)?\s+{_PDB_READING}",
+))
+
+
+
+def _record_readings(record, field):
+    if not isinstance(record, dict):
+        return None, []
+    if record.get("source") == "pdb":
+        identity = record.get("pdb_id")
+        if field == "resolution":
+            values, unit = record.get("resolution_angstrom"), "Å"
+            if not isinstance(values, list):
+                return identity, [None]
+        else:
+            if not record.get("structure_chain") or "entity_length" not in record:
+                return None, []
+            values, unit = [record.get("entity_length" if field == "entity length" else "length")], "aa"
+        quantities = [_quantity(n, n, unit) if type(n) in (int, Decimal) else None for n in values]
+    elif record.get("database") == "PDB" and field == "resolution":
+        identity = record.get("id")
+        quantities = []
+        properties = record.get("properties")
+        if not isinstance(properties, list):
+            return identity, [None]
+        for entry in properties:
+            if isinstance(entry, dict) and entry.get("key") == "Resolution":
+                value = entry.get("value")
+                match = re.fullmatch(rf"({_NUMBER})\s+A", value) if isinstance(value, str) else None
+                quantities.append(_quantity(match[1], match[1], "Å") if match else None)
+    else:
+        return None, []
+    if any(not q or q[1] <= 0 or (q[0] == "residues" and q[1] != q[1].to_integral_value())
+           for q in quantities):
+        return identity, [None]
+    return identity, quantities
+
+
+def _pdb_reading(text):
+    statement = re.sub(r"(?:\s*\[S\d+\])+\s*\.?$", "", text.strip().rstrip(".")).strip().rstrip(".")
+    for pattern in _PDB_STATEMENTS:
+        match = pattern.fullmatch(statement)
+        if match:
+            field = match["field"].lower()
+            unit = "Å" if field == "resolution" and match["unit"] == "A" else match["unit"]
+            return field, (match["id"] or "").upper(), _quantity(match["number"], match["number"], unit)
+    return None
+
+
+def _prose_pdb_readings(text):
+    for sentence in re.split(r"[.!?]\s+|[;\n]+", text):
+        reading = _pdb_reading(sentence)
+        if reading:
+            yield reading
+
+
+def _pdb_reading_anchored(reading, evidence):
+    field, target, claim = reading
+    if target and not re.fullmatch(_PDB_ID, target):
+        return False
+    if (not claim or claim[1] <= 0 or claim[0] != ("length" if field == "resolution" else "residues")
+            or (claim[0] == "residues" and claim[1] != claim[1].to_integral_value())):
+        return False
+    records = {}
+    for item in evidence:
+        try:
+            record = _JSON.decode(item["quote"])
+        except (ValueError, RecursionError):
+            # A named claim can also cite a prose reading for that very entry.
+            for other in _prose_pdb_readings(item["quote"]):
+                if other[0] == field and other[1]:
+                    records.setdefault(other[1], set()).add(other[2])
+            continue
+        identity, values = _record_readings(record, field)
+        if isinstance(identity, str) and re.fullmatch(_PDB_ID, identity):
+            records.setdefault(identity.upper(), set()).update(values)
+    if not records and not target:
+        return None  # Unnamed prose uses the general exact-value comparison.
+    if not target and len(records) == 1:
+        target = next(iter(records))
+    return bool(target and records.get(target) == {claim})
+
+
 def measured_values_anchored(text, evidence):
     """Require the same dimension and value, allowing exact unit conversions."""
+    reading = _pdb_reading(text)
+    if reading:
+        anchored = _pdb_reading_anchored(reading, evidence)
+        if anchored is not None:
+            return anchored
+    else:
+        # A distinct entry named in a longer discussion cannot borrow another entry's value.
+        for fragment in _prose_pdb_readings(text):
+            if fragment[1] and not _pdb_reading_anchored(fragment, evidence):
+                return False
     try:
         claimed = measurements(text, strict=True)
     except ValueError:
