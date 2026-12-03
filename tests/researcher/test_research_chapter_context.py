@@ -50,10 +50,11 @@ def test_bundle_keeps_citable_evidence_without_duplicating_raw_arrays():
     state = {"protein": {"name": "protein"}, "sections": [{"values": list(range(20000))}],
              "sources": selected, "remote_services": []}
     before = copy.deepcopy(state)
-    bundle = chapter_bundle(state, {"focus": "binding"}, {"title": "Structure"},
+    bundle = chapter_bundle(state, {"focus": "binding", "analyses": ["properties"]}, {"title": "Structure"},
                             "binding remit", selected)
     assert len(json.dumps(bundle)) < 2000
     assert bundle["evidence_scope"]["selected_source_ids"] == ["S1", "S2"]
+    assert bundle["research_question"] == "binding" and bundle["requested_analyses"] == ["properties"]
     assert "calculations_and_predictions" not in bundle
     assert state == before
 

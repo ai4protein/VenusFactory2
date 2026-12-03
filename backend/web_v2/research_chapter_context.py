@@ -149,6 +149,7 @@ def chapter_bundle(state, payload, chapter, remit, evidence, context=None):
     return {
         "protein": state.get("protein"),
         "research_question": payload.get("focus"),
+        "requested_analyses": payload.get("analyses", []),
         "chapter": chapter["title"],
         "remit": remit,
         "sources": selected,

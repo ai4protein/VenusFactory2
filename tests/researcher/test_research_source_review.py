@@ -471,7 +471,11 @@ async def test_long_chapter_sends_only_flagged_text_and_records_author_timeout()
         requests.append(json.loads(messages[1]["content"]))
         raise TimeoutError("private upstream detail")
 
-    await repair_chapters(state_data, {"model_id": "fixture"}, [chapter], timed_out, lambda: None)
+    payload = {"model_id": "fixture", "focus": "Separate measurements and calculations.",
+               "analyses": ["properties"]}
+    await repair_chapters(state_data, payload, [chapter], timed_out, lambda: None)
+    assert requests[0]["research_question"] == payload["focus"]
+    assert requests[0]["requested_analyses"] == ["properties"] and requests[0]["chapter"] == doc["title"]
     assert len(requests) == 1
     assert "draft" not in requests[0]
     assert [row["id"] for row in requests[0]["units"]] == [unit["id"]]
@@ -524,3 +528,22 @@ def test_uncited_paragraph_repair_uses_chapter_evidence_only_for_author(cited):
     assert [row["id"] for row in sr.packet([unit], sources)["sources"]] == (
         ["S2"] if cited == ["S2"] else []
     )
+
+
+def test_flagged_paragraph_can_correct_a_partial_citation_without_widening_its_review():
+    from backend.web_v2.researcher.source_repair import revision_sources
+
+    refs = [
+        {"id": "S1", "title": "Structure", "text": "The crystallographic record names a hydrophobic protein."},
+        {"id": "S2", "title": "Kinetics", "text": "Turnover velocities"},
+        {"id": "S3", "title": "Calculation", "text": '{"residue_counts":{"I":5,"L":1}}'},
+        {"id": "S4", "title": "Other protein", "text": "Crystallographic hydrophobic classification."},
+    ]
+    unit = sr.units({**DOCUMENT, "text": "The hydrophobic classification follows from leucine counts. [S3]"}, refs)[0]
+    issue = {"claim": "hydrophobic classification", "reason": "Check the crystallographic record and residue counts."}
+    author = revision_sources(unit, ["S1", "S2", "S3"], refs, issues=[issue])
+    assert {s["id"] for s in author} == {"S1", "S3"}
+    assert any("hydrophobic" in p["text"] for s in author for p in s["passages"])
+    assert any('"L":1' in p["text"] for s in author for p in s["passages"])
+    assert unit["citations"] == ["S3"]
+    assert [s["id"] for s in sr.packet([unit], refs)["sources"]] == ["S3"]
