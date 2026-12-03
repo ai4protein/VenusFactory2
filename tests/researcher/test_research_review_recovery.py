@@ -163,6 +163,27 @@ def test_ambiguous_batch_cannot_salvage_an_apparently_supported_unit(failure):
         validation.partial_assessments(json.dumps(response), request, [SOURCE])
 
 
+@pytest.mark.parametrize("overall", ["unsupported", "uncertain"])
+def test_negative_summary_returns_only_valid_negative_findings_for_revision(overall):
+    docs = documents(3)
+    request = sr.packet([unit for doc in docs for unit in sr.units(doc, [SOURCE])], [SOURCE])
+    response = json.loads(answer(request))
+    first, second, third = response["assessments"]
+    response["verdict"] = overall
+    first.update(verdict="unsupported", evidence=[],
+                 issues=[{"claim": first["unit_id"], "reason": "The cited source does not establish this."}])
+    third.update(verdict="uncertain", issues=[{"claim": "absent from this unit", "reason": "Cannot verify."}])
+    text = json.dumps(response)
+    with pytest.raises(ValueError):
+        validation.validate_assessments(text, request, [SOURCE])
+    checked, invalid = validation.partial_assessments(text, request, [SOURCE])
+    assert [(item["unit_id"], item["passed"]) for item in checked] == [(first["unit_id"], False)]
+    assert set(invalid) == {second["unit_id"], third["unit_id"]}
+    second["unit_id"] = first["unit_id"]
+    with pytest.raises(ValueError, match="identities"):
+        validation.partial_assessments(json.dumps(response), request, [SOURCE])
+
+
 def test_partial_assessment_cannot_split_away_an_unsupported_claim_within_one_unit():
     doc = {"id":"mixed", "title":"Mixed", "text":"The initiator methionine is removed; a signal peptide is removed. [S1]"}
     request = sr.packet(sr.units(doc, [SOURCE]), [SOURCE])

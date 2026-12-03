@@ -17,11 +17,13 @@ def _unique_object(pairs):
     return value
 
 
-def parse_response(text):
-    """Normalize unambiguous envelopes; all rows still pass the same source checks."""
+def _decode_response(text):
     tick = chr(96) * 3
     match = re.fullmatch(r"\s*" + tick + r"(?:json)?\s*([\s\S]*?)\s*" + tick + r"\s*", text)
-    value = json.loads(match.group(1) if match else text, object_pairs_hook=_unique_object)
+    return json.loads(match.group(1) if match else text, object_pairs_hook=_unique_object)
+
+
+def _assessment_rows(value):
     if (isinstance(value, list) and len(value) == 1 and isinstance(value[0], dict)
             and set(value[0]) == {"assessments"}):
         value = value[0]
@@ -30,6 +32,11 @@ def parse_response(text):
     if not isinstance(value, list):
         raise ValueError("Return an assessments array only")
     return value
+
+
+def parse_response(text):
+    """Normalize unambiguous envelopes; all rows still pass the same source checks."""
+    return _assessment_rows(_decode_response(text))
 
 
 def explicit_proposal(text):
@@ -185,7 +192,13 @@ def _validate_assessment_rows(rows, request, sources):
 
 def partial_assessments(response, request, sources):
     """Preserve individually valid assessments; never accept a partial prose unit."""
-    rows = parse_response(response)
+    value = _decode_response(response)
+    # Some reviewers add an overall rejection. It cannot certify a unit, but
+    # an independently validated negative finding can go back to the author.
+    negative_summary = (isinstance(value, dict) and set(value) == {"assessments", "verdict"}
+                        and value["verdict"] in ("unsupported", "uncertain")
+                        and isinstance(value["assessments"], list))
+    rows = value["assessments"] if negative_summary else _assessment_rows(value)
     expected = {unit["id"]: unit for unit in request["units"]}
     if (any(not isinstance(row, dict) or not isinstance(row.get("unit_id"), str) for row in rows)
             or len({row["unit_id"] for row in rows}) != len(rows)
@@ -194,6 +207,9 @@ def partial_assessments(response, request, sources):
     checked, invalid = [], {identity: "Missing assessment" for identity in expected}
     for row in rows:
         identity = row["unit_id"]
+        if negative_summary and row.get("verdict") not in ("unsupported", "uncertain"):
+            invalid[identity] = "Return an individual assessment without a conflicting overall verdict"
+            continue
         single = {**request, "units": [expected[identity]]}
         try:
             # Use the full scientific and source-anchor validator for each unit.
