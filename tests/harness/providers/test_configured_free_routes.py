@@ -39,6 +39,8 @@ def test_paid_pricing_never_enables_a_model(tmp_path,monkeypatch):
 @pytest.mark.parametrize("mode", ["online", "local"])
 def test_default_web_modes_admit_only_openrouter_free(tmp_path, monkeypatch, mode):
     from agent.harness.free_catalog import DEFAULT_PATH, free_routes
+    from agent.harness.llm_policy import route_key
+    from mcp_tools.tools.capability_policy import CapabilityStore
     from backend.web_v2 import agent_execution, research_report
     from backend.web_v2.science_goals import ScienceGoalService
 
@@ -64,6 +66,12 @@ def test_default_web_modes_admit_only_openrouter_free(tmp_path, monkeypatch, mod
     monkeypatch.setenv("OPENAI_API_KEY", "test-only")
     monkeypatch.setenv("DMXAPI_API_KEY", "test-only")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-only")
+    base_url = "https://openrouter.ai/api/v1"
+    old = route_key("recursive/flint-v1.0:free", base_url)
+    manual_off = "or-google-gemma-4-31b-it-free"
+    disabled_key = route_key("google/gemma-4-31b-it:free", base_url)
+    saved = {old: {"enabled": True}, disabled_key: {"enabled": False}}
+    monkeypatch.setattr(CapabilityStore, "rows", lambda self: saved)
     routes, _ = free_routes()
     assert routes and all(r["base_url"] == "https://openrouter.ai/api/v1" and
                           r["model"].endswith(":free") for r in routes)
@@ -71,8 +79,15 @@ def test_default_web_modes_admit_only_openrouter_free(tmp_path, monkeypatch, mod
         assert catalog.models and all(option.binding.provider == "openrouter"
                                       for option in catalog.models.values())
         assert "unverified-free" not in catalog.models
+        assert manual_off not in catalog.models
+        assert "or-recursive-flint-v1-0-free" not in catalog.models
+        assert "or-recursive-flint-v1-1-free" not in catalog.models
         assert catalog.default_model in catalog.models
     assert research_report.model_option(agent_execution.catalog().default_model)[0].binding.provider == "openrouter"
+    with pytest.raises(ValueError):
+        research_report.model_option("or-recursive-flint-v1-0-free")
+    saved[route_key("recursive/flint-v1.1:free", base_url)] = {"enabled": True}
+    assert research_report.model_option("or-recursive-flint-v1-1-free")[0].binding.model == "recursive/flint-v1.1:free"
     with pytest.raises(ValueError):
         research_report.model_option("dmx-glm4-free")
     with pytest.raises(model_access.ModelAccessDenied):

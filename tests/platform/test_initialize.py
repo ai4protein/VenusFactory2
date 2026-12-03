@@ -31,6 +31,42 @@ def test_plan_is_non_mutating(tmp_path, monkeypatch, capsys):
     assert json.loads(capsys.readouterr().out)["factory_bytes"] == 0
 
 
+def test_openrouter_catalog_audit_is_explicit_and_uses_public_metadata(tmp_path, monkeypatch, capsys):
+    catalog = tmp_path / "routes.json"
+    catalog.write_text(json.dumps({"models": [
+        {"binding": {"model": name + ":free", "provider": "openrouter", "base_url": "https://openrouter.ai/api/v1"}}
+        for name in ["current", "retired", "repriced", "unknown-price"]
+    ]}))
+    monkeypatch.setenv("VENUS_EXECUTION_CATALOG", str(catalog))
+    manifest = tmp_path / "configs/bootstrap.json"
+    manifest.parent.mkdir()
+    manifest.write_text(json.dumps({"profiles": {"minimal": []}, "tools": {}}))
+    monkeypatch.setattr(cli, "ROOT", tmp_path)
+    args = ["doctor", "--profile", "minimal", "--stages", "tools", "--json"]
+    calls = []
+    def public_index(url, *, timeout):
+        calls.append(url)
+        return io.BytesIO(json.dumps({"data": [
+            {"id": "current:free", "pricing": {"prompt": "0", "completion": "0.00"}},
+            {"id": "repriced:free", "pricing": {"prompt": "0", "completion": "0", "request": "0.4"}},
+            {"id": "unknown-price:free", "pricing": {"completion": "0"}},
+        ]}).encode())
+    monkeypatch.setattr("urllib.request.urlopen", public_index)
+    assert cli.main(args) == 0
+    assert "openrouter_models" not in json.loads(capsys.readouterr().out)
+    assert not calls
+    assert cli.main([*args, "--check-openrouter-models"]) == 1
+    audit = json.loads(capsys.readouterr().out)["openrouter_models"]
+    assert calls == ["https://openrouter.ai/api/v1/models"]
+    assert audit == {"status": "failed", "checked": 4, "missing_models": ["retired:free"],
+                     "unverified_free_pricing": ["repriced:free", "unknown-price:free"]}
+    def offline(*args, **kwargs):
+        raise TimeoutError()
+    monkeypatch.setattr("urllib.request.urlopen", offline)
+    audit = cli.openrouter_models_health(tmp_path)
+    assert audit["status"] == "failed" and "missing_models" not in audit
+
+
 def test_selection_validates_before_installing():
     args = cli.parser().parse_args(["install", "--stages", "tools,environment", "--tools", "x,x"])
     assert cli.selection(args, {"tools": {"x": {}}}) == (["environment", "tools"], ["x"])

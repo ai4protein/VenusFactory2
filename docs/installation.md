@@ -274,8 +274,9 @@ Each run writes `runtime/local/bootstrap/<timestamp>/plan.json`, `install.log` a
 `result.json`; `latest.json` points at the latest report. `doctor --report path.json`
 writes a machine-readable report. Exit codes: **0** requested checks/stages passed,
 **1** incomplete/failed checks, **2** invalid invocation or an interrupted run.
-`doctor` is offline unless explicit `--service-url` checks are requested; it does
-not issue LLM calls, download models or start jobs. Import checks, file checks,
+`doctor` runs offline by default. Use `--service-url` to check a service, or
+`--check-openrouter-models` to compare the configured free routes with OpenRouter’s
+public model list and pricing in one request. Import checks, file checks,
 previous inference evidence and currently enabled status are separate fields.
 
 API credentials are configured separately in the administrator interface or `.env`.

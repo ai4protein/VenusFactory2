@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import urllib.request
+from decimal import Decimal, InvalidOperation
 from fnmatch import fnmatch
 from pathlib import Path
 
@@ -101,6 +102,44 @@ def tool_health(root, name, python, hashes=False):
     return {"status": "failed" if missing else "installed", "enabled": config.get("enabled", True),
             "verification": receipt.get("verification") or ("previous_inference" if receipt.get("verified") else "dependencies_and_files"),
             "issues": missing}
+
+
+def openrouter_models_health(root):
+    """Compare the configured free routes with OpenRouter's public model list."""
+    path = Path(os.environ.get("VENUS_EXECUTION_CATALOG") or root / "configs/harness/free_execution_catalog.json")
+    models = json.loads(path.read_text())["models"]
+    expected = set()
+    for row in models:
+        binding = row["binding"]
+        if (binding.get("provider") == "openrouter"
+                and binding.get("base_url", "").rstrip("/") == "https://openrouter.ai/api/v1"
+                and binding["model"].endswith(":free")):
+            expected.add(binding["model"])
+    if not expected:
+        return {"status": "ready", "checked": 0}
+    try:
+        with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=10) as response:
+            rows = json.load(response)["data"]
+        if not isinstance(rows, list) or not rows:
+            raise ValueError("Empty model catalog")
+        published = {row["id"]: row.get("pricing", {}) for row in rows}
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return {"status": "failed", "message": "OpenRouter catalog unavailable", "error": type(error).__name__}
+
+    def zero(value):
+        try:
+            return Decimal(str(value)).is_zero()
+        except InvalidOperation:
+            return False
+
+    missing = sorted(expected - published.keys())
+    unverified = []
+    for model in sorted(expected & published.keys()):
+        price = published[model] if isinstance(published[model], dict) else {}
+        if not (zero(price.get("prompt")) and zero(price.get("completion")) and zero(price.get("request", 0))):
+            unverified.append(model)
+    return {"status": "failed" if missing or unverified else "ready",
+            "checked": len(expected), "missing_models": missing, "unverified_free_pricing": unverified}
 
 
 def doctor(root, python, selected, preset, system, *, hashes=False, urls=(), stages=(), dependencies='platform'):

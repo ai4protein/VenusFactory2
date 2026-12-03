@@ -27,11 +27,11 @@
       ]
     },
     {
-      "id": "or-recursive-flint-v1-0-free",
-      "label": "Recursive: Flint · OpenRouter Free",
+      "id": "or-recursive-flint-v1-1-free",
+      "label": "Recursive: Flint 1.1 · OpenRouter Free",
       "binding": {
         "provider": "openrouter",
-        "model": "recursive/flint-v1.0:free",
+        "model": "recursive/flint-v1.1:free",
         "base_url": "https://openrouter.ai/api/v1",
         "protocol": "chat_completions",
         "credential_env": "OPENROUTER_API_KEY",
@@ -45,7 +45,7 @@
         "input_per_million": 0,
         "output_per_million": 0
       },
-      "enabled": true,
+      "enabled": false,
       "max_output_tokens": 12288,
       "protocols": [
         "chat_completions",

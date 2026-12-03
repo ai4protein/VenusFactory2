@@ -9,7 +9,7 @@ import time
 from urllib.parse import urlparse
 from pathlib import Path
 
-from .checks import doctor, factory_files, factory_health, failed
+from .checks import doctor, factory_files, factory_health, failed, openrouter_models_health
 from .common import InstallLock, Runner, atomic_json, inside, read_json
 from .runtimes import Runtimes
 from .system import Environment, choose_manager, frontend, probe
@@ -41,6 +41,7 @@ def parser():
     p.add_argument("--backbone", action="append", default=[], help="HF foundation model to prefetch into the Factory runtime cache (repeatable)")
     p.add_argument("--verify-hashes", action="store_true", help="Hash installed assets during doctor instead of checking sizes only")
     p.add_argument("--hf-endpoint", help="Explicit HTTPS Hugging Face endpoint/mirror for public model downloads; default: official endpoint")
+    p.add_argument("--check-openrouter-models", action="store_true", help="Doctor: check configured free routes against the OpenRouter public model list")
     p.add_argument("--service-url", action="append", default=[], help="Optional API runtime-config or MCP health URL; no services are started")
     p.add_argument("--report", help="Save a JSON plan/health report; install always saves reports on the host")
     return p
@@ -127,6 +128,8 @@ def main(argv=None):
     progress.configure(not args.no_progress)
     root = ROOT
     try:
+        if args.check_openrouter_models and args.command != "doctor":
+            raise ValueError("--check-openrouter-models is available with doctor")
         manifest = read_json(root / "configs/bootstrap.json")
         endpoint = args.hf_endpoint or os.getenv("HF_ENDPOINT", "https://huggingface.co")
         parsed = urlparse(endpoint)
@@ -160,6 +163,8 @@ def main(argv=None):
             result = plan
         elif args.command == "doctor":
             result = doctor(root, python, selected, preset, system, hashes=args.verify_hashes, urls=args.service_url, stages=stages, dependencies=dependencies)
+            if args.check_openrouter_models:
+                result["openrouter_models"] = openrouter_models_health(root)
             if 'harnesses' in stages:
                 result['harnesses'] = {name: harnesses.health(root, name) for name in selected_harnesses}
             if 'builtins' in stages:
