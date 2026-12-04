@@ -56,7 +56,7 @@ export function renderManualHtml(markdownText: string, language: ManualLanguage 
     if (depth >= 1 && depth <= 3) {
       const id = `header-${renderHeadingIndex}`;
       renderHeadingIndex += 1;
-      return `<h${depth}><span id="${id}"></span>${titleHtml}</h${depth}>`;
+      return `<h${depth} id="${id}">${titleHtml}</h${depth}>`;
     }
     return `<h${depth}>${titleHtml}</h${depth}>`;
   };

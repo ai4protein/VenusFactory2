@@ -28,7 +28,7 @@
 .manual-v2-page .manual-v2-markdown { overflow-wrap:anywhere; }
 .manual-v2-markdown h1:first-child { margin-top:0; }
 .manual-v2-markdown blockquote { margin:16px 0; padding:1px 16px; border-left:3px solid var(--line-strong); background:var(--bg-soft); }
-.manual-v2-markdown h1 span[id], .manual-v2-markdown h2 span[id], .manual-v2-markdown h3 span[id] { scroll-margin-top:24px; }
+.manual-v2-markdown :is(h1, h2, h3)[id] { scroll-margin-top:24px; }
 @media (max-width:1200px) {
   .manual-v2-panel.manual-guide-index { grid-template-columns:1fr; }
   .manual-guide-index .manual-v2-nav ul { flex-direction:row; flex-wrap:wrap; gap:4px; }

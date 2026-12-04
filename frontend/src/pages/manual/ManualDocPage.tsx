@@ -119,6 +119,10 @@ export function ManualDocPage() {
       setActiveId(currentId);
     }
 
+    // The browser's initial fragment navigation precedes the Markdown fetch.
+    const target = toc.find(item => item.id === window.location.hash.slice(1));
+    if (target) contentRef.current?.querySelector(`#${target.id}`)?.scrollIntoView();
+
     syncActiveHeading();
     window.addEventListener("scroll", syncActiveHeading, { passive: true });
     return () => window.removeEventListener("scroll", syncActiveHeading);
