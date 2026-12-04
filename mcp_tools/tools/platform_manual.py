@@ -3,7 +3,14 @@ from pathlib import Path
 import hashlib
 import json
 import re
-from typing import Literal
+from typing import Annotated, Literal
+
+from pydantic import Field
+
+MAX_QUERY_LENGTH = 1000
+MAX_RESULTS = 8
+ManualQuery = Annotated[str, Field(max_length=MAX_QUERY_LENGTH)]
+ManualLimit = Annotated[int, Field(ge=1, le=MAX_RESULTS)]
 
 ROOT = Path(__file__).resolve().parents[2] / 'docs/manual'
 TOOL_DESCRIPTION = (
@@ -46,8 +53,8 @@ def query_manual(query='', section='', language='auto', limit=5):
     from mcp_tools.tools.runtime_tool_policy import assert_tool_allowed, is_online_mode
     assert_tool_allowed('query_platform_manual')
     if language not in {'auto','en','zh'}:raise ValueError('language must be auto, en or zh')
-    if len(query)>1000:raise ValueError('Keep the documentation question within 1000 characters')
-    if type(limit) is not int or not 1<=limit<=8:raise ValueError('limit must be between 1 and 8')
+    if len(query)>MAX_QUERY_LENGTH:raise ValueError('Keep the documentation question within 1000 characters')
+    if type(limit) is not int or not 1<=limit<=MAX_RESULTS:raise ValueError('limit must be between 1 and 8')
     lang = ('zh' if re.search(r'[\u3400-\u9fff]',query) else 'en') if language=='auto' else language
     catalog=json.loads(_read('catalog.json'))
     entries=catalog['sections'];by_key={s['key']:s for s in entries}
@@ -86,5 +93,8 @@ def query_manual(query='', section='', language='auto', limit=5):
 
 def register_manual_tool(server):
     @server.tool(name='query_platform_manual', description=TOOL_DESCRIPTION)
-    def query_platform_manual(query: str='',section: str='',language: Literal['auto','en','zh']='auto',limit: int=5) -> dict:
+    def query_platform_manual(
+        query: ManualQuery = '', section: str = '',
+        language: Literal['auto', 'en', 'zh'] = 'auto', limit: ManualLimit = 5,
+    ) -> dict:
         return query_manual(query,section,language,limit)

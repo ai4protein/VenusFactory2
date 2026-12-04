@@ -17,11 +17,14 @@ def search_research_tools_tool(
     return json.dumps(search(query, kind, stage, limit, offset), ensure_ascii=False)
 
 
-from mcp_tools.tools.platform_manual import query_manual, TOOL_DESCRIPTION
+from mcp_tools.tools.platform_manual import ManualLimit, ManualQuery, TOOL_DESCRIPTION, query_manual
 
 
 @tool('query_platform_manual', description=TOOL_DESCRIPTION)
-def query_platform_manual_tool(query: str='', section: str='', language: Literal['auto','en','zh']='auto', limit: int=5) -> str:
+def query_platform_manual_tool(
+    query: ManualQuery = '', section: str = '',
+    language: Literal['auto', 'en', 'zh'] = 'auto', limit: ManualLimit = 5,
+) -> str:
     return json.dumps(query_manual(query,section,language,limit),ensure_ascii=False)
 
 

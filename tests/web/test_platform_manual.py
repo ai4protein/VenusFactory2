@@ -96,8 +96,21 @@ async def test_mcp_and_agent_read_identical_tutorials():
     async with Client(server) as client:
         catalog=await client.list_tools()
         assert set(catalog[0].inputSchema['properties'])=={'query','section','language','limit'}
+        for schema in (catalog[0].inputSchema, query_platform_manual_tool.tool_call_schema.model_json_schema()):
+            properties = schema['properties']
+            assert properties['query']['maxLength'] == 1000
+            assert properties['limit']['minimum'] == 1
+            assert properties['limit']['maximum'] == 8
         result=await client.call_tool('query_platform_manual',args)
         assert result.data==direct
+        for limit in (1, 8):
+            allowed = {**args, 'limit': limit}
+            assert (await client.call_tool('query_platform_manual', allowed)).data == json.loads(
+                query_platform_manual_tool.invoke(allowed))
+        rejected = {**args, 'limit': 10}
+        assert (await client.call_tool('query_platform_manual', rejected, raise_on_error=False)).is_error
+        with pytest.raises(ValueError):
+            query_platform_manual_tool.invoke(rejected)
 
 
 def test_harness_guidance_uses_registered_manual_name_and_inline_tool():
