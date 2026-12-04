@@ -15,7 +15,7 @@
     "prebuild": "python ../scripts/sync_platform_docs.py --check"
   },
   "dependencies": {
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "highlight.js": "^11.11.1",
     "marked": "^15.0.12",
     "molstar": "^5.8.0",
