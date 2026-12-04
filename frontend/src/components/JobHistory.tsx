@@ -6,7 +6,7 @@ import { JobDetails } from './JobDetails';
 import { JobNumber } from './JobNumber';
 import { QueueState, type QueueStatus } from './QueueState';
 import './JobHistory.css';
-import { JOBS_CHANGED, mergeJobUpdate, jobPollDelay, type JobUpdate } from '../lib/jobUpdates';
+import { JOBS_CHANGED, mergeJobUpdate, jobPollDelay, jobPageOffset, type JobUpdate } from '../lib/jobUpdates';
 
 const statuses: Record<string, [string, string]> = { active: ['In progress', '进行中'], queued: ['Queued', '排队中'], running: ['Running', '运行中'], completed: ['Completed', '已完成'], failed: ['Failed', '失败'], interrupted: ['Interrupted', '已中断'], cancelled: ['Cancelled', '已取消'] };
 const kinds: Record<string, [string, string]> = { train: ['Training', '训练'], training: ['Training', '训练'], predict: ['Prediction', '预测'], evaluation: ['Evaluation', '评估'], tool: ['Tool', '工具'] };
@@ -49,6 +49,8 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
       try {
         const next = await client.list({ query, status, kind, offset }, controller.signal);
         if (controller.signal.aborted) return;
+        const validOffset = jobPageOffset(offset, next.total, next.limit);
+        if (validOffset !== offset) { setOffset(validOffset); return; }
         setPage(next); setError(''); setLoading(false);
         delay = jobPollDelay(open, next.active > 0, document.hidden);
       } catch (e) { if (!controller.signal.aborted) { setError((e as Error).message); setLoading(false); } }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeJobUpdate, jobPollDelay } from '../src/lib/jobUpdates.ts';
+import { mergeJobUpdate, jobPollDelay, jobPageOffset } from '../src/lib/jobUpdates.ts';
 
 test('completion updates the existing row and badge immediately and is idempotent', () => {
   const job = { id: 'a', status: 'running', title: 'ProSST-2048' };
@@ -25,4 +25,12 @@ test('active visible jobs refresh quickly and background tabs back off', () => {
   assert.equal(jobPollDelay(false, true, false), 3000);
   assert.ok(jobPollDelay(true, false, false) > 1000);
   assert.equal(jobPollDelay(true, true, true), 30000);
+});
+
+test('job-history pagination moves to the last valid page when active jobs finish', () => {
+  assert.equal(jobPageOffset(10, 11, 10), 10);
+  assert.equal(jobPageOffset(10, 10, 10), 0);
+  assert.equal(jobPageOffset(30, 21, 10), 20);
+  assert.equal(jobPageOffset(10, 0, 10), 0);
+  assert.equal(jobPageOffset(0, 0, 10), 0);
 });
