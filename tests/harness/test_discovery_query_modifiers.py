@@ -133,3 +133,33 @@ def test_hyphenated_stability_descriptor_keeps_substantive_alias_constraint():
     assert groups == query_groups("stability analysis")
     assert relevance(groups, "Thermostability", "Predict thermal stability") is not None
     assert relevance(groups, "Sequence properties", "Calculate protein sequence properties") is None
+
+
+def test_inner_discovery_reads_only_returned_tool_schemas(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    calls = []
+    class Tool:
+        metadata = {}
+
+        def __init__(self, name):
+            self.name = name
+            self.description = "Read a table"
+
+        @property
+        def tool_call_schema(self):
+            calls.append(self.name)
+            return SimpleNamespace(model_json_schema=lambda: {
+                "required": ["table"], "properties": {"table": {}, "columns": {}}})
+
+    monkeypatch.setenv("VENUS_RUNTIME_ROOT", str(tmp_path))
+    monkeypatch.setattr(service, "available_tools", lambda: [Tool("table_a"), Tool("table_b")])
+    monkeypatch.setattr(service, "platform_models", lambda *args: [])
+    assert service.search(kind="models")["results"] == []
+    assert service.search("unknown_tool_id", kind="tools")["results"] == []
+    assert service.search(kind="tools", offset=2)["results"] == []
+    assert calls == []
+    page = service.search(kind="tools", offset=1, limit=1)
+    assert calls == ["table_b"]
+    assert page["results"][0]["arguments"] == ["table", "columns"]
+    assert page["results"][0]["required_arguments"] == ["table"]

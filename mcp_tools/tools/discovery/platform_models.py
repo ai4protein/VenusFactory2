@@ -11,14 +11,27 @@ from mcp_tools.models.catalog_snapshot import catalog_snapshot
 @catalog_snapshot
 def platform_models(query="", names=None):
     """Return bounded-search metadata; callers paginate. Availability is checked live."""
-    mounted = {canonical(n) for n in names} if names is not None else None
+    mounted = None
+    if names is not None:
+        mounted = {}
+        for name in names:
+            mounted.setdefault(canonical(name), set()).add(name)
     groups = query_groups(query)
     results = []
     for card in official_cards():
         if not card.get("available"):
             continue
-        tools = sorted(n for n in model_tools(card)
-                       if is_tool_allowed(n) and (mounted is None or n in mounted))
+        tools = set()
+        for name in model_tools(card):
+            if not is_tool_allowed(name):
+                continue
+            if mounted is None:
+                tools.add(name)
+            else:
+                exposed = mounted.get(canonical(name), set())
+                # Return a callable name on this surface. Direct native and
+                # public MCP handles may differ while sharing an admin switch.
+                tools.update({name} if name in exposed else exposed)
         if not tools:
             continue
         title = card["name"]
@@ -33,7 +46,7 @@ def platform_models(query="", names=None):
             "kind": "platform_model", "entry_id": card["id"], "name": title,
             "description": str(card.get("description", ""))[:180],
             "category": card["category"], "model_family": card.get("family", card.get("model_type", "platform")),
-            "tools": tools, "selection": selection,
+            "tools": sorted(tools), "selection": selection,
         }))
     return results
 

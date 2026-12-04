@@ -221,3 +221,21 @@ def test_retained_model_selection_still_checks_live_availability():
     CapabilityStore().set("model:" + card["id"], False, 0, selector(card), "fixture")
     detail = disclosure.metadata("describe_tool", {"name": "zero_shot_mutation_structure_prediction"})
     assert not detail.get("matching_models")
+
+
+def test_search_returns_callable_names_on_the_selected_surface(monkeypatch):
+    from importlib import import_module
+    models = import_module("mcp_tools.tools.discovery.platform_models")
+    native = "download_uniprot_meta_by_id"
+    public = "download_uniprot_metadata"
+    entry = {"id": "registered-tool:" + native, "adapter": "registered-tool",
+             "name": "UniProt metadata", "category": "database", "available": True}
+    monkeypatch.setattr(models, "official_cards", lambda: [entry])
+    def bindings(mounted):
+        return [r["tools"] for _, _, r in models.platform_models("UniProt", mounted)]
+    assert bindings([public]) == [[public]]
+    assert bindings([native]) == [[native]]
+    assert bindings([public, native]) == [[native]]
+    assert bindings([]) == []
+    CapabilityStore().set("tool:" + native, False, 0, {}, "fixture")
+    assert bindings([public]) == []

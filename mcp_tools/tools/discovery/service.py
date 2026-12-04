@@ -45,18 +45,22 @@ def search(query="", kind="all", stage="", limit=10, offset=0, *, tool_catalog=N
     tool_results, model_results = [], []
     from mcp_tools.scheduler.catalog import tool_family
     from mcp_tools.tools.runtime_tool_policy import is_tool_allowed
-    catalog = tool_catalog if tool_catalog is not None else [
-        {"name": t.name, "description": t.description, "parameters": t.tool_call_schema.model_json_schema(), "metadata": t.metadata, "model_family": tool_family(t.name, t)}
-        for t in available_tools()
-    ]
-    tools = [t for t in catalog if t["name"] != "search_research_tools" and is_tool_allowed(t["name"])]
-    for tool in tools if kind != "models" else []:
+    native = {}
+    if tool_catalog is None:
+        native = {tool.name: tool for tool in available_tools()}
+        tool_catalog = [
+            {"name": name, "description": tool.description, "metadata": tool.metadata,
+             "model_family": tool_family(name, tool)}
+            for name, tool in native.items()
+        ]
+    tools = {row["name"]: row for row in tool_catalog
+             if row["name"] != "search_research_tools" and is_tool_allowed(row["name"])}
+    for tool in tools.values() if kind != "models" else []:
         name = tool["name"]
         description = tool.get("description") or ""
         score = relevance(groups, name.replace("_", " "), name + " " + description)
         if score is None:
             continue
-        schema = tool["parameters"]
         from mcp_tools.scheduler.catalog import classify
         tool_results.append((score, name, {
             "kind": "tool",
@@ -64,11 +68,9 @@ def search(query="", kind="all", stage="", limit=10, offset=0, *, tool_catalog=N
             **classify(name, tool.get("metadata")),
             "name": name,
             "description": description[:600],
-            "required_arguments": schema.get("required", []),
-            "arguments": list(schema.get("properties", {})),
         }))
 
-    platform = platform_models(query, [t["name"] for t in tools]) if kind != "tools" and not stage else []
+    platform = platform_models(query, tools) if kind != "tools" and not stage else []
     model_results.extend(platform)
     model_status = "available" if kind != "tools" else "not_requested"
 
@@ -83,6 +85,14 @@ def search(query="", kind="all", stage="", limit=10, offset=0, *, tool_catalog=N
         combined = [item for pair in zip_longest(tool_results, model_results) for item in pair if item is not None]
     total = len(combined)
     page = [item[2] for item in combined[offset:offset + limit]]
+    # Keep the existing argument hints on the returned page. Other tools may
+    # have large schemas, and their contracts are irrelevant to this response.
+    for row in page:
+        if row["kind"] == "tool":
+            name = row["name"]
+            schema = native[name].tool_call_schema.model_json_schema() if name in native else tools[name]["parameters"]
+            row["required_arguments"] = schema.get("required", [])
+            row["arguments"] = list(schema.get("properties", {}))
     return {
         "success": True,
         "query": query,
@@ -92,7 +102,7 @@ def search(query="", kind="all", stage="", limit=10, offset=0, *, tool_catalog=N
         "matching_tools": len(tool_results),
         "matching_models": len(model_results),
         "available_tools": len(tools),
-        "indexed_models": len(platform_models("", [t["name"] for t in tools])) if kind != "tools" else 0,
+        "indexed_models": len(platform_models("", tools)) if kind != "tools" else 0,
         "model_stages": {},
         "model_catalog_status": model_status,
         "next_offset": offset + limit if offset + limit < total else None,
