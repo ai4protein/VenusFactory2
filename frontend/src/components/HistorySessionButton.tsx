@@ -27,7 +27,7 @@ export function HistorySessionButton({ date, lang, label, children, ...props }: 
     window.addEventListener("scroll", hide, true); window.addEventListener("resize", hide);
     return () => { clearTimeout(timer.current); window.removeEventListener("scroll", hide, true); window.removeEventListener("resize", hide); };
   }, []);
-  return <><button {...props} ref={button} type="button" aria-describedby={placement ? id : undefined}
+  return <><button aria-label={label} {...props} ref={button} type="button" aria-describedby={placement ? id : undefined}
     onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide}
     onKeyDown={event => { if (event.key === "Escape") hide(); props.onKeyDown?.(event); }}
     onClick={event => { hide(); props.onClick?.(event); }}>{children}</button>

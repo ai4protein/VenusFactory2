@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import { useLang } from "../lib/i18n";
 import { FilePreviewModal, type PreviewableFile } from "./FilePreviewModal";
 import "./SessionFilesPanel.css";
@@ -39,6 +39,7 @@ export function SessionFilesPanel({ sessionId, authHeaders, liveRefresh = false,
   const panel = useRef<HTMLElement>(null);
   const selectAll = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
+  const wasOpen = useRef(false);
   const [files, setFiles] = useState<SessionFile[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -94,8 +95,12 @@ export function SessionFilesPanel({ sessionId, authHeaders, liveRefresh = false,
   function closePanel() {
     closePreview(); setWide(false);
     setOpen(false);
-    trigger.current?.focus({ preventScroll: true });
   }
+  useLayoutEffect(() => {
+    if (open) panel.current?.focus({ preventScroll: true });
+    else if (wasOpen.current) trigger.current?.focus({ preventScroll: true });
+    wasOpen.current = open;
+  }, [open]);
   const show = useCallback(async (file: SessionFile) => {
     if (file.size > 30 * 1024 * 1024) {
       setError(zh ? "文件较大，请下载查看" : "Download this file to view it"); return;
@@ -214,7 +219,7 @@ export function SessionFilesPanel({ sessionId, authHeaders, liveRefresh = false,
     <div className="chat-file-actions">{quota}{actions}
       <button ref={trigger} className="session-files-toggle" type="button" onClick={() => { if (structure) { closePreview(); setWide(false); } else setOpen(!open); }} aria-expanded={open} aria-controls={panelId} aria-label={zh ? "研究文件" : "Research files"} title={zh ? "文件" : "Files"}><FileIcon name="folder"/></button>
     </div>
-    {open && <aside ref={panel} id={panelId} style={{ "--structure-width": `${structureWidth}px` } as CSSProperties} className={`session-files-sidebar${structure ? " is-structure" : ""}${wide && structure ? " is-wide" : ""}`} aria-labelledby={`${panelId}-title`}>
+    {open && <aside ref={panel} id={panelId} tabIndex={-1} style={{ "--structure-width": `${structureWidth}px` } as CSSProperties} className={`session-files-sidebar${structure ? " is-structure" : ""}${wide && structure ? " is-wide" : ""}`} aria-labelledby={`${panelId}-title`}>
       {structure ? <>
         <div className="structure-panel-resizer" role="separator" tabIndex={0} aria-label={zh ? "调整结构面板宽度" : "Resize structure panel"} aria-orientation="vertical" aria-valuenow={structureWidth} aria-valuemin={420} aria-valuemax={1000}
           onKeyDown={e => { if (["ArrowLeft", "ArrowRight"].includes(e.key)) { e.preventDefault(); setStructureWidth(w => Math.max(420, Math.min(1000, w + (e.key === "ArrowLeft" ? 40 : -40)))); } }}
