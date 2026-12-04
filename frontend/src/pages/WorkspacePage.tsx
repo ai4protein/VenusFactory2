@@ -145,14 +145,22 @@ export function WorkspacePage({ workspaceEnabled }: WorkspacePageProps) {
   function resetFilters(){setQ('');setSource('');setFileType('');setBucket('');setDateRange('');setPage(1);}
   async function downloadSelected(){setPacking(true);setError('');try{await downloadWorkspaceArchive([...selected]);}catch(e){setError(String(e));}finally{setPacking(false);}}
   useEffect(()=>()=>{if(preview?.url?.startsWith('blob:'))URL.revokeObjectURL(preview.url);},[preview]);
+  const activePreview = useRef<AbortController | null>(null);
+  useEffect(() => () => activePreview.current?.abort(), []);
   async function showPreview(item:WorkspaceFile){
+    activePreview.current?.abort();
     if(item.size>20*1024*1024){setError(tr('Download this file to view it; the preview limit is 20 MB.','请下载后查看，预览上限为 20 MB。'));return;}
+    const controller = new AbortController();
+    activePreview.current = controller;
+    setError('');
     try {
-      const res=await fetch(workspaceContentUrl(item.storage_path));
+      const res=await fetch(workspaceContentUrl(item.storage_path), {signal:controller.signal});
       if(!res.ok)throw new Error(`${tr('Preview failed','预览失败')} (${res.status})`);
-      const url=URL.createObjectURL(await res.blob());
+      const blob=await res.blob();
+      if(controller.signal.aborted)return;
+      const url=URL.createObjectURL(blob);
       setPreview({name:item.display_name,abs:item.storage_path,url,size:item.size,ext:item.suffix.replace(/^\./,'')});
-    }catch(err){setError(err instanceof Error?err.message:String(err));}
+    }catch(err){if(!controller.signal.aborted)setError(err instanceof Error?err.message:String(err));}
   }
 
   async function refresh() {

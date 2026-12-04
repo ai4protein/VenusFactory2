@@ -86,39 +86,37 @@ function CsvView({ url, sep }: { url: string; sep: "," | "\t" }) {
   );
 }
 
-function TextView({ url, lang }: { url: string; lang?: string }) {
-  const [text, setText] = useState<string>("");
-  const [err, setErr] = useState<string>("");
+function TextPreview({ url, markdown = false, lang = "" }: { url: string; markdown?: boolean; lang?: string }) {
+  const zh = useLang().lang === "zh";
+  const [text, setText] = useState<string | null>(null);
+  const [error, setError] = useState("");
   useEffect(() => {
-    let cancelled = false;
-    fetch(url)
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((t) => { if (!cancelled) setText(t.slice(0, 2_000_000)); })
-      .catch((e) => { if (!cancelled) setErr(String(e)); });
-    return () => { cancelled = true; };
-  }, [url]);
-  if (err) return <div className="fpm-error">{err}</div>;
-  if (text === "") return <div className="fpm-loading">Loading…</div>;
-  // Render via markdown so code fences get hljs highlighting for free.
-  const fenced = "```" + (lang || "") + "\n" + text + "\n```";
-  const html = renderMarkdown(fenced);
-  return <div className="fpm-text chat-msg-body" dangerouslySetInnerHTML={{ __html: html }} />;
-}
+    const controller = new AbortController();
+    fetch(url, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.text();
+      })
+      .then(value => {
+        if (!controller.signal.aborted) setText(markdown ? value : value.slice(0, 2_000_000));
+      })
+      .catch(reason => { if (!controller.signal.aborted) setError(String(reason)); });
+    return () => controller.abort();
+  }, [url, markdown]);
 
-function MarkdownView({ url }: { url: string }) {
-  const [text, setText] = useState<string>("");
-  const [err, setErr] = useState<string>("");
-  useEffect(() => {
-    let cancelled = false;
-    fetch(url)
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((t) => { if (!cancelled) setText(t); })
-      .catch((e) => { if (!cancelled) setErr(String(e)); });
-    return () => { cancelled = true; };
-  }, [url]);
-  if (err) return <div className="fpm-error">{err}</div>;
-  if (text === "") return <div className="fpm-loading">Loading…</div>;
-  return <div className="fpm-md chat-msg-body" dangerouslySetInnerHTML={{ __html: renderMarkdown(text) }} />;
+  if (error) return <div className="fpm-error" role="alert">{error}</div>;
+  if (text === null) return <div className="fpm-loading" role="status">{zh ? "加载中…" : "Loading…"}</div>;
+  if (text === "") return <div className="fpm-loading">{zh ? "文件为空。" : "This file is empty."}</div>;
+  let source = text;
+  if (!markdown) {
+    // A literal fence in a log or source file must remain part of the code block.
+    let length = 3;
+    for (const match of text.matchAll(/`{3,}/g)) length = Math.max(length, match[0].length + 1);
+    const fence = "`".repeat(length);
+    source = fence + lang + "\n" + text + "\n" + fence;
+  }
+  return <div className={markdown ? "fpm-md chat-msg-body" : "fpm-text chat-msg-body"}
+    dangerouslySetInnerHTML={{ __html: renderMarkdown(source) }} />;
 }
 
 export function FilePreviewModal({
@@ -170,11 +168,11 @@ export function FilePreviewModal({
   } else if (CSV_EXTS.has(ext)) {
     body = <CsvView key={url} url={url} sep={ext === "tsv" ? "\t" : ","} />;
   } else if (MD_EXTS.has(ext)) {
-    body = <MarkdownView url={url} />;
+    body = <TextPreview key={url} url={url} markdown />;
   } else if (FASTA_EXTS.has(ext)) {
-    body = <TextView url={url} lang="" />;
+    body = <TextPreview key={url} url={url} lang="" />;
   } else if (TEXT_EXTS.has(ext)) {
-    body = <TextView url={url} lang={ext === "py" ? "python" : ext} />;
+    body = <TextPreview key={url} url={url} lang={ext === "py" ? "python" : ext} />;
   } else {
     body = (
       <div className="fpm-unknown">
