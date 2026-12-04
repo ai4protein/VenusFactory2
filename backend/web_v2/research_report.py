@@ -355,7 +355,13 @@ def compact_entry(entry):
         for ref in entry.get('references', [])
         for item in ref.get('citation', {}).get('citationCrossReferences', [])
         if item.get('database') == 'PubMed' and str(item.get('id', '')).isdigit()))[:6]
+    sequence = entry.get('sequence')
+    length = sequence.get('length') if isinstance(sequence, dict) else None
+    value = sequence.get('value') if isinstance(sequence, dict) else None
+    has_reference_length = (type(length) is int and length > 0
+                            and (value is None or isinstance(value, str) and len(value) == length))
     return {'primaryAccession': entry.get('primaryAccession', ''),
+            **({'sequence': {'length': length}} if has_reference_length else {}),
             'proteinDescription': entry.get('proteinDescription'), 'genes': entry.get('genes'), 'organism': entry.get('organism'),
             'comments': entry.get('comments', [])[:25], 'features': features[:80], 'crossReferences': refs,
             'references': [{'citation': {'citationCrossReferences': [{'database': 'PubMed', 'id': identifier}]}}

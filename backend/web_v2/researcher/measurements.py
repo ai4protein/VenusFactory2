@@ -9,6 +9,8 @@ from decimal import Decimal, DecimalException, localcontext
 import json
 import re
 
+from .reference_length import uniprot_length_anchored
+
 # Canonical units: mol/L, Da, angstrom, Celsius, percent, residues and g/L.
 _UNITS = {
     "M": ("molar", "1"), "mM": ("molar", "1e-3"),
@@ -285,8 +287,12 @@ def _pdb_reading_anchored(reading, evidence):
     return bool(target and records.get(target) == {claim})
 
 
-def measured_values_anchored(text, evidence):
+def measured_values_anchored(text, evidence, sources=None):
     """Require the same dimension and value, allowing exact unit conversions."""
+    if sources is not None:
+        result = uniprot_length_anchored(text, evidence, sources)
+        if result is not None:
+            return result
     reading = _pdb_reading(text)
     if reading:
         anchored = _pdb_reading_anchored(reading, evidence)

@@ -119,7 +119,8 @@ def test_compact_reference_keeps_bounded_curated_pubmed_queries():
     assert compact["primaryAccession"] == "P00918"
     queries = research.literature_queries(compact, "protein", ["structure"])
     assert "EXT_ID:123456" in queries[0] and queries[0].count("EXT_ID:") == 6
-    assert len(compact["references"]) == 6 and "sequence" not in compact
+    assert len(compact["references"]) == 6
+    assert compact["sequence"] == {"length": value["sequence"]["length"]}
     assert "invalid OR query" not in json.dumps(compact)
 
 

@@ -177,7 +177,7 @@ def _validate_assessment_rows(rows, request, sources):
                 raise ValueError("Supported units cannot have unresolved issues")
             if row["classification"] == "factual" and not evidence:
                 raise ValueError("Factual assertions require original-source evidence")
-            if row["classification"] == "factual" and not measured_values_anchored(unit["text"], evidence):
+            if row["classification"] == "factual" and not measured_values_anchored(unit["text"], evidence, originals):
                 raise ValueError("Quoted evidence does not contain the claimed measured value and unit; preserve source values and units")
             if row["classification"] == "proposal" and not explicit_proposal(unit["text"]):
                 raise ValueError("Proposal-only units must contain only explicitly prospective actions. Split existing facts or observations into separate factual units and supply their source evidence; planned numerical conditions may remain in pure proposals.")

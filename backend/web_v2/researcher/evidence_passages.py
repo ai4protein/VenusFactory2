@@ -98,7 +98,10 @@ def candidates(source):
             rows.append({"id": source["id"]+":"+digest([anchor,piece])[:16],
                          "source_id": source["id"], "location": anchor, "text": piece,
                          "_terms": terms(piece+" "+hint) | field_terms,
-                         "_qualifier": source_qualifier(location)})
+                         "_qualifier": source_qualifier(location) or (
+                             pointer in {"/sequence", "/entry/sequence"}
+                             and source.get("evidence_level") in {"database_annotation", "reference_protein_annotation"}
+                             and source.get("kind") == "database")})
     def walk(value, pointer="", depth=0, named_field=False):
         if len(rows) >= 2048 or depth > 16:
             return
