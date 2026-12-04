@@ -13,10 +13,7 @@ import { useLang } from "../lib/i18n";
  *   - csv/tsv → parsed table
  *   - fasta family → monospace text (chunked + colorized residues optional)
  *   - md → rendered markdown (with hljs / table scroll wrapper)
- *   - txt/json/yaml/log + unknown → fenced code block (no highlight for txt)
- *
- * Backend serves all of these through `/api/files/inline?path=...` which
- * enforces containment + extension allowlist — we trust whatever it returns.
+ *   - txt/json/yaml/log → fenced code block; other types remain downloadable.
  */
 export interface PreviewableFile {
   name: string;
@@ -119,6 +116,34 @@ function TextPreview({ url, markdown = false, lang = "" }: { url: string; markdo
     dangerouslySetInnerHTML={{ __html: renderMarkdown(source) }} />;
 }
 
+function PdfPreview({ url, name }: { url: string; name: string }) {
+  const zh = useLang().lang === "zh";
+  const [source, setSource] = useState(""), [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    let objectUrl: string | undefined;
+    void fetch(url, { signal: controller.signal })
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.blob();
+      })
+      .then(blob => {
+        if (controller.signal.aborted) return;
+        // The original upload may have a generic or unrelated MIME type.
+        objectUrl = URL.createObjectURL(blob.slice(0, blob.size, "application/pdf"));
+        setSource(objectUrl);
+      })
+      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    return () => {
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [url]);
+  if (failed) return <div className="fpm-error" role="alert">{zh ? "无法预览 PDF，可下载查看。" : "PDF preview unavailable. Download to view the file."}</div>;
+  if (!source) return <div className="fpm-loading" role="status">{zh ? "加载中…" : "Loading…"}</div>;
+  return <iframe className="fpm-iframe" src={source} title={name} referrerPolicy="no-referrer"/>;
+}
+
 export function FilePreviewModal({
   file,
   onClose,
@@ -126,6 +151,8 @@ export function FilePreviewModal({
   file: PreviewableFile | null;
   onClose: () => void;
 }) {
+  const zh = useLang().lang === "zh";
+  const downloadLabel = zh ? "下载原文件" : "Download original file";
   // Close on Escape.
   useEffect(() => {
     if (!file) return;
@@ -154,7 +181,7 @@ export function FilePreviewModal({
       </div>
     );
   } else if (ext === "pdf") {
-    body = <iframe className="fpm-iframe" src={url} title={file.name} referrerPolicy="no-referrer"/>;
+    body = <PdfPreview key={url} url={url} name={file.name}/>;
   } else if (HTML_EXTS.has(ext)) {
     body = (
       <iframe
@@ -176,8 +203,7 @@ export function FilePreviewModal({
   } else {
     body = (
       <div className="fpm-unknown">
-        <p>No inline preview for <code>.{ext || "(no extension)"}</code>.</p>
-        <a href={url} target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+        <p>{zh ? "此文件类型暂不支持预览。" : "Preview unavailable for this file type."}</p>
       </div>
     );
   }
@@ -195,15 +221,19 @@ export function FilePreviewModal({
           <a
             className="fpm-open"
             href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Open in new tab"
-          >↗</a>
+            download={file.name}
+            aria-label={downloadLabel}
+            title={downloadLabel}
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+            </svg>
+          </a>
           <button
             type="button"
             className="fpm-close"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={zh ? "关闭" : "Close"}
           >✕</button>
         </header>
         <div className="fpm-body">{body}</div>
