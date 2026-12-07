@@ -1,5 +1,5 @@
 accelerate==1.15.0
-Bio==1.8.0
+Bio==1.8.5
 biopython==1.88
 biotite==1.4.0
 datasets==5.0.1
@@ -16,16 +16,16 @@ plotly==6.2.0
 requests==2.33.0
 scikit-learn==1.7.0
 scipy==1.16.0
-sentencepiece==0.2.1
+sentencepiece==0.2.3
 torchmetrics==1.7.3
 tqdm==4.67.1
 transformers==5.10.4
 wandb==0.20.1
 vplm==0.0.1
-python-dotenv==1.2.2
+python-dotenv==1.2.4
 langchain==1.4.8
-langgraph==1.2.19
-langchain-community==0.4.1
+langgraph==1.2.25
+langchain-community==0.4.2
 langchain-core==1.7.4
 langchain-openai==1.1.14
 langchain-text-splitters==1.1.2
