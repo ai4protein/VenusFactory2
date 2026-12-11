@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
+import { ChatAttachmentUploads } from '../src/lib/chatAttachmentUploads.ts';
 import { sessionsForMode } from '../src/lib/chatSessions.ts';
 import { runChatStreamAction, runChatUpdateAction, cancelChatStreamAction } from '../src/lib/chatActions.ts';
 import { streamSSEFromPost } from '../src/lib/sse.ts';
@@ -344,4 +345,67 @@ test('deleting the final conversation in a mode opens a draft without selecting 
   assert.equal(await f.handler('first'), true);
   assert.deepEqual(f.drafts, [[true, false]]);
   assert.deepEqual(f.refreshes, []);
+});
+
+test('retrying a rejected attached message reuses its uploaded path and releases it once accepted', async () => {
+  const source = new File(['test'], 'notes.txt');
+  const uploadCalls = [], turns = [], errors = [];
+  const state = { files: [source], message: 'read notes' };
+  const memo = new ChatAttachmentUploads();
+  const noop = () => {};
+  const kept = { history: [{ role: 'user', content: 'previous' }] };
+  const bindings = {
+    sessionId: 'first', routeSessionId: 'first', snapshot: kept, snapshotRef: { current: kept },
+    sessionLoad: { current: { target: 'first', pending: false } }, abortRef: { current: null },
+    addingFilesRef: { current: false }, runningRef: { current: false }, isWaitingForInteraction: false,
+    goalRunning: false, agentWorking: false, chatMode: 'science_agent', agentBlockedReason: '',
+    customModels: [], selectedModel: 'test', workspaceFiles: [], agentExecution: null,
+    isLocalMode: false, SCIENCE_AGENT_MODEL_ID: 'test', lang: 'en', t: {},
+    browserUuid: () => crypto.randomUUID(), attachmentUploads: memo, setError: error => errors.push(error),
+    setFiles: value => { state.files = value; }, setMessage: value => { state.message = value; },
+    setPendingTurn: noop, setRunStatus: noop, setRunning: noop, setStartingTurn: noop,
+    setWorkspaceFiles: noop, setSessions: noop, onHistoryActivity: noop, submissionHistoryRow: noop,
+    abbreviateSessionTitle: text => text, hasAcceptedTurn: history => history.some(m => m.content === 'read notes'),
+    getChatSessionAuthHeaders: () => ({}), fetchSessions: async () => [], handleStreamEvent: noop,
+    stopStream: noop, refreshChatQuota: async () => {},
+    uploadFiles: async (id, files) => {
+      uploadCalls.push([id, ...files.map(file => file.name)]);
+      return { files: files.map(file => ({ path: id + '/' + uploadCalls.length + '_' + file.name })) };
+    },
+    streamSSEFromPost: async (_url, body, emit) => {
+      turns.push(body.attachment_paths);
+      if (turns.length === 1) throw new Error('403 Forbidden');
+      emit({ event: 'state', data: JSON.stringify({ history: [...kept.history, { role: 'user', content: 'read notes' }] }) });
+    },
+  };
+  const submit = () => pageHandler('sendMessage', { ...bindings, ...state })();
+  await submit();
+  assert.deepEqual(state, { files: [source], message: 'read notes' });
+  assert.ok(errors.includes('403 Forbidden'));
+  await submit();
+  assert.deepEqual(turns, [['first/1_notes.txt'], ['first/1_notes.txt']]);
+  assert.deepEqual(uploadCalls, [['first', 'notes.txt']]);
+  assert.deepEqual(state, { files: [], message: '' });
+  assert.deepEqual(await memo.paths('first', [source], bindings.uploadFiles), ['first/2_notes.txt']);
+});
+
+test('attachment acknowledgements belong to the same File and session and are only kept after a complete receipt', async () => {
+  const memo = new ChatAttachmentUploads();
+  const first = new File(['one'], 'notes.txt'), reselected = new File(['two'], 'notes.txt');
+  const calls = [];
+  const upload = async (session, files) => {
+    calls.push([session, files]);
+    return { files: files.map(file => ({ path: session + '/' + calls.length + '_' + file.name })) };
+  };
+  await assert.rejects(memo.paths('a', [first], async () => ({ files: [] })), /confirm/);
+  assert.deepEqual(await memo.paths('a', [first], upload), ['a/1_notes.txt']);
+  assert.deepEqual(await memo.paths('a', [reselected, first], upload), ['a/2_notes.txt', 'a/1_notes.txt']);
+  assert.deepEqual(calls[1], ['a', [reselected]]);
+  assert.deepEqual(await memo.paths('b', [first], upload), ['b/3_notes.txt']);
+  memo.forget(first, 'a');
+  assert.deepEqual(await memo.paths('b', [first], upload), ['b/3_notes.txt']);
+  memo.forget(first, 'b');
+  assert.deepEqual(await memo.paths('b', [first], upload), ['b/4_notes.txt']);
+  assert.deepEqual(await memo.paths('a', [], upload), []);
+  assert.equal(calls.length, 4);
 });

@@ -1,4 +1,5 @@
 import { browserUuid } from "../lib/browserUuid";
+import { ChatAttachmentUploads } from "../lib/chatAttachmentUploads";
 import { conversationHistory } from "./chat/conversationHistory";
 import { ConversationCheckpoints } from "./chat/ConversationCheckpoints";
 import { checkpointForSession, checkpointPlaceholder } from "./chat/conversationCheckpoint";
@@ -134,6 +135,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   const [pendingTurn, setPendingTurn] = useState<PendingChatTurn | null>(null);
   const [message, setMessage] = useState("");
   const [files, setFiles] = useState<File[]>([]);
+  const [attachmentUploads] = useState(() => new ChatAttachmentUploads());
   const [composerElement, setComposerElement] = useState<HTMLDivElement | null>(null);
   const [addingFiles, setAddingFiles] = useState(false);
   const addingFilesRef = useRef(false);
@@ -836,12 +838,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
         );
       }
 
-      let attachmentPaths: string[] = [];
-      if (submittedFiles.length > 0) {
-        const uploaded = await uploadFiles(activeSessionId, submittedFiles);
-        checkSubmission();
-        attachmentPaths = uploaded.files.map((f) => f.path);
-      }
+      let attachmentPaths = await attachmentUploads.paths(activeSessionId, submittedFiles, uploadFiles);
       if (submittedWorkspaceFiles.length > 0) {
         attachmentPaths = [...attachmentPaths, ...submittedWorkspaceFiles.map((item) => item.storage_path)];
       }
@@ -918,6 +915,9 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       }
     } finally {
       onHistoryActivity(activityKey, null);
+      if (accepted || hasAcceptedTurn(snapshotRef.current?.history || [], pending)) {
+        submittedFiles.forEach(file => attachmentUploads.forget(file, activeSessionId));
+      }
       if (!accepted && !pending.previousUsers.length && !hasAcceptedTurn(snapshotRef.current?.history || [], pending)) {
         setSessions(previous => previous.filter(item => item.session_id !== activeSessionId));
       }
@@ -1395,7 +1395,10 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
             </div>
             {!researcherMode && chatMode === "science_agent" && (files.length > 0 || workspaceFiles.length > 0) && (
               <AttachedFiles files={files} workspaceFiles={workspaceFiles} running={running} lang={lang}
-                workspaceSuffix={t.workspaceSuffix} onRemoveFile={index => setFiles(previous => previous.filter((_, i) => i !== index))}
+                workspaceSuffix={t.workspaceSuffix} onRemoveFile={index => {
+                  attachmentUploads.forget(files[index], sessionId);
+                  setFiles(previous => previous.filter((_, i) => i !== index));
+                }}
                 onRemoveWorkspaceFile={id => setWorkspaceFiles(previous => previous.filter(file => file.id !== id))} />
             )}
           </div>}
