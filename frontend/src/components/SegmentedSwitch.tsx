@@ -9,6 +9,7 @@ type SegmentedSwitchProps<T extends string> = {
   onChange: (value: T) => void;
   ariaLabel: string;
   className?: string;
+  disabled?: boolean;
 };
 
 export function SegmentedSwitch<T extends string>({
@@ -16,7 +17,8 @@ export function SegmentedSwitch<T extends string>({
   options,
   onChange,
   ariaLabel,
-  className = ""
+  className = "",
+  disabled = false
 }: SegmentedSwitchProps<T>) {
   return (
     <div className={`custom-segment-switch ${className}`.trim()} role="group" aria-label={ariaLabel}>
@@ -25,6 +27,7 @@ export function SegmentedSwitch<T extends string>({
           key={option.value}
           type="button"
           className={`custom-segment-option ${value === option.value ? "active" : ""}`}
+          disabled={disabled}
           onClick={() => onChange(option.value)}
           aria-label={option.label}
           aria-pressed={value === option.value}

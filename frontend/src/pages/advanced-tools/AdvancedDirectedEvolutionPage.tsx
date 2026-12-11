@@ -176,7 +176,14 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
             <div className="advanced-mode-row">
               <SegmentedSwitch
                 value={inputMode}
-                onChange={setInputMode}
+                disabled={running || preparingInput}
+                onChange={(mode) => {
+                  if (mode === inputMode) return;
+                  setUploadedPath("");
+                  setSequence("");
+                  setError("");
+                  setInputMode(mode);
+                }}
                 ariaLabel={t.predictionModeSwitchAria}
                 className="advanced-mode-segment-switch"
                 options={[
@@ -209,7 +216,7 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
                   rows={6}
                   value={sequence}
                   disabled={running || preparingInput}
-                onChange={(e) => { setUploadedPath(""); setSequence(e.target.value); }}
+                  onChange={(e) => { setUploadedPath(""); setSequence(e.target.value); }}
                   placeholder={t.pasteSequenceFastaPlaceholder}
                 />
               </label>
@@ -220,6 +227,7 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
                 <label className="left-controls custom-file-picker-field">
                   {t.selectFile}
                   <input
+                    key={inputMode}
                     type="file"
                     accept={inputMode === "sequence" ? ".fasta,.fa,.txt" : ".pdb"}
                     disabled={running || preparingInput} onChange={onUpload}
@@ -233,6 +241,7 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
                   onPick={(picked) => {
                     const selected = picked[0];
                     if (!selected) return;
+                    setSequence("");
                     setUploadedPath(selected.storage_path);
                   }}
                 />
