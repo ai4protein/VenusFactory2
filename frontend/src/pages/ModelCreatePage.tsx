@@ -11,6 +11,7 @@ export function ModelCreatePage() {
   const say = (en: string, cn: string) => zh ? cn : en;
   const [datasets, setDatasets] = useState<Dataset[]>([]), [data, setData] = useState<Dataset>();
   const [name, setName] = useState(''), [description, setDescription] = useState(''), [target, setTarget] = useState(''), [sequence, setSequence] = useState(''), [group, setGroup] = useState('');
+  const [uploading, setUploading] = useState(false);
   const [features, setFeatures] = useState<string[]>([]), [problem, setProblem] = useState('regression'), [method, setMethod] = useState('forest'), [category, setCategory] = useState('custom');
   const [job, setJob] = useState<Job>(), [model, setModel] = useState<ModelCard>(), [busy, setBusy] = useState(false), [error, setError] = useState('');
   useEffect(() => { void platform<Dataset[]>('/datasets').then(setDatasets).catch(e => setError(e.message)); }, []);
@@ -26,7 +27,7 @@ export function ModelCreatePage() {
     setProblem(numbers.includes(value) ? 'regression' : 'classification');
   }
   async function train() {
-    if (!data) return; setBusy(true); setError(''); setModel(undefined);
+    if (!data || uploading || busy || running) return; setBusy(true); setError(''); setModel(undefined);
     try { setJob(await post<Job>('/train', { dataset_id: data.id, name, description, category, target, sequence_column: sequence, group_column: group, features, problem, method })); }
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
@@ -42,12 +43,12 @@ export function ModelCreatePage() {
     <header className="mp-page-header"><div><h2>{say('Train on experimental data', '用实验数据训练模型')}</h2><p>{say('Upload measurements and choose what to predict.', '上传实验数据，选择要预测的性质。')}</p></div></header>
     <div className={`mp-create-grid ${!data ? 'mp-create-empty' : ''}`}><div>
       <section className="mp-form-section"><div className="mp-section-title"><span>1</span><h2>{say('Your experimental data', '你的实验数据')}</h2></div>
-        <DataUpload disabled={running || busy} accept=".csv,.tsv,.json" formats="CSV · TSV · JSON" onUpload={d => { setDatasets(ds => [d, ...ds]); choose(d); }}/>
+        <DataUpload selection={data?.id ?? null} onBusyChange={pending => { setUploading(pending); if (pending) setData(undefined); }} disabled={running || busy || uploading} accept=".csv,.tsv,.json" formats="CSV · TSV · JSON" onUpload={d => { setDatasets(ds => [d, ...ds]); choose(d); }}/>
         <p className="mp-muted">{say('At least 12 rows, with measured values and protein sequences or numeric inputs.', '至少 12 行，包含实验测量值，以及蛋白序列或数值输入。')}</p>
-        {!!datasets.length && <label className="mp-field">{say('Or choose uploaded data', '或选择已上传数据')}<select value={data?.id || ''} disabled={running || busy} onChange={e => { const d = datasets.find(x => x.id === e.target.value); if (d) choose(d); else { setData(undefined); setModel(undefined); setJob(undefined); } }}><option value="">{say('Choose data', '选择数据')}</option>{datasets.filter(d => d.kind === 'table').map(d => <option key={d.id} value={d.id}>{d.name} · {d.count}</option>)}</select></label>}
+        {!!datasets.length && <label className="mp-field">{say('Or choose uploaded data', '或选择已上传数据')}<select value={data?.id || ''} disabled={running || busy || uploading} onChange={e => { const d = datasets.find(x => x.id === e.target.value); if (d) choose(d); else { setData(undefined); setModel(undefined); setJob(undefined); } }}><option value="">{say('Choose data', '选择数据')}</option>{datasets.filter(d => d.kind === 'table').map(d => <option key={d.id} value={d.id}>{d.name} · {d.count}</option>)}</select></label>}
         {data && <><div className="mp-data-meta"><strong>{data.name}</strong><span>{data.count} {say('rows', '行')} · {data.columns.length} {say('columns', '列')}</span></div><ResultTable rows={data.preview}/>{data.count < 12 && <p role="alert" className="mp-error">{say('Add more measurements: training needs at least 12 rows.', '请补充实验数据：训练至少需要 12 行。')}</p>}</>}
       </section>
-      {data && <fieldset className="mp-form-section" disabled={running || busy}><div className="mp-section-title"><span>2</span><h2>{say('What do you want to predict?', '你想预测什么？')}</h2></div>
+      {data && <fieldset className="mp-form-section" disabled={running || busy || uploading}><div className="mp-section-title"><span>2</span><h2>{say('What do you want to predict?', '你想预测什么？')}</h2></div>
         <div className="mp-form-grid"><label className="mp-field">{say('Measured property', '实验测量性质')}<select value={target} onChange={e => selectTarget(e.target.value)}><option value="">{say('Choose a column', '选择数据列')}</option>{data.columns.filter(c => c !== sequence).map(c => <option key={c}>{c}</option>)}</select></label>
           <label className="mp-field">{say('Prediction type', '预测类型')}<select value={problem} onChange={e => setProblem(e.target.value)}><option value="regression">{say('Numerical value', '连续数值')}</option><option value="classification">{say('Category or label', '类别标签')}</option></select></label></div>
         <label className="mp-field">{say('Protein sequence column', '蛋白序列所在列')}<select value={sequence} onChange={e => { setSequence(e.target.value); setFeatures(f => f.filter(x => x !== e.target.value)); }}><option value="">{say('Use numeric inputs only', '仅使用数值输入')}</option>{data.columns.filter(c => c !== target && c !== group).map(c => <option key={c}>{c}</option>)}</select></label>

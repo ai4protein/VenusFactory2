@@ -17,9 +17,10 @@ export function RegisteredToolDrawer({ tool: summary, onClose }: { tool: ModelCa
   const [datasets, setDatasets] = useState<Dataset[]>([]), [dataset, setDataset] = useState('');
   const [parameters, setParameters] = useState<Record<string, unknown>>({}), [sequence, setSequence] = useState('sequence');
   const [job, setJob] = useState<Job>(), [error, setError] = useState(''), [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const fields = (tool.contract?.properties || {}) as Record<string, FieldSchema>;
   const required = (tool.contract?.required || []) as string[];
-  const active = !ready || busy || Boolean(job && ['queued', 'running'].includes(job.status));
+  const active = !ready || busy || uploading || Boolean(job && ['queued', 'running'].includes(job.status));
   useEffect(() => {
     let alive = true;
     void platform<ModelCard>('/tools/' + encodeURIComponent(summary.id)).then(value => { if (alive) { setTool(value); setReady(true); } }).catch(e => { if (alive) setError(e.message); });
@@ -29,7 +30,7 @@ export function RegisteredToolDrawer({ tool: summary, onClose }: { tool: ModelCa
     return () => { alive = false; document.removeEventListener('keydown', key); };
   }, [tool.id]);
   async function run() {
-    if (!ready || tool.available === false) return;
+    if (active || tool.available === false || (!tool.standalone && !dataset)) return;
     setBusy(true); setError('');
     try {
       setJob(await post<Job>('/tools/run', { tool_id: tool.id, dataset_id: dataset || undefined, config: { parameters, sequence_column: sequence } }));
@@ -46,7 +47,7 @@ export function RegisteredToolDrawer({ tool: summary, onClose }: { tool: ModelCa
           <label className="mp-field">{zh ? '数据集' : 'Dataset'}<select required disabled={active} value={dataset} onChange={e => setDataset(e.target.value)}>
             <option value="">{zh ? '选择数据集' : 'Choose a dataset'}</option>
             {datasets.filter(d => d.kind === tool.input_kind).map(d => <option key={d.id} value={d.id}>{d.name} · {d.count}</option>)}
-          </select></label><DataUpload compact onUpload={d => {
+          </select></label><DataUpload compact selection={dataset || null} disabled={active} onBusyChange={pending => { setUploading(pending); if (pending) setDataset(''); }} onUpload={d => {
             if (d.kind !== tool.input_kind) { setError(zh ? '请选择与工具匹配的数据类型。' : 'Choose data that matches this tool.'); return; }
             setDatasets(v => [d, ...v]); setDataset(d.id); setError('');
           }}/>

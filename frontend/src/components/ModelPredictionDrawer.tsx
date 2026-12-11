@@ -17,6 +17,7 @@ export function ModelPredictionDrawer({ model, onClose, onUpdate }: { model: Mod
   const [dataset, setDataset] = useState(''), [sequence, setSequence] = useState(''), [mapping, setMapping] = useState('{}');
   const [mode, setMode] = useState('sequence'), [text, setText] = useState('');
   const [job, setJob] = useState<Job>(), [error, setError] = useState(''), [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [inputColumns, setInputColumns] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
   const [extraInputs,setExtraInputs]=useState<Record<string,unknown>>({});
@@ -44,6 +45,7 @@ export function ModelPredictionDrawer({ model, onClose, onUpdate }: { model: Mod
   if (paste && text.trim()) { try { parsed = parseInput(text); } catch (e) { inputError = (e as Error).message; } }
   function choose(d: Dataset) { if(molecular && d.kind==='table')setParameters(v=>({...v,smiles_column:d.columns.find(c=>c.toLowerCase()==='smiles') || d.columns[0]})); setDataset(d.id); setSequence(sequenceColumn(d)); setError(''); }
   async function run() {
+    if (!ready || !valid || busy || active || uploading) return;
     setBusy(true); setError('');
     try {
       const columns = JSON.parse(mapping);
@@ -58,7 +60,7 @@ export function ModelPredictionDrawer({ model, onClose, onUpdate }: { model: Mod
       setJob(await post<Job>('/predict', { model_id: model.id, dataset_id: id, config: { sequence_column: paste ? (detail.sequence_column || 'sequence') : sequence, columns, parameters: molecular && paste ? {...parameters,smiles_column:'smiles'} : parameters, ...extraInputs } }));
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
-  const extraValid=(detail.extra_inputs || []).every(i=>!i.required || !!extraInputs[i.key]);
+  const extraValid = (detail.extra_inputs || []).every(input => extraInputs[input.key] || (!input.required && extraInputs[input.key] !== null));
   const valid = extraValid && (paste ? parsed.length > 0 : !!selectedData && missing.length === 0 && (!needsSequence || !!sequence));
   return <div className="mp-overlay" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
     <section className="mp-drawer" role="dialog" aria-modal="true" aria-labelledby="model-detail-title">
@@ -75,20 +77,20 @@ export function ModelPredictionDrawer({ model, onClose, onUpdate }: { model: Mod
       {detail.target && <p><strong>{zh ? '预测性质' : 'Predicts'}:</strong> {detail.target}</p>}
       {detail.available === false ? <button className="mp-button" disabled>{unavailableLabel(detail,zh)}</button> : !detail.predictable ? <Link className="mp-button primary" to={`/${lang}${modelWorkspaceRoute(model)}`}>{zh ? '打开模型工作台' : 'Open model workspace'} ↗</Link> : <>
         <h3>{detail.extra_inputs?.length ? (zh?'蛋白受体':'Protein receptor') : (zh ? '输入数据' : 'Input data')}</h3>
-        <fieldset className="mp-input-fields" disabled={busy || active || !ready}>
+        <fieldset className="mp-input-fields" disabled={busy || active || uploading || !ready}>
           {canPaste && <div className="mp-tabs mp-input-tabs"><button type="button" aria-pressed={paste} className={paste ? 'active' : ''} onClick={() => setMode('sequence')}>{molecular ? (zh?'粘贴 SMILES':'Paste SMILES') : (zh ? '粘贴序列' : 'Paste sequence')}</button><button type="button" aria-pressed={!paste} className={!paste ? 'active' : ''} onClick={() => setMode('file')}>{zh ? '使用文件' : 'Use a file'}</button></div>}
           {paste ? <label className="mp-field">{molecular ? (zh?'每行一个分子 SMILES':'One molecule SMILES per line') : (zh ? '蛋白序列或 FASTA' : 'Protein sequence or FASTA')}<textarea className="mp-sequence-input" value={text} onChange={e => setText(e.target.value)} rows={6} placeholder={molecular ? 'CC(=O)Oc1ccccc1C(=O)O' : '>protein_1\nMKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQANL'}/>{inputError ? <span className="mp-error" role="alert">{inputError}</span> : parsed.length > 0 ? <span className="mp-muted">{parsed.length} {molecular ? (zh?'个分子':'molecules') : (zh ? '条蛋白序列' : 'protein sequences')}</span> : null}</label> : <>
-            <DataUpload compact disabled={busy || active || !ready} accept={detail.input_accept || (detail.input_kind === 'structure' ? '.pdb' : canPaste ? '.csv,.tsv,.json,.fasta,.fa,.faa' : '.csv,.tsv,.json')} formats={detail.input_accept ? detail.input_accept.split(',').map(x=>x.replace('.','').toUpperCase()).join(' · ') : detail.input_kind === 'structure' ? 'PDB' : canPaste ? 'CSV · TSV · JSON · FASTA' : 'CSV · TSV · JSON'} onUpload={d => { setDatasets(ds => [d, ...ds]); choose(d); }}/>
+            <DataUpload compact selection={dataset || null} onBusyChange={pending => { setUploading(pending); if (pending) setDataset(''); }} disabled={busy || active || uploading || !ready} accept={detail.input_accept || (detail.input_kind === 'structure' ? '.pdb' : canPaste ? '.csv,.tsv,.json,.fasta,.fa,.faa' : '.csv,.tsv,.json')} formats={detail.input_accept ? detail.input_accept.split(',').map(x=>x.replace('.','').toUpperCase()).join(' · ') : detail.input_kind === 'structure' ? 'PDB' : canPaste ? 'CSV · TSV · JSON · FASTA' : 'CSV · TSV · JSON'} onUpload={d => { setDatasets(ds => [d, ...ds]); choose(d); }}/>
             {!!datasets.filter(d => (detail.accepted_input_kinds || [model.input_kind]).includes(d.kind) && (!detail.input_accept || detail.input_accept.split(',').some(ext=>d.name.toLowerCase().endsWith(ext)))).length && <label className="mp-field">{zh ? '或选择已上传数据' : 'Or choose uploaded data'}<select value={dataset} onChange={e => { const d = datasets.find(x => x.id === e.target.value); if (d) choose(d); else setDataset(''); }}><option value="">{zh ? '选择数据' : 'Choose data'}</option>{datasets.filter(d => (detail.accepted_input_kinds || [model.input_kind]).includes(d.kind) && (!detail.input_accept || detail.input_accept.split(',').some(ext=>d.name.toLowerCase().endsWith(ext)))).map(d => <option key={d.id} value={d.id}>{d.name}{d.kind==='table' ? ` · ${d.count}` : ''}</option>)}</select></label>}
             {selectedData && <><p className="mp-muted">{selectedData.name}{selectedData.kind==='table' ? ` · ${selectedData.count} ${zh?'行':'rows'}` : ''}</p>{molecular && selectedData.kind==='table' && <label className="mp-field">{zh?'SMILES 所在列':'SMILES column'}<select value={String(parameters.smiles_column || 'smiles')} onChange={e=>setParameters(v=>({...v,smiles_column:e.target.value}))}>{selectedData.columns.map(c=><option key={c}>{c}</option>)}</select></label>}{needsSequence && <label className="mp-field">{zh ? '蛋白序列所在列' : 'Protein sequence column'}<select value={sequence} onChange={e => setSequence(e.target.value)}><option value="">{zh ? '选择序列列' : 'Select sequence column'}</option>{selectedData.columns.map(c => <option key={c}>{c}</option>)}</select></label>}<details className="mp-details"><summary>{zh ? '预览数据' : 'Preview data'}</summary><ResultTable rows={selectedData.preview}/></details></>}
             {missing.length > 0 && <p className="mp-error" role="alert">{zh ? '数据中缺少这些输入列：' : 'Required columns missing: '}{missing.join(', ')}</p>}
             {!selectedData && requiredColumns.length > 0 && <p className="mp-muted">{zh ? '需要包含：' : 'Include columns: '}{requiredColumns.join(', ')}</p>}
             {detail.adapter === 'personal' && <details className="mp-details"><summary>{zh ? '匹配输入列' : 'Match input columns'}</summary><p className="mp-muted">{zh ? '同名列自动匹配；名称不同时可在此指定。' : 'Matching names are used automatically. Map different names here.'}</p><label className="mp-field">{zh ? '参数名 → 数据列名' : 'Input → column'}<textarea value={mapping} onChange={e => setMapping(e.target.value)} rows={3}/></label></details>}
           </>}
-          <ModelExtraInputs model={detail} datasets={datasets} config={extraInputs} onChange={setExtraInputs} onUpload={d=>setDatasets(ds=>[d,...ds])} disabled={busy || active || !ready} zh={zh}/>
-          <ModelParameters key={model.id} schema={molecular && detail.parameter_schema ? {...detail.parameter_schema,properties:Object.fromEntries(Object.entries(detail.parameter_schema.properties || {}).filter(([k])=>k!=='smiles_column'))} : detail.parameter_schema} values={parameters} onChange={setParameters} disabled={busy || active || !ready} zh={zh}/>
+          <ModelExtraInputs model={detail} datasets={datasets} config={extraInputs} onBusyChange={setUploading} onChange={(key, value) => setExtraInputs(current => ({...current, [key]: value}))} onUpload={d=>setDatasets(ds=>[d,...ds])} disabled={busy || active || uploading || !ready} zh={zh}/>
+          <ModelParameters key={model.id} schema={molecular && detail.parameter_schema ? {...detail.parameter_schema,properties:Object.fromEntries(Object.entries(detail.parameter_schema.properties || {}).filter(([k])=>k!=='smiles_column'))} : detail.parameter_schema} values={parameters} onChange={setParameters} disabled={busy || active || uploading || !ready} zh={zh}/>
         </fieldset>
-        <div className="mp-actions"><button className="mp-button primary" disabled={!ready || !valid || busy || active} onClick={() => void run()}>{job?.status === 'queued' ? (zh ? '排队中…' : 'Queued…') : active ? (zh ? '正在运行…' : 'Running…') : (zh ? '开始预测' : 'Run prediction')}</button></div>
+        <div className="mp-actions"><button className="mp-button primary" disabled={!ready || !valid || busy || active || uploading} onClick={() => void run()}>{job?.status === 'queued' ? (zh ? '排队中…' : 'Queued…') : active ? (zh ? '正在运行…' : 'Running…') : (zh ? '开始预测' : 'Run prediction')}</button></div>
       </>}
       {error && <p className="mp-error" role="alert">{error}</p>}
       {job && <JobProgress initial={job} onChange={setJob} inputColumns={inputColumns}/>}

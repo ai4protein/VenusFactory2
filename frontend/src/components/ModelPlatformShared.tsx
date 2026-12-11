@@ -14,10 +14,29 @@ export function ModelGlyph({ kind = 'function', size = 25 }: { kind?: string; si
   </svg>;
 }
 
-export function DataUpload({ onUpload, compact = false, disabled = false, accept = ".csv,.tsv,.json,.fasta,.fa,.faa,.pdb,.pdbqt,.sdf,.mol", formats = "CSV · TSV · JSON · FASTA · PDB · PDBQT · SDF" }: { onUpload: (d: Dataset) => void; compact?: boolean; disabled?: boolean; accept?: string; formats?: string }) {
+export function DataUpload({ onUpload, onBusyChange, selection, compact = false, disabled = false, accept = ".csv,.tsv,.json,.fasta,.fa,.faa,.pdb,.pdbqt,.sdf,.mol", formats = "CSV · TSV · JSON · FASTA · PDB · PDBQT · SDF" }: { onUpload: (d: Dataset) => void; onBusyChange: (busy: boolean) => void; selection: string | null; compact?: boolean; disabled?: boolean; accept?: string; formats?: string }) {
   const { lang } = useLang(); const zh = lang === 'zh'; const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false), [error, setError] = useState(''), [over, setOver] = useState(false);
-  async function upload(file?: File) { if (!file || disabled || busy) return; if (!accept.split(',').some(ext => file.name.toLowerCase().endsWith(ext))) { setError(zh ? `请选择 ${formats} 文件。` : `Choose a ${formats} file.`); return; } setBusy(true); setError(''); try { onUpload(await uploadDataset(file)); } catch (e) { setError(String((e as Error).message)); } finally { setBusy(false); if (input.current) input.current.value = ''; } }
+  useEffect(() => { if (selection !== null) setError(''); }, [selection]);
+  async function upload(file?: File) {
+    if (!file || disabled || busy) return;
+    if (input.current) input.current.value = '';
+    setError('');
+    setBusy(true);
+    onBusyChange(true);
+    try {
+      if (!accept.split(',').some(ext => file.name.toLowerCase().endsWith(ext))) {
+        setError(zh ? `请选择 ${formats} 文件。` : `Choose a ${formats} file.`);
+        return;
+      }
+      onUpload(await uploadDataset(file));
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+      onBusyChange(false);
+    }
+  }
   return <div><button type="button" className={`mp-upload ${compact ? 'compact' : ''} ${over ? 'over' : ''}`} disabled={busy || disabled} onClick={() => input.current?.click()} onDragOver={e => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={e => { e.preventDefault(); setOver(false); if (!busy && !disabled) void upload(e.dataTransfer.files[0]); }}>
     <ModelGlyph kind="data"/><strong>{busy ? (zh ? '正在上传…' : 'Uploading…') : zh ? '拖入数据，或选择文件' : 'Drop your data, or choose a file'}</strong><span>{formats}</span>
   </button><input ref={input} hidden type="file" accept={accept} disabled={disabled || busy} onChange={e => void upload(e.target.files?.[0])}/>{error && <p role="alert" className="mp-error">{error}</p>}</div>;
