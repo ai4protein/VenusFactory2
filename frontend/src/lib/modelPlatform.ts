@@ -15,6 +15,11 @@ import { notifyJobs } from './jobUpdates';
 export async function platform<T>(path: string, options?: RequestInit): Promise<T> {
   const request = async (): Promise<T> => {
   const res = await fetch('/api/model-platform' + path, { credentials: 'same-origin', ...options, headers: { ...(options?.method === 'POST' ? { 'Idempotency-Key': crypto.randomUUID() } : {}), ...(options?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...options?.headers } });
+  if (res.status === 403 && res.headers.get('X-Venus-Error') === 'workspace-origin') {
+    throw new Error(window.location.pathname.startsWith('/zh/')
+      ? '无法验证此页面的来源。请直接打开本站的模型广场后重试。'
+      : 'Could not verify this page’s origin. Open Model Plaza directly and try again.');
+  }
   const data = await res.json();
   if (!res.ok) throw new Error(computeQuotaError(data) || (typeof data.detail === 'string' ? data.detail : data.detail?.message || 'Please check your input and try again.'));
   if (options?.method === 'POST' && (path === '/predict' || path === '/tools/run' || path.endsWith('/retry'))) window.dispatchEvent(new Event(COMPUTE_QUOTA_CHANGED));

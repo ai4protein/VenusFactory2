@@ -1,5 +1,7 @@
 """Shared browser/proxy security boundary for API identities and mutations."""
+from datetime import datetime, timezone
 import ipaddress
+import logging
 import os
 from urllib.parse import urlsplit
 
@@ -16,23 +18,30 @@ def normalized_origin(value):
     return parsed.scheme, parsed.hostname, port
 
 
+def _trusted_proxy(address):
+    try:
+        peer = ipaddress.ip_address(address)
+    except ValueError:
+        return False
+    for value in os.getenv('VENUS_TRUSTED_PROXIES', '').split(','):
+        try:
+            if peer in ipaddress.ip_network(value.strip()):
+                return True
+        except ValueError:
+            continue
+    return False
+
+
 def client_ip(request):
     # A proxy must overwrite/append XFF and be explicitly trusted. Never trust
     # a client-supplied leftmost address. Uvicorn must use --no-proxy-headers.
     peer = request.client.host if request.client else 'unknown'
-    networks = []
-    for value in os.getenv('VENUS_TRUSTED_PROXIES', '').split(','):
-        try: networks.append(ipaddress.ip_network(value.strip()))
-        except ValueError: pass
-    def trusted(value):
-        try: return any(ipaddress.ip_address(value) in n for n in networks)
-        except ValueError: return False
-    if trusted(peer):
+    if _trusted_proxy(peer):
         chain = [x.strip() for x in request.headers.get('x-forwarded-for', '').split(',') if x.strip()] + [peer]
         for value in reversed(chain):
             try: ipaddress.ip_address(value)
             except ValueError: return peer
-            if not trusted(value):
+            if not _trusted_proxy(value):
                 peer = value
                 break
     try:
@@ -42,38 +51,63 @@ def client_ip(request):
     except ValueError: return peer
 
 
+def _public_https_origin(host):
+    public = os.getenv('WEBUI_V2_PUBLIC_ORIGIN', '').strip()
+    if not public or not host:
+        return None
+    try:
+        origin = normalized_origin(public)
+        if origin == normalized_origin('https://' + host):
+            return origin
+    except ValueError:
+        pass
+    return None
+
+
+def _trusted_https_proxy(request):
+    proto = request.headers.getlist('x-forwarded-proto')
+    return (len(proto) == 1 and proto[0].strip().lower() == 'https'
+            and request.client is not None and _trusted_proxy(request.client.host))
+
+
 def secure_request(request):
-    if request.url.scheme == 'https': return True
-    # A TLS-terminating tunnel may not supply forwarded headers. An explicit
-    # administrator-configured public origin describes that one host only.
-    public_origin = os.getenv('WEBUI_V2_PUBLIC_ORIGIN', '').strip()
-    if public_origin:
-        try:
-            configured = normalized_origin(public_origin)
-            if configured[0] == 'https' and configured == normalized_origin('https://' + request.headers.get('host', '')):
-                return True
-        except ValueError:
-            pass
-    peer = request.client.host if request.client else ''
-    if request.headers.get('x-forwarded-proto', '').strip().lower() != 'https': return False
-    for value in os.getenv('VENUS_TRUSTED_PROXIES', '').split(','):
-        try:
-            if ipaddress.ip_address(peer) in ipaddress.ip_network(value.strip()): return True
-        except ValueError: pass
-    return False
+    return (request.url.scheme == 'https' or bool(_public_https_origin(request.headers.get('host')))
+            or _trusted_https_proxy(request))
+
+
+def _expected_origin(request):
+    scheme = 'https' if secure_request(request) else 'http'
+    direct = normalized_origin(scheme + '://' + request.headers.get('host', ''))
+    forwarded = request.headers.getlist('x-forwarded-host')
+    if len(forwarded) == 1 and _trusted_https_proxy(request):
+        # The trusted ingress must overwrite this header. Its public host is
+        # authoritative only when it matches the configured external origin.
+        public = _public_https_origin(forwarded[0])
+        if public:
+            return public
+    return direct
 
 
 def require_same_origin(request):
     if request.method in {'GET', 'HEAD', 'OPTIONS'}:
         return
-    rejected = request.headers.get('sec-fetch-site') == 'cross-site'
-    origin = request.headers.get('origin')
-    if origin:
+    reason = None
+    if request.headers.get('sec-fetch-site') == 'cross-site':
+        reason = 'cross-site'
+    elif origin := request.headers.get('origin'):
         try:
-            scheme = 'https' if secure_request(request) else 'http'
-            expected = normalized_origin(scheme+'://'+request.headers.get('host', ''))
-            rejected = rejected or normalized_origin(origin) != expected
+            actual, expected = normalized_origin(origin), _expected_origin(request)
+            if actual != expected:
+                fields = [name for name, a, b in zip(('scheme', 'host', 'port'), actual, expected) if a != b]
+                reason = 'origin mismatch (' + ', '.join(fields) + ')'
         except ValueError:
-            rejected = True
-    if rejected:
-        raise HTTPException(403, 'Use this workspace to submit changes')
+            reason = 'invalid-origin'
+    if reason:
+        path = request.scope.get('path')
+        if path in {'/api/model-platform/datasets', '/api/model-platform/predict'}:
+            # No visitor identity, raw request headers, or submitted data.
+            logging.getLogger('uvicorn.error').warning(
+                'Model Plaza request rejected at %s: %s %s (%s)',
+                datetime.now(timezone.utc).isoformat(timespec='seconds'), request.method, path, reason)
+        raise HTTPException(403, 'Could not verify the origin of this page. Open the workspace directly and try again.',
+                            headers={'X-Venus-Error': 'workspace-origin'})

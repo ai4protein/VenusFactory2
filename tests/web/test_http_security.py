@@ -118,3 +118,43 @@ def test_multipart_upload_through_public_origin_and_local_tunnel(monkeypatch):
         assert denied.status_code == 403 and len(received) == 1
     with TestClient(app, base_url='http://127.0.0.1:18630') as client:
         assert client.post('/api/advanced-tools/upload', headers={'Origin': 'http://127.0.0.1:18630'}, files={'file': ('test.pdb', b'END\n')}).status_code == 200
+
+
+@pytest.mark.parametrize('public', ['https://venus.example', 'https://venus.example:8443'])
+def test_workspace_behind_a_host_rewriting_ingress(public, monkeypatch):
+    monkeypatch.setenv('WEBUI_V2_PUBLIC_ORIGIN', public)
+    monkeypatch.setenv('VENUS_TRUSTED_PROXIES', '127.0.0.1/32')
+    forwarded = public.removeprefix('https://')
+    app = FastAPI()
+    app.add_middleware(VisitorMiddleware)
+
+    @app.post('/api/model-platform/predict')
+    def submit(request: Request, response: Response):
+        browser_owner(request, response, 'platform')
+        return {'accepted': True}
+
+    headers = {'Origin': public, 'Sec-Fetch-Site': 'same-origin',
+               'X-Forwarded-Proto': 'https', 'X-Forwarded-Host': forwarded}
+    with TestClient(app, base_url='http://upstream:7863', client=('127.0.0.1', 1234)) as client:
+        accepted = client.post('/api/model-platform/predict', headers=headers)
+        assert accepted.status_code == 200
+        assert any('Secure' in cookie and 'HttpOnly' in cookie
+                   for cookie in accepted.headers.get_list('set-cookie'))
+        for changed in [{'Origin': 'https://upstream:7863'}, {'Origin': 'null'},
+                        {'Sec-Fetch-Site': 'cross-site'}, {'X-Forwarded-Host': 'different.example'},
+                        {'X-Forwarded-Host': forwarded + ', other.example'}, {'X-Forwarded-Proto': 'http'}]:
+            denied = client.post('/api/model-platform/predict', headers={**headers, **changed})
+            assert denied.status_code == 403
+            assert denied.headers['X-Venus-Error'] == 'workspace-origin'
+
+
+@pytest.mark.parametrize(('peer', 'configured'), [('198.51.100.7', True), ('127.0.0.1', False)])
+def test_forwarded_origin_needs_both_trusted_peer_and_explicit_public_origin(monkeypatch, peer, configured):
+    monkeypatch.setenv('VENUS_TRUSTED_PROXIES', '127.0.0.1/32')
+    if configured:
+        monkeypatch.setenv('WEBUI_V2_PUBLIC_ORIGIN', 'https://venus.example')
+    req = request('https://venus.example', host='upstream:7863', proto='https', peer=peer)
+    req.scope['headers'].append((b'x-forwarded-host', b'venus.example'))
+    with pytest.raises(HTTPException) as error:
+        require_same_origin(req)
+    assert error.value.status_code == 403

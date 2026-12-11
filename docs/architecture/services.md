@@ -108,11 +108,16 @@ validate the browser Origin (scheme, host and port); job identity cookies use
 Secure on HTTPS, including TLS terminated by a trusted proxy. Direct command-line
 clients can omit Origin; authentication and ownership checks still apply.
 
-For a TLS-terminating tunnel that does not forward the protocol, set
-`WEBUI_V2_PUBLIC_ORIGIN=https://your-public-domain` and preserve the public Host.
-Only that exact host and port use the configured HTTPS scheme; local HTTP access
-continues to work. This setting does not trust forwarded client IPs or allow
-foreign browser origins. Restart the API after changing deployment settings.
+For a TLS-terminating tunnel that preserves Host, set
+`WEBUI_V2_PUBLIC_ORIGIN=https://your-public-domain`. The configured HTTPS scheme
+applies to that exact host and port. Direct local HTTP access continues to work.
+
+If the ingress rewrites Host to an internal address, also configure its direct
+peer in `VENUS_TRUSTED_PROXIES`. Have the ingress overwrite `X-Forwarded-Proto`
+and `X-Forwarded-Host` with the external scheme and host, including any
+non-default port. The API accepts the forwarded HTTPS origin only when it
+exactly matches `WEBUI_V2_PUBLIC_ORIGIN`. Restart the API after changing these
+settings.
 
 The current single-host task store is SQLite WAL with process-safe claims and
 leases. `--api-workers` adds API processes, not GPU replicas. This is not yet a

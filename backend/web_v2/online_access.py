@@ -357,7 +357,7 @@ class VisitorMiddleware:
             require_same_origin(request)
         except HTTPException as exc:
             from starlette.responses import JSONResponse
-            return await JSONResponse({'detail': exc.detail}, status_code=exc.status_code)(scope, receive, send)
+            return await JSONResponse({'detail': exc.detail}, status_code=exc.status_code, headers=exc.headers)(scope, receive, send)
         value=request.cookies.get(COOKIE,'')
         fresh=not re.fullmatch('[a-f0-9]{64}',value)
         if fresh: value=secrets.token_hex(32)
