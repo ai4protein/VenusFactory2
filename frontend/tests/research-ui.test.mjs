@@ -126,3 +126,24 @@ test('resuming a report offers ready free replacements for this job only', () =>
   assert.equal(reportResumeModels(models, { ...job, model_id: 'new' }).canReuse, true);
   assert.equal(reportResumeModels(models, { ...job, model_id: 'new', reviewer_model_id: 'old' }).canReuse, false);
 });
+
+test('Scientist reports upload and goal submission failures from the service', async t => {
+  const { uploadResearchInputs, createGoal } = await import('../src/lib/scienceGoals.ts');
+  const originalFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = originalFetch; });
+  const writes = [];
+  globalThis.fetch = async (url, options) => {
+    if (url === '/api/runtime-config') return Response.json({ mode: 'local' });
+    writes.push([url, options.method]);
+    if (url.endsWith('/uploads')) return new Response('<html>Gateway unavailable</html>', {
+      status: 503, headers: { 'Content-Type': 'text/html' },
+    });
+    return Response.json({ detail: [{ loc: ['body', 'objective'], msg: 'Research goal is required' }] }, { status: 422 });
+  };
+  await assert.rejects(uploadResearchInputs('my-session', [new File(['notes'], 'notes.txt')]), /HTTP 503/);
+  await assert.rejects(createGoal('my-session', { objective: '' }, 'request-id'), /objective: Research goal is required/);
+  assert.deepEqual(writes, [
+    ['/api/chat/sessions/my-session/science-goals/uploads', 'POST'],
+    ['/api/chat/sessions/my-session/science-goals', 'POST'],
+  ]);
+});

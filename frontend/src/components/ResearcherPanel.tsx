@@ -1,3 +1,4 @@
+import { readResponseError } from '../lib/responseError';
 import { CompletedExamples } from "./CompletedExamples";
 import { submissionHistoryRow, type HistoryActivityCallback } from "../lib/optimisticHistory";
 import { claimNewChatDraft, OPEN_NEW_CHAT, type ResearchHistoryRow } from "../lib/unifiedChatHistory";
@@ -68,10 +69,10 @@ function PublicEvidence({ service, zh }: { service: RemoteService; zh: boolean }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch('/api/report' + path, { credentials: 'same-origin', ...init, headers: { ...quotaHeaders(), ...(init?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...init?.headers } });
-  const body = await response.json();
-  if (!response.ok) throw new Error(quotaError(body) || (typeof body.detail === 'string' ? body.detail : body.detail?.message || 'Please check your input and try again.'));
+  if (!response.ok) throw new Error(await readResponseError(response, quotaError));
+  const body: T = await response.json();
   if (init?.method === 'POST') window.dispatchEvent(new Event(QUOTA_CHANGED));
-  return body as T;
+  return body;
 }
 
 export type ResearcherPanelHandle = { deleteReport: (id: string) => Promise<boolean> };
@@ -198,10 +199,23 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
     selection.current.select(''); setLoadingJob(false); sessionStorage.setItem('venus.researcher.job', ''); if (updateUrl) callbacks.current.onJobChange?.('');
     viewRevision.current++; lookupRevision.current++; setJob(undefined); setMaterials([]); setFocus(''); setProtein(undefined); setSequences({}); setStructurePdb(''); setChain(''); setQuery(''); setMatches([]); setSearched(false); setError(''); setPaste(''); setFileName(''); setView('report'); sessionStorage.setItem('venus.researcher.job', '');
   }
+  function clearTarget() {
+    setDraft(d => ({ ...d, protein: undefined, sequences: {}, structurePdb: '', chain: '', fileName: '' }));
+    setMatches([]); setSearched(false);
+  }
+  async function readTarget(file: File | undefined, revision: number) {
+    const body = new FormData();
+    if (file) body.append('file', file);
+    const parsed = await request<{ sequence_map: Record<string, string>; selected_chain: string; structure_pdb?: string }>(
+      file ? '/upload' : '/parse-input', { method: 'POST', body: file ? body : JSON.stringify({ content: paste }) });
+    if (revision !== viewRevision.current) return;
+    setDraft(d => ({ ...d, protein: undefined, sequences: parsed.sequence_map, chain: parsed.selected_chain,
+      structurePdb: parsed.structure_pdb || '', fileName: file?.name || tr('Pasted sequence', '粘贴序列'), pasteOpen: false }));
+  }
   async function search() {
     if (!query.trim() || busy) return;
     const revision = ++lookupRevision.current;
-    setBusy(true); setError(''); setProtein(undefined);
+    setBusy(true); setError(''); clearTarget();
     try {
       const r = await request<{ items: Protein[] }>('/resolve?query=' + encodeURIComponent(query.trim()));
       if (revision !== lookupRevision.current) return;
@@ -214,6 +228,7 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
     if (busy || inputLock.current || !files.length) return;
     const targets = files.filter(f => /\.(fa|fasta|faa|pdb|ent)$/i.test(f.name));
     const docs = files.filter(f => !targets.includes(f));
+    if (targets.length) clearTarget();
     if (targets.length > 1) { setError(tr('Choose one target protein file.', '请选择一个目标蛋白文件。')); return; }
     if (materials.length + docs.length > 12) { setError(tr('Attach up to 12 research materials.', '最多添加 12 份研究材料。')); return; }
     if (docs.some(f => !/\.(pdf|csv|tsv|xlsx|txt|md|json)$/i.test(f.name))) { setError(tr('Use PDF, CSV, TSV, XLSX, TXT, MD or JSON for research materials.', '研究材料支持 PDF、CSV、TSV、XLSX、TXT、MD 或 JSON。')); return; }
@@ -221,18 +236,20 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
     inputLock.current = true; setBusy(true); setError('');
     try {
       await validateUploads(files);
-      if (targets.length) {
-        const file = targets[0], body = new FormData(); body.append('file', file);
-        const parsed = await request<{ sequence_map: Record<string, string>; selected_chain: string; structure_pdb?: string }>('/upload', { method: 'POST', body });
+      const failures: string[] = [];
+      for (const file of [...targets, ...docs]) {
         if (revision !== viewRevision.current) return;
-        setStructurePdb(parsed.structure_pdb || ''); setSequences(parsed.sequence_map); setChain(parsed.selected_chain); setFileName(file.name); setProtein(undefined); setMatches([]); setPasteOpen(false); setSearched(false);
+        try {
+          if (file === targets[0]) {
+            await readTarget(file, revision);
+          } else {
+            const body = new FormData(); body.append('file', file);
+            const row = await request<Material>('/materials', { method: 'POST', body });
+            if (revision === viewRevision.current) setMaterials(old => [...(old || []), row]);
+          }
+        } catch (e) { failures.push(file.name + ' · ' + (e as Error).message); }
       }
-      for (const file of docs) {
-        const body = new FormData(); body.append('file', file);
-        const row = await request<Material>('/materials', { method: 'POST', body });
-        if (revision !== viewRevision.current) return;
-        setMaterials(old => [...(old || []), row]);
-      }
+      if (failures.length && revision === viewRevision.current) setError(failures.join('\n'));
     } catch (e) { if (revision === viewRevision.current) setError((e as Error).message); }
     finally { inputLock.current = false; setBusy(false); }
   }
@@ -247,13 +264,11 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
     if (busy || inputLock.current) return;
     const revision = viewRevision.current;
     inputLock.current = true; setBusy(true); setError('');
+    clearTarget();
     try {
       if (file) await validateUploads([file]);
-      const body = new FormData(); if (file) body.append('file', file);
-      const r = await request<{ sequence_map: Record<string, string>; selected_chain: string; structure_pdb?: string }>(file ? '/upload' : '/parse-input', { method: 'POST', body: file ? body : JSON.stringify({ content: paste }) });
-      if (revision !== viewRevision.current) return;
-      setStructurePdb(r.structure_pdb || ''); setSequences(r.sequence_map); setChain(r.selected_chain); setFileName(file?.name || tr('Pasted sequence', '粘贴序列')); setProtein(undefined); setMatches([]); setPasteOpen(false); setSearched(false);
-    } catch (e) { setError((e as Error).message); } finally { inputLock.current = false; setBusy(false); }
+      await readTarget(file, revision);
+    } catch (e) { if (revision === viewRevision.current) setError((e as Error).message); } finally { inputLock.current = false; setBusy(false); }
   }
   async function start() {
     if (lock.current || inputLock.current || busy || running || !model || (!protein && !sequences[chain]) || !scopes.length) return;

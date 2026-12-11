@@ -1,3 +1,4 @@
+import { readResponseError } from './responseError';
 export interface ResearchDelivery {
   candidate_id: string; family_id?: string; kind?: "model" | "method"; name?: string; version?: string;
   model_package: string; package?: string; test_report: string; model_card: string; readme?: string;
@@ -83,11 +84,10 @@ async function request<T>(path: string, sessionId = "", body?: unknown): Promise
     headers: { ...getChatSessionAuthHeaders(sessionId), "Content-Type": "application/json" },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
-  const result = await response.json();
-  if (!response.ok) quotaError(result);
-  else if (body !== undefined) window.dispatchEvent(new Event(QUOTA_CHANGED));
-  if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : result.detail?.message || `Request failed (${response.status})`);
-  return result as T;
+  if (!response.ok) throw new Error(await readResponseError(response, quotaError));
+  const result: T = await response.json();
+  if (body !== undefined) window.dispatchEvent(new Event(QUOTA_CHANGED));
+  return result;
 }
 const root = (sid: string) => `/sessions/${encodeURIComponent(sid)}/science-goals`;
 export const goalCatalog = () => shareRead("goal-catalog", () => request<GoalCatalog>("/science-goals/catalog?view=composer"));
@@ -103,9 +103,8 @@ export async function uploadResearchInputs(sid: string, files: File[]): Promise<
   await validateUploads(files);
   const body = new FormData(); files.forEach(file => body.append("files", file));
   const response = await fetch(`/api/chat${root(sid)}/uploads`, { method: "POST", headers: getChatSessionAuthHeaders(sid), body });
-  const result = await response.json();
-  if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : `Upload failed (${response.status})`);
-  return result;
+  if (!response.ok) throw new Error(await readResponseError(response));
+  return response.json();
 }
 
 export async function downloadResearchProject(sid: string, id: string, format: "zip" | "report") {
