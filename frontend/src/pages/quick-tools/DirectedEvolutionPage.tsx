@@ -1,3 +1,4 @@
+import { useToolFileSelection } from "../../lib/useToolFileSelection";
 import { useEffect, useState } from "react";
 import {
   fetchQuickToolsMeta,
@@ -74,10 +75,10 @@ export function DirectedEvolutionPage({ workspaceEnabled = false }: DirectedEvol
     })();
   }, []);
 
-  async function onUpload(file: File | null) {
-    if (!file) return;
-    setError("");
-    try {
+  const { preparingInput, onUpload, onUseExample } = useToolFileSelection({
+    clear: () => { setUploadedPath(""); setUploadedSuffix(""); setSequence(""); },
+    setError, uploadError: t.uploadFailed, exampleError: t.loadExampleFailed,
+    upload: async file => {
       const lowerName = file.name.toLowerCase();
       if (lowerName.endsWith(".fasta") || lowerName.endsWith(".fa")) {
         validateFastaWithHeader(await file.text());
@@ -91,24 +92,17 @@ export function DirectedEvolutionPage({ workspaceEnabled = false }: DirectedEvol
       } else {
         setSequence("");
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.uploadFailed);
-    }
-  }
-
-  async function onUseExample() {
-    setError("");
-    try {
+    },
+    example: async () => {
       const data = await loadQuickToolDefaultExample("fasta");
       setUploadedPath(data.file_path);
       setUploadedSuffix(data.suffix);
       setSequence(data.content || "");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.loadExampleFailed);
-    }
-  }
+    },
+  });
 
   async function onRun() {
+    if (running || preparingInput || (!uploadedPath && !sequence.trim())) return;
     setError("");
     setAiSummary("");
     setRunning(true);
@@ -178,7 +172,8 @@ export function DirectedEvolutionPage({ workspaceEnabled = false }: DirectedEvol
               <textarea
                 rows={7}
                 value={sequence}
-                onChange={(e) => setSequence(e.target.value)}
+                disabled={running || preparingInput}
+                onChange={(e) => { setUploadedPath(""); setUploadedSuffix(""); setSequence(e.target.value); }}
                 placeholder={t.pasteSeqPlaceholder}
               />
             </label>
@@ -187,11 +182,11 @@ export function DirectedEvolutionPage({ workspaceEnabled = false }: DirectedEvol
               <div className="file-source-inline">
                 <label className="left-controls custom-file-picker-field">
                   {t.selectFile}
-                  <input type="file" accept=".fasta,.fa,.pdb" onChange={(e) => void onUpload(e.target.files?.[0] || null)} />
+                  <input type="file" accept=".fasta,.fa,.pdb" disabled={running || preparingInput} onChange={onUpload} />
                 </label>
                 <WorkspaceFilePicker
                   workspaceEnabled={workspaceEnabled}
-                  disabled={running}
+                  disabled={running || preparingInput}
                   acceptedCategories={["sequence", "structure"]}
                   buttonLabel={t.fromWorkspace}
                   onPick={(picked) => {
@@ -203,7 +198,7 @@ export function DirectedEvolutionPage({ workspaceEnabled = false }: DirectedEvol
                   }}
                 />
               </div>
-              <button type="button" className="custom-btn-secondary" onClick={() => void onUseExample()}>
+              <button type="button" className="custom-btn-secondary" disabled={running || preparingInput} onClick={() => void onUseExample()}>
                 {t.useExampleFasta}
               </button>
             </div>
@@ -235,7 +230,7 @@ export function DirectedEvolutionPage({ workspaceEnabled = false }: DirectedEvol
             )}
           </section>
 
-          <button type="button" className="custom-btn-primary" onClick={() => void onRun()} disabled={running}>
+          <button type="button" className="custom-btn-primary" onClick={() => void onRun()} disabled={running || preparingInput || (!uploadedPath && !sequence.trim())}>
             {running ? t.runningBtn : t.startPrediction}
           </button>
         </>

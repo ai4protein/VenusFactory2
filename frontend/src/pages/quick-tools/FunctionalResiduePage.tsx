@@ -1,3 +1,4 @@
+import { useToolFileSelection } from "../../lib/useToolFileSelection";
 import { useEffect, useState } from "react";
 import {
   fetchQuickToolsMeta,
@@ -78,30 +79,22 @@ export function FunctionalResiduePage({ workspaceEnabled = false }: FunctionalRe
     })();
   }, []);
 
-  async function onUpload(file: File | null) {
-    if (!file) return;
-    setError("");
-    try {
+  const { preparingInput, onUpload, onUseExample } = useToolFileSelection({
+    clear: () => { setUploadedPath(""); setSequence(""); },
+    setError, uploadError: t.uploadFailed, exampleError: t.loadExampleFailed,
+    upload: async file => {
       validateFastaWithHeader(await file.text());
       const data = await uploadQuickToolFile(file);
       setUploadedPath(data.file_path);
       const content = await file.text();
       setSequence(normalizePastedFastaForDisplay(content));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.uploadFailed);
-    }
-  }
-
-  async function onUseExample() {
-    setError("");
-    try {
+    },
+    example: async () => {
       const data = await loadQuickToolDefaultExample("fasta");
       setUploadedPath(data.file_path);
       setSequence(data.content || "");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.loadExampleFailed);
-    }
-  }
+    },
+  });
 
   async function resolveFastaFile(): Promise<string> {
     if (uploadedPath) return uploadedPath;
@@ -114,6 +107,7 @@ export function FunctionalResiduePage({ workspaceEnabled = false }: FunctionalRe
   }
 
   async function onRun() {
+    if (running || preparingInput || (!uploadedPath && !sequence.trim())) return;
     setError("");
     setAiSummary("");
     setRunning(true);
@@ -175,7 +169,8 @@ export function FunctionalResiduePage({ workspaceEnabled = false }: FunctionalRe
               <textarea
                 rows={7}
                 value={sequence}
-                onChange={(e) => setSequence(e.target.value)}
+                disabled={running || preparingInput}
+                onChange={(e) => { setUploadedPath(""); setSequence(e.target.value); }}
                 placeholder={t.pasteSeqPlaceholder}
               />
             </label>
@@ -188,11 +183,11 @@ export function FunctionalResiduePage({ workspaceEnabled = false }: FunctionalRe
               <div className="file-source-inline">
                 <label className="left-controls custom-file-picker-field">
                   {t.selectFile}
-                  <input type="file" accept=".fasta,.fa" onChange={(e) => void onUpload(e.target.files?.[0] || null)} />
+                  <input type="file" accept=".fasta,.fa" disabled={running || preparingInput} onChange={onUpload} />
                 </label>
                 <WorkspaceFilePicker
                   workspaceEnabled={workspaceEnabled}
-                  disabled={running}
+                  disabled={running || preparingInput}
                   acceptedCategories={["sequence"]}
                   buttonLabel={t.fromWorkspace}
                   onPick={(picked) => {
@@ -203,7 +198,7 @@ export function FunctionalResiduePage({ workspaceEnabled = false }: FunctionalRe
                   }}
                 />
               </div>
-              <button type="button" className="custom-btn-secondary" onClick={() => void onUseExample()}>
+              <button type="button" className="custom-btn-secondary" disabled={running || preparingInput} onClick={() => void onUseExample()}>
                 {t.useExampleFasta}
               </button>
             </div>
@@ -235,7 +230,7 @@ export function FunctionalResiduePage({ workspaceEnabled = false }: FunctionalRe
             )}
           </section>
 
-          <button type="button" className="custom-btn-primary" onClick={() => void onRun()} disabled={running}>
+          <button type="button" className="custom-btn-primary" onClick={() => void onRun()} disabled={running || preparingInput || (!uploadedPath && !sequence.trim())}>
             {running ? t.runningBtn : t.startPrediction}
           </button>
         </>

@@ -1,3 +1,4 @@
+import { useToolFileSelection } from "../../lib/useToolFileSelection";
 import { useState } from "react";
 import {
   loadQuickToolDefaultExample,
@@ -55,31 +56,24 @@ export function ProteinDiscoveryPage({ readonly = false, workspaceEnabled = fals
   const [progress, setProgress] = useState(0);
   const [progressMessage, setProgressMessage] = useState("");
 
-  async function onUpload(file: File | null) {
-    if (!file) return;
-    setError("");
-    try {
+  const { preparingInput, onUpload, onUseExample } = useToolFileSelection({
+    clear: () => { setUploadedPath(""); },
+    setError, uploadError: t.uploadFailed, exampleError: t.loadExampleFailed,
+    upload: async file => {
       const data = await uploadQuickToolFile(file);
       if (data.suffix !== ".pdb") {
         throw new Error(t.pdbOnlyError);
       }
       setUploadedPath(data.file_path);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.uploadFailed);
-    }
-  }
-
-  async function onUseExample() {
-    setError("");
-    try {
+    },
+    example: async () => {
       const data = await loadQuickToolDefaultExample("pdb");
       setUploadedPath(data.file_path);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.loadExampleFailed);
-    }
-  }
+    },
+  });
 
   async function onRun() {
+    if (running || preparingInput || !uploadedPath) return;
     setError("");
     setProgress(0);
     setProgressMessage(t.preparingTask);
@@ -126,11 +120,11 @@ export function ProteinDiscoveryPage({ readonly = false, workspaceEnabled = fals
                 <div className="file-source-inline">
                   <label className="left-controls custom-file-picker-field">
                     {t.selectFile}
-                    <input type="file" accept=".pdb" onChange={(e) => void onUpload(e.target.files?.[0] || null)} />
+                    <input type="file" accept=".pdb" disabled={running || preparingInput} onChange={onUpload} />
                   </label>
                   <WorkspaceFilePicker
                     workspaceEnabled={workspaceEnabled}
-                    disabled={running || readonly}
+                    disabled={running || preparingInput || readonly}
                     acceptedCategories={["structure"]}
                     buttonLabel={t.fromWorkspace}
                     onPick={(picked) => {
@@ -140,7 +134,7 @@ export function ProteinDiscoveryPage({ readonly = false, workspaceEnabled = fals
                     }}
                   />
                 </div>
-                <button type="button" className="custom-btn-secondary" onClick={() => void onUseExample()}>
+                <button type="button" className="custom-btn-secondary" disabled={running || preparingInput} onClick={() => void onUseExample()}>
                   {t.useExamplePdb}
                 </button>
               </div>
@@ -151,7 +145,7 @@ export function ProteinDiscoveryPage({ readonly = false, workspaceEnabled = fals
               type="button"
               className="custom-btn-primary advanced-discovery-submit"
               onClick={() => void onRun()}
-              disabled={running || !uploadedPath}
+              disabled={running || preparingInput || !uploadedPath}
             >
               {running ? t.runningBtn : t.startDiscovery}
             </button>

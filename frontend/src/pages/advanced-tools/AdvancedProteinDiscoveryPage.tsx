@@ -1,3 +1,4 @@
+import { useToolFileSelection } from "../../lib/useToolFileSelection";
 import { useState } from "react";
 import {
   loadAdvancedDefaultExample,
@@ -79,18 +80,21 @@ export function AdvancedProteinDiscoveryPage({ readonly = false, workspaceEnable
   const [progress, setProgress] = useState(0);
   const [progressMessage, setProgressMessage] = useState("");
 
-  async function onUpload(file: File | null) {
-    if (!file) return;
-    setError("");
-    try {
+  const { preparingInput, onUpload, onUseExample } = useToolFileSelection({
+    clear: () => { setUploadedPath(""); },
+    setError, uploadError: t.uploadFailed, exampleError: t.loadExampleFailed,
+    upload: async file => {
       const data = await uploadAdvancedToolFile(file);
       setUploadedPath(data.file_path);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.uploadFailed);
-    }
-  }
+    },
+    example: async () => {
+      const data = await loadAdvancedDefaultExample("pdb");
+      setUploadedPath(data.file_path);
+    },
+  });
 
   async function onRun() {
+    if (running || preparingInput || !uploadedPath) return;
     setError("");
     setProgress(0);
     setProgressMessage(t.preparingTask);
@@ -121,16 +125,6 @@ export function AdvancedProteinDiscoveryPage({ readonly = false, workspaceEnable
     }
   }
 
-  async function onUseExample() {
-    setError("");
-    try {
-      const data = await loadAdvancedDefaultExample("pdb");
-      setUploadedPath(data.file_path);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.loadExampleFailed);
-    }
-  }
-
   return (
     <AdvancedToolsLayout
       title={t.title}
@@ -152,11 +146,11 @@ export function AdvancedProteinDiscoveryPage({ readonly = false, workspaceEnable
                 <div className="file-source-inline">
                   <label className="left-controls custom-file-picker-field">
                     {t.selectFile}
-                    <input type="file" accept=".pdb" onChange={(e) => void onUpload(e.target.files?.[0] || null)} />
+                    <input type="file" accept=".pdb" disabled={running || preparingInput} onChange={onUpload} />
                   </label>
                   <WorkspaceFilePicker
                     workspaceEnabled={workspaceEnabled}
-                    disabled={running || readonly}
+                    disabled={running || preparingInput || readonly}
                     acceptedCategories={["structure"]}
                     buttonLabel={t.fromWorkspace}
                     onPick={(picked) => {
@@ -166,7 +160,7 @@ export function AdvancedProteinDiscoveryPage({ readonly = false, workspaceEnable
                     }}
                   />
                 </div>
-                <button type="button" className="custom-btn-secondary" onClick={() => void onUseExample()}>
+                <button type="button" className="custom-btn-secondary" disabled={running || preparingInput} onClick={() => void onUseExample()}>
                   {t.useExamplePdb}
                 </button>
               </div>
@@ -227,7 +221,7 @@ export function AdvancedProteinDiscoveryPage({ readonly = false, workspaceEnable
               </label>
             </section>
 
-            <button type="button" className="custom-btn-primary advanced-discovery-submit" onClick={() => void onRun()} disabled={running}>
+            <button type="button" className="custom-btn-primary advanced-discovery-submit" onClick={() => void onRun()} disabled={running || preparingInput || !uploadedPath}>
               {running ? t.runningBtn : t.startBtn}
             </button>
           </fieldset>

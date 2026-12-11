@@ -1,3 +1,4 @@
+import { useToolFileSelection } from "../../lib/useToolFileSelection";
 import { useEffect, useMemo, useState } from "react";
 import {
   fetchAdvancedToolsMeta,
@@ -123,10 +124,10 @@ export function AdvancedProteinFunctionPage({ workspaceEnabled }: AdvancedProtei
     );
   }
 
-  async function onUpload(file: File | null) {
-    if (!file) return;
-    setError("");
-    try {
+  const { preparingInput, onUpload, onUseExample } = useToolFileSelection({
+    clear: () => { setUploadedPath(""); setSequence(""); },
+    setError, uploadError: t.uploadFailed, exampleError: t.loadExampleFailed,
+    upload: async file => {
       const data = await uploadAdvancedToolFile(file);
       setUploadedPath(data.file_path);
       if (data.suffix === ".fasta" || data.suffix === ".fa" || data.suffix === ".txt") {
@@ -134,12 +135,16 @@ export function AdvancedProteinFunctionPage({ workspaceEnabled }: AdvancedProtei
       } else {
         setSequence("");
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.uploadFailed);
-    }
-  }
+    },
+    example: async () => {
+      const data = await loadAdvancedDefaultExample("fasta");
+      setUploadedPath(data.file_path);
+      setSequence(data.content || "");
+    },
+  });
 
   async function onRun() {
+    if (running || preparingInput || (!uploadedPath && !sequence.trim())) return;
     setError("");
     setResultPayload(null);
     setProgress(0);
@@ -166,17 +171,6 @@ export function AdvancedProteinFunctionPage({ workspaceEnabled }: AdvancedProtei
       setError(err instanceof Error ? err.message : t.runFailed);
     } finally {
       setRunning(false);
-    }
-  }
-
-  async function onUseExample() {
-    setError("");
-    try {
-      const data = await loadAdvancedDefaultExample("fasta");
-      setUploadedPath(data.file_path);
-      setSequence(data.content || "");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.loadExampleFailed);
     }
   }
 
@@ -261,7 +255,8 @@ export function AdvancedProteinFunctionPage({ workspaceEnabled }: AdvancedProtei
               <textarea
                 rows={6}
                 value={sequence}
-                onChange={(e) => setSequence(e.target.value)}
+                disabled={running || preparingInput}
+                onChange={(e) => { setUploadedPath(""); setSequence(e.target.value); }}
                 placeholder={t.pasteFastaPlaceholder}
               />
             </label>
@@ -274,11 +269,11 @@ export function AdvancedProteinFunctionPage({ workspaceEnabled }: AdvancedProtei
               <div className="file-source-inline">
                 <label className="left-controls custom-file-picker-field">
                   {t.selectFile}
-                  <input type="file" accept=".fasta,.fa,.txt" onChange={(e) => void onUpload(e.target.files?.[0] || null)} />
+                  <input type="file" accept=".fasta,.fa,.txt" disabled={running || preparingInput} onChange={onUpload} />
                 </label>
                 <WorkspaceFilePicker
                   workspaceEnabled={workspaceEnabled}
-                  disabled={running}
+                  disabled={running || preparingInput}
                   acceptedCategories={["sequence"]}
                   buttonLabel={t.fromWorkspace}
                   onPick={(picked) => {
@@ -289,7 +284,7 @@ export function AdvancedProteinFunctionPage({ workspaceEnabled }: AdvancedProtei
                   }}
                 />
               </div>
-              <button type="button" className="custom-btn-secondary" onClick={() => void onUseExample()}>
+              <button type="button" className="custom-btn-secondary" disabled={running || preparingInput} onClick={() => void onUseExample()}>
                 {t.useExampleFasta}
               </button>
             </div>
@@ -323,7 +318,7 @@ export function AdvancedProteinFunctionPage({ workspaceEnabled }: AdvancedProtei
             )}
           </section>
 
-          <button type="button" className="custom-btn-primary" onClick={() => void onRun()} disabled={running}>
+          <button type="button" className="custom-btn-primary" onClick={() => void onRun()} disabled={running || preparingInput || (!uploadedPath && !sequence.trim())}>
             {running ? t.runningBtn : t.startBtn}
           </button>
         </>

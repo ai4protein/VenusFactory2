@@ -1,3 +1,4 @@
+import { useToolFileSelection } from "../../lib/useToolFileSelection";
 import { useEffect, useMemo, useState } from "react";
 import {
   fetchAdvancedToolsMeta,
@@ -113,18 +114,27 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
     [inputMode, meta.sequence_model_options, meta.structure_model_options]
   );
 
-  async function onUpload(file: File | null) {
-    if (!file) return;
-    setError("");
-    try {
+  const { preparingInput, onUpload, onUseExample } = useToolFileSelection({
+    clear: () => { setUploadedPath(""); setSequence(""); },
+    setError, uploadError: t.uploadFailed, exampleError: t.loadExampleFailed,
+    upload: async file => {
       const data = await uploadAdvancedToolFile(file);
       setUploadedPath(data.file_path);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.uploadFailed);
-    }
-  }
+    },
+    example: async () => {
+      const kind = inputMode === "structure" ? "pdb" : "fasta";
+      const data = await loadAdvancedDefaultExample(kind);
+      setUploadedPath(data.file_path);
+      if (kind === "fasta") {
+        setSequence(data.content || "");
+      } else {
+        setSequence("");
+      }
+    },
+  });
 
   async function onRun() {
+    if (running || preparingInput || (!uploadedPath && (inputMode === "structure" || !sequence.trim()))) return;
     setError("");
     setProgress(0);
     setProgressMessage(t.preparingTask);
@@ -149,22 +159,6 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
       setError(err instanceof Error ? err.message : t.runFailed);
     } finally {
       setRunning(false);
-    }
-  }
-
-  async function onUseExample() {
-    setError("");
-    try {
-      const kind = inputMode === "structure" ? "pdb" : "fasta";
-      const data = await loadAdvancedDefaultExample(kind);
-      setUploadedPath(data.file_path);
-      if (kind === "fasta") {
-        setSequence(data.content || "");
-      } else {
-        setSequence("");
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.loadExampleFailed);
     }
   }
 
@@ -214,7 +208,8 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
                 <textarea
                   rows={6}
                   value={sequence}
-                  onChange={(e) => setSequence(e.target.value)}
+                  disabled={running || preparingInput}
+                onChange={(e) => { setUploadedPath(""); setSequence(e.target.value); }}
                   placeholder={t.pasteSequenceFastaPlaceholder}
                 />
               </label>
@@ -227,12 +222,12 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
                   <input
                     type="file"
                     accept={inputMode === "sequence" ? ".fasta,.fa,.txt" : ".pdb"}
-                    onChange={(e) => void onUpload(e.target.files?.[0] || null)}
+                    disabled={running || preparingInput} onChange={onUpload}
                   />
                 </label>
                 <WorkspaceFilePicker
                   workspaceEnabled={workspaceEnabled}
-                  disabled={running}
+                  disabled={running || preparingInput}
                   acceptedCategories={inputMode === "sequence" ? ["sequence"] : ["structure"]}
                   buttonLabel={t.fromWorkspace}
                   onPick={(picked) => {
@@ -242,7 +237,7 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
                   }}
                 />
               </div>
-              <button type="button" className="custom-btn-secondary" onClick={() => void onUseExample()}>
+              <button type="button" className="custom-btn-secondary" disabled={running || preparingInput} onClick={() => void onUseExample()}>
                 {inputMode === "structure" ? t.useExamplePdb : t.useExampleFasta}
               </button>
             </div>
@@ -276,7 +271,7 @@ export function AdvancedDirectedEvolutionPage({ workspaceEnabled }: AdvancedDire
             )}
           </section>
 
-          <button type="button" className="custom-btn-primary" onClick={() => void onRun()} disabled={running}>
+          <button type="button" className="custom-btn-primary" onClick={() => void onRun()} disabled={running || preparingInput || (!uploadedPath && (inputMode === "structure" || !sequence.trim()))}>
             {running ? t.runningBtn : t.startBtn}
           </button>
         </>
