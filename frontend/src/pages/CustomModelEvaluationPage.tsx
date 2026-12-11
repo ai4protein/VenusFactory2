@@ -1,6 +1,6 @@
 import { ModelLabDataSource, ModelLabFileInput } from "../components/ModelLabSetup";
 import { JobHistory } from '../components/JobHistory';
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   fetchDatasetConfigDefaults,
   fetchCustomModelMeta,
@@ -217,6 +217,7 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
   const [customDataSourceMode, setCustomDataSourceMode] = useState<"hf_local" | "upload">("upload");
   const [datasetConfig, setDatasetConfig] = useState("");
   const [datasetCustom, setDatasetCustom] = useState("");
+  const [uploading, setUploading] = useState(false);
   const [testFile, setTestFile] = useState("");
   const [columnOptions, setColumnOptions] = useState<string[]>([]);
   const [problemType, setProblemType] = useState("single_label_classification");
@@ -248,6 +249,7 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
   const [ckptLocked, setCkptLocked] = useState(false);
   const [ckptConfigNote, setCkptConfigNote] = useState("");
   const [datasetDefaults, setDatasetDefaults] = useState<DatasetConfigDefaults | null>(null);
+  const datasetRevision = useRef(0);
   const [previewLoading, setPreviewLoading] = useState(false);
   const emptySelectLabel = readonly ? t.onlineUnavailable : t.noOptions;
   const structureSeqOptions = useMemo(() => meta?.structure_seq_options || [], [meta?.structure_seq_options]);
@@ -305,6 +307,14 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
     if (datasetSelection !== "Custom" || customDataSourceMode !== "upload") return "";
     return testFile;
   }, [datasetSelection, customDataSourceMode, testFile]);
+  const dataReady = datasetSelection === "Pre-defined" ? Boolean(datasetConfig)
+    : Boolean(effectiveTestFile || effectiveDatasetCustom.trim());
+  const formReady = Boolean(meta && modelPath && plmModel) && dataReady && !uploading && !evaluationRuleError;
+  useEffect(() => {
+    datasetRevision.current += 1;
+    setDatasetPreview(null);
+    setCommandPreview("");
+  }, [datasetSelection, datasetConfig, effectiveDatasetCustom, effectiveTestFile]);
   const lockByDatasetConfig = datasetSelection === "Pre-defined";
 
   useEffect(() => {
@@ -510,9 +520,16 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
     ]
   );
 
+  function selectTestFile(path: string) {
+    setTestFile(path);
+    setColumnOptions([]);
+    setError("");
+  }
+
   async function onUploadTestFile(file: File | null) {
     if (!file) return;
-    setError("");
+    setUploading(true);
+    selectTestFile("");
     try {
       const result = await uploadCustomModelDatasetFile(file);
       setTestFile(result.file_path);
@@ -523,7 +540,7 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : t.errFileUploadFailed);
-    }
+    } finally { setUploading(false); }
   }
 
   async function onUseTestExample() {
@@ -537,6 +554,7 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
   async function onPreviewDataset() {
     setError("");
     setPreviewLoading(true);
+    const revision = datasetRevision.current;
     try {
       const data = await previewDataset({
         dataset_selection: datasetSelection,
@@ -544,12 +562,13 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
         dataset_custom: effectiveDatasetCustom,
         test_file: effectiveTestFile
       });
+      if (revision !== datasetRevision.current) return;
       setDatasetPreview(data);
       if (Array.isArray(data.column_options)) {
         setColumnOptions(data.column_options.filter(Boolean));
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : t.errDatasetPreviewFailed);
+      if (revision === datasetRevision.current) setError(err instanceof Error ? err.message : t.errDatasetPreviewFailed);
     } finally {
       setPreviewLoading(false);
     }
@@ -569,11 +588,8 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
   }
 
   async function onStart() {
-    if (run.busy) return;
-    if (evaluationRuleError) {
-      setError(evaluationRuleError);
-      return;
-    }
+    if (readonly || run.busy || !formReady) return;
+    setError("");
     setStatusText(t.statusStarting);
     setProgress(0);
     setLogs([]);
@@ -649,7 +665,7 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
 
       <section className="custom-model-grid">
         <aside className="chat-panel left custom-model-controls">
-          <fieldset className="readonly-fieldset" disabled={readonly || running}>
+          <fieldset className="readonly-fieldset" disabled={readonly || running || uploading}>
           <div className="lab-setup-stack">
             <section className="custom-section-card lab-model-card">
               <div className="lab-model-fields">
@@ -673,7 +689,7 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
                 setDatasetSelection(value === "preset" ? "Pre-defined" : "Custom");
                 if (value !== "preset") setCustomDataSourceMode(value);
               }}
-              action={<button type="button" className="custom-btn-secondary" onClick={() => void onPreviewDataset()} disabled={previewLoading}>
+              action={<button type="button" className="custom-btn-secondary" onClick={() => void onPreviewDataset()} disabled={previewLoading || !dataReady || uploading}>
                 {previewLoading ? t.loading : t.previewDatasetBtn}
               </button>}
             >
@@ -694,8 +710,8 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
                         </label>
               ) : (
                 <ModelLabFileInput label={t.testLabel} value={testFile} workspaceEnabled={workspaceEnabled}
-                disabled={readonly || running} onUpload={(file) => void onUploadTestFile(file)}
-                onPick={setTestFile} onExample={() => void onUseTestExample()} onClear={() => setTestFile("")} />
+                disabled={readonly || running || uploading} onUpload={(file) => void onUploadTestFile(file)}
+                onPick={selectTestFile} onExample={() => void onUseTestExample()} onClear={() => selectTestFile("")} />
               )}
             </ModelLabDataSource>
           </div>
@@ -704,7 +720,7 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
 
         <section className="custom-bottom-split">
           <aside className="chat-panel left custom-bottom-left custom-model-controls">
-            <fieldset className="readonly-fieldset" disabled={readonly || running}>
+            <fieldset className="readonly-fieldset" disabled={readonly || running || uploading}>
             <section className="custom-section-card custom-section-wide custom-dataset-preview-card">
               <div className="custom-dataset-preview-header">
                 <h3 className="custom-panel-title custom-dataset-preview-title">{t.datasetPreview}</h3>
@@ -887,8 +903,8 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
 
             <div className="custom-actions-inline-status">
               <div className="custom-row custom-actions">
-                <button type="button" className="custom-btn-secondary" disabled={readonly || running || !meta} onClick={() => void onPreviewCommand()}>{t.previewCommand}</button>
-                <button type="button" className="custom-btn-primary" disabled={readonly || running || !meta || !modelPath} onClick={() => void onStart()}>{t.startEvaluation}</button>
+                <button type="button" className="custom-btn-secondary" disabled={readonly || running || !formReady} onClick={() => void onPreviewCommand()}>{t.previewCommand}</button>
+                <button type="button" className="custom-btn-primary" disabled={readonly || running || !formReady} onClick={() => void onStart()}>{t.startEvaluation}</button>
                 <button type="button" className="custom-btn-danger" disabled={!canCancel} onClick={() => void onAbort()}>{t.abort}</button>
               </div>
             </div>

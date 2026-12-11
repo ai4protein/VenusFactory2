@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { setImmediate } from "node:timers/promises";
 import test from "node:test";
-import { createCustomJobRun, CustomJobUpdatesInterrupted } from "../src/lib/customModelApi.ts";
+import { createCustomJobRun, CustomJobUpdatesInterrupted, uploadCustomModelDatasetFile, uploadCustomModelPredictBatchFile } from "../src/lib/customModelApi.ts";
 
 function mockJobs(t) {
   t.mock.method(globalThis, "fetch", async (url, options) => {
@@ -127,3 +127,26 @@ test("failed cancellation remains retryable and detached input preparation never
   await assert.rejects(result, CustomJobUpdatesInterrupted);
   assert.equal(page.phase, "idle");
 });
+
+for (const [path, upload] of [
+  ["/api/custom-model/upload", uploadCustomModelDatasetFile],
+  ["/api/custom-model/predict/upload", uploadCustomModelPredictBatchFile],
+]) {
+  test(`a rejected ${path} shows the API detail and a new file can be uploaded`, async t => {
+    const filenames = [];
+    t.mock.method(globalThis, "fetch", async (url, options) => {
+      if (url === "/api/runtime-config") return Response.json({ mode: "local" });
+      if (url === "/api/custom-model/session") return Response.json({ ready: true });
+      assert.equal(url, path);
+      assert.equal(options.method, "POST");
+      filenames.push(options.body.get("file").name);
+      return filenames.length === 1
+        ? Response.json({ detail: "File is missing a sequence column." }, { status: 422 })
+        : Response.json({ file_path: "uploads/good.csv", columns: ["aa_seq", "label"] });
+    });
+    await assert.rejects(upload(new File(["label"], "bad.csv")), { message: "File is missing a sequence column." });
+    const accepted = await upload(new File(["aa_seq,label"], "good.csv"));
+    assert.equal(accepted.file_path, "uploads/good.csv");
+    assert.deepEqual(filenames, ["bad.csv", "good.csv"]);
+  });
+}

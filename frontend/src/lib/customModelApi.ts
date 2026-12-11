@@ -1,3 +1,4 @@
+import { readResponseError } from "./responseError";
 import { notifyJobs } from './jobUpdates';
 import { validateUploads } from "./uploadLimits";
 import { ensureJobSession } from './jobSession';
@@ -72,12 +73,7 @@ export type StreamEventPayload =
 async function requestJSON<T>(url: string, init?: RequestInit): Promise<T> {
   await ensureJobSession('custom');
   const res = await fetch(url, init);
-  if (!res.ok) {
-    const text = await res.text();
-    let message = text;
-    try { const body = JSON.parse(text); message = computeQuotaError(body) || (typeof body.detail === "string" ? body.detail : body.detail?.message || body.message || text); } catch { /* Plain text response. */ }
-    throw new Error(message || `Request failed (${res.status})`);
-  }
+  if (!res.ok) throw new Error(await readResponseError(res, computeQuotaError));
   if (init?.method === 'POST' && /\/(predict|evaluation)\/start$/.test(url)) window.dispatchEvent(new Event(COMPUTE_QUOTA_CHANGED));
   return (await res.json()) as T;
 }
@@ -119,36 +115,19 @@ export async function previewDataset(payload: {
   });
 }
 
-export async function uploadCustomModelDatasetFile(file: File) {
+async function uploadFile(url: string, file: File) {
   await validateUploads([file]);
-  const form = new FormData();
-  form.append("file", file);
-  await ensureJobSession('custom');
-  const res = await fetch("/api/custom-model/upload", {
-    method: "POST",
-    body: form
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(text || `Upload failed (${res.status})`);
-  }
-  return (await res.json()) as UploadedDatasetFile;
+  const body = new FormData();
+  body.append("file", file);
+  return requestJSON<UploadedDatasetFile>(url, { method: "POST", body });
 }
 
-export async function uploadCustomModelPredictBatchFile(file: File) {
-  await validateUploads([file]);
-  const form = new FormData();
-  form.append("file", file);
-  await ensureJobSession('custom');
-  const res = await fetch("/api/custom-model/predict/upload", {
-    method: "POST",
-    body: form
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(text || `Upload failed (${res.status})`);
-  }
-  return (await res.json()) as UploadedDatasetFile;
+export function uploadCustomModelDatasetFile(file: File) {
+  return uploadFile("/api/custom-model/upload", file);
+}
+
+export function uploadCustomModelPredictBatchFile(file: File) {
+  return uploadFile("/api/custom-model/predict/upload", file);
 }
 
 export async function uploadCustomModelPredictBatchText(text: string, filename = "batch_input.fasta") {

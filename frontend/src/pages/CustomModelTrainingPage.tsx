@@ -495,6 +495,8 @@ type CustomModelTrainingPageProps = {
   workspaceEnabled?: boolean;
 };
 
+type DatasetSplit = "train" | "valid" | "test";
+
 export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = false }: CustomModelTrainingPageProps) {
   const { lang } = useLang();
   const t = useLang().t(STRINGS);
@@ -505,6 +507,7 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
   const [queueStatus, setQueueStatus] = useState<QueueStatus>();
   const [jobNumber, setJobNumber] = useState("");
   const datasetRevision = useRef(0);
+  const [rejectedFiles, setRejectedFiles] = useState<Partial<Record<DatasetSplit, string>>>({});
   const [uploadingFiles, setUploadingFiles] = useState(0);
   const [trainingMode, setTrainingMode] = useState<"From Scratch" | "Continue Training">("From Scratch");
   const [datasetSelection, setDatasetSelection] = useState<"Custom" | "Pre-defined">("Custom");
@@ -749,7 +752,9 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
     setDatasetPreview(null); setCommandPreview("");
   }, [datasetSelection, datasetConfig, customDataSourceMode, datasetCustom, trainFile, validFile, testFile, sequenceColumn, labelColumn, problemType]);
   useEffect(() => { setColumnOptions([]); }, [datasetSelection, datasetConfig, customDataSourceMode, datasetCustom]);
-  const dataReady = datasetSelection === "Pre-defined" ? Boolean(datasetConfig) : customDataSourceMode === "upload" ? Boolean(trainFile) : Boolean(datasetCustom.trim());
+  const dataReady = datasetSelection === "Pre-defined" ? Boolean(datasetConfig)
+    : customDataSourceMode === "upload" ? Boolean(trainFile) && !Object.keys(rejectedFiles).length
+    : Boolean(datasetCustom.trim());
   function chooseProblemType(value: string) {
     setProblemType(value);
     const regression = value.includes("regression");
@@ -812,15 +817,26 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
     setStructureSeq((prev) => (prev.includes(option) ? prev.filter((x) => x !== option) : [...prev, option]));
   }
 
-  async function onUploadDatasetFile(file: File | null, kind: "train" | "valid" | "test") {
+  function selectSplit(kind: DatasetSplit, path: string) {
+    const setFile = { train: setTrainFile, valid: setValidFile, test: setTestFile }[kind];
+    setFile(path);
+    if (kind === "train") setColumnOptions([]);
+    setRejectedFiles(previous => {
+      if (!(kind in previous)) return previous;
+      const next = { ...previous };
+      delete next[kind];
+      return next;
+    });
+    setError("");
+  }
+
+  async function onUploadDatasetFile(file: File | null, kind: DatasetSplit) {
     if (!file) return;
     setUploadingFiles(n => n + 1);
-    setError("");
+    selectSplit(kind, "");
     try {
       const result = await uploadCustomModelDatasetFile(file);
-      if (kind === "train") setTrainFile(result.file_path);
-      if (kind === "valid") setValidFile(result.file_path);
-      if (kind === "test") setTestFile(result.file_path);
+      selectSplit(kind, result.file_path);
       if (kind === "train" && Array.isArray(result.columns)) {
         setColumnOptions(() => {
           const merged = new Set<string>(result.columns);
@@ -830,6 +846,7 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
         if (result.columns.includes("label")) setLabelColumn("label");
       }
     } catch (err) {
+      setRejectedFiles(previous => ({ ...previous, [kind]: file.name }));
       setError(err instanceof Error ? err.message : t.errFileUploadFailed);
     } finally { setUploadingFiles(n => n - 1); }
   }
@@ -1258,7 +1275,7 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
                 setDatasetSelection(value === "preset" ? "Pre-defined" : "Custom");
                 if (value !== "preset") setCustomDataSourceMode(value);
               }}
-              action={<button type="button" className="custom-btn-secondary" onClick={() => void onPreviewDataset()} disabled={previewLoading}>
+              action={<button type="button" className="custom-btn-secondary" onClick={() => void onPreviewDataset()} disabled={previewLoading || !dataReady}>
                 {previewLoading ? t.loading : t.previewDatasetBtn}
               </button>}
             >
@@ -1281,25 +1298,25 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
                         </label>
               ) : (
                 <>
-              <ModelLabFileInput label={t.trainLabel} value={trainFile} workspaceEnabled={workspaceEnabled}
+              <ModelLabFileInput label={t.trainLabel} value={trainFile} rejectedName={rejectedFiles.train} workspaceEnabled={workspaceEnabled}
                 disabled={readonly || running || uploadingFiles > 0}
                 onUpload={(file) => void onUploadDatasetFile(file, "train")}
-                onPick={setTrainFile} onExample={() => void onUseDatasetExample("train")}
-                onClear={() => setTrainFile("")} />
+                onPick={path => selectSplit("train", path)} onExample={() => void onUseDatasetExample("train")}
+                onClear={() => selectSplit("train", "")} />
               <p className="lab-data-hint">{lang === "zh" ? "表格需包含蛋白序列和测量值。单表按相同序列分组，约 80/10/10 划分训练、验证和测试集。" : "Include protein sequences and measurements. A single table is split approximately 80/10/10 for training, validation and testing, keeping identical sequences together."}</p>
               <details className="lab-optional-splits">
                 <summary>{lang === "zh" ? "单独提供验证集与测试集（可选）" : "Separate validation and test data (optional)"}</summary>
                 <div className="lab-split-files">
-                  <ModelLabFileInput label={t.validLabel} value={validFile} workspaceEnabled={workspaceEnabled}
+                  <ModelLabFileInput label={t.validLabel} value={validFile} rejectedName={rejectedFiles.valid} workspaceEnabled={workspaceEnabled}
                 disabled={readonly || running || uploadingFiles > 0}
                 onUpload={(file) => void onUploadDatasetFile(file, "valid")}
-                onPick={setValidFile} onExample={() => void onUseDatasetExample("valid")}
-                onClear={() => setValidFile("")} />
-                  <ModelLabFileInput label={t.testLabel} value={testFile} workspaceEnabled={workspaceEnabled}
+                onPick={path => selectSplit("valid", path)} onExample={() => void onUseDatasetExample("valid")}
+                onClear={() => selectSplit("valid", "")} />
+                  <ModelLabFileInput label={t.testLabel} value={testFile} rejectedName={rejectedFiles.test} workspaceEnabled={workspaceEnabled}
                 disabled={readonly || running || uploadingFiles > 0}
                 onUpload={(file) => void onUploadDatasetFile(file, "test")}
-                onPick={setTestFile} onExample={() => void onUseDatasetExample("test")}
-                onClear={() => setTestFile("")} />
+                onPick={path => selectSplit("test", path)} onExample={() => void onUseDatasetExample("test")}
+                onClear={() => selectSplit("test", "")} />
                 </div>
               </details>
             </>

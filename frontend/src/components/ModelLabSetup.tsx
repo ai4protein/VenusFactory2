@@ -36,13 +36,14 @@ export function ModelLabDataSource({ value, onChange, action, children }: {
 }
 
 export function ModelLabFileInput({ label, value, accept = ".csv,.tsv,.xlsx,.xls", disabled = false,
-  workspaceEnabled, sequences = false, onUpload, onPick, onExample, onClear }: {
+  workspaceEnabled, sequences = false, rejectedName, onUpload, onPick, onExample, onClear }: {
   label: string;
   value: string;
   accept?: string;
   disabled?: boolean;
   workspaceEnabled: boolean;
   sequences?: boolean;
+  rejectedName?: string;
   onUpload: (file: File | null) => void;
   onPick: (path: string) => void;
   onExample: () => void;
@@ -55,7 +56,7 @@ export function ModelLabFileInput({ label, value, accept = ".csv,.tsv,.xlsx,.xls
       <div className="lab-file-info">
         <span className="lab-file-label">{label}</span>
         <span className="lab-file-name" title={filename}>
-          {filename || (sequences ? "CSV · Excel · FASTA" : "CSV · TSV · Excel")}
+          {rejectedName ? (lang === "zh" ? `上传失败 · ${rejectedName}` : `Upload failed · ${rejectedName}`) : filename || (sequences ? "CSV · Excel · FASTA" : "CSV · TSV · Excel")}
         </span>
       </div>
       <div className="lab-file-actions">
@@ -71,7 +72,7 @@ export function ModelLabFileInput({ label, value, accept = ".csv,.tsv,.xlsx,.xls
         <button type="button" className="custom-btn-secondary" disabled={disabled} onClick={onExample}>
           {lang === "zh" ? "使用示例" : "Use example"}
         </button>
-        {value && <button type="button" className="lab-file-clear" disabled={disabled} onClick={onClear}
+        {(value || rejectedName) && <button type="button" className="lab-file-clear" disabled={disabled} onClick={onClear}
           aria-label={`${lang === "zh" ? "移除" : "Remove"} ${label}`}>×</button>}
       </div>
     </div>

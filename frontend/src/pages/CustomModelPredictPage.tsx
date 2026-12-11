@@ -515,6 +515,8 @@ export function CustomModelPredictPage({ readonly = false, workspaceEnabled = fa
     if (readonly) return;
     if (!file) return;
     setUploading(true);
+    clearBatchInputFile();
+    setCommandPreview("");
     setError("");
     try {
       const result = await uploadCustomModelPredictBatchFile(file);
