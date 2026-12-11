@@ -1,3 +1,4 @@
+import { readResponseError } from "./responseError";
 import type { SessionMeta } from "./chatSessions";
 import { shareRead, invalidateRead } from "./readRequests";
 import { validateUploads } from "./uploadLimits";
@@ -326,26 +327,6 @@ export function getChatSessionAuthHeaders(sessionId: string): Record<string, str
   return { ...quotaHeaders(), ...(token ? { "x-session-access-token": token } : {}) };
 }
 
-function parseErrorStatus(status: number, detail: string): string {
-  if (status === 401 || status === 403) {
-    return detail || "Session authentication failed.";
-  }
-  return detail || `Request failed (${status})`;
-}
-
-async function extractErrorDetail(res: Response): Promise<string> {
-  try {
-    const payload = (await res.json()) as { detail?: string | { message?: string } };
-    quotaError(payload);
-    const detail = payload?.detail;
-    if (typeof detail === "string") return detail;
-    if (detail && typeof detail === "object" && typeof detail.message === "string") return detail.message;
-  } catch {
-    // ignore parse error
-  }
-  return "";
-}
-
 function sessionListReadKey() {
   return "sessions:" + JSON.stringify(quotaHeaders());
 }
@@ -358,8 +339,7 @@ export async function createChatSession(chatMode: "science_agent" | "science_exp
     body: JSON.stringify({ chat_mode: chatMode }),
   });
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   const data = (await res.json()) as {
     session_id: string;
@@ -379,8 +359,7 @@ export async function listChatSessions() {
   return shareRead(sessionListReadKey(), async () => {
   const res = await fetch(`${API_ROOT}/api/chat/sessions`, { cache: "no-store" });
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ sessions: SessionMeta[] }>;
   });
@@ -395,8 +374,7 @@ export async function getChatSession(sessionId: string) {
     headers: getChatSessionAuthHeaders(sessionId)
   });
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<ChatSnapshot>;
   });
@@ -409,8 +387,7 @@ export async function deleteChatSession(sessionId: string) {
     headers: getChatSessionAuthHeaders(sessionId)
   });
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   const result = await res.json() as { success: boolean; session_id: string };
   invalidateRead(historyKey);
@@ -433,8 +410,7 @@ export async function uploadFiles(sessionId: string, files: File[]) {
     }
   );
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ files: Array<{ name: string; path: string; size: number }> }>;
 }
@@ -445,8 +421,7 @@ export async function cancelChatSession(sessionId: string) {
     headers: getChatSessionAuthHeaders(sessionId)
   });
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ success: boolean; status: string }>;
 }
@@ -456,8 +431,7 @@ export async function deleteCustomModelCache(customModelId: string) {
     method: "DELETE",
   });
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ success: boolean; custom_model_id: string; cleared_sessions: string[] }>;
 }
@@ -489,8 +463,7 @@ export async function agentCompact(sessionId: string, instruction = "") {
     }
   );
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ success: boolean; snapshot: ChatSnapshot }>;
 }
@@ -508,8 +481,7 @@ export async function agentSetPlanMode(sessionId: string, planMode: boolean) {
     }
   );
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ success: boolean; kimi_plan_mode: boolean; snapshot: ChatSnapshot }>;
 }
@@ -523,8 +495,7 @@ export async function agentResetContext(sessionId: string) {
     }
   );
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ success: boolean; snapshot: ChatSnapshot }>;
 }
@@ -542,8 +513,7 @@ export async function agentForkSession(sessionId: string, title = "") {
     }
   );
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ success: boolean; kimi_session_id: string; snapshot: ChatSnapshot }>;
 }
@@ -554,8 +524,7 @@ export async function agentStatus(sessionId: string) {
     { headers: getChatSessionAuthHeaders(sessionId) }
   );
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{
     success: boolean;
@@ -582,8 +551,7 @@ export async function downloadExperimentReport(sessionId: string) {
     headers: getChatSessionAuthHeaders(sessionId),
   });
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   const disposition = res.headers.get("Content-Disposition") || "";
   const filenameMatch = disposition.match(/filename="?([^"]+)"?/);
@@ -605,8 +573,7 @@ export async function exportChatSessionBundle(sessionId: string) {
     headers: getChatSessionAuthHeaders(sessionId),
   });
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   const disposition = res.headers.get("Content-Disposition") || "";
   const filenameMatch = disposition.match(/filename="?([^"]+)"?/);
@@ -642,8 +609,7 @@ export async function iterationDecide(
     }
   );
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ success: boolean; status: string; plan?: PlanStep[] }>;
 }
@@ -666,8 +632,7 @@ export async function submitFeedback(
     }
   );
   if (!res.ok) {
-    const detail = await extractErrorDetail(res);
-    throw new Error(parseErrorStatus(res.status, detail));
+    throw new Error(await readResponseError(res, quotaError));
   }
   return res.json() as Promise<{ success: boolean; session_id: string; message_index: number }>;
 }

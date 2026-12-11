@@ -1,3 +1,4 @@
+import { readResponseError } from "./responseError";
 import { validateUploads } from "./uploadLimits";
 import { streamSSEFromPost } from "./sse";
 
@@ -57,20 +58,10 @@ const DEFAULT_META: QuickToolsMeta = {
   online_limit_enabled: false
 };
 
-async function parseError(res: Response): Promise<string> {
-  const fallback = `Request failed (${res.status})`;
-  try {
-    const data = (await res.json()) as { detail?: string };
-    return data.detail || fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 async function requestJSON<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init);
   if (!res.ok) {
-    throw new Error(await parseError(res));
+    throw new Error(await readResponseError(res));
   }
   return (await res.json()) as T;
 }

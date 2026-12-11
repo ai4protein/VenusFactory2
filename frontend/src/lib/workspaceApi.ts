@@ -1,3 +1,4 @@
+import { readResponseError } from "./responseError";
 import { validateUploads } from "./uploadLimits";
 export type WorkspaceFile = {
   id: string;
@@ -54,16 +55,6 @@ function withQuery(path: string, params: Record<string, string | number | boolea
   return query ? `${path}?${query}` : path;
 }
 
-async function parseError(res: Response): Promise<string> {
-  const fallback = `Request failed (${res.status})`;
-  try {
-    const data = (await res.json()) as { detail?: string };
-    return data.detail || fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 export async function listWorkspaceFiles(params: ListParams = {}): Promise<ListWorkspaceFilesResponse> {
   const url = withQuery("/api/workspace/files", {
     q: params.q,
@@ -78,7 +69,7 @@ export async function listWorkspaceFiles(params: ListParams = {}): Promise<ListW
   });
   const res = await fetch(url);
   if (!res.ok) {
-    throw new Error(await parseError(res));
+    throw new Error(await readResponseError(res));
   }
   return (await res.json()) as ListWorkspaceFilesResponse;
 }
@@ -92,7 +83,7 @@ export async function uploadWorkspaceFile(file: File): Promise<WorkspaceFile> {
     body: form
   });
   if (!res.ok) {
-    throw new Error(await parseError(res));
+    throw new Error(await readResponseError(res));
   }
   const data = (await res.json()) as { file: WorkspaceFile };
   return data.file;
@@ -102,7 +93,7 @@ export async function registerWorkspacePath(storagePath: string): Promise<Worksp
   const url = withQuery("/api/workspace/register", { storage_path: storagePath });
   const res = await fetch(url, { method: "POST" });
   if (!res.ok) {
-    throw new Error(await parseError(res));
+    throw new Error(await readResponseError(res));
   }
   const data = (await res.json()) as { file: WorkspaceFile };
   return data.file;
@@ -119,7 +110,7 @@ export async function readWorkspaceTextFile(
   });
   const res = await fetch(url, { method: "POST" });
   if (!res.ok) {
-    throw new Error(await parseError(res));
+    throw new Error(await readResponseError(res));
   }
   return (await res.json()) as WorkspaceTextFileResponse;
 }
@@ -134,7 +125,7 @@ export async function replaceWorkspaceFile(storagePath: string, file: File): Pro
     body: form
   });
   if (!res.ok) {
-    throw new Error(await parseError(res));
+    throw new Error(await readResponseError(res));
   }
   const data = (await res.json()) as { file: WorkspaceFile };
   return data.file;
@@ -144,7 +135,7 @@ export async function deleteWorkspaceFile(storagePath: string): Promise<{ ok: bo
   const url = withQuery("/api/workspace/file", { storage_path: storagePath });
   const res = await fetch(url, { method: "DELETE" });
   if (!res.ok) {
-    throw new Error(await parseError(res));
+    throw new Error(await readResponseError(res));
   }
   return (await res.json()) as { ok: boolean; deleted_path: string };
 }
@@ -154,7 +145,7 @@ export function workspaceContentUrl(path: string) {
 }
 export async function downloadWorkspaceArchive(paths: string[]) {
   const res = await fetch('/api/workspace/archive', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paths})});
-  if (!res.ok) throw new Error(await parseError(res));
+  if (!res.ok) throw new Error(await readResponseError(res));
   const url=URL.createObjectURL(await res.blob());
   const a=document.createElement('a'); a.href=url; a.download='workspace-files.zip'; a.click();
   window.setTimeout(()=>URL.revokeObjectURL(url), 10000);

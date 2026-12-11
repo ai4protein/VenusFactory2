@@ -14,7 +14,7 @@ function mockJobs(t) {
     const { args } = JSON.parse(options.body);
     return new Response(new ReadableStream({
       start(controller) { streams.set(args.name, controller); }
-    }));
+    }), { headers: { "Content-Type": "text/event-stream" } });
   });
   const streams = new Map();
   const cancels = [];

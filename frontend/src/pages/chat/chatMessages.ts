@@ -1,3 +1,4 @@
+import { isSubmissionHint } from "../../lib/responseError";
 export const chatMessages = {
   en: {
     docTitle: "Self-Evolving Agents — Science Chat — VenusFactory2",
@@ -11,6 +12,7 @@ export const chatMessages = {
     errHintRate: "Too many requests. Please try again shortly.",
     errHintServer: "Service unavailable. Please try again shortly.",
     errHintModel: "Model unavailable. Choose another model.",
+    errHintFile: "File not found. Choose the file again.",
     errHintSession: "Conversation not found. Start a new conversation.",
     errHintGeneric: "Could not complete this action. Please retry.",
     // Error fallbacks
@@ -95,6 +97,7 @@ export const chatMessages = {
     errHintRate: "请求过于频繁，请稍后重试。",
     errHintServer: "服务暂不可用，请稍后重试。",
     errHintModel: "模型暂不可用，请选择其他模型。",
+    errHintFile: "找不到文件，请重新选择。",
     errHintSession: "未找到会话，请新建会话。",
     errHintGeneric: "操作未完成，请重试。",
     // Error fallbacks
@@ -180,11 +183,13 @@ type ErrorHintStrings = {
   errHintRate: string;
   errHintServer: string;
   errHintModel: string;
+  errHintFile: string;
   errHintSession: string;
   errHintGeneric: string;
 };
 
 export function friendlyErrorHint(msg: string, t: ErrorHintStrings): string {
+  if (isSubmissionHint(msg)) return msg;
   const m = msg.toLowerCase();
   if (m.includes("quota") || m.includes("limit reached"))
     return t.errHintQuota;
@@ -202,7 +207,8 @@ export function friendlyErrorHint(msg: string, t: ErrorHintStrings): string {
     return t.errHintServer;
   if (m.includes("model") || m.includes("llm") || m.includes("api key"))
     return t.errHintModel;
-  if (m.includes("session") || m.includes("not found"))
+  if (/\b(file|attachment|upload)\b/.test(m) && m.includes("not found")) return t.errHintFile;
+  if (m.includes("session") || m.includes("conversation not found"))
     return t.errHintSession;
   return t.errHintGeneric;
 }

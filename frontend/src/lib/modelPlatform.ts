@@ -1,3 +1,4 @@
+import { readResponseError } from "./responseError";
 import { validateUploads } from "./uploadLimits";
 import type { ParameterSchema } from "./modelParameters";
 export type ModelCard = { author_email?: string; model_type?: string; runtime_id?: string; backbone?: {name:string;repository?:string}; training_dataset?: string; training_method?: string; provenance?: string; version?: string; artifact?: {sha256:string;bytes:number}; runtime_mode?: string; accepted_input_kinds?: string[]; input_format?: string; parameter_schema?: ParameterSchema; input_accept?: string; extra_inputs?: {key:string;label:string;accept:string;required:boolean}[]; available?: boolean; disabled_reason?: string; id: string; name: string; description: string; category: string; source: string; adapter: string; visibility: string; predictable: boolean; input_kind: string; node_kind?: 'model' | 'tool'; output_kind?: string; standalone?: boolean; owned?: boolean; route?: string; target?: string; features?: string[]; sequence_column?: string; method?: string; problem?: string; metrics?: Record<string, number>; split?: Record<string, unknown>; scope?: Record<string, unknown>; contract?: Record<string, unknown> };
@@ -15,13 +16,8 @@ import { notifyJobs } from './jobUpdates';
 export async function platform<T>(path: string, options?: RequestInit): Promise<T> {
   const request = async (): Promise<T> => {
   const res = await fetch('/api/model-platform' + path, { credentials: 'same-origin', ...options, headers: { ...(options?.method === 'POST' ? { 'Idempotency-Key': crypto.randomUUID() } : {}), ...(options?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...options?.headers } });
-  if (res.status === 403 && res.headers.get('X-Venus-Error') === 'workspace-origin') {
-    throw new Error(window.location.pathname.startsWith('/zh/')
-      ? '无法验证此页面的来源。请直接打开本站的模型广场后重试。'
-      : 'Could not verify this page’s origin. Open Model Plaza directly and try again.');
-  }
+  if (!res.ok) throw new Error(await readResponseError(res, computeQuotaError));
   const data = await res.json();
-  if (!res.ok) throw new Error(computeQuotaError(data) || (typeof data.detail === 'string' ? data.detail : data.detail?.message || 'Please check your input and try again.'));
   if (options?.method === 'POST' && (path === '/predict' || path === '/tools/run' || path.endsWith('/retry'))) window.dispatchEvent(new Event(COMPUTE_QUOTA_CHANGED));
   if (options?.method === 'POST' && (path === '/predict' || path === '/train' || path === '/tools/run' || /\/jobs\/[^/]+\/(cancel|retry)$/.test(path))) notifyJobs('platform', data);
   return data as T;

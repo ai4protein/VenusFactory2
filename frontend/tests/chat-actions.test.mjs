@@ -28,7 +28,7 @@ test('a streamed response keeps session authentication and clears its own busy s
   const requests = [];
   globalThis.fetch = async (url, init) => {
     requests.push({ url, init });
-    return new Response('event: state\ndata: {}\n\nevent: done\ndata: {}\n\n');
+    return new Response('event: state\ndata: {}\n\nevent: done\ndata: {}\n\n', {headers:{'Content-Type':'text/event-stream'}});
   };
   try {
     const f = streamFixture((signal, onEvent) => streamSSEFromPost('/session/one/response', { answer: 'continue' }, onEvent, signal, { 'X-Session-Token': 'test-owner' }));
@@ -44,7 +44,7 @@ test('a streamed response keeps session authentication and clears its own busy s
 
 test('an error SSE frame followed by done does not accept an interaction', async () => {
   const fetchBefore = globalThis.fetch;
-  globalThis.fetch = async () => new Response('event: error\ndata: {"message":"answer expired"}\n\nevent: done\ndata: {}\n\n');
+  globalThis.fetch = async () => new Response('event: error\ndata: {"message":"answer expired"}\n\nevent: done\ndata: {}\n\n', {headers:{'Content-Type':'text/event-stream'}});
   try {
     const f = streamFixture((signal, onEvent) => streamSSEFromPost('/response', {}, onEvent, signal));
     assert.equal(await runChatStreamAction(f.action), false);

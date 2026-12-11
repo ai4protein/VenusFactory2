@@ -14,7 +14,7 @@ test('stream reconnects with cursor and does not replay a delivered delta', asyn
     requests.push({url,init});
     const text=requests.length===1 ? 'id: run:1\nevent: token\ndata: one\n\n' :
       'id: run:1\nevent: token\ndata: one\n\nid: run:2\nevent: token\ndata: two\n\nevent: done\ndata: {}\n\n';
-    return new Response(text,{headers:{'X-Run-ID':'run','X-Event-Stream':'/api/chat/sessions/s/runs/run/events'}});
+    return new Response(text,{headers:{'Content-Type':'text/event-stream; charset=utf-8','X-Run-ID':'run','X-Event-Stream':'/api/chat/sessions/s/runs/run/events'}});
   };
   try {
     await streamSSEFromPost('/api/chat/sessions/s/messages/stream',{execution:{harness:'test'}},event=>events.push(event));
@@ -30,7 +30,7 @@ test('lost submission response retries with the same idempotency identity', asyn
   globalThis.fetch=async (_url,init) => {
     keys.push(init.headers['Idempotency-Key']);
     if(keys.length===1)throw new TypeError('Connection interrupted');
-    return new Response('event: done\ndata: {}\n\n',{headers:{'X-Run-ID':'run'}});
+    return new Response('event: done\ndata: {}\n\n',{headers:{'Content-Type':'text/event-stream; charset=utf-8','X-Run-ID':'run'}});
   };
   try {
     await streamSSEFromPost('/api/chat/sessions/s/messages/stream',{execution:{harness:'test'}},()=>{});

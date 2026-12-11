@@ -1,3 +1,4 @@
+import { readResponseError, submissionHint } from "./responseError";
 import { quotaError } from "./onlineQuota";
 export type SseEvent = { event: string; data: string; id?: string };
 type EventHandler = (event: SseEvent) => void;
@@ -6,41 +7,6 @@ function redactAbsolutePath(detail: unknown): string {
   const text = typeof detail === "string" ? detail : String(detail || "");
   if (!text) return "";
   return text.replace(/\/(?:home|Users|tmp|var|opt|mnt|data)(?:\/[^\s'"]+)+/g, "<redacted-path>");
-}
-
-function normalizeErrorText(raw: unknown): string {
-  if (typeof raw === "string") {
-    const trimmed = raw.trim();
-    if (!trimmed) return "";
-    try {
-      const parsed = JSON.parse(trimmed) as { detail?: string; error?: string; message?: string };
-      return (
-        String(parsed?.detail || "").trim() ||
-        String(parsed?.error || "").trim() ||
-        String(parsed?.message || "").trim() ||
-        trimmed
-      );
-    } catch {
-      return trimmed;
-    }
-  }
-  return String(raw || "").trim();
-}
-
-function toFriendlySseError(status: number, detail: string): string {
-  const safeDetail = redactAbsolutePath(detail);
-  const text = normalizeErrorText(safeDetail).toLowerCase();
-  if (status === 429) {
-    return safeDetail || "Daily chat quota reached in online mode. Please try again tomorrow.";
-  }
-  if (status === 404 || text.includes("not found")) {
-    return "This feature is not available in online mode.";
-  }
-  if (status >= 500) {
-    return "Server is temporarily unavailable. Please try again in a moment.";
-  }
-  if (safeDetail) return safeDetail;
-  return `Request failed (${status}).`;
 }
 
 /** Parse one SSE frame without dropping whitespace or multiline data. */
@@ -63,16 +29,19 @@ export function parseSseFrame(frame: string): SseEvent | null {
 class ResponseError extends Error {}
 
 async function checkedResponse(response: Response) {
-  if (response.ok && response.body) return response;
-  let detail = "";
-  try {
-    const raw = await response.text();
-    try {
-      const parsed = JSON.parse(raw); quotaError(parsed);
-      detail = typeof parsed.detail === "string" ? parsed.detail : parsed.detail?.message || parsed.error || parsed.message || "";
-    } catch { detail = raw; }
-  } catch { /* Network errors are handled by the reconnect loop. */ }
-  throw new ResponseError(toFriendlySseError(response.status, detail));
+  const zh = globalThis.location?.pathname.startsWith("/zh/");
+  if (!response.ok) {
+    const message = await readResponseError(response, quotaError);
+    throw new ResponseError(response.status >= 500
+      ? (zh ? "服务暂时不可用，请稍后重试。" : "Server is temporarily unavailable. Please try again in a moment.")
+      : redactAbsolutePath(message));
+  }
+  const mediaType = response.headers.get("Content-Type")?.split(";", 1)[0].trim().toLowerCase();
+  if (!response.body || mediaType !== "text/event-stream") {
+    await response.body?.cancel().catch(() => {});
+    throw new ResponseError(submissionHint("stream"));
+  }
+  return response;
 }
 
 function reconnectDelay(ms: number, signal?: AbortSignal) {
@@ -106,7 +75,7 @@ async function streamSSE(url: string, body: unknown, onEvent: EventHandler, sign
         if (resume?.startsWith("/api/chat/sessions/")) { endpoint = resume; verb = "GET"; }
       }
       const reader = response.body!.getReader(), decoder = new TextDecoder();
-      let buffer = "";
+      let buffer = "", receivedFrame = false;
       try {
         while (true) {
           const { value, done } = await reader.read();
@@ -122,13 +91,17 @@ async function streamSSE(url: string, body: unknown, onEvent: EventHandler, sign
               if (cursor && identity === cursor.split(":")[0] && Number(ordinal) <= Number(cursor.split(":")[1])) continue;
               cursor = event.id;
             }
+            receivedFrame = true;
             onEvent(event); attempts = 0;
             if (event.event === "done") return;
           }
           if (done) break;
         }
       } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
-      if (!runId) return; // Legacy endpoints retain their original EOF contract.
+      if (!runId) {
+        if (!receivedFrame) throw new ResponseError(submissionHint("stream"));
+        return; // Legacy endpoints can finish at EOF after delivering events.
+      }
       throw new TypeError("Event stream disconnected");
     } catch (error) {
       if (signal?.aborted || error instanceof ResponseError || (!runId && !managedSubmission) || attempts >= 7) throw error;
