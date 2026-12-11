@@ -1,3 +1,4 @@
+import { browserUuid } from "./browserUuid";
 import { readResponseError, submissionHint } from "./responseError";
 import { quotaError } from "./onlineQuota";
 export type SseEvent = { event: string; data: string; id?: string };
@@ -54,7 +55,7 @@ function reconnectDelay(ms: number, signal?: AbortSignal) {
 
 async function streamSSE(url: string, body: unknown, onEvent: EventHandler, signal?: AbortSignal,
                          headers?: Record<string, string>, initialCursor = "", method: "GET" | "POST" = "POST") {
-  const requestKey = crypto.randomUUID();
+  const requestKey = browserUuid();
   let cursor = initialCursor, endpoint = url, runId = initialCursor.split(":")[0] || "", attempts = 0;
   let verb = method;
   const managedSubmission = Boolean(body && typeof body === "object" && "execution" in body && body.execution);

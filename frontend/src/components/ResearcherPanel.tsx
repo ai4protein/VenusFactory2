@@ -1,3 +1,4 @@
+import { browserUuid } from "../lib/browserUuid";
 import { readResponseError } from '../lib/responseError';
 import { CompletedExamples } from "./CompletedExamples";
 import { submissionHistoryRow, type HistoryActivityCallback } from "../lib/optimisticHistory";
@@ -104,10 +105,10 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
   const historyRevision = useRef(0);
   const jobRef = useRef(job); jobRef.current = job;
   const inputLock = useRef(false);
-  const submission = useRef({ payload: "", id: crypto.randomUUID() });
+  const submission = useRef({ payload: "", id: browserUuid() });
   function reportPayload(value: Record<string, unknown>) {
     const encoded = JSON.stringify(value);
-    if (submission.current.payload !== encoded) submission.current = { payload: encoded, id: crypto.randomUUID() };
+    if (submission.current.payload !== encoded) submission.current = { payload: encoded, id: browserUuid() };
     return JSON.stringify({ ...value, request_id: submission.current.id });
   }
   const running = pending(job);
@@ -195,7 +196,7 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
     finally { if (selection.current.current(id, revision)) setLoadingJob(false); }
   }
   function reset(updateUrl = true) {
-    submission.current = { payload: "", id: crypto.randomUUID() };
+    submission.current = { payload: "", id: browserUuid() };
     selection.current.select(''); setLoadingJob(false); sessionStorage.setItem('venus.researcher.job', ''); if (updateUrl) callbacks.current.onJobChange?.('');
     viewRevision.current++; lookupRevision.current++; setJob(undefined); setMaterials([]); setFocus(''); setProtein(undefined); setSequences({}); setStructurePdb(''); setChain(''); setQuery(''); setMatches([]); setSearched(false); setError(''); setPaste(''); setFileName(''); setView('report'); sessionStorage.setItem('venus.researcher.job', '');
   }
@@ -273,7 +274,7 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
   async function start() {
     if (lock.current || inputLock.current || busy || running || !model || (!protein && !sequences[chain]) || !scopes.length) return;
     lock.current = true; setBusy(true); setError('');
-    const activityKey = crypto.randomUUID(), activityDate = Date.now(); historyRevision.current++;
+    const activityKey = browserUuid(), activityDate = Date.now(); historyRevision.current++;
     const showActivity = (id = "") => callbacks.current.onHistoryActivity(activityKey, submissionHistoryRow("researcher", activityKey, protein?.name || fileName || chain, id, activityDate));
     showActivity();
     const revision = ++viewRevision.current;

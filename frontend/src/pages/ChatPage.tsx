@@ -1,3 +1,4 @@
+import { browserUuid } from "../lib/browserUuid";
 import { conversationHistory } from "./chat/conversationHistory";
 import { ConversationCheckpoints } from "./chat/ConversationCheckpoints";
 import { checkpointForSession, checkpointPlaceholder } from "./chat/conversationCheckpoint";
@@ -106,7 +107,7 @@ export function ChatPage({ runtimeMode }: ChatPageProps) {
   if (!sessionId && params.get("mode") === "scientist") {
     if (runtimeMode === "unknown") return <PageLoading/>;
     if (runtimeMode === "online") {
-      return <Navigate replace to={newChatLocation(lang, "science_agent", params.get("new") || crypto.randomUUID())} />;
+      return <Navigate replace to={newChatLocation(lang, "science_agent", params.get("new") || browserUuid())} />;
     }
   }
   return <ChatWorkspace workspaceEnabled={runtimeMode === "local"} />;
@@ -781,7 +782,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     };
     // Optimistic sidebar title from the first user turn.
     const optimisticTitle = abbreviateSessionTitle(composedText || pending.attachments.join(", ")) || t.newChat;
-    const activityKey = crypto.randomUUID(), activityDate = Date.now();
+    const activityKey = browserUuid(), activityDate = Date.now();
     const showActivity = (id: string) => onHistoryActivity(activityKey, submissionHistoryRow("science_agent", activityKey, optimisticTitle, id, activityDate));
     showActivity(sessionId);
     if (optimisticTitle && sessionId) {
@@ -1247,7 +1248,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
           </div>
           <div className="timeline-column">
             <div className="timeline-wrap" ref={timelineRef} onScroll={e => { scrollPositions.current[`${sessionId}:${chatMode}`] = e.currentTarget.scrollTop; }}>
-            {isNewChat && <NewChatStart scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || crypto.randomUUID()), { replace: true })}/>}
+            {isNewChat && <NewChatStart scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || browserUuid()), { replace: true })}/>}
             <ResearcherPanel onHistoryActivity={onHistoryActivity} ref={researcherPanelRef} freshDraftId={freshDraftId} onHistoryChange={setResearchReports} routeJobId={researcherMode ? routeSessionId : undefined} onJobChange={(id, replace = false) => { if (visibleModeRef.current === "researcher") syncSessionUrl(id, "researcher", replace); }} noticeTarget={noticeTarget} online={chatQuota?.mode === "online"} active={researcherMode} lang={lang} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} onRunning={setResearcherRunning}/>
             <ScienceGoalPanel onHistoryActivity={onHistoryActivity} noticeTarget={noticeTarget} readOnly={!workspaceEnabled} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} sessionId={chatMode === "science_expert" ? sessionId : scientistSessionId} draftRevision={scientistDraftRevision} science={!researcherMode && chatMode === "science_expert"} busy={running}
               ensureSession={ensureGoalSession} onRunning={setGoalRunning}

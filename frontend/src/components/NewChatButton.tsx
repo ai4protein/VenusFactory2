@@ -1,3 +1,4 @@
+import { browserUuid } from "../lib/browserUuid";
 import { useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { warmPage } from "../lib/pageLoaders";
@@ -7,7 +8,7 @@ export function NewChatButton({ lang, onNavigate }: { lang: string; onNavigate: 
   const navigate = useNavigate();
   const label = lang === "zh" ? "新对话" : "New Chat";
   const start = useCallback(() => {
-    navigate(newChatLocation(lang, "science_agent", crypto.randomUUID()));
+    navigate(newChatLocation(lang, "science_agent", browserUuid()));
     onNavigate();
   }, [lang, navigate, onNavigate]);
   useEffect(() => {

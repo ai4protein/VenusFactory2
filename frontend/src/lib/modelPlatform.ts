@@ -1,3 +1,4 @@
+import { browserUuid } from "./browserUuid";
 import { readResponseError } from "./responseError";
 import { validateUploads } from "./uploadLimits";
 import type { ParameterSchema } from "./modelParameters";
@@ -15,7 +16,7 @@ import { ensureJobSession } from './jobSession';
 import { notifyJobs } from './jobUpdates';
 export async function platform<T>(path: string, options?: RequestInit): Promise<T> {
   const request = async (): Promise<T> => {
-  const res = await fetch('/api/model-platform' + path, { credentials: 'same-origin', ...options, headers: { ...(options?.method === 'POST' ? { 'Idempotency-Key': crypto.randomUUID() } : {}), ...(options?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...options?.headers } });
+  const res = await fetch('/api/model-platform' + path, { credentials: 'same-origin', ...options, headers: { ...(options?.method === 'POST' ? { 'Idempotency-Key': browserUuid() } : {}), ...(options?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...options?.headers } });
   if (!res.ok) throw new Error(await readResponseError(res, computeQuotaError));
   const data = await res.json();
   if (options?.method === 'POST' && (path === '/predict' || path === '/tools/run' || path.endsWith('/retry'))) window.dispatchEvent(new Event(COMPUTE_QUOTA_CHANGED));

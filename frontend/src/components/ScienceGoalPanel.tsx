@@ -1,3 +1,4 @@
+import { browserUuid } from "../lib/browserUuid";
 import { publicationEmail } from '../lib/publicationEmail';
 import { submissionHistoryRow, type HistoryActivityCallback } from "../lib/optimisticHistory";
 import { ScientistWelcome } from "./ScientistWelcome";
@@ -127,7 +128,7 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
   async function start() {
     if (pending || startLock.current) return;
     startLock.current = true; setPending(true); setError("");
-    const activityKey = crypto.randomUUID(), activityDate = Date.now();
+    const activityKey = browserUuid(), activityDate = Date.now();
     const showActivity = (sid: string) => callbacks.current.onHistoryActivity(activityKey, submissionHistoryRow("science_expert", activityKey, objective, sid, activityDate));
     showActivity(sessionId);
     const spec = { objective: objective.trim(), budget, execution, attachments: attachments.map(f => f.id) };
@@ -136,7 +137,7 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
       const key = `vf2_goal_pending_${sid}`; const serialized = JSON.stringify(spec);
       let previous: { spec: string; id: string } | null = null;
       try { previous = JSON.parse(sessionStorage.getItem(key) || "null"); } catch { /* New request. */ }
-      const id = previous?.spec === serialized ? previous.id : crypto.randomUUID();
+      const id = previous?.spec === serialized ? previous.id : browserUuid();
       sessionStorage.setItem(key, JSON.stringify({ spec: serialized, id }));
       const created = await createGoal(sid, spec, id); applyGoals(sid, [created, ...goals.filter(goal => goal.id !== created.id)]); callbacks.current.onGoalStatus(sid, created.status); sessionStorage.removeItem(key); if (currentSession.current === sid) { setObjective(""); setAttachments([]); } await update(sid);
     } catch (e) { setError((e as Error).message); } finally { callbacks.current.onHistoryActivity(activityKey, null); startLock.current = false; setPending(false); }
