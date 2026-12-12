@@ -125,6 +125,7 @@ export function WorkspacePage({ workspaceEnabled }: WorkspacePageProps) {
   const [items, setItems] = useState<WorkspaceFile[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [loadError, setLoadError] = useState("");
   const [error, setError] = useState("");
   const [q, setQ] = useState("");
   const [source, setSource] = useState("");
@@ -167,6 +168,7 @@ export function WorkspacePage({ workspaceEnabled }: WorkspacePageProps) {
     if (!workspaceEnabled) return;
     const id=++requestId.current;
     setLoading(true);
+    setLoadError("");
     setError("");
     try {
       const data = await listWorkspaceFiles({
@@ -181,13 +183,30 @@ export function WorkspacePage({ workspaceEnabled }: WorkspacePageProps) {
       setItems(data.items);setTotal(data.total);setTotalSize(data.total_size||0);setSources(data.sources||[]);setSelected(new Set());
       if(data.page!==page)setPage(data.page);
     } catch (err) {
-      if(id===requestId.current)setError(err instanceof Error ? err.message : t.errLoad);
+      if (id !== requestId.current) return;
+      clearResults();
+      setLoadError(err instanceof Error ? err.message : t.errLoad);
     } finally {
       if(id===requestId.current)setLoading(false);
     }
   }
 
+  const refreshCurrentFilters = useRef(refresh);
+
+  function clearResults() {
+    setItems([]);
+    setTotal(0);
+    setTotalSize(0);
+    setSelected(new Set());
+  }
+
   useEffect(() => {
+    // An upload or deletion may finish after the user has changed filters.
+    refreshCurrentFilters.current = refresh;
+    // Discard the previous selection before debouncing the next query.
+    clearResults();
+    setLoading(true);
+    setLoadError("");
     const timer=window.setTimeout(()=>void refresh(),200);
     return ()=>{window.clearTimeout(timer);requestId.current++;};
   }, [workspaceEnabled, q, source, fileType, sort, bucket, dateRange, page]);
@@ -228,7 +247,7 @@ export function WorkspacePage({ workspaceEnabled }: WorkspacePageProps) {
     setUploading(true);setError('');let completed=0;const failures:string[]=[];
     try {
       for(const file of files){try{await uploadWorkspaceFile(file);completed++;}catch(err){failures.push(`${file.name}: ${err instanceof Error?err.message:String(err)}`);}}
-      await refresh();
+      await refreshCurrentFilters.current();
       if(completed)setToastMessage(tr(`${completed} files uploaded`, `已上传 ${completed} 个文件`));
       if(failures.length)setError(failures.join('\n'));
     }finally{setUploading(false);}
@@ -240,7 +259,7 @@ export function WorkspacePage({ workspaceEnabled }: WorkspacePageProps) {
     setError("");
     try {
       await replaceWorkspaceFile(item.storage_path, file);
-      await refresh();
+      await refreshCurrentFilters.current();
       setToastMessage(t.replacedToast.replace("%s", item.display_name));
     } catch (err) {
       setError(err instanceof Error ? err.message : t.errReplace);
@@ -268,7 +287,7 @@ export function WorkspacePage({ workspaceEnabled }: WorkspacePageProps) {
     setError("");
     try {
       await deleteWorkspaceFile(item.storage_path);
-      await refresh();
+      await refreshCurrentFilters.current();
       setPendingDeleteItem(null);
       deleteTriggerEl?.focus();
     } catch (err) {
@@ -298,7 +317,7 @@ export function WorkspacePage({ workspaceEnabled }: WorkspacePageProps) {
       </div>
       <section className="research-card workspace-files-card" aria-busy={loading}>
         <div className="workspace-list-heading"><span>{loading?tr('Loading files…','加载中…'):`${total} ${tr('files','个文件')} · ${formatSize(totalSize)}`}</span><div className="research-inline-actions">{selected.size>0&&<><span>{selected.size} {tr('selected','项已选')}</span><button disabled={packing||loading} onClick={()=>void downloadSelected()}>{packing?tr('Preparing…','准备中…'):tr('Download ZIP','打包下载')} ↓</button><button onClick={()=>setSelected(new Set())}>{tr('Clear','清除')}</button></>}</div></div>
-        {!workspaceEnabled?<div className="research-empty"><h3>{t.onlyLocal}</h3></div>:items.length===0?<div className="research-empty"><span>▱</span><h3>{loading?tr('Loading your library','加载资源库'):tr('No files here yet','暂无文件')}</h3><p>{tr('Upload a file or adjust your filters.','上传文件或调整筛选条件。')}</p></div>:<div className="research-table-scroll"><table className="research-file-table"><thead><tr><th><input type="checkbox" aria-label={tr('Select this page','选择当前页')} disabled={loading} checked={items.length>0&&items.every(i=>selected.has(i.storage_path))} onChange={e=>setSelected(e.target.checked?new Set(items.map(i=>i.storage_path)):new Set())}/></th><th>{t.colName}</th><th>{tr('Location','位置')}</th><th>{t.colCategory}</th><th>{t.colSize}</th><th>{t.colUpdated}</th><th><span className="research-sr-only">{t.colActions}</span></th></tr></thead><tbody>{items.map(item=><tr key={item.id} className={selected.has(item.storage_path)?'selected':''}>
+        {loadError ? <div className="research-empty" role="alert"><h3>{loadError}</h3></div> : items.length===0?<div className="research-empty"><span>▱</span><h3>{loading?tr('Loading your library','加载资源库'):tr('No files here yet','暂无文件')}</h3><p>{tr('Upload a file or adjust your filters.','上传文件或调整筛选条件。')}</p></div>:<div className="research-table-scroll"><table className="research-file-table"><thead><tr><th><input type="checkbox" aria-label={tr('Select this page','选择当前页')} disabled={loading} checked={items.length>0&&items.every(i=>selected.has(i.storage_path))} onChange={e=>setSelected(e.target.checked?new Set(items.map(i=>i.storage_path)):new Set())}/></th><th>{t.colName}</th><th>{tr('Location','位置')}</th><th>{t.colCategory}</th><th>{t.colSize}</th><th>{t.colUpdated}</th><th aria-label={t.colActions}></th></tr></thead><tbody>{items.map(item=><tr key={item.id} className={selected.has(item.storage_path)?'selected':''}>
           <td><input type="checkbox" disabled={loading} aria-label={`${tr('Select','选择')} ${item.display_name}`} checked={selected.has(item.storage_path)} onChange={e=>setSelected(prev=>{const next=new Set(prev);e.target.checked?next.add(item.storage_path):next.delete(item.storage_path);return next;})}/></td>
           <td><button className="workspace-file-name" onClick={()=>showPreview(item)} title={item.storage_path}><span className="workspace-file-ext">{item.suffix.replace('.','').slice(0,5)||'FILE'}</span><span>{item.display_name}</span></button></td><td><span>{bucketLabel(item)}</span><small className="workspace-file-source">{item.bucket==='chat_session'?tr('Chat','对话'):item.source}</small></td><td>{categoryLabel(item)}</td><td>{formatSize(item.size)}</td><td>{new Date(item.created_at).toLocaleDateString(zh?'zh-CN':'en-GB',{year:'numeric',month:'short',day:'numeric'})}</td>
           <td><div className="workspace-file-actions"><a href={workspaceContentUrl(item.storage_path)} download title={tr('Download','下载')} aria-label={`${tr('Download','下载')} ${item.display_name}`}>↓</a>{item.bucket==='user_upload'&&<details><summary aria-label={`${tr('More actions','更多操作')} ${item.display_name}`}>⋯</summary><div className="workspace-file-menu"><label>{t.replace}<input type="file" disabled={Boolean(actingId)} onChange={e=>void onReplace(item,e.target.files?.[0]||null)}/></label><button className="danger" disabled={Boolean(actingId)} onClick={e=>onDelete(item,e.currentTarget)}>{t.deleteBtn}</button></div></details>}</div></td>
