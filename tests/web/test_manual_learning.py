@@ -327,3 +327,67 @@ def test_report_shows_regressions_hidden_in_overall_gain():
     assert result["overall"]["lost_first"] == 1
     assert result["overall"]["declines"] == []
     assert result["by_section"]["faq"]["declines"] == ["first", "top3", "rr6"]
+
+
+def test_watch_survives_report_lock(tmp_path, monkeypatch, capsys):
+    from contextlib import ExitStack
+    from types import SimpleNamespace
+
+    state = tmp_path / "state"
+    inbox = tmp_path / "inbox"
+    write_batch(inbox / "001", data())
+    queue.seal(inbox / "001")
+    args = ["manual_queue", "run", str(inbox), "--state", str(state), "--rounds", "1"]
+    with ExitStack() as stack:
+        stack.enter_context(lab.lock(state))
+        monkeypatch.setattr("sys.argv", args)
+        with pytest.raises(SystemExit) as err:
+            queue.main()
+        assert err.value.code == 2
+        capsys.readouterr()
+        waits = []
+
+        def pause(seconds):
+            waits.append(seconds)
+            if len(waits) == 1:
+                assert not list(state.glob("event-*.json"))
+                stack.close()
+            else:
+                raise KeyboardInterrupt
+
+        monkeypatch.setattr("sys.argv", [*args, "--watch-seconds", "10"])
+        monkeypatch.setattr(queue, "time", SimpleNamespace(sleep=pause))
+        with pytest.raises(KeyboardInterrupt):
+            queue.main()
+
+    assert waits == [10, 10]
+    assert len(json.loads(capsys.readouterr().out)["processed"]) == 1
+    assert lab.manage(state, "status")["events"] == 3
+    assert queue.drain(inbox, state, 1)["skipped"] == 1
+
+
+def test_watch_does_not_swallow_other_io_errors(tmp_path, monkeypatch):
+    def failed(*args):
+        raise BlockingIOError("unrelated I/O failure")
+
+    monkeypatch.setattr(queue, "drain", failed)
+    monkeypatch.setattr(
+        "sys.argv", ["manual_queue", "run", str(tmp_path), "--state", str(tmp_path), "--watch-seconds", "10"]
+    )
+    monkeypatch.setattr(queue.time, "sleep", lambda _: pytest.fail("unexpected retry"))
+    with pytest.raises(SystemExit) as err:
+        queue.main()
+    assert err.value.code == 2
+
+
+@pytest.mark.parametrize("key", ["sha256", "weights"])
+def test_projection_with_duplicate_keys_is_ignored(tmp_path, monkeypatch, key):
+    folder = tmp_path / "state"
+    initial = lab.manage(folder, "sync")
+    path = folder / "active.json"
+    path.write_text('{"' + key + '":null,' + path.read_text()[1:])
+    monkeypatch.setenv(rank.ENV, str(path))
+    assert not lab.manage(folder, "status")["in_sync"]
+    assert "ranking_revision" not in manual.query_manual("account settings")
+    assert lab.manage(folder, "sync") == initial
+    assert manual.query_manual("account settings")["ranking_revision"] == initial["active"]

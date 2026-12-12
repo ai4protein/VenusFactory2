@@ -254,13 +254,20 @@ def atomic(path, payload, replace=False):
         Path(temp).unlink(missing_ok=True)
 
 
+class StateBusy(BlockingIOError):
+    """Another local command holds the manual state lock."""
+
+
 @contextmanager
 def lock(folder):
     import fcntl
 
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     with (folder / ".writer.lock").open("a") as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise StateBusy("manual state is busy") from exc
         yield
 
 

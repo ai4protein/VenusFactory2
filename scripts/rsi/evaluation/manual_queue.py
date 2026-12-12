@@ -91,7 +91,13 @@ def main():
         if args.watch_seconds and args.watch_seconds < 10:
             parser.error("watch interval must be zero or at least ten seconds")
         while True:
-            report = drain(args.inbox, args.state.resolve(), args.rounds)
+            try:
+                report = drain(args.inbox, args.state.resolve(), args.rounds)
+            except learning.StateBusy:
+                if not args.watch_seconds:
+                    raise
+                time.sleep(args.watch_seconds)
+                continue
             if report["processed"] or report["interrupted"] or not args.watch_seconds:
                 print(json.dumps(report, sort_keys=True), flush=True)
             if report["interrupted"] or not args.watch_seconds:

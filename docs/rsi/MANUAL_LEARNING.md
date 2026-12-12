@@ -54,7 +54,9 @@ Keep each sealed batch available for the retrospective report. Use a new
 numbered directory for new material. The queue reads names in lexical
 order and skips prior reservations. To process future batches while the
 command runs, add `--watch-seconds 60` to `run`. Stop with Ctrl+C. A single
-scan is the default. Watch mode exits on invalid input or a reported
+scan is the default. A single scan fails if the state is busy. A watcher
+waits for the next interval when a report or another writer holds the lock.
+Watch mode exits on invalid input or a reported
 interruption. A batch interrupted after reservation cannot be retried with
 the same questions. Preserve it outside the inbox if it prevents further
 watching and supply fresh material. A new manual or learning protocol

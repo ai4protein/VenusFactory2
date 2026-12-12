@@ -48,6 +48,13 @@ def valid(weights):
     )
 
 
+def _unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("duplicate ranking field")
+    return fields
+
+
 def load_profile(lang, fingerprint):
     """Only an explicitly configured local projection may change rankings."""
     raw = os.environ.get(ENV)
@@ -61,7 +68,7 @@ def load_profile(lang, fingerprint):
             data = f.read(4097)
         if len(data) > 4096:
             return None
-        doc = json.loads(data)
+        doc = json.loads(data.decode("utf-8"), object_pairs_hook=_unique_fields)
         if not isinstance(doc, dict) or set(doc) != {"schema", "corpus", "weights", "sha256"}:
             return None
         seal = doc.pop("sha256")
