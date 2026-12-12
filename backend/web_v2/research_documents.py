@@ -11,6 +11,8 @@ import json
 import re
 import time
 
+from .researcher.citations import citation_prose, cited_ids, cite_report as cite_report, split_code
+
 MINIMUM_CHAPTERS = 5
 
 
@@ -33,7 +35,7 @@ def normalize_source_citations(text, sources):
     def group(match):
         return " ".join("[" + identity + "]" for identity in re.findall(r"S\d+", match.group(1)))
     # Code samples remain verbatim; an example marker is not prose evidence.
-    parts = re.split(r"(```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`)", text)
+    parts = split_code(text)
     for index in range(0, len(parts), 2):
         body = re.sub(r"\(([^()\n]{1,300})[,;]\s*(S\d+)\s*\)", named, parts[index])
         body = re.sub(r"\((S\d+(?:\s*[,;]\s*S\d+)*)\)", group, body)
@@ -116,8 +118,7 @@ def chapter_text(chapter, lang, sources=None):
 
 
 def audit_chapter(text, source_ids, lang):
-    prose = re.sub(r"```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]*`", "", text)
-    cited = set(re.findall(r'\[(S\d+)\]', prose))
+    cited = cited_ids(text)
     unknown = sorted(cited - set(source_ids))
     return {'length': text_size(text, lang), 'unknown_citations': unknown, 'cited_sources': sorted(cited & set(source_ids)),
             'substantial': text_size(text, lang) >= (900 if lang == 'zh' else 400), 'has_citations': bool(cited & set(source_ids)),
@@ -125,9 +126,7 @@ def audit_chapter(text, source_ids, lang):
 
 
 def citation_coverage(text):
-    tick = chr(96)
-    prose = re.sub(tick * 3 + r"[\s\S]*?" + tick * 3 + r"|~~~[\s\S]*?~~~", "", text)
-    prose = re.sub(tick + r"[^" + tick + r"\n]*" + tick, "", prose)
+    prose = citation_prose(text)
     checked = []
     for block in re.split(r"\n\s*\n", prose):
         lines = [line.strip() for line in block.splitlines() if line.strip()]
@@ -187,14 +186,6 @@ def incomplete_chapter(audit, truncated=False, has_sources=True):
 
 def incomplete_review(audit, truncated, has_sources):
     return incomplete_chapter(audit, truncated, has_sources) or not audit.get("citation_coverage_ok", True)
-
-
-def cite_report(text, sources):
-    # Only fetched source IDs become links. Arbitrary links/images from a model are removed.
-    text = re.sub(r'!?\[([^\]]*)\]\([^)]*\)', r'\1', text)
-    text = re.sub(r'https?://[^\s<>]+', '', text)
-    known = {r['id']: r for r in sources}
-    return re.sub(r'\[(S\d+)\]', lambda m: f"[{m[1]}]({known[m[1]]['url']})" if m[1] in known and known[m[1]].get('url') else ('[' + m[1] + ']' if m[1] in known else '[source unavailable]'), text)
 
 
 def report_view(state, lang):
