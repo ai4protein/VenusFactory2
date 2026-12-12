@@ -83,11 +83,29 @@ def query_manual(query='', section='', language='auto', limit=5):
     result={'success':True,'language':lang,'updated':catalog['updated'],'mode':'online' if is_online_mode() else 'local',
             'catalog':overview,'results':[]}
     if not query.strip() and not section:return result
-    words=_tokens(query);ranked=[]
+    words=_tokens(query)
+    ranked, section_terms, documents = _matches(entries,lang,words,query,section)
+    if query.strip() and not section and result['mode']=='local':
+        from mcp_tools.tools import manual_ranking as ranking
+        profile=ranking.load_profile(lang,ranking.corpus(catalog,documents))
+        if profile is not None:
+            weights,revision=profile
+            vectors=ranking.vectorize(ranked,words,section_terms,_tokens)
+            choices=[ranked[i] for i in ranking.order(vectors,weights)]
+            for i,row in zip(vectors,choices,strict=True):
+                ranked[i]=row
+            result['ranking_revision']=revision
+    return _render(result,ranked,limit)
+
+
+def _matches(entries,lang,words,query,section):
+    ranked=[];section_terms={};documents={}
     for item in entries:
         if section and item['key']!=section:continue
         text=_read(item['files'][lang]);digest=hashlib.sha256(text.encode()).hexdigest()
         section_words=_tokens(item['key']+' '+item['title'][lang]+' '+item['summary'][lang])
+        section_terms[item['key']]=section_words
+        documents[item['key']]=digest
         for anchor,title,body in _chunks(text):
             score=3*len(words & _tokens(title))+len(words & _tokens(body))+2*len(words & section_words)
             if query.strip() and score==0:continue
@@ -96,6 +114,10 @@ def query_manual(query='', section='', language='auto', limit=5):
                 'url':url, 'citation_markdown':f"[{item['title'][lang]} — {title}]({url})",
                 'content':body,'content_sha256':digest}))
     if query.strip():ranked.sort(key=lambda row:row[0],reverse=True)
+    return ranked,section_terms,documents
+
+
+def _render(result,ranked,limit):
     budget=14000
     for _,row in ranked[:limit]:
         body=row['content'];row['content']=body[:min(budget,4000)]
