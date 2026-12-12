@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
+import { checkpointActions } from '../src/pages/chat/checkpointActions.ts';
+import { watchChatSession } from '../src/pages/chat/useChatRecovery.ts';
+import { chatModelRequest } from '../src/pages/chat/chatModelRequest.ts';
 import { AgentDrafts } from '../src/lib/agentDrafts.ts';
 import { ChatAttachmentUploads } from '../src/lib/chatAttachmentUploads.ts';
 import { sessionsForMode } from '../src/lib/chatSessions.ts';
@@ -203,34 +206,31 @@ test('iteration updates revalidate only the original visible session', async () 
 
 
 test('all response handlers preserve their endpoint, payload, notices and result contract', async () => {
-  const url = name => sid => `${name}/${sid}`;
   const answers = [{ question: 'which assay?', answer: 'solubility' }];
   const plan = [{ title: 'Fit a baseline' }];
   const cases = [
     ['retryLastMessage', [], '/api/chat/sessions/first/messages/retry/stream', {}, 'retry'],
-    ['submitClarification', [answers], 'clarification/first', { answers }, 'clarification'],
+    ['submitClarification', [answers], '/api/chat/sessions/first/clarification/respond/stream', { answers }, 'clarification'],
     ['submitInteraction', [{ id: 'interaction-1', answers }], '/api/chat/sessions/first/interactions/respond/stream', { id: 'interaction-1', answers }, 'ask', true],
-    ['submitAskUser', [answers], 'ask/first', { answers }, 'ask'],
-    ['submitApproval', [{ decision: 'approved', selected_label: 'allow', feedback: 'one run' }], 'approval/first', { decision: 'approved', selected_label: 'allow', feedback: 'one run' }, 'approval'],
-    ['confirmPlan', [plan, false], 'plan/first', { plan, auto_execute: false }, 'plan'],
-    ['handleStepDecision', ['abort'], 'step/first', { action: 'abort' }, 'step'],
-    ['handleSubReportDecision', ['rewrite', 'add evidence'], 'subreport/first', { action: 'rewrite', comment: 'add evidence' }, 'subreport'],
+    ['submitAskUser', [answers], '/api/chat/sessions/first/ask-user/respond/stream', { answers }, 'ask'],
+    ['submitApproval', [{ decision: 'approved', selected_label: 'allow', feedback: 'one run' }], '/api/chat/sessions/first/approval/decide/stream', { decision: 'approved', selected_label: 'allow', feedback: 'one run' }, 'approval'],
+    ['confirmPlan', [plan, false], '/api/chat/sessions/first/plan/confirm/stream', { plan, auto_execute: false }, 'plan'],
+    ['handleStepDecision', ['abort'], '/api/chat/sessions/first/step/decide/stream', { action: 'abort' }, 'step'],
+    ['handleSubReportDecision', ['rewrite', 'add evidence'], '/api/chat/sessions/first/sub-report/decide/stream', { action: 'rewrite', comment: 'add evidence' }, 'subreport'],
   ];
   for (const [name, input, endpoint, body, error, refresh] of cases) {
     const calls = [], notices = []; let quotas = 0;
-    const action = pageHandler(name, {
+    const bindings = {
       sessionId: 'first', agentWorking: false, running: false,
       snapshot: { history: [{ role: 'user', content: 'goal' }] },
       submitSessionAction: async (...args) => { calls.push(args); return false; },
-      setError: () => {}, setModelSwitchNotice: text => notices.push(text),
+      setError: () => {}, onNotice: text => notices.push(text),
       refreshChatQuota: async () => { quotas++; },
-      getClarificationRespondUrl: url('clarification'), getAskUserRespondUrl: url('ask'),
-      getApprovalDecideUrl: url('approval'), getPlanConfirmUrl: url('plan'),
-      getStepDecideUrl: url('step'), getSubReportDecideUrl: url('subreport'),
       t: { errRetryMsg: 'retry', errClarification: 'clarification', errAskUser: 'ask', errApproval: 'approval',
         errConfirmPlan: 'plan', errStepDecision: 'step', errSubReport: 'subreport',
         noticeAskUserSubmitted: 'submitted', noticeApprovalApproved: 'approved' },
-    });
+    };
+    const action = name === 'retryLastMessage' ? pageHandler(name, bindings) : checkpointActions(bindings)[name];
     const result = await action(...input);
     assert.deepEqual(calls, [[endpoint, body, error, ...(refresh ? [true] : [])]], name);
     assert.equal(quotas, name === 'retryLastMessage' ? 1 : 0, name);
@@ -240,6 +240,20 @@ test('all response handlers preserve their endpoint, payload, notices and result
   }
 });
 
+
+test('checkpoint responses cannot submit twice while busy or submit without a session', async () => {
+  for (const sessionId of ['first', '']) {
+    const blocked = checkpointActions({
+      sessionId, running: Boolean(sessionId), agentWorking: Boolean(sessionId),
+      submitSessionAction: () => assert.fail('unexpected request'),
+      onNotice: () => assert.fail('unexpected notice'),
+    });
+    for (const [name, submit] of Object.entries(blocked)) {
+      const result = await submit();
+      assert.equal(result, name === 'handleSubReportDecision' ? false : undefined);
+    }
+  }
+});
 
 test('leaving Chat prevents a late iteration response from reconnecting a detached reader', async () => {
   const f = pageFixture(), wait = deferred();
@@ -252,15 +266,70 @@ test('leaving Chat prevents a late iteration response from reconnecting a detach
   assert.deepEqual(f.updates, [['error', '']]);
 });
 
-test('browser history restoration detaches the frozen reader before rejoining', () => {
+test('browser history restoration detaches the frozen reader before rejoining', async context => {
+  const oldWindow = globalThis.window, oldDocument = globalThis.document;
+  context.after(() => {
+    if (oldWindow === undefined) delete globalThis.window;
+    else globalThis.window = oldWindow;
+    if (oldDocument === undefined) delete globalThis.document;
+    else globalThis.document = oldDocument;
+  });
   for (const persisted of [true, false]) {
+    let tick, stopped = 0;
     const f = pageFixture(), pulls = [];
-    const restore = pageHandler('onPageShow', { ...f.bindings, stopStream: () => {}, pull: force => pulls.push(force) });
-    restore({ persisted });
+    globalThis.window = Object.assign(new EventTarget(), {
+      setInterval: fn => { tick = fn; return 1; },
+      clearInterval: id => { assert.equal(id, 1); tick = null; },
+    });
+    globalThis.document = Object.assign(new EventTarget(), { visibilityState: 'visible' });
+    const close = watchChatSession({
+      ...f.bindings, runningRef: { current: true }, snapshotRef: { current: null },
+      stopStream: () => { stopped++; },
+      refreshCurrentSession: async (...args) => { pulls.push([args, f.controller.signal.aborted]); },
+    });
+    // The initial read has settled. A timer cannot supersede an active stream.
+    await new Promise(resolve => setImmediate(resolve));
+    tick();
+    assert.deepEqual(pulls, [[['first', { syncComposer: false }], false]]);
+    window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted }));
     assert.equal(f.controller.signal.aborted, persisted);
     assert.equal(f.abortRef.current, persisted ? null : f.controller);
-    assert.deepEqual(pulls, [true]);
+    assert.equal(stopped, Number(persisted));
+    assert.equal(pulls.length, 2);
+    assert.deepEqual(pulls[1], [['first', { syncComposer: false }], persisted]);
+    await new Promise(resolve => setImmediate(resolve));
+    close();
+    assert.equal(tick, null);
+    window.dispatchEvent(new Event('focus'));
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('pageshow'));
+    assert.equal(pulls.length, 2);
   }
+});
+
+test('harness selection and local model credentials stay scoped to their own request', () => {
+  const execution = { harness: 'codex', model_id: 'example:free' };
+  const custom = { id: 'my-model', modelName: 'custom', apiKey: 'fixture', baseUrl: 'https://example.invalid/v1' };
+  const options = {
+    chatMode: 'science_agent', agentExecution: execution, selectedCustomModel: custom,
+    isLocalMode: true, selectedModel: custom.id, expertModelId: 'pinned',
+  };
+  assert.deepEqual(chatModelRequest(options), {
+    execution, model: undefined, engine: undefined, chat_mode: 'science_agent',
+    custom_model_id: '', custom_model_config: undefined,
+  });
+  const local = chatModelRequest({ ...options, chatMode: 'science_expert' });
+  assert.equal(local.execution, undefined);
+  assert.equal(local.custom_model_id, custom.id);
+  assert.deepEqual(local.custom_model_config, {
+    model_name: custom.modelName, api_key: custom.apiKey, base_url: custom.baseUrl,
+  });
+  const online = { ...options, isLocalMode: false, agentExecution: null };
+  assert.equal(chatModelRequest(online).model, 'kimi-code');
+  const pinned = chatModelRequest({ ...online, chatMode: 'science_expert' });
+  assert.equal(pinned.model, 'pinned');
+  assert.equal(pinned.custom_model_config, undefined);
+  assert.equal(pinned.custom_model_id, '');
 });
 
 function deleteFixture(remove, refresh, open) {
@@ -361,8 +430,8 @@ test('retrying a rejected attached message reuses its uploaded path and releases
     sessionLoad: { current: { target: 'first', pending: false } }, abortRef: { current: null },
     addingFilesRef: { current: false }, runningRef: { current: false }, isWaitingForInteraction: false,
     goalRunning: false, agentWorking: false, chatMode: 'science_agent', agentBlockedReason: '',
-    customModels: [], selectedModel: 'test', workspaceFiles: [], agentExecution: null,
-    isLocalMode: false, SCIENCE_AGENT_MODEL_ID: 'test', lang: 'en', t: {},
+    workspaceFiles: [], lang: 'en', t: {},
+    getModelRequest: () => chatModelRequest({ chatMode: 'science_agent', agentExecution: null, isLocalMode: false }),
     browserUuid: () => crypto.randomUUID(), attachmentUploads: memo, setError: error => errors.push(error),
     setFiles: value => { state.files = value; }, setMessage: value => { state.message = value; },
     setPendingTurn: noop, setRunning: noop, setStartingTurn: noop,
@@ -375,6 +444,8 @@ test('retrying a rejected attached message reuses its uploaded path and releases
       return { files: files.map(file => ({ path: id + '/' + uploadCalls.length + '_' + file.name })) };
     },
     streamSSEFromPost: async (_url, body, emit) => {
+      assert.equal(body.model, 'kimi-code');
+      assert.equal(body.chat_mode, 'science_agent');
       turns.push(body.attachment_paths);
       if (turns.length === 1) throw new Error('403 Forbidden');
       emit({ event: 'state', data: JSON.stringify({ history: [...kept.history, { role: 'user', content: 'read notes' }] }) });
