@@ -1,4 +1,4 @@
-from backend.web_v2.sse_events import encode_event
+import asyncio
 import json
 import math
 import os
@@ -10,10 +10,12 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 import pandas as pd
-from datasets import load_dataset
 from fastapi import APIRouter, File, HTTPException, Query, UploadFile, Request, Response, Depends
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
+from starlette.concurrency import iterate_in_threadpool, run_in_threadpool
+
+from backend.web_v2.sse_events import encode_event
 
 from mcp_tools.tools.runtime_tool_policy import assert_local_feature, is_online_mode
 from mcp_tools.common.command import preview_command, preview_eval_command, preview_predict_command
@@ -284,6 +286,7 @@ def _infer_dataset_columns(dataset_ref: str, split_hint: str = "train") -> List[
     ref_path = Path(ref).expanduser()
     if ref_path.suffix.lower() in {".csv", ".tsv", ".xlsx", ".xls"}:
         return [str(x) for x in _read_tabular_columns(ref)]
+    from datasets import load_dataset
     dataset = load_dataset(ref)
     if isinstance(dataset, dict):
         if split_hint in dataset:
@@ -746,8 +749,8 @@ def _build_exec_cmd(script: str, args: Dict[str, Any]) -> List[str]:
 def _queue_owner(request: Request, response: Response):
     return browser_owner(request, response, 'custom')
 
-def _register_task(job):
-    records=JobRecords()
+def _register_task(job, records=None):
+    records = records or JobRecords()
     args=job['metadata']['args']
     task=job['metadata']['task']
     title=str(args.get('plm_model') or args.get('model_name') or task)
@@ -762,10 +765,36 @@ def _register_task(job):
         records.grant(_resolve_project_path(output),'custom',job['owner'])
     return meta
 
-def _task_public(identity,owner):
+def _custom_summaries(queue, rows, owner):
+    """Bulk-read display metadata. Only legacy jobs without a number need indexing."""
+    if not rows:
+        return []
+    records = JobRecords(queue)
+    indexed = {}
+    # Stay below SQLite's older bound-variable cap even for long histories.
+    for offset in range(0, len(rows), 500):
+        ids = [row['id'] for row in rows[offset:offset + 500]]
+        indexed.update(records.metadata_for('custom', ids, owner))
+    summaries = []
+    for row in rows:
+        meta = indexed.get(row['id']) or _register_task(row, records)
+        summaries.append({**queue.public_row(row), **meta})
+    return summaries
+
+
+def _custom_snapshot(task, owner, limit=100):
     from backend.web_v2.job_queue import JobQueue
-    job=_owned_task(identity,owner)
-    return {**JobQueue().public(job['id'],owner),**_register_task(job)}
+    queue = JobQueue()
+    rows = queue.list_rows(owner, 'custom:' + task if task else None, kind_prefix='custom:', limit=limit)
+    return _custom_summaries(queue, rows, owner)
+
+
+def _task_public(identity, owner):
+    from backend.web_v2.job_queue import JobQueue
+    queue = JobQueue()
+    row = _owned_task(identity, owner, queue=queue)
+    return _custom_summaries(queue, [row], owner)[0]
+
 
 def _copy_response_headers(result,response):
     result.raw_headers.extend((k,v) for k,v in response.raw_headers if k.lower() not in {b'content-length',b'content-type'})
@@ -800,19 +829,47 @@ def _create_task(task,script,args,owner):
     _register_task(JobQueue().get(identity,owner))
     return identity
 
-def _task_stream(identity,owner):
+_CUSTOM_STREAM_HEARTBEAT = 15.0
+
+
+async def _task_stream(identity, owner):
+    """A silent job must not pin a worker thread or leave a proxy idle."""
+    events = _task_events(identity, owner)
+    last_send = time.monotonic()
+    try:
+        async for event in iterate_in_threadpool(events):
+            if event is None:
+                if time.monotonic() - last_send >= _CUSTOM_STREAM_HEARTBEAT:
+                    yield ': keep-alive\n\n'
+                    last_send = time.monotonic()
+                await asyncio.sleep(.3)
+                continue
+            yield event
+            last_send = time.monotonic()
+    finally:
+        events.close()
+
+
+def _task_events(identity, owner):
     from backend.web_v2.job_queue import JobQueue, TERMINAL
-    q=JobQueue();job=_owned_task(identity,owner);identity=job['id'];task=job['metadata']['task'];args=job['metadata']['args']
+    q = JobQueue()
+    job = _owned_task(identity, owner, queue=q)
+    identity = job['id']
+    task = job['metadata']['task']
+    args = job['metadata']['args']
+    initial = _custom_summaries(q, [job], owner)[0]
+    meta = {key: initial[key] for key in ('job_number', 'title')}
     train_state=TrainingProgress() if task=='training' else None
     csv_path=''
-    spec=json.loads((q.files(identity)/'command.json').read_text())
-    yield _sse('start',{'run_id':identity,'command':redact_path_text(' '.join(spec['command'])),'task':task,**_register_task(job)})
+    # The queue transaction is authoritative. Older runs may only have a file.
+    spec = json.loads(job.get('dispatch') or (q.files(identity) / 'command.json').read_text())
+    yield _sse('start',{'run_id':identity,'command':redact_path_text(' '.join(spec['command'])),'task':task,**meta})
     log=q.files(identity)/'worker.log';log.touch(exist_ok=True)
     # Replaying this durable log rebuilds training curves after browser/server reconnect.
     with log.open(errors='replace') as f:
-        last=None
+        last = None
+        job = initial
         while True:
-            job=_task_public(identity,owner)
             state=(job['status'],job['position'],job['cancel_requested'])
             if state!=last:
                 yield _sse('queue',job);last=state
@@ -833,7 +890,8 @@ def _task_stream(identity,owner):
                                 epoch=int(epochs[-1])+1
                                 yield _sse('progress',{'progress':min(.98,epoch/total),'message':f'Epoch {epoch}/{total}'})
             if job['status'] in TERMINAL:break
-            time.sleep(.3)
+            yield None  # Await the next check outside the thread pool.
+            job = {**q.public(identity, owner), **meta}
     done={'success':job['status']=='completed','aborted':job['status']=='cancelled','message':job['message'],
           'run_id':identity,'final_progress':1.0 if job['status']=='completed' else 0.0}
     if train_state is not None:
@@ -848,11 +906,11 @@ def _queued_stream(task,script,args,owner,response):
     except ValueError as exc:raise HTTPException(422,str(exc)) from exc
     return _copy_response_headers(StreamingResponse(_task_stream(identity,owner),media_type='text/event-stream'),response)
 
-def _owned_task(identity,owner,task=None):
+def _owned_task(identity, owner, task=None, *, queue=None):
     from backend.web_v2.job_queue import JobQueue
     try:
         if identity.upper().startswith('VF-'):identity=JobRecords().resolve('custom',identity,owner)
-        job=JobQueue().get(identity,owner)
+        job = (queue or JobQueue()).get(identity, owner)
         if not job['kind'].startswith('custom:') or (task and job['kind']!='custom:'+task):raise FileNotFoundError(identity)
         return job
     except FileNotFoundError:raise HTTPException(404,'Job not found')
@@ -869,23 +927,25 @@ async def custom_session(owner=Depends(_queue_owner)):
 
 @router.get('/jobs')
 async def custom_jobs(task: str='', owner=Depends(_queue_owner)):
-    from backend.web_v2.job_queue import JobQueue
-    return [_task_public(j['id'],owner) for j in JobQueue().list(owner,'custom:'+task if task else None) if j['kind'].startswith('custom:')]
+    return await run_in_threadpool(_custom_snapshot, task, owner)
 
 @router.get('/job-history')
 async def custom_job_history(task: str='', query: str=Query('',max_length=200), status: str='', kind: str='',
                              offset: int=Query(0,ge=0), limit: int=Query(20,ge=1,le=100), owner=Depends(_queue_owner)):
-    await custom_jobs(task,owner)  # Index legacy tasks using their existing owner.
-    jobs=[_task_public(r['identity'],owner) for r in JobRecords().entries('custom',owner) if not task or r['kind']=='custom:'+task]
-    return page_jobs(jobs,query=query,status=status,kind=kind,offset=offset,limit=limit)
+    def load_page():
+        # Count and filter all of this owner's tasks, not just the latest 100.
+        jobs = _custom_snapshot(task, owner, limit=None)
+        return page_jobs(jobs, query=query, status=status, kind=kind, offset=offset, limit=limit)
+    return await run_in_threadpool(load_page)
+
 
 @router.get('/jobs/{identity}')
 async def custom_job(identity: str,owner=Depends(_queue_owner)):
-    return _task_public(identity,owner)
+    return await run_in_threadpool(_task_public, identity, owner)
 
 @router.post('/jobs/{identity}/stream')
 async def custom_job_stream(identity: str, response: Response, owner=Depends(_queue_owner)):
-    _owned_task(identity,owner)
+    await run_in_threadpool(_owned_task, identity, owner)
     return _copy_response_headers(StreamingResponse(_task_stream(identity,owner),media_type='text/event-stream'),response)
 
 @router.post('/jobs/{identity}/cancel')
