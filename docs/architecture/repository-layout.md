@@ -4,6 +4,7 @@ One source checkout runs local and online services with separate state roots.
 
 ```text
 frontend/                       React UI, styles, assets and frontend tests
+  src/styles/                   Shared UI rules, ordered by src/styles.css
   src/pages/chat/               Chat-specific checkpoints, history projection, attachments and UI copy
 backend/                        HTTP API, auth, quotas, sessions, persistent jobs
   web_v2/                       Shared queue, worker pool, events and API modules
@@ -222,6 +223,20 @@ are presented in [RSI Plaza](../manual/en/rsi-plaza.md).
 Skills are instructions, not executable plugins. Keep upstream licenses and the
 submodule revision. Native IDs take precedence; collisions use `sas_<name>`.
 The generated `.kimi-code/skills/` directory is only a projection, not a source tree.
+
+## Frontend maintenance
+
+The browser entry is `main.tsx` in `frontend/src/`. Register pages in the route tree,
+including lazy imports. Keep retired URLs as redirects when a bookmark still
+needs to work. Remove the retired component and its dedicated styles together.
+
+Use `styles.css` as the ordered import list for shared styles. Keep route-specific
+rules beside the owning feature. Training, evaluation and prediction share
+the presentation components in `components/ModelLabPanels.tsx`. Each page owns
+its form state, submission and cancellation logic.
+
+Run `npm test` from `frontend/` to check types, unused symbols, module reachability
+and user interactions. Run `npm run build` to verify the production bundle.
 
 ## Configuration and data
 

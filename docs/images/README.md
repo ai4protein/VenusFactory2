@@ -1,14 +1,12 @@
 # Current interface screenshots
 
-Captured on 2026-11-02 from the running research preview, using its normal UI at
-a 1280 × 720 browser viewport. These are actual, unretouched browser screenshots.
+Captured on 2026-12-12 using a 1280 × 720 browser viewport. These are
+unmodified screenshots from new browser sessions with empty histories.
 
 | File | Screen | Mode |
 | --- | --- | --- |
-| `chat-workspace.jpg` | New Chat with centered mode selection and suggested questions; history collapsed | Local |
-| `model-plaza.jpg` | Model Plaza functional catalog | Local |
+| `chat-workspace.jpg` | New Chat with mode selection and suggested questions | Online |
+| `model-plaza.jpg` | Model Plaza with function filters and job history access | Local |
 
-No existing conversation contents, credentials or private research files are
-included. Availability, model counts and quota indicators reflect this deployment
-at capture time. Local and online use the same frontend build with different policy.
-Regenerate these screenshots when visible navigation or layouts change.
+Model counts, availability and remaining credits reflect the session shown.
+Refresh both screenshots and the checksums in `manifest.json` when the layout changes.
