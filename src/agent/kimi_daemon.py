@@ -12,6 +12,7 @@ from __future__ import annotations
 import asyncio
 import os
 import signal
+import shutil
 import sys
 from pathlib import Path
 from typing import Optional
@@ -33,6 +34,20 @@ def _kimi_bin() -> str:
     if Path(DEFAULT_KIMI_BIN).is_file():
         return DEFAULT_KIMI_BIN
     return "kimi"  # rely on PATH
+
+
+def _child_path() -> str:
+    runtime_bin = os.environ.get("KIMI_RUNTIME_PYTHON_BIN", str(Path(sys.executable).resolve().parent))
+    path = os.environ.get("PATH", os.defpath)
+    return runtime_bin + os.pathsep + path if runtime_bin and Path(runtime_bin).is_dir() else path
+
+
+def binary_available() -> bool:
+    return shutil.which(_kimi_bin(), path=_child_path()) is not None
+
+
+def can_start() -> bool:
+    return is_external() or binary_available()
 
 
 def kimi_port() -> int:
@@ -79,13 +94,8 @@ class KimiDaemon:
         # Prefer the service interpreter; administrators can select a separate
         # installed runtime with KIMI_RUNTIME_PYTHON_BIN.
         env = os.environ.copy()
-        runtime_bin = os.environ.get(
-            "KIMI_RUNTIME_PYTHON_BIN",
-            str(Path(sys.executable).resolve().parent),
-        )
-        if runtime_bin and Path(runtime_bin).is_dir():
-            env["PATH"] = runtime_bin + os.pathsep + env.get("PATH", "")
-        _logger.info("Starting kimi daemon: %s (PATH head=%s)", " ".join(cmd), runtime_bin)
+        env["PATH"] = _child_path()
+        _logger.info("Starting local Kimi server on port %d", kimi_port())
         try:
             self._proc = await asyncio.create_subprocess_exec(
                 *cmd,
@@ -118,15 +128,24 @@ class KimiDaemon:
                 break
             _logger.info("[kimi] %s", line.decode("utf-8", errors="replace").rstrip())
 
+    def _check_child(self) -> None:
+        if self._proc is not None and self._proc.returncode is not None:
+            raise RuntimeError(f"Kimi server exited during startup (code {self._proc.returncode})")
+
     async def _wait_healthy(self, timeout: float) -> None:
+        self._check_child()
         url = f"{base_url()}/api/v1/healthz"
         deadline = asyncio.get_event_loop().time() + timeout
         last_err: Exception | None = None
         async with httpx.AsyncClient(timeout=2.0) as client:
             while asyncio.get_event_loop().time() < deadline:
+                self._check_child()
                 try:
                     r = await client.get(url)
-                    if r.status_code == 200 and (r.json().get("data") or {}).get("ok"):
+                    if self.running or is_external():
+                        if r.status_code != 200 or not (r.json().get("data") or {}).get("ok"):
+                            await asyncio.sleep(0.3)
+                            continue
                         _logger.info("kimi server healthy at %s", url)
                         return
                 except Exception as exc:

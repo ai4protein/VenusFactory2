@@ -17,7 +17,7 @@ import httpx
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-from agent.kimi_daemon import base_url as kimi_base_url
+from agent import kimi_daemon
 from agent.model_config import get_expert_model_id, runtime_model_public_fields
 from agent.model_registry import (
     get_active_gateway,
@@ -63,25 +63,17 @@ async def _kimi_ready_status() -> tuple[bool, str]:
     # may be no shared daemon to probe — treat binary + host config as ready.
     online = (os.environ.get("WEBUI_V2_MODE") or "local").strip().lower() == "online"
     if online:
-        try:
-            from agent.kimi_daemon import _kimi_bin
-            from pathlib import Path
-            bin_path = _kimi_bin()
-            bin_ok = Path(bin_path).is_file()
-            cfg_ok = (Path.home() / ".kimi-code").is_dir()
-            if bin_ok and cfg_ok:
-                ready, reason = True, ""
-            elif not bin_ok:
-                ready, reason = False, f"kimi binary not found at {bin_path!r}"
-            else:
-                ready, reason = False, "Kimi config missing at ~/.kimi-code"
-        except Exception as exc:  # noqa: BLE001
-            ready, reason = False, f"Kimi online readiness check failed: {exc}"
-        _KIMI_READY_CACHE.update({"ts": now, "ready": ready, "reason": reason})
-        return ready, reason
+        from pathlib import Path
+        if not kimi_daemon.binary_available():
+            return False, "Kimi Code is unavailable on this server."
+        if not (Path.home() / ".kimi-code").is_dir():
+            return False, "Kimi Code is not configured."
+        return True, ""
+    if not kimi_daemon.can_start():
+        return False, "Kimi Code is not installed."
     try:
-        async with httpx.AsyncClient(timeout=1.0) as client:
-            r = await client.get(f"{kimi_base_url()}/api/v1/auth")
+        async with httpx.AsyncClient(timeout=1.0, trust_env=False) as client:
+            r = await client.get(f"{kimi_daemon.base_url()}/api/v1/auth")
             if r.status_code == 200:
                 data = (r.json() or {}).get("data") or {}
                 ready = bool(data.get("ready"))
@@ -94,8 +86,8 @@ async def _kimi_ready_status() -> tuple[bool, str]:
                     )
                 else:
                     reason = ""
-    except Exception as exc:  # noqa: BLE001
-        reason = f"Kimi daemon not reachable: {exc}"
+    except (httpx.HTTPError, ValueError, TypeError, AttributeError):
+        reason = "Kimi Code is temporarily unavailable."
     _KIMI_READY_CACHE.update({"ts": now, "ready": ready, "reason": reason})
     return ready, reason
 
@@ -107,12 +99,14 @@ async def list_all_models() -> dict:
     Kimi-code models are decorated with `disabled` + `disabled_reason` when
     the local kimi daemon is unreachable or has no provider configured.
     """
-    kimi_ready, kimi_reason = await _kimi_ready_status()
+    models = [m.to_public_dict() for m in list_models()]
+    kimi_ready, kimi_reason = True, ""
+    if any(row.get("engine") == "kimi-code" for row in models):
+        kimi_ready, kimi_reason = await _kimi_ready_status()
     online = _runtime_mode() != "local"
     expert_model = get_expert_model_id()
     models_out = []
-    for m in list_models():
-        d = m.to_public_dict()
+    for d in models:
         if d.get("engine") == "kimi-code" and not kimi_ready:
             d["disabled"] = True
             d["disabled_reason"] = kimi_reason

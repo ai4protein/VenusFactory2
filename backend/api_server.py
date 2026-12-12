@@ -85,26 +85,14 @@ async def lifespan(app: FastAPI):
     analytics_store.ensure_initialized()
     logger.info("Web v2 cleanup: disabled (no automatic deletion)")
 
-    # ── Phase 1 (kimi-code engine) ─────────────────────────────────────────
-    # Best-effort: start the unified MCP HTTP server, register its URL with
-    # kimi-code's config, then spawn the kimi server. Any failure here is
-    # logged and tolerated — the legacy graph engine still works without
-    # kimi-code, and users can fall back to it via the model selector.
+    # MCP is shared by all harnesses, including installations without Kimi.
     try:
         from mcp_tools.scheduler.service import ensure_service
         await asyncio.to_thread(ensure_service)
         app.state.mcp_ready = True
     except Exception:
         app.state.mcp_ready = False
-        logger.exception("Failed to start VenusFactory MCP HTTP server (kimi engine will not work)")
-
-    try:
-        from agent.kimi_mcp_config import ensure_registered as _kimi_register_mcp
-        mcp_url = f"http://127.0.0.1:{int(os.getenv('MCP_HTTP_PORT', '8080'))}/mcp"
-        _kimi_register_mcp(mcp_url=mcp_url)
-        logger.info("kimi-code MCP config updated (venusfactory -> %s)", mcp_url)
-    except Exception:
-        logger.exception("Failed to register VenusFactory MCP with kimi-code config")
+        logger.exception("Failed to start VenusFactory MCP HTTP server")
 
     # Populate kimi_security's MCP allowlist by introspecting the local
     # FastMCP instance. Until this completes, decide() falls back to
@@ -132,39 +120,8 @@ async def lifespan(app: FastAPI):
             "(will fall back to prefix match for mcp__venusfactory__*)"
         )
 
-    # In ONLINE mode we don't spawn the shared kimi daemon — every chat
-    # session gets its own sandboxed instance via KimiSessionPool on first
-    # message. In LOCAL mode the shared daemon stays the simpler path.
-    if WEBUI_V2_MODE == "online":
-        try:
-            from agent.kimi_session_pool import get_pool as _get_kimi_pool
-            _pool = _get_kimi_pool()
-            await _pool.start_gc()
-            logger.info(
-                "kimi session pool started (cap=%d, idle_ttl=%.0fs)",
-                _pool._max, _pool._idle_ttl,
-            )
-        except Exception:
-            logger.exception("Failed to start kimi session pool (online mode will be broken)")
-    else:
-        try:
-            from agent.kimi_daemon import start_daemon as _kimi_start
-            await _kimi_start()
-        except Exception:
-            logger.exception("Failed to start kimi-code daemon (kimi engine will be unavailable)")
-
-    # Long-running approval worker: drains pending kimi approvals every few
-    # seconds independent of any chat stream. Without this, MCP tools that
-    # request approval *before* tool.call.started sit for 60s and expire with
-    # "authorizeToolExecution hook failed".
-    #
-    # LOCAL: polls the shared kimi daemon.
-    # ONLINE: polls every live KimiSessionPool instance (per-session sandbox).
-    try:
-        from agent.kimi_approval_worker import start_worker as _kimi_approval_start
-        await _kimi_approval_start()
-    except Exception:
-        logger.exception("Failed to start kimi approval worker (per-stream approver still active)")
+    from backend.web_v2.kimi_lifecycle import start_legacy_kimi, stop_legacy_kimi
+    kimi_started = await start_legacy_kimi(WEBUI_V2_MODE)
 
     # Wire the minimal default tracing processor so spans opened inside the
     # agent (LLM calls, tool invocations, plan/execute phases) are emitted to
@@ -216,23 +173,8 @@ async def lifespan(app: FastAPI):
                 await session_cleanup_task
             except (asyncio.CancelledError, Exception):
                 pass
-        try:
-            from agent.kimi_approval_worker import stop_worker as _kimi_approval_stop
-            await _kimi_approval_stop()
-        except Exception:
-            logger.exception("Failed to stop kimi approval worker cleanly")
-        if WEBUI_V2_MODE == "online":
-            try:
-                from agent.kimi_session_pool import get_pool as _get_kimi_pool
-                await _get_kimi_pool().shutdown_all()
-            except Exception:
-                logger.exception("Failed to shut down kimi session pool cleanly")
-        else:
-            try:
-                from agent.kimi_daemon import stop_daemon as _kimi_stop
-                await _kimi_stop()
-            except Exception:
-                logger.exception("Failed to stop kimi-code daemon cleanly")
+        if kimi_started:
+            await stop_legacy_kimi(WEBUI_V2_MODE)
         logger.info("VenusFactory2 API server shutting down...")
 
 
