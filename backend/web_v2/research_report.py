@@ -76,7 +76,7 @@ def model_options():
         if not is_online_mode() or option.public()['free']:
             rows.append({**option.public(), 'ready': ready})
     default = next((r['id'] for r in rows if r['id'] == cat.default_model and r['ready']), None)
-    default = default or next((r['id'] for r in rows if r['ready']), '')
+    default = default or next((r['id'] for r in rows if r['ready'] and r['free']), '')
     from backend.web_v2.research_longform import chapter_options
     return {'models': rows, 'default_model': default, 'analyses': analysis_options(), 'online': is_online_mode(),
             'prediction_panel': research_predictions.options(), 'public_services': public_services.options(), 'chapters': chapter_options(), 'minimum_chapters': MINIMUM_CHAPTERS,

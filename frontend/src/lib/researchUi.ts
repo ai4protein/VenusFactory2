@@ -82,9 +82,18 @@ export function modelAvailability(choices: ExecutionChoice[], harness: string, m
   return { ready: false, label };
 }
 
-export function preferredModel(choices: ExecutionChoice[], harness: string, current = "", fallback = "") {
-  const ready = choices.filter(c => c.harness === harness && c.ready);
-  return ready.find(c => c.model_id === current)?.model_id || ready.find(c => c.model_id === fallback)?.model_id || ready[0]?.model_id || "";
+type Route = { id: string; free?: boolean };
+
+/** Keep a selected route, but only use explicitly free routes as automatic replacements. */
+export function preferredReadyModel(ready: Route[], current = "", fallback = "") {
+  if (current && ready.some(m => m.id === current)) return current;
+  const free = ready.filter(isFreeResearchModel);
+  return free.find(m => m.id === fallback)?.id || free[0]?.id || "";
+}
+
+export function preferredModel(choices: ExecutionChoice[], models: Route[], harness: string, current = "", fallback = "") {
+  const ready = new Set(choices.filter(c => c.harness === harness && c.ready).map(c => c.model_id));
+  return preferredReadyModel(models.filter(m => ready.has(m.id)), current, fallback);
 }
 
 /** Repair a restored draft without silently switching a user's harness or opting into a paid route. */
@@ -93,8 +102,7 @@ export function restoreScientistExecution(saved: ExecutionSelection, catalog: Ex
   if (combinations.some(c => c.ready && c.harness === saved.harness && c.model_id === saved.model_id)) return saved;
 
   const harness = catalog.harnesses.some(h => h.id === saved.harness) ? saved.harness : catalog.default.harness;
-  const free = new Set(catalog.models.filter(model => model.free).map(model => model.id));
-  const model_id = preferredModel(combinations.filter(c => free.has(c.model_id)), harness, saved.model_id, catalog.default.model_id);
+  const model_id = preferredModel(combinations, catalog.models, harness, "", catalog.default.model_id);
   return model_id ? { harness, model_id } : saved;
 }
 

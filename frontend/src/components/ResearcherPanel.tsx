@@ -15,7 +15,7 @@ import { createPortal } from 'react-dom';
 import DOMPurify from 'dompurify';
 import { marked } from 'marked';
 import { ChatNotice, useDismissibleError } from "./ChatNotice";
-import { modelName, reportResumeModels } from "../lib/researchUi";
+import { modelName, preferredReadyModel, reportResumeModels } from "../lib/researchUi";
 import { ComposerSelect } from './ComposerSelect';
 import { ResearchReportReader } from './ResearchReportReader';
 import { ResearchActivity, PredictionResults, type Prediction } from './ResearchActivity';
@@ -130,7 +130,7 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
       }
       setOptions(o);
       setDraft(d => ({ ...d,
-        model: o.models.some(m => m.id === d.model && m.ready && (!o.online || m.free)) ? d.model : o.models.find(m => m.id === o.default_model && m.ready && (!o.online || m.free))?.id || o.models.find(m => m.ready && (!o.online || m.free))?.id || '',
+        model: preferredReadyModel(o.models.filter(m => m.ready && (!o.online || m.free)), d.model || o.default_model, o.default_model),
         scopes: d.configured ? d.scopes.filter(id => o.analyses.some(a => a.id === id && a.available)) : o.analyses.filter(a => a.default && a.available).map(a => a.id),
       }));
     }).catch(e => { if (alive) setError(e.message); });
@@ -334,7 +334,7 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
     {toolbarTarget && createPortal(<ComposerSelect label={job?.resumable ? tr('Writer & reviewer', '撰写与审阅') : tr('Model', '模型')} ariaLabel={job?.resumable ? tr('Resume writing and review model', '续写和审阅模型') : tr('Research model', '研究模型')} helpText={job?.resumable ? tr('Choose a free model to continue writing and reviewing from the saved report.', '选择免费模型，从已保存的报告继续撰写和审阅。') : tr('API response times vary. Please allow some time for a response.', '根据API反馈速度不一可能需要耐心等待')} value={job?.resumable ? replacement || '' : job?.model_id || model}
       disabled={busy || Boolean(job && !job.resumable) || !modelItems.length}
       onChange={id => job?.resumable ? setResumeSelection({ jobId: job.id, modelId: id }) : setModel(id)}
-      placeholder={!options ? tr('Loading…', '加载中…') : job?.resumable && modelItems.length ? tr('Choose a model', '选择模型') : tr('No models available', '暂无可用模型')}
+      placeholder={!options ? tr('Loading…', '加载中…') : modelItems.length ? tr('Choose a model', '选择模型') : tr('No models available', '暂无可用模型')}
       items={modelItems}/>, toolbarTarget)}
     {composerTarget && createPortal(<textarea className="rr-composer" aria-label={tr('Research focus', '研究重点')} placeholder={tr('What would you like to learn about this protein? (optional)', '希望重点了解这个蛋白的哪些方面？（可选）')} rows={4} maxLength={3000} value={job ? (job.focus || '') : focus} disabled={loadingJob || running || busy || !!job} onChange={e => setFocus(e.target.value)}/>, composerTarget)}
     {actionsTarget && createPortal(<div className="rr-actions"><input ref={input} type="file" hidden accept=".fa,.fasta,.faa,.pdb,.ent,.txt" onChange={e => { const files = Array.from(e.target.files || []); e.target.value = ''; if (files.length) void parseInput(files[0]); }}/><input ref={attachments} type="file" hidden multiple accept=".fa,.fasta,.faa,.pdb,.ent,.pdf,.csv,.tsv,.xlsx,.txt,.md,.json" onChange={e => { const files = Array.from(e.target.files || []); e.target.value = ''; void receiveFiles(files); }}/>{!job && <button type="button" className="rr-attach" aria-label={tr('Attach research files', '添加研究文件')} title="FASTA · PDB · PDF · CSV · XLSX" disabled={busy} onClick={() => attachments.current?.click()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 12 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9M7 13l7-7"/></svg></button>}{running ? <button className="rr-primary" onClick={() => void cancel()} disabled={busy || job?.queue?.cancel_requested}>{job?.queue?.cancel_requested ? tr('Stopping…', '正在停止…') : tr('Stop', '停止')}</button> : job?.resumable ? <button className="rr-primary" disabled={busy || !resumeReady} onClick={() => void resume()}>{tr('Continue research', '继续研究')}</button> : job ? <button className="rr-primary" disabled={busy} onClick={() => window.dispatchEvent(new Event(OPEN_NEW_CHAT))}>{tr('New Chat', '新对话')}</button> : <button className="rr-primary" disabled={loadingJob || !!selection.current.id || busy || !options || !model || !options.models.find(m => m.id === model)?.ready || (!protein && !sequences[chain]) || !scopes.length} onClick={() => void start()}>{busy ? tr('Preparing…', '准备中…') : tr('Research', '开始研究')} ↑</button>}</div>, actionsTarget)}

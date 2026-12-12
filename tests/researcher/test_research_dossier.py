@@ -2,6 +2,7 @@ import copy
 import hashlib
 import io
 import json
+import re
 import zipfile
 
 import pytest
@@ -98,7 +99,8 @@ def test_download_zip_is_owner_scoped_and_private(tmp_path, monkeypatch, saved_i
         state["input_snapshot"] = ref
     write(jobs.folder(identity) / "state.json", state)
     monkeypatch.setattr(api, "ResearchJobs", lambda: jobs)
-    app = FastAPI(); app.include_router(api.router)
+    app = FastAPI()
+    app.include_router(api.router)
     def test_owner(request: Request): return request.headers.get("x-test-owner", "bob")
     app.dependency_overrides[api.owner] = test_owner
     with TestClient(app) as client:
@@ -153,3 +155,76 @@ def test_legacy_dossier_does_not_infer_unrecorded_collection_outcomes():
     handle = build_dossier(report())
     with handle, zipfile.ZipFile(handle) as archive:
         assert json.loads(archive.read("overview.json"))["steps"] == []
+
+
+@pytest.mark.parametrize("lang", ["zh", "en"])
+def test_guide_links_only_packaged_files_and_separates_empty_from_unfinished(lang):
+    state = report()
+    state["status"] = "interrupted"
+    state["chapters"] += [
+        {"id": "ok", "title": "Data & methods", "draft": "Results", "status": "completed"},
+        {"id": "no", "title": "Bad](https://bad.invalid)\n## Injected", "status": "writing"},
+    ]
+    state["steps"] = [{"status": s} for s in ("empty", "completed", "unavailable", "pending")]
+    state["review"] = "PRIVATE_DRAFT"
+    state["source_review"] = {"status": "partial", "units": {}, "attempts": [{"response": "PRIVATE_REVIEW"}]}
+    state["predictions"] = [{"id": "missing"}, {"id": "with-csv"}]
+    raw = b"x,y\n1,2\n"
+    artifact = {"id": "with-csv", "status": "included", "content": raw, "bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(), "validation": "worker_sha256"}
+    original = copy.deepcopy(state)
+    with build_dossier(state, {"lang": lang}, [artifact]) as handle, zipfile.ZipFile(handle) as bundle:
+        guide = bundle.read("README.md").decode()
+        links = re.findall(r"\]\(([^)]+)\)", guide)
+        assert set(links) <= set(bundle.namelist())
+        assert {"report.md", "overview.json", "manifest.json", "chapters/index.json", "chapters/02.md",
+                "drafts/01.md", "drafts/editor.md", "verification/claims.json", "verification/source-review.json",
+                "references.json", "sources/001.json", "materials/001.txt", "services/001.json",
+                "analyses/001.json", "predictions/index.json", "predictions/002.csv"} <= set(links)
+        assert "1/3" in guide and "1/2" in guide and "Data & methods" in guide
+        assert not any(s in guide for s in ("PRIVATE", "Injected", "https:", ".env", "../", "inputs/"))
+        if lang == "zh":
+            assert "报告已中断" in guide and "1 项无结果 · 2 项未完成" in guide
+            assert "[Data & methods](chapters/02.md) · 已收录" in guide
+        else:
+            assert "Interrupted report" in guide and "1 empty · 2 unfinished" in guide
+            assert "[Data & methods](chapters/02.md) · Included" in guide
+    assert state == original
+
+
+def test_guide_delegates_acceptance_to_current_report_view_and_preserves_legacy_limits():
+    state = report()
+    state.update(evidence_review_required=True, completed_chapters=8, partial=False)
+    state["chapters"][0]["status"] = "completed"
+    with build_dossier(state) as handle, zipfile.ZipFile(handle) as bundle:
+        guide = bundle.read("README.md").decode()
+        assert "Incomplete report" in guide and "0/1" in guide and "At least 5" in guide
+        assert "No source review was recorded" in guide
+        assert "chapters/01.md) · Incomplete" in guide and "drafts/01.md" in guide
+        assert "verification/" not in guide and "predictions/" not in guide
+    with build_dossier({"report": "# Title", "status": "completed"}) as handle, zipfile.ZipFile(handle) as bundle:
+        guide = bundle.read("README.md").decode()
+        assert "Report complete" in guide
+        assert "chapters/" not in guide and "Recorded steps" not in guide
+        assert all(path in bundle.namelist() for path in re.findall(r"\]\(([^)]+)\)", guide))
+
+
+def test_guide_bounds_large_source_lists_and_retains_revision_links():
+    state = report()
+    state["sources"].extend({"id": f"S{n}", "kind": "reference"} for n in range(2, 102))
+    state["chapters"][0]["draft_history"] = [{"draft": "PRIVATE_CHAPTER_VERSION"}]
+    state["review"] = "PRIVATE_REVIEW"
+    state["review_attempts"] = [{"draft": "PRIVATE_REVIEW_VERSION"}]
+    state["source_review_history"] = [{"status": "partial"}]
+    state["review_source_review_history"] = [{"status": "partial"}]
+    state["collection_partial"] = True
+    with build_dossier(state) as handle, zipfile.ZipFile(handle) as bundle:
+        guide = bundle.read("README.md").decode()
+        assert "Sources with truncated text · 1" in guide and "Evidence collection is incomplete" in guide
+        assert "Source snapshots (101)" in guide and "All files](manifest.json)" in guide
+        assert guide.count("](sources/") == 5 and "sources/101.json" in bundle.namelist()
+        assert "PRIVATE" not in guide
+        links = set(re.findall(r"\]\(([^)]+)\)", guide))
+        assert {"drafts/chapters/01/index.json", "drafts/editor/index.json",
+                "verification/previous-reviews.json", "verification/previous-editor-reviews.json"} <= links
+        assert links <= set(bundle.namelist())

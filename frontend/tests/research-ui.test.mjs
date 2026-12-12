@@ -39,8 +39,32 @@ test("model availability keeps missing keys disabled and switches to a compatibl
   ];
   assert.equal(modelAvailability(choices, "codex", "official", true).label, "未配置 Key");
   assert.equal(modelAvailability(choices, "codex", "official", false).ready, false);
-  assert.equal(preferredModel(choices, "codex", "dmx"), "openrouter");
-  assert.equal(preferredModel(choices, "codex", "openrouter"), "openrouter");
+  const models = [{ id: "dmx", free: true }, { id: "openrouter", free: true }];
+  assert.equal(preferredModel(choices, models, "codex", "dmx"), "openrouter");
+  assert.equal(preferredModel(choices, models, "codex", "openrouter"), "openrouter");
+});
+
+test('Agent and Scientist never fall back to paid or unpriced models when switching harness', async () => {
+  const { preferredModel } = await import('../src/lib/researchUi.ts');
+  const models = [{ id: 'paid', free: false }, { id: 'unknown' }, { id: 'dmx', free: true }, { id: 'router', free: true }];
+  for (const harness of ['codex', 'expert-codex', 'kimi-code', 'expert-kimi-code', 'deepseek-harness', 'expert-deepseek-harness']) {
+    const pairs = models.map(m => ({ harness, model_id: m.id, ready: true, reasons: [] }));
+    assert.equal(preferredModel(pairs, models, harness, 'retired', 'router'), 'router');
+    assert.equal(preferredModel(pairs, models, harness, 'retired', 'paid'), 'dmx');
+    assert.equal(preferredModel(pairs, models, harness, 'paid', 'router'), 'paid');
+    const paidOnly = pairs.map(c => ({ ...c, ready: ['paid', 'unknown'].includes(c.model_id) }));
+    assert.equal(preferredModel(paidOnly, models, harness, 'router', 'dmx'), '');
+    assert.equal(preferredModel(paidOnly, models, harness, '', 'paid'), '');
+    assert.equal(preferredModel(paidOnly, models, harness, 'paid', 'router'), 'paid');
+  }
+});
+
+test('Researcher only replaces unavailable writers with explicitly free routes', async () => {
+  const { preferredReadyModel } = await import('../src/lib/researchUi.ts');
+  const paid = { id: 'paid', free: false };
+  assert.equal(preferredReadyModel([paid, { id: 'free', free: true }], 'gone', 'gone'), 'free');
+  assert.equal(preferredReadyModel([paid], 'gone', 'paid'), '');
+  assert.equal(preferredReadyModel([paid], 'paid'), 'paid');
 });
 
 test('Scientist restores a ready draft pair without switching a valid choice or enabling a paid fallback', async () => {

@@ -18,3 +18,18 @@ The host-admitted computation registry `configs/rsi/paper_steps.json` is local
 configuration. Start from `paper_steps.example.json` when needed. New definitions
 are stored in `research_runs/case_definitions/` and verified by checksum; legacy
 `configs/rsi/paper_step_definitions/` entries remain readable for existing sites.
+
+## Rechecking a closed evaluation
+
+The read-only command `python scripts/rsi/evaluation/audit_closed_evidence.py SCORES REPLAY HISTORY`
+writes descriptive counts as JSON to standard output. Supply distinct original and
+replay reports with identical bytes and the matched-history recipient audit. The
+reader checks allocation totals, failures, per-method comparisons and chronological
+exposure to program history. A task that occurs for the first time within one
+experimental unit can still have been seen in another unit.
+
+A model can pass review within a goal that exhausted its budget. Report both units.
+Keep the original campaign status even when a subsequent assessment succeeds.
+For a comparison on unseen tasks, check task overlap against the project history,
+report the common starting library and total costs, and retain every assigned task.
+A failed replay leaves the corresponding efficacy comparison unresolved.

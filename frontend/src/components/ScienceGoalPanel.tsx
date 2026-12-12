@@ -170,6 +170,7 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
 
   if (!science) return null;
   const choices = catalog?.execution?.combinations || [];
+  const modelItems = executionModelItems(catalog?.execution?.models || [], choices, execution.harness, zh, false);
   const ready = choices.some(c => c.harness === execution.harness && c.model_id === execution.model_id && c.ready);
   const canStart = !active && !uploading && !pending && !busy && loaded && ready && objective.trim().length >= 5;
   const executionControls = (
@@ -177,10 +178,10 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
         <ComposerSelect label="Harness" ariaLabel="Scientist harness" value={execution.harness} disabled={pending || busy || active || !catalog}
           placeholder={say("Loading…", "加载中…")}
           items={(catalog?.execution?.harnesses || []).map(h => ({ value: h.id, label: harnessNames[h.id] || h.id, disabled: !choices.some(c => c.harness === h.id && c.ready), hint: say("Not configured", "未配置") }))}
-          onChange={harness => setExecution({ harness, model_id: preferredModel(choices, harness, execution.model_id, catalog?.execution?.default.model_id) })}/>
+          onChange={harness => setExecution({ harness, model_id: preferredModel(choices, catalog?.execution?.models || [], harness, execution.model_id, catalog?.execution?.default.model_id) })}/>
         <ComposerSelect label={say("Model", "模型")} ariaLabel="Scientist model" helpText={say("API response times vary. Please allow some time for a response.", "根据API反馈速度不一可能需要耐心等待")} value={execution.model_id} disabled={pending || busy || active || !catalog}
-          placeholder={say("No models available", "暂无可用模型")}
-          items={executionModelItems(catalog?.execution?.models || [], choices, execution.harness, zh, false)}
+          placeholder={modelItems.some(m => !m.disabled) ? say("Choose a model", "选择模型") : say("No models available", "暂无可用模型")}
+          items={modelItems}
           onChange={model_id => setExecution({ ...execution, model_id })}/>
       </div>
   );
