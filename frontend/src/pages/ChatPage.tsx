@@ -1,4 +1,5 @@
 import { browserUuid } from "../lib/browserUuid";
+import { AgentDrafts } from "../lib/agentDrafts";
 import { ChatAttachmentUploads } from "../lib/chatAttachmentUploads";
 import { conversationHistory } from "./chat/conversationHistory";
 import { ConversationCheckpoints } from "./chat/ConversationCheckpoints";
@@ -210,6 +211,17 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     return () => observer.disconnect();
   }, []);
   const [filePicker, setFilePicker] = useState<AttachmentPanel>(null);
+  const [agentDrafts] = useState(() => new AgentDrafts());
+  useLayoutEffect(() => {
+    const owner = chatMode === "science_agent" ? sessionId : "";
+    const restored = agentDrafts.sync(owner, { message, files, workspaceFiles });
+    if (!restored) return;
+    setMessage(restored.message);
+    setFiles(restored.files);
+    setWorkspaceFiles(restored.workspaceFiles);
+    setFilePicker(null);
+  }, [agentDrafts, sessionId, chatMode, message, files, workspaceFiles]);
+
   const LEGACY_SESSION_STORAGE_KEY = "vf2_active_session_id";
   const modeChoiceRevision = useRef(0);
   const [agentCatalogReady, setAgentCatalogReady] = useState(false);
@@ -500,7 +512,10 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     setSnapshot(null);
     snapshotRef.current = null;
     if (activeModeRef.current === "science_agent") {
-      if (resetDraft) { setMessage(""); setFiles([]); setWorkspaceFiles([]); }
+      if (resetDraft) {
+        agentDrafts.adopt("");
+        setMessage(""); setFiles([]); setWorkspaceFiles([]);
+      }
     } else if (resetDraft) {
       setScientistDraftRevision(value => value + 1);
     }
@@ -519,6 +534,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     try {
       await deleteChatSession(targetId);
       sessionPreviews.current.forget(targetId);
+      agentDrafts.forget(targetId);
       setSessions(previous => previous.filter(row => row.session_id !== targetId));
       const list = await fetchSessions().catch(() => sessions);
       // A delayed delete may update history, but cannot navigate a different view.
@@ -604,7 +620,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
 
   async function refreshCurrentSession(
     targetId?: string,
-    opts?: { localMode?: boolean; syncComposer?: boolean; mode?: ChatMode; updateUrl?: boolean }
+    opts?: { localMode?: boolean; syncComposer?: boolean; mode?: ChatMode; updateUrl?: boolean; finishedRun?: string }
   ) {
     const sid = targetId || sessionId;
     const requestedMode = opts?.mode ?? activeModeRef.current;
@@ -642,7 +658,10 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       setSessionId(sid);
       if (syncComposer) setModelSwitchNotice("");
       rememberActiveSession(requestedMode, sid);
-      if (requestedMode === "science_agent" && s.active_run?.kind === "agent" && isRunActive(s.active_run.status) && !abortRef.current) void reconnectRun(s, isCurrentRequest);
+      if (requestedMode === "science_agent" && s.active_run?.kind === "agent" &&
+          s.active_run.id !== opts?.finishedRun && isRunActive(s.active_run.status) && !abortRef.current) {
+        void reconnectRun(s, isCurrentRequest);
+      }
       if (!syncComposer || requestedModeRevision !== modeChoiceRevision.current) return;
       const hasHistory = (s.history?.length ?? 0) > 0;
       const nextMode = requestedMode;
@@ -702,18 +721,24 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     const controller = new AbortController();
     abortRef.current = controller; runningRef.current = true; setRunning(true);
     const ownsView = () => abortRef.current === controller && current();
+    let completed = false;
     try {
       await streamSSEFromGet(`/api/chat/sessions/${encodeURIComponent(saved.session_id)}/runs/${encodeURIComponent(run.id)}/events`,
         event => { if (ownsView()) handleStreamEvent(event); }, controller.signal,
         getChatSessionAuthHeaders(saved.session_id), saved.event_cursor || "");
+      completed = true;
     } catch (error) {
       if (ownsView() && !controller.signal.aborted) setError(error instanceof Error ? error.message : t.errStreamMsg);
     } finally {
       if (ownsView()) {
         abortRef.current = null; runningRef.current = false; setRunning(false); stopStream();
-        await refreshCurrentSession(saved.session_id, { syncComposer: false });
+        // A failed reader must yield to the existing timed recovery check.
+        // Refreshing the same active run here would immediately start another reader.
+        if (completed) {
+          await refreshCurrentSession(saved.session_id, { syncComposer: false, finishedRun: run.id }).catch(() => {});
+          await fetchSessions().catch(() => {});
+        }
       }
-      await fetchSessions();
     }
   }
 
@@ -741,12 +766,14 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   async function addComposerFiles(picked: File[]) {
     if (!picked.length) return;
     if (addingFilesRef.current || running || goalRunning || isWaitingForInteraction) { setError(lang === "zh" ? "请等待当前操作完成后添加文件。" : "Wait for the current operation before attaching files."); return; }
+    const ownsView = currentSessionView();
     addingFilesRef.current = true; setAddingFiles(true);
     try {
       await validateUploads(picked);
+      if (!ownsView()) return;
       setFiles(previous => mergeFiles(previous, picked));
       setFilePicker(previous => previous === "sources" ? null : previous); setError("");
-    } catch (error) { setError((error as Error).message); }
+    } catch (error) { if (ownsView()) setError((error as Error).message); }
     finally { addingFilesRef.current = false; setAddingFiles(false); }
   }
 
@@ -806,6 +833,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
         showActivity(activeSessionId);
         setPendingTurn(pending);
         sessionLoad.current = { target: activeSessionId, revision: sessionLoad.current.revision + 1, pending: false };
+        agentDrafts.adopt(activeSessionId);
         setSessionId(activeSessionId);
         rememberActiveSession("science_agent", activeSessionId);
         syncSessionUrl(activeSessionId, "science_agent", true);

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
+import { AgentDrafts } from '../src/lib/agentDrafts.ts';
 import { ChatAttachmentUploads } from '../src/lib/chatAttachmentUploads.ts';
 import { sessionsForMode } from '../src/lib/chatSessions.ts';
 import { runChatStreamAction, runChatUpdateAction, cancelChatStreamAction } from '../src/lib/chatActions.ts';
@@ -271,6 +272,7 @@ function deleteFixture(remove, refresh, open) {
     researcherMode: false, running: false, sessions: rows, activeModeRef: f.activeModeRef,
     refreshCurrentSession: open || f.bindings.refreshCurrentSession,
     deleteChatSession: remove, fetchSessions: refresh || (async () => rows), sessionsForMode,
+    agentDrafts: new AgentDrafts(),
     sessionPreviews: { current: { forget: id => forgotten.push(id) } },
     setSessions: update => { rows = update(rows); },
     createAndActivateSession: (...args) => drafts.push(args),
@@ -408,4 +410,70 @@ test('attachment acknowledgements belong to the same File and session and are on
   assert.deepEqual(await memo.paths('b', [first], upload), ['b/4_notes.txt']);
   assert.deepEqual(await memo.paths('a', [], upload), []);
   assert.equal(calls.length, 4);
+});
+
+test('Agent restores text, local files and Library entries only to their original draft', () => {
+  const drafts = new AgentDrafts();
+  const empty = { message: '', files: [], workspaceFiles: [] };
+  const draft = { message: 'in A', files: [new File(['txt'], 'a.txt')], workspaceFiles: [{ id: 'w' }] };
+  assert.deepEqual(drafts.sync('a', empty), empty);
+  drafts.sync('a', draft);
+  assert.deepEqual(drafts.sync('b', draft), empty);
+  drafts.sync('b', { ...empty, message: 'in B' });
+  assert.deepEqual(drafts.sync('a', empty), draft);
+  drafts.sync('a', empty);
+  assert.equal(drafts.sync('b', empty).message, 'in B');
+  drafts.forget('b');
+  assert.deepEqual(drafts.sync('a', empty), empty);
+  assert.deepEqual(drafts.sync('b', empty), empty);
+  drafts.sync('b', draft);
+  assert.deepEqual(drafts.sync('', draft), empty);
+  drafts.adopt('created');
+  assert.equal(drafts.sync('created', draft), undefined);
+  assert.deepEqual(drafts.sync('other', draft), empty);
+  assert.deepEqual(drafts.sync('created', empty), draft);
+});
+
+test('late file validation cannot add attachments or an error to the next conversation', async () => {
+  for (const fail of [false, true]) {
+    const f = pageFixture(), wait = deferred();
+    const attach = pageHandler('addComposerFiles', { ...f.bindings,
+      running: false, goalRunning: false, isWaitingForInteraction: false, addingFilesRef: { current: false },
+      setAddingFiles: () => {}, validateUploads: () => wait.promise,
+      setFiles: () => f.updates.push('file'), setFilePicker: () => f.updates.push('picker'),
+    });
+    const pending = attach([new File(['txt'], 'a.txt')]);
+    f.navigate();
+    if (fail) wait.reject(new Error('invalid'));
+    else wait.resolve();
+    await pending;
+    assert.deepEqual(f.updates, []);
+  }
+});
+
+test('a rejected replay returns to timed recovery without recursively reopening the same run', async () => {
+  const f = pageFixture();
+  f.abortRef.current = null;
+  const runningRef = { current: false };
+  const replay = pageHandler('reconnectRun', { ...f.bindings, runningRef,
+    stopStream: () => {}, getChatSessionAuthHeaders: () => ({}),
+    streamSSEFromGet: async () => { throw new Error('temporarily unavailable'); },
+    fetchSessions: async () => { throw new Error('offline'); },
+  });
+  await replay({ session_id: 'first', active_run: { id: 'run-1' } }, () => true);
+  assert.deepEqual(f.refreshes, []);
+  assert.equal(f.abortRef.current, null);
+  assert.equal(runningRef.current, false);
+  assert.ok(f.updates.some(([event, detail]) => event === 'error' && detail === 'temporarily unavailable'));
+});
+
+test('a completed replay cannot immediately rejoin itself through a stale snapshot', async () => {
+  const f = pageFixture();
+  f.abortRef.current = null;
+  const replay = pageHandler('reconnectRun', { ...f.bindings, runningRef: { current: false },
+    stopStream: () => {}, getChatSessionAuthHeaders: () => ({}),
+    streamSSEFromGet: async () => {}, fetchSessions: async () => [],
+  });
+  await replay({ session_id: 'first', active_run: { id: 'run-1' } }, () => true);
+  assert.deepEqual(f.refreshes, [['first', { syncComposer: false, finishedRun: 'run-1' }]]);
 });
