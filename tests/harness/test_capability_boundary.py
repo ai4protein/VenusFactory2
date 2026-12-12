@@ -4,7 +4,7 @@ import pytest
 from types import SimpleNamespace
 
 from agent.harness.capability_boundary import CAPABILITY_BOUNDARY
-from agent.harness.capability_guidance import discovery_instructions
+from agent.harness.capability_guidance import discovery_instructions, help_reader
 from agent.harness.tool_disclosure import ToolDisclosure
 
 
@@ -92,3 +92,23 @@ def test_alphafold_tools_keep_retrieval_and_supplied_result_analysis_distinct(fi
             assert 'pLDDT' in brief if 'plddt' in function.name else 'PAE' in brief
         else:
             assert brief.startswith('Retrieve existing AlphaFold DB')
+
+
+@pytest.mark.parametrize("text", [
+    "Use query_platform_manual for the current tutorial.",
+    "How do I attach files in VenusFactory2 Chat?",
+    "\u6a21\u578b\u5e7f\u573a\u600e\u4e48\u4f7f\u7528\uff1f",
+])
+def test_manual_reader_on_help_turn_respects_live_catalog_and_role(text):
+    reader = "query_platform_manual"
+    mapping = {reader: object()}
+    assert help_reader(text, mapping, lambda tool: tool is mapping[reader]) == reader
+    assert help_reader(text, {}, lambda tool: True) is None
+    assert help_reader(text, mapping, lambda tool: False) is None
+    mapping["submit_research_checkpoint"] = object()
+    assert help_reader(text, mapping, lambda tool: True) is None
+
+
+@pytest.mark.parametrize("text", ["Explain manual review", "How many files?", "Use VenusFactory2"])
+def test_manual_reader_is_not_added_to_unrelated_turns(text):
+    assert help_reader(text, {"query_platform_manual": object()}, lambda tool: True) is None

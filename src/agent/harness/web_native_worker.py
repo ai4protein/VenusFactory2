@@ -13,6 +13,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from .capability_boundary import CURRENT_CAPABILITY_FACTS
+from .capability_guidance import help_reader, manual_guidance
 from .contracts import Profile, Task, digest
 from .events import emit
 from .host import RuntimeContext
@@ -129,6 +130,9 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
 
     from .research_focus import admitted_tools
     focus = admitted_tools(request, mapping)
+    manual = help_reader(request["text"], mapping, available)
+    if manual:
+        focus.add(manual)
     from mcp_tools.tools.discovery.scoped import ScopedScientistCatalog
     disclosure = ToolDisclosure(mapping, schema=mcp_input_schema, allowed=available,
                                 direct=WORKSPACE_PRIMITIVES | INTERACTION_NAMES | {'submit_research_checkpoint'} | focus,
@@ -578,6 +582,13 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
                      "Before reporting completion, check the tool receipt or file content. Link the actual saved file; "
                      "do not claim a differently named output satisfies the requested filename.")
     discovery_guidance = GUIDANCE
+    if manual:
+        prompt_request = {**prompt_request, "text": (
+            "First call mcp__venusfactory__query_platform_manual now. There is no verified manual URL "
+            "until this tool returns. Answer from its results and use its exact citation_markdown.\n\n"
+            + prompt_request["text"]
+        )}
+        discovery_guidance += "\n" + manual_guidance("mcp__venusfactory__" + manual)
     if unattended:
         discovery_guidance = discovery_guidance.replace(
             "ask_user and request_confirmation remain directly available.",
