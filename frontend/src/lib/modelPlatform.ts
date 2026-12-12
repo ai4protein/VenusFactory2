@@ -17,7 +17,7 @@ import { notifyJobs } from './jobUpdates';
 export async function platform<T>(path: string, options?: RequestInit): Promise<T> {
   const request = async (): Promise<T> => {
   const res = await fetch('/api/model-platform' + path, { credentials: 'same-origin', ...options, headers: { ...(options?.method === 'POST' ? { 'Idempotency-Key': browserUuid() } : {}), ...(options?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...options?.headers } });
-  if (!res.ok) throw new Error(await readResponseError(res, computeQuotaError));
+  if (!res.ok) throw Object.assign(new Error(await readResponseError(res, computeQuotaError)), { status: res.status });
   const data = await res.json();
   if (options?.method === 'POST' && (path === '/predict' || path === '/tools/run' || path.endsWith('/retry'))) window.dispatchEvent(new Event(COMPUTE_QUOTA_CHANGED));
   if (options?.method === 'POST' && (path === '/predict' || path === '/train' || path === '/tools/run' || /\/jobs\/[^/]+\/(cancel|retry)$/.test(path))) notifyJobs('platform', data);

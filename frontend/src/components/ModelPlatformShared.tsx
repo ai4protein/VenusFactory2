@@ -1,3 +1,4 @@
+import { watchJob } from '../lib/jobProgress';
 import { ADMETResults } from './ADMETResults';
 import { useEffect, useRef, useState } from 'react';
 import { JobNumber } from './JobNumber';
@@ -55,7 +56,6 @@ export function JobProgress({ initial, onChange, inputColumns, showControls = tr
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState('');
   const [changing,setChanging]=useState(false);
-  async function control(action:'cancel'|'retry'){setChanging(true);try{const next=await post<Job>('/jobs/'+job.id+'/'+action,{});setJob(next);callback.current?.(next);}catch(e){setError((e as Error).message);}finally{setChanging(false);}}
   useEffect(()=>setJob(initial),[initial.id]);
   const resultPath = job.result?.download || '/api/model-platform/jobs/' + encodeURIComponent(job.id) + '/result';
   async function download(format: JobFile) {
@@ -72,18 +72,48 @@ export function JobProgress({ initial, onChange, inputColumns, showControls = tr
       setDownloading(false);
     }
   }
+  const [unavailable, setUnavailable] = useState(false);
+  const monitor = useRef<ReturnType<typeof watchJob> | undefined>(undefined);
   const callback = useRef(onChange); callback.current = onChange;
   const { lang } = useLang(); const zh = lang === 'zh';
-  useEffect(() => {
-    setDownloadError('');
-    let alive = true, timer: ReturnType<typeof setTimeout>, lastStatus = initial.status;
+  async function control(action: 'cancel' | 'retry') {
+    const active = monitor.current;
+    if (!active || changing) return;
+    active.pause();
+    setChanging(true);
     setError('');
-    async function poll() {
-      try { const next = await platform<Job>('/jobs/' + job.id); if (!alive) return; setJob(next); callback.current?.(next); if (next.status !== lastStatus) { lastStatus = next.status; notifyJobs('platform', next); } setError(''); if (['queued', 'running'].includes(next.status)) timer = setTimeout(poll, 1000); }
-      catch (e) { if (alive) { setError((e as Error).message); timer = setTimeout(poll, 4000); } }
+    try {
+      const next = await post<Job>('/jobs/' + job.id + '/' + action, {});
+      if (monitor.current === active) active.apply(next);
+    } catch (e) {
+      if (monitor.current !== active) return;
+      setError((e as Error).message);
+      if (action === 'cancel') void active.resume();
+    } finally {
+      if (monitor.current === active) setChanging(false);
     }
-    void poll(); return () => { alive = false; clearTimeout(timer); };
+  }
+  useEffect(() => {
+    setError('');
+    setChanging(false);
+    setUnavailable(false);
+    setDownloadError('');
+    let lastStatus = job.status;
+    const current = watchJob({
+      read: signal => platform<Job>('/jobs/' + job.id, { signal }),
+      update: next => {
+        setJob(next);
+        callback.current?.(next);
+        setError('');
+        if (next.status !== lastStatus && next.id === job.id) notifyJobs('platform', next);
+        lastStatus = next.status;
+      },
+      error: (message, permanent) => { setError(message); setUnavailable(permanent); },
+    });
+    monitor.current = current;
+    return () => { monitor.current = undefined; current.stop(); };
   }, [job.id]);
+  if (unavailable) return <p role="alert" className="mp-error">{error}</p>;
   return <section className="mp-job" aria-live="polite"><div className="mp-section-heading"><strong>{job.status === 'completed' ? (zh ? '已完成' : 'Completed') : job.status === 'cancelled' || job.status === 'failed' || job.status === 'interrupted' ? (zh ? '未完成' : 'Run stopped') : job.status === 'queued' ? (zh ? '排队中' : 'Queued') : (zh ? '正在运行' : 'Running')}</strong><span>{job.progress}%</span></div>
     <JobNumber number={job.job_number}/>{['queued','running'].includes(job.status) && <QueueState queue={job.queue}/>}<progress max="100" value={job.progress} aria-label={zh ? '运行进度' : 'Run progress'}/>{job.message && job.status !== 'queued' && !['Running','Completed','Cancelled'].includes(job.message) && <p className={job.status === 'failed' ? 'mp-error' : 'mp-muted'}>{job.message}</p>}
     {showControls && <div className="mp-job-controls">{['queued','running'].includes(job.status) && <button className="mp-button" disabled={changing||Boolean(job.queue?.cancel_requested)} onClick={()=>void control('cancel')}>{zh?'取消任务':'Cancel task'}</button>}{['failed','interrupted','cancelled'].includes(job.status) && <button className="mp-button" disabled={changing} onClick={()=>void control('retry')}>{zh?'重试':'Retry'}</button>}</div>}

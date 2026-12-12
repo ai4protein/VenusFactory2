@@ -1,9 +1,9 @@
 """HTTP boundary for browser-private models, uploads, jobs and standalone tools."""
-from urllib.parse import urlsplit
+import json
 from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, UploadFile, Query
 from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
-from backend.web_v2.model_platform import Platform
+from backend.web_v2.model_platform import Platform, attachment_outputs
 
 router = APIRouter(prefix='/api/model-platform', tags=['Model platform'])
 service = Platform()
@@ -103,15 +103,42 @@ async def job(identity: str, who=Depends(owner)):
     return await call(service.job, who, identity)
 
 
-@router.get('/jobs/{identity}/result')
-async def result(identity: str, who=Depends(owner)):
-    identity = await call(service.resolve_job, who, identity)
-    j = await call(service.owned, 'jobs', identity, who)
-    if j['status'] != 'completed':
+def _completed_result(who, identity):
+    # Resolve ownership before returning status or expiry information.
+    identity = service.resolve_job(who, identity)
+    job = service.owned('jobs', identity, who)
+    if job['status'] != 'completed':
         raise HTTPException(409, 'Results are not ready')
     path = service.root / 'results' / (identity + '.json')
-    if not await run_in_threadpool(path.is_file):
+    if not path.is_file():
         raise HTTPException(410, 'The result file is no longer available', headers={'Cache-Control': 'no-store'})
+    return identity, job, path
+
+
+def _attachment_response(path, work):
+    """Keep internal archive paths on disk only. Match the names used in the ZIP."""
+    work = work.resolve()
+    try:
+        data = json.loads(path.read_bytes())
+        for output in attachment_outputs(data):
+            output['artifacts'] = [
+                (work / name).resolve().relative_to(work).as_posix() for name in output['artifacts']
+            ]
+        content = json.dumps(data, ensure_ascii=False, allow_nan=False).encode()
+    except (OSError, ValueError, TypeError, RuntimeError):
+        # Never echo an invalid host path from a historical result.
+        raise HTTPException(410, 'Result files are unavailable', headers={'Cache-Control': 'no-store'}) from None
+    return Response(content, media_type='application/json', headers={
+        'Content-Disposition': 'attachment; filename="results.json"',
+        'Cache-Control': 'no-store',
+    })
+
+
+@router.get('/jobs/{identity}/result')
+async def result(identity: str, who=Depends(owner)):
+    identity, job, path = await call(_completed_result, who, identity)
+    if not isinstance(job.get('result'), dict) or job['result'].get('artifacts_download'):
+        return await run_in_threadpool(_attachment_response, path, service.root / 'work' / identity)
     return FileResponse(path, media_type='application/json', filename='results.json', headers={'Cache-Control': 'no-store'})
 
 
@@ -121,7 +148,11 @@ async def jobs(who=Depends(owner)):
 
 @router.get('/jobs/{identity}/artifacts')
 async def artifacts(identity: str, who=Depends(owner)):
-    archive=await call(service.artifact_archive,who,identity)
+    identity, _, _ = await call(_completed_result, who, identity)
+    try:
+        archive = await run_in_threadpool(service.artifact_archive, who, identity)
+    except (OSError, ValueError, RuntimeError):
+        raise HTTPException(410, 'Result files are unavailable', headers={'Cache-Control': 'no-store'}) from None
     return FileResponse(archive,media_type='application/zip',filename='model-results.zip',headers={'Cache-Control':'no-store'})
 
 @router.post('/jobs/{identity}/cancel')

@@ -68,6 +68,22 @@ def write(path, value):
     os.replace(temp, path)
 
 
+def attachment_outputs(data):
+    """Validate the current and legacy result envelopes before file delivery."""
+    require(isinstance(data, dict), 'Invalid result')
+    outputs = data.get('outputs')
+    if outputs is None:
+        outputs = {}
+    require(isinstance(outputs, dict), 'Invalid result outputs')
+    for output in (data, *outputs.values()):
+        require(isinstance(output, dict), 'Invalid result entry')
+        files = output.get('artifacts', [])
+        require(isinstance(files, list) and all(isinstance(name, str) and name for name in files),
+                'Invalid result attachments')
+        if files:
+            yield output
+
+
 def _sequence_values(rows, column):
     sequences = []
     for row in rows:
@@ -746,8 +762,7 @@ class Platform:
         job=self.owned('jobs',identity,owner)
         require(job['status']=='completed','Results are not ready')
         result=read(self.root/'results'/(identity+'.json'))
-        files=list(result.get('artifacts',[]))
-        for value in result.get('outputs',{}).values():files.extend(value.get('artifacts',[]))
+        files = [name for output in attachment_outputs(result) for name in output['artifacts']]
         require(bool(files),'No output files')
         work=(self.root/'work'/identity).resolve()
         archive=work/'model-results.zip'
@@ -757,7 +772,7 @@ class Platform:
             try:
                 with zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_DEFLATED) as z:
                     for name in sorted(set(files)):
-                        p=Path(name)
+                        p = work / name
                         require(not p.is_symlink() and p.resolve().is_relative_to(work) and p.is_file(),'Output file is unavailable')
                         z.write(p,p.resolve().relative_to(work))
                 os.replace(temp,archive)
