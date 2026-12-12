@@ -470,7 +470,7 @@ class Platform:
         if kind=='predict' and self.model(owner,payload['model_id'])['adapter'] in {'external:'+k for k in ('ligandmpnn','antibmpnn','vina','bindcraft','boltzgen','diffdock')}: return 'api:orchestration'
         if kind=='train': return 'cpu'
         ids=[payload['model_id']] if kind=='predict' else []
-        gpu={'function','residue','evolution','structure-evolution','design','discovery','checkpoint','structure-property',
+        gpu={'function','residue','evolution','structure-evolution','design','discovery','checkpoint',
              'external:ligandmpnn','external:antibmpnn','external:bindcraft','external:boltzgen','external:diffdock'}
         return 'gpu' if any(self.model(owner, identity)['adapter'] in gpu for identity in ids) else 'cpu'
 

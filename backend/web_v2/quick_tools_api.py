@@ -3,6 +3,7 @@ from backend.web_v2.sse_events import encode_event as _sse
 
 from mcp_tools.tools.capability_policy import guard_operation
 from backend.web_v2.job_access import guard_artifact
+import hashlib
 import json
 import math
 import os
@@ -245,18 +246,35 @@ def _stage_result_file(source_path: Path, tool: str, run_id: str, kind: str) -> 
     return dst
 
 
-def _cleanup_temp_source_file(source_path: Optional[Path], staged_path: Optional[Path]) -> None:
-    """Remove intermediate source artifact after staging into canonical results."""
-    if not source_path or not source_path.exists() or not source_path.is_file():
-        return
-    if staged_path and source_path.resolve() == staged_path.resolve():
-        return
-    if ensure_within_roots(source_path, [_WEB_V2_RESULTS_ROOT]):
-        return
-    try:
-        source_path.unlink(missing_ok=True)
-    except Exception:
-        pass
+def _finalize_tool_output(
+    payload: Dict[str, Any], source: Path, run_id: str, kind: str, *,
+    chain: str = "A", task: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Stage the server-assigned output. MCP receipt paths are client labels."""
+    if payload.get("status") == "error":
+        return payload
+    info = payload.get("file_info")
+    if (not isinstance(info, dict) or source.is_symlink() or not source.is_file()
+            or not ensure_within_roots(source, [_WEB_V2_RESULTS_ROOT])
+            or source.stat().st_size == 0):
+        raise HTTPException(status_code=500, detail="The tool did not produce a result file.")
+
+    if kind in {"rsa", "sasa", "secondary_structure"}:
+        from backend.web_v2.property_results import residue_rows
+        payload["rows"] = residue_rows(json.loads(source.read_text(encoding="utf-8")), kind, chain)
+    if task is not None:
+        _apply_protein_function_label_mapping(payload, source, task)
+    staged = _stage_result_file(source, "quick_tools", run_id, kind)
+    info.update(
+        file_path=to_web_v2_public_path(staged),
+        file_name=staged.name,
+        file_size=staged.stat().st_size,
+        download_url=build_web_v2_download_url(staged),
+        run_id=run_id,
+    )
+    if "sha256" in info:
+        info["sha256"] = hashlib.sha256(staged.read_bytes()).hexdigest()
+    return payload
 
 
 def _as_json_dict(payload: Any) -> Dict[str, Any]:
@@ -869,19 +887,7 @@ def run_quick_tool_protein_function(body: ProteinFunctionRunBody):
         model_name=body.model_name,
         output_file=str(temp_output),
     )
-    payload = _as_json_dict(result)
-    file_info = payload.get("file_info") if isinstance(payload, dict) else None
-    source_path = Path(str(file_info.get("file_path", ""))) if isinstance(file_info, dict) else None
-    staged_path: Optional[Path] = None
-    if source_path and source_path.exists() and source_path.is_file():
-        staged_path = _stage_result_file(source_path, "quick_tools", run_id, "protein_function")
-        file_info["file_path"] = to_web_v2_public_path(staged_path)
-        file_info["file_name"] = staged_path.name
-        file_info["download_url"] = build_web_v2_download_url(staged_path)
-        file_info["run_id"] = run_id
-        _cleanup_temp_source_file(source_path, staged_path)
-    _apply_protein_function_label_mapping(payload, staged_path or source_path, body.task)
-    return payload
+    return _finalize_tool_output(_as_json_dict(result), temp_output, run_id, "protein_function", task=body.task)
 
 
 class ResidueFunctionRunBody(BaseModel):
@@ -904,17 +910,7 @@ def run_quick_tool_residue_function(body: ResidueFunctionRunBody):
         model_name=body.model_name,
         output_file=str(temp_output),
     )
-    payload = _as_json_dict(result)
-    file_info = payload.get("file_info") if isinstance(payload, dict) else None
-    source_path = Path(str(file_info.get("file_path", ""))) if isinstance(file_info, dict) else None
-    if source_path and source_path.exists() and source_path.is_file():
-        staged = _stage_result_file(source_path, "quick_tools", run_id, "residue_function")
-        file_info["file_path"] = to_web_v2_public_path(staged)
-        file_info["file_name"] = staged.name
-        file_info["download_url"] = build_web_v2_download_url(staged)
-        file_info["run_id"] = run_id
-        _cleanup_temp_source_file(source_path, staged)
-    return payload
+    return _finalize_tool_output(_as_json_dict(result), temp_output, run_id, "residue_function")
 
 
 class PropertiesRunBody(BaseModel):
@@ -931,41 +927,26 @@ def run_quick_tool_properties(body: PropertiesRunBody):
         _enforce_online_fasta_limit_for_path(safe_file_path, source="Physicochemical FASTA")
     run_id = build_run_id_utc()
 
-    def _finalize_properties_result(payload: Dict[str, Any], kind: str) -> Dict[str, Any]:
-        file_info = payload.get("file_info") if isinstance(payload, dict) else None
-        source_path = Path(str(file_info.get("file_path", ""))) if isinstance(file_info, dict) else None
-        if source_path and source_path.exists() and source_path.is_file():
-            if kind in {"rsa", "sasa", "secondary_structure"}:
-                from backend.web_v2.property_results import residue_rows
-                payload["rows"] = residue_rows(json.loads(source_path.read_text()), kind, body.chain_id)
-            staged = _stage_result_file(source_path, "quick_tools", run_id, kind)
-            file_info["file_path"] = to_web_v2_public_path(staged)
-            file_info["file_name"] = staged.name
-            file_info["download_url"] = build_web_v2_download_url(staged)
-            file_info["run_id"] = run_id
-            _cleanup_temp_source_file(source_path, staged)
-        return payload
-
     if body.task == "Physical and chemical properties":
         temp_output = _result_dir("quick_tools", run_id) / make_web_v2_result_name("physchem_raw", 1, ".json")
         result = calculate_physchem_from_fasta(safe_file_path, output_file=str(temp_output))
         payload = _as_json_dict(result)
-        return _finalize_properties_result(payload, "physchem")
+        return _finalize_tool_output(payload, temp_output, run_id, "physchem", chain=body.chain_id)
     if "Relative solvent accessible surface area" in body.task:
         temp_output = _result_dir("quick_tools", run_id) / make_web_v2_result_name("rsa_raw", 1, ".json")
         result = calculate_rsa_from_pdb(safe_file_path, chain_id=body.chain_id, output_file=str(temp_output))
         payload = _as_json_dict(result)
-        return _finalize_properties_result(payload, "rsa")
+        return _finalize_tool_output(payload, temp_output, run_id, "rsa", chain=body.chain_id)
     if "SASA value" in body.task:
         temp_output = _result_dir("quick_tools", run_id) / make_web_v2_result_name("sasa_raw", 1, ".json")
         result = calculate_sasa_from_pdb(safe_file_path, output_file=str(temp_output))
         payload = _as_json_dict(result)
-        return _finalize_properties_result(payload, "sasa")
+        return _finalize_tool_output(payload, temp_output, run_id, "sasa", chain=body.chain_id)
     if "Secondary structure" in body.task:
         temp_output = _result_dir("quick_tools", run_id) / make_web_v2_result_name("ss_raw", 1, ".json")
         result = calculate_ss_from_pdb(safe_file_path, chain_id=body.chain_id, output_file=str(temp_output))
         payload = _as_json_dict(result)
-        return _finalize_properties_result(payload, "secondary_structure")
+        return _finalize_tool_output(payload, temp_output, run_id, "secondary_structure", chain=body.chain_id)
     raise HTTPException(status_code=400, detail=f"Unsupported properties task: {body.task}")
 
 
