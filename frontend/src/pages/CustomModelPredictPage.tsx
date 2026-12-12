@@ -1,3 +1,4 @@
+import { ModelLabHeader, ModelLabActions, ModelLabProgress, ModelLabLogs, SavedModelPicker } from "../components/ModelLabPanels";
 import { ModelLabFileInput } from "../components/ModelLabSetup";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -13,7 +14,6 @@ import {
 } from "../lib/customModelApi";
 import { jobFailure, useCustomJobRun } from "../lib/useCustomJobRun";
 import { SegmentedSwitch } from "../components/SegmentedSwitch";
-import { WorkspaceFilePicker } from "../components/WorkspaceFilePicker";
 import { useLang } from "../lib/i18n";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
@@ -30,9 +30,6 @@ const STRINGS = {
     onlineUnavailable: "Online mode: unavailable",
     noOptions: "No options available",
     failedLoadMeta: "Failed to load metadata.",
-    modelFolder: "Model collection",
-    modelPath: "Saved model",
-    selectModel: "Select model",
     predictParams: "Prediction input",
     modelSettings: "Model Settings",
     plm: "PLM",
@@ -68,16 +65,10 @@ const STRINGS = {
     ss8Sequence: "SS8 Sequence",
     pdbDir: "PDB Dir",
     structureRequirePdb: "Selected structure model requires PDB Folder.",
-    previewCommand: "Preview Command",
     startPredict: "Run prediction",
     abort: "Abort",
     outputPanel: "Run monitor",
-    commandPreview: "Command Preview",
-    clickPreview: "Click Preview Command to generate CLI command.",
-    progress: "Progress",
-    noLogs: "No logs yet.",
     noFileSelected: "No file selected",
-    statusIdle: "Idle",
     statusStarting: "Starting...",
     statusRunning: "Running",
     statusCompleted: "Completed",
@@ -112,9 +103,6 @@ const STRINGS = {
     onlineUnavailable: "在线模式：不可用",
     noOptions: "暂无可选项",
     failedLoadMeta: "加载元数据失败。",
-    modelFolder: "模型集合",
-    modelPath: "已保存的模型",
-    selectModel: "请选择模型",
     predictParams: "预测参数",
     modelSettings: "模型设置",
     plm: "PLM",
@@ -150,16 +138,10 @@ const STRINGS = {
     ss8Sequence: "SS8 序列",
     pdbDir: "PDB 目录",
     structureRequirePdb: "所选结构模型需要提供 PDB 文件夹。",
-    previewCommand: "预览命令",
     startPredict: "开始预测",
     abort: "中止",
     outputPanel: "运行监控",
-    commandPreview: "命令预览",
-    clickPreview: "点击「预览命令」生成 CLI 命令。",
-    progress: "进度",
-    noLogs: "暂无日志。",
     noFileSelected: "未选择文件",
-    statusIdle: "空闲",
     statusStarting: "启动中…",
     statusRunning: "运行中",
     statusCompleted: "已完成",
@@ -186,11 +168,6 @@ const STRINGS = {
     errFileUploadFailed: "文件上传失败。"
   }
 };
-
-function isNotFoundLikeError(message: string): boolean {
-  const text = String(message || "").toLowerCase();
-  return text.includes("404") || text.includes("not found") || text.includes('{"detail":"not found"}');
-}
 
 type CustomModelPredictPageProps = {
   readonly?: boolean;
@@ -553,44 +530,18 @@ export function CustomModelPredictPage({ readonly = false, workspaceEnabled = fa
     setBatchColumns([]);
   }
 
-  const visibleError = readonly && isNotFoundLikeError(error) ? "" : error;
 
   return (
     <div className={`custom-model-page model-lab-page ${readonly ? "readonly-mode" : ""}`}>
-      <header className="chat-header">
-        <div>
-          <h2>{t.headerTitle}</h2>
-          <p>{t.headerSubtitle}</p>
-        </div>
-        {(running || cancelling || statusText) && <div role="status" className={`run-status-bar ${running ? "running" : "stopped"}`}>
-          <span className="run-status-dot" />
-          <span className="run-status-text">{cancelling ? (lang === "zh" ? "正在取消…" : "Cancelling…") : statusText || t.statusIdle}</span>
-        </div>}
-      </header>
-      {readonly && (
-        <div className="readonly-banner" role="status" aria-live="polite">
-          {t.readonlyBanner}
-        </div>
-      )}
+      <ModelLabHeader lang={lang} title={t.headerTitle} subtitle={t.headerSubtitle}
+        running={running} cancelling={cancelling} statusText={statusText}
+        readonlyMessage={readonly ? t.readonlyBanner : undefined} />
 
       <section className="custom-model-grid">
         <aside className="chat-panel left custom-model-controls">
           <fieldset className="readonly-fieldset" disabled={readonly || running || uploading}>
-          <section className="custom-section-card lab-model-card">
-            <div className="lab-model-fields">
-            <label className="lab-field">{t.modelFolder}
-              <select value={selectedFolder} onChange={(e) => setSelectedFolder(e.target.value)}>
-                {folderOptions.map((f) => <option key={f} value={f}>{f}</option>)}
-              </select>
-            </label>
-            <label className="lab-field">{t.modelPath}
-              <select value={modelPath} onChange={(e) => setModelPath(e.target.value)}>
-                <option value="">{t.selectModel}</option>
-                {modelOptions.map((m) => <option key={m.path} value={m.path}>{m.label}</option>)}
-              </select>
-            </label>
-            </div>
-          </section>
+          <SavedModelPicker lang={lang} folders={folderOptions} folder={selectedFolder} onFolder={setSelectedFolder}
+            models={modelOptions} model={modelPath} onModel={setModelPath} />
           </fieldset>
         </aside>
 
@@ -745,12 +696,8 @@ export function CustomModelPredictPage({ readonly = false, workspaceEnabled = fa
                 {predictRuleError && <div className="custom-readonly-note custom-field-span-full">{predictRuleError}</div>}
               </div>
 
-              <div className="custom-actions-inline-status">
-                <div className="custom-row custom-actions">
-                  <button type="button" className="custom-btn-secondary" disabled={readonly || running || !formReady} onClick={() => void onPreviewCommand()}>{t.previewCommand}</button>
-                  <button type="button" className="custom-btn-primary" disabled={readonly || running || !formReady} onClick={() => void onStart()}>{t.startPredict}</button>
-                </div>
-              </div>
+              <ModelLabActions lang={lang} disabled={readonly || running || !formReady} startLabel={t.startPredict}
+                onPreview={onPreviewCommand} onStart={onStart} />
             </section>
             </fieldset>
           </aside>
@@ -758,28 +705,9 @@ export function CustomModelPredictPage({ readonly = false, workspaceEnabled = fa
           <div className="chat-panel right custom-model-output custom-bottom-right">
             <h3 className="custom-output-panel-title custom-panel-title">{t.outputPanel}</h3>
             {running && <button type="button" className="custom-btn-danger" disabled={!canCancel} onClick={() => void onAbort()}>{t.abort}</button>}
-            {visibleError && <div className="error-box">{visibleError}</div>}
-            <div className="custom-inline-status-panel custom-inline-status-panel-compact">
-              <details className="custom-preview-collapse custom-command-preview-collapse">
-                <summary>{t.commandPreview}</summary>
-                <pre className="custom-command custom-command-plain">
-                  <code>{commandPreview || t.clickPreview}</code>
-                </pre>
-              </details>
-              <div className="custom-inline-status-title">{t.progress}</div>
-              <div className="custom-progress-wrap">
-                <div className="custom-progress-meta">
-                  <span>{statusText || t.statusIdle}</span>
-                  <span>{Math.round(progress * 100)}%</span>
-                </div>
-                <div className="custom-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-                  <div className="custom-progress-fill" style={{ width: `${Math.max(0, Math.min(100, progress * 100))}%` }} />
-                </div>
-              </div>
-            </div>
-            <div className="custom-log-box">
-              {logs.length ? logs.map((line, idx) => <div key={`${idx}-${line.slice(0, 20)}`}>{line}</div>) : t.noLogs}
-            </div>
+            <ModelLabProgress lang={lang} readonly={readonly} error={error} commandPreview={commandPreview}
+              statusText={statusText} progress={progress} />
+            <ModelLabLogs lang={lang} logs={logs} />
           </div>
         </section>
       </section>

@@ -1,3 +1,4 @@
+import { ModelLabHeader, ModelLabActions, ModelLabProgress, ModelLabLogs } from "../components/ModelLabPanels";
 import { ModelLabDataSource, ModelLabFileInput } from "../components/ModelLabSetup";
 import { useSearchParams } from "react-router-dom";
 import { initialProteinModel } from "../lib/modelPlazaNavigation";
@@ -21,7 +22,6 @@ import {
 } from "../lib/customModelApi";
 import { jobFailure, useCustomJobRun } from "../lib/useCustomJobRun";
 import { SegmentedSwitch } from "../components/SegmentedSwitch";
-import { WorkspaceFilePicker } from "../components/WorkspaceFilePicker";
 import { useLang } from "../lib/i18n";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
@@ -112,13 +112,9 @@ const STRINGS = {
     enableWandb: "Enable wandb",
     wandbProject: "wandb Project",
     wandbEntity: "wandb Entity",
-    previewCommand: "Preview Command",
     startTraining: "Submit training",
     abort: "Abort",
     outputPanel: "Run monitor",
-    commandPreview: "Command Preview",
-    clickPreview: "Click Preview Command to generate CLI command.",
-    progress: "Progress",
     epochLabel: "Epoch",
     stepLabel: "Step",
     trainLossLabel: "Train Loss",
@@ -134,7 +130,6 @@ const STRINGS = {
     valueCol: "Value",
     noTestMetrics: "No test metrics yet.",
     downloadCsv: "Download CSV",
-    noLogs: "No logs yet.",
     noFileSelected: "No file selected",
     statusIdle: "Idle",
     statusStarting: "Starting...",
@@ -233,13 +228,9 @@ const STRINGS = {
     enableWandb: "启用 wandb",
     wandbProject: "wandb 项目",
     wandbEntity: "wandb 用户/团队",
-    previewCommand: "预览命令",
     startTraining: "提交训练",
     abort: "中止",
     outputPanel: "运行监控",
-    commandPreview: "命令预览",
-    clickPreview: "点击「预览命令」生成 CLI 命令。",
-    progress: "进度",
     epochLabel: "轮次",
     stepLabel: "步数",
     trainLossLabel: "训练损失",
@@ -255,7 +246,6 @@ const STRINGS = {
     valueCol: "数值",
     noTestMetrics: "暂无测试指标。",
     downloadCsv: "下载 CSV",
-    noLogs: "暂无日志。",
     noFileSelected: "未选择文件",
     statusIdle: "空闲",
     statusStarting: "启动中…",
@@ -274,11 +264,6 @@ const STRINGS = {
     errTrainingFailed: "训练失败。"
   }
 };
-
-function isNotFoundLikeError(message: string): boolean {
-  const text = String(message || "").toLowerCase();
-  return text.includes("404") || text.includes("not found") || text.includes('{"detail":"not found"}');
-}
 
 type LineSeries = { name: string; values: Array<number | null>; color: string };
 
@@ -806,7 +791,6 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
     }
     return null;
   }, [logs, statusText]);
-  const visibleError = readonly && isNotFoundLikeError(error) ? "" : error;
 
   function toggleMetric(metric: string) {
     setMetrics((prev) => (prev.includes(metric) ? prev.filter((x) => x !== metric) : [...prev, metric]));
@@ -1196,21 +1180,9 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
 
   return (
     <div className={`custom-model-page model-lab-page training-page ${readonly ? "readonly-mode" : ""}`}>
-      <header className="chat-header">
-        <div>
-          <h2>{t.headerTitle}</h2>
-          <p>{t.headerSubtitle}</p>
-        </div>
-        {(running || cancelling || statusText) && <div role="status" className={`run-status-bar ${running ? "running" : "stopped"}`}>
-          <span className="run-status-dot" />
-          <span className="run-status-text">{cancelling ? (lang === "zh" ? "正在取消…" : "Cancelling…") : statusText || t.statusIdle}</span>
-        </div>}
-      </header>
-      {readonly && (
-        <div className="readonly-banner" role="status" aria-live="polite">
-          {t.readonlyBanner}
-        </div>
-      )}
+      <ModelLabHeader lang={lang} title={t.headerTitle} subtitle={t.headerSubtitle}
+        running={running} cancelling={cancelling} statusText={statusText}
+        readonlyMessage={readonly ? t.readonlyBanner : undefined} />
 
       <section className="custom-model-grid">
         <aside className="chat-panel left custom-model-controls">
@@ -1557,13 +1529,8 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
             </div></details>
             </div>
 
-            <div className="custom-actions-inline-status">
-              <div className="custom-row custom-actions">
-                <button type="button" className="custom-btn-secondary" disabled={running || !meta || !formReady} onClick={() => void onPreviewCommand()}>{t.previewCommand}</button>
-                <button type="button" className="custom-btn-primary" disabled={running || !meta || !formReady} onClick={() => void onStart()}>{t.startTraining}</button>
-
-              </div>
-            </div>
+            <ModelLabActions lang={lang} disabled={running || !meta || !formReady} startLabel={t.startTraining}
+              onPreview={onPreviewCommand} onStart={onStart} />
           </section>
           </fieldset>
           </aside>
@@ -1572,34 +1539,18 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
           <div className="training-monitor-heading"><h3 className="custom-output-panel-title custom-panel-title">{t.outputPanel}</h3>{jobNumber && <JobNumber number={jobNumber}/>}</div>
           <QueueState queue={queueStatus}/>
           {running && <button type="button" className="custom-btn-danger" disabled={!canCancel || Boolean(queueStatus?.cancel_requested)} onClick={() => void onAbort()}>{cancelling || queueStatus?.cancel_requested ? (lang === "zh" ? "正在取消…" : "Cancelling…") : (lang === "zh" ? "取消作业" : "Cancel job")}</button>}
-          {visibleError && <div className="error-box">{visibleError}</div>}
-          <div className="custom-inline-status-panel custom-inline-status-panel-compact">
-            <details className="custom-preview-collapse custom-command-preview-collapse">
-              <summary>{t.commandPreview}</summary>
-              <pre className="custom-command custom-command-plain">
-                <code>{commandPreview || t.clickPreview}</code>
-              </pre>
-            </details>
-            <div className="custom-inline-status-title">{t.progress}</div>
-            <div className="custom-progress-wrap">
-              <div className="custom-progress-meta">
-                <span>{statusText || t.statusIdle}</span>
-                <span>{Math.round(progress * 100)}%</span>
-              </div>
-              <div className="custom-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
-                <div className="custom-progress-fill" style={{ width: `${Math.max(0, Math.min(100, progress * 100))}%` }} />
-              </div>
-              <div className="custom-progress-brief">
-                <span>{t.epochLabel}: {latestEpoch != null ? `${latestEpoch + 1}/${numEpochs}` : `-/${numEpochs}`}</span>
-                <span>{t.stepLabel}: {stepText || "-"}</span>
-                <span>{t.trainLossLabel}: {formatMetricValue(latestTrainLoss)}</span>
-                <span>{t.valLossLabel}: {formatMetricValue(latestValLoss)}</span>
-                <span>
-                  {bestValMetric ? `${bestValMetric.key.toUpperCase()}: ${formatMetricValue(bestValMetric.value)}` : t.valMetricEmpty}
-                </span>
-              </div>
+          <ModelLabProgress lang={lang} readonly={readonly} error={error} commandPreview={commandPreview}
+            statusText={statusText} progress={progress}>
+            <div className="custom-progress-brief">
+              <span>{t.epochLabel}: {latestEpoch != null ? `${latestEpoch + 1}/${numEpochs}` : `-/${numEpochs}`}</span>
+              <span>{t.stepLabel}: {stepText || "-"}</span>
+              <span>{t.trainLossLabel}: {formatMetricValue(latestTrainLoss)}</span>
+              <span>{t.valLossLabel}: {formatMetricValue(latestValLoss)}</span>
+              <span>
+                {bestValMetric ? `${bestValMetric.key.toUpperCase()}: ${formatMetricValue(bestValMetric.value)}` : t.valMetricEmpty}
+              </span>
             </div>
-          </div>
+          </ModelLabProgress>
           <h3>{t.trainingCurves}</h3>
           {curveEpochs.length > 0 ? <div className="custom-chart-grid">
             <SimpleLineChart
@@ -1650,9 +1601,10 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
               </div>
             )}
           </div>
-          <details className="model-lab-logs"><summary>{t.commandPreview === 'Command Preview' ? 'Execution logs' : '执行日志'}</summary><div className="custom-log-box">
-            {logs.length ? logs.map((line, idx) => <div key={`${idx}-${line.slice(0, 20)}`}>{line}</div>) : t.noLogs}
-          </div></details>
+          <details className="model-lab-logs">
+            <summary>{lang === "zh" ? "执行日志" : "Execution logs"}</summary>
+            <ModelLabLogs lang={lang} logs={logs} />
+          </details>
         </div>
         </section>
       </section>

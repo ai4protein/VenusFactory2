@@ -10,7 +10,7 @@ import {
   validateFastaWithHeader,
   uploadQuickToolFile
 } from "../../lib/quickToolsApi";
-import { QuickToolsLayout } from "./QuickToolsLayout";
+import { ToolTaskLayout } from "../../components/ToolTaskLayout";
 import { QuickToolResultPanel } from "./QuickToolResultPanel";
 import { WorkspaceFilePicker } from "../../components/WorkspaceFilePicker";
 import { useLang } from "../../lib/i18n";
@@ -143,7 +143,8 @@ export function DirectedEvolutionPage({ workspaceEnabled = false }: DirectedEvol
   }
 
   return (
-    <QuickToolsLayout
+    <ToolTaskLayout
+      variant="quick"
       title={t.title}
       subtitle={t.subtitle}
       running={running}

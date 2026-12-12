@@ -1,8 +1,9 @@
-import { ReactNode } from "react";
-import { PageFooter } from "../../components/PageFooter";
-import { useLang } from "../../lib/i18n";
+import type { ReactNode } from "react";
+import { PageFooter } from "./PageFooter";
+import { useLang } from "../lib/i18n";
 
-type QuickToolsLayoutProps = {
+type ToolTaskLayoutProps = {
+  variant: "quick" | "advanced";
   title: string;
   subtitle: string;
   running: boolean;
@@ -17,10 +18,12 @@ const STRINGS = {
   zh: { running: "任务运行中", idle: "就绪", progress: "进度", runningLabel: "运行中…" }
 };
 
-export function QuickToolsLayout(props: QuickToolsLayoutProps) {
+export function ToolTaskLayout(props: ToolTaskLayoutProps) {
   const t = useLang().t(STRINGS);
+  const layout = props.variant === "quick" ? "quick-tools-v2" : "advanced-tools";
+  const percent = Math.round(Math.max(0, Math.min(1, props.progress ?? 0)) * 100);
   return (
-    <div className="quick-tools-v2-page">
+    <div className={`${layout}-page`}>
       <header className="chat-header">
         <div>
           <h2>{props.title}</h2>
@@ -32,9 +35,9 @@ export function QuickToolsLayout(props: QuickToolsLayoutProps) {
         </div>
       </header>
 
-      <section className="quick-tools-v2-grid">
-        <aside className="chat-panel left quick-tools-v2-left">{props.left}</aside>
-        <section className="chat-panel center quick-tools-v2-right">{props.right}</section>
+      <section className={`${layout}-grid`}>
+        <aside className={`chat-panel left ${layout}-left`}>{props.left}</aside>
+        <section className={`chat-panel center ${layout}-right`}>{props.right}</section>
       </section>
       {props.running && (
         <section className="chat-panel custom-section-card">
@@ -42,18 +45,18 @@ export function QuickToolsLayout(props: QuickToolsLayoutProps) {
           <div className="custom-progress-wrap">
             <div className="custom-progress-meta">
               <span>{props.progressMessage || t.runningLabel}</span>
-              <span>{Math.round(Math.max(0, Math.min(1, props.progress ?? 0)) * 100)}%</span>
+              <span>{percent}%</span>
             </div>
             <div
               className="custom-progress-track"
               role="progressbar"
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuenow={Math.round(Math.max(0, Math.min(1, props.progress ?? 0)) * 100)}
+              aria-valuenow={percent}
             >
               <div
                 className="custom-progress-fill"
-                style={{ width: `${Math.round(Math.max(0, Math.min(1, props.progress ?? 0)) * 100)}%` }}
+                style={{ width: `${percent}%` }}
               />
             </div>
           </div>
