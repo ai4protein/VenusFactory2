@@ -240,8 +240,11 @@ A push to `main` does not update an already running service.
 Before upgrades, check active jobs and publish one frontend build to both modes.
 The bundled launcher (`scripts/deploy_services.py`) checks Agent, Scientist and
 Researcher configuration and the Model Plaza catalog, and API/MCP health
-before starting its tunnel. Empty catalogs are permitted for a fresh installation
-without configured API keys; broken or malformed catalogs are not ready. These startup checks make no LLM requests
+before starting its tunnel. In a joint deployment the online API and its MCP
+service must pass all their checks before FRP starts. Local checks can finish
+later. The deployment stays in the starting state until both modes pass and
+retains the startup deadline. A fresh installation may have empty catalogs.
+Broken or malformed catalogs fail readiness. These startup checks make no LLM requests
 and submit no prediction or training jobs. Failed checks record the service port,
 endpoint and failure type in `pending_checks` without storing response bodies.
 The private `runtime/services/deployment.json` records the startup time, Git

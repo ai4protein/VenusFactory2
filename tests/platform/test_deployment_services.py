@@ -283,3 +283,63 @@ def test_supervisor_backoff_is_independent_and_recovers():
     for timestamp in (5, 65):
         assert supervisor.tick(healthy, timestamp, start) is healthy
     assert supervisor.failures == 0 and len(starts) == 2
+
+
+@pytest.mark.parametrize("blocked", ["api", "mcp"])
+def test_public_pair_must_be_ready_but_local_may_still_be_warming(tmp_path, monkeypatch, blocked):
+    """Record launch order without binding a socket, starting FRP or reading its config."""
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "index.html").write_text("fixture")
+    runtime = tmp_path / "runtime"
+    plans = [
+        dict(mode=mode, port=port, mcp_port=port + 1, runtime=runtime / mode, command=[mode], env={})
+        for mode, port in [("online", 47001), ("local", 47003)]
+    ]
+    events = []
+    ready = set()
+
+    class Socket:
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def setsockopt(self, *args): pass
+        def bind(self, *args): pass
+
+    class Process:
+        pid = 12345
+        def poll(self): return None
+
+    def probe(port, kind):
+        events.append(port)
+        if (port <= 47002 and kind == blocked and events.count(port) == 1
+                or port == 47003 and events.count(port) <= 2):
+            return {"path": "/ready", "reason": "warming"}
+        ready.add(port)
+        return None
+
+    def launch(command, *args, **kwargs):
+        if command[0] not in ("local", "online"):
+            events.append("frp")
+            assert ready == {47001, 47002, 47004}
+        return Process()
+
+    def monitor(children, starters, owned, state, *args):
+        assert len(children) == len(starters) == 3
+        assert state["status"] == "ready" and not state["pending_checks"]
+        events.append("all ready")
+
+    monkeypatch.setattr(deployment, "service_plan", lambda args: plans)
+    monkeypatch.setattr(deployment, "prepare_harness_home", lambda plan: None)
+    monkeypatch.setattr(deployment, "deployment_identity", lambda dist: {})
+    monkeypatch.setattr(deployment, "remember_children", lambda *args: None)
+    monkeypatch.setattr(deployment, "stop_children", lambda *args: None)
+    monkeypatch.setattr(deployment, "monitor_services", monitor)
+    monkeypatch.setattr(deployment, "launch_child", launch)
+    monkeypatch.setattr(deployment, "readiness_failure", probe)
+    monkeypatch.setattr(deployment.socket, "socket", lambda: Socket())
+    monkeypatch.setattr(deployment.signal, "signal", lambda *args: None)
+    monkeypatch.setattr(deployment.time, "sleep", lambda delay: None)
+    deployment.main(["--mode", "both", "--runtime-root", str(runtime), "--frontend-dist", str(dist),
+                     "--frp-executable", str(tmp_path / "frpc"), "--frp-config", str(tmp_path / "private.ini")])
+    assert events.count("frp") == 1
+    assert events[-4:] == ["frp", 47003, 47003, "all ready"]

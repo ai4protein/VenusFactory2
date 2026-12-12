@@ -327,18 +327,38 @@ def main(argv=None):
                                       "mcp_port": plan["mcp_port"], "log": str(logs / "web.log")})
         save()
         deadline = time.monotonic() + args.startup_timeout
-        pending = {(plan["port"], "api") for plan in plans} | {(plan["mcp_port"], "mcp") for plan in plans}
+        # Check the public pair first. A cold operator library belongs to local
+        # and must not delay the public tunnel after online passed every check.
+        checks = {
+            plan["mode"]: [(plan["port"], "api"), (plan["mcp_port"], "mcp")]
+            for plan in plans
+        }
+        pending = {check for pair in checks.values() for check in pair}
+        tunnel_mode = "online" if "online" in checks else "local"
         while pending and not stopping:
             remember_children(children, owned)
             if any(child.poll() is not None for child in children):
-                raise RuntimeError("A web process exited during startup; inspect its log")
+                raise RuntimeError("A service exited during startup; inspect its log")
             failures = []
-            for port, kind in sorted(pending):
-                failure = readiness_failure(port, kind)
-                if failure is None:
-                    pending.remove((port, kind))
-                else:
-                    failures.append({"port": port, "kind": kind, **failure})
+            for mode, checks_for_mode in checks.items():
+                for port, kind in checks_for_mode:
+                    if (port, kind) not in pending:
+                        continue
+                    failure = readiness_failure(port, kind)
+                    if failure is None:
+                        pending.remove((port, kind))
+                    else:
+                        failures.append({"port": port, "kind": kind, **failure})
+                if (mode == tunnel_mode and args.frp_executable and not stopping
+                        and len(children) == len(plans) and pending.isdisjoint(checks_for_mode)):
+                    if any(child.poll() is not None for child in children):
+                        raise RuntimeError("A service exited before forwarding; inspect its log")
+                    log = (control / "frp.log").open("ab")
+                    streams.append(log)
+                    executable = args.frp_executable.resolve()
+                    command = [str(executable), "-c", str(args.frp_config.resolve())]
+                    starters.append(partial(launch_child, command, executable.parent, log))
+                    children.append(starters[-1]())
             if state.get("pending_checks") != failures:
                 state["pending_checks"] = failures
                 save()
@@ -346,11 +366,6 @@ def main(argv=None):
                 detail = "; ".join(f"{item['kind']}:{item['port']} {item['path']} ({item['reason']})" for item in failures)
                 raise RuntimeError("Services did not become ready before the startup deadline: " + detail)
             time.sleep(.5)
-        if not stopping and args.frp_executable:
-            log = (control / "frp.log").open("ab"); streams.append(log)
-            command = [str(args.frp_executable.resolve()), "-c", str(args.frp_config.resolve())]
-            starters.append(partial(launch_child, command, args.frp_executable.resolve().parent, log))
-            children.append(starters[-1]())
         if not stopping:
             state["status"] = "ready"; save()
             print(json.dumps(state), flush=True)
