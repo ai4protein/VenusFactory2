@@ -11,54 +11,48 @@ import "./HomePage.css";
 
 const GITHUB = "https://github.com/ai4protein/VenusFactory2";
 const PAPER = "https://arxiv.org/abs/2603.27303";
-const MODELS = ["ProSST", "VenusREM", "VenusVaccine", "ProtSolM", "VenusX"];
+const MODELS = [
+  { name: "ProSST", en: "Structure-aware mutation scoring", zh: "结合结构的突变评分" },
+  { name: "VenusREM", en: "Mutation effect prediction", zh: "突变效应预测" },
+  { name: "VenusVaccine", en: "Immunogenicity", zh: "免疫原性预测" },
+  { name: "ProtSolM", en: "Protein solubility", zh: "蛋白质溶解度预测" },
+  { name: "VenusX", en: "Functional residues", zh: "功能残基识别" },
+];
 
 const COPY = {
   en: {
     title: "Recursive Self-improvement AI Agents for Protein Engineering",
-    headlineA: "Recursive Self-improvement",
-    headlineB: "AI Agents for Protein Engineering",
-    lede: "Explore a protein. Develop a model. Advance your research with agents that plan, execute, evaluate and iterate.",
+    lede: "Ask a question about a protein, run a prediction, or bring your own data to develop and evaluate a model.",
     academic: "Free for academic use", credit: "Request extra credits", maintained: "Shanghai Jiao Tong University · Shanghai Innovation Institute",
-    chat: "Chat", models: "Model Plaza", papers: "Publications", manual: "Manual", start: "Start exploring", paper: "Read the paper",
-    figure: "From sequence to scientific insight", structure: "Crambin", structureDetail: "46 residues · Experimental structure", helix: "α-helix", sheet: "β-sheet", loop: "Loop", sequence: "SEQUENCE", cycle: "Plan · Execute · Evaluate · Improve",
-    modeTitle: "One workspace. Three ways to explore.", modeLabel: "YOUR RESEARCH, YOUR WAY",
-    agentTitle: "Ask & explore", agentLead: "Ask protein questions, find evidence and run the right tools in a conversation.",
-    scientistTitle: "Create & improve", scientistLead: "Bring your data and a goal. Develop, evaluate and refine a model you can use again.",
-    researcherTitle: "Investigate in depth", researcherLead: "Bring together literature, biological databases and predictions in a detailed protein report.",
-    enter: "Open", modelLabel: "BUILT FOR PROTEINS", modelTitle: "Specialist models, ready to use.",
-    modelLead: "From mutation effects and solubility to immune properties and functional residues.", browse: "Explore all models",
-    loopLabel: "RECURSIVE SELF-IMPROVEMENT", loopTitle: "Each result informs the next step.",
-    loopLead: "Scientist turns a research goal into an evolving plan. Review the work as it runs, refine the direction and keep useful models for future questions.",
-    steps: ["Define the goal", "Build & train", "Evaluate & refine", "Register & reuse"],
-    stepNotes: ["Your question and data", "Tools and specialist models", "Evidence guides the next round", "Available in Chat and Model Plaza"],
-    pubLabel: "RESEARCH", pubTitle: "Research behind VenusFactory.",
-    pubLead: "Explore the papers and open-source projects behind VenusFactory.",
-    closeTitle: "Your next discovery starts with a question.", closeLead: "Bring your protein, your data, or an idea.",
-    licence: "Non-commercial license", back: "Back to top", structureAlt: "Ribbon representation of Crambin from PDB 1CRN; teal helices, gold beta sheets and slate loops",
+    nav: "Main navigation", chat: "Chat", models: "Model Plaza", papers: "Publications", manual: "Manual", start: "Start a chat", paper: "Read the paper",
+    helix: "α-helix", sheet: "β-sheet", loop: "Loop", residues: "46 residues",
+    structureAlt: "Crambin ribbon structure from PDB 1CRN with teal helices, gold beta sheets and slate loops",
+    modes: "Research modes", local: "Local only",
+    agentTitle: "Ask a question", agentLead: "Search databases, use tools and interpret results in a conversation.",
+    scientistTitle: "Develop a method", scientistLead: "Set a goal and supply data. Follow experiments, revisions and review.",
+    researcherTitle: "Get a protein report", researcherLead: "Combine literature, database records and predictions in a cited report.",
+    featured: "Featured models", browse: "All models",
+    loopLabel: "Scientist · RSI", loopTitle: "How Scientist works",
+    loopLead: "Each round uses the results of the last. Download the project as a ZIP with code, evaluation evidence and a report.",
+    steps: ["Define the goal", "Plan experiments", "Run and revise", "Review the evidence"],
+    cases: "Browse RSI projects", pubLabel: "AI4Protein", licence: "Non-commercial license", back: "Back to top",
   },
   zh: {
     title: "面向蛋白质工程的递归自改进 AI 智能体",
-    headlineA: "递归自改进 AI 智能体",
-    headlineB: "面向蛋白质工程",
-    lede: "从理解一个蛋白质，到开发一个新模型。让智能体规划、执行、评估与迭代，推进你的研究。",
+    lede: "围绕一个蛋白质提问、运行预测，或带上自己的数据，开发并评估新模型。",
     academic: "学术免费使用", credit: "申请额外额度", maintained: "上海交通大学 · 上海创智学院",
-    chat: "对话", models: "模型广场", papers: "研究论文", manual: "使用手册", start: "开始探索", paper: "阅读论文",
-    figure: "从蛋白质序列，到科学发现", structure: "Crambin", structureDetail: "46 个残基 · 实验结构", helix: "α 螺旋", sheet: "β 折叠", loop: "环区", sequence: "蛋白质序列", cycle: "规划 · 执行 · 评估 · 改进",
-    modeTitle: "一个工作空间，三种研究方式。", modeLabel: "从你的问题出发",
-    agentTitle: "问答与探索", agentLead: "围绕蛋白质问题展开对话，查找证据，调用合适的工具与模型。",
-    scientistTitle: "创造与改进", scientistLead: "提供数据和研究目标，开发、评估并迭代模型，积累可复用的能力。",
-    researcherTitle: "深入专题研究", researcherLead: "汇集文献、数据库与模型预测，为一个蛋白质形成全面的研究报告。",
-    enter: "进入", modelLabel: "为蛋白质研究而构建", modelTitle: "专用模型，随时调用。",
-    modelLead: "覆盖突变效应、溶解度、免疫相关性质与功能残基等研究问题。", browse: "浏览全部模型",
-    loopLabel: "递归自改进 · RSI", loopTitle: "让每一轮结果，推动下一步研究。",
-    loopLead: "Scientist 将研究目标转化为可迭代的计划。过程中查看结果、调整方向，将有用的模型注册下来，用于后续研究。",
-    steps: ["明确研究目标", "构建与训练", "评估与改进", "注册与复用"],
-    stepNotes: ["从问题和数据出发", "调用工具，开发专用模型", "根据证据推进下一轮", "在对话和模型广场继续使用"],
-    pubLabel: "研究基础", pubTitle: "VenusFactory 的研究基础",
-    pubLead: "了解 VenusFactory 背后的论文与开源项目。",
-    closeTitle: "下一次发现，从一个问题开始。", closeLead: "带上你的蛋白质、数据，或一个想法。",
-    licence: "非商用许可", back: "返回顶部", structureAlt: "根据 PDB 1CRN 坐标渲染的 Crambin 带状结构：青绿色螺旋、金色折叠与灰蓝色环区",
+    nav: "主导航", chat: "对话", models: "模型广场", papers: "研究论文", manual: "使用手册", start: "开始对话", paper: "阅读论文",
+    helix: "α 螺旋", sheet: "β 折叠", loop: "环区", residues: "46 个残基",
+    structureAlt: "Crambin 带状结构，来自 PDB 1CRN，青绿色为螺旋，金色为折叠，灰蓝色为环区",
+    modes: "研究模式", local: "仅本地可用",
+    agentTitle: "探索一个问题", agentLead: "在对话中查询数据库、调用工具，并解读分析结果。",
+    scientistTitle: "开发新方法", scientistLead: "提供研究目标与数据，跟进实验、修订和评审过程。",
+    researcherTitle: "获取蛋白质报告", researcherLead: "综合文献、数据库记录与预测结果，生成带引用的研究报告。",
+    featured: "精选模型", browse: "全部模型",
+    loopLabel: "Scientist · 递归自改进", loopTitle: "Scientist 如何开展研究",
+    loopLead: "根据每轮实验结果调整下一轮计划。项目仓库可打包为 ZIP 下载，包含代码、评估依据和研究报告。",
+    steps: ["明确目标", "制定实验计划", "执行并修订", "审查证据"],
+    cases: "浏览 RSI 项目", pubLabel: "AI4Protein", licence: "非商用许可", back: "返回顶部",
   },
 };
 
@@ -138,9 +132,10 @@ const PUBLICATIONS = [
 ];
 
 export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }) {
-  const { lang, t: translate } = useLang();
-  const t = translate(COPY);
-  const localScientist = lang === "zh" ? "仅限本地部署" : "Available in local deployments";
+  const { lang } = useLang();
+  const t = COPY[lang];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   useDocumentMeta({ title: `VenusFactory2 — ${t.title}`, description: t.lede, keywords: "RSI, recursive self-improvement, protein engineering, AI agents, VenusFactory2, ProSST, VenusREM, VenusVaccine, ProtSolM, VenusX" });
   const modes = [
     { name: "Agent", title: t.agentTitle, lead: t.agentLead, mode: "agent", icon: "chat" },
@@ -149,62 +144,117 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
   ];
   return <div className="landing" lang={lang} id="top">
     <QuotaDialog />
-    <div className="landing-announcement">
-      <span className="landing-academic"><span aria-hidden="true" className="landing-dot" />{t.academic}</span>
-      <span className="landing-announcement-divider" aria-hidden="true" />
-      <button type="button" onClick={openQuotaRequest}>{t.credit}<Arrow diagonal /></button>
-    </div>
-    <header className="landing-nav landing-wrap">
-      <LangLink to="/" className="landing-brand" aria-label="VenusFactory2">
-        <img src={LOGO_VENUS_URL} alt="" width={38} height={38} /><span>VenusFactory<sup>2</sup></span>
+    <header className="landing-nav landing-wrap" onKeyDown={event => {
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        toggle.current?.focus();
+      }
+    }}>
+      <LangLink to="/" className="landing-brand" aria-label="VenusFactory2" onClick={() => setMenuOpen(false)}>
+        <img src={LOGO_VENUS_URL} alt="" width={36} height={36} />
+        <span>VenusFactory<sup>2</sup></span>
       </LangLink>
-      <nav aria-label={lang === 'zh' ? '主导航' : 'Main navigation'}>
-        <LangLink to="/agent/chat">{t.chat}</LangLink><LangLink to="/models">{t.models}</LangLink><a href="#publications">{t.papers}</a><LangLink to="/manual/index">{t.manual}</LangLink>
+      <button type="button" className="landing-menu" ref={toggle} aria-label={t.nav}
+        aria-expanded={menuOpen} aria-controls="landing-links" onClick={() => setMenuOpen(!menuOpen)}>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+          <path d={menuOpen ? "M5 5l14 14M19 5 5 19" : "M3 6h18M3 12h18M3 18h18"} />
+        </svg>
+      </button>
+      <nav id="landing-links" data-open={menuOpen} aria-label={t.nav} onClick={() => setMenuOpen(false)}>
+        <LangLink to="/agent/chat">{t.chat}</LangLink>
+        <LangLink to="/models">{t.models}</LangLink>
+        <a href="#publications">{t.papers}</a>
+        <LangLink to="/manual/index">{t.manual}</LangLink>
+        <a href={GITHUB} target="_blank" rel="noreferrer">GitHub<Arrow diagonal /></a>
       </nav>
-      <div className="landing-nav-end"><a className="landing-github" href={GITHUB} target="_blank" rel="noreferrer">GitHub<Arrow diagonal /></a><LanguageSwitch variant="pill" /></div>
+      <LanguageSwitch variant="pill" />
     </header>
+
     <main>
       <section className="landing-hero landing-wrap" aria-labelledby="landing-title">
         <div className="landing-hero-copy">
-          <p className="landing-eyebrow"><span aria-hidden="true" />AI4PROTEIN <span className="landing-eyebrow-separator">/</span> VENUSFACTORY 2</p>
-          <h1 id="landing-title" aria-label={t.title}><span>{lang === "en" ? <>Recursive<br />Self-improvement</> : <><em className="landing-title-phrase">递归自改进</em>{" "}<em className="landing-title-phrase">AI 智能体</em></>}</span><span>{t.headlineB}</span></h1>
+          <p className="landing-eyebrow">AI4Protein</p>
+          <h1 id="landing-title" aria-label={t.title}>
+            {lang === "en" ? <>Recursive Self-improvement<br />AI Agents for <em>Protein Engineering</em></>
+              : <>面向蛋白质工程的<br /><em>递归自改进</em> AI 智能体</>}
+          </h1>
           <p className="landing-lede">{t.lede}</p>
-          <div className="landing-actions"><LangLink to="/agent/chat" className="landing-button">{t.start}<Arrow /></LangLink><a href={PAPER} target="_blank" rel="noreferrer" className="landing-text-link">{t.paper}<Arrow diagonal /></a></div>
-          <p className="landing-affiliation">{t.maintained}</p>
+          <div className="landing-actions">
+            <LangLink to="/agent/chat" className="landing-button">{t.start}<Arrow /></LangLink>
+            <LangLink to="/models" className="landing-button is-secondary">{t.models}</LangLink>
+            <a href={PAPER} target="_blank" rel="noreferrer" className="landing-text-link">{t.paper}<Arrow diagonal /></a>
+          </div>
+          <div className="landing-academic">
+            <span>{t.academic}</span>
+            <button type="button" onClick={openQuotaRequest}>{t.credit}<Arrow diagonal /></button>
+          </div>
         </div>
         <figure className="landing-science">
-          <div className="landing-figure-heading"><div><span>{t.figure}</span><strong>{t.structure}</strong></div><a href="https://www.rcsb.org/structure/1CRN" target="_blank" rel="noreferrer" className="landing-structure-source">PDB 1CRN<Arrow diagonal /></a></div>
-          <div className="landing-molecule"><img src={proteinFigure} width={868} height={697} alt={t.structureAlt} fetchPriority="high" /></div>
-          <div className="landing-structure-detail"><span>{t.structureDetail}</span><div className="landing-structure-legend"><span><i className="is-helix" />{t.helix}</span><span><i className="is-sheet" />{t.sheet}</span><span><i className="is-loop" />{t.loop}</span></div></div>
-          <figcaption><span className="landing-cycle-icon" aria-hidden="true">↻</span><span>{t.cycle}</span><span className="landing-rsi">RSI</span></figcaption>
+          <img src={proteinFigure} width={868} height={697} alt={t.structureAlt} loading="eager" />
+          <figcaption>
+            <a href="https://www.rcsb.org/structure/1CRN" target="_blank" rel="noreferrer">Crambin · 1CRN<Arrow diagonal /></a>
+            <span>{t.residues}</span>
+          </figcaption>
+          <div className="landing-legend">
+            <span>{t.helix}</span><span>{t.sheet}</span><span>{t.loop}</span>
+          </div>
         </figure>
       </section>
-      <section className="landing-modes landing-wrap" aria-labelledby="landing-modes-title">
-        <div className="landing-section-heading"><div><p className="landing-eyebrow">{t.modeLabel}</p><h2 id="landing-modes-title">{t.modeTitle}</h2></div><span className="landing-section-index" aria-hidden="true">01 — 03</span></div>
-        <div className="landing-mode-grid">{modes.map((mode, i) => {
+      <section className="landing-modes landing-wrap" aria-label={t.modes}>
+        {modes.map(mode => {
           const localOnly = mode.mode === "scientist" && !scientistAvailable;
           const content = <>
-            <div className="landing-mode-top"><ModeIcon type={mode.icon} /><span>{mode.name}</span><span className="landing-mode-number">{mode.mode === "scientist" ? "RSI" : `0${i + 1}`}</span></div>
-            <h3>{mode.title}</h3><p>{mode.lead}</p><span className="landing-mode-open">{localOnly ? localScientist : <>{t.enter} {mode.name}<Arrow /></>}</span>
+            <div className="landing-mode-top">
+              <ModeIcon type={mode.icon} />
+              <h2>{mode.name}</h2>
+              {localOnly ? <span>{t.local}</span> : <Arrow />}
+            </div>
+            <h3>{mode.title}</h3>
+            <p>{mode.lead}</p>
           </>;
-          const className = `landing-mode${mode.mode === "scientist" ? " is-scientist" : ""}`;
-          return localOnly ? <article key={mode.name} className={className} aria-disabled="true">{content}</article>
-            : <LangLink key={mode.name} to={`/agent/chat?mode=${mode.mode}`} className={className}>{content}</LangLink>;
-        })}</div>
+          return localOnly
+            ? <article key={mode.name} className="landing-mode" aria-disabled="true">{content}</article>
+            : <LangLink key={mode.name} to={`/agent/chat?mode=${mode.mode}`} className="landing-mode">{content}</LangLink>;
+        })}
       </section>
+
       <section className="landing-models landing-wrap" aria-labelledby="landing-models-title">
-        <div><p className="landing-eyebrow">{t.modelLabel}</p><h2 id="landing-models-title">{t.modelTitle}</h2><p>{t.modelLead}</p><LangLink to="/models" className="landing-text-link">{t.browse}<Arrow /></LangLink></div>
-        <div className="landing-model-list" aria-label={t.models}>{MODELS.map((name, i) => <span key={name}><span className="landing-model-symbol" aria-hidden="true">{['⌁', '↗', '✳', '≈', '⨯'][i]}</span>{name}</span>)}</div>
+        <div className="landing-section-heading">
+          <h2 id="landing-models-title">{t.featured}</h2>
+          <LangLink to="/models" className="landing-text-link">{t.browse}<Arrow /></LangLink>
+        </div>
+        <div className="landing-model-list">
+          {MODELS.map(model => <LangLink key={model.name} to={`/models?q=${encodeURIComponent(model.name)}`}>
+            <strong>{model.name}<Arrow /></strong>
+            <span>{model[lang]}</span>
+          </LangLink>)}
+        </div>
       </section>
-      <section className="landing-loop" aria-labelledby="landing-loop-title"><div className="landing-wrap">
-        <div className="landing-loop-head"><div><p className="landing-eyebrow">{t.loopLabel}</p><h2 id="landing-loop-title">{t.loopTitle}</h2></div><p>{t.loopLead}</p></div>
-        <ol className="landing-steps">{t.steps.map((step, i) => <li key={step}><span className="landing-step-number">0{i + 1}</span><h3>{step}</h3><p>{t.stepNotes[i]}</p></li>)}</ol>
-        {scientistAvailable ? <LangLink to="/agent/chat?mode=scientist" className="landing-text-link">{t.enter} Scientist<Arrow /></LangLink> : <span>{localScientist}</span>}
-      </div></section>
-      <PublicationCarousel lang={lang} title={t.pubTitle} label={t.pubLabel} />
-      <section className="landing-close landing-wrap"><div><h2>{t.closeTitle}</h2><p>{t.closeLead}</p></div><LangLink to="/agent/chat" className="landing-button">{t.start}<Arrow /></LangLink></section>
+
+      <section className="landing-loop" aria-labelledby="landing-loop-title">
+        <div className="landing-wrap">
+          <div>
+            <p className="landing-eyebrow">{t.loopLabel}</p>
+            <h2 id="landing-loop-title">{t.loopTitle}</h2>
+            <p>{t.loopLead}</p>
+            <LangLink to="/models/rsi" className="landing-text-link">{t.cases}<Arrow /></LangLink>
+          </div>
+          <ol>{t.steps.map((step, i) => <li key={step}>
+            <span aria-hidden="true">0{i + 1}</span>{step}
+          </li>)}</ol>
+        </div>
+      </section>
+      <PublicationCarousel lang={lang} title={t.papers} label={t.pubLabel} />
     </main>
-    <footer className="landing-footer landing-wrap"><div><span className="landing-footer-brand">VenusFactory<sup>2</sup></span><p>{t.maintained}</p></div><div className="landing-footer-links"><a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a><a href="https://huggingface.co/AI4Protein" target="_blank" rel="noreferrer">Hugging Face</a><a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noreferrer">{t.licence}</a><a href="#top" aria-label={t.back}>↑</a></div></footer>
+    <footer className="landing-footer landing-wrap">
+      <div><span>VenusFactory<sup>2</sup></span><p>{t.maintained}</p></div>
+      <div className="landing-footer-links">
+        <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://huggingface.co/AI4Protein" target="_blank" rel="noreferrer">Hugging Face</a>
+        <a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noreferrer">{t.licence}</a>
+        <a href="#top" aria-label={t.back}><Arrow /></a>
+      </div>
+    </footer>
   </div>;
 }
 
