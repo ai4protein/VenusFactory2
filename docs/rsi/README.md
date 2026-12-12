@@ -33,3 +33,10 @@ Keep the original campaign status even when a subsequent assessment succeeds.
 For a comparison on unseen tasks, check task overlap against the project history,
 report the common starting library and total costs, and retain every assigned task.
 A failed replay leaves the corresponding efficacy comparison unresolved.
+
+## Comparing versions of the three modes
+
+[Framework history](FRAMEWORK_HISTORY.md) covers the offline checks, review of
+new catalogue versions and a separate audit for externally scored paired studies.
+Run `python -m scripts.rsi.evaluation.framework_history run research_runs/check-001`
+from the repository root. Use a new output directory for each run.

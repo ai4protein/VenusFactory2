@@ -83,7 +83,7 @@ def load_history(folder):
         checks = entry["checks"]
         validate_checks(checks)
         expected = catalog(parent, checks)
-        if entry != expected or path.name != f"v{expected['version']:04d}.json":
+        if digest(entry) != digest(expected) or path.name != f"v{expected['version']:04d}.json":
             raise ValueError("broken catalogue lineage")
         if parent and (checks == parent["checks"] or parent["checks"].keys() - checks.keys()):
             raise ValueError("empty upgrade or removed check")
@@ -169,6 +169,8 @@ def evaluate(parent, observation, exit_code):
     delta = changes(old, observation.checks)
     expected = dict.fromkeys(old, "missing") | observation.results
     errors = list(observation.errors)
+    if observation.checks:
+        validate_checks(observation.checks)
     if exit_code not in (0, 1):
         errors.append(f"pytest exit {exit_code}")
     if not expected or any(row["total"] == 0 for row in summarize(expected).values()):
@@ -203,7 +205,7 @@ def compare(left, right):
     a, b = verify(left), verify(right)
     old, new = a["results"], b["results"]
     delta = changes(a["checks"], b["checks"])
-    common = old.keys() & new.keys() - set(delta["revised"])
+    common = (old.keys() & new.keys()) - set(delta["revised"])
     transitions = Counter((old[k], new[k]) for k in common)
     unobserved = sorted(k for k in common if "missing" in (old[k], new[k]))
     changed = sorted(
@@ -263,9 +265,11 @@ def run(out, revision):
         "python": f"{sys.version_info.major}.{sys.version_info.minor}",
         "pytest": pytest.__version__,
         "platform": platform.system(),
+        "free_catalogue": digest(read(Path("configs/harness/free_execution_catalog.json"))),
         "harness_pins": read(Path("configs/harness/versions.json")),
         "collector": digest(Path(__file__).read_text(encoding="utf-8")),
     }
+    origin = "archive-declared" if revision else "checkout"
     if not revision:
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
         if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=normal"]):
@@ -280,9 +284,9 @@ def run(out, revision):
         VENUS_WORKER_AUTOSTART="0",
         PYTEST_ADDOPTS="",
     )
-    status = int(pytest.main(["-q", "--tb=no", "-p", "no:cacheprovider", *files], plugins=[observation]))
+    status = int(pytest.main(["-p", "no:terminal", "-p", "no:cacheprovider", *files], plugins=[observation]))
     result, proposal = evaluate(parent, observation, status)
-    report = dict(result, schema=SCHEMA, revision=revision, environment=env)
+    report = dict(result, schema=SCHEMA, revision=revision, revision_source=origin, environment=env)
     report["digest"] = digest(report)
     save(out / "run.json", report)
     if proposal:
