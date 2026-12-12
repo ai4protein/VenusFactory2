@@ -1,0 +1,60 @@
+/* Shared language switch — used by LanguageSwitch component (sidebar, manual, homepage) */
+.vf2-lang {
+  display: inline-flex;
+  border: 1px solid rgba(144, 119, 88, 0.28);
+  border-radius: 999px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+}
+.vf2-lang-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #6b5e4d;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1;
+  font-family: inherit;
+}
+.vf2-lang-btn:hover:not(.active) {
+  color: #2a2520;
+}
+.vf2-lang-btn.active {
+  background: #2a2520;
+  color: #fff8e9;
+}
+.vf2-lang-pill {
+  margin-left: 0;
+}
+.vf2-lang-inline {
+  margin: 0;
+}
+.vf2-lang-compact .vf2-lang-btn {
+  padding: 3px 8px;
+  font-size: 0.72rem;
+}
+
+/* Compact mobile navigation keeps the active research workspace in view. */
+@media (max-width: 760px) {
+  .vf2-sidebar.collapsed { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .vf2-sidebar.collapsed nav { display: none; }
+}
+
+@media (max-width: 760px) {
+  .composer-row { flex-wrap: wrap; gap: 8px; }
+  .composer-controls { flex: 1 1 100%; min-width: 0; overflow-x: visible; align-items: center; }
+  .composer-row > .composer-actions { flex: 1 1 100%; justify-content: flex-end; overflow-x: visible; flex-wrap: wrap; }
+  .composer-actions > button { min-width: 36px; }
+}
+
+/* Keep Agent model and harness choices readable when the composer wraps. */
+.composer-controls.composer-controls--agent { flex-wrap: wrap; row-gap: 10px; }
+.composer-execution-shell { flex: 1 1 180px; max-width: 260px; }
+.composer-execution-shell .composer-select-meta { display: inline-flex; }
+.composer-execution-shell .composer-model-select { min-width: 0; max-width: none; text-overflow: ellipsis; }
+@media (max-width: 760px) { .composer-execution-shell { max-width: 100%; } }

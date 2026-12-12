@@ -1,0 +1,291 @@
+/* ── Rich attachments (download cards, CSV tables, images) ── */
+
+.rich-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Download card */
+.rich-download-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--text);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.rich-download-card:hover {
+  background: var(--bg);
+  border-color: var(--line-strong);
+}
+
+.rich-file-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.rich-file-icon::before { content: "F"; }
+.icon-table { background: #5b8c5a; }
+.icon-table::before { content: "T"; }
+.icon-dna { background: #6b7fb5; }
+.icon-dna::before { content: "S"; }
+.icon-cube { background: #8b6f9e; }
+.icon-cube::before { content: "3D"; font-size: 11px; }
+.icon-code { background: #c4793a; }
+.icon-code::before { content: "<>"; font-size: 11px; }
+.icon-braces { background: #4a8a9e; }
+.icon-braces::before { content: "{ }"; font-size: 10px; }
+.icon-archive { background: #7a6e5a; }
+.icon-archive::before { content: "Z"; }
+.icon-image { background: #a0627a; }
+.icon-image::before { content: "I"; }
+.icon-file { background: var(--muted); }
+
+.rich-download-name {
+  flex: 1;
+  font-size: 0.85rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rich-download-action {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* Image embed */
+.rich-image-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rich-image {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  object-fit: contain;
+  background: var(--bg-soft);
+  transition: max-height 0.25s;
+}
+
+.rich-image.expanded {
+  max-height: none;
+}
+
+.rich-image-caption {
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-left: 4px;
+}
+
+/* CSV table */
+.rich-csv-wrap {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.rich-csv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.rich-csv-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rich-csv-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.rich-csv-scroll {
+  overflow-x: auto;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.rich-csv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.rich-csv-table th,
+.rich-csv-table td {
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rich-csv-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-soft);
+  font-weight: 600;
+  color: var(--text);
+  z-index: 1;
+}
+
+.rich-csv-table tr:hover td {
+  background: rgba(143, 127, 106, 0.06);
+}
+
+.rich-csv-more {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 10px 10px;
+  background: var(--bg-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.rich-csv-more:hover {
+  background: var(--bg);
+}
+
+/* Keep the reply cursor inside the final text block, not on a separate line. */
+.chat-msg.assistant.streaming .chat-msg-body:empty::after,
+.chat-msg.assistant.streaming .chat-msg-body > :is(p, h1, h2, h3, h4, h5, h6):last-child::after,
+.chat-msg.assistant.streaming .chat-msg-body > :is(ul, ol):last-child > li:last-child::after,
+.chat-msg.assistant.streaming .chat-msg-body > blockquote:last-child > p:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent, #8b6f5a);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink-cursor 0.7s step-end infinite;
+}
+
+@keyframes blink-cursor {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-msg.assistant.streaming .chat-msg-body::after,
+  .chat-msg.assistant.streaming .chat-msg-body ::after {
+    animation: none;
+  }
+}
+
+/* ── Molstar structure viewer (inline in chat) ── */
+
+.chat-msg-structures {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.molstar-wrapper {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-strong);
+}
+
+.molstar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.molstar-label {
+  font-size: 12px;
+  font-family: "SF Mono", "Fira Code", monospace;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.molstar-download-btn {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.molstar-download-btn:hover {
+  background: var(--bg);
+}
+
+.molstar-viewport-wrap {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: #1a1a2e;
+}
+
+.molstar-viewport {
+  width: 100%;
+  height: 100%;
+}
+
+.molstar-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+.molstar-overlay-err {
+  color: #e87474;
+}
+
+@media (max-width: 760px) {
+  .molstar-viewport-wrap {
+    height: 280px;
+  }
+}
