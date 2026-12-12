@@ -30,6 +30,13 @@ Run the checks only from a trusted checkout. The collector executes repository t
 4. A reviewer inspects the change and can add the exact `candidate.json` as the next numbered JSON file in `configs/rsi/framework_history/`. Keep earlier versions unchanged. Git review is the approval boundary. Each version records a digest of the previous catalogue. The command never changes this directory. Run the checks again with the new version. If a release regresses, retain both results and use the previously reviewed Git revision as the reference.
 5. Inspect the paired transitions and any environment differences. Only a failed-to-passed transition is listed under `fixed`. The comparison is descriptive. The recorded environment covers named controls, not the machine's full state. Retain the dependency lock, archive provenance and execution logs separately.
 
+The comparison lists `comparison_limits` whenever either run has an unreviewed
+panel, the catalogues disagree, the recorded environments differ or coverage
+is missing. Raw transitions remain visible. A failed-to-passed transition is
+credited in `fixed` only on a common reviewed panel under matching recorded
+conditions. Retain the `regressions` list as alerts for every lost pass,
+including unobserved checks. These alerts alone do not establish a causal loss.
+
 ## Audit a closed comparison of learning
 
 Use this command with a plan fixed independently of the agent and dated before evaluation. It reads JSON only. No source code, data files or executable instructions are taken from study records.
@@ -84,6 +91,42 @@ A closed report contains the plan digest, the arm name, a copy of the common con
 
 Each result represents a complete assignment under a fixed retry policy. Include all requests, including retries and feedback. Accepted statuses are `pass`, `fail`, `limited`, `abstain`, `exhausted` and `error`. Only a pass contributes to the delivered success count. A missing record suppresses that group's comparison and returns a non-zero exit code. A service interruption remains a separate outcome. It cannot establish failure of a scientific hypothesis.
 
-For each mode and exposure group (`seen`, `unseen`, `unknown`), compute the final minus initial number of passes in each arm. Subtract the before-arm gain from the after-arm gain and divide by the number of allocated pairs. The output is in percentage points. A higher final score can coexist with a smaller gain. A different archive tests access to history. A change to the policy tests the approach to the task. Only a comparison of update rules addresses the stronger learning claim.
+### Material identity and prior exposure
+
+The v1 example above remains readable. Its exposure labels are declarations.
+For `venus.paired-review.v2`, also record the following in the independently
+frozen plan and use the resulting digest in both reports.
+
+- Include `rubric_sha256` in the common conditions. Give each assignment a
+  `material_sha256` object with the SHA-256 of each phase's assessment material
+  under `initial` and `final`. Copy the corresponding digest into the phase
+  result as `material_sha256`. Hash canonical material bytes without display IDs.
+- Supply `prior_material_sha256` with `before` and `after` arrays of earlier
+  material digests. Use an empty array only for a known empty history and
+  `null` for an unavailable inventory. A missing inventory yields `unknown`.
+  An overlap in just one arm yields `mixed`. Overlap in both arms yields
+  `seen`. No overlap in either inventory yields `unseen` within these records.
+- Omit the exposure label or provide the matching value. The audit rejects
+  contradictory labels, reused material and changes between plan and reports.
+  A digest checks exact content. It cannot rule out paraphrases, shared templates
+  or omissions from a submitted inventory.
+
+### Distinguish delivery from assessed outcomes
+
+The output uses `venus.paired-review.summary.v2`. For each mode and exposure
+group, subtract initial passes from final passes in each arm. Subtract the
+before-arm gain from the after-arm gain and divide by the number of allocated
+pairs to obtain the difference in percentage points. Only a comparison of
+update rules addresses whether the learning procedure changed.
+
+- `complete` tracks receipt of every assignment. The all-assignment measure
+  `delivery_difference_in_gains_pp` treats a service interruption as non-delivery.
+- `fully_scored` additionally requires independent pass/fail assessments in both
+  phases in both arms. A group's `difference_in_gains_pp` is null unless every
+  pair is scored. Report `scored_subset` with its pair and exclusion counts as
+  a conditional result. Recovery from an outage is never a scored gain.
+- A missing report row suppresses the group's all-assignment contrast and
+  produces a nonzero exit code. The command can return zero for complete records
+  that include interruptions. Check `fully_scored` before using a study contrast.
 
 Report comparable resources and uncertainty at the independent allocation level in any study. This tool gives counts and arithmetic contrasts only. It does not estimate confidence intervals, establish independence or infer causal effects. Keep synthetic, retrospective and prospective reports separate.

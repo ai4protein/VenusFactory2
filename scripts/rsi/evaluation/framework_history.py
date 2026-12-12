@@ -213,12 +213,26 @@ def compare(left, right):
         for k in a["environment"].keys() | b["environment"].keys()
         if a["environment"].get(k) != b["environment"].get(k)
     )
+    reasons = []
+    if changed:
+        reasons.append("environment_changed")
+    if (a["catalog_version"], a["catalog_digest"]) != (b["catalog_version"], b["catalog_digest"]):
+        reasons.append("different_catalogues")
+    if any(r["status"] == "review" or r["catalog_version"] < 1 or any(r["delta"].values()) for r in (a, b)):
+        reasons.append("unreviewed_checks")
+    if any(delta.values()):
+        reasons.append("different_checks")
+    if unobserved:
+        reasons.append("missing_checks")
+    comparable = not reasons
     return {
         "scope": SCHEMA,
         "before": a["revision"],
         "after": b["revision"],
         "run_digests": [a["digest"], b["digest"]],
-        "same_panel_and_environment": not (changed or any(delta.values()) or unobserved),
+        "same_panel_and_environment": comparable,
+        "comparison_limits": reasons,
+        "catalogues": [{"version": r["catalog_version"], "digest": r["catalog_digest"]} for r in (a, b)],
         "environment_changes": changed,
         "before_counts": summarize(old),
         "after_counts": summarize(new),
@@ -226,7 +240,7 @@ def compare(left, right):
         "unobserved": unobserved,
         "matching_checks": len(common),
         "transitions": {f"{x}_to_{y}": v for (x, y), v in sorted(transitions.items())},
-        "fixed": sorted(k for k in common if old[k] == "failed" and new[k] == "passed"),
+        "fixed": sorted(k for k in common if old[k] == "failed" and new[k] == "passed") if comparable else [],
         "regressions": sorted(k for k in common if old[k] == "passed" and new[k] != "passed"),
     }
 

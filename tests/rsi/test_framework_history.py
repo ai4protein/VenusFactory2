@@ -142,3 +142,34 @@ def test_different_fixture_is_a_different_contract(tmp_path, monkeypatch):
     first = fw.source_fingerprint(path)
     (tmp_path / "conftest.py").write_text("pass")
     assert fw.source_fingerprint(path) != first
+
+
+def test_changed_environment_keeps_raw_transitions_but_no_fix_credit():
+    first = observed()
+    first.results["agent/test"] = "failed"
+    old, _ = run(first, exit_code=1)
+    new, _ = run(observed())
+    assert fw.compare(old, new)["fixed"] == ["agent/test"]
+    new["environment"]["harness_pins"]["fixture"] = "2"
+    del new["digest"]
+    new["digest"] = fw.digest(new)
+    diff = fw.compare(old, new)
+    assert diff["comparison_limits"] == ["environment_changed"]
+    assert not diff["fixed"] and diff["transitions"]["failed_to_passed"] == 1
+
+
+def test_identical_review_candidates_are_not_a_reviewed_pair():
+    obs = observed()
+    obs.checks["agent/test"] = fw.digest("different test")
+    record, _ = run(obs)
+    assert record["status"] == "review"
+    result = fw.compare(record, record)
+    assert result["comparison_limits"] == ["unreviewed_checks"]
+    assert not result["same_panel_and_environment"]
+
+
+def test_shared_cases_do_not_hide_a_different_review_history():
+    original, _ = run(observed())
+    parent = fw.catalog(None, observed().checks)
+    alternate, _ = run(observed(), parent=fw.catalog(parent, observed().checks))
+    assert fw.compare(original, alternate)["comparison_limits"] == ["different_catalogues"]

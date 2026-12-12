@@ -71,7 +71,11 @@ def test_higher_final_score_can_coexist_with_lower_gain(records):
         row["initial"]["status"] = "pass"
     output = audit(plan, before, after)
     group = next(g for g in output["groups"] if g["mode"] == "agent" and g["exposure"] == "unseen")
-    assert group["allocated_per_arm"] == 2 and group["difference_in_gains_pp"] == -50
+    assert group["allocated_per_arm"] == 2 and group["delivery_difference_in_gains_pp"] == -50
+    assert group["difference_in_gains_pp"] is None
+    assert group["scored_subset"]["pairs"] == 1
+    assert group["scored_subset"]["difference_in_gains_pp"] == -100
+    assert output["complete"] and not output["fully_scored"]
     assert group["arms"]["before"]["outcomes"]["final"]["limited"] == 1
     assert group["arms"]["before"]["recorded_requests"] == 6
     assert output["changed_factor"] == "updater"
@@ -135,3 +139,81 @@ def test_plan_digest_detects_relabelled_exposure(records):
     plan["assignments"][-1]["exposure"] = "unknown"
     with pytest.raises(ValueError, match="plan"):
         audit(plan, before, after)
+
+
+@pytest.mark.parametrize("status", ["limited", "error", "exhausted", "abstain"])
+def test_recovery_is_delivery_only(records, status):
+    plan, before, after = records
+    before["results"][2]["initial"]["status"] = "pass"
+    after["results"][2]["initial"]["status"] = status
+    row = next(g for g in audit(plan, before, after)["groups"] if g["exposure"] == "seen")
+    assert row["delivery_difference_in_gains_pp"] == 100
+    assert row["difference_in_gains_pp"] is None
+    assert row["scored_subset"]["pairs"] == 0
+    assert row["scored_subset"]["difference_in_gains_pp"] is None
+
+
+def test_lost_delivery_breakdown(records):
+    plan, before, after = records
+    for i, status in enumerate(("fail", "limited")):
+        after["results"][i]["initial"]["status"] = "pass"
+        after["results"][i]["final"]["status"] = status
+    result = audit(plan, before, after)
+    assert result["exposure_basis"] == "declared_only"
+    row = next(g for g in result["groups"] if g["mode"] == "agent" and g["exposure"] == "unseen")
+    arm = row["arms"]["after"]
+    assert arm["lost_passes"] == 2 and arm["scored_regressions"] == arm["interruptions_after_pass"] == 1
+
+
+def sealed(records):
+    plan, before, after = records
+    plan["schema"] = "venus.paired-review.v2"
+    plan["prior_material_sha256"] = {"before": [], "after": []}
+    plan["common"]["rubric_sha256"] = digest("fixed spreadsheet rubric")
+    for i, row in enumerate(plan["assignments"]):
+        del row["exposure"]
+        row["material_sha256"] = {k: digest(row[k]) for k in ("initial", "final")}
+        for report in (before, after):
+            for phase, value in row["material_sha256"].items():
+                report["results"][i][phase]["material_sha256"] = value
+    for report in (before, after):
+        report["plan_digest"] = digest(plan)
+        report["common"] = deepcopy(plan["common"])
+    return plan, before, after
+
+
+@pytest.mark.parametrize(
+    "prior,expected",
+    [
+        ({"before": [], "after": []}, "unseen"),
+        ({"before": None, "after": []}, "unknown"),
+        ({"before": [], "after": [digest("initial-0")]}, "mixed"),
+        ({"before": [digest("initial-0")], "after": [digest("initial-0")]}, "seen"),
+    ],
+)
+def test_material_history_drives_exposure(records, prior, expected):
+    plan, before, after = sealed(records)
+    plan["prior_material_sha256"] = prior
+    before["plan_digest"] = after["plan_digest"] = digest(plan)
+    outcome = audit(plan, before, after)
+    assert outcome["exposure_basis"] == "material_inventory"
+    assert outcome["fully_scored"]
+    assert validate_plan(plan)[1]["0"]["exposure"] == expected
+
+
+def test_relabelled_and_substituted_content(records):
+    plan, before, after = sealed(records)
+    after["results"][0]["initial"]["material_sha256"] = digest("different table")
+    with pytest.raises(ValueError, match="changed test material"):
+        audit(plan, before, after)
+    plan["assignments"][0]["material_sha256"]["initial"] = digest("final-2")
+    with pytest.raises(ValueError, match="repeated test content"):
+        validate_plan(plan)
+
+
+def test_unsupported_unseen_label(records):
+    plan, _, _ = sealed(records)
+    plan["prior_material_sha256"]["before"] = None
+    plan["assignments"][0]["exposure"] = "unseen"
+    with pytest.raises(ValueError, match="inventory"):
+        validate_plan(plan)

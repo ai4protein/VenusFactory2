@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -12,6 +13,8 @@ PHASES = ("initial", "final")
 STATES = {"pass", "fail", "limited", "abstain", "exhausted", "error"}
 MODES = {"agent", "scientist", "researcher"}
 FACTORS = {"archive", "policy", "updater"}
+V2 = "venus.paired-review.v2"
+SCORED = {"pass", "fail"}
 
 
 def require(value, message):
@@ -23,8 +26,37 @@ def token(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def fingerprint(value):
+    return isinstance(value, str) and bool(re.fullmatch("[a-f0-9]{64}", value))
+
+
+def exposure_lists(plan):
+    if plan["schema"] != V2:
+        return None
+    require(fingerprint(plan["common"]["rubric_sha256"]), "invalid rubric digest")
+    history = plan["prior_material_sha256"]
+    require(set(history) == set(ARMS), "missing prior material inventory")
+    inventories = []
+    for arm in ARMS:
+        rows = history[arm]
+        if rows is None:
+            inventories.append(None)
+            continue
+        require(isinstance(rows, list) and all(map(fingerprint, rows)), "invalid prior material digest")
+        require(len(rows) == len(set(rows)), "duplicate prior material digest")
+        inventories.append(set(rows))
+    return inventories
+
+
+def classify(materials, histories):
+    if any(known is None for known in histories):
+        return "unknown"
+    seen = [bool(known & materials) for known in histories]
+    return "seen" if all(seen) else "mixed" if any(seen) else "unseen"
+
+
 def validate_plan(plan):
-    require(plan["schema"] == "venus.paired-review.v1", "unsupported study")
+    require(plan["schema"] in ("venus.paired-review.v1", V2), "unsupported study")
     require(plan["scope"] in ("synthetic", "retrospective", "prospective"), "unknown scope")
     common = plan["common"]
     for field in ("rubric", "model", "provider", "harness", "feedback_schedule", "initial_state"):
@@ -38,10 +70,25 @@ def validate_plan(plan):
     require(len(factors) == 1, "vary one factor per comparison")
     assignments = {}
     tests = set()
+    content = set()
+    histories = exposure_lists(plan)
     for row in plan["assignments"]:
         require(token(row["id"]) and row["id"] not in assignments, "duplicate allocation")
         require(row["mode"] in MODES and token(row["block"]), "unknown mode or block")
-        require(row["exposure"] in ("seen", "unseen", "unknown"), "unknown exposure")
+        if histories is None:
+            require(row["exposure"] in ("seen", "unseen", "unknown"), "unknown exposure")
+        else:
+            fingerprints = row["material_sha256"]
+            require(
+                set(fingerprints) == set(PHASES) and all(map(fingerprint, fingerprints.values())),
+                "invalid test material digest",
+            )
+            paired = set(fingerprints.values())
+            require(len(paired) == 2 and not paired & content, "repeated test content")
+            content.update(paired)
+            exposure = classify(paired, histories)
+            require(row.get("exposure", exposure) == exposure, "exposure contradicts inventory")
+            row = dict(row, exposure=exposure)
         for phase in PHASES:
             key = row[phase]
             require(token(key) and key not in tests, "repeated test material")
@@ -62,10 +109,35 @@ def observations(plan, assignments, report, arm):
         for phase in PHASES:
             require(row[phase]["test"] == assignments[key][phase], "substituted assessment")
             require(row[phase]["status"] in STATES, "invalid outcome")
+            if plan["schema"] == V2:
+                require(
+                    row[phase]["material_sha256"] == assignments[key]["material_sha256"][phase], "changed test material"
+                )
         cost = row["requests"]
         require(type(cost) is int and 0 <= cost <= plan["common"]["request_limit"], "invalid cost")
         results[key] = row
     return results
+
+
+def paired_effect(rows, keys):
+    """Compute the difference in gains only on jointly scored observations."""
+    eligible = [
+        key
+        for key in keys
+        if all(key in rows[arm] and rows[arm][key][phase]["status"] in SCORED for arm in ARMS for phase in PHASES)
+    ]
+    gains = {}
+    for arm in ARMS:
+        gains[arm] = sum(
+            int(rows[arm][key]["final"]["status"] == "pass") - int(rows[arm][key]["initial"]["status"] == "pass")
+            for key in eligible
+        )
+    return {
+        "pairs": len(eligible),
+        "excluded": len(keys) - len(eligible),
+        "gain_count": gains,
+        "difference_in_gains_pp": 100 * (gains["after"] - gains["before"]) / len(eligible) if eligible else None,
+    }
 
 
 def audit(plan, before, after):
@@ -90,9 +162,16 @@ def audit(plan, before, after):
                 "lost_passes": sum(
                     r["initial"]["status"] == "pass" and r["final"]["status"] != "pass" for r in observed
                 ),
+                "scored_regressions": sum(
+                    r["initial"]["status"] == "pass" and r["final"]["status"] == "fail" for r in observed
+                ),
+                "interruptions_after_pass": sum(
+                    r["initial"]["status"] == "pass" and r["final"]["status"] not in SCORED for r in observed
+                ),
             }
         complete = all(not stat["missing"] for stat in stats.values())
         diff = stats["after"]["gain_count"] - stats["before"]["gain_count"]
+        scored = paired_effect(runs, keys)
         output.append(
             {
                 "mode": mode,
@@ -100,18 +179,22 @@ def audit(plan, before, after):
                 "allocated_per_arm": len(keys),
                 "blocks": len({assignments[k]["block"] for k in keys}),
                 "arms": stats,
-                "difference_in_gains_pp": 100 * diff / len(keys) if complete else None,
+                "delivery_difference_in_gains_pp": 100 * diff / len(keys) if complete else None,
+                "scored_subset": scored,
+                "difference_in_gains_pp": scored["difference_in_gains_pp"] if not scored["excluded"] else None,
             }
         )
     return {
-        "schema": "venus.paired-review.summary.v1",
+        "schema": "venus.paired-review.summary.v2",
+        "exposure_basis": "material_inventory" if plan["schema"] == V2 else "declared_only",
         "scope": plan["scope"],
         "plan_digest": digest(plan),
         "input_digests": [digest(before), digest(after)],
         "changed_factor": factor,
         "groups": output,
         "descriptive_only": True,
-        "complete": all(g["difference_in_gains_pp"] is not None for g in output),
+        "complete": all(g["delivery_difference_in_gains_pp"] is not None for g in output),
+        "fully_scored": all(g["difference_in_gains_pp"] is not None for g in output),
     }
 
 
