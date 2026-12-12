@@ -137,14 +137,15 @@ branches such as `fix/...`, `feature/...` or `refactor/...`. The
 [cleanup workflow](../.github/workflows/branch-cleanup.yml) removes merged
 temporary branches after checking the PR, branch protection, current commit
 and other open PRs. It leaves unmerged human work and forks alone. A closed
-unmerged bot PR is eligible only for an unmodified, single bot commit. A daily
-sweep and manual run on `main` check the 100 most recently updated closed PRs
-in case an event was missed. For a direct merge, a push to `main` can remove a temporary branch
-only when its exact tip was included in the push and the branch has no PR history.
+unmerged bot PR is eligible only for an unmodified, single bot commit. The workflow
+checks the 100 most recently updated closed PRs on a regular push to `main`,
+once a day and on manual runs from `main`. This also covers squash merges.
+A direct push can remove a temporary branch only when its exact tip was
+included in the push and the branch has no PR history.
 
 [Dependabot](../.github/dependabot.yml) groups scheduled version updates each
 Monday, with one open slot each for Python, the frontend and GitHub Actions.
-Security fixes have separate allowances. Existing reviews remain open.
+Security fixes have separate allowances. Dependabot may replace superseded PRs.
 
 [Harness release watch](../.github/workflows/harness-updates.yml) checks each
 candidate on a separate read-only runner with isolated loopback inference.

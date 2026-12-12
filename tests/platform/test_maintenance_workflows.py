@@ -53,12 +53,11 @@ def test_publish_job_uses_the_checked_pin_and_no_candidate_files():
 
 def test_cleanup_uses_only_the_trusted_default_branch():
     flow = workflow("branch-cleanup")
-    assert flow["on"]["pull_request_target"] == {"types": ["closed"], "branches": ["main"]}
-    assert {"schedule", "workflow_dispatch"} <= flow["on"].keys()
+    assert set(flow["on"]) == {"push", "schedule", "workflow_dispatch"}
+    assert flow["on"]["push"] == {"branches": ["main"]}
     job = flow["jobs"]["cleanup"]
     assert job["permissions"] == {"contents": "write", "pull-requests": "read"}
-    assert "github.event.pull_request.head.repo.full_name == github.repository" in job["if"]
-    assert "github.ref == format(" in job["if"]
+    assert job["if"] == "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"
     checkout, cleanup = job["steps"]
     assert checkout["uses"].startswith("actions/checkout@")
     assert checkout["with"] == {

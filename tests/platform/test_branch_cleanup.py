@@ -1,4 +1,5 @@
 """Branch cleanup policy. All GitHub responses and remotes are local fixtures."""
+from copy import deepcopy
 import importlib.util
 import json
 import os
@@ -34,12 +35,12 @@ def live(pr):
 def job(tmp_path, monkeypatch):
     pr = pull()
     path = tmp_path / "event.json"
-    path.write_text(json.dumps({"action": "closed", "repository": {"full_name": REPO}, "pull_request": pr}))
     monkeypatch.setenv("GITHUB_EVENT_PATH", str(path))
-    monkeypatch.setenv("GITHUB_EVENT_NAME", "pull_request_target")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
     monkeypatch.setenv("GITHUB_REPOSITORY", REPO)
     monkeypatch.setenv("DEFAULT_BRANCH", "main")
-    data = SimpleNamespace(closed=[pr], current={1: pr}, live=[live(pr)], opened=[], pushed=[], history=[], default="main")
+    data = SimpleNamespace(closed=[deepcopy(pr)], current={1: pr}, live=[live(pr)],
+                           opened=[], pushed=[], history=[], default="main")
 
     def api(endpoint, *, paged=False):
         if endpoint.endswith("/branches?per_page=100"):
@@ -79,14 +80,22 @@ def test_api_flattens_all_pages_and_rejects_invalid_input(monkeypatch):
         cleanup.api("repos/sample/project/pulls", paged=True)
 
 
-def test_stale_event_with_reused_name_cannot_delete_new_head(job):
+@pytest.mark.parametrize("event", ["pull_request", "pull_request_target", "other"])
+def test_untrusted_events_never_read_or_write_repository(job, monkeypatch, event):
+    monkeypatch.setenv("GITHUB_EVENT_NAME", event)
+    monkeypatch.setattr(cleanup, "api", lambda *args, **kwargs: pytest.fail("unexpected API request"))
+    cleanup.main()
+    assert not job.pushed
+
+
+def test_stale_snapshot_with_reused_name_cannot_delete_new_head(job):
     job.current[1]["head"]["sha"] = "b" * 40
     job.live = [live(job.current[1])]
     cleanup.main()
     assert not job.pushed
 
 
-def test_merged_event_uses_exact_sha(job):
+def test_merged_pull_uses_exact_sha(job):
     cleanup.main()
     assert job.pushed == [["git", "push", "--atomic", f"--force-with-lease=refs/heads/fix/selection:{TIP}",
                            "https://github.com/sample/project.git", ":refs/heads/fix/selection"]]
@@ -198,6 +207,7 @@ def test_real_git_lease_and_atomicity(job, tmp_path, monkeypatch):
                                   "already_reachable", "advanced", "has_pr", "other_pr", "protected"])
 def test_direct_merge_only_removes_fresh_unreviewed_heads(job, monkeypatch, case):
     monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    job.closed = []
     event = {"repository": {"full_name": REPO}, "ref": "refs/heads/main", "after": TIP,
              "forced": False, "created": False, "deleted": False, "commits": [{"id": TIP}]}
     monkeypatch.setenv("GITHUB_SHA", TIP)
@@ -226,5 +236,28 @@ def test_direct_merge_only_removes_fresh_unreviewed_heads(job, monkeypatch, case
     if case == "merged":
         assert len(job.pushed) == 1
         assert [a for a in job.pushed[0] if a.startswith(":refs/")] == [":refs/heads/fix/selection"]
+    else:
+        assert not job.pushed
+
+
+@pytest.mark.parametrize("case", ["squash", "wrong_branch", "forced", "outdated", "created", "deleted"])
+def test_only_trusted_main_push_can_sweep_closed_pulls(job, monkeypatch, case):
+    # The squash commit is different from the reviewed branch tip.
+    squash = "c" * 40
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    monkeypatch.setenv("GITHUB_SHA", squash)
+    event = {"repository": {"full_name": REPO}, "ref": "refs/heads/main", "after": squash,
+             "forced": False, "created": False, "deleted": False, "commits": [{"id": squash}]}
+    if case == "wrong_branch":
+        event["ref"] = "refs/heads/release"
+    elif case == "outdated":
+        monkeypatch.setenv("GITHUB_SHA", TIP)
+    elif case != "squash":
+        event[case] = True
+    Path(os.environ["GITHUB_EVENT_PATH"]).write_text(json.dumps(event))
+    cleanup.main()
+    if case == "squash":
+        assert len(job.pushed) == 1
+        assert f"--force-with-lease=refs/heads/fix/selection:{TIP}" in job.pushed[0]
     else:
         assert not job.pushed
