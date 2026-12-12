@@ -14,6 +14,7 @@ on:
       - 'scripts/harness/open_update_pr.py'
       - 'configs/harness/versions.json'
       - 'tests/platform/test_harness_release_watch.py'
+      - '.github/workflows/harness-candidate.yml'
       - '.github/workflows/harness-updates.yml'
 
 permissions:
@@ -83,38 +84,13 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.discover.outputs.candidates) }}
+    # Each reusable run gates its own proposal. Only the publishing job can write.
+    permissions:
+      contents: write
+      pull-requests: write
     uses: ./.github/workflows/harness-candidate.yml
     with:
       harness: ${{ matrix.harness }}
       version: ${{ matrix.version }}
-
-  propose:
-    needs: discover
-    if: github.event_name != 'push' && needs.discover.outputs.candidates != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    permissions:
-      contents: write
-      pull-requests: write
-    strategy:
-      fail-fast: false
-      matrix:
-        include: ${{ fromJSON(needs.discover.outputs.candidates) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
-      - run: python -m pip install 'packaging==25.0'
-      - name: Open a draft only for a new candidate
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          HARNESS: ${{ matrix.harness }}
-          VERSION: ${{ matrix.version }}
-          PINNED: ${{ matrix.pinned }}
-        run: |
-          gh auth setup-git
-          python scripts/harness/open_update_pr.py "$HARNESS" "$VERSION" "$PINNED"
+      pinned: ${{ matrix.pinned }}
+      propose: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}

@@ -95,9 +95,15 @@ def test_propose_preserves_reviews_and_resumes_failed_pr_creation(tmp_path):
     ref = "refs/heads/automation/harness/codex/1.1.0"
     def tip():
         return cmd("git","--git-dir",str(remote),"rev-parse",ref,check=True).stdout
+    # A fresh failed proposal must not leave an orphan. If a previous run
+    # already created the exact proposal, it belongs to that run even on error.
+    assert not cmd("git", "ls-remote", "--heads", "origin", ref, check=True).stdout
+    cmd("git", "push", "origin", "HEAD:" + ref, check=True)
     created = tip()
+    cmd("git", "checkout", "--detach", initial, check=True)
+    assert cmd(*command).returncode != 0
+    assert tip() == created
     env["ERROR"] = "0"
-    cmd("git","checkout","--detach",initial,check=True)
     cmd(*command, check=True)
     assert tip() == created
     remote_pins = json.loads(cmd("git","--git-dir",str(remote),"show",ref+":configs/harness/versions.json",check=True).stdout)
@@ -112,3 +118,15 @@ def test_propose_preserves_reviews_and_resumes_failed_pr_creation(tmp_path):
     result = cmd(*command)
     assert result.returncode != 0 and "manual review" in result.stderr
     assert tip() == human
+
+
+@pytest.mark.parametrize("review,active", [(True, False), (False, True)])
+def test_ambiguous_creation_preserves_a_reviewed_or_referenced_branch(monkeypatch, review, active):
+    monkeypatch.syspath_prepend(str(releases.ROOT / "scripts/harness"))
+    from scripts.harness import open_update_pr as proposals
+
+    branch = "automation/harness/codex/1.1.0"
+    monkeypatch.setattr(proposals, "has_review", lambda *_: review)
+    monkeypatch.setattr(proposals, "active_refs", lambda _: {branch} if active else set())
+    monkeypatch.setattr(proposals, "run", lambda *_: pytest.fail("should not push"))
+    proposals.rollback_new_branch("example/project", branch, "a" * 40)
