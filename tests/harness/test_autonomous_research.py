@@ -134,7 +134,9 @@ async def test_analysis_source_execution_without_report_does_not_finish(tmp_path
     roles=[];attempts=[]
     async def consult(role,context):
         roles.append(role)
-        if catalog_kind == "categories":
+        if role == "SC":
+            assert "available_tools" not in context  # Review host evidence independently.
+        elif catalog_kind == "categories":
             assert {row["id"] for row in context["available_tools"]["categories"]} == {"compute", "databases"}
             assert context["available_tools"]["preview"] == []
         if role=='PI':return 'Preserve the supplied peptide sequences.'

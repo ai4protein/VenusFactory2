@@ -208,3 +208,66 @@ def test_technical_admission_repairs_survive_without_review_narrative():
             assert project_role_context("MLS", projected)["progress"]["publication_reviews"] == [saved]
     assert "publication_reviews" not in json.dumps(project_role_context("SC", source))
     assert source["progress"]["publication_reviews"][0] == review
+
+
+@pytest.mark.parametrize("kind", ["analysis", "tool"])
+def test_explicit_non_model_task_keeps_evidence_without_training_prompts(kind):
+    raw = task()
+    raw.update(
+        task_kind=kind,
+        resources={"budget": {"objective": raw["objective"], "max_rounds": 2}, "training": "Train a model"},
+        available_tools={"count": 4, "discovery": "Agent greeting and workspace FAQ"},
+        focused_tools=["inspect_table"],
+        research_topic={"artifact_contract": {"root": "output/"}, "model_outputs": ["fitted model"],
+                        "materials": {"experimental_data": "Inspect measurements", "prospective_models": "Fit models"}},
+        model_development={"guidance_tool": "trainer", "workflow": "Train candidates",
+                           "evidence_scope": "Model candidates", "prior_generations": {"count": 0, "generations": []}},
+    )
+    original = copy.deepcopy(raw)
+    for role in ("PI", "CBL", "MLS", "SC"):
+        view = project_role_context(role, raw)
+        assert "model_development" not in view and "task_kind" not in view
+        assert view["user_updates"] == raw["progress"]["user_updates"]
+        if role == "SC":
+            assert not {"available_tools", "focused_tools", "resources", "research_topic"} & view.keys()
+            continue
+        assert "training" not in view["resources"]
+        assert "model_outputs" not in view["research_topic"]
+        assert view["research_topic"]["materials"] == {"experimental_data": "Inspect measurements"}
+        if role == "MLS":
+            assert view["focused_tools"] == raw["focused_tools"]
+            assert view["research_topic"]["artifact_contract"] == {"root": "output/"}
+        else:
+            assert "focused_tools" not in view
+            assert view["resources"]["budget"] == {"max_rounds": 2}
+            assert view["available_tools"] == {"count": 4}
+            if role == "PI":
+                assert "artifact_contract" not in view["research_topic"]
+            else:
+                assert view["handoffs"]["PI"]["direction"] == raw["PI"]
+    assert raw == original
+
+
+def test_distinct_budget_requirements_and_training_evidence_survive_projection():
+    raw = task()
+    raw["resources"] = {"budget": {"objective": "Separate resource constraint", "max_rounds": 3}}
+    raw["model_development"].update(workflow="Train", prior_generations={"count": 1, "generations": [{"metric": 0}]})
+    for kind in ("unknown", "model", "tool", "analysis"):
+        view = project_role_context("PI", {**raw, "task_kind": kind})
+        assert view["resources"] == raw["resources"]
+        training = view["model_development"]
+        assert training["prepared_dataset"] == raw["model_development"]["prepared_dataset"]
+        assert training["prior_generations"] == raw["model_development"]["prior_generations"]
+        assert ("workflow" in training) == (kind in ("unknown", "model"))
+
+
+def test_role_instruction_audit_stores_only_fingerprint(tmp_path):
+    from agent.harness.web_research_role_context import record_context
+    from agent.scientist.prompts import fingerprint
+
+    raw = task()
+    instructions = "Distinct role-only instructions"
+    path = record_context(tmp_path, "PI", raw, project_role_context("PI", raw), instructions=instructions)
+    audit = (tmp_path / path).read_text()
+    assert json.loads(audit)["instructions"] == fingerprint(instructions)
+    assert instructions not in audit

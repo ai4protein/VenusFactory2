@@ -5,7 +5,7 @@ import hashlib
 import json
 import uuid
 
-from .role_context import POLICY, build_role_context
+from .role_context import POLICY, build_role_context, canonical_role
 
 # These are host-owned task/evidence fields, not a saved conversation.
 _TASK_FIELDS = (
@@ -21,7 +21,7 @@ _PROGRESS_FIELDS = (
 )
 _SC_FIELDS = (
     "objective", "criteria", "constraints", "acceptance_criteria", "user_requirements",
-    "supplied_materials", "available_tools", "artifact_previews",
+    "supplied_materials", "artifact_previews",
     "analysis_evidence", "user_updates", "execution", "development_measurements",
     "scientific_acceptance", "measurement_state", "measured_progress",
     "metric_evidence", "analysis_review_state", "analysis_review_targets",
@@ -64,13 +64,52 @@ def user_plan_revisions(context):
     return result
 
 
+def _focus_task(role, task, context):
+    """Filter static runtime hints on the detached copy, never the user's task."""
+    if role == "MLS" and "focused_tools" in context:
+        task["focused_tools"] = _copy(context["focused_tools"])
+    topic = task.get("research_topic")
+    resources = task.get("resources")
+    if role in ("PI", "CB"):
+        budget = resources.get("budget") if isinstance(resources, dict) else None
+        if isinstance(budget, dict) and task.get("objective") and budget.get("objective") == task["objective"]:
+            budget.pop("objective")
+        tools = task.get("available_tools")
+        if isinstance(tools, dict):
+            task["available_tools"] = {key: tools[key] for key in ("count", "categories", "preview") if key in tools}
+        if role == "PI" and isinstance(topic, dict):
+            topic.pop("artifact_contract", None)
+    # An explicit host classification controls static hints only. Keep actual
+    # measurements, prepared data, repair evidence and unrecognized fields.
+    if context.get("task_kind") not in ("tool", "analysis"):
+        return
+    if isinstance(resources, dict):
+        resources.pop("training", None)
+    if isinstance(topic, dict):
+        topic.pop("model_outputs", None)
+        materials = topic.get("materials")
+        if isinstance(materials, dict):
+            materials.pop("prospective_models", None)
+            materials.pop("supplementary_models", None)
+    development = task.get("model_development")
+    if isinstance(development, dict):
+        for key in ("workflow", "guidance_tool", "evidence_scope"):
+            development.pop(key, None)
+        if development.get("prior_generations") == {"count": 0, "generations": []}:
+            development.pop("prior_generations")
+        if not development:
+            task.pop("model_development")
+
+
 def project_role_context(role, context):
     """Preserve user changes and host evidence, never mutate the stored context."""
     if role == "REVIEW":
         # Independent technical Review has its own task/evidence contract.
         return _copy(context)
+    role = canonical_role(role)
     task = {key: _copy(context[key]) for key in (_SC_FIELDS if role == "SC" else _TASK_FIELDS)
             if key in context}
+    _focus_task(role, task, context)
     declared_plans = user_plan_revisions(context)
     if declared_plans:
         task["user_plan_revisions"] = declared_plans
@@ -124,6 +163,8 @@ def project_role_context(role, context):
             "Assess completion only against host measurements and artifact checks."
         )
     if role == "SC":
+        if "user_updates" not in task and "user_updates" in context.get("progress", {}):
+            task["user_updates"] = _copy(context["progress"]["user_updates"])
         checkpoint = task.get("execution", {}).get("checkpoint")
         if isinstance(checkpoint, dict):
             checkpoint.pop("summary", None)
@@ -144,13 +185,16 @@ def project_role_context(role, context):
     return build_role_context(role, task, handoffs=handoffs)
 
 
-def record_context(folder, role, original, projected):
+def record_context(folder, role, original, projected, *, instructions=None):
     """Append a private role-input snapshot without changing earlier output/audit files."""
     from utils.scoped_files import write_control_bytes
     source = json.dumps(original, ensure_ascii=False, allow_nan=False, sort_keys=True).encode()
     record = {"policy": POLICY, "role": role, "source_sha256": hashlib.sha256(source).hexdigest(),
               "context": projected, "scope": "private_episode_control",
               "boundary": "Original role outputs and host evidence remain in their existing audit files."}
+    if instructions is not None:
+        from agent.scientist.prompts import fingerprint
+        record["instructions"] = fingerprint(instructions)
     relative = "role_contexts/" + role.lower() + "-" + uuid.uuid4().hex + ".json"
     write_control_bytes(folder, relative,
                         (json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode())

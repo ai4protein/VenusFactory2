@@ -75,16 +75,20 @@ def project_research_context(
         raise ValueError("Inline discovery guidance must be text already present in native instructions")
     original = copy.deepcopy(dict(context))
     original_bytes = _encode(original)  # Reject non-JSON and nonfinite input; never stringify objects.
-    projected = copy.deepcopy(original)
     documents, payloads, duplicate_fields = [], {}, {}
     instruction_replacements = {}
-    available = projected.get("available_tools")
+    available = original.get("available_tools")
     if (inline_discovery_guidance and isinstance(available, dict)
             and available.get("discovery") == inline_discovery_guidance):
         raw = available.pop("discovery").encode("utf-8")
         instruction_replacements["/available_tools/discovery"] = {
             "sha256": _sha(raw), "bytes": len(raw), "replacement": "task.instructions",
         }
+
+    # Compare reference overhead to the already deduplicated packet.
+    if instruction_replacements:
+        original_bytes = _encode(original)
+    projected = copy.deepcopy(original)
 
     def reference(name, value, source_paths, *, inline_scope):
         raw = _encode(value)
@@ -154,5 +158,5 @@ def project_research_context(
             "instruction": "Read listed parts in order for complete details. These copies do not replace host-owned research evidence.",
         }
     if len(_encode(projected)) >= len(original_bytes):
-        return ResearchContextProjection(original, {})
+        return ResearchContextProjection(original, {}, instruction_replacements)
     return ResearchContextProjection(projected, payloads, instruction_replacements)
