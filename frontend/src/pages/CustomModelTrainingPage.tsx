@@ -4,7 +4,6 @@ import { initialProteinModel } from "../lib/modelPlazaNavigation";
 import { QueueState, type QueueStatus } from "../components/QueueState";
 import { JobNumber } from "../components/JobNumber";
 import "../training-workspace.css";
-import { JobHistory } from '../components/JobHistory';
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   fetchCustomModelMeta,
@@ -1202,12 +1201,11 @@ export function CustomModelTrainingPage({ readonly = false, workspaceEnabled = f
           <h2>{t.headerTitle}</h2>
           <p>{t.headerSubtitle}</p>
         </div>
-        <div className={`run-status-bar ${running ? "running" : "stopped"}`}>
+        {(running || cancelling || statusText) && <div role="status" className={`run-status-bar ${running ? "running" : "stopped"}`}>
           <span className="run-status-dot" />
           <span className="run-status-text">{cancelling ? (lang === "zh" ? "正在取消…" : "Cancelling…") : statusText || t.statusIdle}</span>
-        </div>
-      </header><JobHistory customTask="training"/>
-      {meta?.online_training && <div className="training-model-note">ESM2 8M</div>}
+        </div>}
+      </header>
       {readonly && (
         <div className="readonly-banner" role="status" aria-live="polite">
           {t.readonlyBanner}

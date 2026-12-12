@@ -1,5 +1,4 @@
 import { ModelLabDataSource, ModelLabFileInput } from "../components/ModelLabSetup";
-import { JobHistory } from '../components/JobHistory';
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   fetchDatasetConfigDefaults,
@@ -652,11 +651,11 @@ export function CustomModelEvaluationPage({ readonly = false, workspaceEnabled =
           <h2>{t.headerTitle}</h2>
           <p>{t.headerSubtitle}</p>
         </div>
-        <div className={`run-status-bar ${running ? "running" : "stopped"}`}>
+        {(running || cancelling || statusText) && <div role="status" className={`run-status-bar ${running ? "running" : "stopped"}`}>
           <span className="run-status-dot" />
           <span className="run-status-text">{cancelling ? (lang === "zh" ? "正在取消…" : "Cancelling…") : statusText || t.statusIdle}</span>
-        </div>
-      </header><JobHistory customTask="evaluation"/>
+        </div>}
+      </header>
       {readonly && (
         <div className="readonly-banner" role="status" aria-live="polite">
           {t.readonlyBanner}

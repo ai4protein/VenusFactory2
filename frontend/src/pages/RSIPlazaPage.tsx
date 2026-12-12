@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import DOMPurify from 'dompurify';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
 import { quotaHeaders } from '../lib/onlineQuota';
 import { getChatSessionAuthHeaders } from '../lib/api';
@@ -96,11 +96,18 @@ export function RSIPlazaPage() {
     </>}
   </div>;
   return <div className="rsi-plaza">
-    <header className="rsi-intro"><h2>{say('RSI Plaza', 'RSI 广场')}</h2><p>{say('Explore Scientist research: methods, code, evaluation and reports.', '浏览 Scientist 研究案例：方法、代码、评估与报告。')}</p></header>
+    <header className="rsi-intro"><h2>{say('RSI Plaza', 'RSI 广场')}</h2><p>{say('Preview methods, code and evaluation reports from Scientist, or download a project as a ZIP.', '预览 Scientist 的研究方法、代码与评估报告，或下载完整的项目压缩包。')}</p></header>
     <div className="rsi-controls"><div className="mp-tabs"><button aria-pressed={!mine} className={!mine ? 'active' : ''} onClick={() => view(false)}>{say('All cases', '全部案例')}</button><button aria-pressed={mine} className={mine ? 'active' : ''} onClick={() => view(true)}>{say('My cases', '我的案例')}</button></div><input type="search" aria-label={say('Search research cases', '搜索研究案例')} placeholder={say('Search a protein, property or method…', '搜索蛋白、性质或方法…')} value={query} onChange={event => setQuery(event.target.value)}/></div>
     {error && <div role="alert" className="mp-error">{error} {retry}</div>}
     <div className="rsi-case-grid" aria-busy={loading}>{loading ? Array.from({length:4},(_,i)=><div key={i} className="rsi-case-skeleton" aria-hidden="true"/>) : catalog?.items.map(item => <button key={item.id} className="rsi-case-card" onClick={() => openCase(item.id)}><div className="rsi-card-top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2Zm0 14h15M8 7h7M8 10h5"/></svg><h3>{item.title}</h3></div><p>{item.summary}</p><div className="rsi-meta"><span>{item.visibility === 'private' ? say('Private', '仅自己') : say('Public', '公开')}</span>{item.author_email && <span title={item.author_email}>{item.author_email}</span>}<time>{caseDate(item.created_at, lang)}</time></div><span className="rsi-card-action">{say('View repository', '查看仓库')} →</span></button>)}</div>
-    {!loading && !error && !catalog?.items.length && <div className="rsi-empty"><h3>{query ? say('No matching cases', '没有匹配的案例') : mine ? say('Your research cases appear here', '你的研究案例将在这里展示') : say('No cases yet', '暂无案例')}</h3><p>{query ? say('Try another protein, property or method.', '试试其他蛋白、性质或方法。') : mine ? say('Start a topic in Scientist to develop a research project.', '在 Scientist 中开启课题，创建研究项目。') : say('Published research repositories will appear here.', '已发布的研究仓库将在这里展示。')}</p></div>}
+    {!loading && !error && !catalog?.items.length && <div className="rsi-empty" role="status">
+      <svg aria-hidden="true" viewBox="0 0 32 32" width="34" height="34" stroke="currentColor" fill="none" strokeWidth="1.5" strokeLinejoin="round">
+        <path d="M4 24V7a2 2 0 0 1 2-2h7l3 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM4 13h24M10 18h11M10 21h7"/>
+      </svg>
+      <h3>{query ? say('No matching cases', '没有匹配的案例') : mine ? say('No projects in this workspace', '此工作区暂无项目') : say('No published cases yet', '暂无已发布案例')}</h3>
+      {query ? <button type="button" className="mp-button" onClick={() => setQuery('')}>{say('Clear search', '清除搜索')}</button>
+        : <Link to={`/${lang}/manual/rsi-plaza`}>{say('How to browse a research project', '了解如何查看研究项目')} →</Link>}
+    </div>}
     {!!catalog?.total && <footer className="rsi-pagination"><span>{catalog.total} {say('cases', '个案例')}</span><button className="mp-button" disabled={offset === 0 || loading} onClick={() => setOffset(value => Math.max(0, value - 24))}>← {say('Previous', '上一页')}</button><button className="mp-button" disabled={catalog.next_offset === null || catalog.next_offset === undefined || loading} onClick={() => setOffset(catalog.next_offset!)}>{say('Next', '下一页')} →</button></footer>}
   </div>;
 }
