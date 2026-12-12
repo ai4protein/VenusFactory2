@@ -5,7 +5,7 @@ import { useLang } from "../lib/i18n";
 import { provideResearchInput, type ScienceGoal, type ResearchAttachment } from "../lib/scienceGoals";
 import { ResearchInputs } from "./ResearchInputs";
 
-export function ResearchRevision({ goal, sessionId, onSaved }: { goal: ScienceGoal; sessionId: string; onSaved: () => Promise<void> }) {
+export function ResearchRevision({ goal, sessionId, onSaved }: { goal: ScienceGoal; sessionId: string; onSaved: (updated: ScienceGoal) => void }) {
   const { lang } = useLang(); const zh = lang === "zh";
   type Plan = { summary: string; steps: Array<{ id: string; title: string; acceptance: string }> };
   const [draft, setDraft] = useResearchDraft("revision:" + goal.id, { open: false, text: "", attachments: [] as ResearchAttachment[], plan: null as Plan | null });
@@ -27,7 +27,10 @@ export function ResearchRevision({ goal, sessionId, onSaved }: { goal: ScienceGo
     try {
       const original = goal.research?.plan;
       const unchanged = original && JSON.stringify(plan) === JSON.stringify({ summary: original.summary, steps: original.steps.map(({ id, title, acceptance }) => ({ id, title, acceptance })) });
-      await provideResearchInput(sessionId, goal.id, text, unchanged ? null : plan, attachments.map(f => f.id)); setDraft({ open: false, text: "", attachments: [], plan: null }); await onSaved(); }
+      const updated = await provideResearchInput(sessionId, goal.id, text, unchanged ? null : plan, attachments.map(f => f.id));
+      setDraft({ open: false, text: "", attachments: [], plan: null });
+      onSaved(updated);
+    }
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
   return <div className="research-revision">

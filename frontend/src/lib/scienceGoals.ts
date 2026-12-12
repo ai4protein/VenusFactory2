@@ -4,7 +4,7 @@ export interface ResearchDelivery {
   model_package: string; package?: string; test_report: string; model_card: string; readme?: string;
 }
 
-import { shareRead } from "./readRequests";
+import { invalidateRead, shareRead } from "./readRequests";
 import { validateUploads } from "./uploadLimits";
 import { quotaError, QUOTA_CHANGED } from "./onlineQuota";
 import { getChatSessionAuthHeaders } from "./api";
@@ -79,19 +79,24 @@ export type GoalCatalog = {
 };
 
 async function request<T>(path: string, sessionId = "", body?: unknown): Promise<T> {
+  const headers = getChatSessionAuthHeaders(sessionId);
   const response = await fetch(`/api/chat${path}`, {
     method: body === undefined ? "GET" : "POST", cache: "no-store",
-    headers: { ...getChatSessionAuthHeaders(sessionId), "Content-Type": "application/json" },
+    headers: { ...headers, "Content-Type": "application/json" },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   if (!response.ok) throw new Error(await readResponseError(response, quotaError));
   const result: T = await response.json();
-  if (body !== undefined) window.dispatchEvent(new Event(QUOTA_CHANGED));
+  if (body !== undefined) {
+    invalidateRead(goalReadKey(sessionId, headers));
+    window.dispatchEvent(new Event(QUOTA_CHANGED));
+  }
   return result;
 }
 const root = (sid: string) => `/sessions/${encodeURIComponent(sid)}/science-goals`;
 export const goalCatalog = () => shareRead("goal-catalog", () => request<GoalCatalog>("/science-goals/catalog?view=composer"));
-export const listGoals = (sid: string) => shareRead("goals:" + sid + JSON.stringify(getChatSessionAuthHeaders(sid)), () => request<{ goals: ScienceGoal[] }>(root(sid), sid));
+const goalReadKey = (sid: string, headers = getChatSessionAuthHeaders(sid)) => "goals:" + sid + JSON.stringify(headers);
+export const listGoals = (sid: string) => shareRead(goalReadKey(sid), () => request<{ goals: ScienceGoal[] }>(root(sid), sid));
 export const createGoal = (sid: string, spec: GoalSpec, request_id: string) => request<ScienceGoal>(root(sid), sid, { ...spec, request_id });
 export const controlGoal = (sid: string, id: string, action: "pause" | "resume" | "cancel") => request<ScienceGoal>(`${root(sid)}/${id}/${action}`, sid, {});
 
