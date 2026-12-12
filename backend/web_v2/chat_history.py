@@ -27,13 +27,16 @@ def research_status(folder, live=None):
     return max(rows, default=(False, 0, ""))[-1]
 
 
-def include_research_content(summary, folder, live=None):
+def include_research_content(summary, folder, live=None, *, scheduled=False):
     """Keep goals and uploaded research files even before a chat turn exists."""
     item = dict(summary)
     # Older Scientist goals may predate the history echo / explicit chat mode.
     if any(folder.glob("*.json")):
         item["chat_mode"] = "science_expert"
-        item["status"] = research_status(folder, live) or item.get("status", "")
+        # A resumed job may be queued before its worker advances the paused
+        # checkpoint. Only a live scheduler row can take precedence here.
+        if not scheduled:
+            item["status"] = research_status(folder, live) or item.get("status", "")
     if item.get("has_content") or item.get("history_size") or item.get("title"):
         item["has_content"] = True
         return item

@@ -301,10 +301,6 @@ def public_reproduction_recipes(folder, state):
         if recipe.get("kind") != "verified_reproduction_recipe":
             raise ValueError("Unexpected capability kind")
         checks = (state.get("assessment") or {}).get("criteria", {})
-        schedule = None
-        if (folder/'queue.json').is_file():
-            from backend.scheduler import JobQueue
-            schedule = JobQueue().public(json.loads((folder/'queue.json').read_text())['id'])
         result.update(
             available=True,
             plugin=recipe["plugin"],
@@ -578,19 +574,46 @@ class ScienceGoalService:
                 return True
         return False
 
+    @staticmethod
+    def _schedule(folder, meta, cache=None):
+        """A dispatch can commit before its queue.json mirror, or outlive it.
+
+        Bind operations to the durable owner, session and goal. An old marker
+        alone must never authorize a cancellation or hide a newer attempt.
+        """
+        from backend.scheduler import JobQueue
+
+        owner = meta.get("online_owner") or folder.parent.name
+        if cache is None:
+            cache = {}
+        if owner not in cache:
+            attempts = {}
+            for row in JobQueue().list_rows(owner, kind="scientist", limit=None):
+                details = row["metadata"]
+                key = (details.get("session_id"), details.get("goal_id"), details.get("goal_folder"))
+                # Newest first. Prefer an active dispatch over a terminal
+                # attempt even if the host clock moved backwards on restart.
+                if key not in attempts or row["status"] in {"queued", "running"}:
+                    attempts[key] = JobQueue.public_row(row)
+            cache[owner] = attempts
+        return cache[owner].get((meta["session_id"], folder.name, str(folder)))
+
     def live(self, folder):
-        if (folder / 'queue.json').is_file():
-            from backend.scheduler import JobQueue
-            try:
-                queued = JobQueue().get(json.loads((folder / 'queue.json').read_text())['id'])
-                if queued['status'] in {'queued','running'}:return True
-            except FileNotFoundError:pass
+        path = folder.parent / (folder.name + ".json")
+        schedule = self._schedule(folder, json.loads(path.read_text())) if path.is_file() else None
+        return self._worker_alive(folder, schedule)
+
+    def _worker_alive(self, folder, schedule):
+        if schedule and schedule["status"] in {"queued", "running"}:
+            return True
         if self.leased(folder, ".worker.lock") or self.leased(folder, ".runner.lock"):
             return True
         key = str(folder)
         child = self.children.get(key)
         if child is not None:
-            if child.poll() is None:
+            # A queued handle polls the same row checked above. Historical
+            # process handles still need their OS-level liveness check.
+            if not getattr(child, "identity", None) and child.poll() is None:
                 return True
             self.children.pop(key, None)
         p = folder / "worker.json"
@@ -600,14 +623,13 @@ class ScienceGoalService:
                 return True
         return False
 
-    def reconcile(self, folder):
-        # Recover orphaned children before checking leases, including direct resume.
-        if (folder / "queue.json").is_file():
-            from backend.scheduler import JobQueue
-            JobQueue().get(json.loads((folder / "queue.json").read_text())["id"])
+    def reconcile(self, folder, *, worker_alive=None):
+        # Queue recovery must precede checking process leases, including direct resume.
+        if worker_alive is None:
+            worker_alive = self.live(folder)
         store = GoalStore(folder)
         state = store.read()
-        if (state["status"] not in {"active", "paused"} and state["inflight"] is None) or self.live(folder):
+        if worker_alive or (state["status"] != "active" and state["inflight"] is None):
             return state
         # A surviving runner takes precedence even if its process record was lost.
         with (folder / ".runner.lock").open("a") as lease:
@@ -632,22 +654,26 @@ class ScienceGoalService:
 
             return store.mutate(recover)
 
-    def public(self, session_id, goal_id):
-        folder, _, meta = self.metadata(session_id, goal_id)
+    def public(self, session_id, goal_id, *, schedules=None):
+        folder, meta_path, meta = self.metadata(session_id, goal_id)
         if not (folder / "goal.json").is_file():
+            # Creation holds .supervisor.lock through preparation. After
+            # acquiring that same lock a missing checkpoint cannot be pending.
+            status = meta["status"]
+            if status == "preparing" and schedules is not None:
+                status = "prepare_failed"
+                atomic_json(meta_path, {**meta, "status": status, "error_type": "PreparationInterrupted"})
             return {
                 "id": goal_id,
-                "status": meta["status"],
+                "status": status,
                 "objective": meta["spec"]["objective"],
                 "driver": meta["spec"]["driver"],
                 "worker_alive": False,
                 "created_at": meta["created_at"],
             }
-        schedule = None
-        if (folder/'queue.json').is_file():
-            from backend.scheduler import JobQueue
-            schedule = JobQueue().public(json.loads((folder/'queue.json').read_text())['id'])
-        state = self.reconcile(folder)
+        schedule = self._schedule(folder, meta, schedules)
+        worker_alive = self._worker_alive(folder, schedule)
+        state = self.reconcile(folder, worker_alive=worker_alive)
         outcome = research_outcome(state, folder)
         stop = outcome["stop_reason"]
         blocker = state["progress"].get("execution_blocker")
@@ -693,7 +719,7 @@ class ScienceGoalService:
                 for c in state["cycles"]
             ],
             "inflight_index": state["inflight"]["index"] if state["inflight"] else None,
-            "worker_alive": self.live(folder),
+            "worker_alive": worker_alive,
             "created_at": meta["created_at"],
             "parameters": meta["spec"]["parameters"],
             "activity": goal_activity(folder, state),
@@ -717,13 +743,18 @@ class ScienceGoalService:
             ],
         }
 
+    def _history_locked(self, session_id, base):
+        schedules = {}
+        for path in base.glob("*.json"):
+            yield self.public(session_id, path.stem, schedules=schedules)
+
     def list(self, session_id):
         base = self.session_folder(session_id)
         if not base.exists():
             return []
         with file_lock(base / ".supervisor.lock"):
             return sorted(
-                [self.public(session_id, p.stem) for p in base.glob("*.json")],
+                self._history_locked(session_id, base),
                 key=lambda x: x["created_at"],
                 reverse=True,
             )
@@ -829,11 +860,11 @@ class ScienceGoalService:
                 _, _, old = self.metadata(session_id, gid)
                 if digest(old["spec"]) != digest(spec):
                     raise GoalConflict("Request identity already belongs to a different goal")
-                return self.public(session_id, gid)
+                return self.public(session_id, gid, schedules={})
             command = driver.prepare_command(self, folder, spec)
             if any(
                 g["status"] in NONTERMINAL or g["worker_alive"]
-                for g in (self.public(session_id, p.stem) for p in base.glob("*.json"))
+                for g in self._history_locked(session_id, base)
             ):
                 raise GoalConflict("This session already has an unfinished goal")
             profile, model = self.execution_catalog().select(spec.get("execution"))
@@ -886,15 +917,16 @@ class ScienceGoalService:
         folder, _, _ = self.metadata(session_id, goal_id)
         with file_lock(folder.parent / ".supervisor.lock"):
             folder, _, meta = self.metadata(session_id, goal_id)
-            state = self.reconcile(folder)
-            if action in {'pause','cancel'} and (folder/'queue.json').is_file():
+            schedule = self._schedule(folder, meta)
+            worker_alive = self._worker_alive(folder, schedule)
+            state = self.reconcile(folder, worker_alive=worker_alive)
+            if schedule and (action == "cancel" or (action == "pause" and schedule["status"] == "queued")):
                 from backend.scheduler import JobQueue
-                q=JobQueue();qid=json.loads((folder/'queue.json').read_text())['id']
-                if action=='cancel' or q.get(qid)['status']=='queued':q.cancel(qid)
+                JobQueue().cancel(schedule["id"], meta.get("online_owner") or folder.parent.name)
             if action == "pause":
                 GoalStore(folder).pause()
             elif action == "resume":
-                if self.live(folder):
+                if worker_alive:
                     raise GoalConflict("Wait for the current worker to stop before resuming")
                 if state["status"] not in {"paused", "interrupted", "waiting_for_input"}:
                     raise GoalConflict("Only a stopped unfinished goal can resume")

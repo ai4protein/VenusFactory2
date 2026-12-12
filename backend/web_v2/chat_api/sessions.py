@@ -40,6 +40,10 @@ router = APIRouter()
 def visible_run_status(session_id, status, queue=None):
     from backend.scheduler import JobQueue
     run = (queue or JobQueue()).latest_run('chat:' + session_id)
+    return _run_status(session_id, status, run)
+
+
+def _run_status(session_id, status, run):
     if run:
         return 'stopping' if run['cancel_requested'] and run['status']=='running' else {'running':'running','queued':'queued','interrupted':'interrupted','failed':'error','cancelled':'stopped'}.get(run['status'],status)
     # A finished/old cancellation must not leave a permanent running indicator.
@@ -47,6 +51,16 @@ def visible_run_status(session_id, status, queue=None):
     if status == "stopping" and not (lock and lock.locked()):
         return "stopped"
     return status
+
+
+def _history_row(item, queue):
+    sid = item["session_id"]
+    run = queue.latest_run("chat:" + sid)
+    summary = {**item, "status": _run_status(sid, item["status"], run)}
+    return include_research_content(
+        summary, goal_service.session_folder(sid), goal_service.live,
+        scheduled=bool(run and run["status"] in {"queued", "running"}),
+    )
 
 
 @router.post("/sessions", response_model=CreateSessionResponse)
@@ -135,10 +149,7 @@ async def list_sessions(request: Request):
     def with_research():
         from backend.scheduler import JobQueue
         queue = JobQueue()
-        for item in data:
-            item["status"] = visible_run_status(item["session_id"], item["status"], queue)
-        return [include_research_content(item, goal_service.session_folder(item["session_id"]), goal_service.live)
-                for item in data]
+        return [_history_row(item, queue) for item in data]
     return {"sessions": await asyncio.to_thread(with_research)}
 
 
