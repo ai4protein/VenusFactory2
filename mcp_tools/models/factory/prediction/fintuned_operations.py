@@ -7,6 +7,7 @@ Error: status "error", error { type, message, suggestion }, file_info null.
 
 from mcp_tools.tools.capability_policy import guard_operation
 from mcp_tools.models.factory.prediction.checkpoint_config import apply_checkpoint_config
+from mcp_tools.models.factory.prediction.sequence_inputs import tokenize_sequence
 from mcp_tools.models.factory.runners.finetuned import in_runtime
 
 import csv
@@ -257,21 +258,12 @@ def _get_module(model_key: str):
     model_key = model_key.lower().strip()
     if model_key not in _GET_MODULE_KEYS:
         raise ValueError(f"model_name must map to one of {_GET_MODULE_KEYS}, got {model_key!r}")
-    # Use absolute import so this works when script is run as __main__ (e.g. python mcp_tools/models/factory/prediction/fintuned_operations.py)
-    if model_key == "protbert":
-        from mcp_tools.models.factory.prediction import protbert as mod
-        def tokenize_for_model(seq: str, tokenizer):
-            formatted = " ".join(list(seq))
-            return tokenizer([formatted], return_tensors="pt", padding=True, truncation=True)
-    else:
-        if model_key == "prott5":
-            from mcp_tools.models.factory.prediction import prott5 as mod
-        elif model_key == "ankh":
-            from mcp_tools.models.factory.prediction import ankh as mod
-        else:
-            from mcp_tools.models.factory.prediction import esm2 as mod
-        def tokenize_for_model(seq: str, tokenizer):
-            return tokenizer([seq], return_tensors="pt", padding=True, truncation=True)
+    from importlib import import_module
+    from functools import partial
+
+    # The allowlist above binds the module name and tokenizer to the same model.
+    mod = import_module(f"mcp_tools.models.factory.prediction.{model_key}")
+    tokenize_for_model = partial(tokenize_sequence, model_key)
     return mod, tokenize_for_model
 
 

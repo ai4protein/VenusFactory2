@@ -29,43 +29,38 @@ def get_total_residues_count(df: pd.DataFrame) -> int:
 
 
 def expand_residue_predictions(df: pd.DataFrame) -> pd.DataFrame:
-    """Expand residue-level predictions into per-residue format."""
-    expanded_rows = []
+    """Unwrap single-item batches without dropping positions or class scores."""
+    rows = []
+    for row in df.to_dict(orient="records"):
+        sequence = row["sequence"]
+        labels, scores = (
+            json.loads(value) if isinstance(value, str) else value
+            for value in (row["predicted_class"], row["probabilities"])
+        )
+        if labels and isinstance(labels[0], list):
+            if len(labels) != 1 or len(scores) != 1 or not isinstance(scores[0], list):
+                raise ValueError("Expected one prediction batch per sequence")
+            labels, scores = labels[0], scores[0]
 
-    for _, row in df.iterrows():
-        header = row['header']
-        sequence = row['sequence']
-        task = row['Task']
-        dataset = row['Dataset']
-        try:
-            predictions = json.loads(row['predicted_class'])
-            probabilities = json.loads(row['probabilities']) if isinstance(row['probabilities'], str) else row['probabilities']
-
-            if isinstance(predictions[0], list):
-                predictions = predictions[0]
-            if isinstance(probabilities[0], list):
-                probabilities = probabilities[0]
-
-            for i, (residue, pred, prob) in enumerate(zip(sequence, predictions, probabilities)):
-                if isinstance(prob, list):
-                    max_prob = max(prob)
-                    predicted_label = prob.index(max_prob)
-                else:
-                    max_prob = prob
-                    predicted_label = pred
-
-                expanded_rows.append({
-                    'index': i,
-                    'residue': residue,
-                    'predicted_label': predicted_label,
-                    'probability': max_prob,
-                })
-
-        except Exception as e:
-            print(f"Error processing row for {header}: {e}")
-            continue
-
-    return pd.DataFrame(expanded_rows)
+        # Factory training compares logits[:, :seq_len] to the unpadded labels.
+        # Raw outputs may retain one or two extra token positions at the end.
+        size = len(sequence)
+        if not size or not size <= len(labels) <= size + 2 or len(scores) != len(labels):
+            raise ValueError("Residue predictions do not match the sequence length")
+        identity = {"Protein Name": row["header"]} if len(df) > 1 else {}
+        for index, residue in enumerate(sequence):
+            label, score = labels[index], scores[index]
+            if isinstance(score, list):
+                if not score or not all(0 <= value <= 1 for value in score):
+                    raise ValueError("Invalid residue probabilities")
+                score = max(score)
+            if not 0 <= score <= 1:
+                raise ValueError("Invalid residue probability")
+            rows.append({
+                **identity, "index": index, "residue": residue,
+                "predicted_label": label, "probability": score,
+            })
+    return pd.DataFrame(rows)
 
 
 def prepare_top_residue_heatmap_data(df: pd.DataFrame) -> Tuple:

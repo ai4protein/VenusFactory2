@@ -17,6 +17,7 @@ from typing import List, Tuple, Optional
 # Assuming your AdapterModel is defined at this path
 from mcp_tools.models.factory.training.models.adapter_model import AdapterModel
 from mcp_tools.models.factory.prediction.checkpoint_config import apply_checkpoint_config
+from mcp_tools.models.factory.prediction.sequence_inputs import tokenize_sequence
 
 
 def parse_fasta(file_path: str) -> List[Tuple[str, str]]:
@@ -166,8 +167,7 @@ def main():
     # Process each sequence one by one.
     for header, sequence in tqdm(sequences_to_predict, desc="Predicting sequences"):
         # Prepare model input.
-        aa_inputs = tokenizer(
-            [sequence], return_tensors="pt", padding=True, truncation=True)
+        aa_inputs = tokenize_sequence("ankh", sequence, tokenizer)
         data_dict = {
             "aa_seq_input_ids": aa_inputs["input_ids"],
             "aa_seq_attention_mask": aa_inputs["attention_mask"]
