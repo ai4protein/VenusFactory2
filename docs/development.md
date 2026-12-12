@@ -130,6 +130,31 @@ Chat attachments, file previews and model-result tables share it; keep quoted ce
 identifiers and numeric precision as strings. Preview limits stop at complete
 records. File changes must discard stale reads without changing original downloads.
 
+## Temporary branches and routine updates
+
+Use `main` for releases. Open a PR against it for short-lived development
+branches such as `fix/...`, `feature/...` or `refactor/...`. The
+[cleanup workflow](../.github/workflows/branch-cleanup.yml) removes merged
+temporary branches after checking the PR, branch protection, current commit
+and other open PRs. It leaves unmerged human work and forks alone. A closed
+unmerged bot PR is eligible only for an unmodified, single bot commit. A daily
+sweep and manual run on `main` check the 100 most recently updated closed PRs
+in case an event was missed. For a direct merge, a push to `main` can remove a temporary branch
+only when its exact tip was included in the push and the branch has no PR history.
+
+[Dependabot](../.github/dependabot.yml) groups scheduled version updates each
+Monday, with one open slot each for Python, the frontend and GitHub Actions.
+Security fixes have separate allowances. Existing reviews remain open.
+
+[Harness release watch](../.github/workflows/harness-updates.yml) checks each
+candidate on a separate read-only runner with isolated loopback inference.
+A failed or skipped native check blocks that candidate. A successful scheduled
+or manual check on the default branch can open a draft from a separate runner.
+If GitHub rejects PR creation, review the repository's Actions permissions.
+A failed proposal removes only its newly created branch if no review uses it
+and its tip is unchanged. Review the draft and any outstanding live checks
+before merging. Runtime activation remains a separate deployment step.
+
 ## Before a commit
 
 Use Python 3.12 and Node 24. Keep credentials, runtime installations, session data,

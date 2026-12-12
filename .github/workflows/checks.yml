@@ -31,6 +31,8 @@ jobs:
           tests/platform/test_repository_state_exclusions.py tests/platform/test_layout_checks.py tests/platform/test_incremental_install.py
           tests/platform/test_initialize.py tests/platform/test_skill_validation.py tests/platform/test_hub_progress.py
           tests/platform/test_dependency_audit.py tests/platform/test_legacy_install.py tests/platform/test_torch_detect.py
+          tests/platform/test_dependabot_policy.py tests/platform/test_branch_cleanup.py
+          tests/platform/test_harness_release_watch.py tests/platform/test_maintenance_workflows.py
           tests/models/test_esm3_runtime.py tests/models/test_scientific_contracts.py
           tests/platform/test_deployment_services.py tests/mcp/test_mcp_service_lifecycle.py
           tests/platform/test_runtime_identity.py tests/harness/providers/test_runtime_discovery.py
