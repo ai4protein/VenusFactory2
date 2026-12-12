@@ -13,7 +13,7 @@ import { useLang } from "../../lib/i18n";
 const STRINGS = {
   en: {
     notFoundTitle: "Manual section not found",
-    notFoundBody: "Please choose a valid section from the tabs.",
+    notFoundBody: "Choose a chapter in the user guide.",
     loadingOutline: "Loading outline...",
     noHeadings: "No headings found.",
     imageAlt: "Manual image",
@@ -21,7 +21,7 @@ const STRINGS = {
   },
   zh: {
     notFoundTitle: "未找到手册章节",
-    notFoundBody: "请从标签页选择一个有效章节。",
+    notFoundBody: "请从手册目录选择章节。",
     loadingOutline: "目录加载中…",
     noHeadings: "未找到标题。",
     imageAlt: "手册图片",
