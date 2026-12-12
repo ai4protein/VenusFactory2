@@ -5,12 +5,15 @@ One source checkout runs local and online services with separate state roots.
 ```text
 frontend/                       React UI, styles, assets and frontend tests
   src/styles/                   Shared UI rules, ordered by src/styles.css
-  src/pages/chat/               Chat-specific checkpoints, history projection, attachments and UI copy
+  src/pages/chat/               Session recovery, timeline, model selection, quota and attachments
+  src/pages/training/           Dataset selection, training options, job streams and metric views
 backend/                        HTTP API, auth, quotas, sessions, persistent jobs
-  web_v2/                       Shared queue, worker pool, events and API modules
+  scheduler/                    Shared job API, leases, worker pools, resource slots and recovery
+  compute/                      Cluster adapters, quota admission and job lifecycle policy
+  web_v2/                       HTTP routes, sessions, request validation and event delivery
 mcp_tools/                      Shared scientific capability service
   mcp_server.py                 MCP HTTP entry point
-  scheduler/                    Discovery, admission, async jobs and workers
+  scheduler/                    Tool discovery, MCP transport and job submission adapters
   models/
     pretrained/                 Upstream prediction/design/docking methods
     factory/                    Platform training and checkpoint prediction
@@ -22,7 +25,8 @@ mcp_tools/                      Shared scientific capability service
 src/agent/                      Agent, Scientist, Researcher orchestration
   graph/                        Conversation and research graph nodes
     pi_retrieval.py             PI literature, web and database retrieval for reports
-  harness/                      Harness adapters and session sandbox adapters
+  harness/                      Live harness adapters, audit entry points and session isolation
+  harness_archive/              Immutable replay verifiers for historical runs
   rsi/                          Research lifecycle, evaluation and admission
     engine/                     Reusable execution and evaluation primitives
     artifacts/                  Model/method contract and selected releases
@@ -62,10 +66,29 @@ Scientific capabilities are served through MCP; model packages own implementatio
 and runtime adapters. Agent code plans work and calls tools; it does not contain
 another copy of model inference code.
 
+The API, Agent and MCP import `backend.scheduler` for job submission, slot
+acquisition, cancellation and status. `mcp_tools/scheduler/` translates MCP
+requests into operations on that queue. It has no independent pool. The shared
+scheduler imports without FastAPI. At execution time, application policy in
+`backend/compute/` checks quotas, tool access and research checkpoints.
+Keep HTTP handlers out of queue storage and worker ownership checks. Old Web
+module names are aliases to the same objects for deployments in transition.
+
 The chat route owns the active session, draft and stream lifecycle. Its modules in
 `frontend/src/pages/chat/` project snapshots into checkpoints and history rows
 and render chat-specific attachment controls. Shared session, SSE and API code
 lives in `frontend/src/lib/`. Researcher and Scientist keep their own panels.
+
+The training page composes setup, preview, settings and monitoring.
+`useTrainingForm` owns input selection and preview state. `useTrainingJob`
+owns execution and updates. In the API, dataset checks and argument preparation
+live in `custom_model_inputs.py` and `custom_model_arguments.py`. Advanced
+routes share result conversion in `advanced_tool_results.py` and parse design
+options in `sequence_design_options.py`.
+
+Historical runs use the [pinned verifier archive](../../src/agent/harness_archive/README.md).
+The active registry does not enumerate this directory. Keep the snapshots
+unchanged when updating live adapters.
 
 Harness runtime discovery belongs to `agent.harness.installation`. Agent and
 Scientist services and standalone goal runners call this module directly. The

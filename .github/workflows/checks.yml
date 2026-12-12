@@ -27,7 +27,7 @@ jobs:
           TRANSFORMERS_OFFLINE: '1'
         run: >-
           python -m pytest -q tests/web/test_http_security.py tests/jobs/test_worker_lifecycle.py
-          tests/jobs/test_queue_watch.py tests/jobs/test_queue_contention.py
+          tests/jobs/test_queue_watch.py tests/jobs/test_queue_contention.py tests/jobs/test_scheduler_boundary.py
           tests/platform/test_repository_state_exclusions.py tests/platform/test_layout_checks.py tests/platform/test_incremental_install.py
           tests/platform/test_initialize.py tests/platform/test_skill_validation.py tests/platform/test_hub_progress.py
           tests/platform/test_dependency_audit.py tests/platform/test_legacy_install.py tests/platform/test_torch_detect.py
@@ -72,7 +72,7 @@ jobs:
           tests/researcher/test_research_review_recovery.py tests/researcher/test_research_measurements.py
           tests/harness/test_research_algorithm_checks.py tests/harness/test_focused_repair.py tests/harness/test_outbound_strings.py
           tests/harness/test_role_context.py tests/harness/test_web_research_role_context.py
-          tests/harness/test_native_expert_team.py tests/harness/test_native_expert_audit.py
+          tests/harness/test_native_expert_team.py tests/harness/test_native_expert_audit.py tests/harness/test_harness_archive.py
           tests/harness/test_scientist_tool_policy.py
           tests/harness/providers/test_claude_events.py
           tests/harness/providers/test_dsh_compaction.py tests/harness/test_gateway_diagnostics.py
@@ -216,6 +216,7 @@ jobs:
           tests/models/test_design_docking_contracts.py tests/mcp/test_external_mcp_dispatch.py tests/models/test_external_models.py
           tests/web/test_model_plaza_performance.py tests/rsi/test_feedback_verification_scope.py
           tests/web/test_plaza_tools.py tests/web/test_workflow_removed.py tests/web/test_rsi_plaza.py
+          tests/web/test_advanced_batch_stream.py tests/models/test_custom_dataset_preview.py tests/models/test_custom_training_policy.py
           tests/web/test_api_startup.py tests/web/test_http_workflow_responsiveness.py tests/web/test_blocking_workflow.py tests/mcp/test_mcp_service_health.py
           tests/researcher/test_research_reference_context.py tests/researcher/test_research_pdb_kegg.py
           tests/researcher/test_research_uniprot_cache.py tests/researcher/test_research_report.py tests/researcher/test_research_longform.py tests/researcher/test_research_input_snapshot.py
