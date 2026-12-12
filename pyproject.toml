@@ -18,7 +18,7 @@ requires-python = ">=3.12"
 # they ship as platform-specific wheels (cu128 / cu118 / cpu). See README.
 dependencies = [
     # --- Core ML / training -------------------------------------------------
-    "transformers==5.10.4",
+    "transformers==5.27.0",
     "accelerate>=1.15.0",
     "peft>=0.15.2",
     "datasets>=5.0.1",
@@ -107,7 +107,7 @@ dependencies = [
 
     # --- Markdown / report / PDF -----------------------------------------
     "jsonschema>=4.26,<5",
-    "pypdf>=6.21.4,<7",
+    "pypdf>=6.21.4,<8",
     "openpyxl>=3.1.5,<4",
     "markdown>=3.8.1",
     "mdx-truly-sane-lists>=1.3",
