@@ -43,10 +43,10 @@ export function ScientistWelcome({ lang, disabled, onExample }: {
         {index < stages.length - 1 && <i aria-hidden="true">{index === 2 ? "↔" : "›"}</i>}
       </li>)}
     </ol>
-    <h2 style={{ margin: "0 0 9px", color: "#79818b", fontSize: 12, fontWeight: 550 }}>{language ? "推荐研究目标" : "Suggested research goals"}</h2>
+    <h2>{language ? "推荐研究目标" : "Suggested research goals"}</h2>
     <div className="scientist-start-examples" role="group" aria-label={language ? "研究示例" : "Research examples"}>
-      {examples.map(example => <button key={example.title} type="button" disabled={disabled} onClick={() => onExample(example.prompt)}>
-        <strong>{example.title}</strong><span>{example.detail}</span>
+      {examples.map(example => <button key={example.title} type="button" disabled={disabled} title={example.detail} aria-description={example.detail} onClick={() => onExample(example.prompt)}>
+        <strong>{example.title}</strong>
         <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg>
       </button>)}
     </div>

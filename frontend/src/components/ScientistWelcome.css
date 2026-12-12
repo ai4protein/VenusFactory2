@@ -1,22 +1,38 @@
-.scientist-welcome { width:100%; max-width:680px; margin:0 auto; }
-.scientist-research-cycle { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin:0 0 20px; padding:0; list-style:none; }
-.scientist-research-cycle li { position:relative; min-width:0; padding:5px 12px; text-align:center; }
-.scientist-research-cycle strong { display:block; color:#49535e; font-size:14px; font-weight:600; line-height:1.5; }
-.scientist-research-cycle li > span { display:block; margin-top:4px; color:#858c95; font-size:12px; line-height:1.5; }
-.scientist-research-cycle i { position:absolute; top:11px; right:-5px; font-size:15px; color:#b2b8bf; font-style:normal; }
-.scientist-start-examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-.scientist-start-examples button { position:relative; display:flex; flex-direction:column; gap:5px; min-width:0; padding:12px 30px 12px 13px; border:1px solid #e8ebee; border-radius:5px; background:#fff; text-align:left; cursor:pointer; font:inherit; }
-.scientist-start-examples strong { color:#454e59; font-size:13px; font-weight:550; line-height:1.4; }
-.scientist-start-examples button > span { color:#858c95; font-size:12px; line-height:1.5; }
-.scientist-start-examples svg { position:absolute; top:14px; right:12px; width:12px; height:12px; fill:none; stroke:#a0a8b1; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
-.scientist-start-examples button:hover:not(:disabled) { border-color:#cbd3db; background:#fafbfc; }
-.scientist-start-examples button:focus-visible { outline:2px solid #91a6bc; outline-offset:2px; }
-.scientist-start-examples button:disabled { cursor:default; opacity:.55; }
-@media (max-width:620px) {
-  .scientist-research-cycle { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:10px; margin-bottom:16px; }
-  .scientist-research-cycle li { padding:4px 5px; }
-  .scientist-research-cycle i { display:none; }
-  .scientist-research-cycle li:nth-child(4) { grid-column:1 / 2; }
-  .scientist-research-cycle li:last-child { grid-column:2 / 4; }
-  .scientist-start-examples { grid-template-columns:1fr; }
+.scientist-welcome { width: 100%; margin: 0 auto; }
+.scientist-research-cycle {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.scientist-research-cycle li { position: relative; padding: 5px 8px; text-align: center; }
+.scientist-research-cycle strong { color: var(--vf-green); font-size: 14px; font-weight: 600; }
+.scientist-research-cycle li > span { display: block; margin-top: 3px; color: var(--vf-muted); font-size: 12px; }
+.scientist-research-cycle i { position: absolute; top: 6px; right: -4px; color: #81958e; font-style: normal; }
+.scientist-welcome > h2 { margin: 0 0 6px; color: var(--vf-muted); font-size: 13px; font-weight: 550; }
+.scientist-start-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 10px; }
+.scientist-start-examples button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 8px;
+  background: #fff;
+  border: 0;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.scientist-start-examples strong { color: var(--vf-ink); font-weight: 500; font-size: 13px; line-height: 1.4; }
+.scientist-start-examples svg { order: -1; flex: 0 0 13px; width: 13px; height: 13px; fill: none; stroke: #6d9185; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.scientist-start-examples button:hover:not(:disabled) { background: var(--vf-soft); }
+.scientist-start-examples button:disabled { cursor: default; opacity: .55; }
+@media (max-width: 620px) {
+  .scientist-research-cycle { display: flex; flex-wrap: wrap; gap: 8px 5px; justify-content: center; }
+  .scientist-research-cycle li { padding: 0 2px; }
+  .scientist-research-cycle i { position: static; margin-left: 8px; font-size: 13px; }
+  .scientist-research-cycle strong { font-size: 12px; }
+  .scientist-research-cycle li > span { display: none; }
+  .scientist-start-examples button { padding: 6px 2px; gap: 5px; }
 }

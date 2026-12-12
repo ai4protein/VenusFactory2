@@ -38,7 +38,7 @@ import { SessionPreviewCache } from "../lib/sessionPreviewCache";
 import { PageLoading } from "../components/PageLoading";
 import { isFreeResearchModel } from "../lib/researchUi";
 import { ScienceGoalPanel } from "../components/ScienceGoalPanel";
-import { ChatTimeline } from "../components/ChatTimeline";
+import { ChatSuggestions, ChatTimeline } from "../components/ChatTimeline";
 import { SessionFilesPanel } from "../components/SessionFilesPanel";
 import type { ApprovalDecision } from "../components/ApprovalCard";
 import { isResearchNoiseTool, type ToolExecution } from "../components/ToolExecutionCard";
@@ -1227,6 +1227,10 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     }
   }
 
+  const pickSuggestion = (text: string) => {
+    setMessage(text);
+    composerElement?.querySelector<HTMLTextAreaElement>("textarea")?.focus();
+  };
   const isNewChat = !routeSessionId && (researcherMode || !sessionId) && !startingTurn && !pendingTurn;
   const history = conversationHistory({
     sessions, reports: researchReports, activity: historyActivity,
@@ -1287,7 +1291,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
               running={running}
               items={visibleHistory}
               streamingIndex={streamingIdx}
-              onSuggestedPrompt={(text) => { setMessage(text); composerElement?.querySelector<HTMLTextAreaElement>("textarea")?.focus(); }}
+              onSuggestedPrompt={isNewChat ? undefined : pickSuggestion}
               sessionId={sessionId}
               toolExecutions={(snapshot?.tool_executions || []).filter(
                 (e) => !isResearchNoiseTool(e as ToolExecution)
@@ -1327,9 +1331,9 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
             </div>)}
             <div className={`composer-row${showLocalModelControls ? " composer-row--expert" : ""}`}>
               <div className={`composer-controls${!researcherMode && chatMode === "science_agent" ? " composer-controls--agent" : ""}`}>
-        <span className="research-workspace-header chat-current-mode" aria-label={lang === "zh" ? "当前模式" : "Current mode"}>
+        {!isNewChat && <span className="research-workspace-header chat-current-mode" aria-label={lang === "zh" ? "当前模式" : "Current mode"}>
           <ChatModeIcon mode={researcherMode ? "researcher" : chatMode}/><span>{CHAT_MODE_LABELS[researcherMode ? "researcher" : chatMode]}</span>
-        </span>
+        </span>}
         <div className="research-execution-controls" ref={setResearchToolbar}>
 {<div className="agent-execution-controls" hidden={researcherMode || chatMode !== "science_agent"}><AgentExecutionPicker online={!isLocalMode}
                   value={agentExecution} onChange={(next, userInitiated = true) => {
@@ -1430,6 +1434,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
                 onRemoveWorkspaceFile={id => setWorkspaceFiles(previous => previous.filter(file => file.id !== id))} />
             )}
           </div>}
+          {isNewChat && routeMode === "science_agent" && <ChatSuggestions onPick={pickSuggestion} />}
         </section>
 
         {researcherMode && <div className="chat-file-actions">{quotaPill}</div>}
