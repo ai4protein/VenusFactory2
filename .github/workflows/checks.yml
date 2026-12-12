@@ -78,6 +78,7 @@ jobs:
           tests/harness/providers/test_dsh_compaction.py tests/harness/test_gateway_diagnostics.py
           tests/harness/providers/test_native_context_recovery.py
           tests/harness/test_scientist_runtime_matrix.py
+          tests/harness/test_research_failure_diagnostics.py tests/harness/test_scientist_rate_limit.py
           tests/rsi/test_openrouter_policy.py tests/rsi/test_model_access.py
 
 

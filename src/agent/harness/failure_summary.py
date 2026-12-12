@@ -77,6 +77,21 @@ def research_failure(path, error):
 
     This is diagnostic only; service-block and retry policy remain separate.
     """
+    import httpx
+
+    if isinstance(error, httpx.HTTPStatusError) and error.request.url.host == "127.0.0.1":
+        # The relay returns 400 to stop SDK retries after an upstream 429.
+        # Only the terminal gateway receipt can establish the provider cause.
+        from .model_availability import model_service_blocker
+
+        status = error.response.status_code
+        blocker = model_service_blocker(path)
+        if blocker and (status == blocker["http_status"] or (status == 400 and blocker["http_status"] == 429)):
+            return {"error_type": type(error).__name__,
+                    **{key: blocker[key] for key in ("code", "http_status", "message")}}
+        return {"error_type": type(error).__name__, "http_status": status,
+                "message": f"Research gateway returned HTTP {status}."}
+
     message = str(error)
     result = {"error_type": type(error).__name__, "message": message[:400]}
     if type(error) is RuntimeError and message in {

@@ -43,6 +43,14 @@ async def test_buffered_quota_rejection_limits_physical_requests(tmp_path, proto
                     headers={"Authorization": "Bearer " + gateway.token})
                 assert response.status_code == (400 if stop else 429), response.text
                 assert "upstream_http_429" in response.text
+                if stop:
+                    from agent.harness.failure_summary import research_failure
+
+                    with pytest.raises(httpx.HTTPStatusError) as caught:
+                        response.raise_for_status()
+                    failure = research_failure(evidence, caught.value)
+                    assert failure["http_status"] == 429
+                    assert failure["code"] == "rate_limit"
         expected_calls = 1 if stop else 2
         assert gateway.calls == len(upstream_calls) == expected_calls
     rows = [json.loads(line) for line in evidence.read_text().splitlines()]

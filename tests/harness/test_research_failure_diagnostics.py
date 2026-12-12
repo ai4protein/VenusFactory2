@@ -90,3 +90,39 @@ async def test_scientist_episode_reports_empty_response_without_interrupting_goa
     failure = json.loads((store.root / "episodes/cycle_000/failure.json").read_text())
     assert failure["code"] == "model_response_empty"
     assert not (store.root / "episodes/cycle_000/model_service.json").exists()
+
+
+@pytest.mark.parametrize("status,signals,code", [(429, ["rate_limit", "quota"], "quota"), (429, ["rate_limit"], "rate_limit")])
+def test_local_retry_suppression_does_not_mask_the_provider_error(tmp_path, status, signals, code):
+    import httpx
+
+    path = tmp_path / "requests.jsonl"
+    path.write_text("\n".join(json.dumps(row) for row in [
+        {"event": "request", "call": 1},
+        {"event": "upstream_rejection", "status": status, "call": 1, "reported_signals": signals},
+        {"event": "response", "status": status, "call": 1, "completed": False},
+    ]))
+    request = httpx.Request("POST", "http://127.0.0.1:32345/v1/chat/completions")
+    # Streamed HTTP errors can occur before the body has been read.
+    response = httpx.Response(400, request=request, stream=httpx.ByteStream(b"private details"))
+    with pytest.raises(httpx.HTTPStatusError) as caught:
+        response.raise_for_status()
+    result = research_failure(path, caught.value)
+    assert result["code"] == code
+    assert result["http_status"] == 429
+    assert result["message"] == model_service_blocker(path)["message"]
+    assert not any(text in str(result) for text in ("127.0.0.1", "400", "private details"))
+
+
+def test_real_bad_request_is_not_mislabeled_from_an_earlier_throttle(tmp_path):
+    import httpx
+
+    path = tmp_path / "requests.jsonl"
+    path.write_text('{"event":"response","call":1,"status":429,"completed":false}\n'
+                    '{"event":"response","call":2,"status":400,"completed":false}\n')
+    request = httpx.Request("POST", "http://127.0.0.1:8888/v1/responses")
+    with pytest.raises(httpx.HTTPStatusError) as caught:
+        httpx.Response(400, request=request).raise_for_status()
+    result = research_failure(path, caught.value)
+    assert result.get("code") not in {"quota", "rate_limit"}
+    assert "400" in result["message"]
