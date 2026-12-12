@@ -25,6 +25,34 @@ def test_registry_loads_and_all_modes_are_pinned():
     assert active and set(fw.MODES) == {key.split("/")[0] for key in active["checks"]}
 
 
+def test_long_parameter_ids_still_match_the_reviewed_catalogue(tmp_path):
+    import os
+    import subprocess
+    import sys
+
+    # Exercise the installed pytest collector without importing the tool stack.
+    (tmp_path / "test_ids.py").write_text(
+        'import pytest\n@pytest.mark.parametrize("key", ["x" * 100_000])\ndef test_name(key): pass\n',
+        encoding="utf-8",
+    )
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", *fw.PARAMETER_ID_OPTIONS],
+        cwd=tmp_path,
+        env={**os.environ, "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "PYTEST_ADDOPTS": ""},
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=True,
+    )
+    node = next(line for line in result.stdout.splitlines() if line.startswith("test_ids.py::test_name["))
+    suffix = fw.identity(node).split("--")[-1]
+    checks = fw.read(fw.REGISTRY / "v0002.json")["checks"]
+    assert any(
+        key.startswith("agent/tests/mcp/test_discovery_budget.py::") and key.endswith("--" + suffix)
+        for key in checks
+    )
+
+
 def test_append_only_and_no_overwrite(tmp_path):
     base = fw.catalog(None, observed().checks)
     first = tmp_path / "v0001.json"

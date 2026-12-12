@@ -26,6 +26,9 @@ CORE = {
     "tests/harness/providers/test_web_mode_routing.py": "shared",
 }
 REGISTRY = Path("configs/rsi/framework_history")
+# The reviewed catalogues hash the full pytest parameter suffix. Starting
+# with pytest 9.2, long strings otherwise become positional IDs such as key0.
+PARAMETER_ID_OPTIONS = ("-o", "parametrize_long_str_id_strategy=legacy")
 
 
 def digest(data):
@@ -298,7 +301,8 @@ def run(out, revision):
         VENUS_WORKER_AUTOSTART="0",
         PYTEST_ADDOPTS="",
     )
-    status = int(pytest.main(["-p", "no:terminal", "-p", "no:cacheprovider", *files], plugins=[observation]))
+    args = ["-p", "no:terminal", "-p", "no:cacheprovider", *PARAMETER_ID_OPTIONS, *files]
+    status = int(pytest.main(args, plugins=[observation]))
     result, proposal = evaluate(parent, observation, status)
     report = dict(result, schema=SCHEMA, revision=revision, revision_source=origin, environment=env)
     report["digest"] = digest(report)

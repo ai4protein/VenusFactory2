@@ -167,8 +167,9 @@ def test_real_sandbox_modules_have_one_prepared_ci_job():
 def test_sandbox_ownership_guard_rejects_ci_regressions(regression):
     workflow = copy.deepcopy(yaml.safe_load((ROOT / ".github/workflows/checks.yml").read_text()))
     registry = workflow["jobs"]["model-registry"]
-    tests = next(item for item in registry["steps"] if "python -m pytest" in item.get("run", ""))
+    tests = step(registry, "registry-tests")
     name = "tests/harness/test_study_review_state.py"
+    assert name in shlex.split(tests["run"])
     if regression == "lightweight_job":
         tests["run"] = tests["run"].replace(" " + name, "")
         protocol = workflow["jobs"]["harness-protocols"]

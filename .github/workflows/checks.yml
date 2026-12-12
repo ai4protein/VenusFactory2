@@ -219,6 +219,7 @@ jobs:
           print("Isolated model runtime: OK")
           PY
       - name: Verify model evidence and progressive discovery
+        id: registry-tests
         env:
           PYTHONPATH: src
           PYTHON_DOTENV_DISABLED: '1'
