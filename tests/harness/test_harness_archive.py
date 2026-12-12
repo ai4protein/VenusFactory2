@@ -41,7 +41,10 @@ def test_v4_direct_module_compatibility(name):
 
 
 def test_live_registry_does_not_import_archived_verifiers():
-    assert not list(Path(harness.__file__).parent.glob("_legacy*"))
+    # Git leaves ignored __pycache__ directories behind on existing deployments.
+    active = Path(harness.__file__).parent
+    assert not list(active.glob("_legacy*.py"))
+    assert not list(active.glob("_legacy*/**/*.py"))
     subprocess.run([sys.executable, "-c", """
 import sys
 sys.path.insert(0, sys.argv[1])
