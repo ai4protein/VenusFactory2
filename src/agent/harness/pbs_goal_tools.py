@@ -49,7 +49,8 @@ def _verified_root(record):
 
 
 def _process_matches(pid, token, *, queue, command):
-    from backend.web_v2.job_queue import process_token
+    from backend.scheduler import process_token
+    from backend.scheduler.commands import matches_supervisor
 
     if not token or process_token(pid) != token:
         return False
@@ -57,13 +58,17 @@ def _process_matches(pid, token, *, queue, command):
         values = Path(f"/proc/{pid}/environ").read_bytes().split(b"\0")
         expected = b"VENUS_JOB_QUEUE_ROOT=" + os.fsencode(queue)
         argv = Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
-        return expected in values and all(os.fsencode(part) in argv for part in command)
+        if expected not in values:
+            return False
+        if command[0] == "supervise":
+            return matches_supervisor(argv, command[1])
+        return all(os.fsencode(part) in argv for part in command)
     except (OSError, ValueError):
         return False
 
 
 def _stop_one(pid, token, *, queue, command):
-    from backend.web_v2.job_queue import process_token, stop_process_tree
+    from backend.scheduler import process_token, stop_process_tree
 
     if process_token(pid) is None:
         return True
@@ -106,7 +111,7 @@ def _stop(receipt):
             row = _private(path)
             pid, token = int(row["pid"]), row["token"]
             if _stop_one(pid, token, queue=queue,
-                         command=["backend.web_v2.worker_pool", "supervise", path.parent.name]):
+                         command=["supervise", path.parent.name]):
                 pools += 1
             else:
                 rejected.append(path.parent.name)
@@ -143,7 +148,7 @@ def _start(record):
             os.environ["MCP_HTTP_PORT"] = str(port)
             state = service.ensure_service(listener=listener, scheduler_only=True, env_overrides=tool_credentials)
         control = service.control_dir()
-        from backend.web_v2.job_queue import process_token
+        from backend.scheduler import process_token
         receipt = {
             "port": port, "pid": state["pid"], "token": process_token(state["pid"]),
             "runtime": str(private), "control": str(control),

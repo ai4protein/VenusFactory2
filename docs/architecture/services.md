@@ -4,8 +4,9 @@
 
 ```text
 frontend/              React UI, shared by online and local
-backend/               FastAPI + web_v2 sessions, policy, jobs, workers, downloads
-mcp_tools/             MCP gateway, scheduler and model/service packages
+backend/               HTTP API, sessions, policy and downloads
+backend/scheduler/     Job store, shared slot accounting and fixed worker pools
+mcp_tools/             MCP gateway, tool adapters and model/service packages
 src/agent/             Agent harnesses, Scientist RSI and research logic
 src/                   Shared ML code, configuration and legacy CLI adapters
 configs/               Runtime templates, harness profiles and research protocols
@@ -19,7 +20,7 @@ research_runs/         Historical experimental evidence, not production state
 src/agent/skills/vendor/  Optional upstream skill submodule, separate from native skills
 ```
 
-Imports use `backend.web_v2`, `mcp_tools.models`, `mcp_tools.tools` and
+Imports use `backend.web_v2`, `backend.scheduler`, `mcp_tools.models`, `mcp_tools.tools` and
 `mcp_tools.scheduler`. The canonical service launcher is `scripts/serve.py`.
 Model implementations are split by origin; see [model integration](model-integration.md).
 Model profiles and launcher paths resolve relative to the repository root;
@@ -137,8 +138,7 @@ flowchart LR
   Runtime --> Files[Mode-specific files and results]
 ```
 
-The queue belongs to the backend's shared persistence layer; MCP uses that same
-queue library instead of creating a second scheduler. Model inference and weight loading run in task workers; increasing the API
+The web API, Agent and MCP submit to the same `backend.scheduler` queue per mode. Model inference and weight loading run in task workers; increasing the API
 worker count should not create extra model replicas. Internal Scientist numerical experiments use bounded CPU resources; GPU prediction
 and PLM training retain their own slots. RSI cases are preview/download artifacts,
 not Chat or Model Plaza inference jobs. Queued MCP calls preserve their originating

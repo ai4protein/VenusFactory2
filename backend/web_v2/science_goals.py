@@ -303,7 +303,7 @@ def public_reproduction_recipes(folder, state):
         checks = (state.get("assessment") or {}).get("criteria", {})
         schedule = None
         if (folder/'queue.json').is_file():
-            from backend.web_v2.job_queue import JobQueue
+            from backend.scheduler import JobQueue
             schedule = JobQueue().public(json.loads((folder/'queue.json').read_text())['id'])
         result.update(
             available=True,
@@ -580,7 +580,7 @@ class ScienceGoalService:
 
     def live(self, folder):
         if (folder / 'queue.json').is_file():
-            from backend.web_v2.job_queue import JobQueue
+            from backend.scheduler import JobQueue
             try:
                 queued = JobQueue().get(json.loads((folder / 'queue.json').read_text())['id'])
                 if queued['status'] in {'queued','running'}:return True
@@ -603,7 +603,7 @@ class ScienceGoalService:
     def reconcile(self, folder):
         # Recover orphaned children before checking leases, including direct resume.
         if (folder / "queue.json").is_file():
-            from backend.web_v2.job_queue import JobQueue
+            from backend.scheduler import JobQueue
             JobQueue().get(json.loads((folder / "queue.json").read_text())["id"])
         store = GoalStore(folder)
         state = store.read()
@@ -645,7 +645,7 @@ class ScienceGoalService:
             }
         schedule = None
         if (folder/'queue.json').is_file():
-            from backend.web_v2.job_queue import JobQueue
+            from backend.scheduler import JobQueue
             schedule = JobQueue().public(json.loads((folder/'queue.json').read_text())['id'])
         state = self.reconcile(folder)
         outcome = research_outcome(state, folder)
@@ -782,7 +782,7 @@ class ScienceGoalService:
                 fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as exc:
                 raise GoalConflict("Goal worker is still running") from exc
-            from backend.web_v2.job_queue import launch
+            from backend.scheduler import launch
             meta = json.loads((folder.parent / (folder.name + ".json")).read_text())
             profile = self.frozen_profile(folder)
             env = self.environment(profile)
@@ -888,7 +888,7 @@ class ScienceGoalService:
             folder, _, meta = self.metadata(session_id, goal_id)
             state = self.reconcile(folder)
             if action in {'pause','cancel'} and (folder/'queue.json').is_file():
-                from backend.web_v2.job_queue import JobQueue
+                from backend.scheduler import JobQueue
                 q=JobQueue();qid=json.loads((folder/'queue.json').read_text())['id']
                 if action=='cancel' or q.get(qid)['status']=='queued':q.cancel(qid)
             if action == "pause":

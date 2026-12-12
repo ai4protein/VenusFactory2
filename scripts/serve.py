@@ -48,7 +48,7 @@ def configure(args):
 def workers():
     """Supervise durable work without requiring a web request to restart it."""
     import time
-    from backend.web_v2.queue_watch import QueueWatch
+    from backend.scheduler.queue_watch import QueueWatch
 
     watch = QueueWatch()
     while True:

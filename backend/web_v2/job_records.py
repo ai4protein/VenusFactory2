@@ -5,7 +5,7 @@ identity and display metadata, so a job number never acts as an access token.
 """
 from datetime import datetime, timezone
 from pathlib import Path
-from backend.web_v2.job_queue import JobQueue
+from backend.scheduler import JobQueue
 
 
 class JobRecords:

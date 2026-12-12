@@ -418,7 +418,7 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
                     else:
                         from backend.web_v2.usage_store import Observation
                         observation = Observation('tool', canonical_name)
-                        from backend.web_v2.compute_access import inline_prediction
+                        from backend.compute.admission import inline_prediction
                         inline_prediction(os.getenv('VENUS_QUEUE_OWNER') or 'chat:'+str(request.get('session_id')), canonical_name, classification['category'])
                         scientific_attempt = record_scientific_attempt(canonical_name, call_id, classification)
                         value = await tool.ainvoke(args, config={"configurable": {"session_id": request.get("session_id")}})

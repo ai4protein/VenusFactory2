@@ -128,7 +128,7 @@ class Platform:
         default = Path.home() / '.local/share/venusfactory/model-platform' / hashlib.sha256(str(PROJECT).encode()).hexdigest()[:16]
         self.root = Path(root or os.environ.get('VENUS_MODEL_PLATFORM_ROOT', default)).resolve()
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
-        from backend.web_v2.job_queue import JobQueue
+        from backend.scheduler import JobQueue
         self.queue = JobQueue(self.root / 'queue' if root is not None else None)
         self._cache = None
         self._cache_time = 0
@@ -413,7 +413,7 @@ class Platform:
             CapabilityStore().assert_call('train_protein_model', {'plm_model':'classical'})
             self.validate_training(owner, payload)
         from agent.rsi.engine.storage import file_lock
-        from backend.web_v2.compute_access import request_key_context
+        from backend.compute.admission import request_key_context
         admission_key = request_key_context.get()
         admission_hash = hashlib.sha256(json.dumps({'kind': kind, 'payload': payload}, sort_keys=True).encode()).hexdigest()
         with file_lock(self.root / '.jobs.lock'):
@@ -431,7 +431,7 @@ class Platform:
                 work = self.root / 'work' / job['id']
                 work.mkdir(parents=True, mode=0o700)
                 env['TEMP_OUTPUTS_DIR'] = str(work)
-                from backend.web_v2.job_queue import launch
+                from backend.scheduler import launch
                 try:
                     with (work / 'worker.log').open('ab') as log:
                         queue_id, proc = launch([sys.executable, '-m', 'backend.web_v2.model_platform_worker', job['id']], owner=owner,
@@ -449,7 +449,7 @@ class Platform:
 
     def compute_demands(self, owner, kind, payload):
         from mcp_tools.scheduler.catalog import classify
-        from backend.web_v2.compute_access import prediction_tool
+        from backend.compute.admission import prediction_tool
         def prediction(identity):
             model = self.tool(identity) if identity.startswith('tool:') else self.model(owner, identity)
             if model.get('adapter') == 'registered-tool':
@@ -531,7 +531,7 @@ class Platform:
         return np.asarray(result)
 
     def train(self, job, update, data=None):
-        from backend.web_v2.job_queue import run_in_slot
+        from backend.scheduler import run_in_slot
         return run_in_slot('cpu', self._train, job, update, data)
 
     def _train(self, job, update, data=None):
@@ -597,7 +597,7 @@ class Platform:
         if key in {'ligandmpnn','antibmpnn','vina','bindcraft','boltzgen','diffdock'}:
             from backend.web_v2.external_dispatch import predict
             return predict(self, owner, key, data, config or {})
-        from backend.web_v2.job_queue import run_in_slot
+        from backend.scheduler import run_in_slot
         resource = self.resource_for(owner, 'predict', {'model_id': identity})
         return run_in_slot(resource, self._predict_local, owner, identity, data, config)
 

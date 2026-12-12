@@ -79,7 +79,7 @@ def structure_chain(content, chain=''):
 
 async def rate_gate(host, *, submit=False, rid=''):
     """Cross-worker spacing; NCBI: >=10 s globally and >=60 s for each RID."""
-    from backend.web_v2.job_queue import JobQueue
+    from backend.scheduler import JobQueue
     queue=JobQueue()
     keys={host:10 if host=='blast.ncbi.nlm.nih.gov' else 1}
     if rid: keys[host+':'+rid]=60 if host=='blast.ncbi.nlm.nih.gov' else 5
@@ -105,7 +105,7 @@ async def request(method, url, *, params=None, data=None, json_body=None, limit=
     u=urlsplit(url)
     if u.scheme!='https' or u.hostname not in HOSTS or u.port not in {None, 443} or u.username or u.password:
         raise ServiceError('Unsupported public service endpoint')
-    from backend.web_v2.job_queue import resource_slot
+    from backend.scheduler import resource_slot
     async with resource_slot('api:'+u.hostname,kind='public-protein-service'):
         await rate_gate(u.hostname,submit=submit,rid=rid)
         async with httpx.AsyncClient(timeout=30,follow_redirects=False) as client:
@@ -334,7 +334,7 @@ async def run_service(service, context, update=lambda _:None, cache_dir=None):
             task=scan(context,row,emit)
         elif service=='s4pred':
             from mcp_tools.models.pretrained.s4pred import predict
-            from backend.web_v2.job_queue import run_in_slot
+            from backend.scheduler import run_in_slot
             task=asyncio.to_thread(run_in_slot,'cpu',predict,context.get('sequence',''))
         else:task=annotation(service,context,row)
         data=await asyncio.wait_for(task,timeout=420 if service in {'blast','foldseek_remote','interproscan','s4pred'} else 80)

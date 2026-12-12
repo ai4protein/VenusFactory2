@@ -78,7 +78,7 @@ async def run(request, *, tools=None, model=None):
         try:
             import os
 
-            from backend.web_v2.compute_access import inline_prediction
+            from backend.compute.admission import inline_prediction
             from mcp_tools.scheduler.catalog import classify
             inline_prediction(os.getenv('VENUS_QUEUE_OWNER') or 'chat:'+str(request.get('session_id')), tool.name, classify(tool.name, tool.metadata)['category'])
             result = await handler(call.override(tool_call={**tool_call, "args": args}))

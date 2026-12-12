@@ -14,7 +14,7 @@ from backend.web_v2.chat_runtime import ensure_runtime_state
 from agent.session_store import SessionStore, SqliteBackend
 from config import get_config
 from logger import get_logger
-from backend.web_v2.job_queue import JobQueue
+from backend.scheduler import JobQueue
 from backend.web_v2.session_runtime import SharedSessionLock, persistent_secret
 
 _logger = get_logger('backend.web_v2.chat_api')

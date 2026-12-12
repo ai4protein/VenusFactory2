@@ -15,7 +15,7 @@ from agent.rsi.artifacts.contract import selected_deliveries
 from agent.science_goal import GoalStore
 from utils.scoped_files import read_bytes
 
-from .job_queue import JobQueue
+from backend.scheduler import JobQueue
 
 PROJECT = Path(__file__).resolve().parents[2]
 

@@ -1,7 +1,7 @@
 """Compact progress events; large artifacts stay in their owner-scoped storage."""
 import json
 import os
-from .job_queue import JobQueue
+from backend.scheduler import JobQueue
 
 def publish_progress(state):
     identity=os.getenv('VENUS_QUEUE_JOB_ID');lease=os.getenv('VENUS_QUEUE_LEASE_TOKEN')

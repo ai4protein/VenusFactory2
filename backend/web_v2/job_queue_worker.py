@@ -5,7 +5,7 @@ import signal
 import subprocess
 import sys
 import time
-from .job_queue import JobQueue, QueueCancelled, check_execution_mode, process_token, stop_process_tree, TERMINAL
+from backend.scheduler import JobQueue, QueueCancelled, check_execution_mode, process_token, stop_process_tree, TERMINAL
 
 def run(identity):
     q=JobQueue();q.bind(identity)

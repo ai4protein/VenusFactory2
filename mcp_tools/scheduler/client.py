@@ -3,7 +3,7 @@ import asyncio
 import json
 from fastmcp import Client
 from fastmcp.client.transports import StreamableHttpTransport
-from backend.web_v2.job_queue import TERMINAL
+from backend.scheduler import TERMINAL
 from mcp_tools.scheduler.service import base_url, service_key
 
 

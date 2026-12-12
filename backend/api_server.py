@@ -200,7 +200,7 @@ async def lifespan(app: FastAPI):
     except Exception:
         logger.exception("Failed to start chat session TTL cleanup task")
 
-    from backend.web_v2.queue_watch import QueueWatch
+    from backend.scheduler.queue_watch import QueueWatch
     app.state.queue_watch = QueueWatch()
     queue_task = asyncio.create_task(app.state.queue_watch.run(), name="queue-watch")
     mcp_task = asyncio.create_task(_monitor_mcp(app), name="mcp-watch")

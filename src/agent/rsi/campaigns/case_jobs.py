@@ -135,7 +135,7 @@ class CaseJobBroker:
         return self.status(job_id)
 
     async def execute(self, job_id):
-        from backend.web_v2.job_queue import resource_slot
+        from backend.scheduler import resource_slot
         try:
             async with resource_slot(self.jobs[job_id]['resource'], kind='rsi-case'):
                 await self._execute_admitted(job_id)

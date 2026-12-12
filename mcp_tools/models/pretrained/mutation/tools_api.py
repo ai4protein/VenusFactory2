@@ -4,7 +4,7 @@ from mcp_tools.tools.capability_policy import guard_operation
 
 from typing import Optional
 
-from backend.web_v2.compute_access import metered_prediction
+from backend.compute.admission import metered_prediction
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
