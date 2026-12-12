@@ -8,7 +8,7 @@ export type AgentExecutionOptions = {
   default: AgentExecutionSelection;
   shared_default_model: string;
   combinations: Array<{ harness: string; model_id: string; ready: boolean; reasons: string[] }>;
-  models: Array<{ id: string; label: string; provider: string; model: string; ready: boolean }>;
+  models: Array<{ id: string; label: string; provider: string; model: string; ready: boolean; free?: boolean }>;
   harnesses: Array<{ id: string; label: string; ready: boolean; reason?: string; model_catalog: string }>;
 };
 

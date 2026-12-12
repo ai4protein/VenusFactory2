@@ -2,17 +2,52 @@
 
 from __future__ import annotations
 
+import json
 import logging
-from collections import Counter
-from itertools import zip_longest
+from itertools import islice, zip_longest
 
 from mcp_tools.models.catalog_snapshot import catalog_snapshot
-from mcp_tools.tools.runtime_tool_policy import is_local_mode
+from mcp_tools.tools.runtime_tool_policy import is_local_mode as is_local_mode
 
 from .matching import query_groups, relevance
 from .platform_models import platform_models
 
 logger = logging.getLogger(__name__)
+
+
+# Each list is a short search hint. describe_tool keeps the complete input schema.
+MAX_ARGUMENT_NAMES = 16
+MAX_ARGUMENT_LIST_BYTES = 384
+
+
+def _argument_preview(names):
+    """Keep whole keys in schema order without copying or encoding an unbounded list."""
+    preview = []
+    size = 2  # JSON brackets
+    for key in islice(names, MAX_ARGUMENT_NAMES):
+        if not isinstance(key, str) or len(key) > MAX_ARGUMENT_LIST_BYTES:
+            break
+        # ASCII JSON also bounds the UTF-8 transport and accounts for control characters.
+        size += len(json.dumps(key, ensure_ascii=True)) + (2 if preview else 0)
+        if size > MAX_ARGUMENT_LIST_BYTES:
+            break
+        preview.append(key)
+    return preview
+
+
+def _argument_hints(schema):
+    required = schema.get("required") or []
+    properties = schema.get("properties") or {}
+    hints = {"required_arguments": _argument_preview(required), "arguments": _argument_preview(properties)}
+    if len(hints["required_arguments"]) < len(required) or len(hints["arguments"]) < len(properties):
+        hints.update(
+            arguments_truncated=True,
+            argument_count=len(properties),
+            required_argument_count=len(required),
+            next_step="Argument lists are previews. Inspect the full input schema before calling. "
+                      "In Agent, use describe_tool(name).",
+        )
+    return hints
 
 
 def available_tools():
@@ -91,8 +126,7 @@ def search(query="", kind="all", stage="", limit=10, offset=0, *, tool_catalog=N
         if row["kind"] == "tool":
             name = row["name"]
             schema = native[name].tool_call_schema.model_json_schema() if name in native else tools[name]["parameters"]
-            row["required_arguments"] = schema.get("required", [])
-            row["arguments"] = list(schema.get("properties", {}))
+            row.update(_argument_hints(schema))
     return {
         "success": True,
         "query": query,

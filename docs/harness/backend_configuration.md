@@ -9,13 +9,15 @@ Web 的 Agent 和 Scientist 共用 `configs/harness/free_execution_catalog.json`
 - `binding`：`provider`、`model`、`base_url`、`protocol`、`credential_env`。凭据通过环境变量引用；不要把 API Key 写进此文件。
 - `credential_toml`：可选的既有服务端凭据文件；其中端点必须与路由一致。
 - `enabled`：是否开放该模型。
-- `pricing`：已核实的输入和输出单价，字段为 `input_per_million` 和 `output_per_million`。仅两者均为数值 0 的路由能够调用；未知或付费模型保留灰色选项。
+- `pricing`：已核实的输入和输出单价，字段为 `input_per_million` 和 `output_per_million`。免费路由要求两者均为数值 0。本地配置的个人付费模型可由用户主动选择。
 - `protocols`、`max_output_tokens`：允许的协议及输出上限。
 - `inference_controls`：可选的 `temperature`、`thinking`、`reasoning_effort`。
 
 `defaults` 分别设置 `science_agent` 和 `science_expert` 的默认模型与 Harness。`harnesses` 设置两种模式开放的执行器。Web 默认开放 Kimi Code、DeepSeek Harness、Codex、Claude Code；Scientist 使用对应的 `expert-` ID。LangGraph 保留历史实验和会话兼容，不出现在新会话选项中。
 
 `configs/rsi/model_access.json` 的 schema 2 指向上述模型目录，实现页面可选项与真实请求的统一授权。OpenRouter 仍要求明确的 `:free` 模型及零费用响应记录，不进行付费回退。
+
+默认策略仅允许已启用的 OpenRouter 免费模型。配置目录、个人模型和线上限制见 [模型来源说明](../model-providers.md)。用户明确选择的可用模型和本地管理员指定的有效默认模型可以保留。当前路由不可用时，三种模式只自动选择服务端明确标为免费的可用替代项。没有合适选项时需由用户选择。Researcher 的来源审阅模型单独校验。
 
 ## Progressive tool discovery
 
@@ -26,7 +28,7 @@ session isolation and resource limits still apply.
 
 1. The initial prompt contains only enabled category names and brief summaries:
    biology databases, web/literature, computational tools, Factory-trained models,
-   RSI methods, model development, session files/code, and manuals/skills.
+   model development, session files/code, and manuals/skills.
 2. `search_tools(category="compute", query="ProSST-2048")` returns a bounded page
    of capability names and short descriptions. Omit both category and query to
    inspect categories. Broad cross-category searches return category choices.
@@ -43,22 +45,23 @@ session isolation and resource limits still apply.
    contract with `executed=false`. Review it and retry; the initial operation
    was not executed. This uses the same discovery allowance and permission checks
    as an explicit `describe_tool` request.
-   A selected Scientist model also returns `prediction_call.arguments` with its
-   entry and scope reference together. Add `inputs` to that same object; neither
-   identifier replaces the other.
+   The `search_research_tools` compatibility interface previews at most 16 names
+   and 384 serialized bytes per argument list. For a shortened list,
+   `arguments_truncated` is true and the response includes the full field counts.
+   Inspect the selected tool before relying on its required fields.
 4. For guidance, search the `guides` category, then find a relevant manual section
    or skill. Only `read_skill(skill_id)` loads that skill's contents.
 
 Tool search indexes names and short summaries, not full schemas or skill bodies.
 Plugins should provide a meaningful first sentence and may set
 `metadata.discovery_category` to one of these IDs:
-`databases`, `literature`, `compute`, `factory_models`, `rsi`, `training`,
+`databases`, `literature`, `compute`, `factory_models`, `training`,
 `files`, `guides`. Otherwise the shared scheduler taxonomy and model provenance
 determine the category. Platform model aliases come from the same enabled registry
 used by Model Plaza; model variants are checked again before execution.
 
-No tool or model becomes public merely by appearing in a skill or an RSI result.
-Scientist artifacts continue to require the platform's publication review.
+The RSI Plaza distributes project previews and downloads. Registration in
+an experimental library does not grant conversational execution access.
 
 The shared interaction tools pause an unfinished request for missing input or
 additional authorization. A completed request should return its answer and actual

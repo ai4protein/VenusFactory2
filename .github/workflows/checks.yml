@@ -223,6 +223,7 @@ jobs:
           tests/researcher/test_research_uniprot_cache.py tests/researcher/test_research_report.py tests/researcher/test_research_longform.py tests/researcher/test_research_input_snapshot.py
           tests/researcher/test_research_target_evidence.py tests/researcher/test_research_chapter_context.py
           tests/researcher/test_research_dossier.py tests/mcp/test_public_knowledge_queries.py
+          tests/harness/providers/test_web_mode_routing.py tests/mcp/test_discovery_budget.py tests/rsi/test_closed_evidence.py
           tests/harness/test_generated_capability_discovery.py
           tests/harness/test_workspace_json.py tests/harness/test_workspace_preview.py
           tests/harness/test_capability_admission.py tests/harness/test_curated_publication.py

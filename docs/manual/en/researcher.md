@@ -24,6 +24,8 @@ If a chapter or the final review is unfinished and the request budget remains, u
 
 Choose **Research package (.zip)** from Download to collect the report, chapter drafts, references, evidence excerpts, analysis results and supplied sequence or structure. Uploaded papers and tables are included as extracted text; their original files remain in the conversation. The package records incomplete sections and a file checksum manifest.
 
+After extraction, open `README.md`. The chapter list distinguishes included text from drafts. Links lead to the available evidence, reviews and files. The evidence section notes incomplete steps and truncated sources.
+
 For identifier-based research, the package also includes the exact reference sequence or selected PDB chain used, its source record and retrieval time. Continuing a saved research run reuses those inputs.
 
 ## Interpret the evidence
