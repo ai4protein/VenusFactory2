@@ -35,8 +35,9 @@ def test_long_parameter_ids_still_match_the_reviewed_catalogue(tmp_path):
         'import pytest\n@pytest.mark.parametrize("key", ["x" * 100_000])\ndef test_name(key): pass\n',
         encoding="utf-8",
     )
+    options = ["--rootdir=.", "--collect-only", "-q", "-p", "no:cacheprovider", *fw.PARAMETER_ID_OPTIONS]
     result = subprocess.run(
-        [sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", *fw.PARAMETER_ID_OPTIONS],
+        [sys.executable, "-m", "pytest", *options, "test_ids.py"],
         cwd=tmp_path,
         env={**os.environ, "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "PYTEST_ADDOPTS": ""},
         capture_output=True,
@@ -48,8 +49,7 @@ def test_long_parameter_ids_still_match_the_reviewed_catalogue(tmp_path):
     suffix = fw.identity(node).split("--")[-1]
     checks = fw.read(fw.REGISTRY / "v0002.json")["checks"]
     assert any(
-        key.startswith("agent/tests/mcp/test_discovery_budget.py::") and key.endswith("--" + suffix)
-        for key in checks
+        key.startswith("agent/tests/mcp/test_discovery_budget.py::") and key.endswith("--" + suffix) for key in checks
     )
 
 
