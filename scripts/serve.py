@@ -46,16 +46,13 @@ def configure(args):
 
 
 def workers():
-    """Start fixed pools for queued configuration namespaces; no process per wait."""
+    """Supervise durable work without requiring a web request to restart it."""
     import time
-    from backend.web_v2.job_queue import JobQueue
-    from backend.web_v2.worker_pool import ensure_pool
-    q=JobQueue()
+    from backend.web_v2.queue_watch import QueueWatch
+
+    watch = QueueWatch()
     while True:
-        with q.connection() as c:
-            namespaces=[r[0] for r in c.execute("SELECT DISTINCT namespace FROM jobs WHERE status='queued' AND dispatch IS NOT NULL")]
-        for namespace in namespaces:
-            if namespace: ensure_pool(q, namespace, dict(os.environ))
+        watch.tick(dedicated=True)
         time.sleep(1)
 
 

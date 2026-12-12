@@ -10,6 +10,7 @@ import fcntl
 import hashlib
 import json
 import math
+import logging
 import os
 from pathlib import Path
 import signal
@@ -71,13 +72,26 @@ def pool_guard(q, namespace):
         yield folder
 
 
+def supervisor_alive(folder):
+    try:
+        record = json.loads((folder / "supervisor.json").read_text())
+        pid, token = record["pid"], record["token"]
+        return isinstance(pid, int) and pid > 1 and bool(token) and process_token(pid) == token
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
+
+
+def recovery_scope(environment, refs):
+    """Bind restarts to the same code, installation, mode and credential set."""
+    keys = {"WEBUI_V2_MODE", "VENUS_RUNTIME_ROOT", "VENUS_JOB_QUEUE_ROOT", "CUDA_VISIBLE_DEVICES"}
+    keys.update(refs)
+    return namespace_for({key: environment.get(key) for key in keys})
+
+
 def _ensure_pool_locked(q, namespace, env, folder):
     record=folder/'supervisor.json'
-    if record.exists():
-        try:
-            r=json.loads(record.read_text())
-            if process_token(r['pid'])==r['token']:return
-        except (ValueError,KeyError):pass
+    if supervisor_alive(folder):
+        return
     boot=dict(env,VENUS_JOB_QUEUE_ROOT=str(q.root),PYTHONPATH=str(PROJECT)+os.pathsep+str(PROJECT/'src')+os.pathsep+env.get('PYTHONPATH',''))
     for key in ('VENUS_QUEUE_JOB_ID','VENUS_QUEUE_OWNER','VENUS_QUEUE_LEASE_TOKEN'):boot.pop(key,None)
     with (folder/'supervisor.log').open('ab') as log:
@@ -114,7 +128,8 @@ def submit_command(command, *, owner, kind, resource, env, cwd, stdout, pass_fds
     leases=[str(Path(os.readlink(f'/proc/self/fd/{fd}')).resolve()) for fd in pass_fds]
     log_path=str(Path(stdout.name).resolve()) if stdout is not None else None
     spec={'command':[str(x) for x in command],'cwd':str(cwd),'timeout':float(timeout),
-          'environment':public,'credential_refs':refs,'leases':leases,'log':log_path}
+          'environment':public,'credential_refs':refs,'leases':leases,'log':log_path,
+          'recovery_scope':recovery_scope(baseline,refs)}
     from .compute_access import enqueue
     # Admission and pool retirement share a lock: a newly queued task must not
     # arrive between the supervisor's empty-queue check and its shutdown.
@@ -122,8 +137,17 @@ def submit_command(command, *, owner, kind, resource, env, cwd, stdout, pass_fds
         identity,created=enqueue(q,owner,kind,resource,spec,namespace,metadata=metadata,priority=priority,
                                   session_key=session_key,request_key=request_key,request_hash=request_hash)
         if created:
-            command_file=q.files(identity)/'command.json'
-            command_file.write_text(json.dumps({**spec,'pass_fds':[]}));command_file.chmod(0o600)
+            # The committed dispatch is authoritative. A legacy mirror failure
+            # cannot turn an accepted command into a client-visible submission error.
+            try:
+                command_file = q.files(identity) / "command.json"
+                temp = command_file.with_suffix(".tmp")
+                with temp.open("x") as output:
+                    os.fchmod(output.fileno(), 0o600)
+                    json.dump({**spec, "pass_fds": []}, output)
+                os.replace(temp, command_file)
+            except OSError:
+                logging.getLogger(__name__).warning("Could not cache the queue command mirror")
         try:
             if os.getenv('VENUS_WORKER_AUTOSTART','1')=='1':_ensure_pool_locked(q,namespace,baseline,folder)
         except BaseException:
@@ -132,7 +156,7 @@ def submit_command(command, *, owner, kind, resource, env, cwd, stdout, pass_fds
     return identity,QueuedProcess(q,identity)
 
 
-def execute(q, row):
+def execute(q, row, *, slot_fds=()):
     identity,lease,spec=row['id'],row['lease'],row['dispatch']
     env=dict(spec['environment'])
     env.update(VENUS_JOB_QUEUE_ROOT=str(q.root),VENUS_QUEUE_JOB_ID=identity,VENUS_QUEUE_LEASE_TOKEN=lease,VENUS_QUEUE_OWNER=row['owner'])
@@ -158,20 +182,14 @@ def execute(q, row):
                     if time.monotonic()>until:raise RuntimeError('Execution lease is still held')
                     q.heartbeat(identity,lease);time.sleep(.1)
         with log_path.open('ab') as log:
-            proc=subprocess.Popen([sys.executable,'-B','-u','-m','backend.web_v2.worker_pool','child',identity,lease],env=env,cwd=spec['cwd'],
+            proc=subprocess.Popen([sys.executable,'-B','-u','-m','backend.web_v2.worker_pool','child',identity,lease],env=env,cwd=spec['cwd'],pass_fds=slot_fds,
                                   stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         child_token=process_token(proc.pid);started=time.monotonic();beat=0
         while proc.poll() is None:
             now=time.monotonic()
             if now-beat>=1:q.heartbeat(identity,lease);beat=now
-            current=q.get(identity)
-            if current['lease']!=lease:raise LeaseLost('Task lease is no longer current')
-            if current['cancel_requested']:
+            if q.execution_cancelled(identity, lease, parent):
                 status,message='cancelled','Cancelled';break
-            if parent:
-                p=q.get(parent)
-                if p['status'] in TERMINAL or p['cancel_requested']:
-                    status,message='cancelled','Parent stopped';break
             if now-started>spec['timeout']:
                 status,message='failed','Execution time limit reached';break
             time.sleep(.1)
@@ -228,17 +246,23 @@ def child(identity, lease):
     os.execvpe(command[0],command,os.environ.copy())
 
 
-def work(namespace,family):
+def work(namespace, family, supervisor_pid=None):
+    from .worker_slots import worker_slot
     q=JobQueue()
     stopping=False
     def stop(*_):
         nonlocal stopping
         stopping=True
     signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
-    while not stopping:
-        row=q.claim_next(namespace,family)
-        if row:execute(q,row)
-        else:time.sleep(.2)
+    # A killed supervisor cannot reap its workers. Finish the current lease,
+    # then retire instead of leaving a second pool claiming new tasks forever.
+    while not stopping and (supervisor_pid is None or os.getppid() == supervisor_pid):
+        with worker_slot(q, namespace, family) as (can_claim, slot_fds):
+            row = q.claim_next(namespace, family) if can_claim else None
+            if row:
+                execute(q, row, slot_fds=slot_fds)
+        if not row or slot_fds:
+            time.sleep(.2)
 
 
 def stop_workers(workers):
@@ -291,7 +315,7 @@ def supervise(namespace):
                     for slot in range(count):
                         key=(family,slot);old=workers.get(key)
                         if old is None or old.poll() is not None:
-                            workers[key]=subprocess.Popen([sys.executable,'-B','-u','-m','backend.web_v2.worker_pool','work',namespace,family],stdin=subprocess.DEVNULL)
+                            workers[key]=subprocess.Popen([sys.executable,'-B','-u','-m','backend.web_v2.worker_pool','work',namespace,family,str(os.getpid())],stdin=subprocess.DEVNULL)
                 with q.connection(True) as c:
                     q._recover(c)
                     pending=c.execute("SELECT COUNT(*) FROM jobs WHERE namespace=? AND status IN ('queued','running')",(namespace,)).fetchone()[0]
@@ -305,5 +329,5 @@ def supervise(namespace):
 
 if __name__=='__main__':
     if sys.argv[1]=='supervise':supervise(sys.argv[2])
-    elif sys.argv[1]=='work':work(sys.argv[2],sys.argv[3])
+    elif sys.argv[1]=='work':work(sys.argv[2],sys.argv[3],int(sys.argv[4]) if len(sys.argv)>4 else None)
     elif sys.argv[1]=='child':child(sys.argv[2],sys.argv[3])
