@@ -50,6 +50,24 @@ def test_search_returns_citable_relevant_tutorials(query,expected,lang):
         assert row['content']
 
 
+@pytest.mark.parametrize("section, lang", [
+    ("Library and conversation files", "en"),
+    ("Library & files", "en"),
+    ("Library \u4e0e\u5bf9\u8bdd\u6587\u4ef6", "zh"),
+])
+def test_manual_accepts_displayed_chapter_title(section, lang):
+    from mcp_tools.tools.platform_manual import query_manual
+    result = query_manual(section=section)
+    assert result["language"] == lang
+    assert result["results"] == query_manual(section="library", language=lang)["results"]
+
+
+def test_partial_chapter_name_cannot_select_files():
+    from mcp_tools.tools.platform_manual import query_manual
+    with pytest.raises(ValueError):
+        query_manual(section="Library and conversation")
+
+
 def test_legacy_section_reads_current_content_and_response_is_bounded():
     from mcp_tools.tools.platform_manual import query_manual
     result=query_manual(section='quick-tools',language='zh',limit=8)
