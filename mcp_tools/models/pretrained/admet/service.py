@@ -46,7 +46,7 @@ def validate_input(data, parameters):
 
 @guard_operation('predict_admet')
 def run_prediction(data, parameters):
-    from backend.web_v2.external_models import runtime, execute_command
+    from mcp_tools.models.pretrained.design_docking.service import runtime, execute_command
     parameters = ADMETParameters.model_validate(parameters).model_dump()
     validate_input(data, parameters)
     cfg = runtime('admet_ai')

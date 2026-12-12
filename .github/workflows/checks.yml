@@ -209,6 +209,7 @@ jobs:
           tests/rsi/test_capability_discovery.py tests/mcp/test_platform_model_discovery.py
           tests/models/test_mutation_tool_contracts.py tests/harness/test_tool_disclosure.py
           tests/harness/test_capability_boundary.py tests/harness/test_selected_tool_contract.py
+          tests/models/test_factory_sequence_contract.py tests/web/test_platform_manual.py
           tests/harness/test_web_native_catalog.py tests/harness/test_context_relay.py
           tests/harness/test_research_handoff.py tests/harness/test_research_checkpoint_budget.py
           tests/models/test_design_docking_contracts.py tests/mcp/test_external_mcp_dispatch.py tests/models/test_external_models.py

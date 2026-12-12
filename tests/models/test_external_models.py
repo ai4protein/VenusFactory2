@@ -132,3 +132,12 @@ def test_gpu_runtime_requires_inference_receipt(tmp_path,monkeypatch):
     assert external.availability('boltzgen')==(True,None)
     monkeypatch.setenv('WEBUI_V2_MODE','online')
     assert external.availability('boltzgen')==(False,'local_only')
+
+
+def test_cold_catalog_does_not_read_partial_compatibility_module(monkeypatch):
+    # A concurrent importer can still hold the old shim while sys.modules swaps.
+    from types import ModuleType
+
+    name = "backend.web_v2.external_models"
+    monkeypatch.setitem(sys.modules, name, ModuleType(name))
+    assert parameter_schema("external:vina") == external.schema("vina")

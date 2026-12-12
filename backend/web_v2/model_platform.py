@@ -68,6 +68,61 @@ def write(path, value):
     os.replace(temp, path)
 
 
+def _sequence_values(rows, column):
+    sequences = []
+    for row in rows:
+        raw = row.get(column)
+        require(isinstance(raw, str) and raw.strip(), 'Select the protein sequence column')
+        sequence = ''.join(raw.split())
+        require(sequence.isascii() and sequence.isalpha(), 'Use one protein sequence per input row')
+        sequences.append(sequence.upper())
+    return sequences
+
+
+def _sequence_name(row, column, index):
+    for key in ('id', 'ID', 'record_name', 'name', 'Protein Name', 'protein_name', 'header'):
+        value = row.get(key)
+        if key != column and isinstance(value, (str, int, float)) and str(value).strip():
+            return str(value).strip()
+    return f'row_{index}'
+
+
+def _restore_sequence_rows(rows, column, sequences, output, *, residue):
+    """Align predictions by opaque FASTA IDs before restoring user-visible labels."""
+    groups = {f'row_{i}': [] for i in range(len(rows))}
+    for item in output:
+        require(isinstance(item, dict), 'Invalid model result row')
+        header = item.get('Protein Name')
+        if residue and len(rows) == 1 and header is None:
+            header = 'row_0'
+        require(isinstance(header, str) and header in groups, 'Unexpected model result identifier')
+        groups[header].append(item)
+
+    restored = []
+    for index, (row, sequence) in enumerate(zip(rows, sequences)):
+        items = groups[f'row_{index}']
+        name = _sequence_name(row, column, index)
+        if not residue:
+            require(len(items) == 1, 'Expected one prediction per input sequence')
+            prediction = items[0]
+            require(prediction.get('Sequence') == sequence, 'Prediction sequence does not match input')
+            restored.append({**row, **prediction, 'Protein Name': name})
+            continue
+
+        require(len(items) == len(sequence), 'Expected one prediction per residue')
+        positions = {item.get('Position'): item for item in items}
+        for position, letter in enumerate(sequence):
+            item = positions.get(position)
+            require(item is not None and item.get('Residue') == letter,
+                    'Residue position or identity does not match input')
+            if len(rows) > 1:
+                item = {'sequence_index': index + 1, **item, 'Protein Name': name}
+            elif 'Protein Name' in item:
+                item = {**item, 'Protein Name': name}
+            restored.append(item)
+    return restored
+
+
 class Platform:
     def __init__(self, root=None):
         default = Path.home() / '.local/share/venusfactory/model-platform' / hashlib.sha256(str(PROJECT).encode()).hexdigest()[:16]
@@ -351,7 +406,7 @@ class Platform:
             validated_parameters(model['adapter'], payload.get('config'))
             data=self.owned('datasets', payload['dataset_id'], owner)
             if model['adapter'].startswith('external:'):
-                from backend.web_v2.external_models import validate_inputs
+                from mcp_tools.models.pretrained.design_docking.service import validate_inputs
                 validate_inputs(self,owner,model['adapter'].split(':',1)[1],payload.get('config'),data)
         else:
             from mcp_tools.tools.capability_policy import CapabilityStore
@@ -555,7 +610,7 @@ class Platform:
         require(data['kind'] in {'structure','ligand'} or bool(rows), 'Input contains no records')
         adapter = m['adapter']
         if adapter.startswith('external:'):
-            from backend.web_v2.external_models import run
+            from mcp_tools.models.pretrained.design_docking.service import run
             return run(self,owner,adapter.split(':',1)[1],data,config)
         if adapter == 'personal':
             import joblib
@@ -600,8 +655,8 @@ class Platform:
             file.write_text(data['structure'])
             file_path = str(file)
         else:
-            require(all(r.get(seq_col) for r in data['rows']), 'Select the protein sequence column')
-            sequence = '\n'.join('>row_' + str(i) + '\n' + str(r[seq_col]) for i, r in enumerate(data['rows']))
+            sequences = _sequence_values(data['rows'], seq_col)
+            sequence = '\n'.join(f'>row_{index}\n{value}' for index, value in enumerate(sequences))
         a = m['adapter']
         from backend.web_v2.model_parameters import validated_parameters
         parameters = validated_parameters(a, config)
@@ -624,6 +679,8 @@ class Platform:
         if isinstance(output, dict):
             output = [{'id': k, **v} if isinstance(v, dict) else {'id': k, 'value': v} for k, v in output.items()]
         require(isinstance(output, list) and bool(output), 'The model returned no table. Check the model weights and input requirements.')
+        if a in {'function', 'residue'}:
+            return _restore_sequence_rows(data['rows'], seq_col, sequences, output, residue=a == 'residue')
         if data['kind'] == 'table' and len(output) == len(data['rows']):
             return [{**r, **v} for r, v in zip(data['rows'], output)]
         return output
