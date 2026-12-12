@@ -27,6 +27,7 @@ src/agent/                      Agent, Scientist, Researcher orchestration
     pi_retrieval.py             PI literature, web and database retrieval for reports
   harness/                      Live harness adapters, audit entry points and session isolation
   harness_archive/              Immutable replay verifiers for historical runs
+  scientist/prompts/            Versioned planning, execution and review instructions
   rsi/                          Research lifecycle, evaluation and admission
     engine/                     Reusable execution and evaluation primitives
     artifacts/                  Model/method contract and selected releases
@@ -292,3 +293,33 @@ recipes, runtime script paths, tests and the manual alongside any moved package.
 Use `python3 initialize.py plan`, `python3 initialize.py install` or `python3 initialize.py doctor` from the repository root.
 The declarative catalogue is `configs/bootstrap.json`; implementation lives in
 `scripts/bootstrap/`. See [installation and health checks](../installation.md).
+
+## Scientist role inputs
+
+Each episode starts with a short research objective and fresh role contexts. The
+host selects the relevant instructions from `src/agent/scientist/prompts/`.
+The task type inferred before planning is only a hint. A validated plan controls
+the execution path and its evidence requirements.
+
+| Role | Input | Expected output |
+| --- | --- | --- |
+| PI | Goal, resources, evidence and unresolved review requests | One testable direction |
+| CB | PI direction, constraints and previous milestones | A plan with stable IDs, acceptance criteria and verification |
+| MLS | Plan, available resources, focused tool interfaces and measured failures | Executed work, artifacts and a checkpoint |
+| SC | User requirements, plan contract and independent evidence | A supported verdict or explicit revisions |
+
+Only MLS executes scientific tools. It sees up to three detailed interfaces for
+the current step. It can discover other enabled tools by category, inspect one
+interface and then invoke it. The prompt cannot expand permissions. Technical
+Review checks a proposed private delivery separately from SC.
+
+The structured output contract lives in `harness/scientist_role_output.py`.
+When a provider rejects that output channel, the bounded retry includes the same
+schema in the instruction. Host validation still applies. Keep search guidance
+and verification rules in one channel per request.
+
+For reproducible comparisons, bump `prompts.VERSION` when the instruction
+contract changes. Each private role snapshot can include the version, SHA-256
+and UTF-8 byte count of its rendered instructions. The native MLS snapshot
+includes the final security and discovery guidance. Byte counts describe the
+instruction text only. Provider token usage comes from the API response.

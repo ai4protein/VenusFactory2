@@ -1,17 +1,5 @@
 """Shared purpose of a Scientist topic, independent of its UI or harness."""
 
-SCIENTIST_PURPOSE = (
-    'Scientist is the RSI research workflow. Starting a topic starts an ongoing research project, '
-    'not a question-answer turn or a fixed reproduction template. A short goal is sufficient. '
-    'Use the goal, supplied resources and measured feedback to develop, test and revise a new '
-    'model, method or reusable capability. Inspecting data or summarizing a paper is an intermediate '
-    'milestone when the requested outcome is a new model. Keep that outcome through replanning. '
-    'Do not require the user to specify a learning algorithm or a detailed engineering prompt. '
-    'Do not assume that uploaded papers describe the complete study, that supplied measurements '
-    'are sufficient, or that a sophisticated algorithm will outperform a simple baseline. '
-)
-
-
 def topic_context():
     from agent.rsi.artifacts.contract import guide
     return {

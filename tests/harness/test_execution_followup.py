@@ -89,6 +89,11 @@ async def test_scientist_performs_one_correction_then_reviews_the_actual_work(tm
                 for task,_,_ in captured]})
     async def executor(request,service,events):
         attempts.append(request)
+        packet = json.loads(request["text"])
+        assert packet["plan"]["deliverable"] == "analysis"
+        assert "model_development" not in packet
+        assert packet["focused_tools"] == request["research_focus"]
+        assert "train_research_model" not in request["instructions"]
         if len(attempts)==1:
             events.extend(discovery_events())
             return

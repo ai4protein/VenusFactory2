@@ -247,7 +247,12 @@ async def test_consult_analysis_candidate_uses_only_interim_request_schema(monke
         assert sent["tools"] == [spec["tool"]]
         instruction = sent["instructions"] if protocol == "responses" else sent["messages"][0]["content"]
         assert "model_assessments" not in instruction
-        assert '"enum": ["needs_revision"]' in instruction
+        # The enforced enum is present exactly once in the selected output contract.
+        assert "Exact response schema" not in instruction
+        tool = sent["tools"][0]
+        schema = tool.get("function", tool)["parameters"]
+        assert schema["properties"]["decision"]["enum"] == ["needs_revision"]
+        assert "model_assessments" not in schema["properties"]
         seen.append(sent)
         return httpx.Response(200, json=response_for(spec, json.dumps(body)))
 

@@ -130,7 +130,9 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
 
     from .research_focus import admitted_tools
     focus = admitted_tools(request, mapping)
-    manual = help_reader(request["text"], mapping, available)
+    # Scientist prompts include the plan and file text. Never infer a manual request
+    # from those materials or add a fourth detailed contract to this turn.
+    manual = None if "submit_research_checkpoint" in mapping else help_reader(request["text"], mapping, available)
     if manual:
         focus.add(manual)
     from mcp_tools.tools.discovery.scoped import ScopedScientistCatalog
@@ -512,7 +514,12 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
             )
 
     prompt_request = request
+    discovery_guidance = GUIDANCE
     if is_research:
+        from agent.scientist.prompts import VERSION
+        from agent.scientist.prompts.implementation import DISCOVERY
+        if request.get("scientist_prompt_version") == VERSION:
+            discovery_guidance = DISCOVERY
         from .web_research_role_context import project_role_context, record_context
         # Research authorization comes from the admitted checkpoint tool surface,
         # not a user-controlled chat message. Agent history remains unchanged.
@@ -525,7 +532,6 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
             # Preserve it verbatim, never recover it from a prior chat transcript.
             original_context = {"objective": request["text"]}
         isolated_context = project_role_context("MLS", original_context)
-        record_context(control, "MLS", original_context, isolated_context)
         prompt_request = {**request, "messages": [], "memory": "",
                           "text": json.dumps(isolated_context, ensure_ascii=False)}
         import hashlib
@@ -541,7 +547,7 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
         if isinstance(context_value, dict) and "objective" in context_value:
             projection = project_research_context(
                 public_value(context_value, workspace), reference_prefix="context/research-" + call_scope,
-                inline_discovery_guidance=GUIDANCE)
+                inline_discovery_guidance=discovery_guidance)
             if projection.reference_payloads or projection.instruction_replacements:
                 # Persist all referenced bytes before exposing any shortened prompt.
                 for path, content in projection.reference_payloads.items():
@@ -581,7 +587,6 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
                      "pass it in the tool output argument; otherwise create it with a session file tool. "
                      "Before reporting completion, check the tool receipt or file content. Link the actual saved file; "
                      "do not claim a differently named output satisfies the requested filename.")
-    discovery_guidance = GUIDANCE
     if manual:
         prompt_request = {**prompt_request, "text": (
             "First call mcp__venusfactory__query_platform_manual now. There is no verified manual URL "
@@ -602,6 +607,8 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
     instructions += '\n\nCurrent enabled capability categories:\n' + json.dumps(
         [{key: row[key] for key in ('id', 'name', 'description')}
          for row in disclosure.overview()['categories']], ensure_ascii=False)
+    if is_research:
+        record_context(control, "MLS", original_context, isolated_context, instructions=instructions)
     task = Task(
         workspace, capability, output, public_value(native_prompt(prompt_request, research=is_research), workspace), instructions, frozenset(disclosure.names), "web_tools.py", "chat",
         interaction="research_unattended" if unattended else "research_execution" if is_research else None,

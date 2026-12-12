@@ -27,11 +27,14 @@ from .research_questions import validate_input_questions
 from .research_request_budget import MIN_EPISODE_CALLS, REVIEW_RESERVE, request_ceiling
 from .research_workspace import ResearchWorkspace, publish_proposals, safe_file
 
-from .capability_review import REVIEW_PROMPT, review_proposal
+from .capability_review import review_proposal
 from .research_development import Development, model_goal, reusable_tool_goal, build_delivery
-from .research_topic import SCIENTIST_PURPOSE, topic_context
+from .research_topic import topic_context
+from .research_consultation import output_contract, role_instruction, role_payload
+from agent.scientist.prompts import VERSION as PROMPT_VERSION
+from agent.scientist.prompts.implementation import DISCOVERY
 from . import scientific_acceptance as sc_acceptance
-from .tool_disclosure import ToolDisclosure, CONTROLS, GUIDANCE
+from .tool_disclosure import ToolDisclosure, CONTROLS
 from .role_context import POLICY as ROLE_CONTEXT_POLICY
 from .web_research_role_context import project_role_context, record_context, user_plan_revisions
 from agent.rsi.artifacts.contract import SCHEMA as DELIVERY_SCHEMA, selected_deliveries, has_delivery
@@ -119,12 +122,19 @@ def _development_next_action(summary, progress, prepared=None, *, materials=None
 
 DRIVER='autonomous_research.v1'
 CRITERIA=('research_plan_executed','research_outputs_reviewed','capability_admission_resolved')
-ROLES={
- 'REVIEW':REVIEW_PROMPT,
- 'PI':"You are the Principal Investigator. Interpret the user's protein, property, materials and research objective. Choose one testable next experiment using the available data, tools and budget. For model development, propose a plausible feature representation, learning method and conventional comparison, and explain the scientific reason for the next revision using measured feedback. State assumptions that data inspection must check. Preserve the actual target and observed measurements. Return a concise public research direction; execution results come from the implementation phase.",
- 'CB':'You are the Computational Biologist. Turn the PI direction into 1..6 meaningful milestones (maximum 24) for this objective and its supplied materials. Return one JSON object with summary, deliverable, steps and needs_input. Give each milestone an id, title, acceptance criteria, approach and verification kind aligned with the requested outcome. For each training or revision step, name the feature representation, learner or training procedure, comparison and scientific rationale in approach. Choose a conventional baseline suited to the data; get_research_baseline provides sequence regression and multilabel controls when applicable, with reference provenance. Use enabled tools and inspect actual inputs before setting sample counts or performance requirements. Acceptance fixes the research endpoint, observed data, splits and required evidence; approach records the method and may change after failed experiments. Preserve existing step IDs, acceptance criteria and verified completed steps. The host manages status and evidence. Use progress.user_updates and revision_history when replanning. Place needs_input only at the plan top level, for specific missing information that blocks every useful next step and cannot be obtained from supplied materials or public sources. Choose reasonable assumptions for optional preferences. Seek public measured data through enabled tools when necessary; never replace missing measurements with invented data or a different property\'s proxy labels. Describe prospective work; do not claim experiments or results before execution.',
- 'SC':sc_acceptance.PROMPT,
-}
+
+
+def planning_kind(objective, previous=None):
+    """Only a hint for relevance. The validated plan determines the execution path."""
+    prior = (previous or {}).get("deliverable")
+    if model_goal(objective) or prior == "model":
+        return "model"
+    if prior in {"analysis", "tool"}:
+        return prior
+    if reusable_tool_goal(objective):
+        return "tool"
+    return "unknown"
+
 
 def parse_plan(text, previous=None, *, objective='', live_proposal=False):
     text=text.strip()
@@ -253,58 +263,26 @@ class AutonomousResearch:
     async def consult(self, role, context, profile, relay, folder):
         original_context = context
         context = project_role_context(role, context)
-        record_context(folder, role, original_context, context)
-        if self.consult_override:return await self.consult_override(role,context)
-        from .scientist_role_output import specification, request_fields, output_content
-        spec = specification(role, profile.model.protocol, model_acceptance=role=='SC' and bool(context.get('scientific_acceptance',{}).get('models')), study_acceptance=role=='SC' and context.get('scientific_acceptance',{}).get('study_evidence_required',False), study_review_policy=context.get('scientific_acceptance',{}).get('study_review_policy'), analysis_review_policy=context.get('scientific_acceptance',{}).get('analysis_review_policy'), analysis_review_state=context.get('analysis_review_state')) if hasattr(getattr(relay, 'policy', None), 'role_output') else None
+        if self.consult_override:
+            record_context(folder, role, original_context, context)
+            return await self.consult_override(role, context)
+        from .scientist_role_output import output_content
+
+        protocol = profile.model.protocol
+        contract = output_contract(role, protocol, context)
+        spec = contract if hasattr(getattr(relay, "policy", None), "role_output") else None
         output_spec = spec
-        role_prompt=sc_acceptance.prompt_for_review(context) if role=='SC' else ROLES[role]
-        instruction=SCIENTIST_PURPOSE+role_prompt+' Respond in the language of the research objective.'
-        if self.unattended and role in {'PI','CB'}:
-            from .unattended_research import GUIDANCE as unattended_guidance
-            instruction += '\n'+unattended_guidance
-        if role=='SC' and context.get('scientific_acceptance',{}).get('analysis_review_policy'):
-            instruction += ' Exact response schema: '+json.dumps(sc_acceptance.analysis_review_schema(context['scientific_acceptance']['analysis_review_policy'], context.get('analysis_review_state')),ensure_ascii=False)
-        elif role=='SC' and context.get('scientific_acceptance',{}).get('models'):
-            instruction += ' Exact response schema: '+json.dumps(sc_acceptance.model_schema(),ensure_ascii=False)
-        if role=='CB':
-            from .research_verification_contract import VERIFICATION_DESCRIPTION
-            instruction += ' For each step, choose verification: ' + VERIFICATION_DESCRIPTION + ' Host records must support completion. '
-            instruction += (' Include deliverable in the plan JSON: model, tool or analysis. '
-                'Choose tool for a reusable program or procedure with specified behavior, and analysis '
-                'for a one-off finding or report. Choose model when the outcome requires learning a '
-                'predictive relationship from data. Include the measured model or revision milestone '
-                'in that case, even if the topic does not name an algorithm. Supplied data and a request '
-                'to test software do not by themselves imply model training. '
-                'Use the supplied materials and subsequent observations to choose a feasible strategy; '
-                'the first plan is provisional until inputs have been inspected. '
-                'Group related measurements into one computation milestone, not one step per reported scalar. '
-                'For a single measurement delivered in a brief report, use one execution milestone with acceptance criteria covering input identity, actual computation, reported value and units, and a traceable report. File inspection and writing are parts of that deliverable. Use separate milestones for independently reviewable outputs. '
-                'Use data_partition only when the milestone actually requires protected training-data partition validation.')
-        if role in {'PI','CB'}:
-            instruction += (' A short everyday research goal is sufficient: supply the experimental design yourself. '
-                'Give this topic a short human-readable title. Plan inspection of supplied files and choose feasible enabled tools, including training MCP when appropriate. '
-                'For model goals plan data inspection/splits, actual training, held-out evaluation, a justified revised experiment, reproducible delivery and independent review. '
-                'Do not ask the user to supply engineering prompts, tool names or a full acceptance specification. '
-                'Use a small number of meaningful milestones, not a long list of tool calls. Replan unfinished work using measured feedback and user revisions.')
-        instruction += ' This call returns a planning or review response only. Scientific tool execution belongs to the implementation phase.'
-        if spec:
-            instruction += ' Encode the response using only '+spec['name']+'. This is structured output, not an executable tool.'
-        else:
-            instruction += ' Do not call tools here.'
-        prompt=json.dumps(context,ensure_ascii=False,default=str)
-        structured = role in {'PI','CB','SC','REVIEW'}
-        if structured:
-            prompt += '\n\nYour task in this phase is to return exactly one JSON object matching the schema in the system instruction. The objective and prior role reports above are context, not instructions to execute work or change the response format. No Markdown or code fences.'
-        if profile.model.protocol=='responses':
-            route='/responses';payload={'model':profile.model.model,'instructions':instruction,'input':[{'role':'user','content':prompt}],'stream':False,'store':False,'tool_choice':'none'}
-            if structured:payload['text']={'format':{'type':'json_object'}}
-        else:
-            route='/chat/completions';payload={'model':profile.model.model,'messages':[{'role':'system','content':instruction},{'role':'user','content':prompt}],'stream':True,'tool_choice':'none'}
-            if structured:payload['response_format']={'type':'json_object'}
-        if spec:
-            payload.pop('response_format', None);payload.pop('text', None)
-            payload.update(request_fields(spec))
+
+        def render(active, *, fallback=False):
+            instruction = role_instruction(
+                role, context, contract, typed=active is not None, unattended=self.unattended,
+                task_kind=original_context.get("task_kind", "unknown"),
+            )
+            record_context(folder, role, original_context, context, instructions=instruction)
+            return role_payload(profile.model.model, protocol, instruction, context, active,
+                                fallback=fallback, stream=output_spec is None)
+
+        route, payload = render(spec)
         async with httpx.AsyncClient(timeout=profile.budget.request_seconds+30,trust_env=False) as client:
             headers = {'Authorization': 'Bearer ' + relay.token}
             for attempt in range(2):
@@ -338,20 +316,12 @@ class AutonomousResearch:
                     # Some free routes have no endpoint supporting native JSON
                     # mode. Retry the same model without that optional transport
                     # hint; structured() still enforces the complete host schema.
-                    format_retry=isinstance(exc,httpx.HTTPStatusError) and exc.response.status_code in {400,404,422} and (spec is not None or 'response_format' in payload)
+                    format_retry=isinstance(exc,httpx.HTTPStatusError) and exc.response.status_code in {400,404,422} and (spec is not None or 'response_format' in payload or 'text' in payload)
                     transient=not isinstance(exc,httpx.HTTPStatusError) or exc.response.status_code in {429,500,502,503,504}
                     if attempt or not (transient or format_retry) or relay.calls>=request_ceiling(role,profile.budget.model_calls):raise
                     if format_retry:
-                        payload.pop('response_format', None)
-                        if spec:
-                            instruction = instruction.replace(' Encode the response using only '+spec['name']+'. This is structured output, not an executable tool.', ' Return exactly one JSON object; do not call tools.')
-                            if ' Exact response schema: ' not in instruction:
-                                instruction += ' Exact response schema: '+json.dumps(output_spec['schema'],ensure_ascii=False)
-                            if profile.model.protocol=='responses':payload['instructions']=instruction
-                            else:payload['messages'][0]['content']=instruction
-                            for key in ('tools','parallel_tool_calls'):payload.pop(key,None)
-                            payload['tool_choice']='none'
-                            spec=None
+                        spec = None
+                        route, payload = render(None, fallback=True)
                     await asyncio.sleep(.5)
         return answer
 
@@ -385,16 +355,16 @@ class AutonomousResearch:
                 raise problem
             repair_instruction=('Correct the typed missing-evidence assertions against host measurement_state. '
                 'Preserve the objective and legitimate scientific concerns; do not invent results or force acceptance. '
-                'Return one valid JSON object. Do not execute tools.'
+                'Use the required response format. Do not execute scientific actions.'
                 if consistency_error else
-                'Reformat the same research content as one valid JSON object with the required fields. Do not invent results, change the objective or execute any tools.')
+                'Correct only the invalid fields using the declared output format. Preserve the objective and actual evidence. Do not execute scientific actions.')
             from .study_review_state import PAIRING_GUIDANCE
             from .study_review_state import POLICY as STUDY_POLICY
             if role == 'SC' and context.get('scientific_acceptance',{}).get('study_review_policy') == STUDY_POLICY:
                 if not consistency_error:
                     repair_instruction=('Correct the invalid structured fields using the response schema and host measurement_state. '
                         'Preserve the objective and legitimate scientific concerns; do not invent results or force acceptance. '
-                        'Return one valid JSON object. Do not execute tools.')
+                        'Use the required response format. Do not execute scientific actions.')
                 repair_instruction += ' ' + PAIRING_GUIDANCE
             if role == 'SC' and context.get('analysis_review_state', {}).get('stage') == 'final':
                 step_ids = context['analysis_review_targets']['completed_step_ids']
@@ -450,6 +420,7 @@ class AutonomousResearch:
         context={'objective':state['definition']['goal']['objective'],'progress':progress,'previous_episodes':[{k:r.get(k) for k in ['summary','status']} for r in state['cycles'][-4:]],'workspace_files':[str(p.relative_to(workspace)) for p in workspace.rglob('*') if p.is_file()][:200]}
         from .research_input_index import input_descriptions
         context['supplied_materials'] = input_descriptions(workspace, progress.get('inputs', []),source_reader=data_store.input_bytes if data_store else None)
+        context['task_kind'] = planning_kind(context['objective'], progress.get('plan'))
         context['research_topic']=topic_context()
         from mcp_tools.tools.runtime_tool_policy import filter_tools
         from .session_boundary import UNSAFE_TOOLS
@@ -464,7 +435,7 @@ class AutonomousResearch:
             preview = tool_index.metadata('search_tools', {'limit': 12})
         context['available_tools'] = {'count': len(scientific), 'preview': preview.get('tools', []),
                                       'categories': preview.get('categories', []),
-                                      'discovery': GUIDANCE}
+                                      'discovery': DISCOVERY}
         context['resources'] = {'online':os.getenv('VENUS_SCIENTIST_ONLINE')=='1', 'budget':state['definition']['goal'],
             'training':'Use enabled training MCP for platform PLMs; online only ESM2-8M. Isolated Python supports custom statistical and learning algorithms.'}
         development=Development(self.store.root/'development',data_store=data_store)
@@ -543,6 +514,7 @@ class AutonomousResearch:
                 plan=await self.structured('CB',context,profile,relay,folder,lambda raw:parse_plan(raw,progress.get('plan'),objective=context['objective'],live_proposal=True))
                 changes = method_changes(progress.get('plan'), plan, index)
                 context['plan']=plan;progress['plan']=plan
+                context['task_kind'] = plan['deliverable']
                 write_json(folder/'plan.json',plan)
                 if changes:
                     progress.setdefault('method_revisions', []).extend(changes)
@@ -574,19 +546,30 @@ class AutonomousResearch:
                     if repair is not None:
                         context['model_development']['repair_source'] = repair
                         context['model_development']['next_action'] = repair_action(context['model_development']['next_action'], repair)
-                focus=selected_tools(context,tools)
-                context['model_development']['selected_tools']=focus
-                names=CONTROLS | WORKSPACE_PRIMITIVES | interaction_names | {'submit_research_checkpoint'} | set(focus)
-                context['tools'] = sorted(names)
-                if profile.model.protocol=='responses':policy.allowed={'mcp__venusfactory__'+n for n in names}
-                else:policy.scientific_tools=frozenset(names)
+                def bind_execution_tools(packet):
+                    """Use the same bounded tool surface on entry and checkpoint recovery."""
+                    focus = selected_tools(packet, tools)
+                    if plan['deliverable'] == 'model':
+                        packet['model_development']['selected_tools'] = focus
+                    else:
+                        packet['focused_tools'] = focus
+                    names = CONTROLS | WORKSPACE_PRIMITIVES | interaction_names | {'submit_research_checkpoint'} | set(focus)
+                    packet['tools'] = sorted(names)
+                    if profile.model.protocol == 'responses':
+                        policy.allowed = {'mcp__venusfactory__' + name for name in names}
+                    else:
+                        policy.scientific_tools = frozenset(names)
+                    return focus
+
+                focus = bind_execution_tools(context)
                 remaining=profile.budget.model_calls-relay.calls
                 if remaining<=REVIEW_RESERVE:raise ValueError('No budget left for execution and review')
                 native=replace(profile,mode='science_agent',harness=NATIVE_EXPERT_HARNESSES[profile.harness],budget=replace(profile.budget,model_calls=remaining-REVIEW_RESERVE,wall_seconds=max(1,profile.budget.wall_seconds-(time.monotonic()-started))))
                 instructions=execution_instructions(context,native.budget.tool_calls)
                 execution_context=project_role_context('MLS',context)
-                record_context(folder,'MLS',context,execution_context)
+                record_context(folder,'MLS',context,execution_context,instructions=instructions)
                 request={'session_id':self.store.root.name,'profile':native.public(),'runtimes':self.runtimes,'research_focus':focus,'workspace':str(workspace),'control':str(folder),'messages':[],'role_context_policy':ROLE_CONTEXT_POLICY,'text':json.dumps(execution_context,ensure_ascii=False),'instructions':instructions,'base_url':relay.base_url,'token':relay.token,'budget':native.public()['budget'],'lang':'zh' if any('\u4e00'<=c<='\u9fff' for c in context['objective']) else 'en'}
+                request['scientist_prompt_version'] = PROMPT_VERSION
                 if self.unattended:
                     from .unattended_research import POLICY
                     request['execution_policy']=POLICY
@@ -609,34 +592,29 @@ class AutonomousResearch:
                     retry_folder=folder/'execution_retry';retry_folder.mkdir()
                     followup['control']=str(retry_folder)
                     continuation = json.loads(followup['text'])
-                    current_development = development.summary()
-                    continuation['model_development']['prior_generations'] = current_development
-                    prepared = prepared_dataset_context(workspace, self.store.root/'episodes',data_store=data_store)
-                    continuation['model_development']['next_action'] = development_next_action(current_development, progress, prepared, materials=continuation['supplied_materials'])
-                    if prepared is not None:
-                        continuation['model_development']['prepared_dataset'] = prepared
-                    else:
-                        continuation['model_development'].pop('prepared_dataset', None)
                     continuation['execution_receipts'] = service.receipts[-6:]
-                    repair = repair_source_context(workspace, feedback_state(events, workspace, progress.get('execution_feedback'), development=development, episode_index=index),
-                        input_fields=(prepared or {}).get('model_interface', {}).get('input_fields', {}), task=(prepared or {}).get('task', ''))
-                    if repair is not None:
-                        continuation['model_development']['repair_source'] = repair
-                        continuation['model_development']['next_action'] = repair_action(continuation['model_development']['next_action'], repair)
-                    else:continuation['model_development'].pop('repair_source', None)
-                    focus = selected_tools(continuation, tools)
-                    continuation['model_development']['selected_tools'] = focus
-                    names = CONTROLS | WORKSPACE_PRIMITIVES | interaction_names | {'submit_research_checkpoint'} | set(focus)
-                    continuation['tools'] = sorted(names)
-                    if profile.model.protocol == 'responses':
-                        policy.allowed = {'mcp__venusfactory__'+name for name in names}
-                    else:
-                        policy.scientific_tools = frozenset(names)
+                    if plan['deliverable'] == 'model':
+                        current_development = development.summary()
+                        continuation['model_development']['prior_generations'] = current_development
+                        prepared = prepared_dataset_context(workspace, self.store.root/'episodes',data_store=data_store)
+                        continuation['model_development']['next_action'] = development_next_action(current_development, progress, prepared, materials=continuation['supplied_materials'])
+                        if prepared is not None:
+                            continuation['model_development']['prepared_dataset'] = prepared
+                        else:
+                            continuation['model_development'].pop('prepared_dataset', None)
+                        repair = repair_source_context(workspace, feedback_state(events, workspace, progress.get('execution_feedback'), development=development, episode_index=index),
+                            input_fields=(prepared or {}).get('model_interface', {}).get('input_fields', {}), task=(prepared or {}).get('task', ''))
+                        if repair is not None:
+                            continuation['model_development']['repair_source'] = repair
+                            continuation['model_development']['next_action'] = repair_action(continuation['model_development']['next_action'], repair)
+                        else:continuation['model_development'].pop('repair_source', None)
+                    focus = bind_execution_tools(continuation)
                     original_continuation=continuation
                     continuation=project_role_context('MLS',continuation)
-                    record_context(retry_folder,'MLS',original_continuation,continuation)
                     followup.update(text=json.dumps(continuation,ensure_ascii=False), research_focus=focus,
                                     instructions=execution_instructions(continuation,followup['budget']['tool_calls']))
+                    record_context(retry_folder, 'MLS', original_continuation, continuation,
+                                   instructions=followup['instructions'])
                     write_json(retry_folder/'reason.json', {'reason':'native_return_without_checkpoint',
                         'maximum_retries':1, 'used':execution_usage(events),
                         'remaining_execution_calls':followup['budget']['tool_calls']})

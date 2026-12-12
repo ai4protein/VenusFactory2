@@ -40,7 +40,19 @@ def _library_root():
 
 
 LIBRARY = _library_root()
-RESEARCH_TOOLS = ('get_research_strategy_guide', 'get_research_baseline', 'prepare_research_dataset', 'validate_research_evaluation', 'train_research_model', 'evaluate_research_model', 'restore_research_evaluation', 'get_research_review_requirements', 'propose_research_capability', 'submit_research_checkpoint')
+RESEARCH_CATEGORIES = {
+    "get_research_strategy_guide": "training",
+    "get_research_baseline": "training",
+    "prepare_research_dataset": "training",
+    "validate_research_evaluation": "training",
+    "train_research_model": "training",
+    "evaluate_research_model": "training",
+    "restore_research_evaluation": "training",
+    "get_research_review_requirements": "review",
+    "propose_research_capability": "review",
+    "submit_research_checkpoint": "delivery",
+}
+RESEARCH_TOOLS = tuple(RESEARCH_CATEGORIES)
 
 def safe_file(root, name, *, exists=True):
     parts(name)
@@ -291,7 +303,7 @@ class ResearchWorkspace:
     async def get_research_review_requirements(self) -> dict:
         """Get the interface, evaluation and independent Review requirements for reusable tools/models."""
         from .capability_review import requirements
-        return requirements()
+        return requirements(kind="tool" if self.plan.get("deliverable") == "tool" else "model")
 
     async def get_research_strategy_guide(self) -> dict:
         """Get model-development strategies, evidence requirements and measured prior generations. Supports custom algorithms, few-shot, semi-supervised and meta-learning; PLM training is optional."""
@@ -397,7 +409,7 @@ class ResearchWorkspace:
         for name in RESEARCH_TOOLS:
             if not is_tool_allowed(name):
                 continue
-            metadata = {"workspace_relative_paths": True, "discovery_category": "training"}
+            metadata = {"workspace_relative_paths": True, "discovery_category": RESEARCH_CATEGORIES[name]}
             if name == "submit_research_checkpoint":
                 steps = self.plan["steps"]
                 metadata["plan_step_ids"] = [step["id"] for step in steps]

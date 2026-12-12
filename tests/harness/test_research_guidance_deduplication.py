@@ -12,6 +12,8 @@ from agent.harness.research_context_projection import project_research_context
 from agent.harness.research_workspace import ResearchWorkspace
 from agent.harness.session_boundary import SECURITY_INSTRUCTIONS
 from agent.harness.tool_disclosure import GUIDANCE
+from agent.scientist.prompts import VERSION, fingerprint
+from agent.scientist.prompts.implementation import DISCOVERY
 
 
 def context(guidance=GUIDANCE):
@@ -47,7 +49,7 @@ def test_missing_or_different_guidance_never_removes_context(inline):
 
 
 @pytest.mark.parametrize("harness", ["kimi-code", "deepseek-harness", "codex", "claude-code"])
-@pytest.mark.parametrize("case", ["research_identical", "research_different", "agent"])
+@pytest.mark.parametrize("case", ["research_identical", "research_different", "agent", "scientist"])
 @pytest.mark.asyncio
 async def test_actual_native_task_keeps_one_authoritative_copy_and_security(tmp_path, monkeypatch, harness, case):
     for key, value in {"VENUS_RUNTIME_ROOT": tmp_path / "runtime", "VENUS_JOB_QUEUE_ROOT": tmp_path / "queue",
@@ -58,7 +60,8 @@ async def test_actual_native_task_keeps_one_authoritative_copy_and_security(tmp_
     for name in ("VENUS_QUEUE_JOB_ID", "VENUS_QUEUE_OWNER", "VENUS_QUEUE_LEASE_TOKEN",
                  "VENUS_CAPABILITY_POLICY_SNAPSHOT", "VENUS_MODEL_RUNTIMES_CONFIG", "VENUS_SCIENTIST_PBS_RECORD"):
         monkeypatch.delenv(name, raising=False)
-    source = context(GUIDANCE + " Keep this additional scientific requirement." if case == "research_different" else GUIDANCE)
+    guide = DISCOVERY if case == "scientist" else GUIDANCE
+    source = context(guide + " Keep this additional scientific requirement." if case == "research_different" else guide)
     workspace, control = tmp_path / "workspace", tmp_path / "control"
     service = ResearchWorkspace(workspace, control / "tools", {"steps": []})
     tools = service.tools()
@@ -70,12 +73,18 @@ async def test_actual_native_task_keeps_one_authoritative_copy_and_security(tmp_
                "profile": profile.public(), "budget": profile.public()["budget"], "messages": [],
                "runtimes": {}, "base_url": "http://127.0.0.1:1", "token": "synthetic-relay-only",
                "text": json.dumps(source), "instructions": "Preserve the scientific objective."}
+    if case == "scientist":
+        request["scientist_prompt_version"] = VERSION
     before = copy.deepcopy(request)
     observed = []
 
     async def adapter(runtime):
         assert runtime.profile.harness == harness
-        assert runtime.task.instructions.count(GUIDANCE) == 1
+        assert runtime.task.instructions.count(guide) == 1
+        if case == "scientist":
+            assert GUIDANCE not in runtime.task.instructions
+            trace = next((control / "native/role_contexts").glob("mls-*.json"))
+            assert json.loads(trace.read_text())["instructions"] == fingerprint(runtime.task.instructions)
         assert runtime.task.instructions.count(SECURITY_INSTRUCTIONS) == 1
         actual = json.loads(runtime.task.prompt.rsplit("## Current user request\n", 1)[1])
         if case == "agent":
@@ -85,7 +94,7 @@ async def test_actual_native_task_keeps_one_authoritative_copy_and_security(tmp_
             expected = project_role_context("MLS", source)
             assert actual["role_context"]["fresh_session"] is True
             assert "sc_revision" not in actual["progress"]
-        if case == "research_identical":
+        if case in {"research_identical", "scientist"}:
             expected["available_tools"].pop("discovery")
         assert actual == expected
         assert runtime.task.interaction == (None if case == "agent" else "research_execution")
@@ -96,11 +105,11 @@ async def test_actual_native_task_keeps_one_authoritative_copy_and_security(tmp_
     await web_native_worker.run(request, tools=tools, event_sink=observed.append)
     assert request == before
     audit_path = control / "native/context-projection.json"
-    if case == "research_identical":
+    if case in {"research_identical", "scientist"}:
         audit = json.loads(audit_path.read_text())
         assert audit["reference_files"] == {}
         assert audit["instruction_replacements"]["/available_tools/discovery"] == {
-            "sha256": hashlib.sha256(GUIDANCE.encode()).hexdigest(), "bytes": len(GUIDANCE.encode()),
+            "sha256": hashlib.sha256(guide.encode()).hexdigest(), "bytes": len(guide.encode()),
             "replacement": "task.instructions"}
         assert audit["original_sha256"] == hashlib.sha256(before["text"].encode()).hexdigest()
         assert request["token"] not in json.dumps(audit)
@@ -108,3 +117,14 @@ async def test_actual_native_task_keeps_one_authoritative_copy_and_security(tmp_
         assert not audit_path.exists()
     completed = next(event for event in observed if event["kind"] == "completed")
     assert completed["messages"][0]["content"] == before["text"]
+
+
+def test_costly_plan_references_do_not_bring_back_identical_guidance():
+    source = context("Brief discovery guidance")
+    source["plan"] = {"steps": [{"id": "check", "approach": "Inspect inputs"}]}
+    result = project_research_context(source, inline_discovery_guidance="Brief discovery guidance")
+    assert "discovery" not in result.context["available_tools"]
+    assert "/available_tools/discovery" in result.instruction_replacements
+    assert result.context["plan"] == source["plan"]
+    assert not result.reference_payloads
+    assert source["available_tools"]["discovery"] == "Brief discovery guidance"

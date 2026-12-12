@@ -13,9 +13,12 @@ def test_scientist_tools_are_discoverable_without_disclosing_schemas(tmp_path):
     catalog = ToolDisclosure(enabled, schema=lambda tool: tool.args_schema.model_json_schema(),
                              allowed=lambda tool: tool.name in enabled,
                              direct={"submit_research_checkpoint"})
-    for name in ["get_research_strategy_guide", "evaluate_research_model",
-                 "get_research_review_requirements", "propose_research_capability"]:
-        page = catalog.search({"category": "training", "query": name})
+    for name, category in (
+        ("get_research_strategy_guide", "training"), ("evaluate_research_model", "training"),
+        ("get_research_review_requirements", "review"), ("propose_research_capability", "review"),
+    ):
+        page = catalog.search({"category": category, "query": name})
+        assert page["category"] == category
         assert page["tools"][0]["name"] == name
         assert set(page["tools"][0]) == {"name", "description"}
         misplaced = catalog.search({"category": "rsi", "query": name})

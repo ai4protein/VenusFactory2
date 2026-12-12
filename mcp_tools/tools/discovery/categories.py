@@ -7,6 +7,8 @@ CATEGORIES = {
     "compute": ("Computational tools", "Use pretrained models, protein design, docking and sequence or structure calculations."),
     "factory_models": ("Factory-trained models", "Apply task-specific models trained on platform datasets or user checkpoints."),
     "training": ("Model development", "Prepare data, train and evaluate models within the available resources."),
+    "review": ("Independent review", "Check interface requirements or submit a private tool or model for review."),
+    "delivery": ("Research delivery", "Checkpoint completed steps, evidence files and remaining input needs."),
     "files": ("Session files and code", "Read or write session files and run isolated analysis code."),
     "guides": ("Manual and skills", "Find platform tutorials or a scientific workflow, then read the selected guide."),
 }

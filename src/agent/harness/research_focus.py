@@ -1,27 +1,55 @@
 """Expose the few tools relevant to the current Scientist development stage."""
 from __future__ import annotations
+
+from agent.scientist.prompts.implementation import instructions as instructions
+from mcp_tools.tools.tool_surface import WORKSPACE_PRIMITIVES
+
 from .research_workspace import RESEARCH_TOOLS
 
+_CHECKPOINT = "submit_research_checkpoint"
+_REVIEW = "get_research_review_requirements"
+_HANDOFF = (_REVIEW, "propose_research_capability", _CHECKPOINT)
+_FOCUS_ALLOWED = WORKSPACE_PRIMITIVES.union(RESEARCH_TOOLS)
+
+
+def _recommended(context):
+    plan = context.get("plan", {})
+    kind = plan.get("deliverable")
+    if kind in {"analysis", "report", "tool"}:
+        step = next((s for s in plan.get("steps", []) if s.get("status") != "completed"), None)
+        verification = (step or {}).get("verification")
+        if kind == "tool":
+            if not step or verification in {"review", "delivery"}:
+                return _HANDOFF
+            return (_REVIEW, "write_session_file", "run_session_python")
+        if verification == "execution":
+            return ("read_session_file", "run_session_python", _CHECKPOINT)
+        return ("read_session_file", "write_session_file", _CHECKPOINT)
+    if kind != "model":
+        return ()
+
+    development = context.get("model_development", {})
+    action = development.get("next_action", {})
+    stage = action.get("stage", "evaluate_baseline")
+    if stage == "repair_model":
+        edit = action.get("tool")
+        base = ("train_research_model", "get_research_baseline")
+        return (edit, *base) if edit in {"write_session_file", "edit_session_file"} else base
+    if stage == "evaluate_baseline":
+        base = ("get_research_baseline", "train_research_model")
+        return base if development.get("prepared_dataset") else ("prepare_research_dataset", *base)
+    if stage in {"evaluate_revision", "revise_scientific_model"}:
+        return ("train_research_model", "evaluate_research_model")
+    if stage in {"submit_for_review", "revise_submission"}:
+        return _HANDOFF
+    return ()
+
+
 def selected_tools(context, tools):
-    if context.get("plan",{}).get("deliverable")!="model":
-        return []
-    stage=context.get("model_development",{}).get("next_action",{}).get("stage","evaluate_baseline")
-    if stage=="repair_model":
-        wanted=("train_research_model", "get_research_baseline")
-    elif stage=="evaluate_baseline":
-        dataset = context.get("model_development", {}).get("prepared_dataset")
-        wanted = ("get_research_baseline", "train_research_model") if dataset else (
-            "prepare_research_dataset", "get_research_baseline", "train_research_model")
-    elif stage=="evaluate_revision":
-        wanted=("train_research_model","evaluate_research_model")
-    elif stage=="revise_scientific_model":
-        wanted=("train_research_model","evaluate_research_model","propose_research_capability")
-    elif stage in {"submit_for_review","revise_submission"}:
-        wanted=("get_research_review_requirements","propose_research_capability","train_research_model")
-    else:
-        wanted=()
-    available={tool.name for tool in tools}
-    return [name for name in wanted if name in available]
+    """Expand only enabled contracts. Discovery and execution permissions remain separate."""
+    available = {tool.name for tool in tools}
+    return [name for name in _recommended(context) if name in available]
+
 
 def repair_action(action, repair):
     """Prioritize a caller-verified current source failure without changing science stages."""
@@ -41,76 +69,10 @@ def repair_action(action, repair):
 
 
 def admitted_tools(request, mapping):
-    names=request.get("research_focus",[])
-    if not isinstance(names,list) or len(names)>3 or any(not isinstance(n,str) or n not in RESEARCH_TOOLS for n in names):
+    names = request.get("research_focus", [])
+    if (not isinstance(names, list) or len(names) > 3
+            or any(not isinstance(name, str) or name not in _FOCUS_ALLOWED for name in names)):
         raise ValueError("Invalid research tool focus")
-    if "submit_research_checkpoint" not in mapping:
+    if _CHECKPOINT not in mapping:
         return set()
-    return {name for name in names if name in mapping}
-
-def instructions(context, tool_calls):
-    deliverable = context.get("plan", {}).get("deliverable")
-    if deliverable in {"analysis", "tool", "report"}:
-        admission = (
-            "For a reusable tool, test its declared input/output contract and boundary cases, and complete independent "
-            "tool Review before registration. A reviewed delivery stays private; public release requires operator "
-            "selection and an author email. "
-            if deliverable == "tool" else ""
-        )
-        return (
-            "You are the research implementer. Work through the unfinished plan steps that fit this iteration using the supplied materials. "
-            "Discover relevant enabled capabilities by category, then name and description; inspect the selected "
-            "interface before calling it. Follow the plan approach and preserve all scientific acceptance criteria. "
-            "Use the requested scientific tools; use isolated analysis code when the plan permits it. "
-            "Inspect actual completed results and output files. When a queued computation returns host analysis_evidence, "
-            "inspect that result and cite its path and the authored report as separate checkpoint artifacts. "
-            "An analysis or report does not require a training split or fitted model; do not turn it into model "
-            "development unless the research objective requires that work. Do not invent missing measurements or results. "
-            "For a report, distinguish computed results from retrieved evidence and cite their sources. "
-            + admission +
-            "Read supplied source before replacing it. Create files with write_session_file; use read_session_file "
-            "and edit_session_file for focused, version-checked changes. Run permitted analysis with run_session_python. "
-            "Use relative workspace paths; scientific data tools use /workspace. Read PDFs/tables/structures as needed. "
-            "Preserve uploads and keep one project, with source in src/, trials in experiments/ and reports in reports/. "
-            "Keep README.md and the research report current with actual results, provenance, commands and limitations. "
-            "Ask for missing scientific inputs; do not substitute demos or invented data. "
-            "Resolve observed execution/step-check errors. Checkpoint useful partial work with actual artifact paths "
-            "and each plan ID actually evidenced, including input inspection and report delivery when performed. Reuse completed calculations. "
-            f"This iteration allows {tool_calls} execution calls; discovery has a separate bounded allowance. "
-            "When two calls remain, checkpoint immediately."
-        )
-    prepared = context.get("model_development", {}).get("prepared_dataset")
-    data_step = (
-        "The dataset has already been prepared. Use model_development.prepared_dataset.evaluation_file in training; "
-        "the source file exposes training rows only. Preserve the fixed split and do not prepare it again. "
-        if prepared else
-        "Inspect table headers and biological groups, then use prepare_research_dataset for measured tabular data. "
-    )
-    return (
-        "You are the Machine Learning Specialist. Execute the next unfinished research step using the supplied real materials. "
-        "Use context.model_development.next_action and the selected tool interfaces. Other enabled capabilities remain searchable. "
-        "When model_development.repair_source is present, repair that saved implementation from its actual failure before refitting. "
-        + data_step +
-        "Preserve observed targets and biological groups. Read supplied source before replacing it. Reuse compatible code "
-        "or implement complete fit(training, seed) and predict(model, inputs) functions, then fit the actual saved file. "
-        "Do not create placeholder functions when a working reference is supplied. Defining functions is not fitting a model. "
-        "Use host validation feedback to implement and measure a child generation on the same split. Keep failed trials as evidence. "
-        "Existing fitted runtimes can use evaluate_research_model; platform PLMs can use enabled queued training tools "
-        "(online ESM2-8M only). Choose statistical, neural, few-shot, semi-supervised or meta-learning methods when data justify them. "
-        "The analysis sandbox has no network or pretrained-weight cache. Do not download weights inside a fit; "
-        "use enabled platform training/embedding tools when a pretrained model is needed. "
-        "Use the plan approach for method choices; revise failed choices while preserving scientific acceptance criteria. "
-        "Create files with write_session_file; use read_session_file and edit_session_file for focused, version-checked changes. "
-        "Run exploratory analysis with run_session_python. "
-        "Use relative workspace paths; scientific data tools use /workspace. Read PDFs/tables/structures as needed. "
-        "Keep one project and stable capability name; revisions are experiments, not extra public models. "
-        "Keep source in src/, trials in experiments/ and reports in reports/. Preserve uploads and relative paths. "
-        "Keep README.md and the research report current with actual results, provenance, commands and limitations. "
-        "When a measured candidate is ready, inspect get_research_review_requirements and submit independent Review. "
-        "A reviewed delivery stays private; public release requires operator selection and an author email. "
-        "Ask for genuinely missing scientific inputs; do not substitute demos or invented data. "
-        "Resolve observed execution/step-check errors. Checkpoint useful partial work with actual artifact paths and plan IDs. "
-        "A checkpoint is not proof of training, novelty or superiority. "
-        f"This iteration allows {tool_calls} execution calls; discovery has a separate bounded allowance. "
-        "When two calls remain, checkpoint immediately."
-    )
+    return set(names).intersection(mapping)

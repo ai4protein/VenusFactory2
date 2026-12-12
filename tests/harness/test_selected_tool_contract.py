@@ -74,11 +74,13 @@ async def test_harness_receives_complete_selected_training_contract(tmp_path, mo
             assert "result" in response.json()
         return {"status": "completed", "text": "The selected training contract is available."}
 
+    # Mentions of a manual in research materials must not redirect Scientist.
+    monkeypatch.setattr(worker, "help_reader", lambda *_: pytest.fail("Agent-only manual routing"))
     monkeypatch.setattr(worker, "builtin_registry", lambda: SimpleNamespace(
         resolve=lambda *args: (SimpleNamespace(run=adapter), None)))
     profile = Profile("science_agent", harness, ModelBinding("fixture", "unused", "http://127.0.0.1:1"),
                       Budget(tool_calls=3))
     await worker.run({"profile": profile.public(), "workspace": str(work), "control": str(control),
-                     "research_focus": ["train_research_model"], "session_id": "fixture",
+                     "research_focus": ["prepare_research_dataset", "get_research_baseline", "train_research_model"], "session_id": "fixture",
                      "runtimes": {}, "base_url": "http://127.0.0.1:1", "token": "fixture",
                      "text": "Develop a predictor"}, tools=service.tools())
