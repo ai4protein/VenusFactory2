@@ -80,9 +80,9 @@ export type ResearcherPanelHandle = { deleteReport: (id: string) => Promise<bool
 export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
   freshDraftId?: string; onHistoryChange: (rows: ResearchHistoryRow[]) => void; onHistoryActivity: HistoryActivityCallback;
   routeJobId?: string; onJobChange?: (id: string, replace?: boolean) => void;
-  noticeTarget: HTMLElement | null; online?: boolean; active: boolean; lang: string; toolbarTarget: HTMLElement | null; composerTarget: HTMLElement | null; actionsTarget: HTMLElement | null;
-  footerTarget: HTMLElement | null; onRunning: (running: boolean) => void;
-}>(function ResearcherPanel({ freshDraftId, onHistoryChange, onHistoryActivity, routeJobId, onJobChange, noticeTarget, online = false, active, lang, toolbarTarget, composerTarget, actionsTarget, footerTarget, onRunning }, ref) {
+  noticeTarget: HTMLElement | null; active: boolean; lang: string; toolbarTarget: HTMLElement | null; composerTarget: HTMLElement | null; actionsTarget: HTMLElement | null;
+  footerTarget: HTMLElement | null;
+}>(function ResearcherPanel({ freshDraftId, onHistoryChange, onHistoryActivity, routeJobId, onJobChange, noticeTarget, active, lang, toolbarTarget, composerTarget, actionsTarget, footerTarget }, ref) {
   const zh = lang === 'zh'; const tr = (en: string, cn: string) => zh ? cn : en;
   const [options, setOptions] = useState<Options>();
   const [draft, setDraft] = useResearchDraft('researcher:draft', {
@@ -153,7 +153,6 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
     window.addEventListener('focus', rejoin); window.addEventListener('online', rejoin);
     return () => { window.removeEventListener('focus', rejoin); window.removeEventListener('online', rejoin); };
   }, [active, routeJobId, freshDraftId]);
-  useEffect(() => { onRunning(running || history.some(pending)); }, [running, history, onRunning]);
   useEffect(() => {
     let alive = true, fetching = false;
     const refresh = async () => {

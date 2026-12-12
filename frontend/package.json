@@ -11,6 +11,7 @@
     "dev": "vite",
     "build": "vite build && node ./scripts/copy-public-to-assets.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 5173",
+    "pretest": "tsc --noEmit",
     "test": "node --import ./tests/register-ts.mjs --test tests/*.test.mjs",
     "prebuild": "python ../scripts/sync_platform_docs.py --check"
   },

@@ -82,12 +82,6 @@ import {
 import { useLang } from "../lib/i18n";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
-// Last-resort fallback identifier used only when the model registry has not
-// loaded yet AND we cannot read any model id from the active session. The real
-// model list comes from GET /api/models via useModelRegistry().
-const FALLBACK_MODEL_ID = SCIENCE_AGENT_MODEL_ID;
-type RunStatus = "running" | "stopping" | "stopped";
-
 type OpenAIStyleModel = {
   id: string;
   label: string;
@@ -146,7 +140,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   const [scientistSessionId, setScientistSessionId] = useState("");
   const [scientistDraftRevision, setScientistDraftRevision] = useState(0);
   const [goalStatuses, setGoalStatuses] = useState<Record<string, string>>({});
-  const [runStatus, setRunStatus] = useState<RunStatus>("stopped");
   const [error, setError, dismissError] = useDismissibleError();
   const [noticeTarget, setNoticeTarget] = useState<HTMLDivElement | null>(null);
   const [selectedModel, setSelectedModel] = useState<string>("");
@@ -155,7 +148,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   const researcherMode = workspaceParams.get('mode') === 'researcher';
   const visibleModeRef = useRef(workspaceParams.get('mode'));
   visibleModeRef.current = workspaceParams.get('mode');
-  const [researcherRunning, setResearcherRunning] = useState(false);
   const [chatMode, setChatMode] = useState<ChatMode>(() => workspaceParams.get("mode") === "scientist" ? "science_expert" : "science_agent");
   const activeModeRef = useRef(chatMode);
   const { sessions, setSessions, historyActivity, onHistoryActivity, activeSessionTitle, fetchSessions } =
@@ -226,7 +218,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   const modeChoiceRevision = useRef(0);
   const [agentCatalogReady, setAgentCatalogReady] = useState(false);
   const { closeOnNarrow } = useSidebar();
-  const [pipelineDismissed, setPipelineDismissed] = useState(false);
   useEffect(() => {
     try {
       localStorage.setItem(CUSTOM_MODELS_STORAGE_KEY, JSON.stringify(customModels));
@@ -333,33 +324,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       (chatMode === "science_agent" ? el.scrollHeight : 0);
   }, [chatMode, sessionId]);
 
-  useEffect(() => {
-    const s = (snapshot?.status || "").toLowerCase();
-    if (!s) return;
-    if (
-      s === "stopped" ||
-      s === "completed" ||
-      s === "error" ||
-      s === "planning_failed" ||
-      s === "execution_failed" ||
-      s === "waiting_for_clarification" ||
-      s === "waiting_for_input" ||
-      s === "waiting_for_kimi_question" ||
-      s === "waiting_for_kimi_approval" ||
-      s === "waiting_for_plan_confirmation" ||
-      s === "waiting_for_iteration" ||
-      s === "waiting_for_step_review" ||
-      s === "waiting_for_sub_report_review"
-    ) {
-      setRunStatus("stopped");
-      return;
-    }
-    setRunStatus((prev) => {
-      if (prev !== "running" && prev !== "stopping") setPipelineDismissed(false);
-      return prev === "stopping" ? prev : "running";
-    });
-  }, [snapshot?.status]);
-
   // Soft-rejoin without hard refresh:
   // - bfcache / SPA return can restore a frozen Thinking UI
   // - background graph may finish after the first GET
@@ -419,7 +383,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
         abortRef.current?.abort();
         setRunning(false);
         stopStream();
-        setRunStatus("stopped");
         abortRef.current = null;
       }
       pull(true);
@@ -520,7 +483,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       setScientistDraftRevision(value => value + 1);
     }
     setError("");
-    setRunStatus("stopped");
     stopStream();
     setModelSwitchNotice("");
     closeOnNarrow();
@@ -583,15 +545,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     }
 
     if (sessionLoad.current.revision === bootstrapRevision) createAndActivateSession();
-  }
-
-  // Translate a backend model identifier to the value used in the selector.
-  // With the registry-driven UI the selector value IS the backend id, so this
-  // just normalizes empties / falls back to the registry default.
-  function modelLabelFromInternal(modelName: string) {
-    const trimmed = (modelName || "").trim();
-    if (trimmed) return trimmed;
-    return registry.data?.default_model || FALLBACK_MODEL_ID;
   }
 
   function rememberModelFromSession(modelName: string) {
@@ -760,7 +713,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       }
     }
     stopStream();
-    setRunStatus("stopped");
   }
 
   async function addComposerFiles(picked: File[]) {
@@ -798,7 +750,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     runningRef.current = true;
     setError("");
     setRunning(true);
-    setRunStatus("running");
     setMessage("");
     const controller = new AbortController();
     abortRef.current = controller;
@@ -929,12 +880,9 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       }
     } catch (err) {
       if (!ownsView()) return;
-      if (err instanceof DOMException && err.name === "AbortError") {
-        setRunStatus("stopped");
-      } else {
+      if (!(err instanceof DOMException && err.name === "AbortError")) {
         const text = err instanceof Error ? err.message : t.errStreamMsg;
         setError(text.includes("new conversation allowance") || text.includes("quota key is invalid") ? "" : text);
-        setRunStatus("stopped");
       }
       // Restore a rejected draft; an accepted turn must not become a duplicate
       // message in the composer after a later stream disconnect.
@@ -975,13 +923,12 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       request: (signal, onEvent) => streamSSEFromPost(url, body, onEvent, signal, getChatSessionAuthHeaders(sid)),
       onStart: () => {
         runningRef.current = true;
-        setError(""); setRunning(true); setRunStatus("running"); setStartingTurn(true);
+        setError(""); setRunning(true); setStartingTurn(true);
       },
       onEvent: event => { setStartingTurn(false); handleStreamEvent(event); },
       onSuccess: () => { void fetchSessions().catch(() => {}); },
       onError: async error => {
         setError(error instanceof Error ? error.message : errorMessage);
-        setRunStatus("stopped");
         if (refreshOnFailure) await refreshCurrentSession(sid, { syncComposer: false }).catch(() => {});
       },
       onFinish: () => {
@@ -1008,7 +955,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     await cancelChatStreamAction({
       stream: abortRef, current,
       request: () => cancelChatSession(sid),
-      onStart: () => setRunStatus("stopping"),
       onSuccess: () => {
         setRunning(false);
         // Refresh only the cancelled view, without interrupting a later turn.
@@ -1017,7 +963,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
         }, 600);
       },
       onError: error => {
-        setRunStatus("running");
         setError(error instanceof Error ? error.message : t.errStopRun);
       },
     });
@@ -1195,7 +1140,6 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     setModelSwitchNotice("");
     setError("");
     stopStream();
-    setRunStatus("stopped");
     const remembered = sessionStorage.getItem(activeSessionStorageKey(next));
     const nextId = targetId ?? remembered ?? ((next === "science_expert" ? scientistSessionId : "") || sessionCandidates(sessions, next, null, sessionStorage.getItem(LEGACY_SESSION_STORAGE_KEY))[0] || "");
     sessionLoad.current = { target: nextId, revision: sessionLoad.current.revision + 1, pending: false };
@@ -1281,7 +1225,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
           <div className="timeline-column">
             <div className="timeline-wrap" ref={timelineRef} onScroll={e => { scrollPositions.current[`${sessionId}:${chatMode}`] = e.currentTarget.scrollTop; }}>
             {isNewChat && <NewChatStart scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || browserUuid()), { replace: true })}/>}
-            <ResearcherPanel onHistoryActivity={onHistoryActivity} ref={researcherPanelRef} freshDraftId={freshDraftId} onHistoryChange={setResearchReports} routeJobId={researcherMode ? routeSessionId : undefined} onJobChange={(id, replace = false) => { if (visibleModeRef.current === "researcher") syncSessionUrl(id, "researcher", replace); }} noticeTarget={noticeTarget} online={chatQuota?.mode === "online"} active={researcherMode} lang={lang} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} onRunning={setResearcherRunning}/>
+            <ResearcherPanel onHistoryActivity={onHistoryActivity} ref={researcherPanelRef} freshDraftId={freshDraftId} onHistoryChange={setResearchReports} routeJobId={researcherMode ? routeSessionId : undefined} onJobChange={(id, replace = false) => { if (visibleModeRef.current === "researcher") syncSessionUrl(id, "researcher", replace); }} noticeTarget={noticeTarget} active={researcherMode} lang={lang} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} />
             <ScienceGoalPanel onHistoryActivity={onHistoryActivity} noticeTarget={noticeTarget} readOnly={!workspaceEnabled} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} sessionId={chatMode === "science_expert" ? sessionId : scientistSessionId} draftRevision={scientistDraftRevision} science={!researcherMode && chatMode === "science_expert"} busy={running}
               ensureSession={ensureGoalSession} onRunning={setGoalRunning}
               onGoalStatus={(sid, status) => setGoalStatuses(previous => previous[sid] === status ? previous : { ...previous, [sid]: status })}

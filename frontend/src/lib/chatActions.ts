@@ -65,7 +65,6 @@ export async function runChatUpdateAction<T>(action: UpdateAction<T>): Promise<b
 
 type CancelAction = Omit<UpdateAction<unknown>, "onSuccess"> & {
   stream: StreamSlot;
-  onStart: () => void;
   onSuccess: () => void;
 };
 
@@ -73,7 +72,6 @@ export async function cancelChatStreamAction(action: CancelAction): Promise<bool
   if (!action.current()) return false;
   const controller = action.stream.current;
   const ownsView = () => action.current() && action.stream.current === controller;
-  action.onStart();
   try {
     await action.request();
     // Never dereference the current slot after awaiting a different session's stop.

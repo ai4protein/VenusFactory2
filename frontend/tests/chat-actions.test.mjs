@@ -136,7 +136,7 @@ function pageFixture() {
   const bindings = {
     sessionId: 'first', agentWorking: false, abortRef, currentSessionView,
     runChatUpdateAction, cancelChatStreamAction,
-    setError: value => updates.push(['error', value]), setRunStatus: value => updates.push(['status', value]),
+    setError: value => updates.push(['error', value]),
     setRunning: value => updates.push(['running', value]),
     refreshCurrentSession: async (...args) => refreshes.push(args),
     setTimeout: callback => timers.push(callback), t: { errStopRun: 'stop failed', errIteration: 'iteration failed' },
@@ -160,7 +160,7 @@ for (const mode of ['science_agent', 'science_expert', 'researcher']) {
     assert.deepEqual(cancelled, ['first']);
     assert.equal(f.controller.signal.aborted, true);
     assert.equal(newController.signal.aborted, false);
-    assert.deepEqual(f.updates, [['status', 'stopping']]);
+    assert.deepEqual(f.updates, []);
     assert.deepEqual(f.refreshes, []);
     assert.deepEqual(f.timers, []);
   });
@@ -182,7 +182,7 @@ test('a failed cancellation preserves the live stream and shows a retryable noti
   const stop = pageHandler('abortRun', { ...f.bindings, cancelChatSession: async () => { throw new Error('temporarily unavailable'); } });
   await stop();
   assert.equal(f.controller.signal.aborted, false);
-  assert.deepEqual(f.updates, [['status', 'stopping'], ['status', 'running'], ['error', 'temporarily unavailable']]);
+  assert.deepEqual(f.updates, [['error', 'temporarily unavailable']]);
   assert.deepEqual(f.timers, []);
 });
 
@@ -365,7 +365,7 @@ test('retrying a rejected attached message reuses its uploaded path and releases
     isLocalMode: false, SCIENCE_AGENT_MODEL_ID: 'test', lang: 'en', t: {},
     browserUuid: () => crypto.randomUUID(), attachmentUploads: memo, setError: error => errors.push(error),
     setFiles: value => { state.files = value; }, setMessage: value => { state.message = value; },
-    setPendingTurn: noop, setRunStatus: noop, setRunning: noop, setStartingTurn: noop,
+    setPendingTurn: noop, setRunning: noop, setStartingTurn: noop,
     setWorkspaceFiles: noop, setSessions: noop, onHistoryActivity: noop, submissionHistoryRow: noop,
     abbreviateSessionTitle: text => text, hasAcceptedTurn: history => history.some(m => m.content === 'read notes'),
     getChatSessionAuthHeaders: () => ({}), fetchSessions: async () => [], handleStreamEvent: noop,
