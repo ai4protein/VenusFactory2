@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState, useRef } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useMemo, useState, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
 import { unavailableLabel } from '../lib/capabilityAvailability';
@@ -31,7 +31,12 @@ function CatalogCard({ group, zh, open }: { group: PlazaGroup; zh: boolean; open
     <button className="mp-card-main" aria-disabled={unavailable} onClick={() => open(m)}>
       <span className="px-heading">
         <span className={'mp-model-mark compact ' + m.category}><ModelGlyph kind={m.category} size={20}/></span>
-        <span className="px-name"><small>{meta}</small><h2>{title}</h2></span>
+        <span className="px-name">
+          <small>{meta}</small>
+          <h2>{title.split('_').map((part, i) =>
+            <Fragment key={i}>{i > 0 && <>_<wbr /></>}{part}</Fragment>
+          )}</h2>
+        </span>
       </span>
       <span className="px-purpose">{description}</span>
       <span className="px-card-foot">
