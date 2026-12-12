@@ -18,18 +18,18 @@
   "dependencies": {
     "dompurify": "^3.5.1",
     "highlight.js": "^11.11.1",
-    "marked": "^15.0.12",
-    "molstar": "^5.8.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^7.18.5"
+    "marked": "^18.4.1",
+    "molstar": "^5.13.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^5.2.0",
-    "typescript": "^5.6.3",
-    "vite": "^7.3.7"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
