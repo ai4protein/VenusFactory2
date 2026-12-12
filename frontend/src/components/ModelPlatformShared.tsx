@@ -5,7 +5,7 @@ import { QueueState } from './QueueState';
 import { Link } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
 import { Dataset, Job, platform, post, uploadDataset } from '../lib/modelPlatform';
-import { resultRows, tableCsv, type TableResult } from '../lib/biologicalInputs';
+import { downloadJobFile, type JobFile } from '../lib/jobDownload';
 import { notifyJobs } from '../lib/jobUpdates';
 
 export function ModelGlyph({ kind = 'function', size = 25 }: { kind?: string; size?: number }) {
@@ -53,13 +53,29 @@ export function ResultTable({ rows, inputColumns = [] }: { rows: Record<string, 
 export function JobProgress({ initial, onChange, inputColumns, showControls = true }: { initial: Job; onChange?: (j: Job) => void; inputColumns?: string[]; showControls?: boolean }) {
   const [job, setJob] = useState(initial), [error, setError] = useState('');
   const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState('');
   const [changing,setChanging]=useState(false);
   async function control(action:'cancel'|'retry'){setChanging(true);try{const next=await post<Job>('/jobs/'+job.id+'/'+action,{});setJob(next);callback.current?.(next);}catch(e){setError((e as Error).message);}finally{setChanging(false);}}
   useEffect(()=>setJob(initial),[initial.id]);
-  async function downloadCsv() { setDownloading(true); setError(''); try { const full = await platform<TableResult>('/jobs/' + job.id + '/result'); const url = URL.createObjectURL(new Blob([tableCsv(resultRows(full))], { type: 'text/csv;charset=utf-8' })); const a = document.createElement('a'); a.href = url; a.download = 'predictions.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); } catch (e) { setError((e as Error).message); } finally { setDownloading(false); } }
+  const resultPath = job.result?.download || '/api/model-platform/jobs/' + encodeURIComponent(job.id) + '/result';
+  async function download(format: JobFile) {
+    const result = job.result;
+    const path = format === 'zip' ? result?.artifacts_download : resultPath;
+    if (downloading || !result || !path) return;
+    setDownloading(true);
+    setDownloadError('');
+    try {
+      await downloadJobFile(path, format, result.rows);
+    } catch (e) {
+      setDownloadError((e as Error).message);
+    } finally {
+      setDownloading(false);
+    }
+  }
   const callback = useRef(onChange); callback.current = onChange;
   const { lang } = useLang(); const zh = lang === 'zh';
   useEffect(() => {
+    setDownloadError('');
     let alive = true, timer: ReturnType<typeof setTimeout>, lastStatus = initial.status;
     setError('');
     async function poll() {
@@ -74,6 +90,26 @@ export function JobProgress({ initial, onChange, inputColumns, showControls = tr
     {error && <p role="alert" className="mp-error">{error}</p>}
     {job.result?.model?.metrics && <div className="mp-metrics">{Object.entries(job.result.model.metrics).map(([k,v]) => <div key={k}><span>{k}</span><strong>{v.toFixed(4)}</strong></div>)}</div>}
     {!!job.result?.models?.length && <div className="mp-trained-models">{job.result.models.map(m => <div key={m.id}><strong>{m.name}</strong><span>{zh ? '已保存 · 仅自己' : 'Saved · Private'}</span>{m.metrics && <div className="mp-metrics">{Object.entries(m.metrics).map(([k,v]) => <div key={k}><span>{k}</span><strong>{v.toFixed(4)}</strong></div>)}</div>}<Link className="mp-text-link" to={`/${lang}/models?view=mine`}>{zh ? '在我的模型中查看' : 'View in My models'} →</Link></div>)}</div>}
-    {job.result && <>{job.result.metadata?.engine==='ADMET-AI' ? <ADMETResults rows={job.result.preview || []} metadata={job.result.metadata} zh={zh}/> : <ResultTable rows={job.result.preview || []} inputColumns={inputColumns}/>}<div className="mp-result-downloads">{job.result.artifacts_download && <a className="mp-button" href={job.result.artifacts_download} download>{job.result.metadata?.engine==='ADMET-AI' ? (zh?"下载预测与指标说明":"Download predictions & endpoint details") : (zh?"下载结构与序列":"Download structures & sequences")}</a>}{job.result.rows > 0 && <button type="button" className="mp-button" disabled={downloading} onClick={() => void downloadCsv()}>{downloading ? (zh ? '正在准备…' : 'Preparing…') : (zh ? '下载 CSV' : 'Download CSV')}</button>}<a className="mp-text-link" href={job.result.download} download>{job.result.rows ? (zh ? `JSON · ${job.result.rows} 行` : `JSON · ${job.result.rows} rows`) : (zh ? "下载训练报告" : "Download training report")} ↗</a></div></>}
+    {job.result && <>
+      {job.result.metadata?.engine === 'ADMET-AI'
+        ? <ADMETResults rows={job.result.preview || []} metadata={job.result.metadata} zh={zh}/>
+        : <ResultTable rows={job.result.preview || []} inputColumns={inputColumns}/>}
+      <div className="mp-result-downloads" aria-busy={downloading}>
+        {job.result.artifacts_download && <a className="mp-button" href={job.result.artifacts_download} download
+          onClick={e => { e.preventDefault(); void download('zip'); }}>
+          {job.result.metadata?.engine === 'ADMET-AI'
+            ? (zh ? '下载预测与指标说明' : 'Download predictions & endpoint details')
+            : (zh ? '下载结构与序列' : 'Download structures & sequences')}
+        </a>}
+        {job.result.rows > 0 && <button type="button" className="mp-button" disabled={downloading} onClick={() => void download('csv')}>
+          {zh ? '下载 CSV' : 'Download CSV'}
+        </button>}
+        <a className="mp-text-link" href={resultPath} download onClick={e => { e.preventDefault(); void download('json'); }}>
+          {job.result.rows ? (zh ? `JSON · ${job.result.rows} 行` : `JSON · ${job.result.rows} rows`) : (zh ? '下载训练报告' : 'Download training report')} ↗
+        </a>
+        {downloading && <span role="status">{zh ? '正在准备…' : 'Preparing…'}</span>}
+      </div>
+      {downloadError && <p role="alert" className="mp-error">{downloadError}</p>}
+    </>}
   </section>;
 }
