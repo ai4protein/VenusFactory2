@@ -52,7 +52,13 @@ class QueuedProcess:
     def pid(self):return self.queue.get(self.identity).get('pid') or 0
     def poll(self):
         row=self.queue.get(self.identity)
-        return None if row['status'] not in TERMINAL else row['exit_code'] if row['exit_code'] is not None else 0 if row['status']=='completed' else 1
+        if row['status'] not in TERMINAL:
+            return None
+        if row['status'] == 'cancelled':
+            return row['exit_code'] or 1
+        if row['exit_code'] is not None:
+            return row['exit_code']
+        return 0 if row['status'] == 'completed' else 1
     def wait(self, timeout=None):
         until=time.monotonic()+timeout if timeout is not None else float('inf')
         while (code:=self.poll()) is None:

@@ -145,7 +145,7 @@ class JobQueue(DurableJobsMixin):
                         self._event(c,r['id'],'run',{'run_id':r['id'],'status':'cancelled'})
                 continue
             missing=(r['pid'] and process_token(r['pid']) != r['token']) or (not managed and not r['pid'] and time.time()-r['created'] > 120)
-            expired=managed and r['lease_until'] and r['lease_until'] < time.time()
+            expired=managed and r['lease_until'] and r['lease_until'] <= time.time()
             if missing or expired:
                 child=json.loads(r['metadata']).get('_child')
                 if child:stop_process_tree(child['pid'],child['token'])
@@ -299,10 +299,13 @@ class JobQueue(DurableJobsMixin):
         with self.connection(True) as c:
             row=c.execute('SELECT * FROM jobs WHERE id=?',(identity,)).fetchone()
             if not row:raise FileNotFoundError(identity)
-            if lease and (row['lease']!=lease or row['status']!='running'):raise LeaseLost('Task lease is no longer current')
+            if lease is not None:
+                self._check_lease(row, lease)
             if row['status'] not in {'queued','running'}:return
             if row['dispatch'] and row['status']=='running' and not lease:raise LeaseLost('A running task requires its current lease')
-            status='cancelled' if row['cancel_requested'] else status
+            if row['cancel_requested'] and status != 'cancelled':
+                # Cancellation committed before the worker's final write wins.
+                status, message = 'cancelled', 'Cancelled'
             c.execute("UPDATE jobs SET status=?,finished=?,message=?,exit_code=?,lease=NULL,lease_until=NULL WHERE id=?",(status,time.time(),message or status.capitalize(),exit_code,identity))
             self._event(c,identity,'run',{'run_id':identity,'status':status,'message':message or status.capitalize()})
 
@@ -331,10 +334,17 @@ async def resource_slot(resource, *, owner=None, kind='compute', on_wait=None):
     inherited=_held_slot.get() or os.getenv('VENUS_QUEUE_JOB_ID')
     if inherited:
         try:
-            held=q.get(inherited)
-            if held['status']=='running' and held['resource']==resource:
-                yield held['id'];return
-        except FileNotFoundError:pass
+            held = q.get(inherited)
+        except FileNotFoundError:
+            held = None
+        if held and held['status'] == 'running':
+            if held['cancel_requested']:
+                raise QueueCancelled('Parent job is stopping')
+            if held['resource'] == resource:
+                # Keep application failures outside the lookup exception handler.
+                # A second acquisition can wait forever behind our own slot.
+                yield held['id']
+                return
     identity=q.submit(owner or os.getenv('VENUS_QUEUE_OWNER') or f'process:{os.getpid()}',kind,resource)
     q.bind(identity)
     try:

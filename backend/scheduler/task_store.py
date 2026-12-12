@@ -115,17 +115,30 @@ class DurableJobsMixin:
             parent and (row['parent_cancelled'] or row['parent_status'] not in ACTIVE)
         ))
 
+    @staticmethod
+    def _check_lease(row, lease):
+        """Reject stale writes even before the next recovery pass."""
+        if (not lease or not row or row['lease'] != lease or row['status'] != 'running'
+                or not row['lease_until'] or row['lease_until'] <= time.time()):
+            raise LeaseLost('Task lease is no longer current')
+
     def heartbeat(self, identity, lease):
         with self.connection(True) as c:
             now=time.time()
-            updated=c.execute("UPDATE jobs SET heartbeat=?,lease_until=? WHERE id=? AND lease=? AND status='running'",(now,now+self.lease_seconds(),identity,lease)).rowcount
+            updated = c.execute(
+                """UPDATE jobs SET heartbeat=?, lease_until=?
+                   WHERE id=? AND lease=? AND status='running' AND lease_until>?""",
+                (now, now + self.lease_seconds(), identity, lease, now),
+            ).rowcount
             if not updated:raise LeaseLost('Task lease is no longer current')
 
     def attach_child(self, identity, lease, pid):
         from .queue import process_token
         with self.connection(True) as c:
-            r=c.execute("SELECT * FROM jobs WHERE id=? AND lease=? AND status='running'",(identity,lease)).fetchone()
-            if not r or r['cancel_requested'] or process_token(r['pid'])!=r['token']:raise LeaseLost('Task stopped before execution')
+            r = c.execute("SELECT * FROM jobs WHERE id=?", (identity,)).fetchone()
+            self._check_lease(r, lease)
+            if r['cancel_requested'] or process_token(r['pid']) != r['token']:
+                raise LeaseLost('Task stopped before execution')
             data=json.loads(r['metadata']);data['_child']={'pid':pid,'token':process_token(pid)}
             c.execute('UPDATE jobs SET metadata=? WHERE id=? AND lease=?',(json.dumps(data),identity,lease))
 
@@ -143,9 +156,11 @@ class DurableJobsMixin:
     def append_frame(self, identity, frame, lease=None):
         if not isinstance(frame,str) or len(frame.encode())>2_000_000:raise ValueError('Invalid task event')
         with self.connection(True) as c:
-            row=c.execute('SELECT status,lease FROM jobs WHERE id=?',(identity,)).fetchone()
-            if not row:raise FileNotFoundError(identity)
-            if lease and (row['lease']!=lease or row['status']!='running'):raise LeaseLost('Task lease is no longer current')
+            row = c.execute('SELECT status,lease,lease_until FROM jobs WHERE id=?', (identity,)).fetchone()
+            if not row:
+                raise FileNotFoundError(identity)
+            if lease is not None or row['lease'] is not None:
+                self._check_lease(row, lease)
             return self._frame(c,identity,frame)
 
     def events(self, identity, owner=None, after=0, limit=128):
