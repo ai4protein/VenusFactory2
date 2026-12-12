@@ -230,11 +230,11 @@ async def test_authenticated_request_waiting_for_body_cannot_escape_its_closed_p
 
 @pytest.mark.asyncio
 async def test_request_waiting_for_resource_slot_keeps_its_original_scope(tmp_path, monkeypatch):
-    from backend.web_v2 import job_queue
+    from backend import scheduler
 
     entered = asyncio.Event()
     release = asyncio.Event()
-    original_slot = job_queue.resource_slot
+    original_slot = scheduler.resource_slot
 
     @asynccontextmanager
     async def delayed_slot(*args, **kwargs):
@@ -243,7 +243,7 @@ async def test_request_waiting_for_resource_slot_keeps_its_original_scope(tmp_pa
             await release.wait()
             yield
 
-    monkeypatch.setattr(job_queue, "resource_slot", delayed_slot)
+    monkeypatch.setattr(scheduler, "resource_slot", delayed_slot)
     async with relay_fixture(tmp_path, "chat") as case:
         relay = case.relay
         with handoff.native_phase(relay.policy, relay=relay) as phase:
