@@ -124,8 +124,14 @@ export function ManualDocPage() {
     if (target) contentRef.current?.querySelector(`#${target.id}`)?.scrollIntoView();
 
     syncActiveHeading();
+    // Scroll events from the desktop content pane do not bubble to window.
+    const pane = contentRef.current?.closest(".vf2-main");
+    pane?.addEventListener("scroll", syncActiveHeading, { passive: true });
     window.addEventListener("scroll", syncActiveHeading, { passive: true });
-    return () => window.removeEventListener("scroll", syncActiveHeading);
+    return () => {
+      pane?.removeEventListener("scroll", syncActiveHeading);
+      window.removeEventListener("scroll", syncActiveHeading);
+    };
   }, [toc, html]);
 
   return (
