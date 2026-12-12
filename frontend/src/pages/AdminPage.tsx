@@ -1,3 +1,4 @@
+import { adminApi as api } from '../lib/adminApi';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
@@ -14,15 +15,6 @@ type AdminForm = { id?: string; email: string; password: string; active: boolean
 const emptyGrant = (): GrantForm => ({ email: '', extra: 3, extra_predictions: 0, active: true, expires: null, name: '', institution: '', contact: '', note: '' });
 const adminTabs = ['usage', 'capabilities', 'environment', 'grants', 'admins', 'audit'] as const;
 type AdminTab = typeof adminTabs[number];
-async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
-  const response = await fetch('/api/admin' + path, { method, cache: 'no-store', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Venus-Access': '1' }, ...(body === undefined ? {} : { body: JSON.stringify(body) }) });
-  const result = await response.json();
-  if (!response.ok) {
-    if (response.status === 401 && path !== '/login') window.dispatchEvent(new Event('vf:admin-expired'));
-    throw new Error(typeof result.detail === 'string' ? result.detail : result.detail?.message || `Request failed (${response.status})`);
-  }
-  return result;
-}
 export function AdminPage() {
   const { lang } = useLang(); const zh = lang === 'zh'; const t = (a: string, b: string) => zh ? b : a;
   const [searchParams, setSearchParams] = useSearchParams();
