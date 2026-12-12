@@ -187,7 +187,7 @@ jobs:
           OMP_NUM_THREADS: '1'
           OPENBLAS_NUM_THREADS: '1'
         run: |
-          python -m pytest -q tests/rsi/test_framework_history.py tests/rsi/test_audit_learning.py tests/rsi/test_audit_series.py
+          python -m pytest -q tests/rsi/test_framework_history.py tests/rsi/test_audit_learning.py tests/rsi/test_audit_series.py tests/web/test_manual_learning.py
           python -m scripts.rsi.evaluation.framework_history run "$RUNNER_TEMP/framework"
       - name: Record offline framework results
         if: always()

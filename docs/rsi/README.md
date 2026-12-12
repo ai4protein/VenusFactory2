@@ -4,6 +4,9 @@ The active acquisition plan is the [property-first RSI programme](RESEARCH_PROJE
 New breadth-oriented cohorts use its property policy and report unfilled coverage explicitly.
 
 This directory contains reusable experiment protocols and scientific contracts.
+The [local manual ranking guide](MANUAL_LEARNING.md) describes how to review help
+queries, run a batch, inspect rejected changes and restore a previous ranking.
+
 For the running software, use the [repository layout](../architecture/repository-layout.md),
 [model integration guide](../architecture/model-integration.md),
 [Scientist tutorial](../manual/en/scientist.md) and

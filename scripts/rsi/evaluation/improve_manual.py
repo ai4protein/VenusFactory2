@@ -294,9 +294,20 @@ def active(events):
     return next((e["active"] for e in reversed(events) if "active" in e), rank.baseline())
 
 
+def projection_matches(path, expected):
+    try:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > 4096:
+            return False
+        return digest(read(path)) == digest(expected)
+    except (OSError, ValueError, RecursionError):
+        return False
+
+
 def publish(folder, events, corpus):
     current = profile(active(events), corpus)
-    atomic(folder / "active.json", current, replace=True)
+    path = folder / "active.json"
+    if not projection_matches(path, current):
+        atomic(path, current, replace=True)
     return current["sha256"]
 
 
@@ -405,7 +416,7 @@ def manage(folder, action, target=None):
             "head": events[-1]["sha256"] if events else None,
             "approved": list(approved),
             "active": expected["sha256"],
-            "in_sync": path.is_file() and not path.is_symlink() and read(path) == expected,
+            "in_sync": projection_matches(path, expected),
         }
 
 

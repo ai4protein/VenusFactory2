@@ -199,3 +199,131 @@ def test_only_one_writer(tmp_path):
     with lab.lock(tmp_path):
         with pytest.raises(BlockingIOError):
             lab.manage(tmp_path, "sync")
+
+
+def test_second_playback_crash_keeps_reservation(tmp_path, monkeypatch):
+    folder = tmp_path / "state"
+    initial = lab.manage(folder, "sync")
+    cases = data()
+    monkeypatch.setenv(rank.ENV, "/original/config")
+    before = manual.query_manual
+    calls = 0
+
+    def fail_during_replay(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        if calls == len(cases["holdout"]) + 2:
+            raise RuntimeError("interrupted")
+        return before(*args, **kwargs)
+
+    monkeypatch.setattr(manual, "query_manual", fail_during_replay)
+    with pytest.raises(RuntimeError, match="interrupted"):
+        lab.learn(folder, cases, 1)
+    assert lab.os.environ[rank.ENV] == "/original/config"
+    assert [lab.read(p)["action"] for p in sorted(folder.glob("event-*.json"))] == ["reserve", "freeze", "interrupted"]
+    assert lab.manage(folder, "status")["active"] == initial["active"]
+    changed = data("next")
+    changed["feedback"][0]["query"] = "Ａ！" + cases["holdout"][0]["query"][1:].upper() + "?"
+    with pytest.raises(ValueError, match="repeated"):
+        lab.learn(folder, changed, 1)
+    assert lab.manage(folder, "status")["events"] == 3
+
+
+def test_failed_switch_can_be_recovered_without_replay(tmp_path, monkeypatch):
+    folder = tmp_path / "state"
+    initial = lab.manage(folder, "sync")
+    alternate = rank.baseline()
+    alternate["zh"][3] = 5
+    monkeypatch.setattr(lab, "develop", lambda *args: (alternate, []))
+    monkeypatch.setattr(lab, "playback", lambda rows, w, *args: ({r["id"]: int(w == alternate) for r in rows}, []))
+
+    def interrupted(*args):
+        raise OSError("failed projection")
+
+    with monkeypatch.context() as switch:
+        switch.setattr(lab.os, "replace", interrupted)
+        with pytest.raises(OSError, match="failed projection"):
+            lab.learn(folder, data(), 1)
+    path = folder / "active.json"
+    monkeypatch.setenv(rank.ENV, str(path))
+    pending = lab.manage(folder, "status")
+    assert pending["active"] != initial["active"] and not pending["in_sync"]
+    assert manual.query_manual("settings")["ranking_revision"] == initial["active"]
+    assert lab.manage(folder, "sync")["in_sync"]
+    assert manual.query_manual("settings")["ranking_revision"] == pending["active"]
+    with monkeypatch.context() as switch:
+        switch.setattr(lab.os, "replace", interrupted)
+        assert lab.manage(folder, "sync")["events"] == 3
+        with pytest.raises(OSError, match="failed projection"):
+            lab.manage(folder, "rollback", initial["active"])
+    assert not lab.manage(folder, "status")["in_sync"]
+    assert manual.query_manual("settings")["ranking_revision"] == pending["active"]
+    for invalid in (b"{", b"\xff", b"0" * 5000):
+        path.write_bytes(invalid)
+        assert not lab.manage(folder, "status")["in_sync"]
+        assert "ranking_revision" not in manual.query_manual("settings")
+        assert lab.manage(folder, "sync")["events"] == 4
+        assert manual.query_manual("settings")["ranking_revision"] == initial["active"]
+
+
+def test_queue_flags_unfinished_and_continues_with_fresh_material(tmp_path, monkeypatch):
+    inbox = tmp_path / "inbox"
+    state = tmp_path / "state"
+    write_batch(inbox / "001", data())
+    queue.seal(inbox / "001")
+
+    def fail(*args):
+        raise RuntimeError("interrupted")
+
+    with monkeypatch.context() as run:
+        run.setattr(lab, "develop", fail)
+        with pytest.raises(RuntimeError):
+            queue.drain(inbox, state, 1)
+    write_batch(inbox / "002", data("B"))
+    queue.seal(inbox / "002")
+    result = queue.drain(inbox, state, 1)
+    assert len(result["processed"]) == 1
+    assert result["interrupted"] == [lab.read(state / "event-00000000.json")["sha256"]]
+    (state / "active.json").write_text("{")
+    assert queue.drain(inbox, state, 1)["skipped"] == 2
+    assert lab.manage(state, "status")["in_sync"]
+    assert lab.manage(state, "status")["events"] == 5
+
+
+def test_report_does_not_read_pending_questions(tmp_path):
+    from scripts.rsi.evaluation.manual_report import report
+
+    inbox = tmp_path / "inbox"
+    state = tmp_path / "state"
+    write_batch(inbox / "001", data())
+    queue.seal(inbox / "001")
+    queue.drain(inbox, state, 1)
+    write_batch(inbox / "pending", data("next"))
+    queue.seal(inbox / "pending")
+    # Even malformed pending questions must not enter a retrospective report.
+    (inbox / "pending" / "holdout.json").write_text("{")
+    before = {p.name: p.read_bytes() for p in state.glob("*.json")}
+    result = report(inbox, state)
+    assert list(result["panels"]) == ["001"] and result["retrospective"]
+    assert result["combined"]["overall"]["baseline"]["n"] == 14
+    assert len(result["combined"]["by_section"]) == 7
+    assert {p.name: p.read_bytes() for p in state.glob("*.json")} == before
+    (inbox / "001" / "feedback.json").write_text("[]")
+    with pytest.raises(ValueError, match="sealed"):
+        report(inbox, state)
+    (inbox / "001" / "READY.json").rename(inbox / "001" / "inactive")
+    with pytest.raises(ValueError, match="missing"):
+        report(inbox, state)
+
+
+def test_report_shows_regressions_hidden_in_overall_gain():
+    from scripts.rsi.evaluation.manual_report import compare
+
+    rows = [
+        {"id": k, "section": topic, "language": "en"} for k, topic in zip("abc", ["faq", "start", "start"], strict=True)
+    ]
+    result = compare(rows, {"a": 1, "b": 3, "c": 0}, {"a": 0, "b": 1, "c": 1})
+    assert result["overall"]["gained_first"] == 2
+    assert result["overall"]["lost_first"] == 1
+    assert result["overall"]["declines"] == []
+    assert result["by_section"]["faq"]["declines"] == ["first", "top3", "rr6"]
