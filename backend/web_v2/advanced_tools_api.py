@@ -1,27 +1,45 @@
-from backend.web_v2.blocking_workflow import offload_workflow
-from backend.web_v2.sse_events import encode_event as _sse
-from backend.web_v2.model_contracts import (DirectedEvolutionBody, ProteinDiscoveryBody, SequenceDesignBody, _proteinmpnn_model_options)
-
-from mcp_tools.tools.capability_policy import guard_operation
-from backend.web_v2.job_access import guard_artifact
-import argparse
+from collections.abc import Awaitable, Callable
 import json
 import math
 import os
-import re
 import tarfile
 import time
 import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-import pandas as pd
-from backend.web_v2.compute_access import metered_prediction
 from fastapi import Request, APIRouter, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
-from agent.model_config import default_summary_provider
 from pydantic import BaseModel, Field
 
+from agent.model_config import default_summary_provider
+from backend.web_v2.advanced_tool_results import (
+    count_fasta_records as _count_fasta_records,
+    extract_update_value as _extract_update_value,
+    merge_sequence_row as _merge_sequence_row,
+    parse_fasta_preview_rows as _parse_fasta_preview_rows,
+    parse_normalized_fasta_records as _parse_normalized_fasta_records,
+    run_generator_collect_last as _run_generator_collect_last,
+    serialize_df as _serialize_df,
+    stream_error as _stream_error,
+    stream_success as _stream_success,
+)
+from backend.web_v2.sequence_design_options import (
+    build_homomer_tied_positions as _build_homomer_tied_positions,
+    parse_aa_bias_text as _parse_aa_bias_text,
+    parse_fixed_residues_text as _parse_fixed_residues_text,
+    parse_optional_json_object as _parse_optional_json_object,
+    parse_tied_positions_text as _parse_tied_positions_text,
+    proteinmpnn_default_namespace as _proteinmpnn_default_namespace,
+    proteinmpnn_latest_design_fasta as _proteinmpnn_latest_design_fasta,
+    write_jsonl_record as _write_jsonl_record,
+)
+from backend.web_v2.blocking_workflow import offload_workflow
+from backend.web_v2.sse_events import encode_event as _sse
+from backend.web_v2.model_contracts import (DirectedEvolutionBody, ProteinDiscoveryBody, SequenceDesignBody, _proteinmpnn_model_options)
+from backend.web_v2.job_access import guard_artifact
+from backend.compute.admission import metered_prediction
+from mcp_tools.tools.capability_policy import guard_operation
 from mcp_tools.tools.runtime_tool_policy import assert_local_feature
 from mcp_tools.models.pretrained.mutation.workflow import handle_mutation_prediction_advance
 from mcp_tools.tools.predict.workflows import handle_protein_function_prediction_advance
@@ -48,10 +66,6 @@ router = APIRouter(prefix="/api/advanced-tools", tags=["advanced-tools-v2"])
 
 _CONSTANT_PATH = Path(__file__).resolve().parents[2] / "src" / "constant.json"
 _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-_PROTEINMPNN_CKPT_ROOT = _REPO_ROOT / "ckpt" / "ProteinMPNN"
-_PROTEINMPNN_VANILLA_DIR = _PROTEINMPNN_CKPT_ROOT / "vanilla_model_weights"
-_PROTEINMPNN_SOLUBLE_DIR = _PROTEINMPNN_CKPT_ROOT / "soluble_model_weights"
-_PROTEINMPNN_CA_DIR = _PROTEINMPNN_CKPT_ROOT / "ca_model_weights"
 _WEB_V2_ROOT = get_web_v2_root_dir().resolve()
 _TEMP_OUTPUTS_ROOT = get_temp_outputs_base_dir().resolve()
 _WEB_V2_RESULTS_ROOT = get_web_v2_area_dir("results")
@@ -103,28 +117,6 @@ def _online_fasta_limit_enabled() -> bool:
     return _runtime_mode() == "online"
 
 
-def _count_fasta_records(normalized_fasta: str) -> int:
-    return sum(1 for line in normalized_fasta.splitlines() if line.startswith(">"))
-
-
-def _parse_normalized_fasta_records(normalized_fasta: str) -> list[tuple[str, str]]:
-    records: list[tuple[str, str]] = []
-    current_header = ""
-    current_seq_parts: list[str] = []
-    for line in normalized_fasta.splitlines():
-        if line.startswith(">"):
-            if current_header and current_seq_parts:
-                records.append((current_header, "".join(current_seq_parts)))
-            current_header = line[1:].strip() or "sequence"
-            current_seq_parts = []
-            continue
-        if line:
-            current_seq_parts.append(line.strip())
-    if current_header and current_seq_parts:
-        records.append((current_header, "".join(current_seq_parts)))
-    return records
-
-
 def _load_normalized_fasta_from_path(path: str) -> str:
     try:
         text = Path(path).read_text(encoding="utf-8")
@@ -145,37 +137,6 @@ def _enforce_online_fasta_limit(normalized_fasta: str, source: str = "FASTA inpu
             status_code=400,
             detail=f"{source} contains {count} sequences. Online mode supports up to {_ONLINE_FASTA_LIMIT} sequences per run.",
         )
-
-
-def _stream_success(payload: Dict[str, Any], final_message: str) -> list[str]:
-    return [
-        _sse("progress", {"progress": 0.98, "message": "Finalizing output artifacts..."}),
-        _sse(
-            "done",
-            {
-                "success": True,
-                "final_progress": 1.0,
-                "message": final_message,
-                "result_payload": payload,
-            },
-        ),
-    ]
-
-
-def _stream_error(message: str, status_code: int = 400) -> list[str]:
-    return [
-        _sse("error", {"message": message, "status_code": status_code}),
-        _sse(
-            "done",
-            {
-                "success": False,
-                "final_progress": 0.0,
-                "message": message,
-            },
-        ),
-    ]
-
-
 
 
 class ProteinFunctionBody(BaseModel):
@@ -199,10 +160,6 @@ class FunctionalResidueBody(BaseModel):
     user_api_key: str = Field(default="")
 
 
-
-
-
-
 class AdvancedAiSummaryBody(BaseModel):
     tool: str = Field(..., description="Tool name such as directed-evolution/function/residue.")
     task: str = Field(default="", description="Task name selected by user.")
@@ -216,21 +173,6 @@ def _normalize_extension(path: Path) -> str:
     if name.endswith(".tar.gz"):
         return ".tar.gz"
     return path.suffix.lower()
-
-
-def _extract_update_value(obj: Any) -> str:
-    if isinstance(obj, dict):
-        value = obj.get("value")
-        return str(value) if value else ""
-    return ""
-
-
-def _serialize_df(df: Any) -> List[Dict[str, Any]]:
-    if isinstance(df, pd.DataFrame):
-        if df.empty:
-            return []
-        return df.fillna("").to_dict(orient="records")
-    return []
 
 
 def _new_upload_path(original_name: str) -> tuple[str, Path]:
@@ -381,268 +323,6 @@ def _resolve_upload_file(path_value: str) -> str:
     if not resolved.exists() or not resolved.is_file():
         raise HTTPException(status_code=404, detail=f"Input file not found: {path_value}")
     return str(resolved)
-
-
-def _run_generator_collect_last(gen: Any) -> Any:
-    last = None
-    for item in gen:
-        last = item
-    return last
-
-
-def _merge_sequence_row(
-    row: dict[str, Any],
-    sequence_index: int,
-    sequence_header: str,
-) -> dict[str, Any]:
-    merged: dict[str, Any] = {"sequence_index": sequence_index, **row}
-    canonical = (
-        str(merged.get("Protein Name", "") or "").strip()
-        or str(merged.get("protein_name", "") or "").strip()
-        or str(merged.get("header", "") or "").strip()
-        or str(merged.get("sequence_header", "") or "").strip()
-        or sequence_header.strip()
-    )
-
-    # Use a single canonical naming column in merged table output.
-    merged["Protein Name"] = canonical
-    merged.pop("protein_name", None)
-    merged.pop("header", None)
-    merged.pop("sequence_header", None)
-
-    return merged
-
-
-def _parse_fasta_preview_rows(fasta_path: Path, max_records: int = 200) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-    if not fasta_path.exists() or not fasta_path.is_file():
-        return rows
-    header = ""
-    seq_parts: list[str] = []
-
-    def _flush() -> None:
-        nonlocal header, seq_parts
-        if not header:
-            return
-        sequence = "".join(seq_parts)
-        score = ""
-        global_score = ""
-        header_text = header[1:] if header.startswith(">") else header
-        m_score = re.search(r"score=([\-0-9.]+)", header_text)
-        m_global = re.search(r"global_score=([\-0-9.]+)", header_text)
-        if m_score:
-            score = m_score.group(1)
-        if m_global:
-            global_score = m_global.group(1)
-        rows.append(
-            {
-                "header": header_text,
-                "sequence": sequence,
-                "length": len(sequence),
-                "score": score,
-                "global_score": global_score,
-            }
-        )
-        header = ""
-        seq_parts = []
-
-    with open(fasta_path, "r", encoding="utf-8") as f:
-        for raw in f:
-            line = raw.strip()
-            if not line:
-                continue
-            if line.startswith(">"):
-                _flush()
-                header = line
-                if len(rows) >= max_records:
-                    break
-            else:
-                seq_parts.append(line)
-        if len(rows) < max_records:
-            _flush()
-    return rows
-
-
-def _proteinmpnn_default_namespace(**kwargs: Any) -> argparse.Namespace:
-    defaults: dict[str, Any] = {
-        "suppress_print": 1,
-        "ca_only": False,
-        "use_soluble_model": False,
-        "path_to_model_weights": "",
-        "model_name": "v_48_020",
-        "seed": 0,
-        "save_score": 0,
-        "save_probs": 0,
-        "score_only": 0,
-        "path_to_fasta": "",
-        "conditional_probs_only": 0,
-        "conditional_probs_only_backbone": 0,
-        "unconditional_probs_only": 0,
-        "backbone_noise": 0.0,
-        "num_seq_per_target": 8,
-        "batch_size": 1,
-        "max_length": 200000,
-        "sampling_temp": "0.1",
-        "out_folder": "",
-        "pdb_path": "",
-        "pdb_path_chains": "",
-        "jsonl_path": "",
-        "chain_id_jsonl": "",
-        "fixed_positions_jsonl": "",
-        "omit_AAs": "X",
-        "bias_AA_jsonl": "",
-        "bias_by_res_jsonl": "",
-        "omit_AA_jsonl": "",
-        "pssm_jsonl": "",
-        "pssm_multi": 0.0,
-        "pssm_threshold": 0.0,
-        "pssm_log_odds_flag": 0,
-        "pssm_bias_flag": 0,
-        "tied_positions_jsonl": "",
-    }
-    defaults.update(kwargs)
-    return argparse.Namespace(**defaults)
-
-
-def _proteinmpnn_latest_design_fasta(out_folder: Path, pdb_path: str) -> Path:
-    pdb_name = Path(pdb_path).stem
-    seqs_dir = out_folder / "seqs"
-    matches = list(seqs_dir.glob(f"*_{pdb_name}.fasta"))
-    if not matches:
-        raise FileNotFoundError(f"ProteinMPNN output FASTA not found in {seqs_dir}")
-    return max(matches, key=os.path.getmtime)
-
-
-def _write_jsonl_record(path: Path, value: dict[str, Any]) -> str:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(f"{json.dumps(value, ensure_ascii=False)}\n", encoding="utf-8")
-    return str(path)
-
-
-def _raise_rule_error(field: str, message: str) -> None:
-    raise HTTPException(status_code=400, detail=f"Invalid {field}: {message}")
-
-
-def _parse_fixed_residues_text(text: str) -> dict[str, list[int]]:
-    raw = (text or "").strip()
-    if not raw:
-        return {}
-    result: dict[str, set[int]] = {}
-
-    def _add(chain: str, start: int, end: int) -> None:
-        if start <= 0 or end <= 0:
-            _raise_rule_error("fixed_residues_text", "residue index must be >= 1")
-        if end < start:
-            _raise_rule_error("fixed_residues_text", f"invalid range {start}-{end}")
-        key = chain.strip().upper()
-        if not re.fullmatch(r"[A-Z0-9]", key):
-            _raise_rule_error("fixed_residues_text", f"invalid chain '{chain}'")
-        bucket = result.setdefault(key, set())
-        bucket.update(range(start, end + 1))
-
-    if ":" in raw:
-        groups = [g.strip() for g in raw.split(";") if g.strip()]
-        for group in groups:
-            if ":" not in group:
-                _raise_rule_error("fixed_residues_text", f"expected chain group like A:12,13 in '{group}'")
-            chain, positions_text = group.split(":", 1)
-            if not positions_text.strip():
-                _raise_rule_error("fixed_residues_text", f"missing residues for chain '{chain}'")
-            for token in [t.strip() for t in positions_text.split(",") if t.strip()]:
-                if "-" in token:
-                    start_str, end_str = token.split("-", 1)
-                    if not start_str.isdigit() or not end_str.isdigit():
-                        _raise_rule_error("fixed_residues_text", f"invalid range '{token}'")
-                    _add(chain, int(start_str), int(end_str))
-                else:
-                    if not token.isdigit():
-                        _raise_rule_error("fixed_residues_text", f"invalid residue '{token}'")
-                    idx = int(token)
-                    _add(chain, idx, idx)
-    else:
-        tokens = [t.strip() for t in raw.split(",") if t.strip()]
-        for token in tokens:
-            m = re.fullmatch(r"([A-Za-z0-9])(\d+)(?:-(\d+))?", token)
-            if not m:
-                _raise_rule_error("fixed_residues_text", f"invalid token '{token}', use A12 or A12-15")
-            chain = m.group(1)
-            start = int(m.group(2))
-            end = int(m.group(3) or start)
-            _add(chain, start, end)
-
-    return {chain: sorted(values) for chain, values in result.items()}
-
-
-def _parse_tied_positions_text(text: str) -> list[dict[str, list[int]]]:
-    raw = (text or "").strip()
-    if not raw:
-        return []
-    groups: list[dict[str, list[int]]] = []
-    tokens = [t.strip() for t in raw.split(";") if t.strip()]
-    for token in tokens:
-        parts = [p.strip() for p in token.split("=") if p.strip()]
-        if len(parts) < 2:
-            _raise_rule_error("tied_positions_text", f"'{token}' must tie at least two positions, e.g. A12=B12")
-        group: dict[str, list[int]] = {}
-        for part in parts:
-            m = re.fullmatch(r"([A-Za-z0-9])(\d+)", part)
-            if not m:
-                _raise_rule_error("tied_positions_text", f"invalid position '{part}'")
-            chain = m.group(1).upper()
-            idx = int(m.group(2))
-            group[chain] = [idx]
-        groups.append(group)
-    return groups
-
-
-def _parse_aa_bias_text(text: str) -> dict[str, float]:
-    raw = (text or "").strip()
-    if not raw:
-        return {}
-    result: dict[str, float] = {}
-    for token in [t.strip() for t in raw.split(",") if t.strip()]:
-        if ":" not in token:
-            _raise_rule_error("aa_bias_text", f"invalid token '{token}', use A:-1.1,F:0.7")
-        aa, value = token.split(":", 1)
-        aa = aa.strip().upper()
-        if not re.fullmatch(r"[A-Z]", aa):
-            _raise_rule_error("aa_bias_text", f"invalid amino acid '{aa}'")
-        try:
-            result[aa] = float(value.strip())
-        except ValueError:
-            _raise_rule_error("aa_bias_text", f"invalid bias value '{value}'")
-    return result
-
-
-def _parse_optional_json_object(field: str, text: str) -> dict[str, Any]:
-    raw = (text or "").strip()
-    if not raw:
-        return {}
-    try:
-        payload = json.loads(raw)
-    except json.JSONDecodeError:
-        _raise_rule_error(field, "must be valid JSON object text")
-    if not isinstance(payload, dict):
-        _raise_rule_error(field, "must be a JSON object")
-    return payload
-
-
-def _build_homomer_tied_positions(pdb_path: str, chains: list[str]) -> list[dict[str, list[int]]]:
-    from mcp_tools.models.pretrained.design.proteinmpnn.protein_mpnn_utils import parse_PDB
-
-    chain_list = chains
-    if not chain_list:
-        pdb_dict_list = parse_PDB(pdb_path)
-        chain_list = sorted([k[-1:] for k in pdb_dict_list[0] if k.startswith("seq_chain_")])
-    if not chain_list:
-        return []
-    pdb_dict_list = parse_PDB(pdb_path, input_chain_list=chain_list)
-    chain_length = len(pdb_dict_list[0][f"seq_chain_{chain_list[0]}"])
-    return [{chain: [idx] for chain in chain_list} for idx in range(1, chain_length + 1)]
-
-
-
-
 
 
 @router.get("/meta")
@@ -1107,16 +787,22 @@ async def run_directed_evolution_stream(body: DirectedEvolutionBody):
     return StreamingResponse(event_stream(), media_type="text/event-stream")
 
 
-@router.post("/protein-function/run/stream")
-@metered_prediction
-async def run_protein_function_stream(body: ProteinFunctionBody):
+def _sequence_batch_stream(
+    body: ProteinFunctionBody | FunctionalResidueBody,
+    *,
+    tool: str,
+    label: str,
+    weights: str,
+    predict: Callable[..., Awaitable[dict[str, Any]]],
+) -> StreamingResponse:
+    """Stream each record and summarize the merged table once per request."""
     async def event_stream():
         start = time.perf_counter()
         yield _sse("progress", {"progress": 0.06, "message": "Preparing FASTA input..."})
         try:
             fasta_file = _ensure_fasta_path(body.file_path, body.sequence)
             normalized = _load_normalized_fasta_from_path(fasta_file)
-            _enforce_online_fasta_limit(normalized, source="Protein Function FASTA")
+            _enforce_online_fasta_limit(normalized, source=f"{label} FASTA")
             records = _parse_normalized_fasta_records(normalized)
             if not records:
                 raise HTTPException(status_code=400, detail="No valid FASTA sequence found.")
@@ -1127,7 +813,7 @@ async def run_protein_function_stream(body: ProteinFunctionBody):
                 "progress",
                 {
                     "progress": 0.18,
-                    "message": "Checking model weights (auto-downloads from Hugging Face if missing)...",
+                    "message": f"Checking {weights} weights (auto-downloads from Hugging Face if missing)...",
                 },
             )
 
@@ -1137,17 +823,12 @@ async def run_protein_function_stream(body: ProteinFunctionBody):
             for idx, (header, sequence) in enumerate(records, start=1):
                 yield _sse("progress", {"progress": 0.15 + 0.7 * (idx - 1) / total, "message": f"Running sequence {idx}/{total}..."})
                 try:
-                    item_payload = await run_protein_function(
-                        ProteinFunctionBody(
-                            task=body.task,
-                            sequence=f">{header}\n{sequence}\n",
-                            model_name=body.model_name,
-                            datasets=body.datasets,
-                            enable_ai=False,
-                            llm_provider=body.llm_provider,
-                            user_api_key=body.user_api_key,
-                        )
-                    )
+                    item = body.model_copy(update={
+                        "file_path": None,
+                        "sequence": f">{header}\n{sequence}\n",
+                        "enable_ai": False,
+                    })
+                    item_payload = await predict(item)
                     table = item_payload.get("table")
                     if isinstance(table, list):
                         for row in table:
@@ -1179,7 +860,7 @@ async def run_protein_function_stream(body: ProteinFunctionBody):
                 yield _sse("progress", {"progress": 0.9, "message": "Generating AI summary..."})
                 ai = await advanced_ai_summary(
                     AdvancedAiSummaryBody(
-                        tool="protein-function",
+                        tool=tool,
                         task=body.task,
                         llm_provider=body.llm_provider,
                         user_api_key=body.user_api_key,
@@ -1189,111 +870,41 @@ async def run_protein_function_stream(body: ProteinFunctionBody):
                 merged_payload["ai_summary"] = ai.get("summary", "")
 
             elapsed_ms = int((time.perf_counter() - start) * 1000)
-            for chunk in _stream_success(merged_payload, final_message=f"Protein Function completed in {elapsed_ms} ms."):
+            for chunk in _stream_success(merged_payload, final_message=f"{label} completed in {elapsed_ms} ms."):
                 yield chunk
         except HTTPException as exc:
-            message = str(exc.detail) if exc.detail else "Protein Function failed."
+            message = str(exc.detail) if exc.detail else f"{label} failed."
             for chunk in _stream_error(message, status_code=exc.status_code):
                 yield chunk
         except Exception as exc:
-            for chunk in _stream_error(f"Protein Function failed: {exc}", status_code=500):
+            for chunk in _stream_error(f"{label} failed: {exc}", status_code=500):
                 yield chunk
 
     return StreamingResponse(event_stream(), media_type="text/event-stream")
+
+
+@router.post("/protein-function/run/stream")
+@metered_prediction
+async def run_protein_function_stream(body: ProteinFunctionBody):
+    return _sequence_batch_stream(
+        body,
+        tool="protein-function",
+        label="Protein Function",
+        weights="model",
+        predict=run_protein_function,
+    )
 
 
 @router.post("/functional-residue/run/stream")
 @metered_prediction
 async def run_functional_residue_stream(body: FunctionalResidueBody):
-    async def event_stream():
-        start = time.perf_counter()
-        yield _sse("progress", {"progress": 0.06, "message": "Preparing FASTA input..."})
-        try:
-            fasta_file = _ensure_fasta_path(body.file_path, body.sequence)
-            normalized = _load_normalized_fasta_from_path(fasta_file)
-            _enforce_online_fasta_limit(normalized, source="Functional Residue FASTA")
-            records = _parse_normalized_fasta_records(normalized)
-            if not records:
-                raise HTTPException(status_code=400, detail="No valid FASTA sequence found.")
-
-            total = len(records)
-            yield _sse("progress", {"progress": 0.15, "message": f"Loaded {total} protein sequence(s)."})
-            yield _sse(
-                "progress",
-                {
-                    "progress": 0.18,
-                    "message": "Checking residue-model weights (auto-downloads from Hugging Face if missing)...",
-                },
-            )
-
-            merged_rows: list[dict[str, Any]] = []
-            failures: list[str] = []
-            download_path = ""
-            for idx, (header, sequence) in enumerate(records, start=1):
-                yield _sse("progress", {"progress": 0.15 + 0.7 * (idx - 1) / total, "message": f"Running sequence {idx}/{total}..."})
-                try:
-                    item_payload = await run_functional_residue(
-                        FunctionalResidueBody(
-                            task=body.task,
-                            sequence=f">{header}\n{sequence}\n",
-                            model_name=body.model_name,
-                            enable_ai=False,
-                            llm_provider=body.llm_provider,
-                            user_api_key=body.user_api_key,
-                        )
-                    )
-                    table = item_payload.get("table")
-                    if isinstance(table, list):
-                        for row in table:
-                            if isinstance(row, dict):
-                                merged_rows.append(_merge_sequence_row(row, idx, header))
-                    path_candidate = item_payload.get("download_path")
-                    if isinstance(path_candidate, str) and path_candidate:
-                        download_path = path_candidate
-                except HTTPException as exc:
-                    failures.append(f"[{idx}] {header}: {exc.detail}")
-                except Exception as exc:
-                    failures.append(f"[{idx}] {header}: {exc}")
-                yield _sse("progress", {"progress": 0.15 + 0.7 * idx / total, "message": f"Completed sequence {idx}/{total}."})
-
-            success_count = total - len(failures)
-            if success_count <= 0:
-                raise HTTPException(status_code=400, detail=failures[0] if failures else "All sequences failed.")
-
-            merged_payload: Dict[str, Any] = {
-                "status": f"Completed {success_count}/{total} sequences." + (f" {len(failures)} sequence(s) failed." if failures else ""),
-                "table": merged_rows,
-                "download_path": download_path,
-                "download_url": build_web_v2_download_url(download_path) if download_path else "",
-            }
-            if failures:
-                merged_payload["warnings"] = failures
-
-            if body.enable_ai:
-                yield _sse("progress", {"progress": 0.9, "message": "Generating AI summary..."})
-                ai = await advanced_ai_summary(
-                    AdvancedAiSummaryBody(
-                        tool="functional-residue",
-                        task=body.task,
-                        llm_provider=body.llm_provider,
-                        user_api_key=body.user_api_key,
-                        result_payload=merged_payload,
-                    )
-                )
-                merged_payload["ai_summary"] = ai.get("summary", "")
-
-            elapsed_ms = int((time.perf_counter() - start) * 1000)
-            for chunk in _stream_success(merged_payload, final_message=f"Functional Residue completed in {elapsed_ms} ms."):
-                yield chunk
-        except HTTPException as exc:
-            message = str(exc.detail) if exc.detail else "Functional Residue failed."
-            for chunk in _stream_error(message, status_code=exc.status_code):
-                yield chunk
-        except Exception as exc:
-            for chunk in _stream_error(f"Functional Residue failed: {exc}", status_code=500):
-                yield chunk
-
-    return StreamingResponse(event_stream(), media_type="text/event-stream")
+    return _sequence_batch_stream(
+        body,
+        tool="functional-residue",
+        label="Functional Residue",
+        weights="residue-model",
+        predict=run_functional_residue,
+    )
 
 
 @router.post("/sequence-design/run/stream")
