@@ -9,14 +9,25 @@ from backend.web_v2.science_goals import service as science
 router = APIRouter(prefix='/api/rsi-plaza', tags=['RSI cases'])
 
 
-async def sessions(request):
-    from backend.web_v2.chat_api._shared import get_visible_session_ids, _get_session_or_404, _assert_session_access
+async def sessions(request, identity=None):
+    from backend.web_v2.chat_api import _shared
+
     require_same_origin(request)
+    if identity is not None and not identity.startswith("research:"):
+        # Public and operator records have their own publication and mode checks.
+        return set()
+    visible = await _shared.get_visible_session_ids(request)
+    if identity is not None:
+        visible = visible.intersection({identity.split(":", 2)[1]})
+    if _shared._runtime_mode() != "online":
+        # Local ownership is already resolved by list_ids. Loading every full
+        # conversation to render a repository card warms the entire session cache.
+        return visible
     allowed = set()
-    for sid in await get_visible_session_ids(request):
+    for sid in visible:
         try:
-            state = await _get_session_or_404(sid)
-            _assert_session_access(state, request)
+            state = await _shared._get_session_or_404(sid)
+            _shared._assert_session_access(state, request)
             allowed.add(sid)
         except HTTPException:
             continue
@@ -42,18 +53,18 @@ async def listing(request: Request, response: Response, query: str = Query('', m
 @router.get('/cases/{identity}')
 async def detail(identity: str, request: Request, response: Response):
     response.headers['Cache-Control'] = 'private, no-store'
-    return await call(RsiPlaza(science).detail, identity, await sessions(request))
+    return await call(RsiPlaza(science).detail, identity, await sessions(request, identity))
 
 
 @router.get('/cases/{identity}/file')
 async def preview(identity: str, request: Request, response: Response, path: str = Query(..., max_length=1000)):
     response.headers['Cache-Control'] = 'private, no-store'
-    return await call(RsiPlaza(science).preview, identity, await sessions(request), path)
+    return await call(RsiPlaza(science).preview, identity, await sessions(request, identity), path)
 
 
 @router.get('/cases/{identity}/download')
 async def download(identity: str, request: Request):
-    archive = await call(RsiPlaza(science).download, identity, await sessions(request))
+    archive = await call(RsiPlaza(science).download, identity, await sessions(request, identity))
     def body():
         try:
             while chunk := archive.read(1024**2):
