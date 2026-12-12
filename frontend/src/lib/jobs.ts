@@ -1,3 +1,4 @@
+import { readResponseError } from './responseError';
 import { ensureJobSession } from './jobSession';
 import { computeQuotaError, COMPUTE_QUOTA_CHANGED } from './computeQuota';
 import { platform, type Job } from './modelPlatform';
@@ -18,8 +19,8 @@ export function jobClient(customTask?: string) {
     if (!customTask) return platform<T>(path, options);
     await ensureJobSession('custom');
     const response = await fetch('/api/custom-model' + path, { credentials: 'same-origin', ...options });
+    if (!response.ok) throw new Error(await readResponseError(response, computeQuotaError));
     const value = await response.json();
-    if (!response.ok) throw new Error(computeQuotaError(value) || (typeof value.detail === 'string' ? value.detail : value.detail?.message || 'Could not load jobs'));
     if (options?.method === 'POST' && path.endsWith('/retry')) window.dispatchEvent(new Event(COMPUTE_QUOTA_CHANGED));
     return value as T;
   }

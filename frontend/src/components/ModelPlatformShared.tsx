@@ -50,7 +50,7 @@ export function ResultTable({ rows, inputColumns = [] }: { rows: Record<string, 
   return <div className="mp-table-scroll"><table><thead><tr>{columns.map(c => <th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{columns.map(c => <td key={c} title={typeof r[c] === 'object' ? JSON.stringify(r[c]) : String(r[c] ?? '')}>{typeof r[c] === 'object' ? JSON.stringify(r[c]) : typeof r[c] === 'number' ? Number((r[c] as number).toPrecision(6)) : String(r[c] ?? '')}</td>)}</tr>)}</tbody></table></div>;
 }
 
-export function JobProgress({ initial, onChange, inputColumns }: { initial: Job; onChange?: (j: Job) => void; inputColumns?: string[] }) {
+export function JobProgress({ initial, onChange, inputColumns, showControls = true }: { initial: Job; onChange?: (j: Job) => void; inputColumns?: string[]; showControls?: boolean }) {
   const [job, setJob] = useState(initial), [error, setError] = useState('');
   const [downloading, setDownloading] = useState(false);
   const [changing,setChanging]=useState(false);
@@ -70,7 +70,7 @@ export function JobProgress({ initial, onChange, inputColumns }: { initial: Job;
   }, [job.id]);
   return <section className="mp-job" aria-live="polite"><div className="mp-section-heading"><strong>{job.status === 'completed' ? (zh ? '已完成' : 'Completed') : job.status === 'cancelled' || job.status === 'failed' || job.status === 'interrupted' ? (zh ? '未完成' : 'Run stopped') : job.status === 'queued' ? (zh ? '排队中' : 'Queued') : (zh ? '正在运行' : 'Running')}</strong><span>{job.progress}%</span></div>
     <JobNumber number={job.job_number}/>{['queued','running'].includes(job.status) && <QueueState queue={job.queue}/>}<progress max="100" value={job.progress} aria-label={zh ? '运行进度' : 'Run progress'}/>{job.message && job.status !== 'queued' && !['Running','Completed','Cancelled'].includes(job.message) && <p className={job.status === 'failed' ? 'mp-error' : 'mp-muted'}>{job.message}</p>}
-    <div className="mp-job-controls">{['queued','running'].includes(job.status) && <button className="mp-button" disabled={changing||Boolean(job.queue?.cancel_requested)} onClick={()=>void control('cancel')}>{zh?'取消任务':'Cancel task'}</button>}{['failed','interrupted','cancelled'].includes(job.status) && <button className="mp-button" disabled={changing} onClick={()=>void control('retry')}>{zh?'重试':'Retry'}</button>}</div>
+    {showControls && <div className="mp-job-controls">{['queued','running'].includes(job.status) && <button className="mp-button" disabled={changing||Boolean(job.queue?.cancel_requested)} onClick={()=>void control('cancel')}>{zh?'取消任务':'Cancel task'}</button>}{['failed','interrupted','cancelled'].includes(job.status) && <button className="mp-button" disabled={changing} onClick={()=>void control('retry')}>{zh?'重试':'Retry'}</button>}</div>}
     {error && <p role="alert" className="mp-error">{error}</p>}
     {job.result?.model?.metrics && <div className="mp-metrics">{Object.entries(job.result.model.metrics).map(([k,v]) => <div key={k}><span>{k}</span><strong>{v.toFixed(4)}</strong></div>)}</div>}
     {!!job.result?.models?.length && <div className="mp-trained-models">{job.result.models.map(m => <div key={m.id}><strong>{m.name}</strong><span>{zh ? '已保存 · 仅自己' : 'Saved · Private'}</span>{m.metrics && <div className="mp-metrics">{Object.entries(m.metrics).map(([k,v]) => <div key={k}><span>{k}</span><strong>{v.toFixed(4)}</strong></div>)}</div>}<Link className="mp-text-link" to={`/${lang}/models?view=mine`}>{zh ? '在我的模型中查看' : 'View in My models'} →</Link></div>)}</div>}

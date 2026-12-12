@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { jobClient } from '../src/lib/jobs.ts';
+import { submissionHint } from '../src/lib/responseError.ts';
 import assert from 'node:assert/strict';
 import { mergeJobUpdate, jobPollDelay, jobPageOffset } from '../src/lib/jobUpdates.ts';
 
@@ -33,4 +35,21 @@ test('job-history pagination moves to the last valid page when active jobs finis
   assert.equal(jobPageOffset(30, 21, 10), 20);
   assert.equal(jobPageOffset(10, 0, 10), 0);
   assert.equal(jobPageOffset(0, 0, 10), 0);
+});
+
+test('custom job controls distinguish a rejected origin from an upstream error', async () => {
+  const original = globalThis.fetch;
+  const responses = [
+    Response.json({}),
+    Response.json({detail: 'Use this workspace to submit changes'}, {status: 403, headers: {'X-Venus-Error': 'workspace-origin'}}),
+    new Response('<html>proxy</html>', {status: 502}),
+  ];
+  globalThis.fetch = async () => responses.shift();
+  try {
+    const client = jobClient('predict');
+    await assert.rejects(client.control('test', 'cancel'), {message: submissionHint('origin')});
+    await assert.rejects(client.control('test', 'retry'), /HTTP 502/);
+  } finally {
+    globalThis.fetch = original;
+  }
 });

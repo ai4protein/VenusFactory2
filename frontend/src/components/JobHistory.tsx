@@ -18,6 +18,7 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
   const [query, setQuery] = useState(''), [status, setStatus] = useState(''), [kind, setKind] = useState(''), [offset, setOffset] = useState(0);
   const [error, setError] = useState(''), [loading, setLoading] = useState(false), [pending, setPending] = useState<string[]>([]), [revision, setRevision] = useState(0);
 
+  const [actionError, setActionError] = useState<{ id: string; status: string; message: string }>();
   const dialog = useRef<HTMLDialogElement>(null), trigger = useRef<HTMLButtonElement>(null);
   const polling = useRef<AbortController>();
   useEffect(() => {
@@ -62,13 +63,15 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
 
   async function action(job: JobSummary, operation: 'cancel' | 'retry') {
     if (pending.includes(job.id)) return;
-    setPending(ids => [...ids, job.id]); setError('');
+    setPending(ids => [...ids, job.id]);
+    setActionError(current => current?.id === job.id ? undefined : current);
     try {
       const next = await client.control(job.id, operation);
       if (operation === 'retry') { setSelected(next.id); setOffset(0); setStatus(''); setQuery(''); }
       setRevision(v => v + 1);
-    } catch (e) { setError((e as Error).message); }
-    finally { setPending(ids => ids.filter(id => id !== job.id)); }
+    } catch (e) {
+      setActionError({ id: job.id, status: job.status, message: (e as Error).message });
+    } finally { setPending(ids => ids.filter(id => id !== job.id)); }
   }
   function changed(next: JobSummary) {
     setPage(current => mergeJobUpdate(current, next));
@@ -89,6 +92,8 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
         <div className="job-history-status"><span className={'job-state ' + job.status}>{isActiveJob(job) && <span className="job-history-spinner" aria-hidden="true"/>}{tr(statuses[job.status] || [job.status, job.status])}</span>{isActiveJob(job) && <QueueState queue={job.queue || (job.resource ? job as QueueStatus : undefined)}/>}</div>
         <time className="job-history-time" dateTime={new Date(job.created * 1000).toISOString()} title={new Date(job.created * 1000).toLocaleString(zh ? 'zh-CN' : 'en-GB')}>{new Date(job.created * 1000).toLocaleString(zh ? 'zh-CN' : 'en-GB', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</time>
         <div className="job-history-actions"><button type="button" aria-expanded={selected === job.id} onClick={() => setSelected(selected === job.id ? '' : job.id)}>{selected === job.id ? (zh ? '收起' : 'Hide') : (zh ? '查看' : 'View')}</button>{isActiveJob(job) ? <button disabled={pending.includes(job.id) || Boolean(job.queue?.cancel_requested || job.cancel_requested)} onClick={() => void action(job, 'cancel')}>{zh ? '取消' : 'Cancel'}</button> : canRetryJob(job) && <button disabled={pending.includes(job.id)} onClick={() => void action(job, 'retry')}>{zh ? '重试' : 'Retry'}</button>}</div>
+        {actionError?.id === job.id && actionError.status === job.status &&
+          <p role="alert" className="job-history-detail mp-error">{actionError.message}</p>}
         {selected === job.id && <div className="job-history-detail"><button className="job-history-back" onClick={() => setSelected('')}>← {zh ? '返回作业列表' : 'Back to jobs'}</button><JobDetails id={job.id} customTask={customTask} onChange={changed}/></div>}
       </article>)}</div>
       {!page?.items.length && <p className="job-history-empty">{loading ? (zh ? '加载作业…' : 'Loading jobs…') : query || status || kind ? (zh ? '没有匹配的作业' : 'No matching jobs') : (zh ? '还没有提交作业' : 'No jobs yet')}</p>}

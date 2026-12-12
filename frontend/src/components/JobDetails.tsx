@@ -15,7 +15,7 @@ function ModelJobDetails({ id, onChange }: { id: string; onChange: (job: JobSumm
   const [job, setJob] = useState<Job>(), [error, setError] = useState('');
   useEffect(() => { let alive = true; void jobClient().get(id).then(j => { if (alive) setJob(j); }).catch(e => { if (alive) setError(e.message); }); return () => { alive = false; }; }, [id]);
   if (error) return <p role="alert" className="mp-error">{error}</p>;
-  return job ? <JobProgress initial={job} onChange={onChange}/> : <p>{lang === 'zh' ? '加载结果…' : 'Loading results…'}</p>;
+  return job ? <JobProgress initial={job} onChange={onChange} showControls={false}/> : <p>{lang === 'zh' ? '加载结果…' : 'Loading results…'}</p>;
 }
 
 function CustomJobDetails({ id }: { id: string }) {
