@@ -51,8 +51,51 @@ def exposure_lists(plan):
 def classify(materials, histories):
     if any(known is None for known in histories):
         return "unknown"
-    seen = [bool(known & materials) for known in histories]
-    return "seen" if all(seen) else "mixed" if any(seen) else "unseen"
+    before, after = (known & materials for known in histories)
+    if before != after:
+        return "mixed"
+    return "seen" if before else "unseen"
+
+
+def inventory_match(histories):
+    if histories is None:
+        return "declared_only"
+    if any(known is None for known in histories):
+        return "unknown"
+    return "equal" if histories[0] == histories[1] else "different"
+
+
+def phase_exposure(assignments, keys, histories):
+    """Count prior exposure separately in each arm and phase, including missing results."""
+
+    def counts(phase, known):
+        if known is None:
+            return {"seen": 0, "unseen": 0, "unknown": len(keys)}
+        seen = sum(assignments[k]["material_sha256"][phase] in known for k in keys)
+        return {"seen": seen, "unseen": len(keys) - seen, "unknown": 0}
+
+    return {
+        phase: {arm: counts(phase, known) for arm, known in zip(ARMS, histories or (None, None), strict=True)}
+        for phase in PHASES
+    }
+
+
+def comparison_limits(match, exposure, excluded):
+    """Limits on the narrower comparison of new material with equal recorded histories."""
+    limits = []
+    if match == "unknown":
+        limits.append("inventory_unknown")
+    elif match == "different":
+        limits.append("inventory_mismatch")
+    elif match == "declared_only":
+        limits.append("declared_only")
+    if exposure == "mixed":
+        limits.append("asymmetric_exposure")
+    elif exposure == "seen":
+        limits.append("prior_exposure")
+    if excluded:
+        limits.append("incomplete_scores")
+    return limits
 
 
 def validate_plan(plan):
@@ -126,22 +169,31 @@ def paired_effect(rows, keys):
         for key in keys
         if all(key in rows[arm] and rows[arm][key][phase]["status"] in SCORED for arm in ARMS for phase in PHASES)
     ]
-    gains = {}
+    transitions = {}
+    gains, final = {}, {}
     for arm in ARMS:
-        gains[arm] = sum(
-            int(rows[arm][key]["final"]["status"] == "pass") - int(rows[arm][key]["initial"]["status"] == "pass")
-            for key in eligible
-        )
+        counts = Counter((rows[arm][key]["initial"]["status"], rows[arm][key]["final"]["status"]) for key in eligible)
+        transitions[arm] = {f"{x}_to_{y}": counts[x, y] for x in sorted(SCORED) for y in sorted(SCORED)}
+        gains[arm] = counts["fail", "pass"] - counts["pass", "fail"]
+        final[arm] = counts["fail", "pass"] + counts["pass", "pass"]
+    n = len(eligible)
+    diff = gains["after"] - gains["before"]
     return {
-        "pairs": len(eligible),
-        "excluded": len(keys) - len(eligible),
+        "pairs": n,
+        "excluded": len(keys) - n,
+        "transitions": transitions,
         "gain_count": gains,
-        "difference_in_gains_pp": 100 * (gains["after"] - gains["before"]) / len(eligible) if eligible else None,
+        "gain_pp": {arm: 100 * gains[arm] / n if n else None for arm in ARMS},
+        "final_difference_pp": 100 * (final["after"] - final["before"]) / n if n else None,
+        "relative_without_after_gain": (diff > 0 and gains["after"] <= 0) if n else None,
+        "difference_in_gains_pp": 100 * diff / n if n else None,
     }
 
 
 def audit(plan, before, after):
     factor, assignments = validate_plan(plan)
+    histories = exposure_lists(plan)
+    match = inventory_match(histories)
     runs = {arm: observations(plan, assignments, data, arm) for arm, data in zip(ARMS, (before, after), strict=True)}
     groups = {}
     for key, row in assignments.items():
@@ -172,10 +224,14 @@ def audit(plan, before, after):
         complete = all(not stat["missing"] for stat in stats.values())
         diff = stats["after"]["gain_count"] - stats["before"]["gain_count"]
         scored = paired_effect(runs, keys)
+        limits = comparison_limits(match, exposure, scored["excluded"])
         output.append(
             {
                 "mode": mode,
                 "exposure": exposure,
+                "phase_exposure": phase_exposure(assignments, keys, histories),
+                "comparison_limits": limits,
+                "matched_unseen_difference_in_gains_pp": None if limits else scored["difference_in_gains_pp"],
                 "allocated_per_arm": len(keys),
                 "blocks": len({assignments[k]["block"] for k in keys}),
                 "arms": stats,
@@ -187,6 +243,7 @@ def audit(plan, before, after):
     return {
         "schema": "venus.paired-review.summary.v2",
         "exposure_basis": "material_inventory" if plan["schema"] == V2 else "declared_only",
+        "prior_inventory_match": match,
         "scope": plan["scope"],
         "plan_digest": digest(plan),
         "input_digests": [digest(before), digest(after)],

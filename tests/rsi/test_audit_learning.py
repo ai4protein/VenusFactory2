@@ -124,7 +124,7 @@ def test_no_substitution_or_duplicate_results(records):
 
 
 def test_mixed_interventions_and_repeated_material_rejected(records):
-    plan, before, after = records
+    plan, _, _ = records
     plan["arms"]["after"]["archive"] = "new"
     with pytest.raises(ValueError, match="one factor"):
         validate_plan(plan)
@@ -217,3 +217,98 @@ def test_unsupported_unseen_label(records):
     plan["assignments"][0]["exposure"] = "unseen"
     with pytest.raises(ValueError, match="inventory"):
         validate_plan(plan)
+
+
+def one_table_pair(records, prior):
+    plan, before, after = sealed(records)
+    plan["prior_material_sha256"] = prior
+    plan["assignments"] = plan["assignments"][:1]
+    for report in (before, after):
+        report["plan_digest"] = digest(plan)
+        report["results"] = report["results"][:1]
+    return plan, before, after
+
+
+def test_opposite_stages_exposed_cannot_count_as_matched(records):
+    prior = {"before": [digest("initial-0")], "after": [digest("final-0")]}
+    plan, before, after = one_table_pair(records, prior)
+    before["results"][0]["initial"]["status"] = "pass"
+    before["results"][0]["final"]["status"] = "fail"
+    summary = audit(plan, before, after)
+    group = summary["groups"][0]
+    assert summary["fully_scored"] and summary["prior_inventory_match"] == "different"
+    assert group["exposure"] == "mixed"
+    assert group["phase_exposure"]["initial"]["before"]["seen"] == 1
+    assert group["phase_exposure"]["initial"]["after"]["unseen"] == 1
+    assert group["phase_exposure"]["final"]["before"]["unseen"] == 1
+    assert group["phase_exposure"]["final"]["after"]["seen"] == 1
+    assert group["difference_in_gains_pp"] == 200
+    assert group["matched_unseen_difference_in_gains_pp"] is None
+    assert group["comparison_limits"] == ["inventory_mismatch", "asymmetric_exposure"]
+
+
+@pytest.mark.parametrize(
+    "prior, match, exposure, limits",
+    [
+        ({"before": [digest("other")], "after": []}, "different", "unseen", ["inventory_mismatch"]),
+        ({"before": None, "after": []}, "unknown", "unknown", ["inventory_unknown"]),
+        ({"before": [digest("final-0")], "after": [digest("final-0")]}, "equal", "seen", ["prior_exposure"]),
+        ({"before": [digest("a"), digest("b")], "after": [digest("b"), digest("a")]}, "equal", "unseen", []),
+    ],
+)
+def test_matched_unseen_requires_equal_known_inventory(records, prior, match, exposure, limits):
+    plan, before, after = one_table_pair(records, prior)
+    before["results"][0]["final"]["status"] = "fail"
+    summary = audit(plan, before, after)
+    group = summary["groups"][0]
+    assert summary["prior_inventory_match"] == match
+    assert group["exposure"] == exposure
+    assert group["comparison_limits"] == limits
+    assert group["matched_unseen_difference_in_gains_pp"] == (None if limits else 100)
+    assert group["scored_subset"]["relative_without_after_gain"] is False
+    assert group["scored_subset"]["final_difference_pp"] == 100
+    if match == "unknown":
+        assert group["phase_exposure"]["initial"]["before"]["unknown"] == 1
+        assert group["phase_exposure"]["initial"]["after"]["unseen"] == 1
+
+
+def test_losing_a_pass_in_reference_is_not_a_gain_in_successor(records):
+    plan, before, after = one_table_pair(records, {"before": [], "after": []})
+    before["results"][0]["initial"]["status"] = "pass"
+    for report in (before, after):
+        report["results"][0]["final"]["status"] = "fail"
+    group = audit(plan, before, after)["groups"][0]
+    scored = group["scored_subset"]
+    assert group["matched_unseen_difference_in_gains_pp"] == 100
+    assert scored["relative_without_after_gain"] is True
+    assert scored["final_difference_pp"] == 0
+    assert scored["gain_pp"] == {"before": -100, "after": 0}
+    assert scored["transitions"]["before"]["pass_to_fail"] == 1
+    assert scored["transitions"]["after"]["fail_to_fail"] == 1
+    assert scored["transitions"]["after"]["fail_to_pass"] == 0
+
+
+@pytest.mark.parametrize("missing", [True, False])
+def test_unavailable_assessment_has_no_relative_gain_label(records, missing):
+    plan, before, after = one_table_pair(records, {"before": [], "after": []})
+    if missing:
+        after["results"].clear()
+    else:
+        after["results"][0]["initial"]["status"] = "error"
+    group = audit(plan, before, after)["groups"][0]
+    assert group["comparison_limits"] == ["incomplete_scores"]
+    assert group["matched_unseen_difference_in_gains_pp"] is None
+    assert group["scored_subset"]["relative_without_after_gain"] is None
+    assert group["scored_subset"]["final_difference_pp"] is None
+    assert group["scored_subset"]["gain_pp"] == {"before": None, "after": None}
+    assert group["phase_exposure"]["initial"]["after"]["unseen"] == 1
+
+
+def test_declared_unseen_without_inventories_is_descriptive_only(records):
+    summary = audit(*records)
+    group = next(g for g in summary["groups"] if g["exposure"] == "unseen")
+    assert summary["prior_inventory_match"] == "declared_only"
+    assert group["comparison_limits"] == ["declared_only"]
+    assert group["matched_unseen_difference_in_gains_pp"] is None
+    assert group["phase_exposure"]["initial"]["before"]["unknown"] == group["allocated_per_arm"]
+    assert group["difference_in_gains_pp"] == 0

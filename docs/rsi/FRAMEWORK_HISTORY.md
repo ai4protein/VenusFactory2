@@ -104,8 +104,8 @@ frozen plan and use the resulting digest in both reports.
 - Supply `prior_material_sha256` with `before` and `after` arrays of earlier
   material digests. Use an empty array only for a known empty history and
   `null` for an unavailable inventory. A missing inventory yields `unknown`.
-  An overlap in just one arm yields `mixed`. Overlap in both arms yields
-  `seen`. No overlap in either inventory yields `unseen` within these records.
+  If the arms have seen different phases, the result is `mixed`. Matching
+  nonempty exposure yields `seen`. No overlap yields `unseen` within these records.
 - Omit the exposure label or provide the matching value. The audit rejects
   contradictory labels, reused material and changes between plan and reports.
   A digest checks exact content. It cannot rule out paraphrases, shared templates
@@ -130,3 +130,92 @@ update rules addresses whether the learning procedure changed.
   that include interruptions. Check `fully_scored` before using a study contrast.
 
 Report comparable resources and uncertainty at the independent allocation level in any study. This tool gives counts and arithmetic contrasts only. It does not estimate confidence intervals, establish independence or infer causal effects. Keep synthetic, retrospective and prospective reports separate.
+
+### Reading the paired contrasts
+
+The v2 audit compares exposure separately at each phase. A plan that exposes
+the initial test only to one version and the final test only to the other is
+mixed even though each version has seen one test. The phase counts include
+unreported assignments. The raw differences remain available when inventories
+differ. Use comparison_limits to identify the unmatched conditions.
+
+The scored subset gives pass and fail transitions, within-version changes and
+the final pass-rate gap. A positive difference in gains can arise solely from
+a decline in the earlier version. In that case relative_without_after_gain is
+true. The narrower matched_unseen_difference_in_gains_pp also requires identical
+recorded inventories, unseen assessment material and full scoring.
+
+## Follow three or more versions
+
+The series audit compares closed reports in order. It accepts a single record
+for each version. The same middle record contributes to both adjacent contrasts.
+The direct first-to-last contrast shares observations with those comparisons.
+
+Run the following commands from the repository root in a POSIX shell. The date
+example uses three handwritten rules, no agent, no network and no model requests.
+It exercises scoring, a control without feedback and two conflicting feedback
+patterns. The reports preserve all responses including incorrect answers.
+
+~~~sh
+export PYTHONPATH=.
+out=research_runs/date-example
+python tests/rsi/learning_series_example.py "$out"
+python -m scripts.rsi.evaluation.audit_series "$out/plan.json"
+python -m scripts.rsi.evaluation.audit_series "$out/plan.json" \
+    "$out/fixed.json" "$out/latest.json" "$out/majority.json"
+~~~
+
+Use a new output directory for each example. Plan-only mode prints its digest.
+Preserve a dated plan independently before any prospective study. Reconstructing
+a plan from a retrospective result cannot establish when the plan was fixed.
+
+### Records
+
+Use the generated JSON as an example of venus.learning-series.v1. The common
+conditions and phase fields follow the paired v2 format.
+
+* The ordered versions have unique id values. Each parent names the previous
+  id and the first parent is null. Include a configuration and a prior material
+  inventory for every version. Use distinct immutable version identifiers in
+  real records. Only one of archive, policy or updater may vary across the
+  series. The audit can check the declared order but cannot verify ancestry
+  independently.
+* Each assignment supplies the hashes of both assessments and two ordered
+  lists. feedback_sha256 binds the canonical input of each example.
+  feedback_message_sha256 binds the full message including its correction.
+  Use the same input representation for feedback and assessment. Two empty
+  lists identify the control without feedback. No assessment input may occur
+  anywhere in the feedback schedule. A short, matching prefix is retained as
+  incomplete feedback. Changed content or order invalidates the record.
+* Each report carries version, plan_digest, common, configuration,
+  shared_requests and results. Each result includes the received feedback
+  lists and the requests spent on that assignment, including retries. Count
+  shared revision calls once per version in shared_requests. The common
+  request_limit is per assignment. total_request_limit includes the shared
+  cost and all assignments. Missing assignments leave the total uncertain
+  across every group. These fields measure requests only.
+* The audit computes exact-content exposure across every version inventory.
+  Distinct byte sequences can still come from a shared template. The date
+  example deliberately uses the same template. Unseen refers only to the
+  supplied material identifiers.
+
+### Outcomes and exclusions
+
+For each mode, feedback condition and exposure group, a single common subset
+requires pass or fail in both phases and complete feedback for every version.
+A missing observation in the middle version also removes that assignment
+from the conditional first-to-last contrast. Exclusion reasons can overlap.
+The row counts, delivery changes and all reported costs remain visible.
+
+The jointly_scored contrast gives each common assignment equal weight.
+The all_assigned_equal_block_difference_pp contrast averages within blocks
+and then weights blocks equally. It requires the entire group. Each weighting
+has its own gain and relative-decline indicator. The matched_updater_difference_pp
+field additionally requires the updater to be the only varying factor,
+comparable inventories, new material, a feedback panel and complete version
+costs. Read its sign with equal_block_gain_pp and the final pass counts.
+
+The CLI exits 1 for missing, unscored or incomplete-feedback records and 2 for
+invalid input. A zero exit status concerns completeness. Inspect comparison
+limits, control panels and per-block outcomes before interpretation.
+The tool neither establishes independence nor certifies self-improvement.

@@ -40,3 +40,9 @@ A failed replay leaves the corresponding efficacy comparison unresolved.
 new catalogue versions and a separate audit for externally scored paired studies.
 Run `python -m scripts.rsi.evaluation.framework_history run research_runs/check-001`
 from the repository root. Use a new output directory for each run.
+
+For an ordered series of three or more versions, run
+`python -m scripts.rsi.evaluation.audit_series PLAN REPORT_0 REPORT_1 REPORT_2`.
+The [offline date example](FRAMEWORK_HISTORY.md#follow-three-or-more-versions)
+demonstrates how to keep the middle report fixed across comparisons and
+account for shared costs.
