@@ -1,5 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
+ARG BASE_IMAGE=nvidia/cuda:12.8.0-runtime-ubuntu24.04
+
 # =============================================================================
 # Stage 1 — build the React frontend (Node 24 to match frontend/package.json)
 # =============================================================================
@@ -30,7 +32,6 @@ RUN npm run build
 #     --build-arg PYG_INDEX_URL=https://data.pyg.org/whl/torch-2.8.0+cpu.html \
 #     -f docker/Dockerfile -t venusfactory/ce:cpu .
 # =============================================================================
-ARG BASE_IMAGE=nvidia/cuda:12.8.0-runtime-ubuntu24.04
 FROM ${BASE_IMAGE} AS runtime
 
 # Re-declare ARGs needed inside this stage
@@ -98,6 +99,7 @@ COPY mcp_tools/   ./mcp_tools/
 COPY configs/     ./configs/
 COPY scripts/     ./scripts/
 COPY data/        ./data/
+COPY img/agent_role/ ./img/agent_role/
 COPY docs/manual/ ./docs/manual/
 COPY docs/wiki/   ./docs/wiki/
 COPY ckpt/README.md ckpt/manifest.json ./ckpt/

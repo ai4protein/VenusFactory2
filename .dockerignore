@@ -6,9 +6,9 @@
 # Python
 __pycache__/
 **/__pycache__/
-*.pyc
-*.pyo
-*.pyd
+**/*.pyc
+**/*.pyo
+**/*.pyd
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
@@ -39,7 +39,19 @@ ckpt/*
 !ckpt/README.md
 !ckpt/manifest.json
 temp_outputs/
-img/
+temp_downloads/
+mcp_tools/models/factory/training/data/weight/
+
+# Published avatars and training presets. Keep local examples and datasets out.
+img/*
+!img/agent_role/
+img/agent_role/*
+!img/agent_role/*.png
+data/*.*
+data/*/*
+!data/README.md
+!data/*/*_HF.json
+!data/YourOwnDataset/.keep
 docker/
 docs/*
 !docs/manual/
@@ -50,10 +62,26 @@ script_dev/
 tests/
 Scripts_notebook.ipynb
 
-# Local secrets — provide via compose env_file instead
-.env
-.env.*
+# Source and frontend directories are copied recursively. Also exclude nested state.
+**/.env
+**/.env.*
+**/*.env
 !.env.example
+!configs/job_queue.example.env
+**/.npmrc
+**/.webui_secret_key
+**/*.signing-key
+**/*.key
+**/*.pem
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+data/chat_sessions*
+memory_db/
+tmp_db/
 
 # Retired sources and machine-specific runtime state
 archive/
@@ -61,12 +89,14 @@ runtime/
 .venvs/
 research_runs/
 configs/model_runtimes.json
-model-config.yaml
+configs/**/*.local.json
+configs/**/*.lock
+**/model-config.yaml
 # Historical FRPC binaries
 frpc_*
 
 # Logs
-*.log
+**/*.log
 logs/
 
 # Local conversation/session logs (this env)
@@ -85,8 +115,6 @@ configs/rsi/paper_step_definitions/
 configs/rsi/*_local.json
 .kimi-code/
 .claude/
-*.key
-*.pem
 
 configs/rsi/engineering_smoke.json
 configs/rsi/engineering_pilot_30.json

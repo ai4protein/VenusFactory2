@@ -74,6 +74,44 @@ def dataset_config_errors(root):
     return errors
 
 
+def docker_packaging_errors(root):
+    """Check build boundaries without reading private files or requiring Docker."""
+    try:
+        lines = (root / ".dockerignore").read_text(encoding="utf-8").splitlines()
+        dockerfile = (root / "docker/Dockerfile").read_text(encoding="utf-8")
+    except OSError as exc:
+        return [f"Missing Docker packaging input: {exc.filename}"]
+
+    errors = []
+    rules = [line.strip() for line in lines if line.strip() and not line.startswith("#")]
+    protected = {
+        "**/.env", "**/.env.*", "**/*.env", "**/*.pem", "**/*.key", "**/.npmrc",
+        "**/.webui_secret_key", "**/*.signing-key", "**/*.db", "**/*.db-*",
+        "**/*.sqlite", "**/*.sqlite-*", "**/*.sqlite3", "**/*.sqlite3-*",
+        "data/chat_sessions*", "data/*.*", "data/*/*", "configs/model_runtimes.json",
+        "configs/**/*.local.json", "configs/**/*.lock", "**/model-config.yaml", "runtime/",
+        "research_runs/", "img/*", "img/agent_role/*",
+        "ckpt/*", "mcp_tools/models/factory/training/data/weight/",
+    }
+    for pattern in sorted(protected.difference(rules)):
+        errors.append(f".dockerignore: missing local state exclusion {pattern}")
+    # Docker applies exceptions in order. Keep the few published inputs explicit.
+    public = {
+        "!.env.example", "!configs/job_queue.example.env", "!ckpt/README.md", "!ckpt/manifest.json",
+        "!docs/manual/", "!docs/wiki/", "!docs/README.md", "!data/README.md", "!data/*/*_HF.json",
+        "!data/YourOwnDataset/.keep", "!img/agent_role/", "!img/agent_role/*.png",
+    }
+    exceptions = {rule for rule in rules if rule.startswith("!")}
+    for pattern in sorted(public ^ exceptions):
+        errors.append(f".dockerignore: review public input exception {pattern}")
+    before_stage = re.split(r"(?im)^\s*FROM\s+", dockerfile, maxsplit=1)[0]
+    if not re.search(r"(?im)^\s*ARG\s+BASE_IMAGE=\S+", before_stage):
+        errors.append("docker/Dockerfile: define BASE_IMAGE before the first FROM")
+    if not re.search(r"(?im)^\s*COPY\s+img/agent_role/\s+\./img/agent_role/\s*$", dockerfile):
+        errors.append("docker/Dockerfile: include only the published role icons from img/")
+    return errors
+
+
 def misplaced_tests(root):
     """Keep first-party Python tests in component directories under tests/."""
     misplaced = [path for path in (root / 'tests').glob('*.py')
@@ -90,7 +128,7 @@ def misplaced_tests(root):
 
 
 def check(root=ROOT):
-    errors = dataset_config_errors(root) + misplaced_tests(root)
+    errors = dataset_config_errors(root) + misplaced_tests(root) + docker_packaging_errors(root)
     for name in ('config', 'script', 'Scripts', 'epitope_miner', 'insulin_variants', 'src/tools', 'src/tool_runtime', 'src/web_v2', 'src/web', 'src/webui.py', 'src/frpc_hub.py', 'Scripts_notebook.ipynb', 'install_config.json', 'mcp_tools/runtimes', 'mcp_tools/tool_runtime', 'mcp_tools/tools/train', 'mcp_tools/tools/mutation', 'mcp_tools/tools/denovo', 'mcp_tools/tools/external', 'mcp_tools/tools/evolved', 'third_party', 'requirements-sandbox-cube.txt', 'requirements-sandbox-e2b.txt'):
         path = root / name
         if path.exists() or path.is_symlink():

@@ -135,7 +135,7 @@ celerybeat.pid
 .env
 .venv
 # Local LLM endpoint config may contain api_key. Commit only the example.
-/model-config.yaml
+model-config.yaml
 env/
 venv/
 ENV/
@@ -187,19 +187,13 @@ script_dev/
 .gradio/
 /configs/model_runtimes.json
 # Operator-local scheduler paths and credential references.
-/configs/*-goals.local.json
+/configs/**/*.local.json
 /configs/**/*.lock
 result/
 
-
-# ignore all files in mcp_tools/models/factory/training/data/weight except .keep
-mcp_tools/models/factory/training/data/weight/
-!mcp_tools/models/factory/training/data/weight/.keep
-
 tmp_db/
 log/
-# Gradio share frpc binaries at repo root (download via scripts/download_frpc.py)
-# Leading slash limits the match to the repository root (do not ignore src/frpc_hub.py).
+# Historical local FRP binaries
 /frpc_*
 .webui_secret_key
 memory_db/
@@ -230,13 +224,16 @@ tests/_phase_live_artifacts/
 /.venvs/
 /config/
 /data/chat_sessions.lock
-/data/chat_sessions.signing-key
 *.sqlite3
 *.sqlite3-*
 .env.*
 !.env.example
 *.key
 *.pem
+*.signing-key
+*.env
+!/configs/job_queue.example.env
+.npmrc
 /mcp_tools/models/factory/training/data/weight/*
 !/mcp_tools/models/factory/training/data/weight/.keep
 /docs/paper/
