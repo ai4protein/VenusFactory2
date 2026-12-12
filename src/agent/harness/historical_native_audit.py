@@ -6,9 +6,9 @@ Unknown revisions fail closed; this is not a loader for code from run folders.
 
 from __future__ import annotations
 
-import importlib
 from pathlib import Path
 
+from .archive_verifier import verified_auditor
 from .contracts import file_hash
 from agent.rsi.layout import source_relative
 
@@ -58,17 +58,4 @@ def historical_auditor(lock):
             raise ValueError("Unrecognized historical supporting source")
         if file_hash(Path(__file__).resolve().parents[3] / source_relative(Path(name).name)) != expected:
             raise ValueError("Historical import support changed")
-    root = Path(__file__).parent / "_legacy_native_v2"
-    if root.is_symlink() or not root.is_dir():
-        raise ValueError("Missing historical verifier capsule")
-    actual = {str(path.relative_to(root)) for path in root.rglob("*.py")}
-    if actual != set(PINNED_SOURCES):
-        raise ValueError("Historical verifier capsule layout changed")
-    for name, expected in PINNED_SOURCES.items():
-        path = root / name
-        if any(parent.is_symlink() for parent in (path, *path.parents) if parent != root.parent):
-            raise ValueError("Symlinked historical verifier source")
-        if file_hash(path) != expected:
-            raise ValueError("Historical verifier source changed")
-    module = importlib.import_module("agent.harness._legacy_native_v2.harness.native_expert_audit")
-    return module.audit_native_expert
+    return verified_auditor("_legacy_native_v2", PINNED_SOURCES, file_hash)

@@ -20,9 +20,9 @@ def configuration():
 
 
 def owner():
-    from backend.web_v2.job_queue import JobQueue, _held_slot
+    from backend.scheduler import JobQueue, current_slot_id
     value = os.getenv('VENUS_QUEUE_OWNER')
-    identity = _held_slot.get() or os.getenv('VENUS_QUEUE_JOB_ID')
+    identity = current_slot_id() or os.getenv('VENUS_QUEUE_JOB_ID')
     if not value and identity:
         value = JobQueue().get(identity)['owner']
     if not value:
@@ -35,7 +35,7 @@ def owner():
 
 class Tickets:
     def __init__(self):
-        from backend.web_v2.job_queue import JobQueue
+        from backend.scheduler import JobQueue
         self.queue = JobQueue()
 
     def get_or_create(self, identity='', sequence=''):

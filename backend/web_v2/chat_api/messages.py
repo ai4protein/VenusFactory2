@@ -55,7 +55,7 @@ async def selected_agent_response(state, request, payload=None, *, retry=False):
 @router.get("/sessions/{session_id}/runs/{run_id}/events")
 async def run_events(session_id: str, run_id: str, request: Request, after: str = ""):
     from backend.web_v2.chat_runs import response
-    from backend.web_v2.job_queue import JobQueue
+    from backend.scheduler import JobQueue
     state = await _get_session_or_404(session_id)
     _assert_session_access(state, request)
     owner = _session_owner_key_for_request(request)

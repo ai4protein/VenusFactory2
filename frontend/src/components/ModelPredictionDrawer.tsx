@@ -1,3 +1,4 @@
+import { inputLabel, outputLabel } from '../lib/plazaGroups';
 import { publicationEmail } from '../lib/publicationEmail';
 import { ComputeAllowance } from './ComputeAllowance';
 import { unavailableLabel } from '../lib/capabilityAvailability';
@@ -11,7 +12,7 @@ import { Dataset, Job, ModelCard, platform, post, sourceNames, modelTypeNames, u
 import { parseProteinInput, sequenceColumn } from '../lib/biologicalInputs';
 import { DataUpload, JobProgress, ModelGlyph, ResultTable } from './ModelPlatformShared';
 
-export function ModelPredictionDrawer({ model, onClose, onUpdate }: { model: ModelCard; onClose: () => void; onUpdate: () => void }) {
+export function ModelPredictionDrawer({ model, variants = [], onVariant, onClose }: { model: ModelCard; variants?: ModelCard[]; onVariant?: (id: string) => void; onClose: () => void; onUpdate: () => void }) {
   const { lang } = useLang(); const zh = lang === 'zh';
   const [detail, setDetail] = useState(model), [datasets, setDatasets] = useState<Dataset[]>([]);
   const [dataset, setDataset] = useState(''), [sequence, setSequence] = useState(''), [mapping, setMapping] = useState('{}');
@@ -24,12 +25,22 @@ export function ModelPredictionDrawer({ model, onClose, onUpdate }: { model: Mod
   const [parameters, setParameters] = useState<Record<string,unknown>>({});
   useEffect(() => {
     let alive = true;
+    setReady(false);
+    setDetail(model);
+    setJob(undefined);
+    setParameters({});
+    setExtraInputs({});
+    setError('');
     void platform<ModelCard>('/models/' + encodeURIComponent(model.id)).then(m => { if (alive) { setDetail(m); setReady(true); } }).catch(e => { if (alive) setError(e.message); });
+    return () => { alive = false; };
+  }, [model.id]);
+  useEffect(() => {
+    let alive = true;
     void platform<Dataset[]>('/datasets').then(d => { if (alive) setDatasets(d); }).catch(e => { if (alive) setError(e.message); });
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', key);
     return () => { alive = false; document.removeEventListener('keydown', key); };
-  }, [model.id]);
+  }, []);
   const molecular = detail.adapter === 'external:admet_ai';
   const parseInput = (value:string) => molecular ? value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean).map((smiles,i)=>({id:String(i+1),smiles})) : parseProteinInput(value, detail.sequence_column || 'sequence', zh);
   const canPaste = ready && detail.input_kind === 'table' && (
@@ -45,7 +56,7 @@ export function ModelPredictionDrawer({ model, onClose, onUpdate }: { model: Mod
   if (paste && text.trim()) { try { parsed = parseInput(text); } catch (e) { inputError = (e as Error).message; } }
   function choose(d: Dataset) { if(molecular && d.kind==='table')setParameters(v=>({...v,smiles_column:d.columns.find(c=>c.toLowerCase()==='smiles') || d.columns[0]})); setDataset(d.id); setSequence(sequenceColumn(d)); setError(''); }
   async function run() {
-    if (!ready || !valid || busy || active || uploading) return;
+    if (!ready || detail.id !== model.id || detail.available === false || !valid || busy || active || uploading) return;
     setBusy(true); setError('');
     try {
       const columns = JSON.parse(mapping);
@@ -67,13 +78,23 @@ export function ModelPredictionDrawer({ model, onClose, onUpdate }: { model: Mod
       <header><span className="mp-eyebrow">{sourceNames[model.source]?.[zh ? 1 : 0]}</span><button autoFocus className="mp-close" aria-label={zh ? '关闭' : 'Close'} onClick={onClose}>×</button></header>
       <div className="mp-detail-heading"><ModelGlyph kind={model.category} size={24}/><h2 id="model-detail-title">{model.name}</h2></div>
       <p className="mp-muted">{model.description}</p>
+      <div className="px-io"><span>{inputLabel(detail, zh)}</span> → <strong>{outputLabel(detail, zh)}</strong></div>
+      {variants.length > 1 && <label className="mp-field px-backbone">{zh ? '骨干模型' : 'Backbone'}
+        <select value={model.id} disabled={busy || active || uploading} onChange={e => onVariant?.(e.target.value)}>
+          {variants.map(v => <option key={v.id} value={v.id} disabled={v.available === false}>
+            {v.backbone?.name || v.name}{v.available === false ? ' · ' + unavailableLabel(v, zh) : ''}
+          </option>)}
+        </select>
+      </label>}
       <ComputeAllowance only="prediction"/>
-      {detail.model_type && <dl className="mp-model-lineage">
+      {detail.model_type && <details className="mp-details px-lineage">
+        <summary>{zh ? '模型信息' : 'Model information'}</summary>
+        <dl className="mp-model-lineage">
         <div><dt>{zh ? '模型类型' : 'Model type'}</dt><dd>{modelTypeNames[detail.model_type]?.[zh ? 1 : 0]}</dd></div>
         {detail.backbone?.name && <div><dt>{zh ? '基础模型' : 'Backbone'}</dt><dd>{detail.backbone.name}</dd></div>}
         {detail.training_dataset && <div><dt>{zh ? '训练数据' : 'Training data'}</dt><dd>{detail.training_dataset}</dd></div>}
         {detail.training_method && <div><dt>{zh ? '训练方法' : 'Training method'}</dt><dd>{detail.training_method}</dd></div>}
-      </dl>}
+      </dl></details>}
       {detail.target && <p><strong>{zh ? '预测性质' : 'Predicts'}:</strong> {detail.target}</p>}
       {detail.available === false ? <button className="mp-button" disabled>{unavailableLabel(detail,zh)}</button> : !detail.predictable ? <Link className="mp-button primary" to={`/${lang}${modelWorkspaceRoute(model)}`}>{zh ? '打开模型工作台' : 'Open model workspace'} ↗</Link> : <>
         <h3>{detail.extra_inputs?.length ? (zh?'蛋白受体':'Protein receptor') : (zh ? '输入数据' : 'Input data')}</h3>
@@ -90,10 +111,10 @@ export function ModelPredictionDrawer({ model, onClose, onUpdate }: { model: Mod
           <ModelExtraInputs model={detail} datasets={datasets} config={extraInputs} onBusyChange={setUploading} onChange={(key, value) => setExtraInputs(current => ({...current, [key]: value}))} onUpload={d=>setDatasets(ds=>[d,...ds])} disabled={busy || active || uploading || !ready} zh={zh}/>
           <ModelParameters key={model.id} schema={molecular && detail.parameter_schema ? {...detail.parameter_schema,properties:Object.fromEntries(Object.entries(detail.parameter_schema.properties || {}).filter(([k])=>k!=='smiles_column'))} : detail.parameter_schema} values={parameters} onChange={setParameters} disabled={busy || active || uploading || !ready} zh={zh}/>
         </fieldset>
-        <div className="mp-actions"><button className="mp-button primary" disabled={!ready || !valid || busy || active || uploading} onClick={() => void run()}>{job?.status === 'queued' ? (zh ? '排队中…' : 'Queued…') : active ? (zh ? '正在运行…' : 'Running…') : (zh ? '开始预测' : 'Run prediction')}</button></div>
+        <div className="mp-actions"><button className="mp-button primary" disabled={!ready || detail.id !== model.id || !valid || busy || active || uploading} onClick={() => void run()}>{job?.status === 'queued' ? (zh ? '排队中…' : 'Queued…') : active ? (zh ? '正在运行…' : 'Running…') : (zh ? '开始预测' : 'Run prediction')}</button></div>
       </>}
       {error && <p className="mp-error" role="alert">{error}</p>}
-      {job && <JobProgress initial={job} onChange={setJob} inputColumns={inputColumns}/>}
+      {job && <JobProgress key={job.id} initial={job} onChange={setJob} inputColumns={inputColumns}/>}
       {(detail.contract || detail.metrics) && <details className="mp-details"><summary>{zh ? '模型信息与验证结果' : 'Model details & validation'}</summary>{detail.metrics && <div className="mp-metrics">{Object.entries(detail.metrics).map(([k,v]) => <div key={k}><span>{k}</span><strong>{v.toFixed(4)}</strong></div>)}</div>}{detail.contract && <pre className="mp-contract">{JSON.stringify(detail.contract, null, 2)}</pre>}</details>}
       {detail.author_email && <p className="mp-muted">{zh ? '作者邮箱' : 'Author email'}: <a href={'mailto:' + encodeURIComponent(detail.author_email)}>{detail.author_email}</a></p>}
       {detail.owned && <div className="mp-visibility"><span>{detail.visibility === 'public' ? (zh ? '已上架' : 'Published') : (zh ? '私有模型' : 'Private model')}</span><a href={publicationEmail(detail.name, detail.id)}>{zh ? '邮件申请上架' : 'Request publication by email'}</a></div>}

@@ -70,7 +70,7 @@ class Grant(BaseModel):
 async def quota(request: Request):
     result = await call(status,request)
     if result['enforced']:
-        from backend.web_v2.compute_access import ComputeStore
+        from backend.compute.admission import ComputeStore
         result['compute'] = await call(ComputeStore().status,actor=identities(request)[:2])
     return result
 
@@ -80,7 +80,7 @@ async def validate(payload: Credentials, request: Request):
     store=AccessStore();ip,visitor,*_=identities(request)
     await call(store.throttle,['key:'+ip],30,300)
     from backend.web_v2.quota_feedback import bind
-    from backend.web_v2.compute_access import ComputeStore
+    from backend.compute.admission import ComputeStore
     await call(bind,store,visitor,payload.email,payload.key)
     result = await call(store.status,ip,visitor,payload.email,payload.key)
     result['compute'] = await call(ComputeStore().status,actor=(ip,visitor))
@@ -275,7 +275,7 @@ async def disconnect_grant(request: Request):
 @router.get('/admin/allowances')
 async def allowance_overview(user=Depends(admin)):
     from backend.web_v2.quota_feedback import overview
-    from backend.web_v2.compute_access import ComputeStore
+    from backend.compute.admission import ComputeStore
     store=ComputeStore()
     return {'overview':await call(overview,store)}
 

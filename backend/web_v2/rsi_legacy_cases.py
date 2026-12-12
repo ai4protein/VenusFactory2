@@ -1,14 +1,28 @@
 """Local operator library records exported as reproducibility artifacts, never tools."""
-from functools import lru_cache
+from threading import Lock
 import json
 import time
 
 
-@lru_cache(maxsize=4)
-def _metadata(root, epoch):
-    from agent.rsi.engine.scientist_model_library import ScientistModelLibrary
-    from mcp_tools.models.evolved.catalog import recorded_metadata
-    return recorded_metadata(ScientistModelLibrary(root))['models']
+_snapshot_lock = Lock()
+_snapshot = None
+
+
+def _metadata(root):
+    """Coalesce repeated probes before even walking the registry on shared storage."""
+    global _snapshot
+    with _snapshot_lock:
+        if _snapshot is not None:
+            cached_root, expires, rows = _snapshot
+            if root == cached_root and time.monotonic() < expires:
+                return rows
+        from agent.rsi.engine.scientist_model_library import ScientistModelLibrary
+        from mcp_tools.models.evolved.catalog import recorded_metadata
+
+        rows = recorded_metadata(ScientistModelLibrary(root))["models"]
+        # A slow cold read must not expire during its own load. Never cache failures.
+        _snapshot = root, time.monotonic() + 60, rows
+        return rows
 
 
 def library():
@@ -33,7 +47,7 @@ def cards(query=''):
     if not is_local_mode():
         return []
     store = library()
-    rows = _metadata(str(store.root), int(time.monotonic() // 60))
+    rows = _metadata(str(store.root))
     words = query.casefold().split()
     return [card(r['entry_id'], r['key'], r['origin']) for r in rows
             if all(w in json.dumps(r['key'], ensure_ascii=False).casefold() for w in words)]

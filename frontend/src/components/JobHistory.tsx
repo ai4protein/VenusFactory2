@@ -96,15 +96,19 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
           <p role="alert" className="job-history-detail mp-error">{actionError.message}</p>}
         {selected === job.id && <div className="job-history-detail"><button className="job-history-back" onClick={() => setSelected('')}>← {zh ? '返回作业列表' : 'Back to jobs'}</button><JobDetails id={job.id} customTask={customTask} onChange={changed}/></div>}
       </article>)}</div>
-      {!page?.items.length && <p className="job-history-empty">{loading ? (zh ? '加载作业…' : 'Loading jobs…') : query || status || kind ? (zh ? '没有匹配的作业' : 'No matching jobs') : (zh ? '还没有提交作业' : 'No jobs yet')}</p>}
+      {!page?.items.length && <p className="job-history-empty" role="status">{loading ? (zh ? '加载作业…' : 'Loading jobs…') : query || status || kind ? (zh ? '没有匹配的作业' : 'No matching jobs') : (zh ? '还没有提交作业' : 'No jobs yet')}</p>}
       {!!page?.total && <div className="job-history-pagination"><span>{offset + 1}–{Math.min(offset + page.limit, page.total)} / {page.total}</span><button disabled={!offset || loading} onClick={() => setOffset(v => Math.max(0, v - page.limit))}>{zh ? '上一页' : 'Previous'}</button><button disabled={offset + page.limit >= page.total || loading} onClick={() => setOffset(v => v + page.limit)}>{zh ? '下一页' : 'Next'}</button></div>}
     </>}
   </>;
   const active = !!page?.active && <span className="job-history-count">{page.active} {zh ? '项进行中' : 'in progress'}</span>;
   if (presentation === 'dialog') return <>
-    <button ref={trigger} className="mp-button job-history-trigger" aria-haspopup="dialog" onClick={() => setOpen(true)}>{zh ? '我的作业' : 'My jobs'}{active}</button>
+    <button ref={trigger} className="mp-button job-history-trigger" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 10a9 9 0 1 1 2 8M3 5v5h5M12 7v5l3 2"/>
+      </svg>{zh ? '我的作业' : 'My jobs'}{active}</button>
     {createPortal(<dialog ref={dialog} className="job-history job-history-panel" aria-labelledby="job-history-title" onClose={() => setOpen(false)} onClick={e => { if (e.target === e.currentTarget) setOpen(false); }}>
-      <header className="job-history-heading"><div><h2 id="job-history-title">{zh ? '我的作业' : 'My jobs'}</h2>{active}</div><button className="job-history-close" aria-label={zh ? '关闭作业面板' : 'Close jobs'} onClick={() => setOpen(false)}>×</button></header>
+      <header className="job-history-heading"><div><h2 id="job-history-title">{zh ? '我的作业' : 'My jobs'}</h2>
+        {customTask && kinds[customTask] && <span className="job-history-kind">{tr(kinds[customTask])}</span>}{active}</div><button className="job-history-close" aria-label={zh ? '关闭作业面板' : 'Close jobs'} onClick={() => setOpen(false)}>×</button></header>
       <div className="job-history-content">{content}</div>
     </dialog>, document.body)}
   </>;

@@ -515,6 +515,23 @@ const SUGGESTED_PROMPTS = {
   ]
 };
 
+export function ChatSuggestions({ onPick }: { onPick: (prompt: string) => void }) {
+  const { lang } = useLang();
+  return (
+    <div className="chat-suggested-prompts" role="group" aria-label={lang === "zh" ? "推荐问题" : "Suggested questions"}>
+      {SUGGESTED_PROMPTS.en.map(prompt => (
+        <button type="button" key={prompt.title} className="chat-suggested-btn"
+          title={prompt.desc} aria-description={prompt.desc} onClick={() => onPick(prompt.text)}>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 12 12 4M5 4h7v7" />
+          </svg>
+          {prompt.title}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 interface ChatTimelineProps {
   items: ChatHistoryItem[];
   streamingIndex?: number;
@@ -617,7 +634,7 @@ export function ChatTimeline({ items, streamingIndex = -1, running = false, onSu
     );
   };
   return <div className="chat-timeline">
-      {items.length === 0 && !running && (
+      {items.length === 0 && !running && onSuggestedPrompt && (
         <div className="chat-empty-state">
           <img
             className="chat-empty-logo"
@@ -625,18 +642,7 @@ export function ChatTimeline({ items, streamingIndex = -1, running = false, onSu
             alt="VenusFactory"
           />
           <h3 className="chat-empty-title">{lang === "zh" ? "从一个研究问题开始" : "Start with a research question"}</h3>
-          <div className="chat-suggested-prompts">
-            {SUGGESTED_PROMPTS.en.map((prompt, i) => (
-              <button
-                key={i}
-                className="chat-suggested-btn"
-                onClick={() => onSuggestedPrompt?.(prompt.text)}
-              >
-                <span className="chat-suggested-title">{prompt.title}</span>
-                <span className="chat-suggested-desc">{prompt.desc}</span>
-              </button>
-            ))}
-          </div>
+          <ChatSuggestions onPick={onSuggestedPrompt} />
         </div>
       )}
     {items.map((item, index) => <Fragment key={index}>{renderProcess(index)}{renderMessage(item, index)}</Fragment>)}

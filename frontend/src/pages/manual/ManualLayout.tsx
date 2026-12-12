@@ -1,5 +1,5 @@
-import { Navigate, NavLink, Outlet, useLocation } from "react-router-dom";
-import { useMemo } from "react";
+import { Navigate, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useLayoutEffect, useRef } from "react";
 import "./manual-guide.css";
 import { MANUAL_SECTIONS, langToManual, type ManualLanguage } from "../../lib/manualContent";
 import { PageFooter } from "../../components/PageFooter";
@@ -31,16 +31,21 @@ export function ManualLayout() {
   useDocumentMeta({ title: `${t.title} — VenusFactory2`, description: t.subtitle });
   const language = langToManual(lang);
 
-  const tabs = useMemo(
-    () => [
-      { path: "index", label: t.indexLabel },
-      ...MANUAL_SECTIONS.map((item) => ({
-        path: item.key,
-        label: item.title[lang]
-      }))
-    ],
-    [t, lang]
-  );
+  const navigate = useNavigate();
+  const guide = useRef<HTMLDivElement>(null);
+  const zh = lang === 'zh';
+  const chapters = [
+    { path: 'index', label: t.indexLabel },
+    ...MANUAL_SECTIONS.map(item => ({ path: item.key, label: item.title[lang] })),
+  ];
+  const groupHeadings: Record<string, string> = {
+    agent: zh ? '对话与研究' : 'Chat & research',
+    models: zh ? '模型与数据' : 'Models & data',
+    library: zh ? '工作区' : 'Workspace',
+  };
+  useLayoutEffect(() => {
+    if (!location.hash) guide.current?.closest('.vf2-main')?.scrollTo({ top: 0 });
+  }, [location.pathname, location.hash]);
 
   const canonicalPath = canonicalManualPath(location.pathname, lang);
   if (canonicalPath && canonicalPath !== location.pathname) {
@@ -48,29 +53,32 @@ export function ManualLayout() {
   }
 
   return (
-    <div className="manual-v2-page">
-      <header className="chat-header manual-v2-header">
-        <div>
-          <h2>{t.title}</h2>
-          <p>{t.subtitle}</p>
+    <div className="manual-v2-page" ref={guide}>
+      <nav className="manual-chapters" aria-label={t.title}>
+        <h2>{t.title}</h2>
+        <div className="manual-v2-switcher">
+          {chapters.map(tab => (
+            <div key={tab.path}>
+              {groupHeadings[tab.path] && <h3>{groupHeadings[tab.path]}</h3>}
+              <NavLink
+                to={`/${lang}/manual/${tab.path}`}
+                end
+                className={({ isActive }) => `manual-v2-switch-item ${isActive ? "active" : ""}`}
+              >
+                {tab.label}
+              </NavLink>
+            </div>
+          ))}
         </div>
-      </header>
-
-      <nav className="manual-v2-switcher">
-        {tabs.map((tab) => (
-          <NavLink
-            key={tab.path}
-            to={`/${lang}/manual/${tab.path}`}
-            end
-            className={({ isActive }) => `manual-v2-switch-item ${isActive ? "active" : ""}`}
-          >
-            {tab.label}
-          </NavLink>
-        ))}
+        <select aria-label={t.indexLabel} value={location.pathname.split('/').at(-1)}
+          onChange={event => navigate(`/${lang}/manual/${event.target.value}`)}>
+          {chapters.map(tab => <option key={tab.path} value={tab.path}>{tab.label}</option>)}
+        </select>
       </nav>
-
-      <Outlet context={{ language } satisfies ManualLayoutContext} />
-      <PageFooter showNotice={false} />
+      <div className="manual-reading">
+        <Outlet context={{ language } satisfies ManualLayoutContext} />
+        <PageFooter showNotice={false} />
+      </div>
     </div>
   );
 }

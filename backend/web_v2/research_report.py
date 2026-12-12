@@ -404,7 +404,7 @@ async def complete(model_id, messages, output_tokens=3000, *, review_binding=Non
     from agent.harness.free_catalog import free_routes
     from agent.rsi.engine.model_access import authorize_model
     from agent.rsi.engine.openrouter_policy import is_openrouter, enforce_free_request, verify_free_response
-    from backend.web_v2.job_queue import resource_slot
+    from backend.scheduler import resource_slot
     effective_binding = None
     if review_binding is not None:
         from .research_review_binding import resolve_reviewer
@@ -686,7 +686,7 @@ async def run_research(payload, update, *, synthesize=True, model_call=None, ser
             from mcp_tools.tools.predict import report_workflows as predictions
             fn = {'mutation': predictions.handle_individual_mutation_prediction, 'predict_function': predictions.handle_individual_function_prediction,
                   'residue': predictions.handle_functional_residue_prediction}[topic]
-            from backend.web_v2.job_queue import resource_slot
+            from backend.scheduler import resource_slot
             async with resource_slot('gpu', kind='report-legacy-prediction'):
                 result = await asyncio.to_thread(fn, sequence, 'Sequence 1', '', {'Sequence 1': sequence}, sequence)
             if not result or re.search(r'error|failed|失败', str(result), re.I):

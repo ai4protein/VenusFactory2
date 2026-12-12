@@ -1,5 +1,5 @@
 {
-  "captured": "2026-11-02",
+  "captured": "2026-12-12",
   "viewport": [
     1280,
     720
@@ -7,13 +7,13 @@
   "images": [
     {
       "file": "chat-workspace.jpg",
-      "sha256": "1356106ba07c74387e594e0299cbf481ff1486a0838db0186926c794f4035a68",
-      "bytes": 41884
+      "sha256": "4647f25239bec9047a502178a54d59225b1cb086bd74b4c3ecd4eef3b3e95307",
+      "bytes": 47120
     },
     {
       "file": "model-plaza.jpg",
-      "sha256": "66ce605bb8947ac627286ebd992171f8c8afd4a9fd6323008dbc9426f0c7df29",
-      "bytes": 57765
+      "sha256": "2bd5720323112e10ece90206a81477732141a23f5cb7e936d52d345dd869819f",
+      "bytes": 93772
     }
   ]
 }

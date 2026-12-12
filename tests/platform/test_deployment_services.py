@@ -67,6 +67,7 @@ def readiness_server():
 
     responses = {
         "/health": (200, {"success": True}),
+        "/ready": (200, {"ready": True}),
         "/api/chat/agent-execution-options": (200, {"harnesses": [], "models": [], "combinations": []}),
         "/api/chat/science-goals/catalog?view=composer": (200, {"drivers": [], "execution": {}}),
         "/api/report/options": (200, {"models": [], "analyses": [], "chapters": []}),
@@ -125,6 +126,8 @@ def test_initial_installation_can_start_before_api_keys_are_configured(readiness
 
 @pytest.mark.parametrize("endpoint,body", [
     ("/health", []),
+    ("/ready", {"ready": False}),
+    ("/ready", {"ready": 1}),
     ("/api/chat/agent-execution-options", {"success": True}),
     ("/api/chat/science-goals/catalog?view=composer", None),
     ("/api/report/options", {"models": [], "analyses": [], "chapters": {}}),
@@ -238,3 +241,105 @@ def test_failed_catalog_prevents_tunnel_and_records_startup_failure(tmp_path, mo
     state = json.loads((runtime / "services/deployment.json").read_text())
     assert state["status"] == "failed"
     assert state["pending_checks"] == [{"port": 46001, "kind": "api", **failure}]
+
+
+def test_queue_gate_applies_only_to_shared_single_slot_allocations(tmp_path):
+    args = deployment.arguments(["--runtime-root", str(tmp_path)])
+    paths = [plan["env"]["VENUS_SHARED_GPU_GATE"] for plan in deployment.service_plan(args, {})]
+    assert paths == [str(tmp_path / "services/gpu.lock")] * 2
+    for plan in deployment.service_plan(args, {"VENUS_QUEUE_GPU_SLOTS": "2"}):
+        assert "VENUS_SHARED_GPU_GATE" not in plan["env"]
+
+
+def test_lightweight_readiness_detects_queue_failure_without_loading_catalogs(readiness_server):
+    port, responses, requests = readiness_server
+    responses["/ready"] = (503, {"ready": False})
+    failure = deployment.readiness_failure(port, "api", lightweight=True)
+    assert failure["path"] == "/ready" and requests == ["/ready"]
+    assert not deployment.service_ready(port, "api")
+    responses["/ready"] = (200, {"ready": True})
+    assert deployment.readiness_failure(port, "api", lightweight=True) is None
+
+
+def test_supervisor_backoff_is_independent_and_recovers():
+    from types import SimpleNamespace
+
+    dead = SimpleNamespace(poll=lambda: 1)
+    healthy = SimpleNamespace(poll=lambda: None)
+    supervisor = deployment.ServiceRetries()
+    starts = []
+
+    def start():
+        starts.append(True)
+        if len(starts) == 1:
+            raise OSError()
+        return healthy
+
+    for timestamp in (0, .5, 1, 2, 3):
+        assert supervisor.tick(dead, timestamp, start) is dead
+    assert len(starts) == 1
+    assert supervisor.tick(dead, 4, start) is healthy
+    assert supervisor.restarts == 1
+    for timestamp in (5, 65):
+        assert supervisor.tick(healthy, timestamp, start) is healthy
+    assert supervisor.failures == 0 and len(starts) == 2
+
+
+@pytest.mark.parametrize("blocked", ["api", "mcp"])
+def test_public_pair_must_be_ready_but_local_may_still_be_warming(tmp_path, monkeypatch, blocked):
+    """Record launch order without binding a socket, starting FRP or reading its config."""
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "index.html").write_text("fixture")
+    runtime = tmp_path / "runtime"
+    plans = [
+        dict(mode=mode, port=port, mcp_port=port + 1, runtime=runtime / mode, command=[mode], env={})
+        for mode, port in [("online", 47001), ("local", 47003)]
+    ]
+    events = []
+    ready = set()
+
+    class Socket:
+        def __enter__(self): return self
+        def __exit__(self, *args): pass
+        def setsockopt(self, *args): pass
+        def bind(self, *args): pass
+
+    class Process:
+        pid = 12345
+        def poll(self): return None
+
+    def probe(port, kind):
+        events.append(port)
+        if (port <= 47002 and kind == blocked and events.count(port) == 1
+                or port == 47003 and events.count(port) <= 2):
+            return {"path": "/ready", "reason": "warming"}
+        ready.add(port)
+        return None
+
+    def launch(command, *args, **kwargs):
+        if command[0] not in ("local", "online"):
+            events.append("frp")
+            assert ready == {47001, 47002, 47004}
+        return Process()
+
+    def monitor(children, starters, owned, state, *args):
+        assert len(children) == len(starters) == 3
+        assert state["status"] == "ready" and not state["pending_checks"]
+        events.append("all ready")
+
+    monkeypatch.setattr(deployment, "service_plan", lambda args: plans)
+    monkeypatch.setattr(deployment, "prepare_harness_home", lambda plan: None)
+    monkeypatch.setattr(deployment, "deployment_identity", lambda dist: {})
+    monkeypatch.setattr(deployment, "remember_children", lambda *args: None)
+    monkeypatch.setattr(deployment, "stop_children", lambda *args: None)
+    monkeypatch.setattr(deployment, "monitor_services", monitor)
+    monkeypatch.setattr(deployment, "launch_child", launch)
+    monkeypatch.setattr(deployment, "readiness_failure", probe)
+    monkeypatch.setattr(deployment.socket, "socket", lambda: Socket())
+    monkeypatch.setattr(deployment.signal, "signal", lambda *args: None)
+    monkeypatch.setattr(deployment.time, "sleep", lambda delay: None)
+    deployment.main(["--mode", "both", "--runtime-root", str(runtime), "--frontend-dist", str(dist),
+                     "--frp-executable", str(tmp_path / "frpc"), "--frp-config", str(tmp_path / "private.ini")])
+    assert events.count("frp") == 1
+    assert events[-4:] == ["frp", 47003, 47003, "all ready"]

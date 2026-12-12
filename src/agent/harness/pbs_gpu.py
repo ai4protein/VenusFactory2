@@ -157,7 +157,7 @@ def process_rss(pid):
 
 
 async def run_python(workspace, control, script, timeout=120, *, on_progress=None):
-    from backend.web_v2.job_queue import resource_slot
+    from backend.scheduler import resource_slot
 
     from .research_workspace import safe_file, workspace_hash
     from .session_sandbox import execute

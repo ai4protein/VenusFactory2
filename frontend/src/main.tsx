@@ -9,6 +9,7 @@ import "./research-workspace.css";
 import "./conversation.css";
 import "./research-pages.css";
 import "./app-sidebar.css";
+import "./legacy-tools.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

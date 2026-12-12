@@ -213,3 +213,86 @@ def test_private_case_report_matches_scientist_and_other_files_skip_report_rende
     monkeypatch.setattr('backend.web_v2.rsi_plaza.report',
                         lambda *args: pytest.fail('Source preview must not read the case review'))
     assert service.preview(identity, {'alice'}, 'model.py')['text'] == (workspace / 'model.py').read_text()
+
+
+def test_cold_listing_coalesces_reads_and_starts_ttl_after_loading(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from backend.web_v2 import rsi_legacy_cases as legacy
+    from mcp_tools.models.evolved import catalog
+
+    now = [59.0]
+    calls = []
+    monkeypatch.setattr(legacy, "time", SimpleNamespace(monotonic=lambda: now[0]))
+    monkeypatch.setattr(legacy, "_snapshot", None)
+    gate = Barrier(4)
+
+    def load(store):
+        calls.append(store.root)
+        now[0] += 70
+        return {"models": [{"entry_id": "fixture"}]}
+
+    def read():
+        gate.wait(timeout=5)
+        return legacy._metadata(str(tmp_path))
+
+    monkeypatch.setattr(catalog, "recorded_metadata", load)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        replies = [pool.submit(read) for _ in range(4)]
+        assert all(f.result(timeout=10) == [{"entry_id": "fixture"}] for f in replies)
+    now[0] += 59
+    legacy._metadata(str(tmp_path))
+    assert calls == [tmp_path]
+    now[0] += 2
+    legacy._metadata(str(tmp_path))
+    assert calls == [tmp_path, tmp_path]
+    legacy._metadata(str(tmp_path / "other"))
+    assert calls[-1] == tmp_path / "other"
+
+
+def test_legacy_read_failure_never_becomes_a_successful_empty_list(tmp_path, monkeypatch):
+    from backend.web_v2 import rsi_legacy_cases as legacy
+    from mcp_tools.models.evolved import catalog
+
+    monkeypatch.setattr(legacy, "_snapshot", None)
+    def failed(store):
+        raise ValueError("invalid manifest")
+    monkeypatch.setattr(catalog, "recorded_metadata", failed)
+    with pytest.raises(ValueError, match="invalid manifest"):
+        legacy._metadata(str(tmp_path))
+    monkeypatch.setattr(catalog, "recorded_metadata", lambda store: {"models": [1]})
+    assert legacy._metadata(str(tmp_path)) == [1]
+
+
+def test_listing_avoids_loading_local_chats_but_checks_online_owners(monkeypatch):
+    import asyncio
+    from fastapi import HTTPException
+    from backend.web_v2 import rsi_plaza_api as api
+    from backend.web_v2.chat_api import _shared
+
+    auth, reads = [], []
+    async def visible(request):
+        return {"a", "b"}
+    async def load(sid):
+        reads.append(sid)
+        return {"session_id": sid}
+    def authorize(state, request):
+        if state["session_id"] != "a":
+            raise HTTPException(403)
+
+    monkeypatch.setattr(api, "require_same_origin", auth.append)
+    monkeypatch.setattr(_shared, "get_visible_session_ids", visible)
+    monkeypatch.setattr(_shared, "_get_session_or_404", load)
+    monkeypatch.setattr(_shared, "_assert_session_access", authorize)
+    monkeypatch.setattr(_shared, "_runtime_mode", lambda: "local")
+    assert asyncio.run(api.sessions("local")) == {"a", "b"}
+    assert not reads
+    monkeypatch.setattr(_shared, "_runtime_mode", lambda: "online")
+    assert asyncio.run(api.sessions("public", "capability:x")) == set()
+    assert asyncio.run(api.sessions("hidden", "research:missing:x")) == set()
+    assert not reads
+    assert asyncio.run(api.sessions("foreign", "research:b:x")) == set()
+    assert reads == ["b"]
+    assert asyncio.run(api.sessions("allowed", "research:a:x")) == {"a"}
+    assert asyncio.run(api.sessions("list")) == {"a"}
+    assert auth == ["local", "public", "hidden", "foreign", "allowed", "list"]

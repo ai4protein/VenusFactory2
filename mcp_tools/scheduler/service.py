@@ -26,7 +26,7 @@ def base_url():
 
 
 def control_dir():
-    from backend.web_v2.job_queue import JobQueue
+    from backend.scheduler import JobQueue
     path = JobQueue().root / "mcp-service" / str(port())
     path.mkdir(parents=True, exist_ok=True, mode=0o700)
     return path
@@ -87,7 +87,7 @@ def _check_identity(state, expected, *, pid=None):
 
 def ensure_service(*, listener=None, scheduler_only=False, env_overrides=None):
     import fcntl
-    from backend.web_v2.job_queue import process_token, stop_process_tree
+    from backend.scheduler import process_token, stop_process_tree
 
     control = control_dir()
     expected = identity(scheduler_only=True) if scheduler_only else identity()

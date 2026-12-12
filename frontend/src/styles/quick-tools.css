@@ -1,0 +1,352 @@
+.quick-tools-v2-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* Grow with the form so Start/actions are not trapped under the author
+     footer at the bottom of a viewport-tall shell. */
+  flex: 1 0 auto;
+  min-height: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.quick-tools-v2-page > .chat-footer-note {
+  margin-top: auto;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 5;
+}
+
+.quick-tools-v2-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.quick-tools-v2-switch-item {
+  display: block;
+  text-decoration: none;
+  color: #5d5041;
+  border: 1px solid rgba(146, 133, 112, 0.26);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.64);
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.quick-tools-v2-switch-item:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: none;
+}
+
+.quick-tools-v2-switch-item.active {
+  border-color: rgba(137, 112, 80, 0.45);
+  background: var(--nav-active-bg);
+  color: #3f3225;
+  box-shadow: none;
+}
+
+.quick-tools-v2-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 440px) 1fr;
+  gap: var(--space-3);
+  flex: 0 0 auto;
+  min-height: min-content;
+  height: auto;
+  align-items: start;
+  overflow: visible;
+}
+
+.quick-tools-v2-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-panel.left.quick-tools-v2-left {
+  min-height: 0;
+  height: auto;
+  overflow: visible;
+}
+
+.quick-tools-v2-left .custom-section-card {
+  margin-top: 0;
+}
+
+.quick-tools-v2-left .custom-section-card h3 {
+  margin-bottom: 10px;
+}
+
+.quick-tools-v2-left .custom-btn-secondary,
+.quick-tools-v2-left .custom-btn-primary {
+  width: 100%;
+}
+
+.quick-tools-v2-left .custom-section-card > .custom-btn-secondary,
+.quick-tools-v2-left .custom-section-card > input[type="file"] {
+  margin-bottom: 10px;
+}
+
+.quick-tools-v2-left textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.quick-tools-v2-left input[type="file"] {
+  width: 100%;
+  max-width: none;
+}
+
+.quick-tools-v2-left .custom-file-example-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.quick-tools-v2-left .file-source-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  gap: 8px;
+}
+
+.quick-tools-v2-left .file-source-inline > .left-controls.custom-file-picker-field {
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+.quick-tools-v2-left .file-source-inline > .workspace-picker {
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.quick-tools-v2-left .file-source-inline .workspace-picker-trigger {
+  width: 100%;
+}
+
+.quick-tools-v2-left .custom-file-example-row > .custom-btn-secondary {
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.quick-tools-v2-left .left-controls.quick-seq-match-input input {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid rgba(146, 133, 112, 0.36);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(246, 240, 230, 0.9));
+  color: #3d3329;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 1px 2px rgba(114, 95, 72, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease, background 0.2s ease;
+}
+
+.quick-tools-v2-left .left-controls.quick-seq-match-input input::placeholder {
+  color: #9b8a76;
+}
+
+.quick-tools-v2-left .left-controls.quick-seq-match-input input:hover {
+  border-color: rgba(146, 133, 112, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 4px 12px rgba(114, 95, 72, 0.13);
+}
+
+.quick-tools-v2-left .left-controls.quick-seq-match-input input:focus {
+  outline: none;
+  border-color: #b89f7f;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 242, 232, 0.96));
+  box-shadow: 0 0 0 3px rgba(184, 159, 127, 0.2), 0 6px 16px rgba(114, 95, 72, 0.14);
+}
+
+.quick-ai-section {
+  position: relative;
+}
+
+.quick-ai-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  border: 1px solid rgba(146, 133, 112, 0.26);
+  border-radius: 12px;
+  padding: 8px 10px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(245, 237, 225, 0.7));
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.quick-ai-toggle:hover {
+  border-color: rgba(146, 133, 112, 0.44);
+  box-shadow: 0 3px 12px rgba(118, 97, 72, 0.12);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(247, 240, 228, 0.82));
+}
+
+.quick-ai-toggle input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.quick-ai-toggle-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1px solid rgba(146, 133, 112, 0.48);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.quick-ai-toggle-box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.16s ease;
+}
+
+.quick-ai-toggle input[type="checkbox"]:checked + .quick-ai-toggle-box {
+  border-color: rgba(124, 103, 74, 0.85);
+  background: linear-gradient(180deg, #ab916f, #8f7757);
+}
+
+.quick-ai-toggle input[type="checkbox"]:checked + .quick-ai-toggle-box::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.quick-ai-toggle input[type="checkbox"]:focus-visible + .quick-ai-toggle-box {
+  box-shadow: 0 0 0 3px rgba(184, 159, 127, 0.24);
+}
+
+.quick-ai-toggle-text {
+  font-size: 0.82rem;
+  color: #4d4033;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.quick-ai-pill {
+  margin-left: auto;
+  font-size: 0.68rem;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(146, 133, 112, 0.36);
+  color: #786855;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.quick-ai-pill.active {
+  border-color: rgba(118, 96, 66, 0.55);
+  color: #4d3d2b;
+  background: rgba(235, 221, 198, 0.95);
+}
+
+.quick-ai-note {
+  margin: 8px 0 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #7a6954;
+}
+
+.quick-ai-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  margin-top: 10px;
+}
+
+.quick-tools-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9rem;
+  color: #4f4336;
+  position: relative;
+  padding-right: 16px;
+}
+
+.quick-tools-checkbox::after {
+  content: "›";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(124, 104, 79, 0.72);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.quick-tools-checkbox input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quick-tools-checkbox-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid #b69f82;
+  background: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+  flex: 0 0 auto;
+}
+
+.quick-tools-checkbox-text {
+  line-height: 1.2;
+}
+
+.quick-tools-checkbox input[type="checkbox"]:checked + .quick-tools-checkbox-box {
+  border-color: #a98b67;
+  background: linear-gradient(180deg, #d5c2a6, #b89f7f);
+  box-shadow: 0 4px 10px rgba(133, 109, 79, 0.2);
+}
+
+.quick-tools-checkbox input[type="checkbox"]:checked + .quick-tools-checkbox-box::after {
+  content: "";
+  width: 8px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translateY(-1px);
+}
+
+.quick-tools-checkbox input[type="checkbox"]:focus-visible + .quick-tools-checkbox-box {
+  box-shadow: 0 0 0 3px rgba(184, 159, 127, 0.24);
+}
+
+.quick-tools-v2-right.chat-panel.center,
+.advanced-tools-right.chat-panel.center {
+  display: block;
+  grid-template-rows: none;
+  overflow: visible;
+  min-height: 360px;
+  height: auto;
+}
+
+.quick-tools-v2-right {
+  display: block;
+  overflow: visible;
+  min-height: 360px;
+  height: auto;
+}

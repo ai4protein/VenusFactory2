@@ -1,0 +1,164 @@
+/* Shared button primitives */
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: var(--btn-primary-fg);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  border-color: var(--line);
+  color: var(--btn-secondary-fg);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: var(--line-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(146, 133, 112, 0.1);
+  color: var(--text);
+  border-color: transparent;
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.btn-icon:hover:not(:disabled) {
+  background: rgba(146, 133, 112, 0.12);
+  color: var(--text);
+  border-color: transparent;
+}
+
+.chat-header-actions button:first-child,
+.chat-header-actions .btn-primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.chat-header-actions button:first-child:hover,
+.chat-header-actions .btn-primary:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: var(--btn-primary-fg);
+}
+
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+.chat-grid {
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 280px;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  transition: grid-template-columns 0.25s ease;
+}
+.chat-grid.left-collapsed {
+  grid-template-columns: 36px minmax(0, 1fr) 280px;
+}
+.chat-grid.right-collapsed {
+  grid-template-columns: 200px minmax(0, 1fr) 36px;
+}
+.chat-grid.left-collapsed.right-collapsed {
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+}
+
+.run-status-bar,
+.report-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+}
+
+.run-status-dot,
+.report-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.run-status-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-ink-soft);
+}
+
+.run-status-bar.running .run-status-dot,
+.report-status-pill.running .report-status-dot {
+  background: var(--success);
+  box-shadow: none;
+}
+
+.run-status-bar.stopping .run-status-dot {
+  background: #cc8b2f;
+  box-shadow: none;
+}
+
+.run-status-bar.stopped .run-status-dot {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.custom-model-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* Grow with content so the page footer is never trapped under tall panels. */
+  flex: 0 0 auto;
+  min-height: min-content;
+  height: auto;
+  width: 100%;
+  position: relative;
+  overflow: visible;
+  padding-bottom: 8px;
+}

@@ -1,8 +1,8 @@
 """Verify the pinned Scientist revision preceding Claude Code support."""
 
-import importlib
 from pathlib import Path
 
+from .archive_verifier import verified_auditor
 from .contracts import file_hash
 from agent.rsi.layout import source_relative
 
@@ -52,11 +52,4 @@ def historical_claude_auditor(lock):
     for name in ["rsi/model_gateway.py", "rsi/scientific_episode.py"]:
         if lock.get("supporting_source", {}).get(name) != PINNED[name] or file_hash(Path(__file__).resolve().parents[3] / source_relative(Path(name).name)) != PINNED[name]:
             raise ValueError("Historical pre-Claude support changed")
-    root = Path(__file__).parent / "_legacy_pre_claude"
-    if root.is_symlink() or not root.is_dir() or {p.relative_to(root).as_posix() for p in root.rglob("*.py")} != set(PINNED):
-        raise ValueError("Historical pre-Claude capsule layout changed")
-    for name, expected in PINNED.items():
-        path = root / name
-        if any(p.is_symlink() for p in [path, *path.parents]) or file_hash(path) != expected:
-            raise ValueError("Historical pre-Claude capsule changed")
-    return importlib.import_module("agent.harness._legacy_pre_claude.harness.native_expert_audit").audit_native_expert
+    return verified_auditor("_legacy_pre_claude", PINNED, file_hash)

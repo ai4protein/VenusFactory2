@@ -8,7 +8,7 @@ import {
   type QuickToolsMeta,
   uploadQuickToolFile
 } from "../../lib/quickToolsApi";
-import { QuickToolsLayout } from "./QuickToolsLayout";
+import { ToolTaskLayout } from "../../components/ToolTaskLayout";
 import { QuickToolResultPanel } from "./QuickToolResultPanel";
 import { WorkspaceFilePicker } from "../../components/WorkspaceFilePicker";
 import { useLang } from "../../lib/i18n";
@@ -223,7 +223,8 @@ export function SequenceDesignPage({ workspaceEnabled = false }: SequenceDesignP
   }
 
   return (
-    <QuickToolsLayout
+    <ToolTaskLayout
+      variant="quick"
       title={t.title}
       subtitle={t.subtitle}
       running={running}

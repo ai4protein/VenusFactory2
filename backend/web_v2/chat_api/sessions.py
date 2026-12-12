@@ -38,8 +38,12 @@ router = APIRouter()
 
 
 def visible_run_status(session_id, status, queue=None):
-    from backend.web_v2.job_queue import JobQueue
+    from backend.scheduler import JobQueue
     run = (queue or JobQueue()).latest_run('chat:' + session_id)
+    return _run_status(session_id, status, run)
+
+
+def _run_status(session_id, status, run):
     if run:
         return 'stopping' if run['cancel_requested'] and run['status']=='running' else {'running':'running','queued':'queued','interrupted':'interrupted','failed':'error','cancelled':'stopped'}.get(run['status'],status)
     # A finished/old cancellation must not leave a permanent running indicator.
@@ -47,6 +51,16 @@ def visible_run_status(session_id, status, queue=None):
     if status == "stopping" and not (lock and lock.locked()):
         return "stopped"
     return status
+
+
+def _history_row(item, queue):
+    sid = item["session_id"]
+    run = queue.latest_run("chat:" + sid)
+    summary = {**item, "status": _run_status(sid, item["status"], run)}
+    return include_research_content(
+        summary, goal_service.session_folder(sid), goal_service.live,
+        scheduled=bool(run and run["status"] in {"queued", "running"}),
+    )
 
 
 @router.post("/sessions", response_model=CreateSessionResponse)
@@ -66,7 +80,7 @@ async def create_session(request: Request, payload: CreateSessionRequest | None 
     await _session_store.create(state)
     async with _SESSIONS_GUARD:
         from backend.web_v2.session_runtime import SharedSessionLock
-        from backend.web_v2.job_queue import JobQueue
+        from backend.scheduler import JobQueue
         _SESSION_LOCKS[session_id] = SharedSessionLock(JobQueue().root, session_id)
         _SESSION_CANCEL_FLAGS[session_id] = False
     return CreateSessionResponse(
@@ -133,12 +147,9 @@ async def list_sessions(request: Request):
         hidden = await asyncio.to_thread(OnlineVisibility().hidden_ids, "chat")
         data = [row for row in data if row["session_id"] not in hidden]
     def with_research():
-        from backend.web_v2.job_queue import JobQueue
+        from backend.scheduler import JobQueue
         queue = JobQueue()
-        for item in data:
-            item["status"] = visible_run_status(item["session_id"], item["status"], queue)
-        return [include_research_content(item, goal_service.session_folder(item["session_id"]), goal_service.live)
-                for item in data]
+        return [_history_row(item, queue) for item in data]
     return {"sessions": await asyncio.to_thread(with_research)}
 
 
@@ -152,7 +163,7 @@ async def get_session(session_id: str, request: Request, response: Response):
     response.headers["Pragma"] = "no-cache"
     snap = _snapshot(state)
     snap["status"] = await asyncio.to_thread(visible_run_status, session_id, snap.get("status", ""))
-    from backend.web_v2.job_queue import JobQueue
+    from backend.scheduler import JobQueue
     snap["active_run"] = await asyncio.to_thread(JobQueue().latest_run, "chat:" + session_id)
     if snap["active_run"] and not snap.get("event_cursor", "").startswith(snap["active_run"]["id"] + ":"):
         snap["event_cursor"] = ""
@@ -164,7 +175,7 @@ async def delete_session(session_id: str, request: Request):
     _record_access_event(request, "/api/chat/sessions/{id}:delete")
     state = await _get_session_or_404(session_id)
     _assert_session_access(state, request)
-    from backend.web_v2.job_queue import JobQueue
+    from backend.scheduler import JobQueue
     run = await asyncio.to_thread(JobQueue().latest_run, "chat:" + session_id)
     lock = await _get_lock(session_id)
     if lock.locked() or run and run["status"] in {"queued", "running"}:
@@ -215,7 +226,7 @@ async def cancel_session_run(session_id: str, request: Request):
             await asyncio.to_thread(goal_service.control, session_id, goal["id"], "pause")
     if goals and any(g["worker_alive"] or g["status"] == "active" for g in goals):
         return {"success": True, "status": "paused"}
-    from backend.web_v2.job_queue import JobQueue
+    from backend.scheduler import JobQueue
     queue = JobQueue()
     run = await asyncio.to_thread(queue.latest_run, 'chat:' + session_id)
     if run and run['status'] in {'queued','running'}:

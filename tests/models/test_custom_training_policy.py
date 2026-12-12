@@ -62,6 +62,20 @@ def test_continue_training_passes_checkpoint_and_checks_backbone(online, monkeyp
         api._normalize_training_args(payload(training_mode="Continue Training"), CONSTANT)
 
 
+def test_training_integers_are_safe_for_cli(online):
+    args = api._normalize_training_args(payload(num_epochs=2.0, batch_size="8.0", learning_rate="5e-4"), CONSTANT)
+    assert str(args["num_epochs"]) == "2"
+    assert str(args["batch_size"]) == "8"
+    assert args["learning_rate"] == 0.0005
+
+
+@pytest.mark.parametrize("extra", [{"num_epochs": True}, {"learning_rate": True}, {"num_epochs": 10**350}])
+def test_invalid_numeric_types_rejected_before_submission(online, extra):
+    with pytest.raises(HTTPException) as exc:
+        api._normalize_training_args(payload(**extra), CONSTANT)
+    assert exc.value.status_code == 400
+
+
 @pytest.mark.parametrize("extra", [{"num_epochs": 0}, {"num_epochs": 1.5}, {"learning_rate": -1}, {"learning_rate": "nan"}, {"batch_size": 0}, {"dataset_custom": ""}])
 def test_invalid_training_inputs_are_rejected(online, extra):
     with pytest.raises(HTTPException): api._normalize_training_args(payload(**extra), CONSTANT)

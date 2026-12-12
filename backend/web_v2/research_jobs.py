@@ -11,7 +11,7 @@ import time
 import uuid
 from pathlib import Path
 
-from backend.web_v2.job_queue import PROJECT, TERMINAL, JobQueue, launch
+from backend.scheduler import PROJECT, TERMINAL, JobQueue, launch
 from backend.web_v2.job_records import JobRecords
 from backend.web_v2.research_report import ACCESSION, clean_sequence, model_option, validate_scopes
 

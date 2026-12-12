@@ -1,6 +1,78 @@
-.manual-v2-page .manual-v2-switcher { display:flex; flex-wrap:wrap; }
-.manual-v2-page .manual-v2-switch-item { padding:8px 14px; }
-.manual-v2-panel.manual-guide-index { grid-template-columns:210px minmax(0,1fr); }
+/* Chapters stay separate from the outline of the current article. */
+.vf2-main:has(> .manual-v2-page) { padding:0; }
+.manual-v2-page {
+  display:grid; grid-template-columns:210px minmax(0,1fr); align-items:start; width:100%;
+  max-width:1550px; margin:0 auto; min-height:100%; flex:none; color:var(--vf-ink);
+}
+.manual-chapters {
+  position:sticky; top:0; padding:27px 14px; height:100dvh; overflow-y:auto;
+  scrollbar-width:thin; background:#fbfdfc; border-right:1px solid var(--vf-line);
+}
+.manual-chapters select { display:none; }
+.manual-chapters h2 { margin:0 10px 18px; font-size:19px; letter-spacing:-.4px; }
+.manual-chapters h3 { margin:24px 10px 7px; font-size:12px; color:var(--vf-muted); font-weight:600; }
+.manual-v2-switch-item {
+  display:block; padding:8px 10px; font-size:14px; line-height:1.4; text-decoration:none;
+  border-radius:5px; color:#394e44; overflow-wrap:anywhere;
+}
+.manual-v2-switch-item:hover { background:var(--vf-soft); }
+.manual-v2-switch-item.active { color:var(--vf-green); background:var(--vf-tint); font-weight:600; }
+.manual-reading { padding:30px clamp(24px,3vw,54px); min-width:0; }
+.manual-reading > .chat-footer-note { margin-top:48px; position:static; }
+.manual-v2-panel {
+  display:grid; grid-template-columns:minmax(0,1fr) 170px; gap:36px;
+  align-items:start; max-width:1090px; margin:0 auto;
+}
+.manual-v2-nav {
+  grid-column:2; grid-row:1; position:sticky; top:30px; max-height:calc(100dvh - 60px);
+  overflow:auto; scrollbar-width:thin; border-left:1px solid var(--vf-line);
+}
+.manual-v2-nav ul { display:flex; flex-direction:column; gap:4px; list-style:none; padding:0; margin:0; }
+.manual-v2-nav-link { display:block; text-decoration:none; line-height:1.45; color:var(--vf-muted); padding:5px 12px; font-size:13px; }
+.manual-v2-nav-link.level-3 { padding-left:22px; }
+.manual-v2-nav-link:is(:hover,.active) { color:var(--vf-green); background:var(--vf-soft); box-shadow:inset 2px 0 var(--vf-green); }
+.manual-v2-content-wrap { grid-column:1; grid-row:1; }
+.manual-v2-markdown { font-size:16px; color:var(--vf-ink); line-height:1.7; }
+.manual-v2-markdown h1 { letter-spacing:-.03em; font-size:clamp(25px,2.2vw,34px); }
+.manual-v2-markdown :is(h1,h2,h3) { margin:1.4em 0 .55em; line-height:1.3; font-weight:620; }
+.manual-v2-markdown h2 { font-size:21px; letter-spacing:-.015em; }
+.manual-v2-markdown :is(ul,ol) { padding-left:1.3rem; }
+.manual-v2-markdown a { color:var(--vf-green); text-underline-offset:3px; }
+.manual-v2-markdown table { display:block; overflow-x:auto; border-collapse:collapse; margin:1em 0; font-size:14px; }
+.manual-v2-markdown :is(th,td) { border:1px solid var(--vf-line); padding:9px 12px; text-align:left; vertical-align:top; min-width:8em; }
+.manual-v2-markdown th { background:var(--vf-soft); }
+.manual-v2-markdown pre { padding:16px; border:1px solid var(--vf-line); border-radius:7px; background:var(--vf-soft); overflow:auto; }
+.manual-v2-markdown code { font-size:.9em; background:var(--vf-soft); padding:2px 4px; border-radius:4px; }
+.manual-v2-markdown pre code { padding:0; }
+.manual-v2-markdown img { display:block; max-width:100%; height:auto; border:1px solid var(--vf-line); border-radius:7px; cursor:zoom-in; }
+.manual-v2-image-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 10, 8, 0.78);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.manual-v2-image-modal img {
+  max-width: min(94vw, 1500px);
+  max-height: 92vh;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.manual-v2-image-error {
+  border: 1px solid rgba(190, 103, 103, 0.45);
+  background: rgba(255, 233, 233, 0.88);
+  color: #8f3541;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.84rem;
+  margin: 8px 0;
+}
+
 .manual-guide-intro h1 { margin-top:0; font-size:clamp(1.5rem,2vw,1.9rem); line-height:1.3; }
 .manual-guide-start { display:inline-flex; align-items:center; gap:8px; margin:4px 0 20px; color:var(--text); font-weight:600; text-underline-offset:4px; }
 .manual-guide-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
@@ -29,11 +101,25 @@
 .manual-v2-markdown h1:first-child { margin-top:0; }
 .manual-v2-markdown blockquote { margin:16px 0; padding:1px 16px; border-left:3px solid var(--line-strong); background:var(--bg-soft); }
 .manual-v2-markdown :is(h1, h2, h3)[id] { scroll-margin-top:24px; }
-@media (max-width:1200px) {
-  .manual-v2-panel.manual-guide-index { grid-template-columns:1fr; }
-  .manual-guide-index .manual-v2-nav ul { flex-direction:row; flex-wrap:wrap; gap:4px; }
+
+@media (max-width:1320px) {
+  .manual-v2-panel { display:flex; flex-direction:column; gap:18px; }
+  .manual-v2-content-wrap { width:100%; }
+  .manual-v2-nav { width:100%; position:static; max-height:none; border:0; border-bottom:1px solid var(--vf-line); }
+  .manual-v2-nav ul { flex-direction:row; white-space:nowrap; padding-bottom:6px; }
+  .manual-v2-nav-link,.manual-v2-nav-link.level-3 { padding:6px 9px; }
+  .manual-v2-nav-link:is(:hover,.active) { box-shadow:none; border-radius:4px; }
+}
+@media (max-width:1080px) {
+  .manual-v2-page { display:block; }
+  .manual-chapters { position:static; display:flex; align-items:center; gap:14px; padding:15px 20px; height:auto; border:0; border-bottom:1px solid var(--vf-line); }
+  .manual-chapters h2 { margin:0; font-size:16px; white-space:nowrap; }
+  .manual-chapters select { display:block; min-width:0; max-width:330px; flex:1; padding:9px; border:1px solid var(--vf-line); border-radius:6px; font:inherit; font-size:14px; background:white; color:var(--vf-green); }
+  .manual-v2-switcher { display:none; }
+  .manual-reading { padding:16px 20px; }
 }
 @media (max-width:760px) {
   .manual-guide-modes, .manual-guide-list { grid-template-columns:1fr; }
-  .manual-v2-page .manual-v2-switch-item { padding:7px 10px; }
+  .manual-reading,.manual-chapters { padding:14px; }
+  .manual-v2-markdown { font-size:15px; }
 }

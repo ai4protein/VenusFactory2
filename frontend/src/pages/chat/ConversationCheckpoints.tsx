@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import type { ChatSnapshot } from "../../lib/api";
-import type { ChatMessages } from "./chatMessages";
+import { checkpointActions, type CheckpointActions } from "./checkpointActions";
 import type { ConversationCheckpoint } from "./conversationCheckpoint";
 import { AskUserCard } from "../../components/AskUserCard";
 import { ApprovalCard } from "../../components/ApprovalCard";
@@ -11,30 +11,22 @@ import { StepCheckpoint } from "../../components/StepCheckpoint";
 import { IterationDecision } from "../../components/IterationDecision";
 import { InteractionCard } from "../../components/InteractionCard";
 
-type Props = {
+type Props = CheckpointActions & {
   snapshot: ChatSnapshot;
-  sessionId: string;
   agentView: boolean;
-  agentWorking: boolean;
   streaming: boolean;
-  running: boolean;
   checkpoint: ConversationCheckpoint;
-  t: ChatMessages;
-  submitAskUser: ComponentProps<typeof AskUserCard>["onSubmit"];
-  submitApproval: ComponentProps<typeof ApprovalCard>["onDecide"];
-  submitClarification: ComponentProps<typeof ClarificationForm>["onSubmit"];
-  confirmPlan: ComponentProps<typeof PlanEditor>["onConfirm"];
-  handleSubReportDecision: ComponentProps<typeof SubReportCheckpoint>["onDecide"];
-  handleStepDecision: ComponentProps<typeof StepCheckpoint>["onDecide"];
   handleIterationDecision: ComponentProps<typeof IterationDecision>["onDecide"];
-  submitInteraction: ComponentProps<typeof InteractionCard>["onSubmit"];
 };
 
-export function ConversationCheckpoints({
-  checkpoint, snapshot, sessionId, agentView, agentWorking, streaming, running, t,
-  submitInteraction, submitAskUser, submitApproval, submitClarification, confirmPlan,
-  handleSubReportDecision, handleStepDecision, handleIterationDecision,
-}: Props) {
+export function ConversationCheckpoints(props: Props) {
+  const {
+    checkpoint, snapshot, sessionId, agentView, agentWorking, streaming, running, t, handleIterationDecision,
+  } = props;
+  const {
+    submitInteraction, submitAskUser, submitApproval, submitClarification, confirmPlan,
+    handleSubReportDecision, handleStepDecision,
+  } = checkpointActions(props);
   return <>
     {agentView && snapshot.pending_interaction &&
       <InteractionCard key={snapshot.pending_interaction.id} interaction={snapshot.pending_interaction}

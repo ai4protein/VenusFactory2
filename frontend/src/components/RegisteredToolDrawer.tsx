@@ -1,3 +1,4 @@
+import { inputLabel, outputLabel } from '../lib/plazaGroups';
 import { unavailableLabel } from '../lib/capabilityAvailability';
 import { useEffect, useState } from 'react';
 import { useLang } from '../lib/i18n';
@@ -39,8 +40,9 @@ export function RegisteredToolDrawer({ tool: summary, onClose }: { tool: ModelCa
   return <div className="mp-overlay" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
     <section className="mp-drawer" role="dialog" aria-modal="true" aria-labelledby="tool-detail-title">
       <header><span className="mp-eyebrow">{categoryNames[tool.category]?.[zh ? 1 : 0]}</span><button autoFocus className="mp-close" aria-label={zh ? '关闭' : 'Close'} onClick={onClose}>×</button></header>
-      <span className={'mp-model-mark large ' + tool.category}><ModelGlyph kind={tool.category} size={32}/></span>
-      <h2 id="tool-detail-title">{tool.name}</h2><p className="mp-muted">{tool.description.replace(/\.+$/, '.')}</p>
+      <div className="mp-detail-heading"><ModelGlyph kind={tool.category} size={24}/><h2 id="tool-detail-title">{tool.name}</h2></div>
+      {tool.description !== tool.name && <p className="mp-muted">{tool.description}</p>}
+      <div className="px-io"><span>{inputLabel(tool, zh)}</span> → <strong>{outputLabel(tool, zh)}</strong></div>
       {!ready && !error && <p role="status">{zh ? '正在加载…' : 'Loading…'}</p>}
       {tool.available === false ? <p role="status">{unavailableLabel(tool,zh)}</p> : <form onSubmit={e => { e.preventDefault(); void run(); }}>
         {!tool.standalone && <><h3>{zh ? '输入数据' : 'Input data'}</h3>
@@ -66,7 +68,7 @@ export function RegisteredToolDrawer({ tool: summary, onClose }: { tool: ModelCa
         <div className="mp-actions"><button type="submit" className="mp-button primary" disabled={active || (!tool.standalone && !dataset)}>{zh ? '运行工具' : 'Run tool'}</button></div>
       </form>}
       {error && <p role="alert" className="mp-error">{error}</p>}
-      {job && <JobProgress initial={job} onChange={setJob}/>}
+      {job && <JobProgress key={job.id} initial={job} onChange={setJob}/>}
     </section>
   </div>;
 }

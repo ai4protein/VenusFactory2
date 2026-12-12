@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2] / 'docs/manual'
 TOOL_DESCRIPTION = (
     'Search or read the current VenusFactory2 Manual/Wiki for platform usage, Chat modes, '
     'training, prediction, workflows, files, quotas and settings. Call before answering platform how-to questions. '
-    'Use a question in English/Chinese, or section from the returned catalog to read a topic. '
+    'Use query alone to search in English or Chinese. For a specific chapter set section to its catalog key or title. '
     'Returns tutorial excerpts with citation_markdown and revision hashes. Copy citation_markdown exactly; '
     'links are app-relative, so never add a domain. No network or private files are read. '
     'For live model/tool availability use search_research_tools instead.'
@@ -49,19 +49,36 @@ def _chunks(text):
             for n,(start,title) in enumerate(headings)]
 
 
+def _section_key(section, entries, lang):
+    """Resolve the catalog ID or an exact displayed title, never a caller path."""
+    if not section:
+        return ""
+    label = section.strip().casefold()
+    for item in entries:
+        if label in (item["key"], *item["aliases"]):
+            return item["key"]
+    # Native agents also quote the H1 of a retrieved chapter. Only read files
+    # selected by the catalog, and reject ambiguous or partial titles.
+    matches = set()
+    for item in entries:
+        heading = _read(item["files"][lang]).split("\n", 1)[0].removeprefix("# ").strip()
+        if label and label in (item["title"][lang].casefold(), heading.casefold()):
+            matches.add(item["key"])
+    if len(matches) == 1:
+        return matches.pop()
+    raise ValueError("Unknown manual section. Use a section from the documentation catalog.")
+
+
 def query_manual(query='', section='', language='auto', limit=5):
     from mcp_tools.tools.runtime_tool_policy import assert_tool_allowed, is_online_mode
     assert_tool_allowed('query_platform_manual')
     if language not in {'auto','en','zh'}:raise ValueError('language must be auto, en or zh')
     if len(query)>MAX_QUERY_LENGTH:raise ValueError('Keep the documentation question within 1000 characters')
     if type(limit) is not int or not 1<=limit<=MAX_RESULTS:raise ValueError('limit must be between 1 and 8')
-    lang = ('zh' if re.search(r'[\u3400-\u9fff]',query) else 'en') if language=='auto' else language
+    lang = ('zh' if re.search(r'[\u3400-\u9fff]',query or section) else 'en') if language=='auto' else language
     catalog=json.loads(_read('catalog.json'))
-    entries=catalog['sections'];by_key={s['key']:s for s in entries}
-    alias={a:s['key'] for s in entries for a in s['aliases']}
-    section=alias.get(section,section)
-    if section and section not in by_key:
-        raise ValueError('Unknown manual section. Use a section from the documentation catalog.')
+    entries = catalog["sections"]
+    section = _section_key(section, entries, lang)
     overview=[{'section':s['key'],'title':s['title'][lang],'summary':s['summary'][lang],'url':f"/{lang}/manual/{s['key']}"} for s in entries]
     result={'success':True,'language':lang,'updated':catalog['updated'],'mode':'online' if is_online_mode() else 'local',
             'catalog':overview,'results':[]}

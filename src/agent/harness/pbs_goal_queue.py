@@ -16,8 +16,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from agent.science_goal import GoalStore
-from backend.web_v2.job_queue import TERMINAL, JobQueue
-from backend.web_v2.task_store import LeaseLost
+from backend.scheduler import TERMINAL, JobQueue, LeaseLost
 
 from .cluster_allocation import backend, record_environment_matches, worker_job_matches
 from .pbs_goal import ASSIGNMENT, SCHEMA, _private, _record

@@ -5,7 +5,6 @@ import os
 import sys
 import subprocess
 import time
-import json
 from pathlib import Path
 from typing import Any, List, Generator, Optional
 import pandas as pd
@@ -15,6 +14,7 @@ from mcp_tools.common.common_utils import create_tar_archive, ensure_project_ckp
 from mcp_tools.common.llm_helpers import LLMConfig, call_llm_api, format_expert_response, generate_ai_summary_prompt, generate_expert_analysis_prompt_residue, get_api_key, get_chat_base_url, summary_models
 from mcp_tools.common.label_mappers import map_labels
 from mcp_tools.common.report_fragments import load_html_template
+from mcp_tools.common.data_processors import expand_residue_predictions
 from mcp_tools.common.results import ignore_progress, result_patch
 from mcp_tools.common.visualization import (
     generate_plots_for_all_results,
@@ -130,7 +130,7 @@ def handle_protein_function_prediction_advance(
             run_finetuned_cli(cmd)
 
             if output_file.exists():
-                df = pd.read_csv(output_file)
+                df = pd.read_csv(output_file, keep_default_na=False, dtype={"header": str, "sequence": str})
                 df["Dataset"] = dataset
                 all_results_list.append(df)
                 os.remove(output_file)
@@ -226,44 +226,6 @@ def handle_protein_function_prediction_advance(
     yield final_status, display_df, plot_fig, result_patch(visible=True, value=tar_path_str), expert_analysis
 
 
-def expand_residue_predictions(df):
-    expanded_rows = []
-
-    for _, row in df.iterrows():
-        header = row['header']
-        sequence = row['sequence']
-        task = row['Task']
-        dataset = row['Dataset']
-        try:
-            predictions = json.loads(row['predicted_class'])
-            probabilities = json.loads(row['probabilities']) if isinstance(row['probabilities'], str) else row['probabilities']
-
-
-            if isinstance(predictions[0], list):
-                predictions = predictions[0]
-            if isinstance(probabilities[0], list):
-                probabilities = probabilities[0]
-            for i, (residue, pred, prob) in enumerate(zip(sequence, predictions, probabilities)):
-                if isinstance(prob, list):
-                    max_prob = max(prob)
-                    predicted_label = prob.index(max_prob)
-                else:
-                    max_prob = prob
-                    predicted_label = pred
-
-                expanded_rows.append({
-                    'index': i,
-                    'residue': residue,
-                    'predicted_label': predicted_label,
-                    'probability': max_prob,
-                })
-
-        except Exception as e:
-            print(f"Error processing row for {header}: {e}")
-            continue
-
-    return pd.DataFrame(expanded_rows)
-
 def handle_protein_residue_function_prediction(
     task: str,
     fasta_file: Any,
@@ -332,7 +294,7 @@ def handle_protein_residue_function_prediction(
             run_finetuned_cli(cmd)
 
             if output_file.exists():
-                df = pd.read_csv(output_file)
+                df = pd.read_csv(output_file, keep_default_na=False, dtype={"header": str, "sequence": str})
                 df["Task"] = task
                 df["Dataset"] = dataset
                 all_results_list.append(df)

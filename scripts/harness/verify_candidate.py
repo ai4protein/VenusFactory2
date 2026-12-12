@@ -62,7 +62,7 @@ def offline_sandbox(name, paths, output):
     sources = (
         "src/agent/harness", "src/agent/rsi/engine", "src/agent/kimi_client.py",
         "src/agent/rsi/layout.py", "src/agent/rsi/_compat.py",
-        "backend/compute/access.py", "backend/web_v2/job_queue.py", "backend/web_v2/task_store.py",
+        "backend/compute/access.py", "backend/scheduler", "backend/web_v2/job_queue.py", "backend/web_v2/task_store.py",
         "backend/web_v2/runtime_paths.py", "backend/web_v2/usage_store.py", "mcp_tools/scheduler/receipt_binding.py",
         "src/utils/scoped_files.py", "src/config.py", "src/logger.py", "scripts/rsi/run_harness_probe.py",
         "configs/harness/versions.json", "model-config.yaml.example", "tests/conftest.py",

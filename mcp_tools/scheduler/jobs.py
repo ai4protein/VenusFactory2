@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 import uuid
 
-from backend.web_v2.job_queue import JobQueue, TERMINAL, launch
+from backend.scheduler import JobQueue, TERMINAL, launch
 from backend.web_v2.job_records import JobRecords
 from mcp_tools.tools.runtime_tool_policy import assert_tool_call_allowed
 from mcp_tools.scheduler.catalog import classify, native_tools

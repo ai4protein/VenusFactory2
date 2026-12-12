@@ -81,7 +81,7 @@ async def _read(response):
 
 
 async def _provider_search(provider, query, count, engine):
-    from backend.web_v2.job_queue import resource_slot
+    from backend.scheduler import resource_slot
     if provider != 'bing' and not credential(provider):
         raise SearchError(provider + ' is not configured')
     host = {'tavily': 'api.tavily.com', 'serpapi': 'serpapi.com', 'bing': 'www.bing.com'}[provider]

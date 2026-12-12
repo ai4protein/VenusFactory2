@@ -1,26 +1,76 @@
 import { useFileTransfer } from "../lib/useFileTransfer";
 import { mergeFiles } from "../lib/fileTransfer";
 import { validateUploads } from "../lib/uploadLimits";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLang } from "../lib/i18n";
 import { uploadResearchInputs, type ResearchAttachment } from "../lib/scienceGoals";
 
-export function ResearchInputs({ ensureSession, value, onChange, onBusy, buttonTarget, transferTarget, disabled = false }: { ensureSession: () => Promise<string>; value: ResearchAttachment[]; onChange: (files: ResearchAttachment[]) => void; onBusy?: (busy: boolean) => void; buttonTarget?: HTMLElement | null; transferTarget?: HTMLElement | null; disabled?: boolean }) {
+type ResearchInputProps = {
+  sessionId: string;
+  draftRevision?: number;
+  ensureSession: () => Promise<string>;
+  value: ResearchAttachment[];
+  onChange: (files: ResearchAttachment[]) => void;
+  onBusy?: (busy: boolean) => void;
+  buttonTarget?: HTMLElement | null;
+  transferTarget?: HTMLElement | null;
+  disabled?: boolean;
+};
+
+export function ResearchInputs({
+  sessionId, draftRevision = 0, ensureSession, value, onChange, onBusy, buttonTarget, transferTarget, disabled = false,
+}: ResearchInputProps) {
   const { lang } = useLang(); const zh = lang === "zh";
   const input = useRef<HTMLInputElement>(null);
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
-  const lock = useRef(false); const currentValue = useRef(value); currentValue.current = value;
+  const lock = useRef<{ sid: string; revision: number } | null>(null);
+  const currentValue = useRef(value); currentValue.current = value;
+  const currentSession = useRef(sessionId); currentSession.current = sessionId;
   const [busy, setBusy] = useState(false); const [error, setError] = useState("");
+  // The panel can unmount while its parent still holds the next draft.
+  useLayoutEffect(() => () => {
+    if (lock.current) {
+      lock.current = null;
+      onBusy?.(false);
+    }
+  }, [onBusy]);
+  useLayoutEffect(() => {
+    setError("");
+    const pending = lock.current;
+    if (pending && (pending.revision !== draftRevision || (pending.sid && pending.sid !== sessionId))) {
+      lock.current = null;
+      setBusy(false);
+      onBusy?.(false);
+    }
+  }, [sessionId, draftRevision, onBusy]);
   async function upload(files: File[]) {
     if (!files.length) return;
     if (lock.current || disabled) { setError(zh ? "请等待当前操作完成后添加文件。" : "Wait for the current operation before attaching files."); return; }
     files = mergeFiles([], files);
     if (value.length + files.length > 32) { setError(zh ? "最多上传 32 个文件" : "Select up to 32 files"); return; }
-    lock.current = true; setBusy(true); onBusy?.(true); setError("");
-    try { await validateUploads(files); const sid = await ensureSession(); const result = await uploadResearchInputs(sid, files); onChange([...currentValue.current, ...result.files]); }
-    catch (e) { setError((e as Error).message); }
-    finally { lock.current = false; setBusy(false); onBusy?.(false); if (input.current) input.current.value = ""; }
+    const owner = { sid: sessionId, revision: draftRevision };
+    lock.current = owner;
+    const current = () => lock.current === owner &&
+      (currentSession.current === sessionId || currentSession.current === owner.sid);
+    setBusy(true); onBusy?.(true); setError("");
+    try {
+      await validateUploads(files);
+      if (!current()) return;
+      // The first upload may promote this draft to a server session.
+      owner.sid = await ensureSession();
+      if (!current()) return;
+      const result = await uploadResearchInputs(owner.sid, files);
+      if (current()) onChange([...currentValue.current, ...result.files]);
+    } catch (e) {
+      if (current()) setError((e as Error).message);
+    } finally {
+      if (lock.current === owner) {
+        lock.current = null;
+        setBusy(false); onBusy?.(false);
+        if (input.current) input.current.value = "";
+      }
+    }
   }
   useFileTransfer(transferTarget || root?.closest<HTMLElement>("form") || root, {
     disabled: busy || disabled,

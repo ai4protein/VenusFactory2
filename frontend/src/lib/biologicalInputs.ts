@@ -39,8 +39,8 @@ export function parseProteinInput(text: string, column = 'sequence', zh = false)
 
 export type TableResult = { rows?: Record<string, unknown>[]; outputs?: Record<string, { rows?: Record<string, unknown>[] }> };
 export function resultRows(result: TableResult): Record<string, unknown>[] {
-  if (result.rows) return result.rows;
-  const tables = Object.entries(result.outputs || {}).filter(([, value]) => value.rows?.length);
+  if (result.rows?.length) return result.rows;
+  const tables = Object.entries(result.outputs || {}).filter(([, value]) => Array.isArray(value?.rows) && value.rows.length);
   if (tables.length === 1) return tables[0][1].rows!;
   const used = new Set(tables.flatMap(([, v]) => v.rows!.flatMap(r => Object.keys(r))));
   let key = 'result_output'; while (used.has(key)) key = '_' + key;

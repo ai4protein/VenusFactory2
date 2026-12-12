@@ -18,7 +18,7 @@ DERIVED = {'ca_only', 'use_soluble_model'}
 
 def parameter_schema(adapter):
     if adapter.startswith('external:'):
-        from backend.web_v2.external_models import schema
+        from mcp_tools.models.pretrained.design_docking.service import schema
         return schema(adapter.split(':',1)[1])
     if adapter not in {'design','discovery','evolution','structure-evolution'}:return None
     model=request_model(adapter)
@@ -42,7 +42,7 @@ def parameter_schema(adapter):
 
 def validated_parameters(adapter, config=None):
     if adapter.startswith('external:'):
-        from backend.web_v2.external_models import validate
+        from mcp_tools.models.pretrained.design_docking.service import validate
         return validate(adapter.split(':',1)[1],config)
     schema=parameter_schema(adapter)
     if schema is None:return {}

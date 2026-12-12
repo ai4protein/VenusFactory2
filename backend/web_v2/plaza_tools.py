@@ -184,7 +184,7 @@ def run(name, data, config, work, progress=None):
             checked = tool.args_schema.model_validate(args).model_dump()
             from mcp_tools.tools.runtime_tool_policy import assert_tool_call_allowed
             assert_tool_call_allowed(name, checked)
-            from backend.web_v2.job_queue import run_in_slot
+            from backend.scheduler import run_in_slot
             from mcp_tools.scheduler.catalog import classify
             result = run_in_slot(classify(name, tool.metadata)['resource'], tool.invoke, checked)
             values = result_rows(result)  # Verify the tool status before consuming any file.

@@ -10,8 +10,7 @@ import time
 import uuid
 from fastapi import HTTPException
 from starlette.responses import StreamingResponse
-from .job_queue import JobQueue, TERMINAL, launch
-from .task_store import SubmissionConflict
+from backend.scheduler import JobQueue, SubmissionConflict, TERMINAL, launch
 
 
 def request_identity(request):

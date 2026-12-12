@@ -31,7 +31,7 @@ def session(who=Depends(owner)):
 
 @router.get('/allowance')
 def compute_allowance(who=Depends(owner)):
-    from backend.web_v2.compute_access import allowance
+    from backend.compute.admission import allowance
     return allowance(who)
 
 

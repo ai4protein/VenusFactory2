@@ -1,17 +1,19 @@
 import { pageLoaders } from "./lib/pageLoaders";
 import { PageLoading } from "./components/PageLoading";
 import { initializeGoogleAnalytics, type AnalyticsRuntimeConfig } from "./lib/googleAnalytics";
-const OnlineLibraryPage = lazy(() => pageLoaders.OnlineLibraryPage().then(m => ({ default: m.OnlineLibraryPage })));
-const AdminPage = lazy(() => pageLoaders.AdminPage().then(m => ({ default: m.AdminPage })));
 import { QuotaDialog } from "./components/QuotaDialog";
 import { ModelPlazaLayout, LegacyModelRedirect } from "./components/ModelPlazaLayout";
-const ModelPlazaPage = lazy(() => pageLoaders.ModelPlazaPage().then(m => ({ default: m.ModelPlazaPage })));
-const ModelCreatePage = lazy(() => pageLoaders.ModelCreatePage().then(m => ({ default: m.ModelCreatePage })));
-const RSIPlazaPage = lazy(() => pageLoaders.RSIPlazaPage().then(m => ({ default: m.RSIPlazaPage })));
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { LangNavigate } from "./components/LangLink";
 import { readDefaultLang, langFromPath } from "./lib/i18n";
+import { AppSidebar, SidebarContext } from "./components/AppSidebar";
+
+const OnlineLibraryPage = lazy(() => pageLoaders.OnlineLibraryPage().then(m => ({ default: m.OnlineLibraryPage })));
+const AdminPage = lazy(() => pageLoaders.AdminPage().then(m => ({ default: m.AdminPage })));
+const ModelPlazaPage = lazy(() => pageLoaders.ModelPlazaPage().then(m => ({ default: m.ModelPlazaPage })));
+const ModelCreatePage = lazy(() => pageLoaders.ModelCreatePage().then(m => ({ default: m.ModelCreatePage })));
+const RSIPlazaPage = lazy(() => pageLoaders.RSIPlazaPage().then(m => ({ default: m.RSIPlazaPage })));
 const ChatPage = lazy(() => pageLoaders.ChatPage().then(m => ({ default: m.ChatPage })));
 const ReportPage = lazy(() => pageLoaders.ReportPage().then(m => ({ default: m.ReportPage })));
 const CustomModelTrainingPage = lazy(() => pageLoaders.CustomModelTrainingPage().then(m => ({ default: m.CustomModelTrainingPage })));
@@ -32,7 +34,6 @@ const SettingsInsightsPage = lazy(() => pageLoaders.SettingsInsightsPage().then(
 const ManualLayout = lazy(() => pageLoaders.ManualLayout().then(m => ({ default: m.ManualLayout })));
 const ManualIndexPage = lazy(() => pageLoaders.ManualIndexPage().then(m => ({ default: m.ManualIndexPage })));
 const ManualDocPage = lazy(() => pageLoaders.ManualDocPage().then(m => ({ default: m.ManualDocPage })));
-import { AppSidebar, SidebarContext } from "./components/AppSidebar";
 const AgentShellPage = lazy(() => pageLoaders.AgentShellPage().then(m => ({ default: m.AgentShellPage })));
 const WorkspacePage = lazy(() => pageLoaders.WorkspacePage().then(m => ({ default: m.WorkspacePage })));
 const HomePage = lazy(() => pageLoaders.HomePage().then(m => ({ default: m.HomePage })));
@@ -200,7 +201,7 @@ function LocalizedApp() {
           <Route path="settings/env" element={runtimeMode === "unknown" ? null : <LangNavigate to={localFeaturesEnabled ? "/admin?tab=environment" : "/agent/chat"} replace />} />
           <Route path="settings/insights" element={<SettingsInsightsPage />} />
           <Route path="quick-tools" element={<LangNavigate to="/models" replace />} />
-          <Route path="models" element={<ModelPlazaLayout />}>
+          <Route path="models" element={<ModelPlazaLayout runtimeMode={runtimeMode} />}>
             <Route index element={<ModelPlazaPage />} />
             <Route path="new" element={<ModelCreatePage />} />
             <Route path="rsi" element={<RSIPlazaPage />} />

@@ -1,3 +1,4 @@
+import { LOGO_VENUS_URL } from "../lib/brandAssets";
 import { adminApi as api } from '../lib/adminApi';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -44,7 +45,7 @@ export function AdminPage() {
   async function act(fn: () => Promise<void>) { setBusy(true); setError(''); try { await fn(); } catch (e) { setError((e as Error).message); } finally { setBusy(false); } }
   const date = (value: number | null | undefined) => value ? new Date(value * 1000).toLocaleString(zh ? 'zh-CN' : 'en-GB') : t('No expiry', '长期有效');
   if (loading) return <main className="access-admin" aria-busy="true">{backToChat}<p>{t('Loading…', '加载中…')}</p></main>;
-  if (!me) return <main className="access-admin">{backToChat}<section className="access-admin-login"><h1>{t('Administration', '管理后台')}</h1><p>VenusFactory</p><form onSubmit={e => { e.preventDefault(); void act(async () => { const user = await api<Admin>('/login', 'POST', { email: address, password }); setPassword(''); setMe(user); }); }}>
+  if (!me) return <main className="access-admin">{backToChat}<section className="access-admin-login"><img src={LOGO_VENUS_URL} width={36} height={36} alt="VenusFactory2"/><h1>{t('Administration', '管理后台')}</h1><form onSubmit={e => { e.preventDefault(); void act(async () => { const user = await api<Admin>('/login', 'POST', { email: address, password }); setPassword(''); setMe(user); }); }}>
     <label>{t('Email', '邮箱')}<input type="email" autoComplete="username" value={address} required onChange={e => setAddress(e.target.value)}/></label>
     <label>{t('Password', '密码')}<input type="password" autoComplete="current-password" value={password} required onChange={e => setPassword(e.target.value)}/></label>
     <button className="access-primary" disabled={busy}>{t('Sign in', '登录')}</button>{error && <p className="access-error" role="alert">{error}</p>}

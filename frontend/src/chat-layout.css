@@ -1,8 +1,8 @@
 /* Agent, Scientist and Researcher share one reading column and composer. */
 .chat-first-layout .chat-page {
-  --conversation-width: 900px;
+  --conversation-width: 860px;
   --conversation-gutter: 16px;
-  --conversation-input-height: 108px;
+  --conversation-input-height: clamp(86px, 12vh, 112px);
 }
 .chat-first-layout .chat-page .timeline-wrap {
   padding: 0 var(--conversation-gutter) 12px;
@@ -24,8 +24,35 @@
   box-sizing: border-box;
   width: calc(100% - 2 * var(--conversation-gutter) - var(--conversation-scrollbar-gutter, 0px));
   max-width: var(--conversation-width);
-  margin: 0 auto 10px;
-  padding: 10px 0 0;
+  margin: 0 auto 18px;
+  padding: 10px 13px;
+  background: #fff;
+  border: 1px solid #c8d6cf;
+  border-radius: 16px;
+  box-shadow: 0 2px 3px #16352e06, 0 8px 28px #16352e09;
+}
+.chat-first-layout .chat-page .composer:focus-within {
+  border-color: #719a8a;
+  box-shadow: 0 0 0 3px #23624d0c, 0 6px 20px #16352e09;
+}
+.chat-first-layout .chat-page .composer .composer-guidance {
+  height: auto;
+  min-height: 0;
+  font-size: 12px;
+  color: var(--vf-muted);
+}
+.chat-first-layout .chat-page .composer .composer-guidance:not(:has([role="status"])):has(.scientist-composer-footer:empty) {
+  display: none;
+}
+.chat-first-layout .chat-page .composer .composer-row .composer-send-btn {
+  background: var(--vf-green);
+  color: white;
+  border-radius: 10px;
+}
+.chat-first-layout .chat-page .composer .composer-row .composer-send-btn:disabled {
+  background: var(--vf-soft);
+  color: #74887d;
+  opacity: 1;
 }
 .chat-first-layout .chat-page .composer textarea {
   box-sizing: border-box;
@@ -34,10 +61,19 @@
   height: var(--conversation-input-height);
   min-height: var(--conversation-input-height);
   max-height: var(--conversation-input-height);
-  padding: 8px 10px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--vf-ink);
   resize: none;
   overflow: auto;
 }
+.chat-first-layout .chat-page .composer textarea:focus-visible { outline: 0; }
+.chat-first-layout .chat-page .composer textarea::placeholder { color: #70857b; opacity: 1; }
 .app-sidebar-history .rr-history {
   display: flex;
   flex: 1;
@@ -51,6 +87,7 @@
     --conversation-gutter: 12px;
     --conversation-input-height: 88px;
   }
+  .chat-first-layout .chat-page .composer { padding: 8px; margin-bottom: 10px; }
   .chat-first-layout .chat-page .timeline-wrap > :is(.chat-timeline, .science-goal-panel, .rr-panel) {
     padding-top: 16px;
     padding-bottom: 24px;

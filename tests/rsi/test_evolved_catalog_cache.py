@@ -310,3 +310,31 @@ def test_unwritable_existing_cache_keeps_original_reader(library, monkeypatch, e
         yield
     monkeypatch.setattr(catalog, "file_lock", unavailable)
     assert catalog.recorded_metadata(library) == expected
+
+
+def test_batched_discovery_keeps_order_and_rejects_tampered_packets(tmp_path):
+    import json
+    from agent.rsi.engine.scientist_model_library import ScientistModelLibrary, digest
+
+    def write(area, value):
+        identity = digest(value)
+        path = tmp_path / area / (identity + ".json")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value))
+        return identity
+
+    expected = {}
+    for row in range(67):
+        key = {"scope": {"item": row}}
+        key_id = digest(key)
+        packet = write("packets", {"assessment": {"plugin_sha256": str(row)}})
+        origin = write("origins/" + key_id, {"packet_id": packet, "key_id": key_id})
+        entry = write("entries", {"key": key, "canonical_origin": origin, "packet_id": packet})
+        (tmp_path / "index").mkdir(exist_ok=True)
+        (tmp_path / "index" / (key_id + ".json")).write_text(json.dumps({"entry_id": entry}))
+        expected[key_id] = entry
+    store = ScientistModelLibrary(tmp_path)
+    assert [x["entry_id"] for x in store.discovery_metadata()["models"]] == [expected[k] for k in sorted(expected)]
+    (tmp_path / "packets" / (packet + ".json")).write_text("{}")
+    with pytest.raises(ValueError, match="identity changed"):
+        store.discovery_metadata()

@@ -60,7 +60,7 @@
   .vf2-layout:has(.chat-page) > .vf2-sidebar.collapsed .vf2-brand-link { justify-content:flex-start; }
   .vf2-layout:has(.chat-page) > .vf2-sidebar.collapsed .vf2-brand h1 { display:block; font-size:1rem; }
   .vf2-layout:has(.chat-page) > .vf2-sidebar.collapsed .vf2-brand-mark { width:28px; height:28px; }
-  .vf2-layout:has(.chat-page) > .vf2-sidebar.collapsed :is(nav,.runtime-mode-badge-wrap--sidebar) { display:none; }
+  .vf2-layout:has(.chat-page) > .vf2-sidebar.collapsed nav { display:none; }
   .vf2-layout:has(.chat-page) > .vf2-sidebar.collapsed .vf2-sidebar-toggle { width:36px; min-width:36px; height:36px; }
   .vf2-layout:has(.chat-page) > .vf2-main { flex:1; height:auto; min-height:0; overflow:hidden; padding:14px; }
   .chat-page { min-height:0; }
@@ -69,8 +69,6 @@
   .chat-page .chat-panel.left { flex:none; max-height:32dvh; min-height:0; overflow:hidden; }
   .chat-page .chat-panel.left.collapsed { height:34px; min-height:34px; }
   .chat-page .chat-panel.center { flex:1 1 0; min-height:0; max-height:none; }
-  .chat-page .chat-panel.right { flex:none; min-height:0; max-height:25dvh; }
-  .chat-page .chat-panel.right.collapsed { height:30px; min-height:30px; }
   .chat-page .session-list { min-height:0; overflow:auto; }
   .chat-page .session-sidebar-footer { display:none; }
   .chat-page .session-search { display:flex; align-items:center; margin:4px 10px; gap:10px; }
@@ -212,10 +210,6 @@ select option:disabled, select option.model-unavailable { color: #929aa7; backgr
 .chat-page .file-preview > span { display:inline-flex; align-items:center; gap:6px; max-width:100%; }
 .chat-page .file-preview > span > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .chat-page .file-preview button { border:0; padding:0 3px; background:none; color:var(--muted); cursor:pointer; font-size:15px; }
-.chat-page .chat-panel.right > .term-head { width:100%; border:0; border-bottom:1px solid var(--line); background:#fff; color:var(--muted); font:inherit; border-radius:0; }
-.chat-page .chat-panel.right.collapsed::after { display:none; }
-.chat-page .chat-panel.right.collapsed > .term-head { display:flex; flex:1; justify-content:center; border:0; padding:8px; writing-mode:vertical-rl; font-size:11px; }
-.chat-page .chat-panel.right.collapsed :is(.term-head-dots,.panel-toggle-icon) { display:none; }
 @container (max-width:800px) { .agent-execution-controls,.scientist-execution-controls { gap:6px; } }
 @container (max-width:600px) {
   .chat-page .composer-row { display:grid; grid-template-columns:minmax(0,1fr) 114px; gap:8px; }
@@ -231,7 +225,6 @@ select option:disabled, select option.model-unavailable { color: #929aa7; backgr
   .chat-page .composer-guidance span:first-child { display:inline; }
   .research-execution-controls .execution-availability-panel { bottom:calc(100% + 8px); }
 }
-@media(max-width:1200px) { .chat-page .chat-panel.right.collapsed > .term-head { writing-mode:horizontal-tb; padding:5px 10px; } }
 @media(max-width:620px) { .chat-page .composer textarea { height:88px; } .scientist-composer-footer > span { font-size:9px; } }
 
 @media(max-width:1200px) { .chat-page .session-files-toggle { top:0; } }

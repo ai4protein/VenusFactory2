@@ -4,8 +4,8 @@ import "./NewChatStart.css";
 
 const modes: WorkspaceChatMode[] = ["science_agent", "science_expert", "researcher"];
 const copy = {
-  science_agent: { title: ["What would you like to explore?", "今天想探索什么？"], hint: ["Ask questions, explore data and use tools.", "自由问答、分析数据、调用工具。"] },
-  science_expert: { title: ["What would you like to develop?", "你想研发什么？"], hint: ["PI-led research: plan, experiment, critique and improve.", "PI 主导科研协作，在实验与评议中迭代改进。"] },
+  science_agent: { title: ["What would you like to explore?", "今天想探索什么？"], hint: ["Ask about a protein, analyze data or find a tool.", "查蛋白、分析数据或查找工具。"] },
+  science_expert: { title: ["What would you like to develop?", "你想研发什么？"], hint: ["Plan and test a new method with a PI-led research team.", "PI 主导科研协作，在实验与评议中迭代改进。"] },
   researcher: { title: ["Which protein would you like to study?", "你想研究哪个蛋白？"], hint: ["Explore the evidence and build an in-depth report.", "检索信息、预测分析，生成深入的研究报告。"] },
 };
 

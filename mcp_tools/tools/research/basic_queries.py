@@ -146,7 +146,7 @@ async def gget_query(**kwargs):
     python = gget_python(ROOT)
     if not python.is_file():
         return {'status': 'unavailable', 'provider': 'gget', 'summary': 'The gget query runtime is not installed on this server.'}
-    from backend.web_v2.job_queue import resource_slot
+    from backend.scheduler import resource_slot
     async with resource_slot('api:gget', kind='public-genomics'):
         with tempfile.TemporaryDirectory(prefix='venus-gget-') as cwd:
             env = {'PATH': '/usr/bin:/bin', 'HOME': cwd, 'TMPDIR': cwd, 'LANG': 'C.UTF-8', 'PYTHONDONTWRITEBYTECODE': '1',

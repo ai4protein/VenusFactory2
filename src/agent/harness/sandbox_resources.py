@@ -143,8 +143,8 @@ def memory_headroom():
 
 def assert_active_job():
     """Stopped/paused/expired parent tasks cannot acquire or retain a sandbox."""
-    from backend.web_v2.job_queue import JobQueue, QueueCancelled, _held_slot
-    identities={x for x in [_held_slot.get(),os.getenv('VENUS_QUEUE_JOB_ID')] if x}
+    from backend.scheduler import JobQueue, QueueCancelled, current_slot_id
+    identities={x for x in [current_slot_id(),os.getenv('VENUS_QUEUE_JOB_ID')] if x}
     if not identities:return
     queue=JobQueue()
     for identity in identities:
@@ -173,7 +173,7 @@ class Reservations:
 
     @contextmanager
     def locked(self):
-        from backend.web_v2.job_queue import process_token, stop_process_tree
+        from backend.scheduler import process_token, stop_process_tree
         descriptor=os.open(self.root/'lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
         with os.fdopen(descriptor,'r+') as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
@@ -200,7 +200,7 @@ class Reservations:
                 temp.write_text(updated);temp.chmod(0o600);os.replace(temp,self.path)
 
     def acquire(self, workspace, limits):
-        from backend.web_v2.job_queue import process_token
+        from backend.scheduler import process_token
         identity=uuid.uuid4().hex
         owner=hashlib.sha256((os.getenv('VENUS_QUEUE_OWNER') or str(Path(workspace).resolve())).encode()).hexdigest()
         workspace_id=hashlib.sha256(str(Path(workspace).resolve()).encode()).hexdigest()
@@ -221,7 +221,7 @@ class Reservations:
         return identity
 
     def child(self, identity, pid):
-        from backend.web_v2.job_queue import process_token
+        from backend.scheduler import process_token
         with self.locked() as rows:
             row=next(r for r in rows if r['id']==identity)
             row.update(child_pid=pid,child_token=process_token(pid))

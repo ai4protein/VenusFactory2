@@ -1,0 +1,371 @@
+/* ── Clarification Form ── */
+.clarification-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.clarification-question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clarification-question-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #4a3f35;
+}
+
+.clarification-multi-hint {
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--muted, #9a8c7a);
+  margin-left: 6px;
+}
+
+.clarification-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.clarification-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  background: rgba(255, 255, 255, 0.7);
+  transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.clarification-option:hover {
+  background: rgba(230, 213, 187, 0.3);
+}
+
+.clarification-option.selected {
+  background: rgba(230, 213, 187, 0.55);
+  border-color: rgba(144, 119, 88, 0.5);
+}
+
+.clarification-option input[type="radio"],
+.clarification-option input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #8b6f5a;
+}
+
+.clarification-custom-input {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.84rem;
+  max-width: 400px;
+}
+
+.clarification-submit {
+  align-self: flex-start;
+  padding: 8px 24px;
+  background: linear-gradient(135deg, #e6d5bb 0%, #dcc4a2 100%);
+  border: 1px solid rgba(144, 119, 88, 0.4);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.clarification-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ebddc7 0%, #dfcaaa 100%);
+}
+
+.clarification-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Plan Editor ── */
+.plan-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.plan-editor-step {
+  border: 1px solid var(--line, #e0d6c8);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.plan-editor-step-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.plan-editor-step-num {
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: #4a3f35;
+}
+
+.plan-editor-tool-badge {
+  font-size: 0.76rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: rgba(139, 111, 90, 0.12);
+  color: #8b6f5a;
+  font-family: monospace;
+}
+
+.plan-editor-step-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.plan-editor-btn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.plan-editor-btn:hover:not(:disabled) {
+  background: rgba(230, 213, 187, 0.4);
+}
+
+.plan-editor-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.plan-editor-btn-delete {
+  color: #c0392b;
+  border-color: rgba(192, 57, 43, 0.3);
+}
+
+.plan-editor-btn-delete:hover:not(:disabled) {
+  background: rgba(192, 57, 43, 0.08);
+}
+
+.plan-editor-desc {
+  width: 100%;
+  border: 1px solid var(--line, #e0d6c8);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 0.86rem;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.plan-editor-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* Secondary: confirm only (step-by-step pauses) */
+.plan-editor-confirm {
+  padding: 8px 18px;
+  background: transparent;
+  color: var(--muted, #6b5e4f);
+  border: 1px solid var(--line, #e0d6c8);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 500;
+  order: 2;
+}
+
+.plan-editor-confirm:hover:not(:disabled) {
+  background: rgba(230, 213, 187, 0.35);
+  border-color: var(--line-strong, #c9b9a0);
+  color: var(--text, #3a3128);
+}
+
+.plan-editor-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary recommended: confirm & auto-execute */
+.plan-editor-auto-execute {
+  padding: 8px 24px;
+  background: #4a3f33;
+  color: #fff;
+  border: 1px solid #4a3f33;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  order: 1;
+}
+.plan-editor-auto-execute:hover:not(:disabled) {
+  background: #3a3128;
+  border-color: #3a3128;
+}
+.plan-editor-auto-execute:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #a89b8a;
+  border-color: #a89b8a;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Iteration Decision */
+.iteration-decision {
+  margin-top: 8px;
+}
+.iteration-decision-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.iteration-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition: all 0.15s;
+  min-width: 150px;
+  flex: 1;
+}
+.iteration-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--surface-strong);
+  box-shadow: 0 2px 8px rgba(24, 56, 45, 0.1);
+}
+.iteration-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.iteration-btn-icon {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+.iteration-btn-satisfied .iteration-btn-icon { color: #4a9; }
+.iteration-btn-modify .iteration-btn-icon { color: #c87; }
+.iteration-btn-continue .iteration-btn-icon { color: #68a; }
+.iteration-btn-label {
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+.iteration-btn-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Step Checkpoint */
+.step-checkpoint {
+  margin-top: 8px;
+}
+.step-checkpoint-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.step-checkpoint-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.step-checkpoint-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--surface-strong);
+}
+.step-checkpoint-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.step-checkpoint-btn-icon {
+  font-size: 0.9rem;
+}
+.step-checkpoint-btn-continue { color: var(--text); }
+.step-checkpoint-btn-rewrite { color: var(--accent, #6366f1); }
+.step-checkpoint-btn-abort { color: var(--muted); }
+.step-checkpoint-btn-primary {
+  background: #4a3f33;
+  color: #fff !important;
+  border-color: #4a3f33;
+}
+.step-checkpoint-btn-primary:hover:not(:disabled) {
+  background: #3a3128;
+  border-color: #3a3128;
+  color: #fff !important;
+}
+
+.sub-report-comment-area {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.sub-report-comment-input {
+  width: 100%;
+  min-height: 70px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.84rem;
+  resize: vertical;
+  background: var(--surface-strong);
+  color: var(--text);
+  font-family: inherit;
+}
+.sub-report-comment-input:focus {
+  outline: none;
+  border-color: var(--line-strong);
+}
+.sub-report-submit-btn {
+  align-self: flex-end;
+}
+
+/* Report Download Button */
+.report-download-btn {
+  background: linear-gradient(135deg, #e6d5bb 0%, #dcc4a2 100%);
+  border: 1px solid rgba(144, 119, 88, 0.4);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.report-download-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ebddc7 0%, #dfcaaa 100%);
+}
+.report-download-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

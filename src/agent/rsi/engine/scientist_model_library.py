@@ -637,30 +637,35 @@ class ScientistModelLibrary:
             self._bind_verified(entry_id, self._binding(entry_id), value)
         return resolved
 
+    def _indexed_entry(self, index):
+        key_id = _identity(index.stem)
+        entry_id = _read(safe_child(self.root, "index/" + index.name))["entry_id"]
+        entry = self._object("entries", entry_id)
+        _require(digest(entry["key"]) == key_id, "Model index scope changed")
+        return key_id, entry_id, entry
+
     def _indexed_entries(self):
         for index in sorted((self.root / "index").glob("*.json")):
-            key_id = _identity(index.stem)
-            entry_id = _read(safe_child(self.root, "index/" + index.name))["entry_id"]
-            entry = self._object("entries", entry_id)
-            _require(digest(entry["key"]) == key_id, "Model index scope changed")
-            yield key_id, entry_id, entry
+            yield self._indexed_entry(index)
 
     def discovery_metadata(self):
-        """Read canonical publication metadata without scanning superseded origins."""
+        """Read pinned records in index order, with bounded I/O on shared storage."""
+        from concurrent.futures import ThreadPoolExecutor
         from .model_curation import effective_archived
 
         archived = effective_archived(self)
-        models = []
-        for key_id, entry_id, entry in self._indexed_entries():
+
+        def read_record(index):
+            key_id, entry_id, entry = self._indexed_entry(index)
             if entry_id in archived:
-                continue
+                return None
             origin = self._object("origins/" + key_id, entry["canonical_origin"])
             packet = self._object("packets", entry["packet_id"])
             _require(
                 origin["key_id"] == key_id and origin["packet_id"] == entry["packet_id"],
                 "Model binding changed",
             )
-            models.append({
+            return {
                 "entry_id": entry_id,
                 "key": entry["key"],
                 "origin": {
@@ -668,7 +673,19 @@ class ScientistModelLibrary:
                     if k in origin
                 },
                 "plugin_sha256": packet.get("assessment", {}).get("plugin_sha256"),
-            })
+            }
+
+        paths = sorted((self.root / "index").glob("*.json"))
+        if len(paths) <= 32:
+            models = [record for path in paths if (record := read_record(path)) is not None]
+        else:
+            # map preserves order. Bound pending reads as well as thread count
+            # so an invalid entry cannot leave a whole library queued behind it.
+            models = []
+            with ThreadPoolExecutor(max_workers=4, thread_name_prefix="rsi-index") as pool:
+                for start in range(0, len(paths), 32):
+                    batch = pool.map(read_record, paths[start:start + 32])
+                    models.extend(record for record in batch if record is not None)
         return {
             "models": models,
             "indexed_entries": len(models),

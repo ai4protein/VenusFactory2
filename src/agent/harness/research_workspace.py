@@ -69,7 +69,7 @@ async def _run_python(workspace, control, script, timeout=120, *, on_progress=No
     return result
 
 async def run_python(workspace, control, script, timeout=120, *, on_progress=None, argv=None):
-    from backend.web_v2.job_queue import resource_slot
+    from backend.scheduler import resource_slot
     def waiting(job):
         if on_progress:on_progress({'status':'queued','tool':'run_research_python','script':script,'elapsed_seconds':0,'stdout_tail':'','stderr_tail':'','queue':job})
     async with resource_slot('cpu',kind='research:python',on_wait=waiting):

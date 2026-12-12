@@ -27,6 +27,7 @@ jobs:
           TRANSFORMERS_OFFLINE: '1'
         run: >-
           python -m pytest -q tests/web/test_http_security.py tests/jobs/test_worker_lifecycle.py
+          tests/jobs/test_queue_watch.py tests/jobs/test_queue_contention.py tests/jobs/test_scheduler_boundary.py
           tests/platform/test_repository_state_exclusions.py tests/platform/test_layout_checks.py tests/platform/test_incremental_install.py
           tests/platform/test_initialize.py tests/platform/test_skill_validation.py tests/platform/test_hub_progress.py
           tests/platform/test_dependency_audit.py tests/platform/test_legacy_install.py tests/platform/test_torch_detect.py
@@ -71,7 +72,7 @@ jobs:
           tests/researcher/test_research_review_recovery.py tests/researcher/test_research_measurements.py
           tests/harness/test_research_algorithm_checks.py tests/harness/test_focused_repair.py tests/harness/test_outbound_strings.py
           tests/harness/test_role_context.py tests/harness/test_web_research_role_context.py
-          tests/harness/test_native_expert_team.py tests/harness/test_native_expert_audit.py
+          tests/harness/test_native_expert_team.py tests/harness/test_native_expert_audit.py tests/harness/test_harness_archive.py
           tests/harness/test_scientist_tool_policy.py
           tests/harness/providers/test_claude_events.py
           tests/harness/providers/test_dsh_compaction.py tests/harness/test_gateway_diagnostics.py
@@ -115,7 +116,7 @@ jobs:
           "pytest>=8,<10" "pytest-asyncio>=1" "python-dotenv>=1.1.1" "PyYAML>=6.0.2"
           "httpx>=0.28.1" "aiohttp>=3.14.5" "fastapi>=0.162.0" "fastmcp>=3.4.11"
           "uvicorn>=0.41.0" "psutil>=6" "jsonschema>=4.26,<5"
-          "numpy>=2,<3" "pandas>=2.2,<3" "biopython>=1.88" "langchain-core>=1.7.4"
+          "numpy>=2,<3" "pandas>=2.2,<3" "biopython>=1.88" "langchain-core>=1.7.4" "python-multipart>=0.0.22"
           "langgraph>=1.2.19" "huggingface_hub>=1.5.0" "biotite>=1.4.0"
           "langchain-community>=0.4.1" "matplotlib>=3.10.3" "networkx>=3"
           "fake-useragent>=2.1.0" "beautifulsoup4>=4.13.4" "zeep>=4.3.3"
@@ -127,7 +128,7 @@ jobs:
           python -B -m pytest -q -p no:cacheprovider --junitxml=cluster-results.xml
           tests/jobs/test_compute_pbs.py tests/jobs/test_compute_slurm.py
           tests/jobs/test_cluster_*.py tests/jobs/test_pbs_*.py
-          tests/jobs/test_job_queue.py tests/jobs/test_durable_tasks.py
+          tests/jobs/test_job_queue.py tests/jobs/test_durable_tasks.py tests/jobs/test_custom_job_reads.py
           tests/platform/test_harness_candidate_sandbox.py
       - name: Require executed sandbox coverage without skipped tests
         id: cluster-results
@@ -224,12 +225,12 @@ jobs:
           OPENBLAS_NUM_THREADS: '1'
         run: >-
           python -m pytest -q --junitxml="$RUNNER_TEMP/model-registry.xml" tests/rsi/test_inference_audit.py
-          tests/rsi/test_model_library_verification.py tests/rsi/test_atomic_json.py
+          tests/rsi/test_model_library_verification.py tests/rsi/test_atomic_json.py tests/rsi/test_evolved_catalog_cache.py
           tests/rsi/test_model_lifecycle.py tests/rsi/test_prediction_replay.py tests/rsi/test_prediction_batches.py
           tests/rsi/test_prediction_result_delivery.py tests/rsi/test_scoped_model_discovery.py
           tests/rsi/test_model_tasks.py tests/rsi/test_science_goal.py tests/rsi/test_shared_science_goal.py
           tests/rsi/test_numerical_evidence.py tests/rsi/test_shared_model_publication.py
-          tests/researcher/test_research_source_review_flow.py tests/models/test_evolved_tool_scheduling.py tests/scientist/test_scientist_tool_scheduling.py
+          tests/researcher/test_research_source_review_flow.py tests/models/test_evolved_tool_scheduling.py tests/scientist/test_scientist_tool_scheduling.py tests/scientist/test_goal_queue_recovery.py
           tests/researcher/test_research_source_review.py tests/researcher/test_research_evidence.py
           tests/researcher/test_research_evidence_context.py tests/researcher/test_research_query_scope.py
           tests/rsi/test_package_layout.py tests/rsi/test_sabio_assay_tasks.py
@@ -238,11 +239,13 @@ jobs:
           tests/rsi/test_capability_discovery.py tests/mcp/test_platform_model_discovery.py
           tests/models/test_mutation_tool_contracts.py tests/harness/test_tool_disclosure.py
           tests/harness/test_capability_boundary.py tests/harness/test_selected_tool_contract.py
+          tests/models/test_factory_sequence_contract.py tests/web/test_platform_manual.py
           tests/harness/test_web_native_catalog.py tests/harness/test_context_relay.py
           tests/harness/test_research_handoff.py tests/harness/test_research_checkpoint_budget.py
           tests/models/test_design_docking_contracts.py tests/mcp/test_external_mcp_dispatch.py tests/models/test_external_models.py
           tests/web/test_model_plaza_performance.py tests/rsi/test_feedback_verification_scope.py
           tests/web/test_plaza_tools.py tests/web/test_workflow_removed.py tests/web/test_rsi_plaza.py
+          tests/web/test_advanced_batch_stream.py tests/models/test_custom_dataset_preview.py tests/models/test_custom_training_policy.py
           tests/web/test_api_startup.py tests/web/test_http_workflow_responsiveness.py tests/web/test_blocking_workflow.py tests/mcp/test_mcp_service_health.py
           tests/researcher/test_research_reference_context.py tests/researcher/test_research_pdb_kegg.py
           tests/researcher/test_research_uniprot_cache.py tests/researcher/test_research_report.py tests/researcher/test_research_longform.py tests/researcher/test_research_input_snapshot.py

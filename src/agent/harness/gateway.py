@@ -122,7 +122,7 @@ class EvidenceGateway(ModelGateway):
             self.record({"event": "upstream_retry_suppressed", "status": 429})
             return web.json_response({"error": "upstream_http_429"}, status=400)
         from urllib.parse import urlsplit
-        from backend.web_v2.job_queue import resource_slot
+        from backend.scheduler import resource_slot
         provider=(urlsplit(self.upstream_url).hostname or 'provider').lower()
         async with resource_slot('api:'+provider,kind='model-request'):
             deadline = time.monotonic() + self.timeout_s

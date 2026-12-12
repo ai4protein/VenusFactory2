@@ -182,7 +182,7 @@ async def _settle(task, *, propagate=False):
 
 
 async def _execute_bwrap(workspace, control, kind, payload, timeout, store, identity, limits, on_progress, *, gpu=None, argv=None):
-    from backend.web_v2.job_queue import QueueCancelled
+    from backend.scheduler import QueueCancelled
     if Path(control).resolve().is_relative_to(Path(workspace).resolve()):
         raise ValueError('Sandbox control must be outside the session mount')
     control=Path(control);control.mkdir(parents=True,exist_ok=True)
@@ -277,6 +277,6 @@ async def _execute_bwrap(workspace, control, kind, payload, timeout, store, iden
 
 
 async def run_shell(workspace, control, command_text, timeout=60):
-    from backend.web_v2.job_queue import resource_slot
+    from backend.scheduler import resource_slot
     async with resource_slot('cpu',kind='session:shell'):
         return await execute(workspace,control,'shell',command_text,timeout)

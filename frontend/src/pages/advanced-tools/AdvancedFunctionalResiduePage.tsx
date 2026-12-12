@@ -7,7 +7,7 @@ import {
   type AdvancedToolsMeta,
   uploadAdvancedToolFile
 } from "../../lib/advancedToolsApi";
-import { AdvancedToolsLayout } from "./AdvancedToolsLayout";
+import { ToolTaskLayout } from "../../components/ToolTaskLayout";
 import { AdvancedResultPanel } from "./AdvancedResultPanel";
 import { WorkspaceFilePicker } from "../../components/WorkspaceFilePicker";
 import { useLang } from "../../lib/i18n";
@@ -141,7 +141,8 @@ export function AdvancedFunctionalResiduePage({ workspaceEnabled }: AdvancedFunc
   }
 
   return (
-    <AdvancedToolsLayout
+    <ToolTaskLayout
+      variant="advanced"
       title={t.title}
       subtitle={t.subtitle}
       running={running}

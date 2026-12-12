@@ -80,7 +80,7 @@ def stage_dataset(train, valid, test, sequence_column, label_column, problem_typ
 def training_progress(logs, status):
     identity = os.getenv('VENUS_QUEUE_JOB_ID')
     if not identity: return
-    from backend.web_v2.job_queue import JobQueue
+    from backend.scheduler import JobQueue
     from mcp_tools.scheduler.jobs import save_json
     from agent.harness.session_boundary import public_value
     tail='\n'.join(logs[-40:])[-12000:]
