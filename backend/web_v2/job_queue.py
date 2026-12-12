@@ -10,6 +10,7 @@ from contextvars import ContextVar
 
 _held_slot = ContextVar("venus_held_resource_slot", default=None)
 from contextlib import contextmanager, asynccontextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -71,12 +72,27 @@ def stop_process_tree(pid, token):
 
 
 class JobQueue(DurableJobsMixin):
+    SCHEMA_VERSION = 1
+
     def __init__(self, root=None):
         default = Path.home()/'.local/share/venusfactory/job-queue'/hashlib.sha256(str(PROJECT).encode()).hexdigest()[:16]
         self.root = Path(root or os.getenv('VENUS_JOB_QUEUE_ROOT') or default).resolve()
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.db = self.root/'jobs.sqlite3'
+        # Readers and idle workers instantiate this facade on each request.
+        # Avoid a writer lock once the current schema is committed.
         with self.connection() as c:
+            if c.execute('PRAGMA user_version').fetchone()[0] >= self.SCHEMA_VERSION:
+                return
+        self._migrate()
+
+    def _migrate(self):
+        # SQLite cannot switch journal mode inside BEGIN IMMEDIATE. Serialize
+        # first boot across API processes, then check the version again.
+        with (self.root / '.schema.lock').open('a') as lock, self.connection() as c:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if c.execute('PRAGMA user_version').fetchone()[0] >= self.SCHEMA_VERSION:
+                return
             c.execute('PRAGMA journal_mode=WAL')
             c.execute('BEGIN IMMEDIATE')
             c.execute('''CREATE TABLE IF NOT EXISTS jobs (
@@ -86,8 +102,11 @@ class JobQueue(DurableJobsMixin):
                 message TEXT DEFAULT '', exit_code INTEGER, metadata TEXT NOT NULL)''')
             c.execute('CREATE INDEX IF NOT EXISTS scheduling ON jobs(resource,status,created)')
             self.initialize_tasks(c)
+            c.execute('''CREATE INDEX IF NOT EXISTS jobs_active_owner ON jobs(owner)
+                         WHERE status IN ('queued','running')''')
+            self.db.chmod(0o600)
+            c.execute(f'PRAGMA user_version={self.SCHEMA_VERSION}')
             c.commit()
-        self.db.chmod(0o600)
 
     @contextmanager
     def connection(self, write=False):
@@ -214,6 +233,12 @@ class JobQueue(DurableJobsMixin):
         return results
 
     def get(self, identity, owner=None):
+        with self.connection() as c:
+            row = c.execute('SELECT * FROM jobs WHERE id=?', (identity,)).fetchone()
+            if not row or (owner is not None and row['owner'] != owner):
+                raise FileNotFoundError(identity)
+            if row['status'] in TERMINAL:
+                return self._positioned_rows(c, [row])[0]
         with self.connection(True) as c:
             self._recover(c)
             row = c.execute('SELECT * FROM jobs WHERE id=?', (identity,)).fetchone()
@@ -230,14 +255,16 @@ class JobQueue(DurableJobsMixin):
     def public(self, identity, owner=None):
         return self.public_row(self.get(identity, owner))
 
-    def list_rows(self, owner, kind=None, *, kind_prefix=None):
+    def list_rows(self, owner, kind=None, *, kind_prefix=None, limit=100):
         """Read one owner-scoped scheduler snapshot, including internal metadata."""
         query = """
             SELECT * FROM jobs WHERE owner=? AND (? IS NULL OR kind=?)
                 AND (? IS NULL OR substr(kind,1,length(?))=?)
-            ORDER BY created DESC LIMIT 100
+            ORDER BY created DESC LIMIT ?
         """
-        args = (owner, kind, kind, kind_prefix, kind_prefix, kind_prefix)
+        if limit is not None and (type(limit) is not int or limit < 0):
+            raise ValueError('Expected a nonnegative row limit or None')
+        args = (owner, kind, kind, kind_prefix, kind_prefix, kind_prefix, -1 if limit is None else limit)
         with self.connection() as c:
             rows = c.execute(query, args).fetchall()
             if all(r['status'] in TERMINAL for r in rows):
@@ -256,7 +283,9 @@ class JobQueue(DurableJobsMixin):
             r=c.execute('SELECT * FROM jobs WHERE id=?',(identity,)).fetchone()
             if not r or (owner is not None and r['owner']!=owner): raise FileNotFoundError(identity)
             if r['status'] not in TERMINAL:
-                if r['status']=='queued': c.execute("UPDATE jobs SET status='cancelled',finished=?,cancel_requested=1,message='Cancelled' WHERE id=?",(time.time(),identity))
+                if r['status'] == 'queued':
+                    c.execute("UPDATE jobs SET status='cancelled',finished=?,cancel_requested=1,message='Cancelled' WHERE id=?", (time.time(), identity))
+                    self._event(c, identity, 'run', {'run_id': identity, 'status': 'cancelled', 'message': 'Cancelled'})
                 else: c.execute("UPDATE jobs SET cancel_requested=1,message='Stopping' WHERE id=?",(identity,))
         return self.public(identity,owner)
 

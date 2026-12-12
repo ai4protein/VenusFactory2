@@ -70,6 +70,14 @@ class DurableJobsMixin:
         from .job_queue import process_token
         pid=os.getpid();token=process_token(pid)
         if not token:raise RuntimeError('Worker identity unavailable')
+        # An empty family is the common case. This read is only a hint.
+        # Always re-evaluate eligibility under the transaction below.
+        with self.connection() as c:
+            pending = c.execute("""SELECT 1 FROM jobs WHERE namespace=? AND status='queued'
+                                   AND resource GLOB ? AND dispatch IS NOT NULL LIMIT 1""",
+                                (namespace, 'api:*' if family == 'api' else family)).fetchone()
+            if not pending:
+                return None
         with self.connection(True) as c:
             self._recover(c)
             resources=[r[0] for r in c.execute("SELECT DISTINCT resource FROM jobs WHERE namespace=? AND status='queued' AND dispatch IS NOT NULL",(namespace,)) if r[0].split(':')[0]==family]
@@ -91,6 +99,21 @@ class DurableJobsMixin:
 
     @staticmethod
     def lease_seconds():return max(5,float(os.getenv('VENUS_QUEUE_LEASE_SECONDS','30')))
+
+    def execution_cancelled(self, identity, lease, parent=None):
+        """Read a single fenced worker/parent snapshot without running recovery."""
+        with self.connection() as c:
+            row = c.execute("""
+                SELECT j.cancel_requested, j.lease_until, p.status AS parent_status,
+                       p.cancel_requested AS parent_cancelled
+                FROM jobs j LEFT JOIN jobs p ON p.id=?
+                WHERE j.id=? AND j.lease=? AND j.status='running'
+            """, (parent, identity, lease)).fetchone()
+        if not lease or not row or not row['lease_until'] or row['lease_until'] <= time.time():
+            raise LeaseLost('Task lease is no longer current')
+        return bool(row['cancel_requested'] or (
+            parent and (row['parent_cancelled'] or row['parent_status'] not in ACTIVE)
+        ))
 
     def heartbeat(self, identity, lease):
         with self.connection(True) as c:
