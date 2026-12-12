@@ -129,6 +129,61 @@ function pageHandler(name, bindings) {
   const code = ts.transpileModule(definition, { compilerOptions: { target: ts.ScriptTarget.ES2020 } }).outputText;
   return new Function(...Object.keys(bindings), `${code}; return ${name};`)(...Object.values(bindings));
 }
+test('a slow history load respects the selected view, draft and pending first turn', async () => {
+  for (const state of ['report', 'topic', 'typing', 'sending', 'unmounted', 'empty', 'restore']) {
+    const history = deferred();
+    const visibleModeRef = { current: null }, viewMounted = { current: true };
+    const sessionLoad = { current: { revision: 0, target: '', pending: false } };
+    const runningRef = { current: false }, draftInProgress = { current: false };
+    const actions = [];
+    const bootstrap = pageHandler('bootstrapSession', {
+      activeModeRef: { current: 'science_agent' }, visibleModeRef, viewMounted,
+      sessionLoad, runningRef, draftInProgress, modeChoiceRevision: { current: 0 },
+      sessionCreation: { current: null }, addingFilesRef: { current: false },
+      setError() {}, refreshChatQuota: async () => ({ mode: 'local' }),
+      fetchSessions: () => history.promise,
+      sessionStorage: { getItem: () => null }, activeSessionStorageKey: () => 'id',
+      LEGACY_SESSION_STORAGE_KEY: 'old', sessionCandidates: rows => rows.map(row => row.session_id),
+      createAndActivateSession: () => actions.push('new'),
+      refreshCurrentSession: async id => { actions.push(id); },
+    });
+    const ready = bootstrap();
+    if (state === 'report') visibleModeRef.current = 'researcher';
+    if (state === 'topic') sessionLoad.current.revision++;
+    if (state === 'typing') draftInProgress.current = true;
+    if (state === 'sending') runningRef.current = true;
+    if (state === 'unmounted') viewMounted.current = false;
+    history.resolve(['empty', 'report', 'sending'].includes(state) ? [] : [{ session_id: 'previous' }]);
+    await ready;
+    assert.deepEqual(actions, state === 'empty' ? ['new'] : state === 'restore' ? ['previous'] : [], state);
+  }
+});
+
+test('a late Scientist session can finish its submission without claiming the next draft', async () => {
+  const first = deferred(), second = deferred(), responses = [first, second];
+  const calls = [];
+  const sessionCreation = { current: null }, sessionLoad = { current: { target: '', revision: 1 } };
+  const view = { sessionId: '', sessionLoad, activeModeRef: { current: 'science_expert' },
+    visibleModeRef: { current: 'scientist' }, viewMounted: { current: true } };
+  const ensure = pageHandler('ensureGoalSession', {
+    ...view, sessionCreation, currentSessionView: pageHandler('currentSessionView', view),
+    createChatSession: () => responses.shift().promise,
+    moveResearchDraft: (_, key) => calls.push(key), rememberActiveSession: (_, sid) => calls.push(sid),
+    setSessionId: sid => calls.push(sid), syncSessionUrl: sid => calls.push(sid),
+  });
+  const old = ensure();
+  sessionLoad.current.revision++;
+  const next = ensure();
+  first.resolve({ session_id: 'old' });
+  assert.equal(await old, 'old');
+  assert.deepEqual(calls, []);
+  const repeat = ensure();
+  second.resolve({ session_id: 'new' });
+  assert.deepEqual(await Promise.all([next, repeat]), ['new', 'new']);
+  assert.deepEqual(calls, ['scientist:new', 'new', 'new', 'new']);
+  assert.equal(sessionCreation.current, null);
+});
+
 function pageFixture() {
   const sessionLoad = { current: { target: 'first', revision: 1, pending: false } };
   const activeModeRef = { current: 'science_agent' }, visibleModeRef = { current: 'agent' };

@@ -45,7 +45,7 @@ export function ResearchRevision({ goal, sessionId, onSaved }: { goal: ScienceGo
           <textarea required maxLength={2000} aria-label={`${zh ? "验收标准" : "Acceptance"} ${index + 1}`} value={step.acceptance} rows={2} onChange={e => setPlan({ ...plan, steps: plan.steps.map(s => s.id === step.id ? { ...s, acceptance: e.target.value } : s) })}/>
         </div><button type="button" disabled={plan.steps.length === 1} aria-label={zh ? "删除步骤" : "Remove step"} onClick={() => setPlan({ ...plan, steps: plan.steps.filter(s => s.id !== step.id) })}>×</button></div>)}
         <button type="button" disabled={plan.steps.length >= 24} onClick={() => setPlan({ ...plan, steps: [...plan.steps, { id: browserUuid(), title: "", acceptance: "" }] })}>{zh ? "+ 添加步骤" : "+ Add step"}</button></>}
-      <ResearchInputs ensureSession={async () => sessionId} value={attachments} onChange={setAttachments} onBusy={setUploading} disabled={busy}/>
+      <ResearchInputs sessionId={sessionId} ensureSession={async () => sessionId} value={attachments} onChange={setAttachments} onBusy={setUploading} disabled={busy}/>
       {error && <p role="alert" className="mp-error">{error}</p>}
       <button type="submit" className="research-save" disabled={busy || uploading || (!planChanged && !text.trim() && !attachments.length)}>{busy ? (zh ? "保存中…" : "Saving…") : goal.worker_alive ? (zh ? "下一轮应用" : "Apply next iteration") : (zh ? "保存并继续" : "Save and continue")}</button>
     </form>}

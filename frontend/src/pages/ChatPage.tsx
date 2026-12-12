@@ -91,7 +91,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   const [sessionId, setSessionId] = useState<string>("");
   const sessionLoad = useRef({ target: "", revision: 0, pending: false });
   const sessionPreviews = useRef(new SessionPreviewCache<ChatSnapshot>());
-  const sessionCreation = useRef<Promise<string> | null>(null);
+  const sessionCreation = useRef<{ promise: Promise<string>; ownsView: () => boolean } | null>(null);
   useLayoutEffect(() => {
     if (!sessionLoad.current.pending && sessionLoad.current.target !== sessionId) {
       sessionLoad.current = { target: sessionId, revision: sessionLoad.current.revision + 1, pending: false };
@@ -148,7 +148,9 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
 
   const [filePicker, setFilePicker] = useState<AttachmentPanel>(null);
   const [agentDrafts] = useState(() => new AgentDrafts());
+  const draftInProgress = useRef(false);
   useLayoutEffect(() => {
+    if (chatMode === "science_agent") draftInProgress.current = Boolean(message || files.length || workspaceFiles.length);
     const owner = chatMode === "science_agent" ? sessionId : "";
     const restored = agentDrafts.sync(owner, { message, files, workspaceFiles });
     if (!restored) return;
@@ -174,15 +176,16 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     if (runningRef.current && (routeSessionId !== sessionLoad.current.target || routeMode !== activeModeRef.current)) {
       detachStream();
     }
-    if (freshDraftId && !routeSessionId) {
-      if (routeMode !== "researcher") {
-        if (routeMode !== activeModeRef.current || researcherMode) handleChatModeChange(routeMode, "", false);
-        createAndActivateSession(false, claimNewChatDraft(routeMode, freshDraftId, sessionStorage));
-      }
+    if (routeMode === "researcher") {
+      // Researcher has its own selection. Invalidate pending chat reads even
+      // for a new report, without cancelling a background run.
+      sessionLoad.current = { target: sessionId, revision: sessionLoad.current.revision + 1, pending: false };
       void Promise.all([refreshChatQuota(), fetchSessions()]).catch(() => {});
       return;
     }
-    if (routeMode === "researcher") {
+    if (freshDraftId && !routeSessionId) {
+      if (routeMode !== activeModeRef.current) handleChatModeChange(routeMode, "", false);
+      createAndActivateSession(false, claimNewChatDraft(routeMode, freshDraftId, sessionStorage));
       void Promise.all([refreshChatQuota(), fetchSessions()]).catch(() => {});
       return;
     }
@@ -227,24 +230,28 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   }
 
   async function ensureGoalSession() {
-    if (scientistSessionId) return scientistSessionId;
-    if (sessionCreation.current) return sessionCreation.current;
-    sessionCreation.current = (async () => {
-      const created = await createChatSession("science_expert");
-      moveResearchDraft("scientist:draft", "scientist:" + created.session_id);
-      rememberActiveSession("science_expert", created.session_id);
-      if (activeModeRef.current === "science_expert" && visibleModeRef.current !== "researcher") {
+    if (sessionId) return sessionId;
+    const pending = sessionCreation.current;
+    if (pending?.ownsView()) return pending.promise;
+    const ownsView = currentSessionView();
+    const promise = createChatSession("science_expert").then(created => {
+      // The original submission still owns its ID after navigation, but
+      // only the initiating draft may claim the URL or move its attachments.
+      if (ownsView()) {
+        moveResearchDraft("scientist:draft", "scientist:" + created.session_id);
+        rememberActiveSession("science_expert", created.session_id);
         setSessionId(created.session_id);
         syncSessionUrl(created.session_id, "science_expert", true);
       }
       return created.session_id;
-    })();
-    try { return await sessionCreation.current; }
-    finally { sessionCreation.current = null; }
+    });
+    sessionCreation.current = { promise, ownsView };
+    try { return await promise; }
+    finally { if (sessionCreation.current?.promise === promise) sessionCreation.current = null; }
   }
 
   function createAndActivateSession(updateUrl = true, resetDraft = true) {
-    if (startingTurn || sessionCreation.current) return;
+    if (startingTurn) return;
     detachStream();
     if (updateUrl) syncSessionUrl("", activeModeRef.current);
     // A new conversation starts as a local draft, not a persisted empty row.
@@ -304,17 +311,23 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     setError("");
     const quotaRequest = refreshChatQuota();
     const sessionsRequest = fetchSessions().catch(() => sessions);
-    const [, list] = await Promise.all([quotaRequest, sessionsRequest]);
+    const [quota, list] = await Promise.all([quotaRequest, sessionsRequest]);
+    // A late initial read must not replace an explicit selection or the
+    // first turn while its session ID is still being allocated.
+    const stillIdle = () => viewMounted.current && visibleModeRef.current !== "researcher" &&
+      sessionLoad.current.revision === bootstrapRevision && !runningRef.current &&
+      !draftInProgress.current && !addingFilesRef.current && !sessionCreation.current;
+    if (!stillIdle()) return;
     const mode = activeModeRef.current;
     const remembered = sessionStorage.getItem(activeSessionStorageKey(mode));
     if (remembered === "") return;
     const candidates = sessionCandidates(list, mode, remembered, sessionStorage.getItem(LEGACY_SESSION_STORAGE_KEY));
 
     for (const sid of candidates) {
-      if (sessionLoad.current.revision !== bootstrapRevision) return;
+      if (!stillIdle()) return;
       if (!list.find((s) => s.session_id === sid)) continue;
       try {
-        await refreshCurrentSession(sid, { localMode: (await quotaRequest)?.mode === "local", syncComposer: modeChoiceRevision.current === 0 });
+        await refreshCurrentSession(sid, { localMode: quota?.mode === "local", syncComposer: modeChoiceRevision.current === 0 });
         return;
       } catch {
         if (sessionLoad.current.target !== sid) return;
@@ -323,7 +336,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       }
     }
 
-    if (sessionLoad.current.revision === bootstrapRevision) createAndActivateSession();
+    if (stillIdle()) createAndActivateSession(false, false);
   }
 
   async function refreshCurrentSession(
@@ -349,8 +362,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       snapshotRef.current = preview;
       if (opts?.updateUrl !== false) syncSessionUrl(sid, requestedMode);
     } else if (sessionLoad.current.pending || sessionLoad.current.target !== sid) return;
-    const requestedSessionRevision = sessionLoad.current.revision;
-    const isCurrentRequest = () => viewMounted.current && activeModeRef.current === requestedMode && sessionLoad.current.revision === requestedSessionRevision && sessionLoad.current.target === sid;
+    const isCurrentRequest = currentSessionView(sid);
     try {
       const s = sanitizeChatSnapshot(await getChatSession(sid));
       if (!isCurrentRequest()) return;
@@ -756,7 +768,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
             <div className="timeline-wrap" ref={timelineRef} onScroll={rememberScroll}>
             {isNewChat && <NewChatStart scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || browserUuid()), { replace: true })}/>}
             <ResearcherPanel onHistoryActivity={onHistoryActivity} ref={researcherPanelRef} freshDraftId={freshDraftId} onHistoryChange={setResearchReports} routeJobId={researcherMode ? routeSessionId : undefined} onJobChange={(id, replace = false) => { if (visibleModeRef.current === "researcher") syncSessionUrl(id, "researcher", replace); }} noticeTarget={noticeTarget} active={researcherMode} lang={lang} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} />
-            <ScienceGoalPanel onHistoryActivity={onHistoryActivity} noticeTarget={noticeTarget} readOnly={!workspaceEnabled} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} sessionId={chatMode === "science_expert" ? sessionId : scientistSessionId} draftRevision={scientistDraftRevision} science={!researcherMode && chatMode === "science_expert"} busy={running}
+            <ScienceGoalPanel onDraftChange={editing => { draftInProgress.current = editing; }} onHistoryActivity={onHistoryActivity} noticeTarget={noticeTarget} readOnly={!workspaceEnabled} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} sessionId={chatMode === "science_expert" ? sessionId : scientistSessionId} draftRevision={scientistDraftRevision} science={!researcherMode && chatMode === "science_expert"} busy={running}
               ensureSession={ensureGoalSession} onRunning={setGoalRunning}
               onGoalStatus={(sid, status) => setGoalStatuses(previous => previous[sid] === status ? previous : { ...previous, [sid]: status })}
               onChanged={async (sid) => { if (visibleModeRef.current !== "researcher" && activeModeRef.current === "science_expert" && sid === scientistSessionId) void refreshCurrentSession(sid, { syncComposer: false }); await fetchSessions(); }} />

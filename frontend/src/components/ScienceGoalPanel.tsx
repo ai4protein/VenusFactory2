@@ -14,7 +14,7 @@ import { RunSpinner } from "./RunSpinner";
 import { useResearchDraft } from "../lib/useResearchDraft";
 import { isDailyQuotaMessage } from "../lib/onlineQuota";
 import { QueueState } from './QueueState';
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLang } from "../lib/i18n";
 import { goalCatalog, listGoals, createGoal, controlGoal, provideResearchInput, type GoalBudget, type GoalCatalog, type ScienceGoal } from "../lib/scienceGoals";
@@ -40,8 +40,9 @@ const statusNames: Record<string, [string, string]> = {
   running: ["Running", "执行中"], pending: ["Pending", "待执行"], needs_revision: ["Revising", "调整中"], failed: ["Needs attention", "需处理"],
 };
 
-export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, composerTarget, actionsTarget, footerTarget, sessionId, draftRevision = 0, science, busy, ensureSession, onRunning, onChanged, onGoalStatus, onHistoryActivity }: {
+export function ScienceGoalPanel({ onDraftChange, noticeTarget, readOnly, toolbarTarget, composerTarget, actionsTarget, footerTarget, sessionId, draftRevision = 0, science, busy, ensureSession, onRunning, onChanged, onGoalStatus, onHistoryActivity }: {
   noticeTarget: HTMLElement | null; readOnly: boolean; toolbarTarget: HTMLElement | null; composerTarget: HTMLElement | null; actionsTarget: HTMLElement | null; footerTarget: HTMLElement | null; sessionId: string; draftRevision?: number; science: boolean; busy: boolean; ensureSession: () => Promise<string>;
+  onDraftChange?: (editing: boolean) => void;
   onRunning: (running: boolean) => void; onChanged: (sid: string) => void | Promise<void>;
   onHistoryActivity: HistoryActivityCallback;
   onGoalStatus: (sid: string, status: string) => void;
@@ -84,6 +85,9 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
   const actionLocks = useRef(new Set<string>());
   const [pendingSessions, setPendingSessions] = useState(() => new Set<string>());
   const pending = pendingSessions.has(sessionId);
+  useLayoutEffect(() => {
+    if (science && !sessionId) onDraftChange?.(Boolean(objective || attachments.length || pending || uploading));
+  }, [science, sessionId, objective, attachments.length, pending, uploading, onDraftChange]);
   function setPending(sid: string, value: boolean) {
     if (value) actionLocks.current.add(sid);
     else actionLocks.current.delete(sid);
@@ -240,7 +244,7 @@ export function ScienceGoalPanel({ noticeTarget, readOnly, toolbarTarget, compos
   }
   const composerForm = <form id={formId} className="scientist-goal-form" onSubmit={e => { e.preventDefault(); submit(); }}>
       <div className="composer-textarea-wrap"><textarea aria-label={say("Research goal", "研究目标")} rows={4} onKeyDown={e => { if (submitsComposer({ key: e.key, shiftKey: e.shiftKey, altKey: e.altKey, isComposing: e.nativeEvent.isComposing, keyCode: e.nativeEvent.keyCode })) { e.preventDefault(); submit(); } }} minLength={active ? 0 : 5} maxLength={8000} value={active ? reply : objective} disabled={pending || busy || awaitingInteraction} onChange={e => active ? setReply(e.target.value) : setObjective(e.target.value)} placeholder={active ? say("Add a direction or adjust the plan…", "补充方向，或说明你想怎样调整计划…") : say("What would you like to develop? Add experimental data or a paper if available.", "你想研发什么？可以附上实验数据、论文或其他材料。")}/></div>
-      {<ResearchInputs ensureSession={ensureSession} value={attachments} onChange={setAttachments} onBusy={setUploading} buttonTarget={actionsTarget} transferTarget={composerTarget?.closest<HTMLElement>(".composer")} disabled={pending || busy || !catalog}/>}
+      {<ResearchInputs sessionId={sessionId} draftRevision={draftRevision} ensureSession={ensureSession} value={attachments} onChange={setAttachments} onBusy={setUploading} buttonTarget={actionsTarget} transferTarget={composerTarget?.closest<HTMLElement>(".composer")} disabled={pending || busy || !catalog}/>}
     </form>;
   const footer = !active ? <><details ref={settingsRef} className="research-settings"><summary>{say("Run settings", "运行设置")}</summary><div className="research-settings-popover"><div className="research-settings-heading"><strong>{say("Run settings", "运行设置")}</strong><button type="button" aria-label={say("Close run settings", "关闭运行设置")} onClick={() => { if (settingsRef.current) { settingsRef.current.open = false; settingsRef.current.querySelector("summary")?.focus(); } }}>×</button></div><div className="goal-options goal-options-pair"><label>{say("Maximum iterations", "最多迭代轮数")}<input type="number" min={1} max={catalog?.maximum_budget?.max_cycles || 32} value={budget.max_cycles} onChange={e => { const n = Math.max(1, Math.min(catalog?.maximum_budget?.max_cycles || 32, Number(e.target.value) || 1)); setBudget({ ...budget, max_cycles: n, model_calls: Math.min(n * 24, catalog?.maximum_budget?.model_calls || 768), tool_calls: Math.min(n * 12, catalog?.maximum_budget?.tool_calls || 384) }); }}/></label><label>{say("Time limit (hours)", "运行时长（小时）")}<input type="number" min={0.25} step={0.25} max={(catalog?.maximum_budget?.wall_seconds || 2419200) / 3600} value={budget.wall_seconds / 3600} onChange={e => setBudget({ ...budget, wall_seconds: Math.max(900, Math.min(catalog?.maximum_budget?.wall_seconds || 2419200, (Number(e.target.value) || 0.25) * 3600)) })}/></label></div></div></details><span>{say("Enter to send · Shift + Enter for a new line", "Enter 发送 · Shift + Enter 换行")}</span></> : <span>{currentGoal ? label(currentGoal.status) : ""}</span>;
   return <><section className="science-goal-panel" aria-label={say("Scientist research goals", "科学家研究目标")}>
