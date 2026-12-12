@@ -93,7 +93,9 @@ async def lifespan(app: FastAPI):
     try:
         from mcp_tools.scheduler.service import ensure_service
         await asyncio.to_thread(ensure_service)
+        app.state.mcp_ready = True
     except Exception:
+        app.state.mcp_ready = False
         logger.exception("Failed to start VenusFactory MCP HTTP server (kimi engine will not work)")
 
     try:
@@ -198,9 +200,16 @@ async def lifespan(app: FastAPI):
     except Exception:
         logger.exception("Failed to start chat session TTL cleanup task")
 
+    from backend.web_v2.queue_watch import QueueWatch
+    app.state.queue_watch = QueueWatch()
+    queue_task = asyncio.create_task(app.state.queue_watch.run(), name="queue-watch")
+    mcp_task = asyncio.create_task(_monitor_mcp(app), name="mcp-watch")
     try:
         yield
     finally:
+        for task in (queue_task, mcp_task):
+            task.cancel()
+        await asyncio.gather(queue_task, mcp_task, return_exceptions=True)
         if session_cleanup_task is not None:
             session_cleanup_task.cancel()
             try:
@@ -323,7 +332,35 @@ def create_response(
     }
 
 
+async def _monitor_mcp(app):
+    """Use the existing service identity check and startup lock to recover a lost MCP process."""
+    while True:
+        await asyncio.sleep(15)
+        try:
+            from mcp_tools.scheduler.service import ensure_service
+            await asyncio.to_thread(ensure_service)
+            app.state.mcp_ready = True
+        except Exception:
+            if app.state.mcp_ready:
+                logger.exception("MCP unavailable; retrying in the background")
+            app.state.mcp_ready = False
+
+
 # ---------- Health and download ----------
+@app.get("/ready", include_in_schema=False)
+async def readiness_check():
+    """A cached scheduler signal, with no owner, queue or deployment details."""
+    from fastapi.responses import JSONResponse
+    watch = getattr(app.state, "queue_watch", None)
+    ready = bool(watch and watch.ready() and getattr(app.state, "mcp_ready", False)) and all(
+        root.is_dir() and os.access(root, os.W_OK | os.X_OK)
+        for root in (WEB_V2_UPLOAD_ROOT, WEB_V2_RESULTS_ROOT, WEB_V2_MANIFESTS_ROOT)
+    )
+    return JSONResponse({"ready": ready}, status_code=200 if ready else 503,
+                        headers={"Cache-Control": "no-store"})
+
+
+
 @app.get("/health", response_model=StandardResponse)
 async def health_check():
     try:

@@ -56,6 +56,8 @@ def service_plan(args, inherited=None):
         env = dict(base, WEBUI_V2_MODE=mode, VENUS_RUNTIME_ROOT=str(args.runtime_root.resolve()),
                    PYTHONUNBUFFERED="1", PYTHONDONTWRITEBYTECODE="1")
         env.update({name: str(runtime / area) for name, area in AREAS.items()})
+        if args.mode == "both" and env.get("VENUS_QUEUE_GPU_SLOTS", "1") == "1":
+            env["VENUS_SHARED_GPU_GATE"] = str(args.runtime_root.resolve() / "services" / "gpu.lock")
         env["KIMI_CODE_HOME"] = str(runtime / "control/kimi")
         if mode == "local":
             env.update(KIMI_PORT=str(args.local_kimi_port), KIMI_EXTERNAL="0",
@@ -119,11 +121,11 @@ API_READINESS_CONTRACTS = (
 _MAX_READINESS_BYTES = 1024 * 1024
 
 
-def readiness_failure(port, kind):
+def readiness_failure(port, kind, *, lightweight=False):
     """Probe workspace contracts without executing models or returning response bodies."""
     if kind not in {"api", "mcp"}:
         raise ValueError("Unknown service kind")
-    path = "/health"
+    path = "/ready" if lightweight and kind == "api" else "/health"
 
     def read():
         with urlopen(f"http://127.0.0.1:{port}{path}", timeout=2) as response:
@@ -134,12 +136,20 @@ def readiness_failure(port, kind):
 
     try:
         health = read()
+        if path == "/ready":
+            if isinstance(health, dict) and health.get("ready") is True:
+                return None
+            return {"path": path, "reason": "runtime unavailable"}
         ready = isinstance(health, dict) and (
             health.get("status") == "ready" if kind == "mcp" else health.get("success") is True
         )
         if not ready:
             return {"path": path, "reason": "service is not healthy"}
         if kind == "api":
+            path = "/ready"
+            runtime = read()
+            if not isinstance(runtime, dict) or runtime.get("ready") is not True:
+                return {"path": path, "reason": "runtime unavailable"}
             for path, fields in API_READINESS_CONTRACTS:
                 value = read()
                 if not isinstance(value, dict) or any(type(value.get(key)) is not expected for key, expected in fields.items()):
@@ -189,6 +199,83 @@ def stop_children(processes, owned=None):
     psutil.wait_procs(alive, timeout=5)
 
 
+class ServiceRetries:
+    """Retry each failed service independently, without restarting its peers."""
+
+    def __init__(self):
+        self.failures = 0
+        self.retry_at = None
+        self.stable_since = None
+        self.restarts = 0
+
+    def tick(self, process, now, spawn):
+        if process.poll() is None:
+            if self.stable_since is None:
+                self.stable_since = now
+            if now - self.stable_since >= 60:
+                self.failures = 0
+            return process
+        self.stable_since = None
+        if self.retry_at is None:
+            self.retry_at = now + min(60, 2 ** min(self.failures, 6))
+            self.failures += 1
+        if now < self.retry_at:
+            return process
+
+        self.retry_at = None
+        try:
+            replacement = spawn()
+        except OSError as exc:
+            print("Service launch failed:", type(exc).__name__, flush=True)
+            return process
+        self.restarts += 1
+        return replacement
+
+
+def launch_child(command, cwd, log, env=None):
+    return subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                            stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+
+
+def monitor_services(children, starters, owned, state, stopping, save):
+    """Monitor lightweight readiness. A slow check must never kill a running job."""
+    retries = [ServiceRetries() for _ in children]
+    next_check = 0
+    services = state["services"]
+    while not stopping():
+        remember_children(children, owned)
+        now = time.monotonic()
+        changed = False
+        for index, worker in enumerate(children):
+            if stopping():
+                return
+            replacement = retries[index].tick(worker, now, starters[index])
+            if replacement is not worker:
+                children[index] = replacement
+                if index < len(services):
+                    services[index].update(pid=replacement.pid, restarts=retries[index].restarts)
+                else:
+                    state["frp_restarts"] = retries[index].restarts
+                changed = True
+        if changed or now >= next_check:
+            failures = []
+            for index, process in enumerate(children):
+                api = index < len(services)
+                name = services[index]["mode"] if api else "frp"
+                if process.poll() is not None:
+                    failures.append({"service": name, "reason": "waiting for restart"})
+                elif api:
+                    failure = readiness_failure(services[index]["port"], "api", lightweight=True)
+                    if failure:
+                        failures.append({"service": name, **failure})
+            status = "degraded" if failures else "ready"
+            if changed or state["status"] != status or state["pending_checks"] != failures:
+                state.update(status=status, pending_checks=failures)
+                save()
+            next_check = now + (5 if failures else 15)
+        time.sleep(1)
+
+
 def main(argv=None):
     import fcntl
     args = arguments(argv)
@@ -208,7 +295,8 @@ def main(argv=None):
             with socket.socket() as probe:
                 probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
                 probe.bind(("127.0.0.1", port))
-    children, streams, owned = [], [], {}
+    children, streams, owned, starters = [], [], {}, []
+    from functools import partial
     stopping = False
 
     def request_stop(*_):
@@ -232,8 +320,8 @@ def main(argv=None):
             logs = plan["runtime"] / "logs"
             logs.mkdir(parents=True, exist_ok=True)
             log = (logs / "web.log").open("ab"); streams.append(log)
-            child = subprocess.Popen(plan["command"], cwd=ROOT, env=plan["env"], stdin=subprocess.DEVNULL,
-                                     stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            starters.append(partial(launch_child, plan["command"], ROOT, log, plan["env"]))
+            child = starters[-1]()
             children.append(child)
             state["services"].append({"mode": plan["mode"], "pid": child.pid, "port": plan["port"],
                                       "mcp_port": plan["mcp_port"], "log": str(logs / "web.log")})
@@ -260,17 +348,13 @@ def main(argv=None):
             time.sleep(.5)
         if not stopping and args.frp_executable:
             log = (control / "frp.log").open("ab"); streams.append(log)
-            children.append(subprocess.Popen([str(args.frp_executable.resolve()), "-c", str(args.frp_config.resolve())],
-                                             cwd=args.frp_executable.resolve().parent, stdin=subprocess.DEVNULL,
-                                             stdout=log, stderr=subprocess.STDOUT, start_new_session=True))
+            command = [str(args.frp_executable.resolve()), "-c", str(args.frp_config.resolve())]
+            starters.append(partial(launch_child, command, args.frp_executable.resolve().parent, log))
+            children.append(starters[-1]())
         if not stopping:
             state["status"] = "ready"; save()
             print(json.dumps(state), flush=True)
-        while not stopping:
-            remember_children(children, owned)
-            if any(child.poll() is not None for child in children):
-                raise RuntimeError("A managed service exited; stopping this allocation cleanly")
-            time.sleep(1)
+        monitor_services(children, starters, owned, state, lambda: stopping, save)
     except BaseException:
         state["status"] = "failed"
         raise

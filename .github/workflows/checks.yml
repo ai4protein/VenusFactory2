@@ -27,6 +27,7 @@ jobs:
           TRANSFORMERS_OFFLINE: '1'
         run: >-
           python -m pytest -q tests/web/test_http_security.py tests/jobs/test_worker_lifecycle.py
+          tests/jobs/test_queue_watch.py tests/jobs/test_queue_contention.py
           tests/platform/test_repository_state_exclusions.py tests/platform/test_layout_checks.py tests/platform/test_incremental_install.py
           tests/platform/test_initialize.py tests/platform/test_skill_validation.py tests/platform/test_hub_progress.py
           tests/platform/test_dependency_audit.py tests/platform/test_legacy_install.py tests/platform/test_torch_detect.py
@@ -115,7 +116,7 @@ jobs:
           "pytest>=8,<10" "pytest-asyncio>=1" "python-dotenv>=1.1.1" "PyYAML>=6.0.2"
           "httpx>=0.28.1" "aiohttp>=3.14.5" "fastapi>=0.162.0" "fastmcp>=3.4.11"
           "uvicorn>=0.41.0" "psutil>=6" "jsonschema>=4.26,<5"
-          "numpy>=2,<3" "pandas>=2.2,<3" "biopython>=1.88" "langchain-core>=1.7.4"
+          "numpy>=2,<3" "pandas>=2.2,<3" "biopython>=1.88" "langchain-core>=1.7.4" "python-multipart>=0.0.22"
           "langgraph>=1.2.19" "huggingface_hub>=1.5.0" "biotite>=1.4.0"
           "langchain-community>=0.4.1" "matplotlib>=3.10.3" "networkx>=3"
           "fake-useragent>=2.1.0" "beautifulsoup4>=4.13.4" "zeep>=4.3.3"
@@ -127,7 +128,7 @@ jobs:
           python -B -m pytest -q -p no:cacheprovider --junitxml=cluster-results.xml
           tests/jobs/test_compute_pbs.py tests/jobs/test_compute_slurm.py
           tests/jobs/test_cluster_*.py tests/jobs/test_pbs_*.py
-          tests/jobs/test_job_queue.py tests/jobs/test_durable_tasks.py
+          tests/jobs/test_job_queue.py tests/jobs/test_durable_tasks.py tests/jobs/test_custom_job_reads.py
           tests/platform/test_harness_candidate_sandbox.py
       - name: Require executed sandbox coverage without skipped tests
         id: cluster-results
