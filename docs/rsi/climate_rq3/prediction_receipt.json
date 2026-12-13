@@ -1,0 +1,18 @@
+{
+  "study": "climate-rq3-v1",
+  "phase": "predictions before scoring",
+  "protocol_revision": "243bec5784c0683ae3c03cad3a1a09f279acb5f8",
+  "implementation": "c1d8ac200b7f5ca0572784f34fab23f9e679b5bc",
+  "seal_sha256": "4f0298c09285cd225b0bc2a8acef7dbb8b52d2db3989603f1d303359118d1d81",
+  "states": 45,
+  "task_families": 2,
+  "held_out": 498,
+  "checkpoints": 5,
+  "sha256": {
+    "adaptation.jsonl": "154db306b80a9941871dc527779881bd6cae3dbc9b5ae8b1df05e4d6069f69c8",
+    "failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "history.jsonl": "62439b2e95f04451b472b813c8cd51c662d6dc8bd2deb7b9b5d144a111fe75de",
+    "manifest.json": "d3f15a8b9bb858f4200089e382e7a623bd0cdb9e279952c10d55d13eb91270d4",
+    "predictions.json": "2fbd2f9a51996723e8332f61ff8266d9d6290d150b2e52c3a810485054814d24"
+  }
+}
