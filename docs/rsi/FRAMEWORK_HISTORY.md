@@ -4,6 +4,9 @@ The two checks on this page answer different questions. One measures software be
 
 ## Check an agent release
 
+Use Node.js 24 alongside Python for the three modes' offline navigation
+checks. These checks import the frontend learner directly.
+
 ```sh
 python -m scripts.rsi.evaluation.framework_history run research_runs/release-a
 python -m scripts.rsi.evaluation.framework_history run research_runs/release-b
@@ -27,7 +30,7 @@ Run the checks only from a trusted checkout. The collector executes repository t
 1. Add an offline test to `tests/framework/<mode>/test_*.py`. The modes are `agent`, `scientist`, `researcher` and `shared`. Use stable parameter IDs and unique filenames. Changes to the list of configured harnesses or provider protocols also generate new parameterized inventory checks. A disabled or deleted route must not erase a prior test. Preserve its historical fixture if the route is retired.
 2. Run the collector. A change to an existing module or ancestor conftest conservatively revises all affected checks. Coverage that depends on external fixture files must pin those inputs in the test itself. The collector hashes parameter suffixes rather than exporting their values.
 3. Compare the IDs in `delta` with the reviewed version. Missing IDs keep their place in the denominator. A run with missing IDs cannot propose a replacement. Where possible, rerun both software revisions against the exact same updated tests and collector. Do not pool new, revised or absent checks with unchanged pairs.
-4. A reviewer inspects the change and can add the exact `candidate.json` as the next numbered JSON file in `configs/rsi/framework_history/`. Keep earlier versions unchanged. Git review is the approval boundary. Each version records a digest of the previous catalogue. The command never changes this directory. Run the checks again with the new version. If a release regresses, retain both results and use the previously reviewed Git revision as the reference.
+4. A reviewer inspects the change and can add the exact `candidate.json` as the next numbered JSON file in `configs/rsi/framework_history/`. Keep earlier versions unchanged. Git review is the approval boundary. Each version records a digest of the previous catalogue. The `run` command leaves this directory unchanged. The separate [stage-reviews command](REVIEW_LEARNING.md#extending-the-framework) can prepare the next file for additive navigation checks. Run the checks again with the new version. If a release regresses, retain both results and use the previously reviewed Git revision as the reference.
 5. Inspect the paired transitions and any environment differences. Only a failed-to-passed transition is listed under `fixed`. The comparison is descriptive. The recorded environment covers named controls, not the machine's full state. Retain the dependency lock, archive provenance and execution logs separately.
 
 The comparison lists `comparison_limits` whenever either run has an unreviewed

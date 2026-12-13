@@ -744,6 +744,9 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   });
 
   const agentView = !researcherMode && chatMode === "science_agent";
+  // Both local-mode signals and the route must agree before attaching a review to a record.
+  const reviewEnabled = workspaceEnabled && isLocalMode && !!routeSessionId &&
+    (researcherMode || (routeMode === chatMode && routeSessionId === sessionId));
   const sendDisabled = addingFiles || Boolean((sessionId || routeSessionId) && !snapshot) ||
     goalRunning || Boolean(agentBlockedReason) || isWaitingForInteraction ||
     (!message.trim() && !files.length && !workspaceFiles.length);
@@ -767,13 +770,16 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
           <div className="timeline-column">
             <div className="timeline-wrap" ref={timelineRef} onScroll={rememberScroll}>
             {isNewChat && <NewChatStart scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || browserUuid()), { replace: true })}/>}
-            <ResearcherPanel onHistoryActivity={onHistoryActivity} ref={researcherPanelRef} freshDraftId={freshDraftId} onHistoryChange={setResearchReports} routeJobId={researcherMode ? routeSessionId : undefined} onJobChange={(id, replace = false) => { if (visibleModeRef.current === "researcher") syncSessionUrl(id, "researcher", replace); }} noticeTarget={noticeTarget} active={researcherMode} lang={lang} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} />
+            <ResearcherPanel reviewEnabled={reviewEnabled && researcherMode} onHistoryActivity={onHistoryActivity} ref={researcherPanelRef} freshDraftId={freshDraftId} onHistoryChange={setResearchReports} routeJobId={researcherMode ? routeSessionId : undefined} onJobChange={(id, replace = false) => { if (visibleModeRef.current === "researcher") syncSessionUrl(id, "researcher", replace); }} noticeTarget={noticeTarget} active={researcherMode} lang={lang} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} />
             <ScienceGoalPanel onDraftChange={editing => { draftInProgress.current = editing; }} onHistoryActivity={onHistoryActivity} noticeTarget={noticeTarget} readOnly={!workspaceEnabled} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} sessionId={chatMode === "science_expert" ? sessionId : scientistSessionId} draftRevision={scientistDraftRevision} science={!researcherMode && chatMode === "science_expert"} busy={running}
+              reviewEnabled={reviewEnabled && routeMode === "science_expert"}
               ensureSession={ensureGoalSession} onRunning={setGoalRunning}
               onGoalStatus={(sid, status) => setGoalStatuses(previous => previous[sid] === status ? previous : { ...previous, [sid]: status })}
               onChanged={async (sid) => { if (visibleModeRef.current !== "researcher" && activeModeRef.current === "science_expert" && sid === scientistSessionId) void refreshCurrentSession(sid, { syncComposer: false }); await fetchSessions(); }} />
             {agentView && sessionLoad.current.pending && sessionId && !snapshot && !pendingTurn && <PageLoading/>}
             {agentView && (!sessionId || snapshot || pendingTurn) && <ChatTimeline
+              reviewEnabled={reviewEnabled && snapshot?.session_id === sessionId && snapshot.status === "completed"
+                && !startingTurn && !pendingTurn && !agentWorking && !isWaitingForInteraction}
               running={running}
               items={visibleHistory}
               streamingIndex={streamingIdx}

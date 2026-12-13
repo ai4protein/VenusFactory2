@@ -20,6 +20,55 @@ def run(obs, parent=None, exit_code=0):
     return report, proposal
 
 
+def test_only_passing_additive_navigation_checks_can_extend_history():
+    obs = observed()
+    parent = fw.catalog(None, obs.checks.copy())
+    obs.checks["scientist/tests/framework/scientist/test_scientist_review.py::test_previous"] = fw.digest("review")
+    obs.results = dict.fromkeys(obs.checks, "passed")
+    record, proposal = run(obs, parent=parent)
+    record["revision_source"] = "checkout"
+    record.pop("digest")
+    record["digest"] = fw.digest(record)
+    assert fw.review_extension(parent, record, proposal, record["revision"]) == proposal
+    with pytest.raises(ValueError):
+        fw.review_extension(parent, record, proposal, "b" * 40)
+    with pytest.raises(ValueError):
+        fw.review_extension(parent, record, {**proposal, "version": 12}, record["revision"])
+    for key, value in [
+        ("revision_source", "archive-declared"),
+        ("pytest_exit", 1),
+        ("results", {**record["results"], "scientist/test": "missing"}),
+        ("catalog_digest", "0" * 64),
+        ("delta", {}),
+    ]:
+        changed = {k: v for k, v in record.items() if k != "digest"}
+        changed[key] = value
+        changed["digest"] = fw.digest(changed)
+        with pytest.raises(ValueError):
+            fw.review_extension(parent, changed, proposal, record["revision"])
+
+
+@pytest.mark.parametrize("case", ["unrelated", "changed", "removed"])
+def test_review_extension_never_rewrites_or_drops_checks(case):
+    obs = observed()
+    parent = fw.catalog(None, obs.checks.copy())
+    if case == "changed":
+        obs.checks["shared/test"] = fw.digest("revised")
+    if case == "removed":
+        del obs.checks["agent/test"]
+    new_key = (
+        "agent/unrelated" if case == "unrelated" else "agent/tests/framework/agent/test_agent_review.py::test_next"
+    )
+    obs.checks[new_key] = fw.digest("new")
+    obs.results = dict.fromkeys(obs.checks, "passed")
+    record, proposal = run(obs, parent=parent)
+    record["revision_source"] = "checkout"
+    record.pop("digest")
+    record["digest"] = fw.digest(record)
+    with pytest.raises(ValueError):
+        fw.review_extension(parent, record, proposal, record["revision"])
+
+
 def test_registry_loads_and_all_modes_are_pinned():
     active = fw.load_history(fw.REGISTRY)
     assert active and set(fw.MODES) == {key.split("/")[0] for key in active["checks"]}

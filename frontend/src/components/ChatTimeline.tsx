@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState, useCallback } from "react";
 import { ModelResultCard } from "./ModelResultCard";
+import { ReviewLens } from "./ReviewLens";
 import type { ChatHistoryItem, SecurityEvent } from "../lib/api";
 import { submitFeedback } from "../lib/api";
 import { renderMarkdown } from "../lib/markdown";
@@ -443,7 +444,9 @@ function SecurityEventsBanner({ events }: { events: SecurityEvent[] }) {
 }
 
 /** A quiet progress label; reasoning remains expandable when available. */
-function ConversationProcessView({ process }: { process: ConversationProcess }) {
+function ConversationProcessView({ process, detailsRef }: {
+  process: ConversationProcess; detailsRef?: React.RefObject<HTMLDetailsElement>;
+}) {
   const { lang } = useLang();
   const zh = lang === "zh";
   const [open, setOpen] = useState(process.live);
@@ -460,7 +463,7 @@ function ConversationProcessView({ process }: { process: ConversationProcess }) 
   const messages = process.messages.filter(({ item }) => item.content.trim());
   if (!count && !messages.length && !process.live) return null;
   if (!count && !messages.length) return <div className={className} role="status"><span className="process-label">{label}</span></div>;
-  return <details className={className} open={open} onToggle={e => setOpen(e.currentTarget.open)}>
+  return <details ref={detailsRef} className={className} open={open} onToggle={e => setOpen(e.currentTarget.open)}>
     <summary>
       <span className="process-label" aria-live="polite">{label}</span>
       {status && <span className="process-step-count">{status}</span>}
@@ -532,7 +535,30 @@ export function ChatSuggestions({ onPick }: { onPick: (prompt: string) => void }
   );
 }
 
+/** Bind a settled reply only to the process in its own (latest) user turn. */
+function agentReview(items: ChatHistoryItem[], processes: ConversationProcess[], answer: number, sessionId?: string) {
+  const reply = items[answer];
+  if (!sessionId || !reply || reply.role !== "assistant" || !reply.content.trim()
+    || (reply.kind && reply.kind !== "text") || reply.phase === "compaction"
+    || reply.phase === "sub_report_checkpoint" || isProcessItem(reply)) return null;
+  const user = items.reduce((last, item, i) => item.role === "user" ? i : last, -1);
+  if (user < 0 || user >= answer) return null;
+  const process = processes.find(group => group.anchor > user && group.anchor <= answer);
+  if (!process || process.live || !(process.tools.length || process.messages.some(({ item }) => item.content.trim()))) return null;
+  const turn = reply.turn_id || items[user].turn_id;
+  // Display can tolerate legacy orphaned tools. A preference must belong to this exact turn.
+  if (items[user].turn_id && items[user].turn_id !== turn) return null;
+  if (process.tools.some(tool => !turn || tool.turn_id !== turn)) return null;
+  if (process.messages.some(({ item }) => item.turn_id && item.turn_id !== turn)) return null;
+  return {
+    recordKey: turn ? `${sessionId}/turn/${turn}` : `${sessionId}/user/${user}`,
+    repeat: items.slice(0, user).some(item => item.role === "user"),
+    process,
+  };
+}
+
 interface ChatTimelineProps {
+  reviewEnabled?: boolean;
   items: ChatHistoryItem[];
   streamingIndex?: number;
   running?: boolean;
@@ -551,15 +577,20 @@ interface ChatTimelineProps {
   securityEvents?: SecurityEvent[];
 }
 
-export function ChatTimeline({ items, streamingIndex = -1, running = false, onSuggestedPrompt, sessionId, onQuoteReply, toolExecutions = [], onRetry, retryDisabled = false, securityEvents = [] }: ChatTimelineProps) {
+export function ChatTimeline({ reviewEnabled, items, streamingIndex = -1, running = false, onSuggestedPrompt, sessionId, onQuoteReply, toolExecutions = [], onRetry, retryDisabled = false, securityEvents = [] }: ChatTimelineProps) {
   const { lang } = useLang();
   const t = useLang().t(TIMELINE_STRINGS);
   const processes = buildConversationProcesses(items, (toolExecutions as ToolExecution[]).filter(tool => !isResearchNoiseTool(tool)), running);
   const processAt = new Map(processes.map(process => [process.anchor, process]));
   const lastAssistantIdx = items.reduce((last, item, idx) => item.role === "assistant" && item.kind !== "model_result" && !isProcessItem(item) && item.content.trim() ? idx : last, -1);
+  const replyRef = useRef<HTMLDivElement>(null);
+  const processRef = useRef<HTMLDetailsElement>(null);
+  const review = reviewEnabled && !running && streamingIndex < 0
+    ? agentReview(items, processes, lastAssistantIdx, sessionId) : null;
   const renderProcess = (index: number) => {
     const process = processAt.get(index);
-    return process ? <ConversationProcessView key={`${sessionId}/${process.key}`} process={process}/> : null;
+    return process ? <ConversationProcessView key={`${sessionId}/${process.key}`} process={process}
+      detailsRef={review?.process === process ? processRef : undefined}/> : null;
   };
   const renderMessage = (item: ChatHistoryItem, idx: number) => {
     if (isProcessItem(item)) return null;
@@ -593,7 +624,7 @@ export function ChatTimeline({ items, streamingIndex = -1, running = false, onSu
                 (e.currentTarget as HTMLImageElement).src = DEFAULT_AVATAR;
               }}
             />
-            <div className="chat-msg-content">
+            <div className="chat-msg-content" ref={review && idx === lastAssistantIdx ? replyRef : undefined}>
               <ChatMessageBody html={renderMarkdown(cleanText)} />
               <RichAttachmentList attachments={attachments} />
               {structurePaths.length > 0 && (
@@ -628,6 +659,17 @@ export function ChatTimeline({ items, streamingIndex = -1, running = false, onSu
                     </button>
                   )}
                 </div>
+              )}
+              {review && idx === lastAssistantIdx && (
+                <ReviewLens key={review.recordKey} mode="agent" recordKey={review.recordKey} phase="complete"
+                  repeat={review.repeat} zh={lang === "zh"} views={["overview", "activity"]}
+                  onOpen={view => {
+                    if (view === "overview") replyRef.current?.scrollIntoView({ block: "start" });
+                    if (view === "activity" && processRef.current) {
+                      processRef.current.open = true;
+                      processRef.current.scrollIntoView({ block: "start" });
+                    }
+                  }}/>
               )}
             </div>
           </div>

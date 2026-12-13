@@ -39,6 +39,10 @@ A failed replay leaves the corresponding efficacy comparison unresolved.
 
 ## Comparing versions of the three modes
 
+[Learning review shortcuts](REVIEW_LEARNING.md) describes the optional local
+preferences in Agent, Scientist and Researcher and how to turn a rejected
+change into a reviewed regression test.
+
 [Framework history](FRAMEWORK_HISTORY.md) covers the offline checks, review of
 new catalogue versions and a separate audit for externally scored paired studies.
 Run `python -m scripts.rsi.evaluation.framework_history run research_runs/check-001`

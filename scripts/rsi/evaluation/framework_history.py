@@ -113,6 +113,9 @@ def identity(node):
 def source_fingerprint(path):
     # Treat a changed fixture or module as a change to the test, conservatively.
     files = [path, *(parent / "conftest.py" for parent in path.parents if (parent / "conftest.py").is_file())]
+    if path.match("tests/framework/*/test_*_review.py"):
+        files.append(Path("tests/framework/review_probe.py"))
+        files.append(Path("frontend/scripts/review-audit.mjs"))
     return digest({p.as_posix(): p.read_text(encoding="utf-8") for p in files})
 
 
@@ -280,6 +283,7 @@ def run(out, revision):
     observation = Observation(files)
     env = {
         "python": f"{sys.version_info.major}.{sys.version_info.minor}",
+        "node": subprocess.check_output(["node", "-v"], text=True, timeout=10).strip(),
         "pytest": pytest.__version__,
         "platform": platform.system(),
         "free_catalogue": digest(read(Path("configs/harness/free_execution_catalog.json"))),
@@ -315,9 +319,54 @@ def run(out, revision):
     return 0 if report["status"] == "passed" else 2 if proposal else 1
 
 
+def review_extension(parent, report, proposal, head):
+    """Only additive navigation regressions from this clean checkout are eligible."""
+    verify(report)
+    delta = changes(parent["checks"], report["checks"])
+    for key in delta["added"]:
+        mode, name = key.split("/", 1)
+        prefix = f"tests/framework/{mode}/test_{mode}_review.py::test_"
+        if mode not in {"agent", "scientist", "researcher"} or not name.startswith(prefix):
+            raise ValueError("unexpected test outside mode navigation")
+    if (
+        not re.fullmatch("[0-9a-f]{40}", head)
+        or report.get("revision_source") != "checkout"
+        or report["revision"] != head
+        or report["status"] != "review"
+        or report["pytest_exit"] != 0
+        or set(report["results"].values()) != {"passed"}
+        or report["catalog_digest"] != digest(parent)
+        or report["catalog_version"] != parent["version"]
+        or report["delta"] != delta
+        or not delta["added"]
+        or delta["removed"]
+        or delta["revised"]
+        or digest(proposal) != digest(catalog(parent, report["checks"]))
+    ):
+        raise ValueError("review extension requires passing, additive checks from the current checkout")
+    return proposal
+
+
+def stage_reviews(out):
+    """Rebuild the candidate from source. Leave the new file uncommitted for review."""
+    status = run(out, None)
+    if status != 2:
+        return status
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    if subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=normal"]):
+        raise ValueError("use a clean checkout and an output folder outside tracked source")
+    entry = review_extension(load_history(REGISTRY), read(out / "run.json"), read(out / "candidate.json"), head)
+    target = REGISTRY / f"v{entry['version']:04d}.json"
+    save(target, entry)
+    print(f"Review {target} and rerun the framework checks before committing.")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
+    stage = commands.add_parser("stage-reviews", help="Run and stage only new, passing UI review checks")
+    stage.add_argument("out", type=Path, help="Fresh evidence directory outside the source tree")
     collect = commands.add_parser("run")
     collect.add_argument("out", type=Path, help="New directory, never overwrite an earlier run")
     collect.add_argument("--archive-revision", help="Declared Git SHA for an exported source tree")
@@ -325,6 +374,8 @@ def main():
     diff.add_argument("before", type=Path)
     diff.add_argument("after", type=Path)
     args = parser.parse_args()
+    if args.action == "stage-reviews":
+        return stage_reviews(args.out)
     if args.action == "run":
         return run(args.out, args.archive_revision)
     print(json.dumps(compare(read(args.before), read(args.after)), indent=2, sort_keys=True))

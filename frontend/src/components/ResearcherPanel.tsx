@@ -18,19 +18,28 @@ import { ChatNotice, useDismissibleError } from "./ChatNotice";
 import { modelName, preferredReadyModel, reportResumeModels } from "../lib/researchUi";
 import { ComposerSelect } from './ComposerSelect';
 import { ResearchReportReader } from './ResearchReportReader';
+import { ReviewLens } from './ReviewLens';
 import { ResearchActivity, PredictionResults, type Prediction } from './ResearchActivity';
 
 type Material = { id: string; name: string; bytes: number; url?: string; extraction: { format: string; truncated: boolean } };
 type Protein = { id?: string; pdb_id?: string; structure_chain?: string; accession: string; name: string; organism: string; length?: number; reviewed?: boolean };
 type Scope = { id: string; label: string; label_zh: string; available: boolean; default: boolean; remote?: boolean };
-type Chapter = { id: string; title: string; status: string; length: number; draft?: string; source_ids: string[] };
+type Chapter = { id: string; title: string; status: string; length: number; draft?: string; source_ids: string[]; attempts?: number };
 type Options = { online?: boolean; chapters?: { id: string; label: string; label_zh: string }[]; minimum_chapters?: number; web_search?: { provider: string; tavily_configured: boolean }; models: { id: string; label: string; provider: string; ready: boolean; free: boolean }[]; default_model: string; analyses: Scope[] };
 type Source = { id: string; title: string; url: string; text: string; kind: string; evidence_level: string; year?: string };
 type RemoteService = { id: string; label: string; label_zh: string; status: string; url: string; count?: number; job_id?: string; summary?: string; data?: unknown };
-type Report = { materials?: Material[]; resumable?: boolean; reviewer_model_id?: string; stop_reason?: string; predictions?: Prediction[]; activity?: { id: number; at: number; kind: string; key: string; status: string; label: string; job_number?: string }[]; remote_services?: RemoteService[]; chapters?: Chapter[]; phase?: string; minimum_met?: boolean; completed_chapters?: number; id: string; title: string; created: number; job_number: string; status: string; model_id?: string; partial?: boolean; report?: string; message?: string; focus?: string; sources?: Source[]; sections?: { id: string; title: string; data?: unknown; text?: string }[]; steps?: { id: string; status: string; message: string }[]; queries?: string[]; plan?: { id: string; label: string }[]; queue?: { position: number; cancel_requested: boolean } };
+type Report = { model_route_history?: unknown[]; materials?: Material[]; resumable?: boolean; reviewer_model_id?: string; stop_reason?: string; predictions?: Prediction[]; activity?: { id: number; at: number; kind: string; key: string; status: string; label: string; job_number?: string }[]; remote_services?: RemoteService[]; chapters?: Chapter[]; phase?: string; minimum_met?: boolean; completed_chapters?: number; id: string; title: string; created: number; job_number: string; status: string; model_id?: string; partial?: boolean; report?: string; message?: string; focus?: string; sources?: Source[]; sections?: { id: string; title: string; data?: unknown; text?: string }[]; steps?: { id: string; status: string; message: string }[]; queries?: string[]; plan?: { id: string; label: string }[]; queue?: { position: number; cancel_requested: boolean } };
 const proteinId = (protein?: Protein) => protein?.id || protein?.accession || '';
 const proteinLabel = (protein: Protein) => protein.pdb_id ? `${protein.pdb_id} · ${protein.structure_chain}${protein.accession ? ' · ' + protein.accession : ''}` : protein.accession;
 const pending = (r?: Report) => Boolean(r && ['queued', 'running'].includes(r.status));
+
+function reportReview(job: Report, routeJobId?: string) {
+  if (!job.id || job.id !== routeJobId || !job.report?.trim() || !job.sources?.length) return null;
+  const phase = pending(job) ? 'active' : job.resumable ? 'waiting'
+    : job.status === 'completed' && !job.partial ? 'complete' : 'interrupted';
+  const repeat = !!job.model_route_history?.length || !!job.chapters?.some(chapter => (chapter.attempts ?? 0) > 1);
+  return { phase, repeat } as const;
+}
 
 function PublicEvidence({ service, zh }: { service: RemoteService; zh: boolean }) {
   const data = (service.data || {}) as Record<string, unknown>;
@@ -78,11 +87,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export type ResearcherPanelHandle = { deleteReport: (id: string) => Promise<boolean> };
 export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
+  reviewEnabled?: boolean;
   freshDraftId?: string; onHistoryChange: (rows: ResearchHistoryRow[]) => void; onHistoryActivity: HistoryActivityCallback;
   routeJobId?: string; onJobChange?: (id: string, replace?: boolean) => void;
   noticeTarget: HTMLElement | null; active: boolean; lang: string; toolbarTarget: HTMLElement | null; composerTarget: HTMLElement | null; actionsTarget: HTMLElement | null;
   footerTarget: HTMLElement | null;
-}>(function ResearcherPanel({ freshDraftId, onHistoryChange, onHistoryActivity, routeJobId, onJobChange, noticeTarget, active, lang, toolbarTarget, composerTarget, actionsTarget, footerTarget }, ref) {
+}>(function ResearcherPanel({ reviewEnabled, freshDraftId, onHistoryChange, onHistoryActivity, routeJobId, onJobChange, noticeTarget, active, lang, toolbarTarget, composerTarget, actionsTarget, footerTarget }, ref) {
   const zh = lang === 'zh'; const tr = (en: string, cn: string) => zh ? cn : en;
   const [options, setOptions] = useState<Options>();
   const [draft, setDraft] = useResearchDraft('researcher:draft', {
@@ -306,6 +316,7 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
   }
   const stepLabel = (id: string) => options?.analyses.find(a => a.id === id)?.[zh ? 'label_zh' : 'label'] || (id.startsWith('literature') ? tr('Literature search', '检索文献') : id.startsWith('web') ? tr('Web search', '网页检索') : id === 'structure_metadata' ? tr('PDB structure details', 'PDB 结构详情') : id === 'materials' ? tr('Reading your materials', '阅读研究材料') : id === 'plan' ? tr('Research plan', '研究计划') : id === 'synthesis' ? tr('Writing report', '撰写报告') : id);
   if (!active) return null;
+  const review = reviewEnabled && options?.online === false && job && reportReview(job, routeJobId);
   async function deleteReport(id: string) {
     if (busy || history.some(row => row.id === id && pending(row))) return false;
     if (!window.confirm(tr('Delete this research from your conversations?', '从对话中删除这项研究？'))) return false;
@@ -357,6 +368,11 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
         <PredictionResults rows={job.predictions || []} zh={zh} status={status}/>
         {!!job.chapters?.length && <section className="rr-chapters" aria-label={tr('Chapter progress', '章节进度')}><header><strong>{running && job.phase === 'reviewing' ? tr('Reviewing the full report', '正在综合审阅') : tr('Specialist chapters', '专题研究')}</strong><span>{job.chapters.filter(c => c.status === 'completed').length} / {job.chapters.length}</span></header><div>{job.chapters.map((c, i) => <details key={c.id} className={'rr-chapter ' + chapterStatus(c.status)}><summary><b>{String(i + 1).padStart(2, '0')}</b><span>{c.title}</span><small>{status(chapterStatus(c.status))}</small></summary><div><p>{c.source_ids.length} {tr('sources', '条来源')}{c.length > 0 ? ` · ${c.length} ${tr('words', '字')}` : ''}</p>{c.draft ? <article className="rr-report" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(marked.parse(c.draft) as string) }}/> : <p>{tr('Evidence and draft will appear here.', '证据与章节草稿将在这里显示。')}</p>}</div></details>)}</div></section>}
         {!!job.remote_services?.length && <section className="rr-remote" aria-label={tr('Public protein analyses', '公共蛋白分析')}><header><strong>{tr('Public protein analyses', '公共蛋白分析')}</strong><span>{job.remote_services.filter(s => ['completed', 'empty'].includes(s.status)).length} / {job.remote_services.length}</span></header>{job.remote_services.map(s => <details key={s.id} className={s.status}><summary><span>{zh ? s.label_zh : s.label}</span><small>{s.count !== undefined ? `${s.count} ${tr('results', '条结果')} · ` : ''}{status(s.status)}</small></summary><div>{s.summary && <p>{s.summary}</p>}{s.job_id && <p>{tr('Job', '任务号')} <code>{s.job_id}</code></p>}<a href={s.url} target="_blank" rel="noreferrer">{tr('Open service result', '打开服务结果')} ↗</a>{s.data !== undefined && <PublicEvidence service={s} zh={zh}/>}</div></details>)}</section>}
+        {review && <ReviewLens key={job.id} mode="researcher" recordKey={job.id} zh={zh}
+          {...review} views={['overview', 'activity']} onOpen={next => {
+            if (next === 'overview') setView('report');
+            if (next === 'activity') setView('sources');
+          }}/>}
         {(job.report || !!job.sources?.length) && <nav className="rr-result-nav"><div><button aria-pressed={view === 'report'} onClick={() => setView('report')}>{tr('Report', '报告')}</button><button aria-pressed={view === 'sources'} onClick={() => setView('sources')}>{tr('Sources', '来源')} {job.sources?.length || 0}</button></div>{job.report && <details className="rr-download"><summary>{tr('Download', '下载')} ↓</summary><div>{['zip', 'md', 'html', 'json'].map(format => <a key={format} href={`/api/report/jobs/${job.id}/download?format=${format}`}>{format === 'zip' ? tr('Research package (.zip)', '研究材料包 (.zip)') : format === 'json' ? tr('Evidence JSON', '证据 JSON') : format.toUpperCase()}</a>)}</div></details>}</nav>}
         {view === 'report' ? <>{job.report ? <ResearchReportReader markdown={job.report} identity={job.id} zh={zh} composer={composerTarget}/> : <p className={running ? 'rr-thinking' : ''}>{running ? tr('Collecting evidence and preparing your report…', '正在收集证据并整理报告…') : job.message || tr('No report was generated.', '尚未生成报告。')}</p>}{job.sections?.map(s => <details className="rr-calculation" key={s.id}><summary>{s.title}</summary><pre>{s.text || JSON.stringify(s.data, null, 2)}</pre></details>)}</> : <div className="rr-sources">{job.sources?.map(s => <article key={s.id}><span>{s.id} · {s.evidence_level.replace(/_/g, ' ')}{s.year ? ' · ' + s.year : ''}</span><h3>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.title} ↗</a> : s.title}</h3><details><summary>{tr('Collected evidence', '已收集的证据')}</summary><pre>{s.text || tr('No abstract available.', '没有摘要。')}</pre></details></article>)}</div>}
       </div>}

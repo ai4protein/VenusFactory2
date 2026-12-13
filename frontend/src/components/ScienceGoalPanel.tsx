@@ -40,7 +40,8 @@ const statusNames: Record<string, [string, string]> = {
   running: ["Running", "执行中"], pending: ["Pending", "待执行"], needs_revision: ["Revising", "调整中"], failed: ["Needs attention", "需处理"],
 };
 
-export function ScienceGoalPanel({ onDraftChange, noticeTarget, readOnly, toolbarTarget, composerTarget, actionsTarget, footerTarget, sessionId, draftRevision = 0, science, busy, ensureSession, onRunning, onChanged, onGoalStatus, onHistoryActivity }: {
+export function ScienceGoalPanel({ reviewEnabled, onDraftChange, noticeTarget, readOnly, toolbarTarget, composerTarget, actionsTarget, footerTarget, sessionId, draftRevision = 0, science, busy, ensureSession, onRunning, onChanged, onGoalStatus, onHistoryActivity }: {
+  reviewEnabled?: boolean;
   noticeTarget: HTMLElement | null; readOnly: boolean; toolbarTarget: HTMLElement | null; composerTarget: HTMLElement | null; actionsTarget: HTMLElement | null; footerTarget: HTMLElement | null; sessionId: string; draftRevision?: number; science: boolean; busy: boolean; ensureSession: () => Promise<string>;
   onDraftChange?: (editing: boolean) => void;
   onRunning: (running: boolean) => void; onChanged: (sid: string) => void | Promise<void>;
@@ -257,7 +258,7 @@ export function ScienceGoalPanel({ onDraftChange, noticeTarget, readOnly, toolba
       <div className="goal-heading"><span className={`goal-status goal-status-${goalRunStatus(g)}`}>{isRunActive(goalRunStatus(g)) && <RunSpinner lang={lang}/>} {goalLabel(g)}</span><small>{say("RSI iteration", "RSI 迭代")} {g.research?.live?.phase?.episode || g.cycles?.length || 0}</small></div>
       <QueueState queue={g.queue}/><h3>{g.objective.length > 120 ? (g.research?.plan?.summary || g.objective).slice(0,120) + "…" : g.objective}</h3>
       {g.objective.length > 120 && <details className="research-original-goal"><summary>{say("Original goal", "原始目标")}</summary><p>{g.objective}</p></details>}
-      <ResearchWorkbench goal={g} sessionId={sessionId} lang={lang}/>
+      <ResearchWorkbench goal={g} sessionId={sessionId} lang={lang} reviewEnabled={reviewEnabled && !readOnly && loaded}/>
       {g.project && <section className="research-project" aria-label={say("Research project", "研究项目")}>
         <div><strong>{say("Research project", "研究项目")}</strong><span>{projectFileListing(g.project, g.project.files?.length ?? 0).total} {say("files", "个文件")} · {goalLabel(g)}</span></div>
         <div className="research-project-actions">

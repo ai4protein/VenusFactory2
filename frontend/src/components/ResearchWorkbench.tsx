@@ -8,6 +8,8 @@ import { ResearchProgress } from "./ResearchProgress";
 import { ResearchEvolution } from "./ResearchEvolution";
 import { RunSpinner } from "./RunSpinner";
 import { isRunActive } from "../lib/runProgress";
+import { goalRunStatus } from "../lib/scienceGoalFeed";
+import { ReviewLens } from "./ReviewLens";
 import "./ResearchWorkbench.css";
 
 type Tree = { files: string[]; folders: Record<string, Tree> };
@@ -27,7 +29,18 @@ function publicReport(content: string) {
   try { const value = JSON.parse(content); return [value.summary, ...(value.issues || []), ...(value.needs_input || [])].filter(Boolean).join("\n"); }
   catch { return content; }
 }
-export function ResearchWorkbench({ goal: g, sessionId, lang }: { goal: ScienceGoal; sessionId: string; lang: string }) {
+function goalReview(goal: ScienceGoal) {
+  const status = goalRunStatus(goal);
+  const phase = isRunActive(status) ? "active" : status === "completed" ? "complete"
+    : status === "waiting_for_input" || status === "paused" ? "waiting" : "interrupted";
+  const repeat = (goal.cycles?.length ?? 0) > 1 || (goal.research?.live?.phase?.episode ?? 0) > 1
+    || !!goal.activity?.some(item => item.episode > 1);
+  return { phase, repeat } as const;
+}
+
+export function ResearchWorkbench({ goal: g, sessionId, lang, reviewEnabled }: {
+  goal: ScienceGoal; sessionId: string; lang: string; reviewEnabled?: boolean;
+}) {
   const zh = lang === "zh", say = (en: string, cn: string) => zh ? cn : en;
   const [tab, setTab] = useState("plan"), [stage, setStage] = useState("all"), [selected, setSelected] = useState(""), [search, setSearch] = useState("");
   const [preview, setPreview] = useState({ key: "", text: "", error: "" });
@@ -72,6 +85,15 @@ export function ResearchWorkbench({ goal: g, sessionId, lang }: { goal: ScienceG
         return <button type="button" key={role.id} className={`phase-${status}`} aria-current={current && running ? 'step' : undefined} onClick={() => selectStage(role.id)}><span>{status === 'running' ? <RunSpinner lang={lang}/> : done ? '✓' : '○'}</span><strong>{role.name}</strong><small>{status === 'running' ? say('In progress','进行中') : done ? say('Done','已完成') : recorded ? say('Recorded','有记录') : status === 'interrupted' ? say('Paused','待继续') : !live?.stages?.length && !running ? say('No record','无记录') : say('Next','待执行')}</small></button>;
       })}
     </nav>
+    {reviewEnabled && sessionId && g.id && (
+      <ReviewLens key={`${sessionId}/${g.id}`} mode="scientist" recordKey={`${sessionId}/${g.id}`} zh={zh}
+        {...goalReview(g)} views={files.length ? ["overview", "activity", "files"] : ["overview", "activity"]}
+        onOpen={view => {
+          if (view === "activity") selectStage("all");
+          else if (view === "overview") setTab("plan");
+          else if (files.length) setTab("project");
+        }}/>
+    )}
     <div className="research-tabs" role="tablist" aria-label={say('Research workspace','研究工作区')}>
       {[["plan",say("Plan & results","计划与结果")],["project",say("Project","项目文件")],["logs",say("Activity","过程记录")]].map(([id,title]) => <button type="button" role="tab" aria-selected={tab===id} key={id} onClick={() => { setTab(id); if (id === 'logs') setStage('all'); }}>{title}{id === 'project' && listing.total !== '0' ? ` · ${listing.partial ? files.length + ' / ' : ''}${listing.total}` : ''}</button>)}
       <span>{say('Iteration','第')} {live?.phase?.episode || (g.cycles?.length || 0) + (running ? 1 : 0)}{zh ? ' 轮' : ''}</span>
