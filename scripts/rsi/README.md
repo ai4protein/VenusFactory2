@@ -1,5 +1,8 @@
 # RSI command-line entry points
 
+For the [offline Scientist climate study](../../docs/rsi/CLIMATE_SCIENTIST.md),
+run `python scripts/rsi/run_autonomous_research.py climate --help` from the repository root.
+
 Run commands from the repository root. These scripts reuse `src/agent/rsi/`;
 they do not contain a second Scientist implementation.
 

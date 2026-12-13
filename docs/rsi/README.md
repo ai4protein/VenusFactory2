@@ -39,6 +39,10 @@ A failed replay leaves the corresponding efficacy comparison unresolved.
 
 ## Testing whether an agent gets better at updating itself
 
+The [Scientist climate runner](CLIMATE_SCIENTIST.md) learns forecasting programs,
+exploration and decision rules from past errors. Its [registered comparison](CLIMATE_RQ3.md)
+uses separate historical, adaptation and evaluation divisions.
+
 The [LINEAR study plan](LINEAR_RQ3.md) fixes the period recovery task, controls
 and four checkpoints. Its [findings and replay instructions](LINEAR_RESULTS.md)
 separate accumulated task performance from gains after a common restart.
