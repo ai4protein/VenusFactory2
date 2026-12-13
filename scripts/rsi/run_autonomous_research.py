@@ -18,7 +18,14 @@ from agent.science_goal import GoalStore
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "climate":
+        from agent.scientist.climate.__main__ import main as climate_main
+
+        return climate_main(argv[1:])
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="For offline climate learning and replay, use climate --help."
+    )
     parser.add_argument("action", choices=[
         "create", "run", "resume", "submit-pbs", "status-pbs", "cancel-pbs",
         "submit-cluster", "status-cluster", "cancel-cluster",
