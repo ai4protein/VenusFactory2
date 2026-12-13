@@ -65,7 +65,7 @@ def test_seal_and_replay(archive, tmp_path):
 def test_tamper_and_forged_digest_fail_before_reveal(archive, tmp_path, file):
     ledger = tmp_path / "ledger"
     key = study.seal(None, ledger)
-    (ledger / file).write_text("[]\n")
+    (ledger / file).write_bytes(b'{"forged":true}\n')
     with pytest.raises(ValueError, match="digest"):
         study.score(None, ledger, key, tmp_path / "score")
     signature = ledger / "seal.json"
