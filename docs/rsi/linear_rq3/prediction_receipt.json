@@ -1,0 +1,17 @@
+{
+  "study": "linear-rq3-v1",
+  "phase": "predictions before evaluation",
+  "plan_commit": "2cbeb65f5f1e35e1f07d39a2b8fa1632245114c9",
+  "prediction_commit": "04865987cf7852ef301914d94107961af2feb730",
+  "objects": 5120,
+  "held_out": 1600,
+  "lineages": 40,
+  "generations": 4,
+  "sha256": {
+    "split.json": "a7d55bfaa0c5698ed3a362f7a19542b84f2c06ceb3648938619ea06c503785fd",
+    "photometry.jsonl": "a32b8eccbcfdc99898bc96115f3da3277a01d55037d2d09148114f4f34e5e1e6",
+    "predictions.json": "64558bfc42f8d17ee09baec308a1b4f1be7a9d2afe033a6af99d7d88ec2ad9d7",
+    "history.json": "c01b0592b3bbe9eb2c7dd19c0c2458c8d6f75d7844679b23edcbfd91027edda4",
+    "failures.json": "4e130c00d6a794aa6297a9e95139a9770b75ca4e1d3b90b6d4fad6c8a82e912c"
+  }
+}

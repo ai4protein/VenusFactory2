@@ -24,8 +24,8 @@ def _validated(scores):
                 raise ValueError(f"Expected four generations for {name} at lineage {index}")
             for value in series:
                 if (
-                    isinstance(value, (bool, np.bool_))
-                    or not isinstance(value, (int, float, np.integer, np.floating))
+                    isinstance(value, bool | np.bool_)
+                    or not isinstance(value, int | float | np.integer | np.floating)
                     or not 0 <= value <= 1
                 ):
                     raise ValueError(f"Invalid recovery proportion for {name} at lineage {index}")
