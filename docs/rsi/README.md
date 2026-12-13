@@ -37,6 +37,12 @@ For a comparison on unseen tasks, check task overlap against the project history
 report the common starting library and total costs, and retain every assigned task.
 A failed replay leaves the corresponding efficacy comparison unresolved.
 
+## Testing whether an agent gets better at updating itself
+
+The [LINEAR study plan](LINEAR_RQ3.md) fixes the period recovery task, controls
+and four checkpoints. Its [findings and replay instructions](LINEAR_RESULTS.md)
+separate accumulated task performance from gains after a common restart.
+
 ## Comparing versions of the three modes
 
 [Learning from failed Scientist report drafts](SCIENTIST_REPORT_LEARNING.md)
