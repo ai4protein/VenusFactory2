@@ -11,6 +11,7 @@ import stat
 from agent.rsi.artifacts.contract import selected_deliveries
 
 from utils.scoped_files import open_file
+from .report_proof import compose
 from .research_outcome import model_stop_text, research_outcome
 # Existing consumers import these evidence readers from research_delivery.
 from .research_outcome import latest_sc_review as latest_sc_review, model_stop_reason as model_stop_reason
@@ -52,11 +53,21 @@ def project_summary(folder, state):
             'file_count_is_exact': len(names) <= PROJECT_FILE_COUNT_LIMIT}
 
 
-def report(state, folder=None):
-    return _format_report(state, **research_outcome(state, folder))
+def report(state, folder=None, *, editor=None):
+    text = _format_report(state, **research_outcome(state, folder), editor=editor)
+    if editor is not None:
+        editor.commit()
+    return text
 
 
-def _format_report(state, *, sc_review, stop_reason):
+def _format_report(state, *, sc_review, stop_reason, editor=None):
+    def render(field):
+        return _compose_report(state, sc_review=sc_review, stop_reason=stop_reason, field=field)
+
+    return editor.draft(render) if editor is not None else compose(render)[0]
+
+
+def _compose_report(state, *, sc_review, stop_reason, field):
     progress = state.get('progress', {})
     goal = state['definition']['goal']
     checks = (state.get('assessment') or {}).get('criteria') or {}
@@ -67,7 +78,7 @@ def _format_report(state, *, sc_review, stop_reason):
         assessment = 'No host assessment is recorded.'
     completion = progress.get('research_completed')
     steps = (progress.get('plan') or {}).get('steps', [])
-    lines = ['# Research report', '', '## Objective', '', goal['objective'], '',
+    lines = ['# Research report', '', '## Objective', '', field('objective', goal['objective']), '',
              '## Current outcome', '', *([model_stop_text(stop_reason), ''] if stop_reason else []),
              f"Run status: **{state['status']}**.",
              {True: 'Research tracker: complete.', False: 'Research tracker: incomplete.'}.get(
@@ -85,8 +96,8 @@ def _format_report(state, *, sc_review, stop_reason):
         completed = sum(step.get('status') == 'completed' for step in steps)
         lines += [f'{completed}/{len(steps)} plan steps marked complete.', '']
     for step in steps:
-        lines += [f"- [{'x' if step.get('status') == 'completed' else ' '}] {step['title']}",
-                  f"  Acceptance: {step['acceptance']}"]
+        lines += [f"- [{'x' if step.get('status') == 'completed' else ' '}] {field('title', str(step['title']))}",
+                  f"  Acceptance: {field('acceptance', str(step['acceptance']))}"]
     lines += ['', '## Experiments and revisions', '']
     notes = [('Latest role review', (progress.get('last_review') or {}).get('summary'))]
     for cycle in state.get('cycles', []):
@@ -104,17 +115,18 @@ def _format_report(state, *, sc_review, stop_reason):
     if not reviews:
         lines += ['No independently approved model or tool is evidenced in this export.', '']
     for item in reviews:
-        lines += [f"### {item.get('name', 'Candidate')} — {item.get('status', 'pending')}", '',
-                  item.get('summary', ''), *['- ' + str(issue) for issue in item.get('issues', [])], '']
+        label = field('name', f"{item.get('name', 'Candidate')} — {item.get('status', 'pending')}")
+        lines += [f"### {label}", '', field('review', item.get('summary', '')),
+                  *['- ' + field('issue', str(issue)) for issue in item.get('issues', [])], '']
     lines += ['## Open questions and limitations', '']
-    lines += ['- ' + str(q) for q in progress.get('questions', [])]
+    lines += ['- ' + field('question', str(q)) for q in progress.get('questions', [])]
     if progress.get('delivery_pending'):
-        lines += [str(progress['delivery_pending'])]
+        lines += [field('pending', str(progress['delivery_pending']))]
     lines += ['', 'This report describes saved evidence, including incomplete work. A downloadable project does not itself mean the research or public model admission passed.', '']
     return '\n'.join(lines)
 
 
-def export_project(folder, state, *, include_working_files=False):
+def export_project(folder, state, *, include_working_files=False, editor=None):
     """Export selected reviewed releases; full working files are an explicit option."""
     folder = Path(folder)
     workspace = folder / 'workspace'
@@ -142,7 +154,7 @@ def export_project(folder, state, *, include_working_files=False):
                   'the export does not invent execution commands or successful tests.\n\n'
                   f"Run status: **{state['status']}**. See REPORT.md before using any result.\n"
                   + (f"\n{model_stop_text(stop)}\n" if stop else ""))
-            write('REPORT.md', _format_report(state, **outcome))
+            write('REPORT.md', _format_report(state, **outcome, editor=editor))
             data = {'status': state['status'], 'objective': state['definition']['goal']['objective'],
                     'budget': state['definition']['goal'], 'usage': state.get('usage', {}),
                     'assessment': state.get('assessment'), 'research_completed': progress.get('research_completed', False)}
@@ -195,6 +207,8 @@ def export_project(folder, state, *, include_working_files=False):
                     checksums['project/' + name] = digest.hexdigest()
             write('checksums.json', json.dumps(dict(checksums), indent=2))
         archive.seek(0)
+        if editor is not None:
+            editor.commit()
         return archive
     except BaseException:
         archive.close()

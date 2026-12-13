@@ -194,17 +194,23 @@ async def download_project(session_id: str, goal_id: str, request: Request, form
     await access(session_id, request)
     from agent.science_goal import GoalStore
     from backend.web_v2.research_delivery import export_project, report
+    from backend.web_v2.report_memory import local_editor
     from starlette.responses import StreamingResponse
     from utils.scoped_files import chunks
     try:
         folder, _, _ = service.metadata(session_id, goal_id)
-        if format == "zip" and service.live(folder):
+        live = service.live(folder)
+        if format == "zip" and live:
             raise HTTPException(409, "Pause the research before exporting its project")
         state = GoalStore(folder).read()
+        editor = None
+        if _runtime_mode() == "local" and not online():
+            editor = local_editor(folder, goal_id, state["status"], live)
         headers = {"Cache-Control": "no-store", "Content-Disposition": f'attachment; filename="research-{goal_id}.{ "zip" if format == "zip" else "md" }"'}
         if format == "report":
-            return Response(report(state, folder), media_type="text/markdown", headers=headers)
-        archive = await asyncio.to_thread(export_project, folder, state, include_working_files=include_working_files)
+            text = await asyncio.to_thread(report, state, folder, editor=editor)
+            return Response(text, media_type="text/markdown", headers=headers)
+        archive = await asyncio.to_thread(export_project, folder, state, include_working_files=include_working_files, editor=editor)
         return StreamingResponse(chunks(archive), media_type="application/zip", headers=headers)
     except FileNotFoundError as exc:
         raise HTTPException(404, "Research project not found") from exc

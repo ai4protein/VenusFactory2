@@ -39,6 +39,10 @@ A failed replay leaves the corresponding efficacy comparison unresolved.
 
 ## Comparing versions of the three modes
 
+[Learning from failed Scientist report drafts](SCIENTIST_REPORT_LEARNING.md)
+describes the editor's preflight rules, retrospective replay, recovery and
+generation of document regression cases.
+
 [Learning review shortcuts](REVIEW_LEARNING.md) describes the optional local
 preferences in Agent, Scientist and Researcher and how to turn a rejected
 change into a reviewed regression test.
