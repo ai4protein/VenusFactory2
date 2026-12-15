@@ -15,7 +15,7 @@ dnspython==2.9.2
 fastapi==0.162.0
 fastmcp-slim==3.4.11
 fastmcp==3.4.11
-filelock==4.2.7
+filelock==4.6.1
 fsspec==2026.6.0
 hf-xet==1.8.0
 httpcore2==2.16.0
