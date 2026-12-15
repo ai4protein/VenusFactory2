@@ -1,6 +1,7 @@
 """Browser adapter: private asynchronous tool jobs, never client-selected owners."""
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
@@ -77,7 +78,10 @@ async def submit(body: Submission, request: Request, response: Response):
         raise HTTPException(403, 'This tool is unavailable in online mode')
     check_paths(body.arguments, workspace)
     job = await call('submit_tool', {'name': body.name, 'arguments': body.arguments, 'owner': owner, 'session_id': body.session_id})
-    response.headers['Location'] = '/api/tools/jobs/' + job['id']
+    location = '/api/tools/jobs/' + job['id']
+    if body.session_id:
+        location += '?' + urlencode({'session_id': body.session_id})
+    response.headers['Location'] = location
     return job
 
 

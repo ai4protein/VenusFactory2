@@ -190,3 +190,41 @@ def test_native_failure_feedback_reaches_harness():
     value={'success':False,'error':'Missing sequence'}
     job={'id':'x','status':'failed','position':0,'result':{'is_error':True,'value':value}}
     assert asyncio.run(wait(job,'alice'))==value
+
+
+def test_session_tool_location_preserves_scope_without_credentials(monkeypatch, tmp_path):
+    from fastapi import FastAPI, HTTPException
+    from fastapi.testclient import TestClient
+    from backend.web_v2 import tool_jobs_api as api
+    from backend.web_v2.chat_api import _shared
+    from mcp_tools.scheduler.client import ToolJobError
+
+    async def load(session):
+        assert session == "conversation-1"
+        return {"agent_session_dir": str(tmp_path)}
+
+    def check(state, request):
+        if request.headers.get("x-session-token") != "test-owner":
+            raise HTTPException(403)
+
+    async def rpc(method, args):
+        if args["owner"] != "chat:conversation-1":
+            raise ToolJobError(404, "Task not found")
+        return {"id": "job1", "status": "queued"}
+
+    monkeypatch.setattr(_shared, "_get_session_or_404", load)
+    monkeypatch.setattr(_shared, "_assert_session_access", check)
+    monkeypatch.setattr(api, "rpc", rpc)
+    app = FastAPI()
+    app.include_router(api.router)
+    headers = {"X-Session-Token": "test-owner"}
+    with TestClient(app) as client:
+        response = client.post("/api/tools/jobs", headers=headers, json={
+            "name": "query_ncbi", "session_id": "conversation-1",
+        })
+        assert response.status_code == 202
+        location = response.headers["location"]
+        assert location == "/api/tools/jobs/job1?session_id=conversation-1"
+        assert client.get(location, headers=headers).status_code == 200
+        assert client.get(location).status_code == 403
+        assert client.get("/api/tools/jobs/job1", headers=headers).status_code == 404
