@@ -192,7 +192,8 @@ function pageFixture() {
   const controller = new AbortController(), abortRef = { current: controller };
   const updates = [], refreshes = [], timers = [];
   const bindings = {
-    sessionId: 'first', agentWorking: false, abortRef, currentSessionView,
+    sessionId: 'first', agentWorking: false, abortRef, currentSessionView, sessionLoad,
+    beginSessionTurn: pageHandler('beginSessionTurn', { sessionId: 'first', sessionLoad, invalidateChatSessionRead: () => {} }),
     runChatUpdateAction, cancelChatStreamAction,
     setError: value => updates.push(['error', value]),
     setRunning: value => updates.push(['running', value]),
@@ -342,23 +343,89 @@ test('browser history restoration detaches the frozen reader before rejoining', 
       stopStream: () => { stopped++; },
       refreshCurrentSession: async (...args) => { pulls.push([args, f.controller.signal.aborted]); },
     });
-    // The initial read has settled. A timer cannot supersede an active stream.
-    await new Promise(resolve => setImmediate(resolve));
+    window.dispatchEvent(new Event('focus'));
+    document.dispatchEvent(new Event('visibilitychange'));
     tick();
-    assert.deepEqual(pulls, [[['first', { syncComposer: false }], false]]);
+    assert.deepEqual(pulls, []);
     window.dispatchEvent(Object.assign(new Event('pageshow'), { persisted }));
     assert.equal(f.controller.signal.aborted, persisted);
     assert.equal(f.abortRef.current, persisted ? null : f.controller);
     assert.equal(stopped, Number(persisted));
-    assert.equal(pulls.length, 2);
-    assert.deepEqual(pulls[1], [['first', { syncComposer: false }], persisted]);
+    assert.deepEqual(pulls, persisted ? [[['first', { syncComposer: false }], true]] : []);
     await new Promise(resolve => setImmediate(resolve));
     close();
     assert.equal(tick, null);
     window.dispatchEvent(new Event('focus'));
     document.dispatchEvent(new Event('visibilitychange'));
     window.dispatchEvent(new Event('pageshow'));
-    assert.equal(pulls.length, 2);
+    assert.equal(pulls.length, Number(persisted));
+  }
+});
+
+test('a late disconnect recovers after a long idle session without polling terminal states', async context => {
+  const oldWindow = globalThis.window, oldDocument = globalThis.document;
+  context.after(() => {
+    if (oldWindow === undefined) delete globalThis.window;
+    else globalThis.window = oldWindow;
+    if (oldDocument === undefined) delete globalThis.document;
+    else globalThis.document = oldDocument;
+  });
+  let tick, reads = 0;
+  globalThis.window = Object.assign(new EventTarget(), {
+    setInterval: fn => { tick = fn; return 1; },
+    clearInterval: () => { tick = null; },
+  });
+  globalThis.document = Object.assign(new EventTarget(), { visibilityState: 'visible' });
+  const f = pageFixture();
+  const snapshotRef = { current: { status: 'completed', history: [] } };
+  f.abortRef.current = null;
+  const close = watchChatSession({
+    ...f.bindings, runningRef: { current: false }, snapshotRef,
+    refreshCurrentSession: async () => { reads++; },
+  });
+  try {
+    const settle = () => new Promise(resolve => setImmediate(resolve));
+    await settle();
+    for (const status of ['completed', 'cancelled', 'failed', 'interrupted', 'paused', 'done', 'waiting_for_input']) {
+      snapshotRef.current = { status, history: [{ role: 'user', content: 'analyzing your request' }] };
+      tick?.(); await settle();
+    }
+    assert.equal(reads, 1, 'no idle requests');
+    snapshotRef.current = { status: 'running', history: [] };
+    f.abortRef.current = f.controller;
+    tick?.(); await settle();
+    assert.equal(reads, 1);
+    f.abortRef.current = null;
+    tick?.(); tick?.(); await settle();
+    assert.equal(reads, 2, 'recover the detached reader once');
+    snapshotRef.current = null;
+    f.abortRef.current = f.controller;
+    tick(); await settle();
+    assert.equal(reads, 2);
+    f.abortRef.current = null;
+    for (let i = 0; i < 4; i++) { tick(); await settle(); }
+    assert.equal(reads, 4, 'bounded recovery if the first turn never emitted a state');
+  } finally { close(); }
+});
+
+test('an old background read cannot replace a new stream or clear its session on error', async () => {
+  for (const fails of [false, true]) {
+    const f = pageFixture(), pending = deferred();
+    f.abortRef.current = null;
+    const changed = [];
+    const refresh = pageHandler('refreshCurrentSession', {
+      ...f.bindings, activeModeRef: f.activeModeRef, sessionLoad: { current: { target: 'first', revision: 1, pending: false } },
+      modeChoiceRevision: { current: 0 }, getChatSession: () => pending.promise, sanitizeChatSnapshot: s => s,
+      setSnapshot: s => changed.push(s), setSessionId: () => {}, stopStream: () => changed.push('stop'),
+      sessionPreviews: { current: { remember() {}, forget() {} } },
+      snapshotRef: { current: null }, routeSessionId: 'first', setSessions() {}, rememberActiveSession() {},
+    });
+    const read = refresh('first', { syncComposer: false });
+    f.abortRef.current = f.controller;
+    if (fails) pending.reject(new Error('404'));
+    else pending.resolve({session_id: 'first', status: 'completed', history: []});
+    await read;
+    assert.deepEqual(changed, []);
   }
 });
 
@@ -482,7 +549,7 @@ test('retrying a rejected attached message reuses its uploaded path and releases
   const kept = { history: [{ role: 'user', content: 'previous' }] };
   const bindings = {
     sessionId: 'first', routeSessionId: 'first', snapshot: kept, snapshotRef: { current: kept },
-    sessionLoad: { current: { target: 'first', pending: false } }, abortRef: { current: null },
+    sessionLoad: { current: { target: 'first', revision: 1, pending: false } }, abortRef: { current: null },
     addingFilesRef: { current: false }, runningRef: { current: false }, isWaitingForInteraction: false,
     goalRunning: false, agentWorking: false, chatMode: 'science_agent', agentBlockedReason: '',
     workspaceFiles: [], lang: 'en', t: {},
@@ -506,6 +573,7 @@ test('retrying a rejected attached message reuses its uploaded path and releases
       emit({ event: 'state', data: JSON.stringify({ history: [...kept.history, { role: 'user', content: 'read notes' }] }) });
     },
   };
+  bindings.beginSessionTurn = pageHandler('beginSessionTurn', { ...bindings, invalidateChatSessionRead: noop });
   const submit = () => pageHandler('sendMessage', { ...bindings, ...state })();
   await submit();
   assert.deepEqual(state, { files: [source], message: 'read notes' });
@@ -602,4 +670,20 @@ test('a completed replay cannot immediately rejoin itself through a stale snapsh
   });
   await replay({ session_id: 'first', active_run: { id: 'run-1' } }, () => true);
   assert.deepEqual(f.refreshes, [['first', { syncComposer: false, finishedRun: 'run-1' }]]);
+});
+
+
+test('a retry retires the old view even after the new stream closes', async () => {
+  const f = pageFixture();
+  f.abortRef.current = null;
+  const previous = f.bindings.currentSessionView();
+  const start = pageHandler('submitSessionAction', {
+    ...f.bindings, runChatStreamAction, runningRef: { current: false },
+    getChatSessionAuthHeaders: () => ({}), streamSSEFromPost: async () => {},
+    setStartingTurn: () => {}, stopStream: () => {}, fetchSessions: async () => [],
+  });
+  assert.equal(await start('/retry', {}, 'message failed'), true);
+  assert.equal(f.abortRef.current, null);
+  assert.equal(previous(), false, 'the pending GET cannot restore the old answer');
+  assert.equal(f.bindings.currentSessionView()(), true);
 });

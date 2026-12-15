@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createChatSession, deleteChatSession, listChatSessions } from '../src/lib/api.ts';
+import { createChatSession, deleteChatSession, getChatSession, invalidateChatSessionRead, listChatSessions } from '../src/lib/api.ts';
 
 for (const action of ['create', 'delete']) {
   test(`${action} followed by history refresh starts a new authenticated read generation`, async () => {
@@ -40,3 +40,33 @@ for (const action of ['create', 'delete']) {
     }
   });
 }
+
+
+test('retrying a turn retires only the pending snapshot for the current chat', async context => {
+  const storage = { getItem: () => null, setItem() {}, removeItem() {} };
+  const prior = { window: globalThis.window, localStorage: globalThis.localStorage };
+  context.after(() => {
+    for (const [key, value] of Object.entries(prior)) {
+      if (value === undefined) delete globalThis[key];
+      else globalThis[key] = value;
+    }
+  });
+  globalThis.localStorage = storage;
+  globalThis.window = Object.assign(new EventTarget(), { localStorage: storage });
+  const reads = [];
+  context.mock.method(globalThis, 'fetch', () => new Promise(resolve => reads.push(resolve)));
+  const stale = getChatSession('A');
+  const other = getChatSession('B');
+  await Promise.resolve();
+  invalidateChatSessionRead('A');
+  const latest = getChatSession('A');
+  const shared = getChatSession('B');
+  await Promise.resolve();
+  assert.equal(reads.length, 3);
+  reads[2](Response.json({ session_id: 'A', title: 'new' }));
+  reads[1](Response.json({ session_id: 'B' }));
+  reads[0](Response.json({ session_id: 'A', title: 'old' }));
+  assert.equal((await latest).title, 'new');
+  assert.equal((await stale).title, 'old');
+  assert.equal(await other, await shared);
+});

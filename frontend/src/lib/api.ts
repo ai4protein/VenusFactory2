@@ -365,8 +365,16 @@ export async function listChatSessions() {
   });
 }
 
+function sessionReadKey(sessionId: string) {
+  return "session:" + sessionId + JSON.stringify(getChatSessionAuthHeaders(sessionId));
+}
+
+export function invalidateChatSessionRead(sessionId: string) {
+  invalidateRead(sessionReadKey(sessionId));
+}
+
 export async function getChatSession(sessionId: string) {
-  return shareRead("session:" + sessionId + JSON.stringify(getChatSessionAuthHeaders(sessionId)), async () => {
+  return shareRead(sessionReadKey(sessionId), async () => {
   const res = await fetch(`${API_ROOT}/api/chat/sessions/${encodeURIComponent(sessionId)}`, {
     // Session state changes while the user is on other pages; never reuse a
     // cached GET or soft-return keeps showing a stale Thinking bubble.

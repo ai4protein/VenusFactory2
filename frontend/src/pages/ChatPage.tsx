@@ -45,6 +45,7 @@ import {
   createChatSession,
   deleteChatSession,
   getChatSession,
+  invalidateChatSessionRead,
   getChatSessionAuthHeaders,
   iterationDecide,
   type ChatSnapshot,
@@ -363,9 +364,11 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       if (opts?.updateUrl !== false) syncSessionUrl(sid, requestedMode);
     } else if (sessionLoad.current.pending || sessionLoad.current.target !== sid) return;
     const isCurrentRequest = currentSessionView(sid);
+    const reader = abortRef.current;
+    const mayApply = () => isCurrentRequest() && (navigation || reader === abortRef.current);
     try {
       const s = sanitizeChatSnapshot(await getChatSession(sid));
-      if (!isCurrentRequest()) return;
+      if (!mayApply()) return;
       sessionPreviews.current.remember(s);
       const savedMode = s.chat_mode === "science_expert" ? "science_expert" : "science_agent";
       if (syncComposer && savedMode !== requestedMode) {
@@ -385,7 +388,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       if (!syncComposer || requestedModeRevision !== modeChoiceRevision.current) return;
       if (requestedMode === "science_agent") restoreSessionModel(s, opts?.localMode);
     } catch (err) {
-      if (!isCurrentRequest()) return;
+      if (!mayApply()) return;
       const msg = err instanceof Error ? err.message : "";
       // A preview cannot stand in for a failed authenticated refresh.
       // A transient background poll must not blank the already loaded chat.
@@ -469,6 +472,13 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     finally { addingFilesRef.current = false; setAddingFiles(false); }
   }
 
+  function beginSessionTurn() {
+    if (!sessionId) return;
+    // Retire old callbacks and prevent a later refresh from joining their GET.
+    sessionLoad.current.revision++;
+    invalidateChatSessionRead(sessionId);
+  }
+
   async function sendMessage() {
     if (addingFilesRef.current || runningRef.current) return;
     if (goalRunning || ["science_expert"].includes(chatMode) || agentBlockedReason || isWaitingForInteraction) return;
@@ -485,6 +495,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     };
     // Paint this turn before creating the session, uploading files or waiting
     // for the first SSE state. Do not insert it into persisted server history.
+    beginSessionTurn();
     setPendingTurn(pending);
     runningRef.current = true;
     setError("");
@@ -630,6 +641,8 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   }
 
   async function submitSessionAction(url: string, body: unknown, errorMessage: string, refreshOnFailure = false) {
+    if (abortRef.current || sessionLoad.current.pending) return false;
+    beginSessionTurn();
     const sid = sessionId;
     return runChatStreamAction({
       stream: abortRef,
@@ -683,7 +696,8 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   }
 
   async function handleIterationDecision(action: "satisfied" | "modify_plan" | "continue") {
-    if (!sessionId || agentWorking) return;
+    if (!sessionId || agentWorking || abortRef.current || sessionLoad.current.pending) return;
+    beginSessionTurn();
     const sid = sessionId;
     const current = currentSessionView(sid);
     setError("");

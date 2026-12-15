@@ -43,7 +43,7 @@ export const chatMessages = {
     titleProviderNoKey: (provider: string) => `Provider: ${provider} (no API key)`,
     // Tooltips
     sendMessage: "Send message",
-    quotaRemaining: (remaining: number, limit: number) => `Online mode quota: ${remaining}/${limit} chats remaining for this IP today.`,
+    quotaRemaining: (remaining: number, limit: number) => `${remaining}/${limit} new chats left today.`,
     // Sessions
     newChat: "New chat",
     // Composer
@@ -128,7 +128,7 @@ export const chatMessages = {
     titleProviderNoKey: (provider: string) => `服务商：${provider}（无 API 密钥）`,
     // Tooltips
     sendMessage: "发送消息",
-    quotaRemaining: (remaining: number, limit: number) => `在线模式配额：本 IP 今日剩余 ${remaining}/${limit} 次对话。`,
+    quotaRemaining: (remaining: number, limit: number) => `今天还可新建 ${remaining}/${limit} 个对话。`,
     // Sessions
     newChat: "新对话",
     // Composer

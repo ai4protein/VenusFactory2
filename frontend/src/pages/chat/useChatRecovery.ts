@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { isChatStreamBoundary } from "../../lib/chatStreamState";
 import type { ChatSnapshot } from "../../lib/api";
 import type { ChatMode } from "../../lib/useModelRegistry";
 
@@ -18,81 +19,51 @@ type SessionReader = Pick<RecoveryView, "sessionId" | "stopStream" | "refreshCur
   setRunning: (running: boolean) => void;
 };
 
-const hasLiveThinking = (snap: ChatSnapshot | null) => {
-  const hist = snap?.history || [];
-  return hist.some(
-    (h) =>
-      h.kind === "thinking" ||
-      h.phase === "thinking" ||
-      /preparing clarification|准备澄清|analyzing your request|分析你的请求/i.test(
-        h.content || ""
-      )
-  );
-};
-
-const isSettled = (status: string) => {
-  const s = status.toLowerCase();
-  return (
-    !s ||
-    s === "stopped" ||
-    s === "completed" ||
-    s === "error" ||
-    s === "planning_failed" ||
-    s === "execution_failed" ||
-    s.startsWith("waiting_")
-  );
-};
-
 /** Restore a detached conversation without interrupting a live reader on timer ticks. */
 export function watchChatSession({
   sessionId, snapshotRef, runningRef, abortRef, setRunning, stopStream, refreshCurrentSession,
 }: SessionReader) {
   let cancelled = false;
-  let ticks = 0;
   let pulling = false;
+  let missingReads = 0;
 
-  const pull = (force = false) => {
-    // Interval sync skips while a live SSE owns the UI; focus/bfcache
-    // must force-refresh even if a frozen mount left running=true.
-    // Never syncComposer — polling must not overwrite Expert/Agent toggle.
-    if (cancelled || pulling || document.visibilityState === "hidden" || (!force && runningRef.current)) return;
+  const pull = () => {
+    // The stream owns the view even if React has not yet committed its busy state.
+    if (cancelled || pulling || document.visibilityState === "hidden" || abortRef.current || runningRef.current) return;
+    if (!snapshotRef.current) missingReads++;
     pulling = true;
     void refreshCurrentSession(sessionId, { syncComposer: false }).catch(() => {
       /* transient */
     }).finally(() => { pulling = false; });
   };
 
-  pull(true);
+  pull();
 
-  const onFocus = () => pull(true);
+  const onFocus = pull;
   const onVisible = () => {
-    if (document.visibilityState === "visible") pull(true);
+    if (document.visibilityState === "visible") pull();
   };
   const onPageShow = (ev: PageTransitionEvent) => {
     // Back-forward cache restores the old React tree without remounting —
     // clear a zombie "running" flag so the UI can rejoin the checkpoint.
     if (ev.persisted) {
       abortRef.current?.abort();
+      runningRef.current = false;
       setRunning(false);
       stopStream();
       abortRef.current = null;
     }
-    pull(true);
+    pull();
   };
   window.addEventListener("focus", onFocus);
   document.addEventListener("visibilitychange", onVisible);
   window.addEventListener("pageshow", onPageShow);
 
   const id = window.setInterval(() => {
-    ticks += 1;
+    // Stay armed across later turns. Idle and terminal sessions make no requests.
     const snap = snapshotRef.current;
-    const status = String(snap?.status || "");
-    const needsSync = !isSettled(status) || hasLiveThinking(snap);
-    // Always burst a few times after mount (race with background save).
-    if (needsSync || ticks <= 2) pull(false);
-    if (!needsSync && ticks > 2) {
-      window.clearInterval(id);
-    }
+    // A rejected first turn may create a session without ever emitting an SSE snapshot.
+    if (!snap ? missingReads < 2 : !isChatStreamBoundary(snap.status)) pull();
   }, 3000);
 
   return () => {
