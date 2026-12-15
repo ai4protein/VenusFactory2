@@ -77,3 +77,122 @@ def test_live_dispatch_rejects_an_event_without_its_lease(queue):
     with pytest.raises(LeaseLost):
         queue.append_frame(identity, "data: no lease\n\n")
     queue.finish(identity, "completed", lease=lease)
+
+
+@pytest.mark.parametrize(("status", "code", "expected"), [
+    ("completed", 0, 0), ("cancelled", 0, 1), ("failed", 0, 1), ("interrupted", 0, 1),
+    ("failed", 12, 12), ("paused", 0, 0), ("waiting_for_input", 0, 0),
+])
+def test_queued_process_respects_final_state(queue, status, code, expected):
+    identity, lease = claimed(queue)
+    process = QueuedProcess(queue, identity)
+    assert process.poll() is None
+    queue.finish(identity, status, exit_code=code, lease=lease)
+    assert process.poll() == process.wait(timeout=0) == expected
+
+
+def claim_child(queue):
+    parent = queue.submit("alice", "parent", "research")
+    queue.bind(parent)
+    assert queue.claim(parent)
+    spec = {"command": ["unused"], "environment": {}, "credential_refs": [], "cwd": str(queue.root)}
+    identity, _ = queue.enqueue("alice", "child", "cpu", spec, "unit", metadata={"parent_job": parent})
+    row = queue.claim_next("unit", "cpu")
+    assert row["id"] == identity
+    return parent, row
+
+
+@pytest.mark.parametrize("during_wait", [False, True])
+def test_cancelled_parent_fences_child_before_spawn(queue, monkeypatch, during_wait):
+    from backend.scheduler import worker_pool as pool
+
+    parent, row = claim_child(queue)
+    if during_wait:
+        row["dispatch"]["leases"] = [str(queue.root / "input.lock")]
+        attempted = False
+        def blocked(*args):
+            nonlocal attempted
+            if attempted:
+                pytest.fail("worker kept waiting after cancellation")
+            attempted = True
+            queue.cancel(parent, "alice")
+            raise BlockingIOError
+        monkeypatch.setattr(pool.fcntl, "flock", blocked)
+    else:
+        queue.cancel(parent, "alice")
+    monkeypatch.setattr(pool.subprocess, "Popen", lambda *a, **kw: pytest.fail("launched after cancellation"))
+    pool.execute(queue, row)
+    assert queue.get(row["id"])["status"] == "cancelled"
+
+
+def test_parent_stopping_during_spawn_prevents_attachment(queue):
+    parent, row = claim_child(queue)
+    queue.cancel(parent, "alice")
+    with pytest.raises(LeaseLost):
+        queue.attach_child(row["id"], row["lease"], os.getpid())
+    assert "_child" not in queue.get(row["id"])["metadata"]
+
+
+def test_cancelled_parent_wins_final_child_completion(queue):
+    parent, row = claim_child(queue)
+    queue.cancel(parent, "alice")
+    queue.finish(row["id"], "completed", exit_code=0, lease=row["lease"])
+    assert queue.get(row["id"])["status"] == "cancelled"
+
+
+@pytest.mark.parametrize("reason", ["cancel", "parent", "worker_lost", "preflight_failed"])
+def test_tool_input_retired_on_terminal_commit(queue, reason):
+    parent = queue.submit("alice", "parent", "research")
+    queue.bind(parent)
+    assert queue.claim(parent)
+    folder = queue.root / "mcp-inputs"
+    folder.mkdir()
+    private = folder / ("a" * 32 + ".json")
+    other = folder / ("b" * 32 + ".json")
+    for path in (private, other):
+        path.write_text("{}")
+    dispatch = {"command": ["python", "-u", "-m", "mcp_tools.scheduler.worker", str(private)]}
+    identity, _ = queue.enqueue("alice", "mcp:query", "cpu", dispatch, "unit", metadata={"parent_job": parent})
+    if reason == "cancel":
+        with pytest.raises(FileNotFoundError):
+            queue.cancel(identity, "bob")
+        assert private.exists()
+        queue.cancel(identity, "alice")
+    elif reason == "parent":
+        with pytest.raises(RuntimeError, match="rollback"):
+            with queue.connection(True) as connection:
+                connection.execute("UPDATE jobs SET cancel_requested=1 WHERE id=?", (parent,))
+                queue._recover(connection)
+                raise RuntimeError("rollback")
+        assert private.exists()
+        assert queue.get(identity)["status"] == "queued"
+        queue.cancel(parent, "alice")
+        assert queue.get(identity)["status"] == "cancelled"
+    elif reason == "worker_lost":
+        assert queue.claim_next("unit", "cpu")["id"] == identity
+        with queue.connection(True) as connection:
+            connection.execute("UPDATE jobs SET pid=NULL, token=NULL, lease_until=1 WHERE id=?", (identity,))
+        assert queue.get(identity)["status"] == "interrupted"
+    else:
+        queue.finish(identity, "failed")
+    assert not private.exists()
+    assert other.exists()
+
+
+@pytest.mark.parametrize("case", ["directory_link", "outside", "not_uuid", "different_worker"])
+def test_cleanup_ignores_unrelated_paths(queue, tmp_path, case):
+    from backend.compute.job_policy import discard_tool_input
+    import json
+
+    folder = queue.root / "mcp-inputs"
+    if case == "directory_link":
+        folder.symlink_to(tmp_path, target_is_directory=True)
+    elif case == "outside":
+        folder = tmp_path
+    else:
+        folder.mkdir()
+    target = folder / ("other.json" if case == "not_uuid" else "b" * 32 + ".json")
+    target.write_text("{}")
+    worker = "other" if case == "different_worker" else "mcp_tools.scheduler.worker"
+    discard_tool_input(queue.root, json.dumps({"command": ["python", "-u", "-m", worker, str(target)]}))
+    assert target.exists()

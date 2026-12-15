@@ -132,6 +132,13 @@ class DurableJobsMixin:
             ).rowcount
             if not updated:raise LeaseLost('Task lease is no longer current')
 
+    @staticmethod
+    def _parent_stopped(c, parent):
+        if not parent:
+            return False
+        row = c.execute("SELECT status,cancel_requested FROM jobs WHERE id=?", (parent,)).fetchone()
+        return not row or row["cancel_requested"] or row["status"] not in ACTIVE
+
     def attach_child(self, identity, lease, pid):
         from .queue import process_token
         with self.connection(True) as c:
@@ -139,7 +146,10 @@ class DurableJobsMixin:
             self._check_lease(r, lease)
             if r['cancel_requested'] or process_token(r['pid']) != r['token']:
                 raise LeaseLost('Task stopped before execution')
-            data=json.loads(r['metadata']);data['_child']={'pid':pid,'token':process_token(pid)}
+            data = json.loads(r['metadata'])
+            if self._parent_stopped(c, data.get('parent_job')):
+                raise LeaseLost('Parent stopped before execution')
+            data['_child']={'pid':pid,'token':process_token(pid)}
             c.execute('UPDATE jobs SET metadata=? WHERE id=? AND lease=?',(json.dumps(data),identity,lease))
 
     @staticmethod

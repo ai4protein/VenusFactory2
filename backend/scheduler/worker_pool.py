@@ -54,7 +54,7 @@ class QueuedProcess:
         row=self.queue.get(self.identity)
         if row['status'] not in TERMINAL:
             return None
-        if row['status'] == 'cancelled':
+        if row['status'] in {'cancelled', 'failed', 'interrupted'}:
             return row['exit_code'] or 1
         if row['exit_code'] is not None:
             return row['exit_code']
@@ -186,7 +186,11 @@ def execute(q, row, *, slot_fds=()):
                 try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);break
                 except BlockingIOError:
                     if time.monotonic()>until:raise RuntimeError('Execution lease is still held')
+                    if q.execution_cancelled(identity, lease, parent):
+                        raise QueueCancelled('Cancelled')
                     q.heartbeat(identity,lease);time.sleep(.1)
+        if q.execution_cancelled(identity, lease, parent):
+            raise QueueCancelled('Cancelled')
         with log_path.open('ab') as log:
             proc=subprocess.Popen([sys.executable,'-B','-u','-m',WORKER_MODULE,'child',identity,lease],env=env,cwd=spec['cwd'],pass_fds=slot_fds,
                                   stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)

@@ -76,6 +76,14 @@ def stop_process_tree(pid, token):
         if sig==signal.SIGTERM:time.sleep(.3)
 
 
+class _QueueConnection(sqlite3.Connection):
+    """Keep file cleanup local to the transaction that retired the task."""
+
+    def retire(self, row):
+        if row["kind"].startswith("mcp:") and row["dispatch"]:
+            self.retired_inputs.append(row["dispatch"])
+
+
 class JobQueue(DurableJobsMixin):
     SCHEMA_VERSION = 1
 
@@ -115,7 +123,8 @@ class JobQueue(DurableJobsMixin):
 
     @contextmanager
     def connection(self, write=False):
-        c = sqlite3.connect(self.db, timeout=15, isolation_level=None)
+        c = sqlite3.connect(self.db, timeout=15, isolation_level=None, factory=_QueueConnection)
+        c.retired_inputs = []
         c.row_factory = sqlite3.Row
         try:
             c.execute('PRAGMA busy_timeout=15000')
@@ -126,6 +135,10 @@ class JobQueue(DurableJobsMixin):
             if write: c.rollback()
             raise
         finally: c.close()
+        if write and c.retired_inputs:
+            from backend.compute.job_policy import discard_tool_input
+            for dispatch in c.retired_inputs:
+                discard_tool_input(self.root, dispatch)
 
     @staticmethod
     def capacity(resource):
@@ -138,11 +151,10 @@ class JobQueue(DurableJobsMixin):
             managed = bool(r['dispatch'])
             if managed and r['status']=='queued':
                 parent=json.loads(r['metadata']).get('parent_job')
-                if parent:
-                    p=c.execute('SELECT status,cancel_requested FROM jobs WHERE id=?',(parent,)).fetchone()
-                    if not p or p['status'] in TERMINAL or p['cancel_requested']:
-                        c.execute("UPDATE jobs SET status='cancelled',finished=?,cancel_requested=1,message='Parent stopped' WHERE id=?",(time.time(),r['id']))
-                        self._event(c,r['id'],'run',{'run_id':r['id'],'status':'cancelled'})
+                if self._parent_stopped(c, parent):
+                    c.execute("UPDATE jobs SET status='cancelled',finished=?,cancel_requested=1,message='Parent stopped' WHERE id=?",(time.time(),r['id']))
+                    self._event(c,r['id'],'run',{'run_id':r['id'],'status':'cancelled'})
+                    c.retire(r)
                 continue
             missing=(r['pid'] and process_token(r['pid']) != r['token']) or (not managed and not r['pid'] and time.time()-r['created'] > 120)
             expired=managed and r['lease_until'] and r['lease_until'] <= time.time()
@@ -154,6 +166,7 @@ class JobQueue(DurableJobsMixin):
                 message='Cancelled' if status=='cancelled' else 'Worker stopped; saved progress is available for review and resume'
                 c.execute("UPDATE jobs SET status=?,finished=?,message=?,lease=NULL,lease_until=NULL WHERE id=?",(status,time.time(),message,r['id']))
                 self._event(c,r['id'],'run',{'run_id':r['id'],'status':status,'message':message})
+                c.retire(r)
 
     def child(self, identity, pid):
         with self.connection(True) as c:
@@ -291,6 +304,7 @@ class JobQueue(DurableJobsMixin):
                 if r['status'] == 'queued':
                     c.execute("UPDATE jobs SET status='cancelled',finished=?,cancel_requested=1,message='Cancelled' WHERE id=?", (time.time(), identity))
                     self._event(c, identity, 'run', {'run_id': identity, 'status': 'cancelled', 'message': 'Cancelled'})
+                    c.retire(r)
                 else: c.execute("UPDATE jobs SET cancel_requested=1,message='Stopping' WHERE id=?",(identity,))
         return self.public(identity,owner)
 
@@ -303,11 +317,13 @@ class JobQueue(DurableJobsMixin):
                 self._check_lease(row, lease)
             if row['status'] not in {'queued','running'}:return
             if row['dispatch'] and row['status']=='running' and not lease:raise LeaseLost('A running task requires its current lease')
-            if row['cancel_requested'] and status != 'cancelled':
+            if status != 'cancelled' and (row['cancel_requested'] or
+                    self._parent_stopped(c, json.loads(row['metadata']).get('parent_job'))):
                 # Cancellation committed before the worker's final write wins.
                 status, message = 'cancelled', 'Cancelled'
             c.execute("UPDATE jobs SET status=?,finished=?,message=?,exit_code=?,lease=NULL,lease_until=NULL WHERE id=?",(status,time.time(),message or status.capitalize(),exit_code,identity))
             self._event(c,identity,'run',{'run_id':identity,'status':status,'message':message or status.capitalize()})
+            c.retire(row)
 
     def files(self, identity, *, create=True):
         if not re.fullmatch('[a-f0-9]{32}',identity): raise ValueError('Invalid job ID')

@@ -3,7 +3,9 @@
 Imports stay local so an ordinary slot acquisition never loads the application.
 """
 import json
+import logging
 import os
+import re
 from pathlib import Path
 
 
@@ -51,3 +53,25 @@ def release_quota(metadata):
         from backend.web_v2.online_access import AccessStore
 
         AccessStore().release_science(metadata["quota_scope"])
+
+
+def discard_tool_input(root, dispatch):
+    """Remove only a scheduler-created MCP input after the terminal write commits."""
+    try:
+        command = json.loads(dispatch)["command"]
+        if (not isinstance(command, list) or len(command) != 5 or
+                command[1:4] != ["-u", "-m", "mcp_tools.scheduler.worker"]):
+            return
+        path = Path(command[-1])
+        if path.parent != root / "mcp-inputs" or not re.fullmatch(r"[a-f0-9]{32}\.json", path.name):
+            return
+        # Do not resolve through a replaced directory or follow a file symlink.
+        folder = os.open(path.parent, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY)
+        try:
+            os.unlink(path.name, dir_fd=folder)
+        finally:
+            os.close(folder)
+    except FileNotFoundError:
+        pass  # The normal worker removes its input on exit.
+    except (ValueError, TypeError, KeyError, OSError):
+        logging.getLogger(__name__).warning("Could not release a private tool input")
