@@ -1,0 +1,64 @@
+{
+  "engine": "a5e94121da56f02a2fa2e272dc9beffd17617cd7",
+  "primary": {
+    "key": "e0f4b1ac81ee7473caddb2e933e1f3ba279b429f109e97d4b75d5e95a03b331f",
+    "ledger": {
+      "code": {
+        "protein_literature/__init__.py": "4f91ac7def353dcd1ca1215e93b5bd3dc342fecf5420354a16d8d8e63316960c",
+        "protein_literature/__main__.py": "d174cd9def8ee34d17cf0e6786fefd7e0fba4f873c2f3bddf3a9eb7e23d44c65",
+        "protein_literature/controller.py": "906494762a7c680a39050f743e7356914c483c9bd7ce119c88808e7fa6b72b9b",
+        "protein_literature/inference.py": "b6d279aabc7a245991bf91b8926151a7dbef59ad6006683fa61a936a7a972e27",
+        "protein_literature/scoring.py": "2cc1409dd6ce8e04e17adceb45953352f3d25380bcf3046df2c12c9d2ff916dd",
+        "protein_literature/study.py": "b26533379b421925bd5c685bd8ed1d2a0594c136203c45f169bf445e1a08bb1c",
+        "review_study/__init__.py": "8c3f998c24d9cd06899e47693a52d2c7ee3ca5326c156d3936268e4ee91e86f7",
+        "review_study/__main__.py": "a9458806142d6b13ff7d2d69ab7284897007b9db399a156b1e56cdea96103965",
+        "review_study/collect.py": "806f0d58d4a04960b44a8b7b182d1e6bc32bdfca80888a5b8e61d44566570b1b",
+        "review_study/data.py": "d56fe1dbd3c96ba23d726070294b1c23aff7a9dcd1beabb799134c3287e8cecc",
+        "review_study/govern.py": "946f6552404ba565242453a5dbc6b2c01371906f402db1cf242cdc77ffdcd749",
+        "review_study/inference.py": "6b1ba7bbb3d215c66c72e69422cdafb96f15c1994a8027d171ce16955a20be42",
+        "review_study/policy.py": "9993fe5f4fc9701c962a007506f2a98680627f3692b049fb2ca19789061381dd",
+        "review_study/scoring.py": "f96857dece229ab474082bdcae349e8a10e163a780f46c6f6b5b33c720d6bbd3"
+      },
+      "files": {
+        "children.jsonl": "bd03ebbb3795deda9531c396bfb5d460c967acd391b0aa573406fec3e3cb796b",
+        "history.jsonl": "69d4a9077bcb592d6eae33bbc8cc744c79936f3e93e6a29cb91044263fe55aad",
+        "models.json": "3398ca3db036d43d66a94bdc56e67b4942673c1a0c1aee290b17c845df87b5bb",
+        "predictions.jsonl": "a65cab22a81753e557debe7a15008e1155e8ea8c03863dd4b0eca848e6e5e54f",
+        "samples.json": "2b153f43d0018658d30093d6438c60413b7ce93059a1f02ca1e137be37e2a348"
+      },
+      "protocol": "58652c1c23c0107fe016db0e023620f8cfc83b4e2558623c05192713a7c7d8d6"
+    },
+    "platform": "Windows"
+  },
+  "protocol": "5e2a659808b12c2e6fed1ddbd0ee97c4c8503ea5",
+  "replication": {
+    "key": "b245cd2e8b45e5e601f191c23a1ea52f522b7aba9c8a58bcee9b57704d3d0610",
+    "ledger": {
+      "code": {
+        "protein_literature/__init__.py": "4f91ac7def353dcd1ca1215e93b5bd3dc342fecf5420354a16d8d8e63316960c",
+        "protein_literature/__main__.py": "d174cd9def8ee34d17cf0e6786fefd7e0fba4f873c2f3bddf3a9eb7e23d44c65",
+        "protein_literature/controller.py": "906494762a7c680a39050f743e7356914c483c9bd7ce119c88808e7fa6b72b9b",
+        "protein_literature/inference.py": "b6d279aabc7a245991bf91b8926151a7dbef59ad6006683fa61a936a7a972e27",
+        "protein_literature/scoring.py": "2cc1409dd6ce8e04e17adceb45953352f3d25380bcf3046df2c12c9d2ff916dd",
+        "protein_literature/study.py": "b26533379b421925bd5c685bd8ed1d2a0594c136203c45f169bf445e1a08bb1c",
+        "review_study/__init__.py": "6e4dc1e9bf621e7b49d4c596f65edf5f39327223e008a7dad0ebe2b81d7c8f88",
+        "review_study/__main__.py": "880d49793efb26eaa538c32b40d9a7f7fcfaf1cbe8367e06fa5aa6c756997e9d",
+        "review_study/collect.py": "dc223ab8b7bf777140774a364e58606985bec33bb9dc4c801a72f9b15956ce69",
+        "review_study/data.py": "72f7c7b6f566f1cff0e9635bcddd23c0d1e8206e76673b56f482af8fbdee04f4",
+        "review_study/govern.py": "34668eb0df85cc253b1a35c1cfcdb0865398cd3abb8aa07614c4b95fbe65cedf",
+        "review_study/inference.py": "9f359bcdf0814e093991afdbe55d5c035addbb28687366f84eb3655360db6829",
+        "review_study/policy.py": "462df0d08cedf163f519e74b36ad12aa9642baf0f61605e0155b0839b04d6854",
+        "review_study/scoring.py": "bb89c603b5248e44b1a851f18ba9887fd2c9cf6c8c0e28aad2e832c42a2c15ec"
+      },
+      "files": {
+        "children.jsonl": "50806742688851da648e123f84c75ea964bc5ff3a997ae28380d19399f52f954",
+        "history.jsonl": "2428a94d57d4aa0a796c074a6d8cc2e95fdcb6e0c1996ba79bddf811d6329a0a",
+        "models.json": "be43686292b55b494e7f745470efce86a85c9c1c85785cc74414e8de341a876e",
+        "predictions.jsonl": "a4a42947bd93e633e9c79f0098025a778b84460546449f3debcbf515cc6ed014",
+        "samples.json": "2b153f43d0018658d30093d6438c60413b7ce93059a1f02ca1e137be37e2a348"
+      },
+      "protocol": "58652c1c23c0107fe016db0e023620f8cfc83b4e2558623c05192713a7c7d8d6"
+    },
+    "platform": "Linux"
+  }
+}
