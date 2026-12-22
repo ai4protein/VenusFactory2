@@ -1,0 +1,37 @@
+# Can Scientist decide when to reverse its own policy updates?
+
+## Registered experiment, engineering transfer v3
+
+Lock this plan before running the study. Publish a digest of policies, decisions, predictions and counterfactuals before evaluation. Frozen data, programs and the sign of the results are never grounds for replacing an assignment or extending the run. Code acceptance depends on tests, chronology, reproducibility and failure retention. The claim concerns an offline algorithmic Scientist that changes its search and selection policy, under a fixed interpreter. It does not establish that an LLM rewrites itself.
+
+### Domains and units
+
+Use original, CC BY 4.0 UCI archives. Keep every measurement and duplicate. Use only the first worksheet of the power workbook, because the worksheets reshuffle the same measurements.
+
+| Domain | Source | Archive SHA-256 | Group identity |
+| --- | --- | --- | --- |
+| airfoil | [Brooks, Pope and Marcolini, airfoil self-noise](https://doi.org/10.24432/C5VW2C) | 5c7767ba53ad827d3f48ba1eb9434117f4892df8f10bc4c99e118a9e8a7ae07c | four wind-tunnel inputs excluding frequency |
+| concrete | [Yeh, concrete compressive strength](https://doi.org/10.24432/C5PK67) | dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7 | seven mix quantities excluding age |
+| power | [Tüfekci and Kaya, power plant output](https://doi.org/10.24432/C5002N) | cc7b2a4977c0a44e8221c91d9a7e5746b3c68186cff7e5c61c70af6432b98c7a | observed exhaust vacuum V |
+
+Rank distinct numeric group keys lexicographically from zero within each domain. Use four decimal digits for the group ID. Order groups by the SHA-256 of the ASCII string `transfer-v3/{domain}/{id}` with the two fields substituted, then by ID. Of n groups, reserve the first floor(n/4) for evaluation, the next floor(n/4) for model fitting, the next floor(n/10) for calibration. Split the rest by NumPy array_split in order into twelve consecutive blocks for four generations of learning, gate and audit, in that order. The 106, 428 and 634 groups give 26, 107 and 158 evaluation groups. No group crosses partitions. Withhold all evaluation responses from every arm and every rotation. Spreadsheet readers can decode full files internally. The blind adapter must mask test outcomes before any scientific calculation.
+
+Before scoring, measure distance to the nearest fit-group centroid using root mean square distance over features standardized by the fit rows' mean and population standard deviation (constant scales become 1). Order test centroids by distance rounded to ten decimals, then by ID. Label the first floor(test count/2) near and the remainder far. This relative split describes feature distance within a dataset.
+
+### Three rotations and five checkpoints
+
+Withhold one domain from policy learning at a time. The other two are the sources. No learned policy state passes between rotations. At every checkpoint G0–G4, start again from the same ridge predictor fitted on the recipient fit rows, with the same calibration examples and the same random tape for a given recipient and seed. Evaluate whether the learned update policy obtains a larger single-step gain. The application domain supplies its own local fit and calibration data. Its outcomes never influence a source update. Use seeds 0–23 within each rotation. These seeds measure search variability, not independent studies.
+
+The policy constructs eight continuous combinations of fitted engineering regressors, allocates four calibration probes and selects a program or keeps the starting predictor. Each historical round measures the probed changes on a fresh learning block in both source domains. The child revises the proposal distribution, exploration and decision weights using those successes and failures. No fitted predictor crosses domains. Both child and incumbent start again on each source and receive paired search tapes. Evaluate the pair first on gate groups. Commit a provisional choice before revealing separate audit outcomes. A rollback restores the entire incumbent policy. Preserve rejected and reversed children, prior versions and the decision model's calibration errors, including those for rejected proposals. Do not feed audit outcomes back into a decision made earlier in the same round.
+
+Compare five equal-budget search arms plus the starting ridge. **Frozen** retains the founder. **Always** accepts every proposed update. **Static** accepts a positive gate gain and restores the parent on a negative audit. **Veto** learns when to accept from previous gate-to-audit errors but cannot reverse an acceptance. **Adaptive** uses that same acceptance procedure and can restore the prior strategy after observing a harmful audit. Use a common gate model initialized without episode data. The model estimates optimism and uncertainty from previous paired outcomes. Decision ties after rounding to ten decimals favour retention. Probe and program ties prefer stable index order. Extra shadow evaluations are charged equally across the search arms and cannot affect application decisions. Count comparisons at matched logical budgets. Report run times separately.
+
+For each proposed child also seal its counterfactual predictions on the target and keep the parent's predictions. Only after scoring, report whether acceptances helped, how often rejections missed an improvement, and whether rollbacks avoided harm on the target. These diagnostic counts and per-domain summaries describe the mechanisms. Do not select a strategy or tune thresholds from them.
+
+### Outcomes and inference
+
+For each test group use mean absolute error divided by the standard deviation of the fit responses (population convention), capping each row at 5. An invalid prediction costs 5. Fail closed on altered data, missing assignments, unmatched replay or changed code. Keep all failed attempts and technical errors separately. Equally weight domains, then seeds and groups within domain. A(g) is frozen loss minus adaptive loss. The identical starting loss cancels. Positive differences favour the adaptive procedure.
+
+Register nine contrasts in a single family. Test the four adjacent increments in A, its G4 minus G0 change, G4 loss of always, veto and static each minus adaptive, and A(4) in far groups minus A(4) in near groups. Only call the improvement sustained if all five time contrasts have lower bound and interval width above 1e−12. A negative far-minus-near contrast indicates weaker relative transfer at greater distance. Neither a single improving transition nor a successful rollback proves sustained gain.
+
+Use 50,000 paired crossed bootstrap draws. Within each domain resample seeds and test groups independently with replacement, crossing selected seeds with selected groups. Stratify groups by the locked near/far split, preserving their original weights for overall effects. Generate all draws in domain order airfoil, concrete, power using PCG64 seed 20261222. Per domain run 100 batches of 500 draws. Draw 24 seed indices per draw, then near and far indices separately from lexicographically sorted IDs with each stratum's original size. Use common indices across versions. Combine the three domain estimates equally by draw. Use linear percentile intervals at 0.05/18 and 1 − 0.05/18 for nominal 95% family coverage. Results are conditional on these three datasets, shared fits and splits. They do not estimate between-domain uncertainty for a population of sciences.
