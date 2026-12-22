@@ -19,6 +19,10 @@ from agent.science_goal import GoalStore
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "protein-literature":
+        from agent.scientist.protein_literature.__main__ import main as protein_main
+
+        return protein_main(argv[1:])
     if argv and argv[0] == "review-study":
         from agent.scientist.review_study.__main__ import main as review_main
 
@@ -28,7 +32,7 @@ def main(argv=None):
 
         return climate_main(argv[1:])
     parser = argparse.ArgumentParser(
-        description=__doc__, epilog="Offline studies and replay are available via climate --help and review-study --help."
+        description=__doc__, epilog="For offline studies run climate, review-study or protein-literature with --help."
     )
     parser.add_argument("action", choices=[
         "create", "run", "resume", "submit-pbs", "status-pbs", "cancel-pbs",

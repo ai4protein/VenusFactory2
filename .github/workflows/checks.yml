@@ -199,6 +199,7 @@ jobs:
           python -m pytest -q tests/rsi/test_linear_inference.py tests/rsi/test_linear_recovery.py
           python -m pytest -q tests/rsi/test_climate_*.py
           python -m pytest -q tests/rsi/test_review_*.py
+          python -m pytest -q tests/rsi/test_protein_literature_*.py
           python -m scripts.rsi.evaluation.framework_history run "$RUNNER_TEMP/framework"
       - name: Record offline framework results
         if: always()
