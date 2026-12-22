@@ -1,5 +1,8 @@
 # Research protocols
 
+The [protein literature transfer study](PROTEIN_LITERATURE.md) evaluates
+later review screening using decisions from the preceding study as history.
+
 The [Scientist review screening study](REVIEW_STUDY.md) reports the paired
 cross-domain evaluation of strategy updates, refusals and reversals.
 

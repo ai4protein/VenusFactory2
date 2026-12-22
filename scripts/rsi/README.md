@@ -1,5 +1,8 @@
 # RSI command-line entry points
 
+For [protein literature transfer](../../docs/rsi/PROTEIN_LITERATURE.md),
+run `python scripts/rsi/run_autonomous_research.py protein-literature --help`.
+
 For the [biomedical review screening experiment](../../docs/rsi/REVIEW_STUDY.md),
 run `python scripts/rsi/run_autonomous_research.py review-study --help`.
 
