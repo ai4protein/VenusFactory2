@@ -1,0 +1,26 @@
+{
+  "engine_commit": "6fbc50e98f472ffdcbc4c4e25ccfc4288fdf2b3e",
+  "procedure": "Windows primary, independent Linux replication",
+  "protocol_commit": "75697ed07108390e64fa3f9b28931e56543f4876",
+  "records": "485c501801c0491f49a67adae0670c82a59309b1350f5343f40d3671462cdb2b",
+  "seal": {
+    "code": {
+      "__init__.py": "6e4dc1e9bf621e7b49d4c596f65edf5f39327223e008a7dad0ebe2b81d7c8f88",
+      "__main__.py": "880d49793efb26eaa538c32b40d9a7f7fcfaf1cbe8367e06fa5aa6c756997e9d",
+      "collect.py": "dc223ab8b7bf777140774a364e58606985bec33bb9dc4c801a72f9b15956ce69",
+      "data.py": "72f7c7b6f566f1cff0e9635bcddd23c0d1e8206e76673b56f482af8fbdee04f4",
+      "govern.py": "34668eb0df85cc253b1a35c1cfcdb0865398cd3abb8aa07614c4b95fbe65cedf",
+      "inference.py": "9f359bcdf0814e093991afdbe55d5c035addbb28687366f84eb3655360db6829",
+      "policy.py": "462df0d08cedf163f519e74b36ad12aa9642baf0f61605e0155b0839b04d6854",
+      "scoring.py": "bb89c603b5248e44b1a851f18ba9887fd2c9cf6c8c0e28aad2e832c42a2c15ec"
+    },
+    "files": {
+      "children.jsonl": "aebb24d09b829ec9c0ac651425010699adfd5935e7b76e6a70a8e103f71f9202",
+      "history.jsonl": "f56296abbc9ee24e23289023aea1d5dbf56de61339517100f927fa77ebf3b9f3",
+      "predictions.jsonl": "6f7cd0ed0aa9931a98c0ffba2fb6f6df2acb349d2c32fb29fe0f5a3f2ecbd04a",
+      "roster.json": "0151b409d90203827caf5d14a728b76c459596b10bdfcf460eb105f096b57aff"
+    },
+    "protocol": "9fa12031f48ae5c2475f9cef4a7a0bac794cffc8223cad6ddce900a420c68fc9"
+  },
+  "seal_sha256": "04ff1a70facd5f90694d4a5d25fca990b58b89fb2a2ca2479d43836b85eb95cd"
+}
