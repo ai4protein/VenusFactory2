@@ -1,5 +1,8 @@
 # Research protocols
 
+The [Scientist review screening study](REVIEW_STUDY.md) reports the paired
+cross-domain evaluation of strategy updates, refusals and reversals.
+
 The active acquisition plan is the [property-first RSI programme](RESEARCH_PROJECT_MODELS_10000.md).
 New breadth-oriented cohorts use its property policy and report unfilled coverage explicitly.
 

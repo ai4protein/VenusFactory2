@@ -1,5 +1,8 @@
 # RSI command-line entry points
 
+For the [biomedical review screening experiment](../../docs/rsi/REVIEW_STUDY.md),
+run `python scripts/rsi/run_autonomous_research.py review-study --help`.
+
 For the [offline Scientist climate study](../../docs/rsi/CLIMATE_SCIENTIST.md),
 run `python scripts/rsi/run_autonomous_research.py climate --help` from the repository root.
 
