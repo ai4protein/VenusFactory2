@@ -1,0 +1,135 @@
+{
+  "archive": {
+    "file": "scientist-codex-pilot.zip",
+    "bytes": 16380897,
+    "sha256": "13ae2e4463737d259e66bb473b884071983e6dd254722b7103346153a3521970"
+  },
+  "reference_commit": "fe0686705cd5022e5f2736a4c9e23bae2b7c827d",
+  "rounds": [
+    {
+      "round": 1,
+      "plan": "plan.md",
+      "seal": "receipt.json",
+      "sha256": "963eded7d3a8afd1c34337fb201c02e8fb816c1c4c5b5f9676ab4a6fe4a074b6"
+    },
+    {
+      "round": 2,
+      "plan": "extension.md",
+      "seal": "extension-seal.json",
+      "sha256": "c2eb1db79bdd077d53cd1cc48f8344b0ca461a772d593004e95ec32a9abf2b4f"
+    }
+  ],
+  "cohorts": {
+    "stability": {
+      "query": "TITLE_ABS:\"protein stability\" AND SRC:MED AND PUB_YEAR:2025",
+      "retrieved": 1181,
+      "journals": 490,
+      "records": 1089,
+      "reviews": 117
+    },
+    "dynamics": {
+      "query": "TITLE_ABS:\"protein dynamics\" AND SRC:MED AND PUB_YEAR:2025",
+      "retrieved": 284,
+      "journals": 132,
+      "records": 231,
+      "reviews": 34
+    },
+    "interactions": {
+      "query": "TITLE_ABS:\"protein interactions\" AND SRC:MED AND PUB_YEAR:2025",
+      "retrieved": 2575,
+      "journals": 824,
+      "records": 2402,
+      "reviews": 388
+    }
+  },
+  "records": {
+    "retrieved": 4040,
+    "excluded": {
+      "prior": 252,
+      "duplicate": 66
+    },
+    "retained": 3722
+  },
+  "proposals": {
+    "seeds": [
+      48,
+      239
+    ],
+    "generations": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "total": 768,
+    "reasons": {
+      "positive_margin": 75,
+      "insufficient_margin": 146,
+      "unchanged": 547
+    },
+    "passed": 75,
+    "passing_seeds": 52
+  },
+  "failed_requests": [
+    {
+      "route": "configured",
+      "stage": "idea",
+      "error": "http_404",
+      "finish_reason": ""
+    },
+    {
+      "route": "router",
+      "stage": "idea",
+      "error": "missing_or_oversize",
+      "finish_reason": "length"
+    }
+  ],
+  "other_failures": [
+    {
+      "stage": "collection",
+      "attempts": 2,
+      "error": "HTTP 503",
+      "outcome": "A subsequent retrieval completed."
+    },
+    {
+      "stage": "offline verification",
+      "attempts": 1,
+      "error": "An import collision interrupted the checksum checks.",
+      "outcome": "The isolated import was corrected and the checks completed on rerun."
+    }
+  ],
+  "archive_members_sha256": {
+    "v5-pinned.zip": "94d47a12eec5e292872285d127496ea2d545ea08e3642fadad77b8564e48e39e",
+    "input/provenance.json": "67010898fd81dbc77525a86facfeac0a3182d4bddb3683ec95c24079aab289c3",
+    "input/records.jsonl": "76fef2f61231f6d2a284a09752fdf10399462740598fc171a27b06166dda1300",
+    "history.jsonl": "71fddc26d3425dbb625a27976b9e1bd91295218340149dc64f82e39ee2c95f9a",
+    "ordering.json": "4b886ff5a883fb9e795187a66fba3722fd8dc3491e3772e72867ac6364d4aa26",
+    "predictions.npz": "e415a11346efbf7140aed6f5164dbe76c35aabc9785c20edc4665ab69d416063",
+    "selection.json": "b0963be964bbed23b62ded0d562af11eb56162f98aa7afe201f44f0ce24b9fef",
+    "paired.py": "190fd631b4b393ca98dca35a9e38811166a25280f3c4bc78a6cc876fbf3b69ae",
+    "verify_study.py": "851e93866ca9e7fc3bd318ada1bb4c7819b94599853af889f44a7ceff36aa059"
+  },
+  "candidate_sources_sha256": {
+    "codex": {
+      "calls/codex/idea/parsed.json": "360c81965fb4cedf24efe31a4698875d35cd6564abba30e7e577cd368a6effeb",
+      "calls/codex/implementation/parsed.json": "9c3a1690997b85cfd500fd5755cf22b096bfe1e984e7edbb380746dbe4c0714d"
+    },
+    "codex_2": {
+      "explore/codex/idea/parsed.json": "8354730639714129d411415d53d57ad9e879b76aef83a3da9cf0605bbbafa796",
+      "explore/codex/implementation/parsed.json": "77519dd7d25269168b462492372f41f6c8d27e3b50412d6003df923478d52d0b"
+    },
+    "router_2": {
+      "explore/router/idea/parsed.json": "9030c3ff72eca6db261149ae9f5d83b112037f35e09026368735cc6121a2bde2",
+      "explore/router/implementation/parsed.json": "985d2cc397bd4d342d2538ce616378ba94132785a3132ba89ea959b7f85a10a2"
+    }
+  },
+  "source_files_sha256": {
+    "tokens.csv": "ab03cc40dd6fdf0aced1413c8916ff900047427a31482aaa2607e7f4246520d5",
+    "usage.json": "64d6f2a776e753500e18fd481a7e570307c90a31040c7c1b9bbf1044a4c35f17",
+    "all-events.csv": "22eb2f9ba72009aaeb9fbe7a7fe8a98b1f1c36049ba4e0544d5f5aac8f6f8ff0",
+    "comparison.json": "17b99019c36726e6a33a52edc321fcd4efd45f8fa8084b1a6c4996e2d5caa1e8",
+    "decisions.csv": "19647b3755be7e004393891ea268791b6908bd0607d630ef88c87686461909ed",
+    "plan.md": "30394e8728a69b755a85554adf12e847a875bc0e699cba9571088bfda18feadc",
+    "extension.md": "e007405a5fb2ab7c5c16421ebbabef1744b8d76ad7bdfa48f6011dfe6331b3c5"
+  }
+}

@@ -1,5 +1,8 @@
 # Research protocols
 
+The [Codex fallback pilot](codex-fallback/README.md) records the failed requests,
+token use and decision outcomes of three literature screening proposals.
+
 The [protein literature transfer study](PROTEIN_LITERATURE.md) evaluates
 later review screening using decisions from the preceding study as history.
 

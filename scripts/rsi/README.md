@@ -1,5 +1,8 @@
 # RSI command-line entry points
 
+For [opt-in Codex fallback for literature screening](../../docs/rsi/LITERATURE_FALLBACK.md),
+run `python scripts/rsi/run_autonomous_research.py literature-fallback --help`.
+
 For [protein literature transfer](../../docs/rsi/PROTEIN_LITERATURE.md),
 run `python scripts/rsi/run_autonomous_research.py protein-literature --help`.
 

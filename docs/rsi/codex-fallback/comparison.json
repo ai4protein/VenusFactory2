@@ -1,0 +1,525 @@
+{
+  "bootstrap": {
+    "draws": 4000,
+    "omitted": 0,
+    "rng_seed": 61587,
+    "valid": 4000
+  },
+  "by_topic": {
+    "dynamics": {
+      "audit_negative": {
+        "gain": -0.0005630895215322479,
+        "gain_ci": [
+          -0.0015589051587207704,
+          0.00024771466842873706
+        ],
+        "harmful": 25,
+        "helpful": 11,
+        "missed": 14,
+        "neutral": 0,
+        "rollbacks": 36,
+        "triggered_seeds": 34,
+        "vs_v5": -0.0005630895215322479,
+        "vs_v5_ci": [
+          -0.0015589051587207704,
+          0.00024771466842873706
+        ]
+      },
+      "codex": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 25,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "codex_2": {
+        "gain": -0.0003505215962176812,
+        "gain_ci": [
+          -0.0009971637920500617,
+          0.00010720692636050533
+        ],
+        "harmful": 11,
+        "helpful": 4,
+        "missed": 21,
+        "neutral": 0,
+        "rollbacks": 15,
+        "triggered_seeds": 15,
+        "vs_v5": -0.0003505215962176812,
+        "vs_v5_ci": [
+          -0.0009971637920500617,
+          0.00010720692636050533
+        ]
+      },
+      "keep": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 25,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "revert": {
+        "gain": -0.0009204759876380882,
+        "gain_ci": [
+          -0.0027321742651885044,
+          0.0007798839066036986
+        ],
+        "harmful": 50,
+        "helpful": 25,
+        "missed": 0,
+        "neutral": 0,
+        "rollbacks": 75,
+        "triggered_seeds": 52,
+        "vs_v5": -0.0009204759876380882,
+        "vs_v5_ci": [
+          -0.0027321742651885044,
+          0.0007798839066036986
+        ]
+      },
+      "router_2": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 25,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "v5": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 25,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "interactions": {
+      "audit_negative": {
+        "gain": -0.001225112545521802,
+        "gain_ci": [
+          -0.00191612612193327,
+          -0.0006639222052537401
+        ],
+        "harmful": 34,
+        "helpful": 2,
+        "missed": 7,
+        "neutral": 0,
+        "rollbacks": 36,
+        "triggered_seeds": 34,
+        "vs_v5": -0.001225112545521802,
+        "vs_v5_ci": [
+          -0.00191612612193327,
+          -0.0006639222052537401
+        ]
+      },
+      "codex": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 9,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "codex_2": {
+        "gain": -0.0005035854336940009,
+        "gain_ci": [
+          -0.0010090144069372943,
+          -0.00010942594021079223
+        ],
+        "harmful": 14,
+        "helpful": 1,
+        "missed": 8,
+        "neutral": 0,
+        "rollbacks": 15,
+        "triggered_seeds": 15,
+        "vs_v5": -0.0005035854336940009,
+        "vs_v5_ci": [
+          -0.0010090144069372943,
+          -0.00010942594021079223
+        ]
+      },
+      "keep": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 9,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "revert": {
+        "gain": -0.002471867740267025,
+        "gain_ci": [
+          -0.0035655345994641758,
+          -0.0015217625031742588
+        ],
+        "harmful": 66,
+        "helpful": 9,
+        "missed": 0,
+        "neutral": 0,
+        "rollbacks": 75,
+        "triggered_seeds": 52,
+        "vs_v5": -0.002471867740267025,
+        "vs_v5_ci": [
+          -0.0035655345994641758,
+          -0.0015217625031742588
+        ]
+      },
+      "router_2": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 9,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "v5": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 9,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "macro": {
+      "audit_negative": {
+        "gain": -0.0007191940805711733,
+        "gain_ci": [
+          -0.0012247387666001,
+          -0.00031453654563584583
+        ],
+        "harmful": 31,
+        "helpful": 5,
+        "missed": 6,
+        "neutral": 0,
+        "rollbacks": 36,
+        "triggered_seeds": 34,
+        "vs_v5": -0.0007191940805711733,
+        "vs_v5_ci": [
+          -0.0012247387666001,
+          -0.00031453654563584583
+        ]
+      },
+      "codex": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 11,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "codex_2": {
+        "gain": -0.0003449382010255167,
+        "gain_ci": [
+          -0.0006936686972609283,
+          -8.137074615332766e-05
+        ],
+        "harmful": 13,
+        "helpful": 2,
+        "missed": 9,
+        "neutral": 0,
+        "rollbacks": 15,
+        "triggered_seeds": 15,
+        "vs_v5": -0.0003449382010255167,
+        "vs_v5_ci": [
+          -0.0006936686972609283,
+          -8.137074615332766e-05
+        ]
+      },
+      "keep": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 11,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "revert": {
+        "gain": -0.001372392460030047,
+        "gain_ci": [
+          -0.0022221209241116047,
+          -0.0006189371668310888
+        ],
+        "harmful": 64,
+        "helpful": 11,
+        "missed": 0,
+        "neutral": 0,
+        "rollbacks": 75,
+        "triggered_seeds": 52,
+        "vs_v5": -0.001372392460030047,
+        "vs_v5_ci": [
+          -0.0022221209241116047,
+          -0.0006189371668310888
+        ]
+      },
+      "router_2": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 11,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "v5": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 11,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "stability": {
+      "audit_negative": {
+        "gain": -0.00036938017465947015,
+        "gain_ci": [
+          -0.0008719655349990004,
+          0.0001153019439641995
+        ],
+        "harmful": 31,
+        "helpful": 5,
+        "missed": 7,
+        "neutral": 0,
+        "rollbacks": 36,
+        "triggered_seeds": 34,
+        "vs_v5": -0.00036938017465947015,
+        "vs_v5_ci": [
+          -0.0008719655349990004,
+          0.0001153019439641995
+        ]
+      },
+      "codex": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 12,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "codex_2": {
+        "gain": -0.0001807075731648682,
+        "gain_ci": [
+          -0.0005462437155919405,
+          0.00012765651079934802
+        ],
+        "harmful": 13,
+        "helpful": 2,
+        "missed": 10,
+        "neutral": 0,
+        "rollbacks": 15,
+        "triggered_seeds": 15,
+        "vs_v5": -0.0001807075731648682,
+        "vs_v5_ci": [
+          -0.0005462437155919405,
+          0.00012765651079934802
+        ]
+      },
+      "keep": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 12,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "revert": {
+        "gain": -0.0007248336521850272,
+        "gain_ci": [
+          -0.0016713729971056137,
+          0.00018753010676344402
+        ],
+        "harmful": 63,
+        "helpful": 12,
+        "missed": 0,
+        "neutral": 0,
+        "rollbacks": 75,
+        "triggered_seeds": 52,
+        "vs_v5": -0.0007248336521850272,
+        "vs_v5_ci": [
+          -0.0016713729971056137,
+          0.00018753010676344402
+        ]
+      },
+      "router_2": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 12,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "v5": {
+        "gain": 0.0,
+        "gain_ci": [
+          0.0,
+          0.0
+        ],
+        "harmful": 0,
+        "helpful": 0,
+        "missed": 12,
+        "neutral": 0,
+        "rollbacks": 0,
+        "triggered_seeds": 0,
+        "vs_v5": 0.0,
+        "vs_v5_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "events": 75,
+  "seconds": 0.658,
+  "triggered_seeds": 52
+}

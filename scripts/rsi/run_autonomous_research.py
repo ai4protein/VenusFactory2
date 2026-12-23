@@ -19,6 +19,10 @@ from agent.science_goal import GoalStore
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "literature-fallback":
+        from agent.scientist.literature_fallback.__main__ import main as fallback_main
+
+        return fallback_main(argv[1:])
     if argv and argv[0] == "protein-literature":
         from agent.scientist.protein_literature.__main__ import main as protein_main
 

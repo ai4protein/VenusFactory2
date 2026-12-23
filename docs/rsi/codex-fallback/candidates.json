@@ -1,0 +1,20 @@
+{
+  "codex": {
+    "failure": "Both source samples may share a selection bias, overriding an accurate revised prediction when the new cohort contains underrepresented journals.",
+    "name": "Concordant source override",
+    "proposal": "Let L = min(gate_gain - gate_se, audit_gain - audit_se) and U = max(gate_gain + gate_se, audit_gain + audit_se). Keep if L > abs(revised). Roll back if U < 0 - abs(revised). Otherwise roll back exactly when revised < 0.",
+    "expr": "min(gate_gain - gate_se, audit_gain - audit_se) <= abs(revised) and (max(gate_gain + gate_se, audit_gain + audit_se) < 0 - abs(revised) or revised < 0)"
+  },
+  "codex_2": {
+    "failure": "A source audit dominated by one literature field could show a precise loss while the new cohort benefits from the upgrade.",
+    "name": "Capped pre-audit support",
+    "proposal": "Let support = max(0, min(initial - initial_se, gate_gain - gate_se)). Roll back iff revised < 0 or audit_gain + audit_se + min(support, 0.5 * audit_se) < 0. Otherwise retain. The one-SE buffer protects small gains against noisy negative audits, while capped pre-audit support prevents optimistic predictions from overriding sufficiently adverse audit evidence.",
+    "expr": "revised < 0 or audit_gain + audit_se + min(max(0, min(initial - initial_se, gate_gain - gate_se)), 0.5 * audit_se) < 0"
+  },
+  "router_2": {
+    "failure": "May rollback on a mistaken audit, discarding a small but real improvement.",
+    "name": "AuditConfirmedRollback",
+    "proposal": "Rollback if revised < 0 and audit_gain < 0 and audit_se ≤ 0.1.",
+    "expr": "revised < 0 and audit_gain < 0 and audit_se <= 0.1"
+  }
+}

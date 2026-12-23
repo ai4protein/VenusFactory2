@@ -1,0 +1,4 @@
+# Preserve the byte digests of the original experiment exports.
+*.csv -text
+*.json text eol=lf
+*.md text eol=lf

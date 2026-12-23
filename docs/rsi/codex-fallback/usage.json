@@ -1,0 +1,89 @@
+{
+  "all": {
+    "attempts": 8,
+    "cached_input_tokens": {
+      "reported_sum": 0,
+      "unknown": 1
+    },
+    "cost_usd": {
+      "reported_sum": 0,
+      "unknown": 5
+    },
+    "input_tokens": {
+      "reported_sum": 69434,
+      "unknown": 1
+    },
+    "output_tokens": {
+      "reported_sum": 4457,
+      "unknown": 1
+    },
+    "reasoning_output_tokens": {
+      "reported_sum": 4004,
+      "unknown": 1
+    },
+    "seconds": 159.854,
+    "successful": 6,
+    "total_tokens": {
+      "reported_sum": 73891,
+      "unknown": 1
+    }
+  },
+  "codex": {
+    "attempts": 4,
+    "cached_input_tokens": {
+      "reported_sum": 0,
+      "unknown": 0
+    },
+    "cost_usd": {
+      "reported_sum": null,
+      "unknown": 4
+    },
+    "input_tokens": {
+      "reported_sum": 68359,
+      "unknown": 0
+    },
+    "output_tokens": {
+      "reported_sum": 1796,
+      "unknown": 0
+    },
+    "reasoning_output_tokens": {
+      "reported_sum": 1433,
+      "unknown": 0
+    },
+    "seconds": 105.738,
+    "successful": 4,
+    "total_tokens": {
+      "reported_sum": 70155,
+      "unknown": 0
+    }
+  },
+  "free": {
+    "attempts": 4,
+    "cached_input_tokens": {
+      "reported_sum": 0,
+      "unknown": 1
+    },
+    "cost_usd": {
+      "reported_sum": 0,
+      "unknown": 1
+    },
+    "input_tokens": {
+      "reported_sum": 1075,
+      "unknown": 1
+    },
+    "output_tokens": {
+      "reported_sum": 2661,
+      "unknown": 1
+    },
+    "reasoning_output_tokens": {
+      "reported_sum": 2571,
+      "unknown": 1
+    },
+    "seconds": 54.116,
+    "successful": 2,
+    "total_tokens": {
+      "reported_sum": 3736,
+      "unknown": 1
+    }
+  }
+}
