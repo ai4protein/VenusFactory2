@@ -329,11 +329,11 @@ if __name__ == '__main__':
             labels.append(e[label_column_name])
         
         if 'ankh' in args.plm_model:
-            aa_inputs = tokenizer.batch_encode_plus(aa_seqs, add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
+            aa_inputs = tokenizer(aa_seqs, add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
             if args.use_foldseek:
-                foldseek_input_ids = tokenizer.batch_encode_plus(foldseek_seqs, add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")["input_ids"]
+                foldseek_input_ids = tokenizer(foldseek_seqs, add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")["input_ids"]
             if args.use_ss8:
-                ss8_input_ids = tokenizer.batch_encode_plus(ss8_seqs, add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")["input_ids"]
+                ss8_input_ids = tokenizer(ss8_seqs, add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")["input_ids"]
         else:
             aa_inputs = tokenizer(aa_seqs, return_tensors="pt", padding=True, truncation=True)
             if args.use_foldseek:

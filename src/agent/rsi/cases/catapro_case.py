@@ -172,7 +172,7 @@ class FeatureBuilder:
         cached = self.cache.get("protein", sequence, 1024)
         if cached is not None:
             return cached
-        tokens = self.protein_tokenizer.batch_encode_plus(
+        tokens = self.protein_tokenizer(
             [" ".join(normalize_protein(sequence))], add_special_tokens=True, padding=True
         )
         ids = torch.tensor(tokens["input_ids"]).to(self.device)
