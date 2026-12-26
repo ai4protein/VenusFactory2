@@ -1,0 +1,14 @@
+{
+  "boundary": 800000,
+  "draws": 24000,
+  "seed": 852014,
+  "sha256": {
+    "docs/rsi/lineage-study/MATCHING.md": "4fcde13c933e52197c75261a60723952936b1c39352574ef22a13ab67f75c773",
+    "docs/rsi/lineage-study/methods.json": "0366ab74bcf4265525e0cfea163fd5362a2ef4c2e09ffe18c2244449df007d78",
+    "scripts/evidence_lab/check_lineage_matching.py": "c02f0247a4e095a92c222bc9cfb6f37bfb8722ea1b1c95346bc2d3d783987cf8",
+    "scripts/evidence_lab/check_lineage_targeting.py": "03c8e774128e7a5b14b89a3274ad3e7882e84cb8509068661ba123802fb3088e",
+    "scripts/evidence_lab/lineage_matching.py": "81caba72d7c87eb0b50d067aaea1cb8b11f7c80918a04158d8557b049687a91c",
+    "scripts/evidence_lab/lineage_tables.py": "233f34ec3b14e3d96f2f2d385a8e861c18f70c1028636d3557d4d187cd9534dd"
+  },
+  "unit": 1013760000
+}

@@ -1,0 +1,331 @@
+{
+  "lock": "279017eacb20620394ea2191533f3bd892ae295fe986230521ce6849cba64283",
+  "methods": "139c61bcb403e8410f38e7c14b2ee883b0380cec19da03216b599eb3ce6ff6d6",
+  "rows": "74933998d7385784ab134440201de3156aee8f44b162354a9096dc207369ec25",
+  "summary": {
+    "4": {
+      "fixed": {
+        "better": 1,
+        "branches": {
+          "A": {
+            "n": 6,
+            "regret_contribution": 0.004340277777777778,
+            "savings_contribution": 0.0,
+            "terminal_errors": 1
+          },
+          "R": {
+            "n": 4,
+            "regret_contribution": 0.02526041666666667,
+            "savings_contribution": -0.005729166666666666,
+            "terminal_errors": 2
+          },
+          "W": {
+            "n": 2,
+            "regret_contribution": 0.007233796296296296,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          },
+          "failed": {
+            "n": 0,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          }
+        },
+        "changes": 3,
+        "different_inheritance": 2,
+        "different_rule": 12,
+        "history_lengths": {
+          "1": 1,
+          "2": 11
+        },
+        "regret_pp": 0.036834490740740744,
+        "savings_pp": -0.005729166666666666,
+        "tied": 9,
+        "worse": 2
+      },
+      "matched": {
+        "better": 1,
+        "branches": {
+          "A": {
+            "n": 6,
+            "regret_contribution": 0.005787037037037038,
+            "savings_contribution": 0.0,
+            "terminal_errors": 2
+          },
+          "R": {
+            "n": 4,
+            "regret_contribution": 0.027010995370370373,
+            "savings_contribution": -0.00892650462962963,
+            "terminal_errors": 3
+          },
+          "W": {
+            "n": 2,
+            "regret_contribution": 0.007233796296296296,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          },
+          "failed": {
+            "n": 0,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          }
+        },
+        "changes": 3,
+        "different_inheritance": 2,
+        "different_rule": 8,
+        "history_lengths": {
+          "1": 1,
+          "2": 11
+        },
+        "regret_pp": 0.040031828703703705,
+        "savings_pp": -0.00892650462962963,
+        "tied": 9,
+        "worse": 2
+      },
+      "recorded": {
+        "better": 0,
+        "branches": {
+          "A": {
+            "n": 8,
+            "regret_contribution": 0.005787037037037038,
+            "savings_contribution": 0.0,
+            "terminal_errors": 2
+          },
+          "R": {
+            "n": 1,
+            "regret_contribution": 0.003616898148148148,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          },
+          "W": {
+            "n": 3,
+            "regret_contribution": 0.02170138888888889,
+            "savings_contribution": 0.0,
+            "terminal_errors": 1
+          },
+          "failed": {
+            "n": 0,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          }
+        },
+        "changes": 0,
+        "different_inheritance": 0,
+        "different_rule": 0,
+        "history_lengths": {
+          "1": 1,
+          "2": 11
+        },
+        "regret_pp": 0.031105324074074073,
+        "savings_pp": 0.0,
+        "tied": 12,
+        "worse": 0
+      },
+      "rotated": {
+        "better": 0,
+        "branches": {
+          "A": {
+            "n": 8,
+            "regret_contribution": 0.007957175925925927,
+            "savings_contribution": -0.0014467592592592592,
+            "terminal_errors": 3
+          },
+          "R": {
+            "n": 2,
+            "regret_contribution": 0.00970775462962963,
+            "savings_contribution": -0.006090856481481482,
+            "terminal_errors": 1
+          },
+          "W": {
+            "n": 2,
+            "regret_contribution": 0.02097800925925926,
+            "savings_contribution": 0.0,
+            "terminal_errors": 1
+          },
+          "failed": {
+            "n": 0,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          }
+        },
+        "changes": 2,
+        "different_inheritance": 2,
+        "different_rule": 7,
+        "history_lengths": {
+          "1": 1,
+          "2": 11
+        },
+        "regret_pp": 0.038642939814814814,
+        "savings_pp": -0.0075376157407407406,
+        "tied": 10,
+        "worse": 2
+      }
+    },
+    "5": {
+      "fixed": {
+        "better": 2,
+        "branches": {
+          "A": {
+            "n": 4,
+            "regret_contribution": 0.004340277777777778,
+            "savings_contribution": 0.0,
+            "terminal_errors": 1
+          },
+          "R": {
+            "n": 4,
+            "regret_contribution": 0.009403935185185185,
+            "savings_contribution": 0.0,
+            "terminal_errors": 1
+          },
+          "W": {
+            "n": 2,
+            "regret_contribution": 0.010127314814814815,
+            "savings_contribution": 0.0,
+            "terminal_errors": 1
+          },
+          "failed": {
+            "n": 2,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          }
+        },
+        "changes": 4,
+        "different_inheritance": 2,
+        "different_rule": 12,
+        "history_lengths": {
+          "2": 1,
+          "3": 11
+        },
+        "regret_pp": 0.023871527777777776,
+        "savings_pp": 0.0,
+        "tied": 9,
+        "worse": 1
+      },
+      "matched": {
+        "better": 1,
+        "branches": {
+          "A": {
+            "n": 5,
+            "regret_contribution": 0.005787037037037038,
+            "savings_contribution": 0.0,
+            "terminal_errors": 2
+          },
+          "R": {
+            "n": 0,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          },
+          "W": {
+            "n": 5,
+            "regret_contribution": 0.01736111111111111,
+            "savings_contribution": 0.0007233796296296296,
+            "terminal_errors": 2
+          },
+          "failed": {
+            "n": 2,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          }
+        },
+        "changes": 1,
+        "different_inheritance": 1,
+        "different_rule": 5,
+        "history_lengths": {
+          "2": 1,
+          "3": 11
+        },
+        "regret_pp": 0.02314814814814815,
+        "savings_pp": 0.0007233796296296296,
+        "tied": 11,
+        "worse": 0
+      },
+      "recorded": {
+        "better": 0,
+        "branches": {
+          "A": {
+            "n": 6,
+            "regret_contribution": 0.006510416666666667,
+            "savings_contribution": 0.0,
+            "terminal_errors": 3
+          },
+          "R": {
+            "n": 0,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          },
+          "W": {
+            "n": 4,
+            "regret_contribution": 0.01736111111111111,
+            "savings_contribution": 0.0,
+            "terminal_errors": 2
+          },
+          "failed": {
+            "n": 2,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          }
+        },
+        "changes": 0,
+        "different_inheritance": 0,
+        "different_rule": 0,
+        "history_lengths": {
+          "2": 1,
+          "3": 11
+        },
+        "regret_pp": 0.023871527777777776,
+        "savings_pp": 0.0,
+        "tied": 12,
+        "worse": 0
+      },
+      "rotated": {
+        "better": 2,
+        "branches": {
+          "A": {
+            "n": 4,
+            "regret_contribution": 0.004340277777777778,
+            "savings_contribution": 0.0,
+            "terminal_errors": 1
+          },
+          "R": {
+            "n": 0,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          },
+          "W": {
+            "n": 6,
+            "regret_contribution": 0.01736111111111111,
+            "savings_contribution": 0.002170138888888889,
+            "terminal_errors": 2
+          },
+          "failed": {
+            "n": 2,
+            "regret_contribution": 0.0,
+            "savings_contribution": 0.0,
+            "terminal_errors": 0
+          }
+        },
+        "changes": 2,
+        "different_inheritance": 2,
+        "different_rule": 6,
+        "history_lengths": {
+          "2": 1,
+          "3": 11
+        },
+        "regret_pp": 0.02170138888888889,
+        "savings_pp": 0.002170138888888889,
+        "tied": 10,
+        "worse": 0
+      }
+    }
+  }
+}

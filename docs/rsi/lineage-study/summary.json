@@ -1,0 +1,3333 @@
+{
+  "joint": false,
+  "requirements": {
+    "2020": false,
+    "2021": false,
+    "delivery": false,
+    "exposure": false
+  },
+  "years": {
+    "2020": {
+      "criteria": {
+        "credit": false,
+        "generator": false,
+        "memory": false,
+        "proposals": false,
+        "references": false,
+        "supervision": false,
+        "support": true
+      },
+      "independent": {
+        "groups": 75,
+        "offers": 192,
+        "offers_per_path": 176,
+        "ranking_cells": 27900,
+        "ranking_contrasts": 31,
+        "regret_cells": 1584,
+        "sets": 12,
+        "supervision_cells": 1584,
+        "supervision_contrasts": 11,
+        "supervision_decisions": 278784,
+        "unused": 3
+      },
+      "order": {
+        "123": {
+          "actions": {
+            "A": 11907,
+            "R": 10810,
+            "W": 2627,
+            "changed_A": 10,
+            "changed_R": 3127,
+            "changed_W": 849,
+            "harmed": 1433,
+            "helped": 966,
+            "positive_regret": 12168,
+            "terminal_error": 8888,
+            "tied": 228
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.014446357016343996,
+            "supervisor_2_3": 0.007119315989758698,
+            "supervisor_3_4": 0.0062158586735409655,
+            "supervisor_4_5": 0.001111182353044332,
+            "supervisor_accept": -0.02555094675049102,
+            "supervisor_blind": 0.013504922269570707,
+            "supervisor_continue": -0.004645357656425365,
+            "supervisor_fixed": 0.01729332167157688,
+            "supervisor_mixed": 0.013788355560816498,
+            "supervisor_reject": 0.052246723967101574
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 472,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 112,
+                  "paths": 11,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 238,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 340,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 401,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 526,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 83,
+                  "paths": 12,
+                  "sets": 11
+                },
+                "0": {
+                  "n": 25,
+                  "paths": 9,
+                  "sets": 11
+                },
+                "1": {
+                  "n": 107,
+                  "paths": 12,
+                  "sets": 12
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "132": {
+          "actions": {
+            "A": 12107,
+            "R": 10810,
+            "W": 2427,
+            "changed_A": 13,
+            "changed_R": 3127,
+            "changed_W": 525,
+            "harmed": 1242,
+            "helped": 870,
+            "positive_regret": 12479,
+            "terminal_error": 10090,
+            "tied": 315
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.010386854657687992,
+            "supervisor_2_3": 0.006559628402076319,
+            "supervisor_3_4": 0.0032925555467873176,
+            "supervisor_4_5": 0.0005346707088243547,
+            "supervisor_accept": -0.023568393351922,
+            "supervisor_blind": 0.00951444238390853,
+            "supervisor_continue": -0.0026628042578563413,
+            "supervisor_fixed": 0.014795141080948373,
+            "supervisor_mixed": 0.010144303275813692,
+            "supervisor_reject": 0.0542292773656706
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 466,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 79,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 319,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 379,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 384,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 504,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 78,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 22,
+                  "paths": 10,
+                  "sets": 7
+                },
+                "1": {
+                  "n": 73,
+                  "paths": 12,
+                  "sets": 11
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "213": {
+          "actions": {
+            "A": 12633,
+            "R": 10009,
+            "W": 2702,
+            "changed_A": 10,
+            "changed_R": 3026,
+            "changed_W": 924,
+            "harmed": 1477,
+            "helped": 1004,
+            "positive_regret": 12209,
+            "terminal_error": 8966,
+            "tied": 221
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.009722633233375421,
+            "supervisor_2_3": 0.003758532591540404,
+            "supervisor_3_4": 0.0050580950564674525,
+            "supervisor_4_5": 0.0009060055853675645,
+            "supervisor_accept": -0.019594299110900673,
+            "supervisor_blind": 0.009512606534090908,
+            "supervisor_continue": -0.002671873903970258,
+            "supervisor_fixed": 0.009194703107463524,
+            "supervisor_mixed": 0.009088936237373738,
+            "supervisor_reject": 0.039108862058080805
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 517,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 136,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 246,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 361,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 364,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 460,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 83,
+                  "paths": 12,
+                  "sets": 11
+                },
+                "0": {
+                  "n": 23,
+                  "paths": 8,
+                  "sets": 7
+                },
+                "1": {
+                  "n": 114,
+                  "paths": 12,
+                  "sets": 12
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "231": {
+          "actions": {
+            "A": 12742,
+            "R": 10009,
+            "W": 2593,
+            "changed_A": 6,
+            "changed_R": 3026,
+            "changed_W": 657,
+            "harmed": 1268,
+            "helped": 1080,
+            "positive_regret": 12762,
+            "terminal_error": 9837,
+            "tied": 245
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.007778029864618406,
+            "supervisor_2_3": 0.003801332552960157,
+            "supervisor_3_4": 0.0034300524779040404,
+            "supervisor_4_5": 0.0005466448337542088,
+            "supervisor_accept": -0.016887681064113355,
+            "supervisor_blind": 0.007561344784652076,
+            "supervisor_continue": 3.474414281705949e-05,
+            "supervisor_fixed": 0.008317879313973065,
+            "supervisor_mixed": 0.00714323683887486,
+            "supervisor_reject": 0.04181548010486812
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 464,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 110,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 355,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 380,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 355,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 450,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 93,
+                  "paths": 12,
+                  "sets": 11
+                },
+                "0": {
+                  "n": 22,
+                  "paths": 11,
+                  "sets": 8
+                },
+                "1": {
+                  "n": 75,
+                  "paths": 12,
+                  "sets": 12
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "312": {
+          "actions": {
+            "A": 12893,
+            "R": 9837,
+            "W": 2614,
+            "changed_A": 14,
+            "changed_R": 3121,
+            "changed_W": 1024,
+            "harmed": 1545,
+            "helped": 699,
+            "positive_regret": 12594,
+            "terminal_error": 9888,
+            "tied": 370
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.0045314253647586985,
+            "supervisor_2_3": 0.0023937563569725027,
+            "supervisor_3_4": 0.0017392073951318743,
+            "supervisor_4_5": 0.000398461612654321,
+            "supervisor_accept": -0.01690160064183502,
+            "supervisor_blind": 0.004255554678731762,
+            "supervisor_continue": -0.006208597476501122,
+            "supervisor_fixed": 0.005091551364337823,
+            "supervisor_mixed": 0.004337373298961841,
+            "supervisor_reject": 0.038357670673751405
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 511,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 89,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 319,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 408,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 358,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 412,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 59,
+                  "paths": 12,
+                  "sets": 11
+                },
+                "0": {
+                  "n": 28,
+                  "paths": 11,
+                  "sets": 10
+                },
+                "1": {
+                  "n": 120,
+                  "paths": 12,
+                  "sets": 12
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "321": {
+          "actions": {
+            "A": 13137,
+            "R": 9837,
+            "W": 2370,
+            "changed_A": 13,
+            "changed_R": 3121,
+            "changed_W": 773,
+            "harmed": 1365,
+            "helped": 768,
+            "positive_regret": 12646,
+            "terminal_error": 9632,
+            "tied": 237
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.004089697978044332,
+            "supervisor_2_3": 0.0027783805941358026,
+            "supervisor_3_4": 0.0011248005225869809,
+            "supervisor_4_5": 0.00018651686132154882,
+            "supervisor_accept": -0.014769356981271044,
+            "supervisor_blind": 0.0037531346450617284,
+            "supervisor_continue": -0.004076353815937149,
+            "supervisor_fixed": 0.00505154627875982,
+            "supervisor_mixed": 0.004032896236672278,
+            "supervisor_reject": 0.040489914334315376
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 493,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 124,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 338,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 346,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 389,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 443,
+                  "paths": 12,
+                  "sets": 12
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 65,
+                  "paths": 12,
+                  "sets": 9
+                },
+                "0": {
+                  "n": 20,
+                  "paths": 9,
+                  "sets": 9
+                },
+                "1": {
+                  "n": 86,
+                  "paths": 12,
+                  "sets": 11
+                }
+              }
+            },
+            "eligible": true
+          }
+        }
+      },
+      "ranking": {
+        "bootstrap_check": {
+          "contrasts": 31,
+          "draw_hashes_verified": 31,
+          "draws": 24000,
+          "family": 84,
+          "groups": 75,
+          "max_abs_error": 0.0,
+          "paths": 12
+        },
+        "estimates": {
+          "credit_1_2": {
+            "adjusted": [
+              0.0022552028218694887,
+              0.2959904743533216
+            ],
+            "draw_sha256": "2f859883456ef1e49f997804e034f6d9802da899495a44f64f3bb0189a8a8d0a",
+            "group_deletion": [
+              0.11815565565565565,
+              0.13240427927927928
+            ],
+            "improved": 9,
+            "negative": 6,
+            "passes": true,
+            "path_deletion": [
+              0.10661616161616162,
+              0.13634006734006734
+            ],
+            "positive": 23994,
+            "pp": 0.12497839506172839,
+            "se_group": 0.02632999943425097,
+            "se_path": 0.03220010834057176,
+            "threshold": 0,
+            "tied": 3,
+            "worse": 0,
+            "zero": 0
+          },
+          "credit_1_5": {
+            "adjusted": [
+              0.023392402447089948,
+              0.3772108529908877
+            ],
+            "draw_sha256": "6b3537df0a7fbaa5fe96b39ba39801d96f795e9f90d22b044ee0ea19ffd29858",
+            "group_deletion": [
+              0.17840653153153152,
+              0.2036818068068068
+            ],
+            "improved": 12,
+            "negative": 3,
+            "passes": true,
+            "path_deletion": [
+              0.176979797979798,
+              0.20333670033670034
+            ],
+            "positive": 23997,
+            "pp": 0.19009567901234567,
+            "se_group": 0.04119083683858986,
+            "se_path": 0.030409612509032777,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "credit_2_3": {
+            "adjusted": [
+              -0.024638118202527926,
+              0.08560529835390947
+            ],
+            "draw_sha256": "f6c9f4f132df776192d74b9b858250403da467d1b905076b3b533f77b019f7e8",
+            "group_deletion": [
+              0.009647147147147147,
+              0.01749874874874875
+            ],
+            "improved": 3,
+            "negative": 1658,
+            "passes": false,
+            "path_deletion": [
+              0.009313131313131313,
+              0.016047138047138046
+            ],
+            "positive": 21488,
+            "pp": 0.014709876543209877,
+            "se_group": 0.008299610255459737,
+            "se_path": 0.00804357163392697,
+            "threshold": 0,
+            "tied": 9,
+            "worse": 0,
+            "zero": 854
+          },
+          "credit_3_4": {
+            "adjusted": [
+              -0.047555030129335686,
+              0.13729122207524985
+            ],
+            "draw_sha256": "5d19f1ff0959368e3fb2c05d9bd59f276221edae18241f3dd5484856f3438a2b",
+            "group_deletion": [
+              0.023004254254254255,
+              0.032545045045045046
+            ],
+            "improved": 6,
+            "negative": 2559,
+            "passes": false,
+            "path_deletion": [
+              0.020646464646464645,
+              0.03512457912457913
+            ],
+            "positive": 21425,
+            "pp": 0.028185185185185185,
+            "se_group": 0.015868604601372824,
+            "se_path": 0.014895092542560323,
+            "threshold": 0,
+            "tied": 4,
+            "worse": 2,
+            "zero": 16
+          },
+          "credit_4_5": {
+            "adjusted": [
+              -0.03509782848324515,
+              0.11931244488536155
+            ],
+            "draw_sha256": "b21b907d7b97a4513a7d6b9818004ee9705cb42ebfcda3432ce720bb1a0b5d3e",
+            "group_deletion": [
+              0.01783033033033033,
+              0.026276276276276277
+            ],
+            "improved": 6,
+            "negative": 1790,
+            "passes": false,
+            "path_deletion": [
+              0.015824915824915825,
+              0.024242424242424242
+            ],
+            "positive": 22121,
+            "pp": 0.022222222222222223,
+            "se_group": 0.01224443386721615,
+            "se_path": 0.009660229375725844,
+            "threshold": 0,
+            "tied": 6,
+            "worse": 0,
+            "zero": 89
+          },
+          "generator_1_2": {
+            "adjusted": [
+              0.024175835905349795,
+              0.3501411789021164
+            ],
+            "draw_sha256": "84c7eeb9d60d12f357af0fa298077217862fb4a154e696f98d4dc6cdb66f59e3",
+            "group_deletion": [
+              0.14632757757757758,
+              0.17183433433433434
+            ],
+            "improved": 9,
+            "negative": 1,
+            "passes": true,
+            "path_deletion": [
+              0.14511784511784512,
+              0.17387542087542088
+            ],
+            "positive": 23999,
+            "pp": 0.1593858024691358,
+            "se_group": 0.035330999088261913,
+            "se_path": 0.03290992797121893,
+            "threshold": 0,
+            "tied": 3,
+            "worse": 0,
+            "zero": 0
+          },
+          "generator_1_5": {
+            "adjusted": [
+              0.012267904908877131,
+              0.42958195730452675
+            ],
+            "draw_sha256": "cbd42b0b4a24b965b8d221de5470ceaf68d7197134ac450a5880b815c9b7ae5d",
+            "group_deletion": [
+              0.18332707707707707,
+              0.2146771771771772
+            ],
+            "improved": 11,
+            "negative": 4,
+            "passes": true,
+            "path_deletion": [
+              0.19025925925925927,
+              0.2207003367003367
+            ],
+            "positive": 23996,
+            "pp": 0.202,
+            "se_group": 0.051552256360973304,
+            "se_path": 0.031243617463521122,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 1,
+            "zero": 0
+          },
+          "generator_2_3": {
+            "adjusted": [
+              -0.027557778512639623,
+              0.06706053700029395
+            ],
+            "draw_sha256": "661d0d79f1c36163a19be9d8f64b8ed45e08ee0273a5d2743c5110d177e9dac7",
+            "group_deletion": [
+              0.0059121621621621625,
+              0.00997872872872873
+            ],
+            "improved": 2,
+            "negative": 4576,
+            "passes": false,
+            "path_deletion": [
+              0.0003367003367003367,
+              0.01069023569023569
+            ],
+            "positive": 18440,
+            "pp": 0.008873456790123456,
+            "se_group": 0.005278820993823307,
+            "se_path": 0.008687045522528955,
+            "threshold": 0,
+            "tied": 9,
+            "worse": 1,
+            "zero": 984
+          },
+          "generator_3_4": {
+            "adjusted": [
+              -0.06217136243386243,
+              0.1454428516313933
+            ],
+            "draw_sha256": "0c816721612a0c7c17b4182d790bd3058b404be3b1c873926fc3828c62fa680c",
+            "group_deletion": [
+              0.02723973973973974,
+              0.04090965965965966
+            ],
+            "improved": 6,
+            "negative": 2585,
+            "passes": false,
+            "path_deletion": [
+              0.021643097643097645,
+              0.04084848484848485
+            ],
+            "positive": 21403,
+            "pp": 0.03219753086419753,
+            "se_group": 0.01945710237800517,
+            "se_path": 0.016933490374329195,
+            "threshold": 0,
+            "tied": 4,
+            "worse": 2,
+            "zero": 12
+          },
+          "generator_4_5": {
+            "adjusted": [
+              -0.06115575396825397,
+              0.0595679012345679
+            ],
+            "draw_sha256": "8ec40fad6e5020cbf735a6f58e874752bc5f97663f791bda280c5bf727414d91",
+            "group_deletion": [
+              -0.0015640640640640642,
+              0.004692192192192192
+            ],
+            "improved": 4,
+            "negative": 10378,
+            "passes": false,
+            "path_deletion": [
+              0.0003367003367003367,
+              0.003367003367003367
+            ],
+            "positive": 13327,
+            "pp": 0.0015432098765432098,
+            "se_group": 0.009630661589255537,
+            "se_path": 0.002474391152442651,
+            "threshold": 0,
+            "tied": 6,
+            "worse": 2,
+            "zero": 295
+          },
+          "memory_1_2": {
+            "adjusted": [
+              -0.05778709490740741,
+              0.0667845706569665
+            ],
+            "draw_sha256": "6e31693b7673ceffa745c5a6bd5f5cb971c88e9289232118bd92437d5e2f7277",
+            "group_deletion": [
+              0.0016016016016016017,
+              0.008933933933933933
+            ],
+            "improved": 6,
+            "negative": 8248,
+            "passes": false,
+            "path_deletion": [
+              0.0019427609427609429,
+              0.011154882154882155
+            ],
+            "positive": 15749,
+            "pp": 0.005719135802469136,
+            "se_group": 0.009534058040386054,
+            "se_path": 0.009129036524141657,
+            "threshold": 0,
+            "tied": 3,
+            "worse": 3,
+            "zero": 3
+          },
+          "memory_1_5": {
+            "adjusted": [
+              -0.06686698541299235,
+              0.06628648497207525
+            ],
+            "draw_sha256": "3a6f260b600890c80026dcabeb6479583228e080e524efda2ff6a75c691dda8d",
+            "group_deletion": [
+              -0.0013638638638638638,
+              0.008248873873873875
+            ],
+            "improved": 7,
+            "negative": 9400,
+            "passes": false,
+            "path_deletion": [
+              0.00038383838383838383,
+              0.009737373737373737
+            ],
+            "positive": 14597,
+            "pp": 0.004290123456790124,
+            "se_group": 0.012589586266162007,
+            "se_path": 0.009538342705708648,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 5,
+            "zero": 3
+          },
+          "memory_2_3": {
+            "adjusted": [
+              -0.03567200451940035,
+              0.01706908344356261
+            ],
+            "draw_sha256": "7653a71f7cb83e6a1a5cb629c71e46f442d6d8bee5686bebbbe6f239597eb584",
+            "group_deletion": [
+              -0.00370995995995996,
+              -0.0015703203203203202
+            ],
+            "improved": 0,
+            "negative": 16103,
+            "passes": false,
+            "path_deletion": [
+              -0.0031616161616161618,
+              -0.0006734006734006734
+            ],
+            "positive": 4821,
+            "pp": -0.002898148148148148,
+            "se_group": 0.003073683975513663,
+            "se_path": 0.002308114320285934,
+            "threshold": 0,
+            "tied": 10,
+            "worse": 2,
+            "zero": 3076
+          },
+          "memory_3_4": {
+            "adjusted": [
+              -0.04596477439741329,
+              0.041608766901822455
+            ],
+            "draw_sha256": "9710639b43cfc9e329d0e653bb9ec9bbc50e3f3ee3b415c77a429ae20600d683",
+            "group_deletion": [
+              -0.006406406406406407,
+              -7.507507507507507e-05
+            ],
+            "improved": 3,
+            "negative": 15500,
+            "passes": false,
+            "path_deletion": [
+              -0.005131313131313132,
+              -0.0006060606060606061
+            ],
+            "positive": 8437,
+            "pp": -0.0031604938271604936,
+            "se_group": 0.006917428114340391,
+            "se_path": 0.0038862888356297584,
+            "threshold": 0,
+            "tied": 5,
+            "worse": 4,
+            "zero": 63
+          },
+          "memory_4_5": {
+            "adjusted": [
+              -0.01723995076425632,
+              0.044400444591416816
+            ],
+            "draw_sha256": "f1ed347a3044c5b425a723e070a08757b6d7f98d99ea89e52a7a04954544f0d2",
+            "group_deletion": [
+              0.0021896896896896898,
+              0.005943443443443443
+            ],
+            "improved": 3,
+            "negative": 5229,
+            "passes": false,
+            "path_deletion": [
+              0.0016835016835016834,
+              0.005723905723905724
+            ],
+            "positive": 18032,
+            "pp": 0.004629629629629629,
+            "se_group": 0.00443797493767973,
+            "se_path": 0.00338484331024968,
+            "threshold": 0,
+            "tied": 8,
+            "worse": 1,
+            "zero": 739
+          },
+          "proposal_blind": {
+            "adjusted": [
+              -0.06693195179306291,
+              0.10754004997060553
+            ],
+            "draw_sha256": "7050fa6271c2a312a5c9168e6f18f58e20f25f682c0930a1a353536f687e3894",
+            "group_deletion": [
+              0.010948448448448448,
+              0.020332832832832833
+            ],
+            "improved": 9,
+            "negative": 5023,
+            "passes": false,
+            "path_deletion": [
+              0.010437710437710438,
+              0.02356902356902357
+            ],
+            "positive": 18873,
+            "pp": 0.017592592592592594,
+            "se_group": 0.013922492992268365,
+            "se_path": 0.013087624089596845,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 3,
+            "zero": 104
+          },
+          "proposal_fixed": {
+            "adjusted": [
+              -0.04717822236919459,
+              0.05793669165196943
+            ],
+            "draw_sha256": "9b183ef32be72642f656075af532cc138e3ff5d5d6e33e192cbaf4e6c936cd79",
+            "group_deletion": [
+              -0.0009384384384384384,
+              0.0025025025025025025
+            ],
+            "improved": 1,
+            "negative": 11220,
+            "passes": false,
+            "path_deletion": [
+              -0.0053872053872053875,
+              0.004377104377104377
+            ],
+            "positive": 11648,
+            "pp": 0.0006172839506172839,
+            "se_group": 0.0051428371427410975,
+            "se_path": 0.006986250270396463,
+            "threshold": 0,
+            "tied": 9,
+            "worse": 2,
+            "zero": 1132
+          },
+          "proposal_g1": {
+            "adjusted": [
+              0.05044800209435626,
+              0.3853276712228101
+            ],
+            "draw_sha256": "4fbfb89bc65dd6ea387c0f4b57150255abcabdd4d98bec0822a1e16aefe27068",
+            "group_deletion": [
+              0.19561123623623625,
+              0.223389014014014
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              0.1975185185185185,
+              0.22387542087542087
+            ],
+            "positive": 24000,
+            "pp": 0.20892283950617285,
+            "se_group": 0.04146771270791328,
+            "se_path": 0.02579096806478054,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "proposal_g3": {
+            "adjusted": [
+              -0.07861634700176366,
+              0.15890133744855967
+            ],
+            "draw_sha256": "5b37f9c98104db75e3419443d230b2e95a31f0aa67c0acc6a43594f0d30169fd",
+            "group_deletion": [
+              0.022647647647647647,
+              0.030805805805805806
+            ],
+            "improved": 6,
+            "negative": 4901,
+            "passes": false,
+            "path_deletion": [
+              0.008255892255892256,
+              0.035865319865319864
+            ],
+            "positive": 19068,
+            "pp": 0.02639506172839506,
+            "se_group": 0.013040254978181468,
+            "se_path": 0.02578951983902215,
+            "threshold": 0,
+            "tied": 1,
+            "worse": 5,
+            "zero": 31
+          },
+          "proposal_mixed": {
+            "adjusted": [
+              -0.06618422527189888,
+              0.13942293963109936
+            ],
+            "draw_sha256": "90d37cab80a0cf37996c7bf942377547a84e0e3c2522f4348e57e059f01fec4a",
+            "group_deletion": [
+              0.027834084084084085,
+              0.03585460460460461
+            ],
+            "improved": 8,
+            "negative": 2588,
+            "passes": false,
+            "path_deletion": [
+              0.022488215488215488,
+              0.04033333333333333
+            ],
+            "positive": 21408,
+            "pp": 0.03141666666666667,
+            "se_group": 0.01523598795621214,
+            "se_path": 0.016234513358035486,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 4,
+            "zero": 4
+          },
+          "vs_blind": {
+            "adjusted": [
+              -0.09351851851851851,
+              0.16106711125808348
+            ],
+            "draw_sha256": "92e11976304f3dc8c4cc4d4e852d56c69d20e18d8b2006b2208c2b73e187e71f",
+            "group_deletion": [
+              0.011574074074074073,
+              0.020958458458458458
+            ],
+            "improved": 6,
+            "negative": 7797,
+            "passes": false,
+            "path_deletion": [
+              -0.0003367003367003367,
+              0.030303030303030304
+            ],
+            "positive": 16125,
+            "pp": 0.016358024691358025,
+            "se_group": 0.015775133023213764,
+            "se_path": 0.027829948513780924,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 6,
+            "zero": 78
+          },
+          "vs_first": {
+            "adjusted": [
+              0.1365957524985303,
+              1.0187831606407995
+            ],
+            "draw_sha256": "3906d3cb33d3e3e7d0f761c09b5c377c91985a86afa73be9c42e1a3e061d0934",
+            "group_deletion": [
+              0.5076951951951952,
+              0.5833958958958959
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              0.5501683501683502,
+              0.5626262626262626
+            ],
+            "positive": 24000,
+            "pp": 0.5552469135802469,
+            "se_group": 0.12789192110294184,
+            "se_path": 0.0133885433616859,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "vs_fixed": {
+            "adjusted": [
+              -0.04510637125220458,
+              0.09268187830687831
+            ],
+            "draw_sha256": "f569494c67161cd615b35b2e1ff0d9c9c65a6958ff26b5fd43db1ac8538f92c8",
+            "group_deletion": [
+              0.0075075075075075074,
+              0.01438938938938939
+            ],
+            "improved": 4,
+            "negative": 5481,
+            "passes": false,
+            "path_deletion": [
+              0.0026936026936026937,
+              0.012794612794612794
+            ],
+            "positive": 18256,
+            "pp": 0.010185185185185186,
+            "se_group": 0.009599600904345341,
+            "se_path": 0.00813135960465675,
+            "threshold": 0.01,
+            "tied": 7,
+            "worse": 1,
+            "zero": 263
+          },
+          "vs_g3": {
+            "adjusted": [
+              -0.048516899985302765,
+              0.18763951719576719
+            ],
+            "draw_sha256": "1c1c936479ca306b0ebb446f16a858ea39fc1ed92ec59728f85d536be74d351c",
+            "group_deletion": [
+              0.04331831831831832,
+              0.05718843843843844
+            ],
+            "improved": 9,
+            "negative": 1073,
+            "passes": false,
+            "path_deletion": [
+              0.04237037037037037,
+              0.05936700336700337
+            ],
+            "positive": 22923,
+            "pp": 0.05040740740740741,
+            "se_group": 0.02394291283038048,
+            "se_path": 0.016658031183478916,
+            "threshold": 0.01,
+            "tied": 2,
+            "worse": 1,
+            "zero": 4
+          },
+          "vs_history": {
+            "adjusted": [
+              0.3466903659611993,
+              1.5369063234861846
+            ],
+            "draw_sha256": "1c79e717626b88df6c2609b147311bd17db44c19edf46acc51f4e90ada925113",
+            "group_deletion": [
+              0.8658658658658659,
+              0.9897397397397397
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              0.9316498316498316,
+              0.9441077441077441
+            ],
+            "positive": 24000,
+            "pp": 0.9367283950617284,
+            "se_group": 0.1679444937672313,
+            "se_path": 0.0133885433616859,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "vs_leader": {
+            "adjusted": [
+              0.2572689778071722,
+              1.4269857804232804
+            ],
+            "draw_sha256": "17df70807dd18c39c8d1017ca5cf8c67cd4ddd28b61a3ce5e67cd4e72d56160c",
+            "group_deletion": [
+              0.757007007007007,
+              0.85741991991992
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              0.8131313131313131,
+              0.8255892255892255
+            ],
+            "positive": 24000,
+            "pp": 0.8182098765432099,
+            "se_group": 0.169318664863554,
+            "se_path": 0.0133885433616859,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "vs_local": {
+            "adjusted": [
+              -0.16106711125808348,
+              0.3339072604350382
+            ],
+            "draw_sha256": "c1af54ee30d837d51b6a3751d59f62b04ef95583e91025e38880c78597f16a31",
+            "group_deletion": [
+              0.049111611611611615,
+              0.09353103103103103
+            ],
+            "improved": 11,
+            "negative": 3629,
+            "passes": false,
+            "path_deletion": [
+              0.06868686868686869,
+              0.08114478114478114
+            ],
+            "positive": 20344,
+            "pp": 0.07376543209876543,
+            "se_group": 0.07009027536112367,
+            "se_path": 0.0133885433616859,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 1,
+            "zero": 27
+          },
+          "vs_mixed": {
+            "adjusted": [
+              -0.0751066927542622,
+              0.13801595568783068
+            ],
+            "draw_sha256": "195394bb8d9f8ec42f704434790e5e65d2dbe1bcbe1abe7dc119726b7cf415be",
+            "group_deletion": [
+              0.024543293293293293,
+              0.03611736736736737
+            ],
+            "improved": 9,
+            "negative": 3085,
+            "passes": false,
+            "path_deletion": [
+              0.02183164983164983,
+              0.04068686868686869
+            ],
+            "positive": 20911,
+            "pp": 0.030814814814814816,
+            "se_group": 0.016887421097328003,
+            "se_path": 0.01782404893084938,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 3,
+            "zero": 4
+          },
+          "vs_no_memory": {
+            "adjusted": [
+              -0.07129693930041152,
+              0.023942074514991182
+            ],
+            "draw_sha256": "1eabcb4db8b579bc21d8e199c377898368e195c41018df8db0b2ce5e3f2d2db4",
+            "group_deletion": [
+              -0.015015015015015015,
+              -0.008445945945945946
+            ],
+            "improved": 0,
+            "negative": 21084,
+            "passes": false,
+            "path_deletion": [
+              -0.013468013468013467,
+              -0.006060606060606061
+            ],
+            "positive": 2706,
+            "pp": -0.012345679012345678,
+            "se_group": 0.008154067323538447,
+            "se_path": 0.006828277663033544,
+            "threshold": 0,
+            "tied": 6,
+            "worse": 6,
+            "zero": 210
+          },
+          "vs_no_withdraw": {
+            "adjusted": [
+              -0.055776197824808936,
+              0.09162266681363904
+            ],
+            "draw_sha256": "f40287257f7cc8fb00327e3a30f5e8c92cc4112d9261a0563bf80834a0f6bfde",
+            "group_deletion": [
+              0.008445945945945946,
+              0.021584084084084083
+            ],
+            "improved": 10,
+            "negative": 4987,
+            "passes": false,
+            "path_deletion": [
+              0.014141414141414142,
+              0.01818181818181818
+            ],
+            "positive": 18909,
+            "pp": 0.01574074074074074,
+            "se_group": 0.018503706121386774,
+            "se_path": 0.004029575369344857,
+            "threshold": 0,
+            "tied": 1,
+            "worse": 1,
+            "zero": 104
+          },
+          "vs_uniform": {
+            "adjusted": [
+              2.471194081606408,
+              3.9070160705099943
+            ],
+            "draw_sha256": "801c3b8f9205fb766aef2e744fb72b10aa519287864c855dba1ae29015b636ec",
+            "group_deletion": [
+              3.122184684684685,
+              3.2410535535535536
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              3.183270202020202,
+              3.1957281144781144
+            ],
+            "positive": 24000,
+            "pp": 3.1883487654320986,
+            "se_group": 0.20093674714792556,
+            "se_path": 0.0133885433616859,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          }
+        }
+      },
+      "supervision": {
+        "bootstrap_check": {
+          "contrasts": 11,
+          "draw_hashes_verified": 11,
+          "draws": 24000,
+          "family": 84,
+          "groups": 12,
+          "max_abs_error": 0.0,
+          "paths": 12
+        },
+        "estimates": {
+          "supervisor_1_2": {
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "draw_sha256": "2e4733b96db5dd10fee42f2fe83fcf563ccef4e5e209259eb48248c5284107f8",
+            "group_deletion": [
+              0.0,
+              0.0
+            ],
+            "improved": 0,
+            "negative": 0,
+            "passes": false,
+            "path_deletion": [
+              0.0,
+              0.0
+            ],
+            "positive": 0,
+            "pp": 0.0,
+            "se_group": 0.0,
+            "se_path": 0.0,
+            "threshold": 0,
+            "tied": 12,
+            "worse": 0,
+            "zero": 24000
+          },
+          "supervisor_1_5": {
+            "adjusted": [
+              0.00030169534859069363,
+              0.029399197751570662
+            ],
+            "draw_sha256": "4347c45b25d28996b9da0a506313fd666865a74aa9df92927f86384820265be5",
+            "group_deletion": [
+              0.011901657436103458,
+              0.01721511994949495
+            ],
+            "improved": 12,
+            "negative": 7,
+            "passes": true,
+            "path_deletion": [
+              0.013740476497933885,
+              0.015230130375726967
+            ],
+            "positive": 23993,
+            "pp": 0.014446357016343996,
+            "se_group": 0.004295233632182011,
+            "se_path": 0.0014906272084456416,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_2_3": {
+            "adjusted": [
+              -0.0009100752563378703,
+              0.017575187191767733
+            ],
+            "draw_sha256": "f77ad7943a08b84b46ec444f97e5548c92816a6a40d34f26376d8c8594a3189e",
+            "group_deletion": [
+              0.005422387941919192,
+              0.008538809018212428
+            ],
+            "improved": 11,
+            "negative": 34,
+            "passes": false,
+            "path_deletion": [
+              0.006700258981864096,
+              0.007766526534282216
+            ],
+            "positive": 23966,
+            "pp": 0.007119315989758698,
+            "se_group": 0.0026231072170643803,
+            "se_path": 0.001024644354709824,
+            "threshold": 0,
+            "tied": 1,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_3_4": {
+            "adjusted": [
+              8.641031613986259e-05,
+              0.013817522518779164
+            ],
+            "draw_sha256": "be2e4fd73481d4e34386904695455e7b9e69cd3bba2fcc674616d0d926f061ef",
+            "group_deletion": [
+              0.005499956955922865,
+              0.007430543598867462
+            ],
+            "improved": 9,
+            "negative": 6,
+            "passes": true,
+            "path_deletion": [
+              0.005729644934190389,
+              0.0067809367347719625
+            ],
+            "positive": 23994,
+            "pp": 0.0062158586735409655,
+            "se_group": 0.0017436907217936763,
+            "se_path": 0.001181426835327627,
+            "threshold": 0,
+            "tied": 3,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_4_5": {
+            "adjusted": [
+              -0.0012956906827790346,
+              0.005402828924201401
+            ],
+            "draw_sha256": "1014e0edaedee1e913decbc1f1df6e02dd68147a91ec60ae7b57ff0be06d173e",
+            "group_deletion": [
+              0.0008519140266299357,
+              0.0012457673324150597
+            ],
+            "improved": 5,
+            "negative": 1069,
+            "passes": false,
+            "path_deletion": [
+              0.000539007499234772,
+              0.0014124136727119681
+            ],
+            "positive": 22924,
+            "pp": 0.001111182353044332,
+            "se_group": 0.0003383662025779187,
+            "se_path": 0.0007117210552694393,
+            "threshold": 0,
+            "tied": 6,
+            "worse": 1,
+            "zero": 7
+          },
+          "supervisor_accept": {
+            "adjusted": [
+              -0.058972499248632466,
+              0.0035780437959393036
+            ],
+            "draw_sha256": "91a867aca838de2aa8b294ee2fd4273f86712dab9010bc63d32944a7038f30b0",
+            "group_deletion": [
+              -0.02988203531527395,
+              -0.019556060127793082
+            ],
+            "improved": 0,
+            "negative": 23954,
+            "passes": false,
+            "path_deletion": [
+              -0.026186462159473522,
+              -0.024822682315580043
+            ],
+            "positive": 46,
+            "pp": -0.02555094675049102,
+            "se_group": 0.009624842685063415,
+            "se_path": 0.001360210705006266,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 12,
+            "zero": 0
+          },
+          "supervisor_blind": {
+            "adjusted": [
+              0.0003652412284478799,
+              0.02741705225710624
+            ],
+            "draw_sha256": "629e739dbaccf00b8b0297cc5f98f984bf7fd9da1eb6dbe47ffc0f0d5dce14c3",
+            "group_deletion": [
+              0.011218781087389043,
+              0.016078009020125496
+            ],
+            "improved": 12,
+            "negative": 7,
+            "passes": true,
+            "path_deletion": [
+              0.012943563236531987,
+              0.014203110651974288
+            ],
+            "positive": 23993,
+            "pp": 0.013504922269570707,
+            "se_group": 0.003969288167859465,
+            "se_path": 0.0011672786667260731,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_continue": {
+            "adjusted": [
+              -0.017801023508454878,
+              0.007587130759975541
+            ],
+            "draw_sha256": "0c6c9fab7234e38b617354b7f9332b15d6d066a6976775c040e8088abc647e39",
+            "group_deletion": [
+              -0.007235559907790021,
+              -0.0025480599077900216
+            ],
+            "improved": 0,
+            "negative": 21864,
+            "passes": false,
+            "path_deletion": [
+              -0.0049265739784205695,
+              -0.004175245590373431
+            ],
+            "positive": 2136,
+            "pp": -0.004645357656425365,
+            "se_group": 0.0035784093831448256,
+            "se_path": 0.0006901556456356529,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 12,
+            "zero": 0
+          },
+          "supervisor_fixed": {
+            "adjusted": [
+              0.001578707205453489,
+              0.03456333914124713
+            ],
+            "draw_sha256": "2fccd9bb00644bd22fd669522e0e5b29fb3cddc2963de75cefa66fe8bbd2ca3f",
+            "group_deletion": [
+              0.014613822887970616,
+              0.019887499521732476
+            ],
+            "improved": 12,
+            "negative": 4,
+            "passes": true,
+            "path_deletion": [
+              0.01670839550811142,
+              0.017924091769972453
+            ],
+            "positive": 23996,
+            "pp": 0.01729332167157688,
+            "se_group": 0.005051382355463246,
+            "se_path": 0.0012343033796690744,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_mixed": {
+            "adjusted": [
+              6.614710746790825e-05,
+              0.028014788517277397
+            ],
+            "draw_sha256": "12e331fe1388a1468a546ab20a8779258401efff7f048b72630b90d48467c3d3",
+            "group_deletion": [
+              0.011631167259718396,
+              0.016449981586700337
+            ],
+            "improved": 12,
+            "negative": 7,
+            "passes": true,
+            "path_deletion": [
+              0.013252763190618305,
+              0.014551139950642791
+            ],
+            "positive": 23993,
+            "pp": 0.013788355560816498,
+            "se_group": 0.004004847316832577,
+            "se_path": 0.0015152771410796,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_reject": {
+            "adjusted": [
+              -0.01888305271807808,
+              0.10946165480253615
+            ],
+            "draw_sha256": "c476c1c1f3b84cb568258ad89a977e9417651b85cf06a6db5658afb792c9cc40",
+            "group_deletion": [
+              0.041316335705540254,
+              0.06699332338536884
+            ],
+            "improved": 12,
+            "negative": 104,
+            "passes": false,
+            "path_deletion": [
+              0.05173670894551576,
+              0.052785041465794304
+            ],
+            "positive": 23896,
+            "pp": 0.052246723967101574,
+            "se_group": 0.019223143759215792,
+            "se_path": 0.0011811386610717676,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          }
+        }
+      },
+      "variants": {
+        "anchor_checks": 16200,
+        "changed_cells": 60,
+        "common_cells": 4500,
+        "distinct_masked_programs": 127,
+        "generations": 5,
+        "groups": 75,
+        "matched_portfolios": 81000,
+        "online_cells": 225,
+        "paths": 12,
+        "reference_cells": 375,
+        "variant_cells": 18000
+      }
+    },
+    "2021": {
+      "criteria": {
+        "credit": false,
+        "generator": false,
+        "memory": false,
+        "proposals": false,
+        "references": false,
+        "supervision": false,
+        "support": true
+      },
+      "independent": {
+        "groups": 82,
+        "offers": 192,
+        "offers_per_path": 176,
+        "ranking_cells": 30504,
+        "ranking_contrasts": 31,
+        "regret_cells": 1716,
+        "sets": 13,
+        "supervision_cells": 1716,
+        "supervision_contrasts": 11,
+        "supervision_decisions": 302016,
+        "unused": 4
+      },
+      "order": {
+        "123": {
+          "actions": {
+            "A": 13258,
+            "R": 10947,
+            "W": 3251,
+            "changed_A": 15,
+            "changed_R": 3287,
+            "changed_W": 1173,
+            "harmed": 1815,
+            "helped": 1136,
+            "positive_regret": 13768,
+            "terminal_error": 10496,
+            "tied": 300
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.006821419321419321,
+            "supervisor_2_3": 0.0037512292395104896,
+            "supervisor_3_4": 0.0026136768324268324,
+            "supervisor_4_5": 0.0004565132494819995,
+            "supervisor_accept": -0.019378151507057757,
+            "supervisor_blind": 0.006535886711667962,
+            "supervisor_continue": -0.0033178843725718728,
+            "supervisor_fixed": 0.008396844041375291,
+            "supervisor_mixed": 0.0063053663639601135,
+            "supervisor_reject": 0.035690792136104633
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 489,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 126,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 314,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 433,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 384,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 477,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 97,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 35,
+                  "paths": 11,
+                  "sets": 10
+                },
+                "1": {
+                  "n": 141,
+                  "paths": 12,
+                  "sets": 13
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "132": {
+          "actions": {
+            "A": 13464,
+            "R": 10947,
+            "W": 3045,
+            "changed_A": 10,
+            "changed_R": 3287,
+            "changed_W": 1138,
+            "harmed": 1491,
+            "helped": 1130,
+            "positive_regret": 14411,
+            "terminal_error": 10705,
+            "tied": 424
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.0049850720749158245,
+            "supervisor_2_3": 0.003179860504079254,
+            "supervisor_3_4": 0.0016824646707459207,
+            "supervisor_4_5": 0.0001227469000906501,
+            "supervisor_accept": -0.019722186812030564,
+            "supervisor_blind": 0.00481396497021497,
+            "supervisor_continue": -0.0036619196775446775,
+            "supervisor_fixed": 0.006052942283411034,
+            "supervisor_mixed": 0.004758472141284642,
+            "supervisor_reject": 0.03534675683113183
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 500,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 83,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 363,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 434,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 397,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 463,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 101,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 34,
+                  "paths": 8,
+                  "sets": 9
+                },
+                "1": {
+                  "n": 121,
+                  "paths": 12,
+                  "sets": 13
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "213": {
+          "actions": {
+            "A": 13108,
+            "R": 12050,
+            "W": 2298,
+            "changed_A": 9,
+            "changed_R": 2965,
+            "changed_W": 828,
+            "harmed": 1038,
+            "helped": 923,
+            "positive_regret": 13850,
+            "terminal_error": 10510,
+            "tied": 337
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.005508384121665372,
+            "supervisor_2_3": 0.0022183220425407925,
+            "supervisor_3_4": 0.002778005414724165,
+            "supervisor_4_5": 0.0005120566644004145,
+            "supervisor_accept": -0.016745327878140377,
+            "supervisor_blind": 0.005462983197358198,
+            "supervisor_continue": -0.0015510422736985238,
+            "supervisor_fixed": 0.005294658322002072,
+            "supervisor_mixed": 0.005317548481610981,
+            "supervisor_reject": 0.04168399236758612
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 501,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 124,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 328,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 474,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 374,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 517,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 69,
+                  "paths": 12,
+                  "sets": 12
+                },
+                "0": {
+                  "n": 32,
+                  "paths": 11,
+                  "sets": 12
+                },
+                "1": {
+                  "n": 77,
+                  "paths": 11,
+                  "sets": 13
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "231": {
+          "actions": {
+            "A": 12765,
+            "R": 12050,
+            "W": 2641,
+            "changed_A": 11,
+            "changed_R": 2965,
+            "changed_W": 674,
+            "harmed": 1568,
+            "helped": 832,
+            "positive_regret": 13976,
+            "terminal_error": 10844,
+            "tied": 241
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.004746812071030821,
+            "supervisor_2_3": 0.0019249738976301477,
+            "supervisor_3_4": 0.0022084071888759387,
+            "supervisor_4_5": 0.0006134309845247345,
+            "supervisor_accept": -0.018636459749741,
+            "supervisor_blind": 0.004613442113442113,
+            "supervisor_continue": -0.003442174145299145,
+            "supervisor_fixed": 0.004609901094276094,
+            "supervisor_mixed": 0.004555242934149184,
+            "supervisor_reject": 0.039792860495985495
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 509,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 108,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 326,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 428,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 398,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 539,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 58,
+                  "paths": 12,
+                  "sets": 11
+                },
+                "0": {
+                  "n": 18,
+                  "paths": 6,
+                  "sets": 8
+                },
+                "1": {
+                  "n": 112,
+                  "paths": 12,
+                  "sets": 13
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "312": {
+          "actions": {
+            "A": 13431,
+            "R": 11335,
+            "W": 2690,
+            "changed_A": 12,
+            "changed_R": 3361,
+            "changed_W": 734,
+            "harmed": 1210,
+            "helped": 1111,
+            "positive_regret": 14314,
+            "terminal_error": 10905,
+            "tied": 369
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.005889321904946905,
+            "supervisor_2_3": 0.002229931526806527,
+            "supervisor_3_4": 0.0031178673756798755,
+            "supervisor_4_5": 0.0005415230024605024,
+            "supervisor_accept": -0.01471086060929811,
+            "supervisor_blind": 0.005935633377039627,
+            "supervisor_continue": -0.0016098231918544419,
+            "supervisor_fixed": 0.0061642061642061645,
+            "supervisor_mixed": 0.005594784989316239,
+            "supervisor_reject": 0.03346844850751101
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 499,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 87,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 385,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 446,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 379,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 511,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 85,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 25,
+                  "paths": 9,
+                  "sets": 7
+                },
+                "1": {
+                  "n": 79,
+                  "paths": 11,
+                  "sets": 13
+                }
+              }
+            },
+            "eligible": true
+          }
+        },
+        "321": {
+          "actions": {
+            "A": 12671,
+            "R": 11335,
+            "W": 3450,
+            "changed_A": 4,
+            "changed_R": 3361,
+            "changed_W": 944,
+            "harmed": 1806,
+            "helped": 1305,
+            "positive_regret": 14079,
+            "terminal_error": 10480,
+            "tied": 339
+          },
+          "savings": {
+            "supervisor_1_2": 0.0,
+            "supervisor_1_5": 0.006802677212833463,
+            "supervisor_2_3": 0.002402707969114219,
+            "supervisor_3_4": 0.0036612620596995597,
+            "supervisor_4_5": 0.000738707184019684,
+            "supervisor_accept": -0.015689345376845378,
+            "supervisor_blind": 0.006699355332167832,
+            "supervisor_continue": -0.0025883079594017093,
+            "supervisor_fixed": 0.0067370924792799795,
+            "supervisor_mixed": 0.006619378885003885,
+            "supervisor_reject": 0.03248996373996374
+          },
+          "support": {
+            "branches": {
+              "A": {
+                "-1": {
+                  "n": 498,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 91,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 305,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "R": {
+                "-1": {
+                  "n": 444,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 397,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "1": {
+                  "n": 495,
+                  "paths": 12,
+                  "sets": 13
+                }
+              },
+              "W": {
+                "-1": {
+                  "n": 98,
+                  "paths": 12,
+                  "sets": 13
+                },
+                "0": {
+                  "n": 36,
+                  "paths": 10,
+                  "sets": 9
+                },
+                "1": {
+                  "n": 132,
+                  "paths": 12,
+                  "sets": 13
+                }
+              }
+            },
+            "eligible": true
+          }
+        }
+      },
+      "ranking": {
+        "bootstrap_check": {
+          "contrasts": 31,
+          "draw_hashes_verified": 31,
+          "draws": 24000,
+          "family": 84,
+          "groups": 82,
+          "max_abs_error": 0.0,
+          "paths": 12
+        },
+        "estimates": {
+          "credit_1_2": {
+            "adjusted": [
+              -0.007719682243945455,
+              0.2658788507992967
+            ],
+            "draw_sha256": "40e8bb0da6642728020c6c603324c9b6fab26ec3d8e3aeffa4c2a8b6e847fb4d",
+            "group_deletion": [
+              0.09932841792409694,
+              0.11321444901691816
+            ],
+            "improved": 9,
+            "negative": 21,
+            "passes": false,
+            "path_deletion": [
+              0.09057341709780733,
+              0.11603535353535353
+            ],
+            "positive": 23979,
+            "pp": 0.10636574074074075,
+            "se_group": 0.026832958649235465,
+            "se_path": 0.027195598901054767,
+            "threshold": 0,
+            "tied": 3,
+            "worse": 0,
+            "zero": 0
+          },
+          "credit_1_5": {
+            "adjusted": [
+              0.03406635886485353,
+              0.35190271526971223
+            ],
+            "draw_sha256": "ea4bd0e8186cafa71fe2c0a07ca8c00441d208ac4e6c64700d27e3fa8124a641",
+            "group_deletion": [
+              0.1666923868312757,
+              0.1887202789208962
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              0.16504988913525498,
+              0.19112774082286277
+            ],
+            "positive": 24000,
+            "pp": 0.17717649051490514,
+            "se_group": 0.03642958086729032,
+            "se_path": 0.024731035887179904,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "credit_2_3": {
+            "adjusted": [
+              -0.018667743922602918,
+              0.09845996509630275
+            ],
+            "draw_sha256": "9e5fe9f40b329e71555c944651ad01b340099417d8f1a0ad555f10026ba967fe",
+            "group_deletion": [
+              0.02064186099679927,
+              0.024534179240969366
+            ],
+            "improved": 3,
+            "negative": 533,
+            "passes": false,
+            "path_deletion": [
+              0.013667159398866716,
+              0.024753633899975362
+            ],
+            "positive": 22668,
+            "pp": 0.022690831074977415,
+            "se_group": 0.006795799024543732,
+            "se_path": 0.013315768644371253,
+            "threshold": 0,
+            "tied": 9,
+            "worse": 0,
+            "zero": 799
+          },
+          "credit_3_4": {
+            "adjusted": [
+              -0.042467032036391794,
+              0.13361003570353164
+            ],
+            "draw_sha256": "5b5e5fc58bd0caf3b2198feff9e317bce7d60d7763604188e2f5cc86339eeec1",
+            "group_deletion": [
+              0.025851623228166438,
+              0.033161865569272975
+            ],
+            "improved": 6,
+            "negative": 1565,
+            "passes": false,
+            "path_deletion": [
+              0.020774821384577483,
+              0.03604951958610495
+            ],
+            "positive": 22434,
+            "pp": 0.029770776874435412,
+            "se_group": 0.012995323428909604,
+            "se_path": 0.01396848557157545,
+            "threshold": 0,
+            "tied": 4,
+            "worse": 2,
+            "zero": 1
+          },
+          "credit_4_5": {
+            "adjusted": [
+              -0.040005329988815765,
+              0.09501251169505742
+            ],
+            "draw_sha256": "6beb2c38cb1ef0f4627821e9f5a44d2cf4a4005e8fa4961f64678a5af30267b4",
+            "group_deletion": [
+              0.015432098765432098,
+              0.0205761316872428
+            ],
+            "improved": 6,
+            "negative": 2327,
+            "passes": false,
+            "path_deletion": [
+              0.012626262626262626,
+              0.020017245627001724
+            ],
+            "positive": 21575,
+            "pp": 0.018349141824751582,
+            "se_group": 0.011158779684628004,
+            "se_path": 0.0073588789105176085,
+            "threshold": 0,
+            "tied": 6,
+            "worse": 0,
+            "zero": 98
+          },
+          "generator_1_2": {
+            "adjusted": [
+              -0.0008564159488321074,
+              0.24963232991084872
+            ],
+            "draw_sha256": "8d5f7d76801b4db0f32e42128647379f9232cedb72c6ed59a7999816d6c6f374",
+            "group_deletion": [
+              0.09690786465477824,
+              0.11189700502972108
+            ],
+            "improved": 9,
+            "negative": 9,
+            "passes": false,
+            "path_deletion": [
+              0.09656319290465631,
+              0.11437854151268785
+            ],
+            "positive": 23991,
+            "pp": 0.10484699638663053,
+            "se_group": 0.026964274526289737,
+            "se_path": 0.022095237047658922,
+            "threshold": 0,
+            "tied": 3,
+            "worse": 0,
+            "zero": 0
+          },
+          "generator_1_5": {
+            "adjusted": [
+              -0.00748286321218867,
+              0.3102813451063578
+            ],
+            "draw_sha256": "20336c816890a536fe4e7036c2d3a025b908b98b85870ac636626d0b1021a018",
+            "group_deletion": [
+              0.13186156835848195,
+              0.15413808870598994
+            ],
+            "improved": 11,
+            "negative": 16,
+            "passes": false,
+            "path_deletion": [
+              0.1308758314855876,
+              0.1601318058635132
+            ],
+            "positive": 23984,
+            "pp": 0.14452913279132792,
+            "se_group": 0.03778569842914406,
+            "se_path": 0.02510279606865337,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 1,
+            "zero": 0
+          },
+          "generator_2_3": {
+            "adjusted": [
+              -0.015739272137265024,
+              0.05791634824520368
+            ],
+            "draw_sha256": "9084796073a2b71251dc09538504d1eb6c55e3440647d6f55b69662535d48b54",
+            "group_deletion": [
+              0.01151406035665295,
+              0.014286122542295382
+            ],
+            "improved": 3,
+            "negative": 987,
+            "passes": false,
+            "path_deletion": [
+              0.006467110125646711,
+              0.014058265582655827
+            ],
+            "positive": 22161,
+            "pp": 0.01288674345076784,
+            "se_group": 0.004667300440033339,
+            "se_path": 0.007568798839847831,
+            "threshold": 0,
+            "tied": 9,
+            "worse": 0,
+            "zero": 852
+          },
+          "generator_3_4": {
+            "adjusted": [
+              -0.05299772719329376,
+              0.12032527382565493
+            ],
+            "draw_sha256": "596a0020e4c7e11516ccf3f85d1613d85bfe29a7f7648b45fc96fb70debd468c",
+            "group_deletion": [
+              0.018129858253315045,
+              0.029252400548696846
+            ],
+            "improved": 7,
+            "negative": 2622,
+            "passes": false,
+            "path_deletion": [
+              0.017836905641783692,
+              0.0320029563932003
+            ],
+            "positive": 21367,
+            "pp": 0.025101626016260162,
+            "se_group": 0.015031112342386885,
+            "se_path": 0.01252115800540175,
+            "threshold": 0,
+            "tied": 4,
+            "worse": 1,
+            "zero": 11
+          },
+          "generator_4_5": {
+            "adjusted": [
+              -0.05589430894308943,
+              0.061742005688906094
+            ],
+            "draw_sha256": "bbb72c3a8e9004d6fa72c80fc192d96faf7960621505350fc4cb0e82339d47a6",
+            "group_deletion": [
+              -0.0014288980338363053,
+              0.004572473708276178
+            ],
+            "improved": 3,
+            "negative": 10759,
+            "passes": false,
+            "path_deletion": [
+              -0.0015397881251539788,
+              0.004311406750431141
+            ],
+            "positive": 13027,
+            "pp": 0.0016937669376693768,
+            "se_group": 0.010724071889168976,
+            "se_path": 0.005364270605776617,
+            "threshold": 0,
+            "tied": 6,
+            "worse": 3,
+            "zero": 214
+          },
+          "memory_1_2": {
+            "adjusted": [
+              -0.06608402176221663,
+              0.04692079303915559
+            ],
+            "draw_sha256": "69d56a446e13cfdb5f1dcd49234b7f94d9563602f8d12564c0f6dea9271d1618",
+            "group_deletion": [
+              -0.011348308184727937,
+              -0.004355281207133059
+            ],
+            "improved": 3,
+            "negative": 16856,
+            "passes": false,
+            "path_deletion": [
+              -0.010606060606060607,
+              -0.0028239714215323973
+            ],
+            "positive": 7143,
+            "pp": -0.007288843721770551,
+            "se_group": 0.010314724009204617,
+            "se_path": 0.006882663017271349,
+            "threshold": 0,
+            "tied": 3,
+            "worse": 6,
+            "zero": 1
+          },
+          "memory_1_5": {
+            "adjusted": [
+              -0.07585428613772745,
+              0.04983271194939132
+            ],
+            "draw_sha256": "2b874e404994a04305dd7a263b30d28f4ff4a8053e396575ec49f019d087434a",
+            "group_deletion": [
+              -0.011291152263374486,
+              -0.002797782350251486
+            ],
+            "improved": 7,
+            "negative": 15835,
+            "passes": false,
+            "path_deletion": [
+              -0.010513673318551367,
+              -0.003415250061591525
+            ],
+            "positive": 8165,
+            "pp": -0.007382000903342367,
+            "se_group": 0.013562022178985797,
+            "se_path": 0.007715696949922478,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 5,
+            "zero": 0
+          },
+          "memory_2_3": {
+            "adjusted": [
+              -0.011524160039467457,
+              0.022289570462048866
+            ],
+            "draw_sha256": "d89ed6e31050a1e4eebff2c3639ff3d491151cedfcb36eda4c79dcf0a82407b6",
+            "group_deletion": [
+              0.001600365797896662,
+              0.0028006401463191587
+            ],
+            "improved": 2,
+            "negative": 3527,
+            "passes": false,
+            "path_deletion": [
+              0.0010378171963537817,
+              0.0025776053215077607
+            ],
+            "positive": 17477,
+            "pp": 0.0023628048780487804,
+            "se_group": 0.001898095861341079,
+            "se_path": 0.001628848100401991,
+            "threshold": 0,
+            "tied": 10,
+            "worse": 0,
+            "zero": 2996
+          },
+          "memory_3_4": {
+            "adjusted": [
+              -0.04534319280444789,
+              0.0321638645577924
+            ],
+            "draw_sha256": "abd359dde90e5bb59352f73a55956bf575d213263740bf2bc5931d16e0c2ede0",
+            "group_deletion": [
+              -0.007024462734339277,
+              -0.0025377229080932786
+            ],
+            "improved": 3,
+            "negative": 16496,
+            "passes": false,
+            "path_deletion": [
+              -0.006485587583148559,
+              -0.0001970928800197093
+            ],
+            "positive": 7439,
+            "pp": -0.004432023486901536,
+            "se_group": 0.005795711435669608,
+            "se_path": 0.004994958152439659,
+            "threshold": 0,
+            "tied": 5,
+            "worse": 4,
+            "zero": 65
+          },
+          "memory_4_5": {
+            "adjusted": [
+              -0.022583559168925023,
+              0.026777732745085388
+            ],
+            "draw_sha256": "28f79f67ead8c88789b89f58689f57f08d4be35d476ad16e8da5fb5238dda110",
+            "group_deletion": [
+              0.0005715592135345222,
+              0.0042866941015089165
+            ],
+            "improved": 3,
+            "negative": 7805,
+            "passes": false,
+            "path_deletion": [
+              0.0006159152500615915,
+              0.0033875338753387536
+            ],
+            "positive": 15436,
+            "pp": 0.0019760614272809397,
+            "se_group": 0.003919250940368719,
+            "se_path": 0.002184986537759022,
+            "threshold": 0,
+            "tied": 8,
+            "worse": 1,
+            "zero": 759
+          },
+          "proposal_blind": {
+            "adjusted": [
+              -0.06533134651783026,
+              0.11646748101905623
+            ],
+            "draw_sha256": "5d4aae22ccafe7e3896eac0033b00d8534920ce17bbb6d753705a79b12724b26",
+            "group_deletion": [
+              0.015146319158664838,
+              0.022290809327846366
+            ],
+            "improved": 8,
+            "negative": 4656,
+            "passes": false,
+            "path_deletion": [
+              0.008622813500862282,
+              0.026484355752648434
+            ],
+            "positive": 19255,
+            "pp": 0.017502258355916893,
+            "se_group": 0.010989942157246389,
+            "se_path": 0.013866169907953214,
+            "threshold": 0,
+            "tied": 1,
+            "worse": 3,
+            "zero": 89
+          },
+          "proposal_fixed": {
+            "adjusted": [
+              -0.04202163518410978,
+              0.04790957569793952
+            ],
+            "draw_sha256": "3c1bfed0ad7e82ebc1c3bc123d873b0b0f5c775037842353bfb7089e6ecc8685",
+            "group_deletion": [
+              -0.003429355281207133,
+              -0.0005715592135345222
+            ],
+            "improved": 1,
+            "negative": 14453,
+            "passes": false,
+            "path_deletion": [
+              -0.006467110125646711,
+              0.0018477457501847746
+            ],
+            "positive": 8404,
+            "pp": -0.002258355916892502,
+            "se_group": 0.004729102368249961,
+            "se_path": 0.005960480739871869,
+            "threshold": 0,
+            "tied": 9,
+            "worse": 2,
+            "zero": 1143
+          },
+          "proposal_g1": {
+            "adjusted": [
+              0.0028308483016625803,
+              0.3601580723117499
+            ],
+            "draw_sha256": "98acd42c6982565ed1eb69de15028cdac80fee54bad6593723921797d41ac954",
+            "group_deletion": [
+              0.16840706447187928,
+              0.1910065157750343
+            ],
+            "improved": 12,
+            "negative": 4,
+            "passes": true,
+            "path_deletion": [
+              0.16689763488543977,
+              0.19297548657304756
+            ],
+            "positive": 23996,
+            "pp": 0.17887025745257454,
+            "se_group": 0.03942018943054862,
+            "se_path": 0.026357159245614638,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "proposal_g3": {
+            "adjusted": [
+              -0.06470353029423151,
+              0.14358970041833355
+            ],
+            "draw_sha256": "08579136ef7681944c166587ebb1cc1daff658d4440744cfce815e406d9c3e07",
+            "group_deletion": [
+              0.029240969364426155,
+              0.037482853223593966
+            ],
+            "improved": 9,
+            "negative": 2458,
+            "passes": false,
+            "path_deletion": [
+              0.02463661000246366,
+              0.04254742547425474
+            ],
+            "positive": 21514,
+            "pp": 0.03363821138211382,
+            "se_group": 0.015389860350176046,
+            "se_path": 0.017681594459207067,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 3,
+            "zero": 28
+          },
+          "proposal_mixed": {
+            "adjusted": [
+              -0.11629801946890997,
+              0.09478951417118338
+            ],
+            "draw_sha256": "84b91ad70d5205d2ee2705d45e253af755281bb74253122e56d5c9e115636893",
+            "group_deletion": [
+              -0.008727709190672154,
+              0.0010088020118884317
+            ],
+            "improved": 7,
+            "negative": 12999,
+            "passes": false,
+            "path_deletion": [
+              -0.009851564424735157,
+              0.007193890120719389
+            ],
+            "positive": 10997,
+            "pp": -0.0035682023486901535,
+            "se_group": 0.016266648599492048,
+            "se_path": 0.015984487829660107,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 5,
+            "zero": 4
+          },
+          "vs_blind": {
+            "adjusted": [
+              -0.07412271946380178,
+              0.13380758807588075
+            ],
+            "draw_sha256": "1f1f24a2595a57de15956c4119318a9afcec1c7437299654436babb81689989f",
+            "group_deletion": [
+              0.01314586191129401,
+              0.02400548696844993
+            ],
+            "improved": 7,
+            "negative": 5616,
+            "passes": false,
+            "path_deletion": [
+              0.010778516876077851,
+              0.028640059127864007
+            ],
+            "positive": 18308,
+            "pp": 0.01919602529358627,
+            "se_group": 0.016840971777486335,
+            "se_path": 0.016118900748715213,
+            "threshold": 0.01,
+            "tied": 1,
+            "worse": 4,
+            "zero": 76
+          },
+          "vs_first": {
+            "adjusted": [
+              0.18957822514733083,
+              1.1113531618327095
+            ],
+            "draw_sha256": "fa15cb8eccdd0a7e8bbc55bbfc244fdc0f36b1cd0d44e940c7c9fc492264ccd6",
+            "group_deletion": [
+              0.6135688157293095,
+              0.6924439871970736
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              0.6491746735649174,
+              0.6590293175659029
+            ],
+            "positive": 24000,
+            "pp": 0.654640921409214,
+            "se_group": 0.1387286404336418,
+            "se_path": 0.01027426438969403,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "vs_fixed": {
+            "adjusted": [
+              -0.04399769661139072,
+              0.060088482519249795
+            ],
+            "draw_sha256": "4e995a283a4d0aa3710702f82dd95002c1475d304e2cbd23427c5e56bbab24d5",
+            "group_deletion": [
+              0.003429355281207133,
+              0.008287608596250572
+            ],
+            "improved": 4,
+            "negative": 7148,
+            "passes": false,
+            "path_deletion": [
+              0.003695491500369549,
+              0.008622813500862282
+            ],
+            "positive": 16546,
+            "pp": 0.005928184281842819,
+            "se_group": 0.008269284145063355,
+            "se_path": 0.004474005366398017,
+            "threshold": 0.01,
+            "tied": 7,
+            "worse": 1,
+            "zero": 306
+          },
+          "vs_g3": {
+            "adjusted": [
+              -0.039290657799931177,
+              0.16440672452359445
+            ],
+            "draw_sha256": "a5703b73861546055481571dbaab86a8ed336b388056d9f89102df3fa6d43973",
+            "group_deletion": [
+              0.04214106081390032,
+              0.05371513488797439
+            ],
+            "improved": 10,
+            "negative": 600,
+            "passes": false,
+            "path_deletion": [
+              0.03986819413648682,
+              0.05372628726287263
+            ],
+            "positive": 23398,
+            "pp": 0.04811991869918699,
+            "se_group": 0.019558272665711293,
+            "se_path": 0.013310828544169354,
+            "threshold": 0.01,
+            "tied": 1,
+            "worse": 1,
+            "zero": 2
+          },
+          "vs_history": {
+            "adjusted": [
+              0.5665638644233665,
+              1.6513842848001892
+            ],
+            "draw_sha256": "f511a8546284c5e584be46ba4f7a3943bfbec7befe7876f844521f398e3e54f2",
+            "group_deletion": [
+              1.050811614083219,
+              1.140546410608139
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              1.0861665434836167,
+              1.0960211874846022
+            ],
+            "positive": 24000,
+            "pp": 1.0916327913279134,
+            "se_group": 0.1586405265606217,
+            "se_path": 0.01027426438969403,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "vs_leader": {
+            "adjusted": [
+              0.48473988243106636,
+              1.5795998206757862
+            ],
+            "draw_sha256": "422a62ee12f1e41baa65ab0c9cdcc596a6372ab20c80f971848efefe0318e2e3",
+            "group_deletion": [
+              0.9462162780064015,
+              1.033379058070416
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              0.9947031288494703,
+              1.0045577728504558
+            ],
+            "positive": 24000,
+            "pp": 1.000169376693767,
+            "se_group": 0.16076181224740727,
+            "se_path": 0.01027426438969403,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "vs_local": {
+            "adjusted": [
+              -0.2351921417279649,
+              0.3172587625553835
+            ],
+            "draw_sha256": "646e925657a74677ad356ce05740f0a4a07c7bb6d6aabc2e397950b8a0cccd94",
+            "group_deletion": [
+              0.03400777320530407,
+              0.0888774577046182
+            ],
+            "improved": 12,
+            "negative": 5711,
+            "passes": false,
+            "path_deletion": [
+              0.04958117762995812,
+              0.05943582163094358
+            ],
+            "positive": 18261,
+            "pp": 0.055047425474254744,
+            "se_group": 0.07935384263387242,
+            "se_path": 0.01027426438969403,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 28
+          },
+          "vs_mixed": {
+            "adjusted": [
+              -0.09394294156235213,
+              0.10684531034918485
+            ],
+            "draw_sha256": "c81ffa1f97d213fa939bdd7ea556337db69f6e04981470ed713bf7e59bc97d81",
+            "group_deletion": [
+              0.005032578875171468,
+              0.01379172382258802
+            ],
+            "improved": 7,
+            "negative": 8196,
+            "passes": false,
+            "path_deletion": [
+              0.0037601626016260164,
+              0.017310298102981028
+            ],
+            "positive": 15800,
+            "pp": 0.009657294489611563,
+            "se_group": 0.014475620089049209,
+            "se_path": 0.01494381259576574,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 5,
+            "zero": 4
+          },
+          "vs_no_memory": {
+            "adjusted": [
+              -0.061782249456919174,
+              0.01721996386630533
+            ],
+            "draw_sha256": "6c983fb789359781d1bddca7d45439fb5d522994ba8805800694aa9f2b2033c6",
+            "group_deletion": [
+              -0.0102880658436214,
+              -0.0017146776406035665
+            ],
+            "improved": 1,
+            "negative": 19953,
+            "passes": false,
+            "path_deletion": [
+              -0.01016260162601626,
+              -0.006159152500615915
+            ],
+            "positive": 3779,
+            "pp": -0.009033423667570008,
+            "se_group": 0.008121082782515218,
+            "se_path": 0.004299781563834637,
+            "threshold": 0,
+            "tied": 6,
+            "worse": 5,
+            "zero": 268
+          },
+          "vs_no_withdraw": {
+            "adjusted": [
+              -0.08448712804340346,
+              0.06827502271798512
+            ],
+            "draw_sha256": "456c5272b8d8a4d931a367e991be0bbc8df4254eac3cbb66b507bf2ca0f91257",
+            "group_deletion": [
+              -0.01800411522633745,
+              -0.0017146776406035665
+            ],
+            "improved": 3,
+            "negative": 15512,
+            "passes": false,
+            "path_deletion": [
+              -0.010470559251047055,
+              -0.004619364375461937
+            ],
+            "positive": 8388,
+            "pp": -0.00818654019873532,
+            "se_group": 0.021358624865499966,
+            "se_path": 0.004906493511558018,
+            "threshold": 0,
+            "tied": 2,
+            "worse": 7,
+            "zero": 100
+          },
+          "vs_uniform": {
+            "adjusted": [
+              2.7784111760388437,
+              3.9471526651960467
+            ],
+            "draw_sha256": "bc852d5d64415444a5085d44caca0566a74392b68a6835fdf9a9bca5146845b7",
+            "group_deletion": [
+              3.3045410379515316,
+              3.3933470507544583
+            ],
+            "improved": 12,
+            "negative": 0,
+            "passes": true,
+            "path_deletion": [
+              3.352214985218034,
+              3.3620696292190195
+            ],
+            "positive": 24000,
+            "pp": 3.3576812330623307,
+            "se_group": 0.1736810241035891,
+            "se_path": 0.01027426438969403,
+            "threshold": 0.01,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          }
+        }
+      },
+      "supervision": {
+        "bootstrap_check": {
+          "contrasts": 11,
+          "draw_hashes_verified": 11,
+          "draws": 24000,
+          "family": 84,
+          "groups": 13,
+          "max_abs_error": 0.0,
+          "paths": 12
+        },
+        "estimates": {
+          "supervisor_1_2": {
+            "adjusted": [
+              0.0,
+              0.0
+            ],
+            "draw_sha256": "2e4733b96db5dd10fee42f2fe83fcf563ccef4e5e209259eb48248c5284107f8",
+            "group_deletion": [
+              0.0,
+              0.0
+            ],
+            "improved": 0,
+            "negative": 0,
+            "passes": false,
+            "path_deletion": [
+              0.0,
+              0.0
+            ],
+            "positive": 0,
+            "pp": 0.0,
+            "se_group": 0.0,
+            "se_path": 0.0,
+            "threshold": 0,
+            "tied": 12,
+            "worse": 0,
+            "zero": 24000
+          },
+          "supervisor_1_5": {
+            "adjusted": [
+              -0.0002232634188607496,
+              0.015244763254203358
+            ],
+            "draw_sha256": "a57143792058937e0beb265be22159bcd2499e70e7053a1d653fdf47d6cd215c",
+            "group_deletion": [
+              0.0058371529969837264,
+              0.007736490337401796
+            ],
+            "improved": 12,
+            "negative": 14,
+            "passes": false,
+            "path_deletion": [
+              0.006264982649925832,
+              0.007116262052341598
+            ],
+            "positive": 23986,
+            "pp": 0.006821419321419321,
+            "se_group": 0.0021763700698113294,
+            "se_path": 0.000779934190736427,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_2_3": {
+            "adjusted": [
+              -0.00017069491923007548,
+              0.009046538449614621
+            ],
+            "draw_sha256": "221a3b668450f33b86a0a71175d31c4036b034f4e94059cfaaa6ee683caa026e",
+            "group_deletion": [
+              0.0031542365933641976,
+              0.004179325810185185
+            ],
+            "improved": 11,
+            "negative": 13,
+            "passes": false,
+            "path_deletion": [
+              0.003509306350215441,
+              0.004092250079465989
+            ],
+            "positive": 23987,
+            "pp": 0.0037512292395104896,
+            "se_group": 0.001231675181184434,
+            "se_path": 0.0005719278448517017,
+            "threshold": 0,
+            "tied": 1,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_3_4": {
+            "adjusted": [
+              -0.001154535222324936,
+              0.007603685806200454
+            ],
+            "draw_sha256": "4908c548eefd710a03ae0a8347209525093611db29d6a7a71e7dc397316d915e",
+            "group_deletion": [
+              0.0019902530075056116,
+              0.0031045590453142534
+            ],
+            "improved": 9,
+            "negative": 260,
+            "passes": false,
+            "path_deletion": [
+              0.0023492132867132865,
+              0.002851283817192908
+            ],
+            "positive": 23740,
+            "pp": 0.0026136768324268324,
+            "se_group": 0.0011207705967451736,
+            "se_path": 0.000575059582937944,
+            "threshold": 0,
+            "tied": 3,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_4_5": {
+            "adjusted": [
+              -0.0010642034620713006,
+              0.002254248783382898
+            ],
+            "draw_sha256": "ef8683938c88f3a4100289389dd0486a5338a88a8695fe1d64a9fe22d8f4466c",
+            "group_deletion": [
+              0.0003304529671717172,
+              0.0005658527549803592
+            ],
+            "improved": 5,
+            "negative": 2002,
+            "passes": false,
+            "path_deletion": [
+              0.000319271164441619,
+              0.0005862548121070848
+            ],
+            "positive": 21994,
+            "pp": 0.0004565132494819995,
+            "se_group": 0.00020642799753536507,
+            "se_path": 0.0002463200004588756,
+            "threshold": 0,
+            "tied": 6,
+            "worse": 1,
+            "zero": 4
+          },
+          "supervisor_accept": {
+            "adjusted": [
+              -0.04848988208424244,
+              0.003680419914347323
+            ],
+            "draw_sha256": "14b5e758e5478a0f8bde1e1747d8dc4ce63e71da6ee0b63d9b62be6a6915a0e8",
+            "group_deletion": [
+              -0.02307191927960157,
+              -0.013661380515221661
+            ],
+            "improved": 0,
+            "negative": 23942,
+            "passes": false,
+            "path_deletion": [
+              -0.019515439579360035,
+              -0.01922458854277036
+            ],
+            "positive": 58,
+            "pp": -0.019378151507057757,
+            "se_group": 0.008102796394616167,
+            "se_path": 0.00030939227890926924,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 12,
+            "zero": 0
+          },
+          "supervisor_blind": {
+            "adjusted": [
+              -0.00033569056660690775,
+              0.01384552829621189
+            ],
+            "draw_sha256": "ae538c531344b6abee93f4b64fdac5b15dc0cd82a8a679e78a59941347003909",
+            "group_deletion": [
+              0.005618303258277216,
+              0.007392172593995511
+            ],
+            "improved": 12,
+            "negative": 18,
+            "passes": false,
+            "path_deletion": [
+              0.006149343081161263,
+              0.006804771932612841
+            ],
+            "positive": 23982,
+            "pp": 0.006535886711667962,
+            "se_group": 0.0020857932739028417,
+            "se_path": 0.0005451610723036063,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_continue": {
+            "adjusted": [
+              -0.00999643013477649,
+              0.0034160011884214357
+            ],
+            "draw_sha256": "2b900b5ec2e693c1b6dc11b6ce32deb1af3e44f63ec9d3cc46c1aebda58eda82",
+            "group_deletion": [
+              -0.004288435570987654,
+              -0.002349175347222222
+            ],
+            "improved": 0,
+            "negative": 22859,
+            "passes": false,
+            "path_deletion": [
+              -0.003463282298509571,
+              -0.0030195971957335593
+            ],
+            "positive": 1140,
+            "pp": -0.0033178843725718728,
+            "se_group": 0.00203483375160773,
+            "se_path": 0.0004308292930945557,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 12,
+            "zero": 1
+          },
+          "supervisor_fixed": {
+            "adjusted": [
+              0.00027895167380844463,
+              0.017888577539659896
+            ],
+            "draw_sha256": "71721d902259cd25d1cbe854fd5033738ba31e2c56f5ff2dbac4b3c7dccbc1ca",
+            "group_deletion": [
+              0.006903863943251964,
+              0.009702000473484849
+            ],
+            "improved": 12,
+            "negative": 5,
+            "passes": true,
+            "path_deletion": [
+              0.007968203671328672,
+              0.008606194153069154
+            ],
+            "positive": 23995,
+            "pp": 0.008396844041375291,
+            "se_group": 0.0026818191517072954,
+            "se_path": 0.0005477566718308958,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_mixed": {
+            "adjusted": [
+              -0.0007387450331786269,
+              0.014060904441153465
+            ],
+            "draw_sha256": "332d186c8ee3512e5c91618fa50ab56aea81a4da8e148b00ad31126f315e7cd6",
+            "group_deletion": [
+              0.005354324494949495,
+              0.0072516615810886646
+            ],
+            "improved": 12,
+            "negative": 23,
+            "passes": false,
+            "path_deletion": [
+              0.005974324759836123,
+              0.0065974981457936005
+            ],
+            "positive": 23977,
+            "pp": 0.0063053663639601135,
+            "se_group": 0.002106476611404044,
+            "se_path": 0.0006807680421096302,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          },
+          "supervisor_reject": {
+            "adjusted": [
+              -0.019957117392216676,
+              0.08892547149362742
+            ],
+            "draw_sha256": "b555c735b5a3f99950a7fcfce6fbcdebe1c6a4439671bfe09fd66cb8bdb0bd54",
+            "group_deletion": [
+              0.027570710358796297,
+              0.04299554792718855
+            ],
+            "improved": 12,
+            "negative": 342,
+            "passes": false,
+            "path_deletion": [
+              0.03554306725471498,
+              0.03587254759129759
+            ],
+            "positive": 23658,
+            "pp": 0.035690792136104633,
+            "se_group": 0.017169501839114185,
+            "se_path": 0.00033559267411842,
+            "threshold": 0,
+            "tied": 0,
+            "worse": 0,
+            "zero": 0
+          }
+        }
+      },
+      "variants": {
+        "anchor_checks": 17712,
+        "changed_cells": 60,
+        "common_cells": 4920,
+        "distinct_masked_programs": 127,
+        "generations": 5,
+        "groups": 82,
+        "matched_portfolios": 88560,
+        "online_cells": 246,
+        "paths": 12,
+        "reference_cells": 410,
+        "variant_cells": 19680
+      }
+    }
+  }
+}

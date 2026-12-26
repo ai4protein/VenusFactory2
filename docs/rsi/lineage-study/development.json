@@ -1,0 +1,2766 @@
+{
+  "delivery_requirement": false,
+  "exposed_paths": [
+    1,
+    4,
+    6
+  ],
+  "exposure_requirement": false,
+  "frequencies": {
+    "adaptive": [
+      {
+        "changed_gate": 12,
+        "changed_search": 12,
+        "g": 1,
+        "gate": {
+          "initialize": 12
+        },
+        "search": {
+          "initialize": 12
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 104448,
+            "input_tokens": 179498,
+            "output_tokens": 27520,
+            "reasoning_output_tokens": 24974,
+            "seconds": 1988.987,
+            "total_tokens": 207018
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 0,
+        "changed_search": 9,
+        "g": 2,
+        "gate": {
+          "R": 11,
+          "failed": 1
+        },
+        "search": {
+          "A": 9,
+          "W": 2,
+          "failed": 1
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 11,
+          "known": {
+            "cached_input_tokens": 26112,
+            "input_tokens": 166632,
+            "output_tokens": 45139,
+            "reasoning_output_tokens": 42883,
+            "seconds": 2941.359,
+            "total_tokens": 211771
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 1,
+            "cost_usd": 12,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "seconds": 0,
+            "total_tokens": 1,
+            "version": 0
+          },
+          "outcomes": {
+            "timeout": 1,
+            "valid": 11
+          },
+          "reconnections": 44,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 11,
+        "changed_search": 3,
+        "g": 3,
+        "gate": {
+          "A": 11,
+          "R": 1
+        },
+        "search": {
+          "A": 3,
+          "R": 5,
+          "W": 4
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 91392,
+            "input_tokens": 184174,
+            "output_tokens": 58259,
+            "reasoning_output_tokens": 55632,
+            "seconds": 3070.247,
+            "total_tokens": 242433
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 9,
+        "changed_search": 8,
+        "g": 4,
+        "gate": {
+          "A": 9,
+          "R": 2,
+          "W": 1
+        },
+        "search": {
+          "A": 8,
+          "R": 1,
+          "W": 3
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 130560,
+            "input_tokens": 186678,
+            "output_tokens": 68925,
+            "reasoning_output_tokens": 66296,
+            "seconds": 3369.038,
+            "total_tokens": 255603
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 6,
+        "changed_search": 6,
+        "g": 5,
+        "gate": {
+          "A": 6,
+          "R": 4,
+          "failed": 2
+        },
+        "search": {
+          "A": 6,
+          "W": 4,
+          "failed": 2
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 10,
+          "known": {
+            "cached_input_tokens": 78336,
+            "input_tokens": 157640,
+            "output_tokens": 54347,
+            "reasoning_output_tokens": 52165,
+            "seconds": 3382.72,
+            "total_tokens": 211987
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 2,
+            "cost_usd": 12,
+            "input_tokens": 2,
+            "output_tokens": 2,
+            "reasoning_output_tokens": 2,
+            "seconds": 0,
+            "total_tokens": 2,
+            "version": 0
+          },
+          "outcomes": {
+            "timeout": 2,
+            "valid": 10
+          },
+          "reconnections": 40,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      }
+    ],
+    "blind": [
+      {
+        "changed_gate": 12,
+        "changed_search": 12,
+        "g": 1,
+        "gate": {
+          "initialize": 12
+        },
+        "search": {
+          "initialize": 12
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 104448,
+            "input_tokens": 179498,
+            "output_tokens": 27520,
+            "reasoning_output_tokens": 24974,
+            "seconds": 1988.987,
+            "total_tokens": 207018
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 0,
+        "changed_search": 11,
+        "g": 2,
+        "gate": {
+          "R": 12
+        },
+        "search": {
+          "A": 11,
+          "R": 1
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 52224,
+            "input_tokens": 180864,
+            "output_tokens": 40546,
+            "reasoning_output_tokens": 38160,
+            "seconds": 2465.445,
+            "total_tokens": 221410
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 2,
+        "changed_search": 4,
+        "g": 3,
+        "gate": {
+          "A": 2,
+          "R": 9,
+          "failed": 1
+        },
+        "search": {
+          "A": 4,
+          "R": 6,
+          "W": 1,
+          "failed": 1
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 11,
+          "known": {
+            "cached_input_tokens": 113280,
+            "input_tokens": 167136,
+            "output_tokens": 40300,
+            "reasoning_output_tokens": 38058,
+            "seconds": 2720.565,
+            "total_tokens": 207436
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 1,
+            "cost_usd": 12,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "seconds": 0,
+            "total_tokens": 1,
+            "version": 0
+          },
+          "outcomes": {
+            "timeout": 1,
+            "valid": 11
+          },
+          "reconnections": 44,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 2,
+        "changed_search": 2,
+        "g": 4,
+        "gate": {
+          "A": 2,
+          "R": 8,
+          "W": 2
+        },
+        "search": {
+          "A": 2,
+          "R": 7,
+          "W": 3
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 91392,
+            "input_tokens": 183742,
+            "output_tokens": 42175,
+            "reasoning_output_tokens": 39685,
+            "seconds": 2455.944,
+            "total_tokens": 225917
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 3,
+        "changed_search": 4,
+        "g": 5,
+        "gate": {
+          "A": 3,
+          "R": 9
+        },
+        "search": {
+          "A": 4,
+          "R": 2,
+          "W": 6
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 78336,
+            "input_tokens": 185215,
+            "output_tokens": 39750,
+            "reasoning_output_tokens": 37276,
+            "seconds": 2354.445,
+            "total_tokens": 224965
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      }
+    ],
+    "fixed": [
+      {
+        "changed_gate": 12,
+        "changed_search": 12,
+        "g": 1,
+        "gate": {
+          "initialize": 12
+        },
+        "search": {
+          "initialize": 12
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 104448,
+            "input_tokens": 179498,
+            "output_tokens": 27520,
+            "reasoning_output_tokens": 24974,
+            "seconds": 1988.987,
+            "total_tokens": 207018
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 0,
+        "changed_search": 9,
+        "g": 2,
+        "gate": {
+          "R": 11,
+          "failed": 1
+        },
+        "search": {
+          "A": 9,
+          "W": 2,
+          "failed": 1
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 11,
+          "known": {
+            "cached_input_tokens": 26112,
+            "input_tokens": 166632,
+            "output_tokens": 45139,
+            "reasoning_output_tokens": 42883,
+            "seconds": 2941.359,
+            "total_tokens": 211771
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 1,
+            "cost_usd": 12,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "seconds": 0,
+            "total_tokens": 1,
+            "version": 0
+          },
+          "outcomes": {
+            "timeout": 1,
+            "valid": 11
+          },
+          "reconnections": 44,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 11,
+        "changed_search": 3,
+        "g": 3,
+        "gate": {
+          "A": 11,
+          "R": 1
+        },
+        "search": {
+          "A": 3,
+          "R": 5,
+          "W": 4
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 91392,
+            "input_tokens": 184174,
+            "output_tokens": 58259,
+            "reasoning_output_tokens": 55632,
+            "seconds": 3070.247,
+            "total_tokens": 242433
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 8,
+        "changed_search": 6,
+        "g": 4,
+        "gate": {
+          "A": 8,
+          "R": 3,
+          "W": 1
+        },
+        "search": {
+          "A": 6,
+          "R": 4,
+          "W": 2
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 130560,
+            "input_tokens": 186678,
+            "output_tokens": 68925,
+            "reasoning_output_tokens": 66296,
+            "seconds": 3369.038,
+            "total_tokens": 255603
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 5,
+        "changed_search": 3,
+        "g": 5,
+        "gate": {
+          "A": 5,
+          "R": 5,
+          "failed": 2
+        },
+        "search": {
+          "A": 3,
+          "R": 4,
+          "W": 3,
+          "failed": 2
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 10,
+          "known": {
+            "cached_input_tokens": 91392,
+            "input_tokens": 157644,
+            "output_tokens": 56228,
+            "reasoning_output_tokens": 54042,
+            "seconds": 3372.266,
+            "total_tokens": 213872
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 2,
+            "cost_usd": 12,
+            "input_tokens": 2,
+            "output_tokens": 2,
+            "reasoning_output_tokens": 2,
+            "seconds": 0,
+            "total_tokens": 2,
+            "version": 0
+          },
+          "outcomes": {
+            "timeout": 2,
+            "valid": 10
+          },
+          "reconnections": 40,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      }
+    ],
+    "mixed": [
+      {
+        "changed_gate": 12,
+        "changed_search": 12,
+        "g": 1,
+        "gate": {
+          "initialize": 12
+        },
+        "search": {
+          "initialize": 12
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 104448,
+            "input_tokens": 179498,
+            "output_tokens": 27520,
+            "reasoning_output_tokens": 24974,
+            "seconds": 1988.987,
+            "total_tokens": 207018
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 0,
+        "changed_search": 5,
+        "g": 2,
+        "gate": {
+          "R": 12
+        },
+        "search": {
+          "A": 5,
+          "R": 4,
+          "W": 3
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 12,
+          "known": {
+            "cached_input_tokens": 113280,
+            "input_tokens": 181780,
+            "output_tokens": 55242,
+            "reasoning_output_tokens": 52761,
+            "seconds": 3128.343,
+            "total_tokens": 237022
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "seconds": 0,
+            "total_tokens": 0,
+            "version": 0
+          },
+          "outcomes": {
+            "valid": 12
+          },
+          "reconnections": 48,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 5,
+        "changed_search": 4,
+        "g": 3,
+        "gate": {
+          "A": 5,
+          "R": 5,
+          "failed": 2
+        },
+        "search": {
+          "A": 4,
+          "R": 5,
+          "W": 1,
+          "failed": 2
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 10,
+          "known": {
+            "cached_input_tokens": 104448,
+            "input_tokens": 153552,
+            "output_tokens": 60873,
+            "reasoning_output_tokens": 58760,
+            "seconds": 3661.053,
+            "total_tokens": 214425
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 2,
+            "cost_usd": 12,
+            "input_tokens": 2,
+            "output_tokens": 2,
+            "reasoning_output_tokens": 2,
+            "seconds": 0,
+            "total_tokens": 2,
+            "version": 0
+          },
+          "outcomes": {
+            "timeout": 2,
+            "valid": 10
+          },
+          "reconnections": 40,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 2,
+        "changed_search": 8,
+        "g": 4,
+        "gate": {
+          "A": 2,
+          "R": 8,
+          "W": 1,
+          "failed": 1
+        },
+        "search": {
+          "A": 8,
+          "R": 1,
+          "W": 2,
+          "failed": 1
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 11,
+          "known": {
+            "cached_input_tokens": 91392,
+            "input_tokens": 171041,
+            "output_tokens": 71072,
+            "reasoning_output_tokens": 68734,
+            "seconds": 3647.186,
+            "total_tokens": 242113
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 1,
+            "cost_usd": 12,
+            "input_tokens": 1,
+            "output_tokens": 1,
+            "reasoning_output_tokens": 1,
+            "seconds": 0,
+            "total_tokens": 1,
+            "version": 0
+          },
+          "outcomes": {
+            "timeout": 1,
+            "valid": 11
+          },
+          "reconnections": 44,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      },
+      {
+        "changed_gate": 2,
+        "changed_search": 4,
+        "g": 5,
+        "gate": {
+          "A": 2,
+          "R": 7,
+          "failed": 3
+        },
+        "search": {
+          "A": 4,
+          "R": 3,
+          "W": 2,
+          "failed": 3
+        },
+        "usage": {
+          "actual": {
+            "None": 12
+          },
+          "https_fallbacks": 9,
+          "known": {
+            "cached_input_tokens": 65280,
+            "input_tokens": 141702,
+            "output_tokens": 51223,
+            "reasoning_output_tokens": 49255,
+            "seconds": 3508.543,
+            "total_tokens": 192925
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 3,
+            "cost_usd": 12,
+            "input_tokens": 3,
+            "output_tokens": 3,
+            "reasoning_output_tokens": 3,
+            "seconds": 0,
+            "total_tokens": 3,
+            "version": 0
+          },
+          "outcomes": {
+            "timeout": 3,
+            "valid": 9
+          },
+          "reconnections": 36,
+          "slots": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        }
+      }
+    ]
+  },
+  "logical": {
+    "adaptive": {
+      "actual": {
+        "None": 60
+      },
+      "https_fallbacks": 57,
+      "known": {
+        "cached_input_tokens": 430848,
+        "input_tokens": 874622,
+        "output_tokens": 254190,
+        "reasoning_output_tokens": 241950,
+        "seconds": 14752.351,
+        "total_tokens": 1128812
+      },
+      "missing": {
+        "actual_model": 60,
+        "cached_input_tokens": 3,
+        "cost_usd": 60,
+        "input_tokens": 3,
+        "output_tokens": 3,
+        "reasoning_output_tokens": 3,
+        "seconds": 0,
+        "total_tokens": 3,
+        "version": 0
+      },
+      "outcomes": {
+        "timeout": 3,
+        "valid": 57
+      },
+      "reconnections": 228,
+      "slots": 60,
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 60
+      }
+    },
+    "blind": {
+      "actual": {
+        "None": 60
+      },
+      "https_fallbacks": 59,
+      "known": {
+        "cached_input_tokens": 439680,
+        "input_tokens": 896455,
+        "output_tokens": 190291,
+        "reasoning_output_tokens": 178153,
+        "seconds": 11985.386,
+        "total_tokens": 1086746
+      },
+      "missing": {
+        "actual_model": 60,
+        "cached_input_tokens": 1,
+        "cost_usd": 60,
+        "input_tokens": 1,
+        "output_tokens": 1,
+        "reasoning_output_tokens": 1,
+        "seconds": 0,
+        "total_tokens": 1,
+        "version": 0
+      },
+      "outcomes": {
+        "timeout": 1,
+        "valid": 59
+      },
+      "reconnections": 236,
+      "slots": 60,
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 60
+      }
+    },
+    "fixed": {
+      "actual": {
+        "None": 60
+      },
+      "https_fallbacks": 57,
+      "known": {
+        "cached_input_tokens": 443904,
+        "input_tokens": 874626,
+        "output_tokens": 256071,
+        "reasoning_output_tokens": 243827,
+        "seconds": 14741.897,
+        "total_tokens": 1130697
+      },
+      "missing": {
+        "actual_model": 60,
+        "cached_input_tokens": 3,
+        "cost_usd": 60,
+        "input_tokens": 3,
+        "output_tokens": 3,
+        "reasoning_output_tokens": 3,
+        "seconds": 0,
+        "total_tokens": 3,
+        "version": 0
+      },
+      "outcomes": {
+        "timeout": 3,
+        "valid": 57
+      },
+      "reconnections": 228,
+      "slots": 60,
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 60
+      }
+    },
+    "mixed": {
+      "actual": {
+        "None": 60
+      },
+      "https_fallbacks": 54,
+      "known": {
+        "cached_input_tokens": 478848,
+        "input_tokens": 827573,
+        "output_tokens": 265930,
+        "reasoning_output_tokens": 254484,
+        "seconds": 15934.112,
+        "total_tokens": 1093503
+      },
+      "missing": {
+        "actual_model": 60,
+        "cached_input_tokens": 6,
+        "cost_usd": 60,
+        "input_tokens": 6,
+        "output_tokens": 6,
+        "reasoning_output_tokens": 6,
+        "seconds": 0,
+        "total_tokens": 6,
+        "version": 0
+      },
+      "outcomes": {
+        "timeout": 6,
+        "valid": 54
+      },
+      "reconnections": 216,
+      "slots": 60,
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 60
+      }
+    }
+  },
+  "physical": {
+    "actual": {
+      "None": 159
+    },
+    "https_fallbacks": 149,
+    "known": {
+      "cached_input_tokens": 1166592,
+      "input_tokens": 2286896,
+      "output_tokens": 673755,
+      "reasoning_output_tokens": 642383,
+      "seconds": 39527.018,
+      "total_tokens": 2960651
+    },
+    "missing": {
+      "actual_model": 159,
+      "cached_input_tokens": 10,
+      "cost_usd": 159,
+      "input_tokens": 10,
+      "output_tokens": 10,
+      "reasoning_output_tokens": 10,
+      "seconds": 0,
+      "total_tokens": 10,
+      "version": 0
+    },
+    "outcomes": {
+      "timeout": 10,
+      "valid": 149
+    },
+    "reconnections": 596,
+    "slots": 159,
+    "versions": {
+      "codex-cli 0.180.0-alpha.5.1": 159
+    }
+  },
+  "shadow": [
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 1
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.034722222222222224,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 1
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": true,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.04236111111111111,
+          "saving_per_period": 0.06875,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": true,
+      "different_next_program": true,
+      "different_next_prompt": true,
+      "exposed": true,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 1
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": true,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0032335069444444442,
+          "saving_per_period": 0.003732638888888889,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": true,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 1
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 2
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.08680555555555555,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 2
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "W",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.03900462962962963,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 2
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.052083333333333336,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 2
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 3
+    },
+    {
+      "components": [
+        {
+          "actual": "R",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.052083333333333336,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 3
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 3
+    },
+    {
+      "components": [
+        {
+          "actual": "failed",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "failed",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 3
+    },
+    {
+      "components": [
+        {
+          "actual": "failed",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "failed",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 4
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 4
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": true,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.017361111111111112,
+          "saving_last": -0.034722222222222224,
+          "saving_per_period": 0.034722222222222224,
+          "terminal_error": true
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.04418402777777778,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": true,
+      "different_next_program": true,
+      "different_next_prompt": true,
+      "exposed": true,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 4
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.078125,
+          "saving_last": 0.0,
+          "saving_per_period": -0.034722222222222224,
+          "terminal_error": true
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.001833767361111111,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 4
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.11579861111111112,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 5
+    },
+    {
+      "components": [
+        {
+          "actual": "R",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 5
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 5
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.026041666666666668,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 5
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 6
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.017361111111111112,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 6
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.1736111111111111,
+          "saving_last": 0.0,
+          "saving_per_period": -0.034722222222222224,
+          "terminal_error": true
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": true,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.0011863425925925926,
+          "saving_last": -0.002372685185185185,
+          "saving_per_period": -0.0011863425925925926,
+          "terminal_error": true
+        }
+      ],
+      "different_inheritance": true,
+      "different_next_program": true,
+      "different_next_prompt": true,
+      "exposed": true,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 6
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": true,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.003841145833333333,
+          "saving_last": -0.007682291666666666,
+          "saving_per_period": 0.011349826388888888,
+          "terminal_error": true
+        }
+      ],
+      "different_inheritance": true,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 6
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 7
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.043402777777777776,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 7
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 7
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.008680555555555556,
+          "saving_last": 0.0,
+          "saving_per_period": -0.008680555555555556,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.008680555555555556,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 7
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.14756944444444445,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 8
+    },
+    {
+      "components": [
+        {
+          "actual": "R",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.026041666666666668,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 8
+    },
+    {
+      "components": [
+        {
+          "actual": "R",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.043402777777777776,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.008680555555555556,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 8
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 8
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 9
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.05946180555555555,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 9
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.052083333333333336,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 9
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": true,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.017361111111111112,
+          "saving_last": -0.034722222222222224,
+          "saving_per_period": 0.043402777777777776,
+          "terminal_error": true
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0068359375,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        }
+      ],
+      "different_inheritance": true,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 9
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.052300347222222224,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 10
+    },
+    {
+      "components": [
+        {
+          "actual": "R",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 10
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.008680555555555556,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.007957175925925927,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 10
+    },
+    {
+      "components": [
+        {
+          "actual": "failed",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "failed",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 10
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 11
+    },
+    {
+      "components": [
+        {
+          "actual": "R",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.017361111111111112,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 11
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.078125,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 11
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": true,
+          "differs": true,
+          "fixed": "R",
+          "regret": 0.008680555555555556,
+          "saving_last": -0.017361111111111112,
+          "saving_per_period": 0.0,
+          "terminal_error": true
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": true,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 11
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "R",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "R",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 2,
+      "has_following_round": true,
+      "path": 12
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 3,
+      "has_following_round": true,
+      "path": 12
+    },
+    {
+      "components": [
+        {
+          "actual": "A",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0009548611111111111,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 4,
+      "has_following_round": true,
+      "path": 12
+    },
+    {
+      "components": [
+        {
+          "actual": "W",
+          "component": "search",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "W",
+          "regret": 0.0954861111111111,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        },
+        {
+          "actual": "A",
+          "component": "gate",
+          "different_inheritance": false,
+          "differs": false,
+          "fixed": "A",
+          "regret": 0.0,
+          "saving_last": 0.0,
+          "saving_per_period": 0.0,
+          "terminal_error": false
+        }
+      ],
+      "different_inheritance": false,
+      "different_next_program": false,
+      "different_next_prompt": false,
+      "exposed": false,
+      "generation": 5,
+      "has_following_round": false,
+      "path": 12
+    }
+  ],
+  "sharing": {
+    "1": 102,
+    "2": 45,
+    "4": 12
+  },
+  "verification": {
+    "allocation_seed_checked": true,
+    "batches": 720,
+    "credit_pairs": 11520,
+    "gate_actions": {
+      "A": 66,
+      "R": 108,
+      "W": 5,
+      "failed": 13,
+      "initialize": 48
+    },
+    "lineages": 48,
+    "logical": 240,
+    "logical_failures": 13,
+    "paths": 12,
+    "physical": 159,
+    "physical_failures": 10,
+    "ranking_actions": {
+      "A": 89,
+      "R": 48,
+      "W": 42,
+      "failed": 13,
+      "initialize": 48
+    },
+    "ranking_opportunities": {
+      "A": 104033,
+      "R": 75197,
+      "W": 28130
+    },
+    "separate_decisions": 131,
+    "supervisor_windows": {
+      "A": 14216,
+      "R": 7016,
+      "W": 1808
+    }
+  }
+}

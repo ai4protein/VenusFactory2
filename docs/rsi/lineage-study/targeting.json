@@ -1,0 +1,447 @@
+{
+  "inputs": {
+    "evaluation": "949bfc9401515f49461452ee1f97c156d4b6455908987a279c2f1bc88cbbb995",
+    "matching_methods": "592c1be7eddb439a532d245aaf18224f14006ae79dfe893d77c37cef6fbabf3f"
+  },
+  "supported": false,
+  "tables": {
+    "2020": "c4a9aec5c7219e2bb53f0447589f1cbf4927efb4b018012ddb9e2a669130345e",
+    "2021": "3396d9d0bdf20dbfe96a624e4a159679b5654a2abe0d22326358fa49f782c819"
+  },
+  "years": {
+    "2020": {
+      "actions_verified": {
+        "blocks": 12,
+        "checked_decisions": 91256,
+        "eligible_trials": 11407,
+        "judges": 8,
+        "offers_per_path": 176,
+        "paths": 12,
+        "rows": 9216
+      },
+      "estimates": {
+        "blind": {
+          "adjusted": [
+            -0.000697388290462904,
+            0.004506379805599962
+          ],
+          "passed": false,
+          "pp": 0.0013473834750886626
+        },
+        "fixed": {
+          "adjusted": [
+            -0.0010870419850348724,
+            0.004319059032628774
+          ],
+          "passed": false,
+          "pp": 0.0010999625830052293
+        },
+        "g1": {
+          "adjusted": [
+            -0.0006403431575501429,
+            0.004665294263283102
+          ],
+          "passed": false,
+          "pp": 0.001454954555186829
+        },
+        "mixed": {
+          "adjusted": [
+            -0.0007676028514649705,
+            0.004562478759628309
+          ],
+          "passed": false,
+          "pp": 0.0013497345572145163
+        },
+        "zero": {
+          "adjusted": [
+            -0.003621807045070234,
+            0.0018484293761301762
+          ],
+          "passed": false,
+          "pp": -0.0008194896902057878
+        }
+      },
+      "intervals_verified": {
+        "blocks": 12,
+        "cells": 1152,
+        "contrasts": 5,
+        "draws": 24000,
+        "max_abs_error": 0.0,
+        "paths": 12,
+        "strata": 9216
+      },
+      "judges": {
+        "blind": {
+          "actual": -0.0042120148972362515,
+          "best": 0.01552099181260959,
+          "expected": -0.002045141731941801,
+          "harmed": 1276,
+          "helped": 938,
+          "informative": 668,
+          "selection": -0.0021668731652944506,
+          "strata": 1152,
+          "trials": 11407,
+          "two_signs": 968,
+          "variable": 762,
+          "withdrawals": 2490,
+          "worst": -0.01633029010377649
+        },
+        "fixed": {
+          "actual": -0.003820047260802469,
+          "best": 0.015111836087829948,
+          "expected": -0.001900594987591452,
+          "harmed": 1177,
+          "helped": 913,
+          "informative": 658,
+          "selection": -0.001919452273211017,
+          "strata": 1152,
+          "trials": 11407,
+          "two_signs": 968,
+          "variable": 751,
+          "withdrawals": 2365,
+          "worst": -0.015905860408382173
+        },
+        "g1": {
+          "actual": -0.0044537442568041525,
+          "best": 0.015718692416363835,
+          "expected": -0.0021793000114115357,
+          "harmed": 1325,
+          "helped": 948,
+          "informative": 676,
+          "selection": -0.002274444245392617,
+          "strata": 1152,
+          "trials": 11407,
+          "two_signs": 968,
+          "variable": 773,
+          "withdrawals": 2549,
+          "worst": -0.016536038048002043
+        },
+        "g2": {
+          "actual": -0.0044537442568041525,
+          "best": 0.015718692416363835,
+          "expected": -0.0021793000114115357,
+          "harmed": 1325,
+          "helped": 948,
+          "informative": 676,
+          "selection": -0.002274444245392617,
+          "strata": 1152,
+          "trials": 11407,
+          "two_signs": 968,
+          "variable": 773,
+          "withdrawals": 2549,
+          "worst": -0.016536038048002043
+        },
+        "g3": {
+          "actual": -0.003532723063973064,
+          "best": 0.014169798923739658,
+          "expected": -0.0018444238623619936,
+          "harmed": 1093,
+          "helped": 849,
+          "informative": 637,
+          "selection": -0.0016882992016110704,
+          "strata": 1152,
+          "trials": 11407,
+          "two_signs": 968,
+          "variable": 721,
+          "withdrawals": 2178,
+          "worst": -0.014962836019442158
+        },
+        "g4": {
+          "actual": -0.0025494747825476993,
+          "best": 0.011456748413171482,
+          "expected": -0.0014028401903179465,
+          "harmed": 832,
+          "helped": 675,
+          "informative": 548,
+          "selection": -0.0011466345922297528,
+          "strata": 1152,
+          "trials": 11407,
+          "two_signs": 968,
+          "variable": 610,
+          "withdrawals": 1666,
+          "worst": -0.012143923014648384
+        },
+        "g5": {
+          "actual": -0.0020944854359567903,
+          "best": 0.010660216223093875,
+          "expected": -0.0012749957457510023,
+          "harmed": 747,
+          "helped": 632,
+          "informative": 523,
+          "selection": -0.0008194896902057878,
+          "strata": 1152,
+          "trials": 11407,
+          "two_signs": 968,
+          "variable": 577,
+          "withdrawals": 1526,
+          "worst": -0.011387189255301185
+        },
+        "mixed": {
+          "actual": -0.004250786949354658,
+          "best": 0.01571441904312403,
+          "expected": -0.002081562701934354,
+          "harmed": 1303,
+          "helped": 949,
+          "informative": 673,
+          "selection": -0.002169224247420304,
+          "strata": 1152,
+          "trials": 11407,
+          "two_signs": 968,
+          "variable": 768,
+          "withdrawals": 2528,
+          "worst": -0.016545983375155993
+        }
+      },
+      "passed": false,
+      "support": {
+        "blind": {
+          "blocks": 12,
+          "cells": 121,
+          "eligible": true,
+          "paths": 11
+        },
+        "fixed": {
+          "blocks": 12,
+          "cells": 117,
+          "eligible": true,
+          "paths": 11
+        },
+        "g1": {
+          "blocks": 12,
+          "cells": 120,
+          "eligible": true,
+          "paths": 11
+        },
+        "mixed": {
+          "blocks": 12,
+          "cells": 121,
+          "eligible": true,
+          "paths": 11
+        },
+        "zero": {
+          "blocks": 12,
+          "cells": 137,
+          "eligible": true,
+          "paths": 12
+        }
+      }
+    },
+    "2021": {
+      "actions_verified": {
+        "blocks": 13,
+        "checked_decisions": 105776,
+        "eligible_trials": 13222,
+        "judges": 8,
+        "offers_per_path": 176,
+        "paths": 12,
+        "rows": 9984
+      },
+      "estimates": {
+        "blind": {
+          "adjusted": [
+            -0.002710745301206754,
+            0.0014845831453629082
+          ],
+          "passed": false,
+          "pp": -0.0005732815604723552
+        },
+        "fixed": {
+          "adjusted": [
+            -0.002581942907119452,
+            0.0015391360211932882
+          ],
+          "passed": false,
+          "pp": -0.0005628375860465235
+        },
+        "g1": {
+          "adjusted": [
+            -0.0025973120120611377,
+            0.0015247130405869136
+          ],
+          "passed": false,
+          "pp": -0.0004937155927228629
+        },
+        "mixed": {
+          "adjusted": [
+            -0.0028919000141744413,
+            0.0015005973665247463
+          ],
+          "passed": false,
+          "pp": -0.0005701255213383384
+        },
+        "zero": {
+          "adjusted": [
+            -0.0034701045040172592,
+            0.0018997268961828755
+          ],
+          "passed": false,
+          "pp": -0.0005971272358913545
+        }
+      },
+      "intervals_verified": {
+        "blocks": 13,
+        "cells": 1248,
+        "contrasts": 5,
+        "draws": 24000,
+        "max_abs_error": 0.0,
+        "paths": 12,
+        "strata": 9984
+      },
+      "judges": {
+        "blind": {
+          "actual": -0.0033960650171587672,
+          "best": 0.017716685639331067,
+          "expected": -0.0033722193417397676,
+          "harmed": 1619,
+          "helped": 1160,
+          "informative": 818,
+          "selection": -2.38456754189994e-05,
+          "strata": 1248,
+          "trials": 13222,
+          "two_signs": 1107,
+          "variable": 903,
+          "withdrawals": 3164,
+          "worst": -0.017831605768335344
+        },
+        "fixed": {
+          "actual": -0.0035261974715099717,
+          "best": 0.017134164725640794,
+          "expected": -0.0034919078216651403,
+          "harmed": 1551,
+          "helped": 1067,
+          "informative": 803,
+          "selection": -3.4289649844831046e-05,
+          "strata": 1248,
+          "trials": 13222,
+          "two_signs": 1107,
+          "variable": 887,
+          "withdrawals": 3003,
+          "worst": -0.017291193625498805
+        },
+        "g1": {
+          "actual": -0.0034665060055685056,
+          "best": 0.01792839379098069,
+          "expected": -0.003363094362400014,
+          "harmed": 1645,
+          "helped": 1186,
+          "informative": 825,
+          "selection": -0.0001034116431684916,
+          "strata": 1248,
+          "trials": 13222,
+          "two_signs": 1107,
+          "variable": 912,
+          "withdrawals": 3219,
+          "worst": -0.01804545224145909
+        },
+        "g2": {
+          "actual": -0.0034665060055685056,
+          "best": 0.01792839379098069,
+          "expected": -0.003363094362400014,
+          "harmed": 1645,
+          "helped": 1186,
+          "informative": 825,
+          "selection": -0.0001034116431684916,
+          "strata": 1248,
+          "trials": 13222,
+          "two_signs": 1107,
+          "variable": 912,
+          "withdrawals": 3219,
+          "worst": -0.01804545224145909
+        },
+        "g3": {
+          "actual": -0.0033866813163688165,
+          "best": 0.01584715044227539,
+          "expected": -0.0031993128920940893,
+          "harmed": 1438,
+          "helped": 972,
+          "informative": 770,
+          "selection": -0.00018736842427472694,
+          "strata": 1248,
+          "trials": 13222,
+          "two_signs": 1107,
+          "variable": 849,
+          "withdrawals": 2731,
+          "worst": -0.015900312164562218
+        },
+        "g4": {
+          "actual": -0.002759136841168091,
+          "best": 0.012375045605443846,
+          "expected": -0.002231012121566611,
+          "harmed": 1103,
+          "helped": 699,
+          "informative": 674,
+          "selection": -0.0005281247196014803,
+          "strata": 1248,
+          "trials": 13222,
+          "two_signs": 1107,
+          "variable": 738,
+          "withdrawals": 1995,
+          "worst": -0.012246672375649137
+        },
+        "g5": {
+          "actual": -0.002662947584822585,
+          "best": 0.011665548601003233,
+          "expected": -0.00206582034893123,
+          "harmed": 1034,
+          "helped": 640,
+          "informative": 658,
+          "selection": -0.0005971272358913545,
+          "strata": 1248,
+          "trials": 13222,
+          "two_signs": 1107,
+          "variable": 720,
+          "withdrawals": 1845,
+          "worst": -0.011503744490164858
+        },
+        "mixed": {
+          "actual": -0.003387440106190106,
+          "best": 0.017794113079218028,
+          "expected": -0.00336043839163709,
+          "harmed": 1639,
+          "helped": 1176,
+          "informative": 820,
+          "selection": -2.700171455301621e-05,
+          "strata": 1248,
+          "trials": 13222,
+          "two_signs": 1107,
+          "variable": 904,
+          "withdrawals": 3205,
+          "worst": -0.017953992981388032
+        }
+      },
+      "passed": false,
+      "support": {
+        "blind": {
+          "blocks": 13,
+          "cells": 137,
+          "eligible": true,
+          "paths": 11
+        },
+        "fixed": {
+          "blocks": 13,
+          "cells": 137,
+          "eligible": true,
+          "paths": 11
+        },
+        "g1": {
+          "blocks": 13,
+          "cells": 137,
+          "eligible": true,
+          "paths": 11
+        },
+        "mixed": {
+          "blocks": 13,
+          "cells": 137,
+          "eligible": true,
+          "paths": 11
+        },
+        "zero": {
+          "blocks": 13,
+          "cells": 149,
+          "eligible": true,
+          "paths": 12
+        }
+      }
+    }
+  }
+}

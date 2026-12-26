@@ -1,0 +1,17 @@
+# Can a different supervisor change the decision?
+
+This is a post hoc development diagnostic. It was motivated by the identical next prompts on all twelve adaptive and fixed paths through the start of G4. The study protocol and assessment code had already been fixed. This analysis does not use either assessment panel. It does not change any proposal, decision, eligibility requirement or conclusion of the primary analysis.
+
+The history contains two choices at each upgrade. A search rule changes the ranking strategy. A supervisory rule changes the gate that will judge future upgrades. Each choice uses two 16-group vectors and three gate parameters. On the adaptive paths, consider each observed offer with the same parent and early observations. Could another legal gate change the decision? Could it change the component that gets inherited? A withdrawal after a trial and a refusal without a trial preserve the same component. They can still produce different feedback.
+
+The [records](decisions.csv) give the smallest maximum absolute change in the three integer parameters that yields each action. Units depend on the parameterization and do not measure functional similarity. A missing distance means the action cannot be reached by any permissible gate. The minimum inheritance distance is also missing for identical parent and proposed components. Failed deliveries are explicit. The [summary](summary.json) counts feasible changes among valid offers and retains failed slots in the averages of possible savings. G2 to G4 have an opportunity to affect the next prompt. G5 has none.
+
+## Calculation
+
+For any radius, intersect the box around the acting gate with the permitted integer ranges. The signed admission margin is linear in the admission threshold. Conditional on trial, the continuation margin is linear in each of the remaining two parameters when the other is fixed. Its extrema over the box occur at corners. Since the variables used by admission and continuation are disjoint, checking eight corners identifies every possible action. A strictly positive margin is required to act. Equality favors refusal or withdrawal. Nested boxes permit binary search for the first radius that permits each action. A [separate implementation](../../../../scripts/evidence_lab/check_lineage_reachability.py) checks the distances by discrete search.
+
+A smaller comparison set consists of every distinct gate proposed earlier on the same adaptive path, including earlier rejected proposals. The current offer cannot judge itself. The fixed gate is assessed separately. This distinguishes restrictions of the entire parameter family from the particular proposals available to the agent. The comparison holds the parent fixed. An alternative action could change all later contexts.
+
+For each event, take the best retrospective two-period payoff among attainable actions and subtract the realized payoff. The unrestricted bound includes all three actions. Both bounds use future information and allow the best action to differ between observations. They are upper bounds for that single decision with the observed offers. Neither is a realizable prediction of how an alternative lineage would perform. Gate-component gains concern earlier offers replayed in overlapping windows. Search gains concern current ranking credit. The two means are presented separately.
+
+Run `python -E -B -S -X utf8 -m scripts.evidence_lab.lineage_reachability` at the repository root to verify the public tables.

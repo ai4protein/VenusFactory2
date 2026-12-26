@@ -1,0 +1,56 @@
+{
+  "2020": {
+    "assignment_sha256": "9004d2e9b1c2b43cf778453aecfbc950c347289bd8a29674e06d4922b557c592",
+    "candidates": 32999,
+    "eligible": 455,
+    "longest": 131,
+    "numerical": {
+      "rows_sha256": "a33bd089ae52f1c7670257263fd0b103ee30ef8d6cb9b45e14c1c44837f4086c",
+      "scores": 64800,
+      "top_ten_sha256": "66de510925decc87c74adb26709b08629ae7d1b6756eacb421c93df9cba50d80"
+    },
+    "overlaps": {
+      "opposite_id": 0,
+      "opposite_title": 0,
+      "prior_id": 0,
+      "prior_title": 0
+    },
+    "pools": 675,
+    "queries": 450,
+    "references": 70240,
+    "retained_ids_sha256": "468838e17558cf6819a98b4ac15fca8c5a1cba2e2e9bd1854a7ae8e2ed48f3c7",
+    "retained_titles_sha256": "3b7fd2b65a2a9955db66c29011c43d0a517d264d0bce344bed5602accefa4f8a",
+    "selected": 600,
+    "shortest": 27,
+    "sufficient": true,
+    "titles_sha256": "f202ec65159842f6d88c8051650edd4a6b36b69a4fc284f8d14d3ab6068022df",
+    "topics": 75
+  },
+  "2021": {
+    "assignment_sha256": "2baf70fda08d9e43675389e080dc2aad33ac5150bf33814e7e153c069cb9b727",
+    "candidates": 35966,
+    "eligible": 494,
+    "longest": 87,
+    "numerical": {
+      "rows_sha256": "8dd6d917db7f028b5d3d6e7c9d27bf1cf872c6cabc71a70e0843c46eaa7a3dca",
+      "scores": 70848,
+      "top_ten_sha256": "4cd70e219b11dc35d64f749cdc8ecaa68e9d4dd3fd3700cf5200e4c098584694"
+    },
+    "overlaps": {
+      "opposite_id": 0,
+      "opposite_title": 0,
+      "prior_id": 0,
+      "prior_title": 0
+    },
+    "pools": 738,
+    "queries": 492,
+    "references": 70180,
+    "retained_ids_sha256": "050a8a5881d4875f1a04eab3959cd8a09e6e734a1b9e9de341ec5395ee83feb5",
+    "retained_titles_sha256": "fe8639219ae54a1ce1348a49722c8b3cf391051e8000538d374a65e8c6ccb3a1",
+    "selected": 600,
+    "shortest": 28,
+    "sufficient": true,
+    "titles_sha256": "4378ae35015ffb09d190b77f0d9e6c920bdf90cd0cdab11b08c71c955b62dcc4",
+    "topics": 82
+  }
+}
