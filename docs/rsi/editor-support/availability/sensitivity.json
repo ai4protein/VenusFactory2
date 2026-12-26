@@ -1,0 +1,192 @@
+{
+  "18": {
+    "any": {
+      "components": 1,
+      "direct_links": 30,
+      "greedy_nonadjacent": 4,
+      "induced_components": 1,
+      "largest": 12,
+      "largest_induced": 12,
+      "selected": 12
+    },
+    "fifth": {
+      "components": 10,
+      "direct_links": 1,
+      "greedy_nonadjacent": 11,
+      "induced_components": 11,
+      "largest": 3,
+      "largest_induced": 2,
+      "selected": 12
+    },
+    "half": {
+      "components": 12,
+      "direct_links": 0,
+      "greedy_nonadjacent": 12,
+      "induced_components": 12,
+      "largest": 1,
+      "largest_induced": 1,
+      "selected": 12
+    },
+    "tenth": {
+      "components": 2,
+      "direct_links": 2,
+      "greedy_nonadjacent": 10,
+      "induced_components": 10,
+      "largest": 11,
+      "largest_induced": 2,
+      "selected": 12
+    }
+  },
+  "3": {
+    "any": {
+      "components": 5,
+      "direct_links": 667,
+      "greedy_nonadjacent": 52,
+      "induced_components": 7,
+      "largest": 123,
+      "largest_induced": 121,
+      "selected": 127
+    },
+    "fifth": {
+      "components": 79,
+      "direct_links": 43,
+      "greedy_nonadjacent": 106,
+      "induced_components": 98,
+      "largest": 14,
+      "largest_induced": 7,
+      "selected": 127
+    },
+    "half": {
+      "components": 118,
+      "direct_links": 7,
+      "greedy_nonadjacent": 121,
+      "induced_components": 121,
+      "largest": 3,
+      "largest_induced": 3,
+      "selected": 127
+    },
+    "tenth": {
+      "components": 21,
+      "direct_links": 111,
+      "greedy_nonadjacent": 83,
+      "induced_components": 60,
+      "largest": 99,
+      "largest_induced": 18,
+      "selected": 127
+    }
+  },
+  "36": {
+    "any": {
+      "components": 1,
+      "direct_links": 5,
+      "greedy_nonadjacent": 3,
+      "induced_components": 1,
+      "largest": 5,
+      "largest_induced": 5,
+      "selected": 5
+    },
+    "fifth": {
+      "components": 5,
+      "direct_links": 0,
+      "greedy_nonadjacent": 5,
+      "induced_components": 5,
+      "largest": 1,
+      "largest_induced": 1,
+      "selected": 5
+    },
+    "half": {
+      "components": 5,
+      "direct_links": 0,
+      "greedy_nonadjacent": 5,
+      "induced_components": 5,
+      "largest": 1,
+      "largest_induced": 1,
+      "selected": 5
+    },
+    "tenth": {
+      "components": 1,
+      "direct_links": 1,
+      "greedy_nonadjacent": 4,
+      "induced_components": 4,
+      "largest": 5,
+      "largest_induced": 2,
+      "selected": 5
+    }
+  },
+  "6": {
+    "any": {
+      "components": 1,
+      "direct_links": 359,
+      "greedy_nonadjacent": 25,
+      "induced_components": 1,
+      "largest": 66,
+      "largest_induced": 66,
+      "selected": 66
+    },
+    "fifth": {
+      "components": 47,
+      "direct_links": 17,
+      "greedy_nonadjacent": 59,
+      "induced_components": 55,
+      "largest": 7,
+      "largest_induced": 6,
+      "selected": 66
+    },
+    "half": {
+      "components": 65,
+      "direct_links": 1,
+      "greedy_nonadjacent": 65,
+      "induced_components": 65,
+      "largest": 2,
+      "largest_induced": 2,
+      "selected": 66
+    },
+    "tenth": {
+      "components": 13,
+      "direct_links": 43,
+      "greedy_nonadjacent": 48,
+      "induced_components": 38,
+      "largest": 52,
+      "largest_induced": 10,
+      "selected": 66
+    }
+  },
+  "9": {
+    "any": {
+      "components": 1,
+      "direct_links": 223,
+      "greedy_nonadjacent": 17,
+      "induced_components": 2,
+      "largest": 47,
+      "largest_induced": 46,
+      "selected": 47
+    },
+    "fifth": {
+      "components": 36,
+      "direct_links": 5,
+      "greedy_nonadjacent": 44,
+      "induced_components": 42,
+      "largest": 6,
+      "largest_induced": 3,
+      "selected": 47
+    },
+    "half": {
+      "components": 46,
+      "direct_links": 1,
+      "greedy_nonadjacent": 46,
+      "induced_components": 46,
+      "largest": 2,
+      "largest_induced": 2,
+      "selected": 47
+    },
+    "tenth": {
+      "components": 8,
+      "direct_links": 21,
+      "greedy_nonadjacent": 36,
+      "induced_components": 29,
+      "largest": 40,
+      "largest_induced": 6,
+      "selected": 47
+    }
+  }
+}

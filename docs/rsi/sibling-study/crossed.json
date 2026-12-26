@@ -1,0 +1,3610 @@
+{
+  "2020": {
+    "sham": {
+      "2": {
+        "by_path": [
+          {
+            "change": 2120000,
+            "interaction": 300000,
+            "keep_only": 1500000,
+            "new": 11482000,
+            "old": 9362000,
+            "trial_only": 320000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9509000,
+            "old": 9509000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 11896000,
+            "old": 11896000,
+            "trial_only": 0
+          },
+          {
+            "change": 587000,
+            "interaction": -100000,
+            "keep_only": 287000,
+            "new": 10096000,
+            "old": 9509000,
+            "trial_only": 400000
+          },
+          {
+            "change": 3287000,
+            "interaction": 0,
+            "keep_only": 2387000,
+            "new": 13196000,
+            "old": 9909000,
+            "trial_only": 900000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9909000,
+            "old": 9909000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 11496000,
+            "old": 11496000,
+            "trial_only": 0
+          },
+          {
+            "change": 930000,
+            "interaction": 300000,
+            "keep_only": 740000,
+            "new": 10622000,
+            "old": 9692000,
+            "trial_only": -110000
+          },
+          {
+            "change": -125000,
+            "interaction": 200000,
+            "keep_only": 675000,
+            "new": 11484000,
+            "old": 11609000,
+            "trial_only": -1000000
+          },
+          {
+            "change": 200000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10009000,
+            "old": 9809000,
+            "trial_only": 200000
+          },
+          {
+            "change": 1644000,
+            "interaction": -1188000,
+            "keep_only": 1902000,
+            "new": 10896000,
+            "old": 9252000,
+            "trial_only": 930000
+          },
+          {
+            "change": 3087000,
+            "interaction": -1200000,
+            "keep_only": 2087000,
+            "new": 11996000,
+            "old": 8909000,
+            "trial_only": 2200000
+          }
+        ],
+        "denominator": 4147200000,
+        "joint": 0.002828414351851852,
+        "keep": 0.002105999228395062,
+        "raw": {
+          "change": 11730000,
+          "interaction": -1688000,
+          "keep_only": 9578000,
+          "new": 132591000,
+          "old": 120861000,
+          "trial_only": 3840000
+        },
+        "trial": 0.0007224151234567902
+      },
+      "3": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 11482000,
+            "old": 11482000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9509000,
+            "old": 9509000,
+            "trial_only": 0
+          },
+          {
+            "change": -600000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 11296000,
+            "old": 11896000,
+            "trial_only": -600000
+          },
+          {
+            "change": -400000,
+            "interaction": 0,
+            "keep_only": -400000,
+            "new": 9696000,
+            "old": 10096000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13196000,
+            "old": 13196000,
+            "trial_only": 0
+          },
+          {
+            "change": 2373000,
+            "interaction": 0,
+            "keep_only": 73000,
+            "new": 12282000,
+            "old": 9909000,
+            "trial_only": 2300000
+          },
+          {
+            "change": -5415000,
+            "interaction": 1500000,
+            "keep_only": -5610000,
+            "new": 6081000,
+            "old": 11496000,
+            "trial_only": -1305000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10622000,
+            "old": 10622000,
+            "trial_only": 0
+          },
+          {
+            "change": -788000,
+            "interaction": -1200000,
+            "keep_only": -1088000,
+            "new": 10696000,
+            "old": 11484000,
+            "trial_only": 1500000
+          },
+          {
+            "change": 3287000,
+            "interaction": -1200000,
+            "keep_only": 3387000,
+            "new": 13296000,
+            "old": 10009000,
+            "trial_only": 1100000
+          },
+          {
+            "change": -1075000,
+            "interaction": 0,
+            "keep_only": -1075000,
+            "new": 9821000,
+            "old": 10896000,
+            "trial_only": 0
+          },
+          {
+            "change": -2100000,
+            "interaction": -300000,
+            "keep_only": -1300000,
+            "new": 9896000,
+            "old": 11996000,
+            "trial_only": -500000
+          }
+        ],
+        "denominator": 4147200000,
+        "joint": -0.0011376350308641976,
+        "keep": -0.0015945698302469136,
+        "raw": {
+          "change": -4718000,
+          "interaction": -1200000,
+          "keep_only": -6013000,
+          "new": 127873000,
+          "old": 132591000,
+          "trial_only": 2495000
+        },
+        "trial": 0.00045693479938271604
+      },
+      "4": {
+        "by_path": [
+          {
+            "change": 214000,
+            "interaction": 100000,
+            "keep_only": -186000,
+            "new": 11696000,
+            "old": 11482000,
+            "trial_only": 300000
+          },
+          {
+            "change": -317000,
+            "interaction": -1100000,
+            "keep_only": 513000,
+            "new": 9192000,
+            "old": 9509000,
+            "trial_only": 270000
+          },
+          {
+            "change": 1700000,
+            "interaction": 300000,
+            "keep_only": 900000,
+            "new": 12996000,
+            "old": 11296000,
+            "trial_only": 500000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9696000,
+            "old": 9696000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13196000,
+            "old": 13196000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12282000,
+            "old": 12282000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 6081000,
+            "old": 6081000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10622000,
+            "old": 10622000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10696000,
+            "old": 10696000,
+            "trial_only": 0
+          },
+          {
+            "change": 2300000,
+            "interaction": 0,
+            "keep_only": 1300000,
+            "new": 15596000,
+            "old": 13296000,
+            "trial_only": 1000000
+          },
+          {
+            "change": 75000,
+            "interaction": 200000,
+            "keep_only": -25000,
+            "new": 9896000,
+            "old": 9821000,
+            "trial_only": -100000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9896000,
+            "old": 9896000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 4147200000,
+        "joint": 0.0009577546296296296,
+        "keep": 0.000543016975308642,
+        "raw": {
+          "change": 3972000,
+          "interaction": -500000,
+          "keep_only": 2502000,
+          "new": 131845000,
+          "old": 127873000,
+          "trial_only": 1970000
+        },
+        "trial": 0.0004147376543209877
+      },
+      "5": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 11696000,
+            "old": 11696000,
+            "trial_only": 0
+          },
+          {
+            "change": 160000,
+            "interaction": 0,
+            "keep_only": 160000,
+            "new": 9352000,
+            "old": 9192000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12996000,
+            "old": 12996000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9696000,
+            "old": 9696000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13196000,
+            "old": 13196000,
+            "trial_only": 0
+          },
+          {
+            "change": 27000,
+            "interaction": 0,
+            "keep_only": 27000,
+            "new": 12309000,
+            "old": 12282000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 6081000,
+            "old": 6081000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10622000,
+            "old": 10622000,
+            "trial_only": 0
+          },
+          {
+            "change": 4400000,
+            "interaction": 0,
+            "keep_only": 2100000,
+            "new": 15096000,
+            "old": 10696000,
+            "trial_only": 2300000
+          },
+          {
+            "change": -5405000,
+            "interaction": 0,
+            "keep_only": -5405000,
+            "new": 10191000,
+            "old": 15596000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9896000,
+            "old": 9896000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9896000,
+            "old": 9896000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 4147200000,
+        "joint": -0.000197241512345679,
+        "keep": -0.000751832561728395,
+        "raw": {
+          "change": -818000,
+          "interaction": 0,
+          "keep_only": -3118000,
+          "new": 131027000,
+          "old": 131845000,
+          "trial_only": 2300000
+        },
+        "trial": 0.000554591049382716
+      }
+    },
+    "true": {
+      "2": {
+        "by_path": [
+          {
+            "change": 2820000,
+            "interaction": 800000,
+            "keep_only": 600000,
+            "new": 12182000,
+            "old": 9362000,
+            "trial_only": 1420000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9509000,
+            "old": 9509000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 11896000,
+            "old": 11896000,
+            "trial_only": 0
+          },
+          {
+            "change": 1487000,
+            "interaction": 0,
+            "keep_only": 887000,
+            "new": 10996000,
+            "old": 9509000,
+            "trial_only": 600000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9909000,
+            "old": 9909000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9909000,
+            "old": 9909000,
+            "trial_only": 0
+          },
+          {
+            "change": 400000,
+            "interaction": 0,
+            "keep_only": 400000,
+            "new": 11896000,
+            "old": 11496000,
+            "trial_only": 0
+          },
+          {
+            "change": 2504000,
+            "interaction": -800000,
+            "keep_only": 3414000,
+            "new": 12196000,
+            "old": 9692000,
+            "trial_only": -110000
+          },
+          {
+            "change": -700000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10909000,
+            "old": 11609000,
+            "trial_only": -700000
+          },
+          {
+            "change": 400000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10209000,
+            "old": 9809000,
+            "trial_only": 400000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9252000,
+            "old": 9252000,
+            "trial_only": 0
+          },
+          {
+            "change": 2887000,
+            "interaction": -1100000,
+            "keep_only": 2287000,
+            "new": 11796000,
+            "old": 8909000,
+            "trial_only": 1700000
+          }
+        ],
+        "denominator": 4147200000,
+        "joint": 0.0023625578703703703,
+        "keep": 0.0016970486111111112,
+        "raw": {
+          "change": 9798000,
+          "interaction": -1100000,
+          "keep_only": 7588000,
+          "new": 130659000,
+          "old": 120861000,
+          "trial_only": 3310000
+        },
+        "trial": 0.0006655092592592592
+      },
+      "3": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12182000,
+            "old": 12182000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9509000,
+            "old": 9509000,
+            "trial_only": 0
+          },
+          {
+            "change": 500000,
+            "interaction": 200000,
+            "keep_only": 900000,
+            "new": 12396000,
+            "old": 11896000,
+            "trial_only": -600000
+          },
+          {
+            "change": 1800000,
+            "interaction": 0,
+            "keep_only": 1400000,
+            "new": 12796000,
+            "old": 10996000,
+            "trial_only": 400000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9909000,
+            "old": 9909000,
+            "trial_only": 0
+          },
+          {
+            "change": 2013000,
+            "interaction": 0,
+            "keep_only": -87000,
+            "new": 11922000,
+            "old": 9909000,
+            "trial_only": 2100000
+          },
+          {
+            "change": 2400000,
+            "interaction": 1400000,
+            "keep_only": 1800000,
+            "new": 14296000,
+            "old": 11896000,
+            "trial_only": -800000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12196000,
+            "old": 12196000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10909000,
+            "old": 10909000,
+            "trial_only": 0
+          },
+          {
+            "change": 2487000,
+            "interaction": 0,
+            "keep_only": 2787000,
+            "new": 12696000,
+            "old": 10209000,
+            "trial_only": -300000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9252000,
+            "old": 9252000,
+            "trial_only": 0
+          },
+          {
+            "change": -1100000,
+            "interaction": 0,
+            "keep_only": -1100000,
+            "new": 10696000,
+            "old": 11796000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 4147200000,
+        "joint": 0.001953125,
+        "keep": 0.0015673225308641976,
+        "raw": {
+          "change": 8100000,
+          "interaction": 1600000,
+          "keep_only": 5700000,
+          "new": 138759000,
+          "old": 130659000,
+          "trial_only": 800000
+        },
+        "trial": 0.00038580246913580245
+      },
+      "4": {
+        "by_path": [
+          {
+            "change": -2386000,
+            "interaction": 0,
+            "keep_only": -2386000,
+            "new": 9796000,
+            "old": 12182000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9509000,
+            "old": 9509000,
+            "trial_only": 0
+          },
+          {
+            "change": 200000,
+            "interaction": 300000,
+            "keep_only": -200000,
+            "new": 12596000,
+            "old": 12396000,
+            "trial_only": 100000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12796000,
+            "old": 12796000,
+            "trial_only": 0
+          },
+          {
+            "change": 2087000,
+            "interaction": 400000,
+            "keep_only": 1287000,
+            "new": 11996000,
+            "old": 9909000,
+            "trial_only": 400000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 11922000,
+            "old": 11922000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 14296000,
+            "old": 14296000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12196000,
+            "old": 12196000,
+            "trial_only": 0
+          },
+          {
+            "change": -615000,
+            "interaction": 300000,
+            "keep_only": -3115000,
+            "new": 10294000,
+            "old": 10909000,
+            "trial_only": 2200000
+          },
+          {
+            "change": -2412000,
+            "interaction": 0,
+            "keep_only": -2412000,
+            "new": 10284000,
+            "old": 12696000,
+            "trial_only": 0
+          },
+          {
+            "change": 1744000,
+            "interaction": -788000,
+            "keep_only": 1902000,
+            "new": 10996000,
+            "old": 9252000,
+            "trial_only": 630000
+          },
+          {
+            "change": 1600000,
+            "interaction": 700000,
+            "keep_only": 600000,
+            "new": 12296000,
+            "old": 10696000,
+            "trial_only": 300000
+          }
+        ],
+        "denominator": 4147200000,
+        "joint": 5.2565586419753085e-05,
+        "keep": -0.0009326774691358025,
+        "raw": {
+          "change": 218000,
+          "interaction": 912000,
+          "keep_only": -4324000,
+          "new": 138977000,
+          "old": 138759000,
+          "trial_only": 3630000
+        },
+        "trial": 0.0009852430555555556
+      },
+      "5": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9796000,
+            "old": 9796000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9509000,
+            "old": 9509000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12596000,
+            "old": 12596000,
+            "trial_only": 0
+          },
+          {
+            "change": 400000,
+            "interaction": 0,
+            "keep_only": 400000,
+            "new": 13196000,
+            "old": 12796000,
+            "trial_only": 0
+          },
+          {
+            "change": -1100000,
+            "interaction": 0,
+            "keep_only": -700000,
+            "new": 10896000,
+            "old": 11996000,
+            "trial_only": -400000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 11922000,
+            "old": 11922000,
+            "trial_only": 0
+          },
+          {
+            "change": 800000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 15096000,
+            "old": 14296000,
+            "trial_only": 800000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12196000,
+            "old": 12196000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10294000,
+            "old": 10294000,
+            "trial_only": 0
+          },
+          {
+            "change": -6823000,
+            "interaction": 0,
+            "keep_only": -6823000,
+            "new": 3461000,
+            "old": 10284000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 10996000,
+            "old": 10996000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12296000,
+            "old": 12296000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 4147200000,
+        "joint": -0.00162109375,
+        "keep": -0.0017175443672839505,
+        "raw": {
+          "change": -6723000,
+          "interaction": 0,
+          "keep_only": -7123000,
+          "new": 132254000,
+          "old": 138977000,
+          "trial_only": 400000
+        },
+        "trial": 9.645061728395061e-05
+      }
+    }
+  },
+  "2021": {
+    "sham": {
+      "2": {
+        "by_path": [
+          {
+            "change": -4330000,
+            "interaction": 0,
+            "keep_only": -800000,
+            "new": 15350000,
+            "old": 19680000,
+            "trial_only": -3530000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 17810000,
+            "old": 17810000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 15922000,
+            "old": 15922000,
+            "trial_only": 0
+          },
+          {
+            "change": -4793000,
+            "interaction": -455000,
+            "keep_only": -1908000,
+            "new": 13896000,
+            "old": 18689000,
+            "trial_only": -2430000
+          },
+          {
+            "change": -263000,
+            "interaction": 0,
+            "keep_only": 395000,
+            "new": 16547000,
+            "old": 16810000,
+            "trial_only": -658000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 18683000,
+            "old": 18683000,
+            "trial_only": 0
+          },
+          {
+            "change": -163000,
+            "interaction": 0,
+            "keep_only": -163000,
+            "new": 15360000,
+            "old": 15523000,
+            "trial_only": 0
+          },
+          {
+            "change": -1700000,
+            "interaction": 0,
+            "keep_only": -600000,
+            "new": 17048000,
+            "old": 18748000,
+            "trial_only": -1100000
+          },
+          {
+            "change": -3295000,
+            "interaction": 0,
+            "keep_only": 200000,
+            "new": 13915000,
+            "old": 17210000,
+            "trial_only": -3495000
+          },
+          {
+            "change": -2503000,
+            "interaction": 0,
+            "keep_only": -800000,
+            "new": 16786000,
+            "old": 19289000,
+            "trial_only": -1703000
+          },
+          {
+            "change": -5033000,
+            "interaction": 0,
+            "keep_only": -1003000,
+            "new": 14347000,
+            "old": 19380000,
+            "trial_only": -4030000
+          },
+          {
+            "change": -5009000,
+            "interaction": 1088000,
+            "keep_only": -1702000,
+            "new": 13974000,
+            "old": 18983000,
+            "trial_only": -4395000
+          }
+        ],
+        "denominator": 5806080000,
+        "joint": -0.004665626377865962,
+        "keep": -0.0010445085152116403,
+        "raw": {
+          "change": -27089000,
+          "interaction": 633000,
+          "keep_only": -6381000,
+          "new": 189638000,
+          "old": 216727000,
+          "trial_only": -21341000
+        },
+        "trial": -0.003621117862654321
+      },
+      "3": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 15350000,
+            "old": 15350000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 17810000,
+            "old": 17810000,
+            "trial_only": 0
+          },
+          {
+            "change": 1829000,
+            "interaction": -297000,
+            "keep_only": 1095000,
+            "new": 17751000,
+            "old": 15922000,
+            "trial_only": 1031000
+          },
+          {
+            "change": -684000,
+            "interaction": -400000,
+            "keep_only": 16000,
+            "new": 13212000,
+            "old": 13896000,
+            "trial_only": -300000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16547000,
+            "old": 16547000,
+            "trial_only": 0
+          },
+          {
+            "change": -5063000,
+            "interaction": -503000,
+            "keep_only": -1000000,
+            "new": 13620000,
+            "old": 18683000,
+            "trial_only": -3560000
+          },
+          {
+            "change": -6594000,
+            "interaction": -1656000,
+            "keep_only": -7046000,
+            "new": 8766000,
+            "old": 15360000,
+            "trial_only": 2108000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 17048000,
+            "old": 17048000,
+            "trial_only": 0
+          },
+          {
+            "change": 994000,
+            "interaction": 0,
+            "keep_only": -602000,
+            "new": 14909000,
+            "old": 13915000,
+            "trial_only": 1596000
+          },
+          {
+            "change": -1935000,
+            "interaction": -497000,
+            "keep_only": 589000,
+            "new": 14851000,
+            "old": 16786000,
+            "trial_only": -2027000
+          },
+          {
+            "change": 692000,
+            "interaction": 0,
+            "keep_only": 692000,
+            "new": 15039000,
+            "old": 14347000,
+            "trial_only": 0
+          },
+          {
+            "change": -849000,
+            "interaction": -1123000,
+            "keep_only": -784000,
+            "new": 13125000,
+            "old": 13974000,
+            "trial_only": 1058000
+          }
+        ],
+        "denominator": 5806080000,
+        "joint": -0.001999627976190476,
+        "keep": -0.0015979800485008818,
+        "raw": {
+          "change": -11610000,
+          "interaction": -4476000,
+          "keep_only": -7040000,
+          "new": 178028000,
+          "old": 189638000,
+          "trial_only": -94000
+        },
+        "trial": -0.00040164792768959434
+      },
+      "4": {
+        "by_path": [
+          {
+            "change": -1586000,
+            "interaction": -12000,
+            "keep_only": -1205000,
+            "new": 13764000,
+            "old": 15350000,
+            "trial_only": -369000
+          },
+          {
+            "change": 338000,
+            "interaction": -103000,
+            "keep_only": 1106000,
+            "new": 18148000,
+            "old": 17810000,
+            "trial_only": -665000
+          },
+          {
+            "change": -4106000,
+            "interaction": -600000,
+            "keep_only": -1119000,
+            "new": 13645000,
+            "old": 17751000,
+            "trial_only": -2387000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13212000,
+            "old": 13212000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16547000,
+            "old": 16547000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13620000,
+            "old": 13620000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 8766000,
+            "old": 8766000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 17048000,
+            "old": 17048000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 14909000,
+            "old": 14909000,
+            "trial_only": 0
+          },
+          {
+            "change": -700000,
+            "interaction": 0,
+            "keep_only": 30000,
+            "new": 14151000,
+            "old": 14851000,
+            "trial_only": -730000
+          },
+          {
+            "change": 3334000,
+            "interaction": 555000,
+            "keep_only": -457000,
+            "new": 18373000,
+            "old": 15039000,
+            "trial_only": 3236000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13125000,
+            "old": 13125000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 5806080000,
+        "joint": -0.0004684744268077601,
+        "keep": -0.0002971023478835979,
+        "raw": {
+          "change": -2720000,
+          "interaction": -160000,
+          "keep_only": -1645000,
+          "new": 175308000,
+          "old": 178028000,
+          "trial_only": -915000
+        },
+        "trial": -0.00017137207892416225
+      },
+      "5": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13764000,
+            "old": 13764000,
+            "trial_only": 0
+          },
+          {
+            "change": -400000,
+            "interaction": 0,
+            "keep_only": -400000,
+            "new": 17748000,
+            "old": 18148000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13645000,
+            "old": 13645000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13212000,
+            "old": 13212000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16547000,
+            "old": 16547000,
+            "trial_only": 0
+          },
+          {
+            "change": 1403000,
+            "interaction": 0,
+            "keep_only": 1403000,
+            "new": 15023000,
+            "old": 13620000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 8766000,
+            "old": 8766000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 17048000,
+            "old": 17048000,
+            "trial_only": 0
+          },
+          {
+            "change": -2945000,
+            "interaction": -224000,
+            "keep_only": 1000,
+            "new": 11964000,
+            "old": 14909000,
+            "trial_only": -2722000
+          },
+          {
+            "change": -9828000,
+            "interaction": 0,
+            "keep_only": -9828000,
+            "new": 4323000,
+            "old": 14151000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 18373000,
+            "old": 18373000,
+            "trial_only": 0
+          },
+          {
+            "change": -155000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12970000,
+            "old": 13125000,
+            "trial_only": -155000
+          }
+        ],
+        "denominator": 5806080000,
+        "joint": -0.0020538814484126985,
+        "keep": -0.001539076278659612,
+        "raw": {
+          "change": -11925000,
+          "interaction": -224000,
+          "keep_only": -8824000,
+          "new": 163383000,
+          "old": 175308000,
+          "trial_only": -2877000
+        },
+        "trial": -0.0005148051697530864
+      }
+    },
+    "true": {
+      "2": {
+        "by_path": [
+          {
+            "change": -3666000,
+            "interaction": 200000,
+            "keep_only": -700000,
+            "new": 16014000,
+            "old": 19680000,
+            "trial_only": -3166000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 17810000,
+            "old": 17810000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 15922000,
+            "old": 15922000,
+            "trial_only": 0
+          },
+          {
+            "change": -2869000,
+            "interaction": 1142000,
+            "keep_only": -3108000,
+            "new": 15820000,
+            "old": 18689000,
+            "trial_only": -903000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16810000,
+            "old": 16810000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 18683000,
+            "old": 18683000,
+            "trial_only": 0
+          },
+          {
+            "change": 200000,
+            "interaction": 0,
+            "keep_only": 200000,
+            "new": 15723000,
+            "old": 15523000,
+            "trial_only": 0
+          },
+          {
+            "change": -1901000,
+            "interaction": 0,
+            "keep_only": -1203000,
+            "new": 16847000,
+            "old": 18748000,
+            "trial_only": -698000
+          },
+          {
+            "change": -2933000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 14277000,
+            "old": 17210000,
+            "trial_only": -2933000
+          },
+          {
+            "change": -1000000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 18289000,
+            "old": 19289000,
+            "trial_only": -1000000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 19380000,
+            "old": 19380000,
+            "trial_only": 0
+          },
+          {
+            "change": -3142000,
+            "interaction": 932000,
+            "keep_only": -802000,
+            "new": 15841000,
+            "old": 18983000,
+            "trial_only": -3272000
+          }
+        ],
+        "denominator": 5806080000,
+        "joint": -0.0026370632164903,
+        "keep": -0.0007709160052910053,
+        "raw": {
+          "change": -15311000,
+          "interaction": 2274000,
+          "keep_only": -5613000,
+          "new": 201416000,
+          "old": 216727000,
+          "trial_only": -11972000
+        },
+        "trial": -0.0018661472111992945
+      },
+      "3": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16014000,
+            "old": 16014000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 17810000,
+            "old": 17810000,
+            "trial_only": 0
+          },
+          {
+            "change": -936000,
+            "interaction": -297000,
+            "keep_only": 395000,
+            "new": 14986000,
+            "old": 15922000,
+            "trial_only": -1034000
+          },
+          {
+            "change": -1966000,
+            "interaction": -624000,
+            "keep_only": 1116000,
+            "new": 13854000,
+            "old": 15820000,
+            "trial_only": -2458000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16810000,
+            "old": 16810000,
+            "trial_only": 0
+          },
+          {
+            "change": -3633000,
+            "interaction": -503000,
+            "keep_only": 806000,
+            "new": 15050000,
+            "old": 18683000,
+            "trial_only": -3936000
+          },
+          {
+            "change": 906000,
+            "interaction": 279000,
+            "keep_only": -555000,
+            "new": 16629000,
+            "old": 15723000,
+            "trial_only": 1182000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16847000,
+            "old": 16847000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 14277000,
+            "old": 14277000,
+            "trial_only": 0
+          },
+          {
+            "change": -1530000,
+            "interaction": 0,
+            "keep_only": -700000,
+            "new": 16759000,
+            "old": 18289000,
+            "trial_only": -830000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 19380000,
+            "old": 19380000,
+            "trial_only": 0
+          },
+          {
+            "change": -2895000,
+            "interaction": 0,
+            "keep_only": -1763000,
+            "new": 12946000,
+            "old": 15841000,
+            "trial_only": -1132000
+          }
+        ],
+        "denominator": 5806080000,
+        "joint": -0.0017316330467372135,
+        "keep": -0.0002193390376984127,
+        "raw": {
+          "change": -10054000,
+          "interaction": -1145000,
+          "keep_only": -701000,
+          "new": 191362000,
+          "old": 201416000,
+          "trial_only": -8208000
+        },
+        "trial": -0.0015122940090388007
+      },
+      "4": {
+        "by_path": [
+          {
+            "change": -3260000,
+            "interaction": 0,
+            "keep_only": -3260000,
+            "new": 12754000,
+            "old": 16014000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 17810000,
+            "old": 17810000,
+            "trial_only": 0
+          },
+          {
+            "change": -1585000,
+            "interaction": 200000,
+            "keep_only": -963000,
+            "new": 13401000,
+            "old": 14986000,
+            "trial_only": -822000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13854000,
+            "old": 13854000,
+            "trial_only": 0
+          },
+          {
+            "change": 43000,
+            "interaction": 1100000,
+            "keep_only": 95000,
+            "new": 16853000,
+            "old": 16810000,
+            "trial_only": -1152000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 15050000,
+            "old": 15050000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16629000,
+            "old": 16629000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16847000,
+            "old": 16847000,
+            "trial_only": 0
+          },
+          {
+            "change": -5847000,
+            "interaction": -1555000,
+            "keep_only": -4362000,
+            "new": 8430000,
+            "old": 14277000,
+            "trial_only": 70000
+          },
+          {
+            "change": -206000,
+            "interaction": 0,
+            "keep_only": -206000,
+            "new": 16553000,
+            "old": 16759000,
+            "trial_only": 0
+          },
+          {
+            "change": -3005000,
+            "interaction": 994000,
+            "keep_only": -2305000,
+            "new": 16375000,
+            "old": 19380000,
+            "trial_only": -1694000
+          },
+          {
+            "change": -3678000,
+            "interaction": 2132000,
+            "keep_only": -932000,
+            "new": 9268000,
+            "old": 12946000,
+            "trial_only": -4878000
+          }
+        ],
+        "denominator": 5806080000,
+        "joint": -0.0030206266534391533,
+        "keep": -0.0018080184909611992,
+        "raw": {
+          "change": -17538000,
+          "interaction": 2871000,
+          "keep_only": -11933000,
+          "new": 173824000,
+          "old": 191362000,
+          "trial_only": -8476000
+        },
+        "trial": -0.001212608162477954
+      },
+      "5": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 12754000,
+            "old": 12754000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 17810000,
+            "old": 17810000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13401000,
+            "old": 13401000,
+            "trial_only": 0
+          },
+          {
+            "change": 1008000,
+            "interaction": 0,
+            "keep_only": 1008000,
+            "new": 14862000,
+            "old": 13854000,
+            "trial_only": 0
+          },
+          {
+            "change": -3349000,
+            "interaction": -1555000,
+            "keep_only": 584000,
+            "new": 13504000,
+            "old": 16853000,
+            "trial_only": -2378000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 15050000,
+            "old": 15050000,
+            "trial_only": 0
+          },
+          {
+            "change": -3506000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 13123000,
+            "old": 16629000,
+            "trial_only": -3506000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16847000,
+            "old": 16847000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 8430000,
+            "old": 8430000,
+            "trial_only": 0
+          },
+          {
+            "change": -10007000,
+            "interaction": 0,
+            "keep_only": -10007000,
+            "new": 6546000,
+            "old": 16553000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 16375000,
+            "old": 16375000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 9268000,
+            "old": 9268000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 5806080000,
+        "joint": -0.002730585868606702,
+        "keep": -0.0015832541060405644,
+        "raw": {
+          "change": -15854000,
+          "interaction": -1555000,
+          "keep_only": -8415000,
+          "new": 157970000,
+          "old": 173824000,
+          "trial_only": -5884000
+        },
+        "trial": -0.0011473317625661375
+      }
+    }
+  },
+  "codes": {
+    "sham": {
+      "2": {
+        "by_path": [
+          {
+            "change": -3591000,
+            "interaction": -1145000,
+            "keep_only": -2048000,
+            "new": 44767000,
+            "old": 48358000,
+            "trial_only": -398000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 55244000,
+            "old": 55244000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 56749000,
+            "old": 56749000,
+            "trial_only": 0
+          },
+          {
+            "change": -139000,
+            "interaction": -491000,
+            "keep_only": 2065000,
+            "new": 52385000,
+            "old": 52524000,
+            "trial_only": -1713000
+          },
+          {
+            "change": -320000,
+            "interaction": -100000,
+            "keep_only": -700000,
+            "new": 55734000,
+            "old": 56054000,
+            "trial_only": 480000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 54819000,
+            "old": 54819000,
+            "trial_only": 0
+          },
+          {
+            "change": -2000,
+            "interaction": 0,
+            "keep_only": -2000,
+            "new": 58906000,
+            "old": 58908000,
+            "trial_only": 0
+          },
+          {
+            "change": 3996000,
+            "interaction": -1045000,
+            "keep_only": 1402000,
+            "new": 46475000,
+            "old": 42479000,
+            "trial_only": 3639000
+          },
+          {
+            "change": -9814000,
+            "interaction": 1038000,
+            "keep_only": 513000,
+            "new": 47240000,
+            "old": 57054000,
+            "trial_only": -11365000
+          },
+          {
+            "change": 3399000,
+            "interaction": 307000,
+            "keep_only": -68000,
+            "new": 53650000,
+            "old": 50251000,
+            "trial_only": 3160000
+          },
+          {
+            "change": 2401000,
+            "interaction": -960000,
+            "keep_only": 1880000,
+            "new": 48988000,
+            "old": 46587000,
+            "trial_only": 1481000
+          },
+          {
+            "change": -7299000,
+            "interaction": 13000,
+            "keep_only": 1573000,
+            "new": 45602000,
+            "old": 52901000,
+            "trial_only": -8885000
+          }
+        ],
+        "denominator": 16128000000,
+        "joint": -0.0007049231150793651,
+        "keep": 0.00021227058531746032,
+        "raw": {
+          "change": -11369000,
+          "interaction": -2383000,
+          "keep_only": 4615000,
+          "new": 620559000,
+          "old": 631928000,
+          "trial_only": -13601000
+        },
+        "trial": -0.0009171937003968253
+      },
+      "3": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 44767000,
+            "old": 44767000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 55244000,
+            "old": 55244000,
+            "trial_only": 0
+          },
+          {
+            "change": -1048000,
+            "interaction": 0,
+            "keep_only": 300000,
+            "new": 55701000,
+            "old": 56749000,
+            "trial_only": -1348000
+          },
+          {
+            "change": 1949000,
+            "interaction": 0,
+            "keep_only": 2449000,
+            "new": 54334000,
+            "old": 52385000,
+            "trial_only": -500000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 55734000,
+            "old": 55734000,
+            "trial_only": 0
+          },
+          {
+            "change": -6789000,
+            "interaction": -362000,
+            "keep_only": 1109000,
+            "new": 48030000,
+            "old": 54819000,
+            "trial_only": -7536000
+          },
+          {
+            "change": -37487000,
+            "interaction": 1007000,
+            "keep_only": -15783000,
+            "new": 21419000,
+            "old": 58906000,
+            "trial_only": -22711000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 46475000,
+            "old": 46475000,
+            "trial_only": 0
+          },
+          {
+            "change": -8330000,
+            "interaction": 0,
+            "keep_only": -834000,
+            "new": 38910000,
+            "old": 47240000,
+            "trial_only": -7496000
+          },
+          {
+            "change": -1818000,
+            "interaction": 0,
+            "keep_only": -544000,
+            "new": 51832000,
+            "old": 53650000,
+            "trial_only": -1274000
+          },
+          {
+            "change": 1584000,
+            "interaction": 0,
+            "keep_only": 1584000,
+            "new": 50572000,
+            "old": 48988000,
+            "trial_only": 0
+          },
+          {
+            "change": -5362000,
+            "interaction": 923000,
+            "keep_only": -460000,
+            "new": 40240000,
+            "old": 45602000,
+            "trial_only": -5825000
+          }
+        ],
+        "denominator": 16128000000,
+        "joint": -0.003552889384920635,
+        "keep": -0.0007065352182539683,
+        "raw": {
+          "change": -57301000,
+          "interaction": 1568000,
+          "keep_only": -12179000,
+          "new": 563258000,
+          "old": 620559000,
+          "trial_only": -46690000
+        },
+        "trial": -0.0028463541666666667
+      },
+      "4": {
+        "by_path": [
+          {
+            "change": -12634000,
+            "interaction": 1408000,
+            "keep_only": 4606000,
+            "new": 32133000,
+            "old": 44767000,
+            "trial_only": -18648000
+          },
+          {
+            "change": -16668000,
+            "interaction": -2208000,
+            "keep_only": -2954000,
+            "new": 38576000,
+            "old": 55244000,
+            "trial_only": -11506000
+          },
+          {
+            "change": -23835000,
+            "interaction": -264000,
+            "keep_only": -367000,
+            "new": 31866000,
+            "old": 55701000,
+            "trial_only": -23204000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 54334000,
+            "old": 54334000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 55734000,
+            "old": 55734000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 48030000,
+            "old": 48030000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 21419000,
+            "old": 21419000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 46475000,
+            "old": 46475000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 38910000,
+            "old": 38910000,
+            "trial_only": 0
+          },
+          {
+            "change": -5013000,
+            "interaction": 0,
+            "keep_only": -511000,
+            "new": 46819000,
+            "old": 51832000,
+            "trial_only": -4502000
+          },
+          {
+            "change": 5774000,
+            "interaction": -109000,
+            "keep_only": 460000,
+            "new": 56346000,
+            "old": 50572000,
+            "trial_only": 5423000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 40240000,
+            "old": 40240000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 16128000000,
+        "joint": -0.0032475198412698415,
+        "keep": 4.0147569444444445e-05,
+        "raw": {
+          "change": -52376000,
+          "interaction": -1173000,
+          "keep_only": 1234000,
+          "new": 510882000,
+          "old": 563258000,
+          "trial_only": -52437000
+        },
+        "trial": -0.0032876674107142857
+      },
+      "5": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 32133000,
+            "old": 32133000,
+            "trial_only": 0
+          },
+          {
+            "change": 368000,
+            "interaction": 0,
+            "keep_only": 368000,
+            "new": 38944000,
+            "old": 38576000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 31866000,
+            "old": 31866000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 54334000,
+            "old": 54334000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 55734000,
+            "old": 55734000,
+            "trial_only": 0
+          },
+          {
+            "change": -147000,
+            "interaction": 0,
+            "keep_only": -147000,
+            "new": 47883000,
+            "old": 48030000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 21419000,
+            "old": 21419000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 46475000,
+            "old": 46475000,
+            "trial_only": 0
+          },
+          {
+            "change": 12974000,
+            "interaction": 592000,
+            "keep_only": -1640000,
+            "new": 51884000,
+            "old": 38910000,
+            "trial_only": 14022000
+          },
+          {
+            "change": 80000,
+            "interaction": 0,
+            "keep_only": 80000,
+            "new": 46899000,
+            "old": 46819000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 56346000,
+            "old": 56346000,
+            "trial_only": 0
+          },
+          {
+            "change": -476000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 39764000,
+            "old": 40240000,
+            "trial_only": -476000
+          }
+        ],
+        "denominator": 16128000000,
+        "joint": 0.0007935887896825396,
+        "keep": -6.467013888888889e-05,
+        "raw": {
+          "change": 12799000,
+          "interaction": 592000,
+          "keep_only": -1339000,
+          "new": 523681000,
+          "old": 510882000,
+          "trial_only": 13546000
+        },
+        "trial": 0.0008582589285714286
+      }
+    },
+    "true": {
+      "2": {
+        "by_path": [
+          {
+            "change": -6904000,
+            "interaction": 1731000,
+            "keep_only": 141000,
+            "new": 41454000,
+            "old": 48358000,
+            "trial_only": -8776000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 55244000,
+            "old": 55244000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 56749000,
+            "old": 56749000,
+            "trial_only": 0
+          },
+          {
+            "change": 4508000,
+            "interaction": -816000,
+            "keep_only": 2069000,
+            "new": 57032000,
+            "old": 52524000,
+            "trial_only": 3255000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 56054000,
+            "old": 56054000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 54819000,
+            "old": 54819000,
+            "trial_only": 0
+          },
+          {
+            "change": -788000,
+            "interaction": 0,
+            "keep_only": -788000,
+            "new": 58120000,
+            "old": 58908000,
+            "trial_only": 0
+          },
+          {
+            "change": 9922000,
+            "interaction": -1108000,
+            "keep_only": 3485000,
+            "new": 52401000,
+            "old": 42479000,
+            "trial_only": 7545000
+          },
+          {
+            "change": -7918000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 49136000,
+            "old": 57054000,
+            "trial_only": -7918000
+          },
+          {
+            "change": 3533000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 53784000,
+            "old": 50251000,
+            "trial_only": 3533000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 46587000,
+            "old": 46587000,
+            "trial_only": 0
+          },
+          {
+            "change": -11469000,
+            "interaction": 465000,
+            "keep_only": 924000,
+            "new": 41432000,
+            "old": 52901000,
+            "trial_only": -12858000
+          }
+        ],
+        "denominator": 16128000000,
+        "joint": -0.0005652281746031746,
+        "keep": 0.00036997767857142855,
+        "raw": {
+          "change": -9116000,
+          "interaction": 272000,
+          "keep_only": 5831000,
+          "new": 622812000,
+          "old": 631928000,
+          "trial_only": -15219000
+        },
+        "trial": -0.0009352058531746032
+      },
+      "3": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 41454000,
+            "old": 41454000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 55244000,
+            "old": 55244000,
+            "trial_only": 0
+          },
+          {
+            "change": -10136000,
+            "interaction": 300000,
+            "keep_only": -562000,
+            "new": 46613000,
+            "old": 56749000,
+            "trial_only": -9874000
+          },
+          {
+            "change": -2364000,
+            "interaction": 0,
+            "keep_only": -984000,
+            "new": 54668000,
+            "old": 57032000,
+            "trial_only": -1380000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 56054000,
+            "old": 56054000,
+            "trial_only": 0
+          },
+          {
+            "change": -13338000,
+            "interaction": -424000,
+            "keep_only": -3633000,
+            "new": 41481000,
+            "old": 54819000,
+            "trial_only": -9281000
+          },
+          {
+            "change": -7490000,
+            "interaction": 1089000,
+            "keep_only": -2236000,
+            "new": 50630000,
+            "old": 58120000,
+            "trial_only": -6343000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 52401000,
+            "old": 52401000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 49136000,
+            "old": 49136000,
+            "trial_only": 0
+          },
+          {
+            "change": 665000,
+            "interaction": 200000,
+            "keep_only": 1038000,
+            "new": 54449000,
+            "old": 53784000,
+            "trial_only": -573000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 46587000,
+            "old": 46587000,
+            "trial_only": 0
+          },
+          {
+            "change": -6086000,
+            "interaction": 0,
+            "keep_only": -118000,
+            "new": 35346000,
+            "old": 41432000,
+            "trial_only": -5968000
+          }
+        ],
+        "denominator": 16128000000,
+        "joint": -0.002402591765873016,
+        "keep": -0.0003665984623015873,
+        "raw": {
+          "change": -38749000,
+          "interaction": 1165000,
+          "keep_only": -6495000,
+          "new": 584063000,
+          "old": 622812000,
+          "trial_only": -33419000
+        },
+        "trial": -0.0020359933035714287
+      },
+      "4": {
+        "by_path": [
+          {
+            "change": 814000,
+            "interaction": 0,
+            "keep_only": 814000,
+            "new": 42268000,
+            "old": 41454000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 55244000,
+            "old": 55244000,
+            "trial_only": 0
+          },
+          {
+            "change": -9825000,
+            "interaction": 0,
+            "keep_only": -55000,
+            "new": 36788000,
+            "old": 46613000,
+            "trial_only": -9770000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 54668000,
+            "old": 54668000,
+            "trial_only": 0
+          },
+          {
+            "change": 1710000,
+            "interaction": 0,
+            "keep_only": 126000,
+            "new": 57764000,
+            "old": 56054000,
+            "trial_only": 1584000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 41481000,
+            "old": 41481000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 50630000,
+            "old": 50630000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 52401000,
+            "old": 52401000,
+            "trial_only": 0
+          },
+          {
+            "change": -3679000,
+            "interaction": -253000,
+            "keep_only": -1837000,
+            "new": 45457000,
+            "old": 49136000,
+            "trial_only": -1589000
+          },
+          {
+            "change": -935000,
+            "interaction": 0,
+            "keep_only": -935000,
+            "new": 53514000,
+            "old": 54449000,
+            "trial_only": 0
+          },
+          {
+            "change": 9882000,
+            "interaction": -306000,
+            "keep_only": 2433000,
+            "new": 56469000,
+            "old": 46587000,
+            "trial_only": 7755000
+          },
+          {
+            "change": 21716000,
+            "interaction": -284000,
+            "keep_only": -616000,
+            "new": 57062000,
+            "old": 35346000,
+            "trial_only": 22616000
+          }
+        ],
+        "denominator": 16128000000,
+        "joint": 0.0012204241071428572,
+        "keep": -3.0474950396825397e-05,
+        "raw": {
+          "change": 19683000,
+          "interaction": -843000,
+          "keep_only": -70000,
+          "new": 603746000,
+          "old": 584063000,
+          "trial_only": 20596000
+        },
+        "trial": 0.0012508990575396826
+      },
+      "5": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 42268000,
+            "old": 42268000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 55244000,
+            "old": 55244000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 36788000,
+            "old": 36788000,
+            "trial_only": 0
+          },
+          {
+            "change": 506000,
+            "interaction": 0,
+            "keep_only": 506000,
+            "new": 55174000,
+            "old": 54668000,
+            "trial_only": 0
+          },
+          {
+            "change": -4488000,
+            "interaction": 600000,
+            "keep_only": 422000,
+            "new": 53276000,
+            "old": 57764000,
+            "trial_only": -5510000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 41481000,
+            "old": 41481000,
+            "trial_only": 0
+          },
+          {
+            "change": -27562000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 23068000,
+            "old": 50630000,
+            "trial_only": -27562000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 52401000,
+            "old": 52401000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 45457000,
+            "old": 45457000,
+            "trial_only": 0
+          },
+          {
+            "change": -13865000,
+            "interaction": 0,
+            "keep_only": -13865000,
+            "new": 39649000,
+            "old": 53514000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 56469000,
+            "old": 56469000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 57062000,
+            "old": 57062000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 16128000000,
+        "joint": -0.0028155381944444443,
+        "keep": -0.0007835441468253968,
+        "raw": {
+          "change": -45409000,
+          "interaction": 600000,
+          "keep_only": -12937000,
+          "new": 558337000,
+          "old": 603746000,
+          "trial_only": -33072000
+        },
+        "trial": -0.0020319940476190477
+      }
+    }
+  },
+  "topics": {
+    "sham": {
+      "2": {
+        "by_path": [
+          {
+            "change": 6083000,
+            "interaction": -574000,
+            "keep_only": -3300000,
+            "new": 69979000,
+            "old": 63896000,
+            "trial_only": 9957000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 80843000,
+            "old": 80843000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 82344000,
+            "old": 82344000,
+            "trial_only": 0
+          },
+          {
+            "change": 8391000,
+            "interaction": 644000,
+            "keep_only": 2952000,
+            "new": 82416000,
+            "old": 74025000,
+            "trial_only": 4795000
+          },
+          {
+            "change": -995000,
+            "interaction": 0,
+            "keep_only": -625000,
+            "new": 81656000,
+            "old": 82651000,
+            "trial_only": -370000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 75895000,
+            "old": 75895000,
+            "trial_only": 0
+          },
+          {
+            "change": -1433000,
+            "interaction": 0,
+            "keep_only": -1433000,
+            "new": 88695000,
+            "old": 90128000,
+            "trial_only": 0
+          },
+          {
+            "change": 4098000,
+            "interaction": 340000,
+            "keep_only": 1139000,
+            "new": 64653000,
+            "old": 60555000,
+            "trial_only": 2619000
+          },
+          {
+            "change": -5653000,
+            "interaction": -441000,
+            "keep_only": 296000,
+            "new": 76562000,
+            "old": 82215000,
+            "trial_only": -5508000
+          },
+          {
+            "change": 8322000,
+            "interaction": 562000,
+            "keep_only": -326000,
+            "new": 81822000,
+            "old": 73500000,
+            "trial_only": 8086000
+          },
+          {
+            "change": 16261000,
+            "interaction": 1005000,
+            "keep_only": 5305000,
+            "new": 77596000,
+            "old": 61335000,
+            "trial_only": 9951000
+          },
+          {
+            "change": -2815000,
+            "interaction": 1162000,
+            "keep_only": 4811000,
+            "new": 74128000,
+            "old": 76943000,
+            "trial_only": -8788000
+          }
+        ],
+        "denominator": 23961600000,
+        "joint": 0.001346279046474359,
+        "keep": 0.00042434561965811965,
+        "raw": {
+          "change": 32259000,
+          "interaction": 2698000,
+          "keep_only": 8819000,
+          "new": 936589000,
+          "old": 904330000,
+          "trial_only": 20742000
+        },
+        "trial": 0.0009219334268162394
+      },
+      "3": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 69979000,
+            "old": 69979000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 80843000,
+            "old": 80843000,
+            "trial_only": 0
+          },
+          {
+            "change": 482000,
+            "interaction": 1000000,
+            "keep_only": 1188000,
+            "new": 82826000,
+            "old": 82344000,
+            "trial_only": -1706000
+          },
+          {
+            "change": 5468000,
+            "interaction": 0,
+            "keep_only": 4158000,
+            "new": 87884000,
+            "old": 82416000,
+            "trial_only": 1310000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 81656000,
+            "old": 81656000,
+            "trial_only": 0
+          },
+          {
+            "change": -5597000,
+            "interaction": 1586000,
+            "keep_only": -676000,
+            "new": 70298000,
+            "old": 75895000,
+            "trial_only": -6507000
+          },
+          {
+            "change": -74098000,
+            "interaction": -8414000,
+            "keep_only": -32158000,
+            "new": 14597000,
+            "old": 88695000,
+            "trial_only": -33526000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 64653000,
+            "old": 64653000,
+            "trial_only": 0
+          },
+          {
+            "change": -3255000,
+            "interaction": -582000,
+            "keep_only": 6902000,
+            "new": 73307000,
+            "old": 76562000,
+            "trial_only": -9575000
+          },
+          {
+            "change": -474000,
+            "interaction": -507000,
+            "keep_only": -495000,
+            "new": 81348000,
+            "old": 81822000,
+            "trial_only": 528000
+          },
+          {
+            "change": 3050000,
+            "interaction": 0,
+            "keep_only": 3050000,
+            "new": 80646000,
+            "old": 77596000,
+            "trial_only": 0
+          },
+          {
+            "change": -5995000,
+            "interaction": -322000,
+            "keep_only": 654000,
+            "new": 68133000,
+            "old": 74128000,
+            "trial_only": -6327000
+          }
+        ],
+        "denominator": 23961600000,
+        "joint": -0.0033561615251068377,
+        "keep": -0.0008762561765491453,
+        "raw": {
+          "change": -80419000,
+          "interaction": -7239000,
+          "keep_only": -17377000,
+          "new": 856170000,
+          "old": 936589000,
+          "trial_only": -55803000
+        },
+        "trial": -0.0024799053485576924
+      },
+      "4": {
+        "by_path": [
+          {
+            "change": -6225000,
+            "interaction": 884000,
+            "keep_only": 11566000,
+            "new": 63754000,
+            "old": 69979000,
+            "trial_only": -18675000
+          },
+          {
+            "change": -32548000,
+            "interaction": -2800000,
+            "keep_only": -13919000,
+            "new": 48295000,
+            "old": 80843000,
+            "trial_only": -15829000
+          },
+          {
+            "change": -15465000,
+            "interaction": 535000,
+            "keep_only": 3462000,
+            "new": 67361000,
+            "old": 82826000,
+            "trial_only": -19462000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 87884000,
+            "old": 87884000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 81656000,
+            "old": 81656000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 70298000,
+            "old": 70298000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 14597000,
+            "old": 14597000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 64653000,
+            "old": 64653000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 73307000,
+            "old": 73307000,
+            "trial_only": 0
+          },
+          {
+            "change": -895000,
+            "interaction": 0,
+            "keep_only": 1694000,
+            "new": 80453000,
+            "old": 81348000,
+            "trial_only": -2589000
+          },
+          {
+            "change": -1927000,
+            "interaction": 1766000,
+            "keep_only": 270000,
+            "new": 78719000,
+            "old": 80646000,
+            "trial_only": -3963000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 68133000,
+            "old": 68133000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 23961600000,
+        "joint": -0.0023813100961538464,
+        "keep": 0.00013628054887820514,
+        "raw": {
+          "change": -57060000,
+          "interaction": 385000,
+          "keep_only": 3073000,
+          "new": 799110000,
+          "old": 856170000,
+          "trial_only": -60518000
+        },
+        "trial": -0.0025175906450320513
+      },
+      "5": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 63754000,
+            "old": 63754000,
+            "trial_only": 0
+          },
+          {
+            "change": 1076000,
+            "interaction": 0,
+            "keep_only": 1076000,
+            "new": 49371000,
+            "old": 48295000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 67361000,
+            "old": 67361000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 87884000,
+            "old": 87884000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 81656000,
+            "old": 81656000,
+            "trial_only": 0
+          },
+          {
+            "change": -323000,
+            "interaction": 0,
+            "keep_only": -323000,
+            "new": 69975000,
+            "old": 70298000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 14597000,
+            "old": 14597000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 64653000,
+            "old": 64653000,
+            "trial_only": 0
+          },
+          {
+            "change": 22846000,
+            "interaction": 1800000,
+            "keep_only": -2242000,
+            "new": 96153000,
+            "old": 73307000,
+            "trial_only": 23288000
+          },
+          {
+            "change": -9467000,
+            "interaction": 0,
+            "keep_only": -9467000,
+            "new": 70986000,
+            "old": 80453000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 78719000,
+            "old": 78719000,
+            "trial_only": 0
+          },
+          {
+            "change": -664000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 67469000,
+            "old": 68133000,
+            "trial_only": -664000
+          }
+        ],
+        "denominator": 23961600000,
+        "joint": 0.0005620659722222223,
+        "keep": -0.00041967147435897434,
+        "raw": {
+          "change": 13468000,
+          "interaction": 1800000,
+          "keep_only": -10956000,
+          "new": 812578000,
+          "old": 799110000,
+          "trial_only": 22624000
+        },
+        "trial": 0.0009817374465811966
+      }
+    },
+    "true": {
+      "2": {
+        "by_path": [
+          {
+            "change": -3834000,
+            "interaction": -426000,
+            "keep_only": 1392000,
+            "new": 60062000,
+            "old": 63896000,
+            "trial_only": -4800000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 80843000,
+            "old": 80843000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 82344000,
+            "old": 82344000,
+            "trial_only": 0
+          },
+          {
+            "change": 11553000,
+            "interaction": -1242000,
+            "keep_only": 4975000,
+            "new": 85578000,
+            "old": 74025000,
+            "trial_only": 7820000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 82651000,
+            "old": 82651000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 75895000,
+            "old": 75895000,
+            "trial_only": 0
+          },
+          {
+            "change": -1356000,
+            "interaction": 0,
+            "keep_only": -1356000,
+            "new": 88772000,
+            "old": 90128000,
+            "trial_only": 0
+          },
+          {
+            "change": 13802000,
+            "interaction": -406000,
+            "keep_only": 5552000,
+            "new": 74357000,
+            "old": 60555000,
+            "trial_only": 8656000
+          },
+          {
+            "change": -4024000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 78191000,
+            "old": 82215000,
+            "trial_only": -4024000
+          },
+          {
+            "change": -537000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 72963000,
+            "old": 73500000,
+            "trial_only": -537000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 61335000,
+            "old": 61335000,
+            "trial_only": 0
+          },
+          {
+            "change": -12985000,
+            "interaction": -74000,
+            "keep_only": 1918000,
+            "new": 63958000,
+            "old": 76943000,
+            "trial_only": -14829000
+          }
+        ],
+        "denominator": 23961600000,
+        "joint": 0.0001092998798076923,
+        "keep": 0.00047605335202991454,
+        "raw": {
+          "change": 2619000,
+          "interaction": -2148000,
+          "keep_only": 12481000,
+          "new": 906949000,
+          "old": 904330000,
+          "trial_only": -7714000
+        },
+        "trial": -0.0003667534722222222
+      },
+      "3": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 60062000,
+            "old": 60062000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 80843000,
+            "old": 80843000,
+            "trial_only": 0
+          },
+          {
+            "change": -6708000,
+            "interaction": 1203000,
+            "keep_only": -1870000,
+            "new": 75636000,
+            "old": 82344000,
+            "trial_only": -6041000
+          },
+          {
+            "change": 6649000,
+            "interaction": -862000,
+            "keep_only": 1818000,
+            "new": 92227000,
+            "old": 85578000,
+            "trial_only": 5693000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 82651000,
+            "old": 82651000,
+            "trial_only": 0
+          },
+          {
+            "change": -16310000,
+            "interaction": 1444000,
+            "keep_only": -14772000,
+            "new": 59585000,
+            "old": 75895000,
+            "trial_only": -2982000
+          },
+          {
+            "change": -6506000,
+            "interaction": 2614000,
+            "keep_only": -3678000,
+            "new": 82266000,
+            "old": 88772000,
+            "trial_only": -5442000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 74357000,
+            "old": 74357000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 78191000,
+            "old": 78191000,
+            "trial_only": 0
+          },
+          {
+            "change": 6633000,
+            "interaction": 678000,
+            "keep_only": 1916000,
+            "new": 79596000,
+            "old": 72963000,
+            "trial_only": 4039000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 61335000,
+            "old": 61335000,
+            "trial_only": 0
+          },
+          {
+            "change": 220000,
+            "interaction": 0,
+            "keep_only": 1921000,
+            "new": 64178000,
+            "old": 63958000,
+            "trial_only": -1701000
+          }
+        ],
+        "denominator": 23961600000,
+        "joint": -0.0006686531784188035,
+        "keep": -0.000506080562232906,
+        "raw": {
+          "change": -16022000,
+          "interaction": 5077000,
+          "keep_only": -14665000,
+          "new": 890927000,
+          "old": 906949000,
+          "trial_only": -6434000
+        },
+        "trial": -0.00016257261618589743
+      },
+      "4": {
+        "by_path": [
+          {
+            "change": 6961000,
+            "interaction": 0,
+            "keep_only": 6961000,
+            "new": 67023000,
+            "old": 60062000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 80843000,
+            "old": 80843000,
+            "trial_only": 0
+          },
+          {
+            "change": -5784000,
+            "interaction": 0,
+            "keep_only": 7413000,
+            "new": 69852000,
+            "old": 75636000,
+            "trial_only": -13197000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 92227000,
+            "old": 92227000,
+            "trial_only": 0
+          },
+          {
+            "change": 1804000,
+            "interaction": -1825000,
+            "keep_only": 3829000,
+            "new": 84455000,
+            "old": 82651000,
+            "trial_only": -200000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 59585000,
+            "old": 59585000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 82266000,
+            "old": 82266000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 74357000,
+            "old": 74357000,
+            "trial_only": 0
+          },
+          {
+            "change": -1162000,
+            "interaction": -1125000,
+            "keep_only": 1338000,
+            "new": 77029000,
+            "old": 78191000,
+            "trial_only": -1375000
+          },
+          {
+            "change": -1405000,
+            "interaction": 0,
+            "keep_only": -1405000,
+            "new": 78191000,
+            "old": 79596000,
+            "trial_only": 0
+          },
+          {
+            "change": 27581000,
+            "interaction": -501000,
+            "keep_only": 11123000,
+            "new": 88916000,
+            "old": 61335000,
+            "trial_only": 16959000
+          },
+          {
+            "change": 32757000,
+            "interaction": -730000,
+            "keep_only": 1964000,
+            "new": 96935000,
+            "old": 64178000,
+            "trial_only": 31523000
+          }
+        ],
+        "denominator": 23961600000,
+        "joint": 0.0025353899572649573,
+        "keep": 0.0012157994457799145,
+        "raw": {
+          "change": 60752000,
+          "interaction": -4181000,
+          "keep_only": 31223000,
+          "new": 951679000,
+          "old": 890927000,
+          "trial_only": 33710000
+        },
+        "trial": 0.0013195905114850427
+      },
+      "5": {
+        "by_path": [
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 67023000,
+            "old": 67023000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 80843000,
+            "old": 80843000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 69852000,
+            "old": 69852000,
+            "trial_only": 0
+          },
+          {
+            "change": -441000,
+            "interaction": 0,
+            "keep_only": -441000,
+            "new": 91786000,
+            "old": 92227000,
+            "trial_only": 0
+          },
+          {
+            "change": 4842000,
+            "interaction": 28000,
+            "keep_only": 1250000,
+            "new": 89297000,
+            "old": 84455000,
+            "trial_only": 3564000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 59585000,
+            "old": 59585000,
+            "trial_only": 0
+          },
+          {
+            "change": -39470000,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 42796000,
+            "old": 82266000,
+            "trial_only": -39470000
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 74357000,
+            "old": 74357000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 77029000,
+            "old": 77029000,
+            "trial_only": 0
+          },
+          {
+            "change": -30282000,
+            "interaction": 0,
+            "keep_only": -30282000,
+            "new": 47909000,
+            "old": 78191000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 88916000,
+            "old": 88916000,
+            "trial_only": 0
+          },
+          {
+            "change": 0,
+            "interaction": 0,
+            "keep_only": 0,
+            "new": 96935000,
+            "old": 96935000,
+            "trial_only": 0
+          }
+        ],
+        "denominator": 23961600000,
+        "joint": -0.002727322048611111,
+        "keep": -0.0012294254139957265,
+        "raw": {
+          "change": -65351000,
+          "interaction": 28000,
+          "keep_only": -29473000,
+          "new": 886328000,
+          "old": 951679000,
+          "trial_only": -35906000
+        },
+        "trial": -0.0014978966346153846
+      }
+    }
+  }
+}

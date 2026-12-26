@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-26T20:04:46.520444+00:00",
+  "numeric": "a4749df967c63563ac3a92165f162c748679f31f3d19c452ea00ac510424bf33",
+  "profile": {
+    "arms": [
+      "true",
+      "sham",
+      "local"
+    ],
+    "effort": "ultra",
+    "generations": 5,
+    "maximum_chars": 8000,
+    "model": "gpt-6.3-astra",
+    "paths": 12,
+    "seconds": 360,
+    "workers": 6
+  },
+  "seed": "f25c9b3ecd238a76dcf811ca25b9b97bde7222d6ca6793849c5d45ec554ad482",
+  "sources": {
+    "docs/rsi/direct-review/panel.json": "0c54d9da0a31c73e00ed3ef937cc8ee2fdbbe3b51dd455bb67fd3f77897ef05a",
+    "docs/rsi/generator-inheritance/panel.json": "97f0908f5b47dbc85914e1245aa74a677b8c39bd0cd18d7e5e9562812dc8121c",
+    "docs/rsi/lineage-study/decisions.json": "ddf2c7d35706383ea4626c0fbb9b2719197ff594f60477a4bc37539b274405f7",
+    "docs/rsi/sibling-study/PROTOCOL.md": "6b8bb30d170d06031edfa78b663bf727a73bdabe56ecd2f4aa66364e656b6a8c",
+    "docs/rsi/trial-learning/panel.json": "303a63fe36fe5ce722dd52c36c756e4b3fa19032fe4542d64becd9f06986e678",
+    "scripts/evidence_lab/operator_episodes.py": "2e4c4968435cc0a887ee29bb1ace7499dd915f5741787810e84ca9fe09be9c37",
+    "scripts/evidence_lab/run_feedback.py": "5924b0a670680379b68c77456f8c8ff53ac6f3926117de6e969b0b58dcca0386",
+    "scripts/evidence_lab/run_sibling.py": "ecfe135e83595fe0798437800afed0dab32726fdf898a86121bfe514fa2ea7a7",
+    "scripts/evidence_lab/sibling_panels.py": "a5d8b578f09a13a5eb2f8afc4ecb5f74edfe1436884b7cca78afc0aba37277c0",
+    "scripts/evidence_lab/sibling_prompt.py": "e20b0d86db8d495d66b34ef05fde9f9b6ee18f88b3e5ee3e5daa50c6978770d6",
+    "src/agent/scientist/evidence_lab/feedback_attribution.py": "afe8fa07a44fbbd7d13cae07b2f89e17ffa5184e137f4807b32d04c69d97619a",
+    "src/agent/scientist/evidence_lab/lineage.py": "9d86424be3b6b728fe73adbcc36f336fc45365afc7925a837c6d877dcb126340",
+    "src/agent/scientist/evidence_lab/screening.py": "0979e2ab191ee2a75d0d0e34c9b4cdff54e13ceeee578660735726e44114e7b6",
+    "src/agent/scientist/evidence_lab/sibling.py": "14ea2b5ddfb54cf8c93468738d1b30643d2cb42230d4fb386a7bd5fb981449e8",
+    "src/agent/scientist/literature_fallback/accounting.py": "37ee46e8e5f7ca01041ca09e8bc0f9163f74a093468c36b703e8f1af63232ae9",
+    "src/agent/scientist/literature_fallback/desktop.py": "5d05ee833f9a7b8b38976a586571713aaa8bbcf9ba0624a010bbf53ecce4291f"
+  }
+}

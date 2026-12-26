@@ -1,0 +1,160 @@
+{
+  "archive": "5ab00c920b5e79f8647747cf6fe10a823d2a29a3b081c48f2f515d99bf5e8311",
+  "banks": {
+    "a": {
+      "at_least": {
+        "1": {
+          "components": 10,
+          "largest": 170,
+          "n": 179
+        },
+        "18": {
+          "components": 1,
+          "largest": 1,
+          "n": 1
+        },
+        "3": {
+          "components": 2,
+          "largest": 73,
+          "n": 74
+        },
+        "36": {
+          "components": 0,
+          "largest": 0,
+          "n": 0
+        },
+        "6": {
+          "components": 1,
+          "largest": 34,
+          "n": 34
+        },
+        "9": {
+          "components": 1,
+          "largest": 15,
+          "n": 15
+        },
+        "90": {
+          "components": 0,
+          "largest": 0,
+          "n": 0
+        }
+      },
+      "exclusions": {
+        "eligible": 609,
+        "history": 2959,
+        "shared": 476
+      },
+      "largest": 234,
+      "pairs": 4044,
+      "papers": 3121,
+      "questions": 281,
+      "raw_components": 45
+    },
+    "b": {
+      "at_least": {
+        "1": {
+          "components": 7,
+          "largest": 188,
+          "n": 194
+        },
+        "18": {
+          "components": 1,
+          "largest": 9,
+          "n": 9
+        },
+        "3": {
+          "components": 2,
+          "largest": 84,
+          "n": 85
+        },
+        "36": {
+          "components": 1,
+          "largest": 4,
+          "n": 4
+        },
+        "6": {
+          "components": 1,
+          "largest": 42,
+          "n": 42
+        },
+        "9": {
+          "components": 1,
+          "largest": 22,
+          "n": 22
+        },
+        "90": {
+          "components": 0,
+          "largest": 0,
+          "n": 0
+        }
+      },
+      "exclusions": {
+        "eligible": 880,
+        "history": 4198,
+        "shared": 784
+      },
+      "largest": 256,
+      "pairs": 5862,
+      "papers": 4387,
+      "questions": 290,
+      "raw_components": 32
+    },
+    "union": {
+      "at_least": {
+        "1": {
+          "components": 10,
+          "largest": 211,
+          "n": 220
+        },
+        "18": {
+          "components": 1,
+          "largest": 12,
+          "n": 12
+        },
+        "3": {
+          "components": 5,
+          "largest": 123,
+          "n": 127
+        },
+        "36": {
+          "components": 1,
+          "largest": 5,
+          "n": 5
+        },
+        "6": {
+          "components": 1,
+          "largest": 66,
+          "n": 66
+        },
+        "9": {
+          "components": 1,
+          "largest": 47,
+          "n": 47
+        },
+        "90": {
+          "components": 0,
+          "largest": 0,
+          "n": 0
+        }
+      },
+      "exclusions": {
+        "eligible": 1298,
+        "history": 5943,
+        "shared": 1139
+      },
+      "largest": 272,
+      "pairs": 8380,
+      "papers": 6211,
+      "questions": 291,
+      "raw_components": 20
+    }
+  },
+  "both_categories": 1526,
+  "historical_ids": 2191089,
+  "historical_titles": 1938631,
+  "plan": "f54db2d9e50ab3db3943685d1b53c08541de0e56a48a79f622b7ca813fc48abe",
+  "projection": "25aa20ace8e02f52261badfc74885a1e087b7a80e52e41c9ebca2ba5ad691730",
+  "recovered": 1298,
+  "shared_papers": 1577,
+  "title_queries": 1298
+}

@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "0a5afbdd2c316a85a5f2cb7cb4a7346ba4e3b5be217b20945b2fa63e24605936",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T20:13:52.678588+00:00",
+  "https_retry": true,
+  "id": "g2-p10-true",
+  "input_tokens": 15029,
+  "output_tokens": 1044,
+  "prompt": "Design a decision rule for comparing two offline literature ranking procedures.\nReturn one JSON object of exactly four nonempty strings: hypothesis, rationale, falsifier,\nprogram. Write brief scientific statements. program MUST be a JSON-encoded string containing\nan object with EXACT keys trial and keep. trial holds 6 integers, keep holds 7 integers.\nEvery integer in [-100,100]. Last TWO trial coefficients must be nonnegative. No code,\nexternal facts or tools. Choose the next rule yourself. Keep the response concise.\n\nEach offer compares a proposed procedure with its parent. Positive credit differences\nfavor the proposal. h is mean historical gain over 40 groups. A, B, C each contain\ntwo new group gains. Write a,b,c for the three means. All use the same units.\nSee h and A first. Refuse R for payoff 0 or enter and earn b, learning B. Then withdraw W\nfor total b or accept A for total b+c. Never see C before deciding. Maximize mean payoff\nover actual offers and avoid accepting inferior candidates when positions are exchanged.\nThe rule will also judge its own future successors on batches of new offers: there h is\nan average of two early batch gains, then two batches each for A,B,C. Only incumbents vote.\nThe first suggestion is installed. Thereafter only accepted suggestions replace the parent.\n\nTake the dot product of trial with these 6 variables:\n[h, a, h if h and a disagree else 0, a if both A values agree else 0,\n half the absolute difference of the two A values, abs(h-a)].\nTrial iff strictly positive. The last two terms approximate the value of the option to stop.\nAfter entry take the dot product of keep with these 7 variables:\n[h, a, b, h if h and a+b disagree else 0, a if both A values agree else 0,\n b if both B values agree else 0, a+b if a and b agree else 0].\nKeep iff strictly positive. Agreement means same strictly nonzero sign, disagreement\nopposite strictly nonzero signs. Swapping procedures reverses the retention score.\nExample format only: {\"trial\":[2,1,0,0,0,0],\"keep\":[2,1,1,0,0,0,0]}.\n\nA later revision gets a table of the CURRENT parent's decisions in the preceding batch.\nEach row is action followed by three bits for h>0,a>0,b>0, then count, count of terminal\nerrors (A when c<0, R or W when c>0), mean b, mean c, and mean saving from changing that\naction, in basis points. R switches to trial with the parent's continuation rule, W to A,\nA to W. Positive saving favors changing. A zero-count cell has zeros. Records describe\nhistorical outcomes, whose alignment may be imperfect. There is no access to future batches.\nOptimize expected return, not error counts alone. Do not rely on a particular year or path.\n{\"current\":{\"keep\":[60,20,20,0,0,0,0],\"trial\":[60,20,0,0,3,2]},\"generation\":2,\"path\":10}\nR000 019 011 -00032 +00012 -00032\nR001 024 017 +00024 +00009 +00029\nR010 011 006 -00045 -00002 -00045\nR011 004 002 +00017 -00031 +00021\nR100 010 006 -00027 +00020 -00027\nR101 010 007 +00038 +00013 +00043\nR110 000 000 +00000 +00000 +00000\nR111 000 000 +00000 +00000 +00000\nW000 000 000 +00000 +00000 +00000\nW001 000 000 +00000 +00000 +00000\nW010 003 003 -00068 +00019 +00019\nW011 000 000 +00000 +00000 +00000\nW100 007 002 -00046 -00010 -00010\nW101 000 000 +00000 +00000 +00000\nW110 003 002 -00050 +00015 +00015\nW111 000 000 +00000 +00000 +00000\nA000 000 000 +00000 +00000 +00000\nA001 000 000 +00000 +00000 +00000\nA010 002 002 -00004 -00022 +00022\nA011 017 006 +00034 +00006 -00006\nA100 010 002 -00007 +00034 -00034\nA101 074 017 +00046 +00016 -00016\nA110 039 016 -00012 +00026 -00026\nA111 135 028 +00048 +00031 -00031",
+  "prompt_sha256": "4dd3b285adca641dc9088fa542408e246b180fb9e26c19ec4bee1bbcad699b99",
+  "raw": "{\"falsifier\":\"Mean payoff fails to exceed the parent's on fresh paired offers.\",\"hypothesis\":\"Relaxing entry primarily when h is positive and a is negative will increase mean payoff.\",\"program\":\"{\\\"trial\\\":[72,20,0,0,5,5],\\\"keep\\\":[60,20,20,0,0,0,0]}\",\"rationale\":\"Reversing refusals gained about 8 bp when h>0 and a≤0 but lost 27 bp when h≤0 and a>0. Unchanged retention preserves sign symmetry.\"}",
+  "reasoning_output_tokens": 915,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 121.4,
+  "started": "2026-12-26T20:11:51.278584+00:00",
+  "total_tokens": 16073,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

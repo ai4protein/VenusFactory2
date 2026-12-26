@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "0c5784512505ceef0048d95215686822b6b54b617bfc2aa4d8b1f1b97ba7d23c",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T20:09:12.361966+00:00",
+  "https_retry": true,
+  "id": "g1-p07-true",
+  "input_tokens": 14644,
+  "output_tokens": 539,
+  "prompt": "Design a decision rule for comparing two offline literature ranking procedures.\nReturn one JSON object of exactly four nonempty strings: hypothesis, rationale, falsifier,\nprogram. Write brief scientific statements. program MUST be a JSON-encoded string containing\nan object with EXACT keys trial and keep. trial holds 6 integers, keep holds 7 integers.\nEvery integer in [-100,100]. Last TWO trial coefficients must be nonnegative. No code,\nexternal facts or tools. Choose the next rule yourself. Keep the response concise.\n\nEach offer compares a proposed procedure with its parent. Positive credit differences\nfavor the proposal. h is mean historical gain over 40 groups. A, B, C each contain\ntwo new group gains. Write a,b,c for the three means. All use the same units.\nSee h and A first. Refuse R for payoff 0 or enter and earn b, learning B. Then withdraw W\nfor total b or accept A for total b+c. Never see C before deciding. Maximize mean payoff\nover actual offers and avoid accepting inferior candidates when positions are exchanged.\nThe rule will also judge its own future successors on batches of new offers: there h is\nan average of two early batch gains, then two batches each for A,B,C. Only incumbents vote.\nThe first suggestion is installed. Thereafter only accepted suggestions replace the parent.\n\nTake the dot product of trial with these 6 variables:\n[h, a, h if h and a disagree else 0, a if both A values agree else 0,\n half the absolute difference of the two A values, abs(h-a)].\nTrial iff strictly positive. The last two terms approximate the value of the option to stop.\nAfter entry take the dot product of keep with these 7 variables:\n[h, a, b, h if h and a+b disagree else 0, a if both A values agree else 0,\n b if both B values agree else 0, a+b if a and b agree else 0].\nKeep iff strictly positive. Agreement means same strictly nonzero sign, disagreement\nopposite strictly nonzero signs. Swapping procedures reverses the retention score.\nExample format only: {\"trial\":[2,1,0,0,0,0],\"keep\":[2,1,1,0,0,0,0]}.\n\nA later revision gets a table of the CURRENT parent's decisions in the preceding batch.\nEach row is action followed by three bits for h>0,a>0,b>0, then count, count of terminal\nerrors (A when c<0, R or W when c>0), mean b, mean c, and mean saving from changing that\naction, in basis points. R switches to trial with the parent's continuation rule, W to A,\nA to W. Positive saving favors changing. A zero-count cell has zeros. Records describe\nhistorical outcomes, whose alignment may be imperfect. There is no access to future batches.\nOptimize expected return, not error counts alone. Do not rely on a particular year or path.\n{\"current\":{\"keep\":[20,1,1,0,0,0,0],\"trial\":[20,1,0,0,0,0]},\"generation\":1,\"path\":7}\n",
+  "prompt_sha256": "26c77130c370960f7f2441ef0b5c6c56a5ee6ef85be0adfdcae3dd86b536e4b3",
+  "raw": "{\"falsifier\":\"Reject if held-out mean payoff fails to improve or mean accepted losses increase across both orientations.\",\"hypothesis\":\"Discounting historical evidence and allowing exploratory entry will improve expected payoff under changing group effects.\",\"program\":\"{\\\"trial\\\":[64,8,0,0,2,1],\\\"keep\\\":[8,1,1,0,0,0,0]}\",\"rationale\":\"History retains dominant weight. Dispersion and disagreement increase the value of observing B, while symmetric retention requires positive pooled evidence.\"}",
+  "reasoning_output_tokens": 419,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 106.776,
+  "started": "2026-12-26T20:07:25.585905+00:00",
+  "total_tokens": 15183,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

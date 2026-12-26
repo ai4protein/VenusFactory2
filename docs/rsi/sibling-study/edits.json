@@ -1,0 +1,4047 @@
+{
+  "2020": {
+    "local": {
+      "2": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 125000,
+          "gained": 11855000,
+          "n_accepted_loss": 1,
+          "n_gained": 7,
+          "n_refused_gain": 3,
+          "offered": 16217000,
+          "refused_gain": 4487000,
+          "tied_A": 1
+        },
+        "denominator": 4147200000,
+        "forgone": 4487000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 2120000,
+            "retained": 2120000
+          },
+          {
+            "action": "R",
+            "offered": 1000000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 1100000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 587000,
+            "retained": 587000
+          },
+          {
+            "action": "A",
+            "offered": 3287000,
+            "retained": 3287000
+          },
+          {
+            "action": "R",
+            "offered": 2387000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 0,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 930000,
+            "retained": 930000
+          },
+          {
+            "action": "A",
+            "offered": -125000,
+            "retained": -125000
+          },
+          {
+            "action": "A",
+            "offered": 200000,
+            "retained": 200000
+          },
+          {
+            "action": "A",
+            "offered": 1644000,
+            "retained": 1644000
+          },
+          {
+            "action": "A",
+            "offered": 3087000,
+            "retained": 3087000
+          }
+        ],
+        "proposed": 16217000,
+        "retained": 11730000,
+        "saved": 0
+      },
+      "3": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 2200000,
+          "gained": 10651000,
+          "n_accepted_loss": 2,
+          "n_gained": 7,
+          "n_refused_gain": 2,
+          "n_refused_loss": 1,
+          "offered": 9175000,
+          "refused_gain": 1497000,
+          "refused_loss": 773000
+        },
+        "denominator": 4147200000,
+        "forgone": 1497000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -773000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 1187000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -600000,
+            "retained": -600000
+          },
+          {
+            "action": "A",
+            "offered": 500000,
+            "retained": 500000
+          },
+          {
+            "action": "A",
+            "offered": 1587000,
+            "retained": 1587000
+          },
+          {
+            "action": "A",
+            "offered": 2373000,
+            "retained": 2373000
+          },
+          {
+            "action": "A",
+            "offered": 1100000,
+            "retained": 1100000
+          },
+          {
+            "action": "R",
+            "offered": 310000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1647000,
+            "retained": 1647000
+          },
+          {
+            "action": "A",
+            "offered": 2987000,
+            "retained": 2987000
+          },
+          {
+            "action": "A",
+            "offered": 457000,
+            "retained": 457000
+          },
+          {
+            "action": "A",
+            "offered": -1600000,
+            "retained": -1600000
+          }
+        ],
+        "proposed": 9175000,
+        "retained": 8451000,
+        "saved": 773000
+      },
+      "4": {
+        "by_action": {
+          "A": 6,
+          "R": 2,
+          "W": 4,
+          "accepted_loss": 2393000,
+          "gained": 6387000,
+          "n_accepted_loss": 3,
+          "n_gained": 3,
+          "n_refused_gain": 1,
+          "n_withdrew_gain": 1,
+          "n_withdrew_loss": 3,
+          "offered": -10191000,
+          "refused_gain": 1700000,
+          "tied_R": 1,
+          "withdrew_gain": 500000,
+          "withdrew_loss": 16385000
+        },
+        "denominator": 4147200000,
+        "forgone": 2200000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -1386000,
+            "retained": -1386000
+          },
+          {
+            "action": "A",
+            "offered": -317000,
+            "retained": -317000
+          },
+          {
+            "action": "A",
+            "offered": 2000000,
+            "retained": 2000000
+          },
+          {
+            "action": "R",
+            "offered": 1700000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 2987000,
+            "retained": 2987000
+          },
+          {
+            "action": "W",
+            "offered": -10662000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -690000,
+            "retained": -690000
+          },
+          {
+            "action": "W",
+            "offered": 500000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -4823000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -900000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 0,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1400000,
+            "retained": 1400000
+          }
+        ],
+        "proposed": -10191000,
+        "retained": 3994000,
+        "saved": 16385000
+      },
+      "5": {
+        "by_action": {
+          "A": 6,
+          "R": 6,
+          "accepted_loss": 5361000,
+          "gained": 1260000,
+          "n_accepted_loss": 1,
+          "n_gained": 4,
+          "n_refused_gain": 2,
+          "n_refused_loss": 3,
+          "offered": -2784000,
+          "refused_gain": 3863000,
+          "refused_loss": 2546000,
+          "tied_A": 1,
+          "tied_R": 1
+        },
+        "denominator": 4147200000,
+        "forgone": 3863000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 0,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 2975000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1700000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 200000,
+            "retained": 200000
+          },
+          {
+            "action": "R",
+            "offered": -500000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 460000,
+            "retained": 460000
+          },
+          {
+            "action": "A",
+            "offered": 200000,
+            "retained": 200000
+          },
+          {
+            "action": "R",
+            "offered": 888000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -346000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -5361000,
+            "retained": -5361000
+          },
+          {
+            "action": "A",
+            "offered": 400000,
+            "retained": 400000
+          },
+          {
+            "action": "R",
+            "offered": 0,
+            "retained": 0
+          }
+        ],
+        "proposed": -2784000,
+        "retained": -4101000,
+        "saved": 2546000
+      }
+    },
+    "sham": {
+      "2": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 125000,
+          "gained": 11855000,
+          "n_accepted_loss": 1,
+          "n_gained": 7,
+          "n_refused_gain": 3,
+          "offered": 16217000,
+          "refused_gain": 4487000,
+          "tied_A": 1
+        },
+        "denominator": 4147200000,
+        "forgone": 4487000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 2120000,
+            "retained": 2120000
+          },
+          {
+            "action": "R",
+            "offered": 1000000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 1100000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 587000,
+            "retained": 587000
+          },
+          {
+            "action": "A",
+            "offered": 3287000,
+            "retained": 3287000
+          },
+          {
+            "action": "R",
+            "offered": 2387000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 0,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 930000,
+            "retained": 930000
+          },
+          {
+            "action": "A",
+            "offered": -125000,
+            "retained": -125000
+          },
+          {
+            "action": "A",
+            "offered": 200000,
+            "retained": 200000
+          },
+          {
+            "action": "A",
+            "offered": 1644000,
+            "retained": 1644000
+          },
+          {
+            "action": "A",
+            "offered": 3087000,
+            "retained": 3087000
+          }
+        ],
+        "proposed": 16217000,
+        "retained": 11730000,
+        "saved": 0
+      },
+      "3": {
+        "by_action": {
+          "A": 8,
+          "R": 4,
+          "accepted_loss": 10378000,
+          "gained": 5660000,
+          "n_accepted_loss": 6,
+          "n_gained": 2,
+          "n_refused_gain": 2,
+          "n_refused_loss": 2,
+          "offered": -10506000,
+          "refused_gain": 2267000,
+          "refused_loss": 8055000
+        },
+        "denominator": 4147200000,
+        "forgone": 2267000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -6955000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 1187000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -600000,
+            "retained": -600000
+          },
+          {
+            "action": "A",
+            "offered": -400000,
+            "retained": -400000
+          },
+          {
+            "action": "R",
+            "offered": -1100000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 2373000,
+            "retained": 2373000
+          },
+          {
+            "action": "A",
+            "offered": -5415000,
+            "retained": -5415000
+          },
+          {
+            "action": "R",
+            "offered": 1080000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -788000,
+            "retained": -788000
+          },
+          {
+            "action": "A",
+            "offered": 3287000,
+            "retained": 3287000
+          },
+          {
+            "action": "A",
+            "offered": -1075000,
+            "retained": -1075000
+          },
+          {
+            "action": "A",
+            "offered": -2100000,
+            "retained": -2100000
+          }
+        ],
+        "proposed": -10506000,
+        "retained": -4718000,
+        "saved": 8055000
+      },
+      "4": {
+        "by_action": {
+          "A": 5,
+          "R": 3,
+          "W": 4,
+          "accepted_loss": 317000,
+          "gained": 4289000,
+          "n_accepted_loss": 1,
+          "n_gained": 4,
+          "n_refused_gain": 2,
+          "n_refused_loss": 1,
+          "n_withdrew_gain": 2,
+          "n_withdrew_loss": 1,
+          "offered": 12523000,
+          "refused_gain": 6888000,
+          "refused_loss": 700000,
+          "tied_W": 1,
+          "withdrew_gain": 6016000,
+          "withdrew_loss": 3653000
+        },
+        "denominator": 4147200000,
+        "forgone": 12904000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 214000,
+            "retained": 214000
+          },
+          {
+            "action": "A",
+            "offered": -317000,
+            "retained": -317000
+          },
+          {
+            "action": "A",
+            "offered": 1700000,
+            "retained": 1700000
+          },
+          {
+            "action": "R",
+            "offered": 3088000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -700000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -3653000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 5316000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 700000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 3800000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 2300000,
+            "retained": 2300000
+          },
+          {
+            "action": "A",
+            "offered": 75000,
+            "retained": 75000
+          },
+          {
+            "action": "W",
+            "offered": 0,
+            "retained": 0
+          }
+        ],
+        "proposed": 12523000,
+        "retained": 3972000,
+        "saved": 4353000
+      },
+      "5": {
+        "by_action": {
+          "A": 5,
+          "R": 5,
+          "W": 2,
+          "accepted_loss": 5405000,
+          "gained": 4587000,
+          "n_accepted_loss": 1,
+          "n_gained": 3,
+          "n_refused_gain": 3,
+          "n_refused_loss": 2,
+          "n_withdrew_gain": 2,
+          "offered": 12018000,
+          "refused_gain": 6635000,
+          "refused_loss": 1400000,
+          "tied_A": 1,
+          "withdrew_gain": 7601000
+        },
+        "denominator": 4147200000,
+        "forgone": 14236000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -400000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 160000,
+            "retained": 160000
+          },
+          {
+            "action": "W",
+            "offered": 200000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 2900000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1000000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 27000,
+            "retained": 27000
+          },
+          {
+            "action": "W",
+            "offered": 7401000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 2035000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 4400000,
+            "retained": 4400000
+          },
+          {
+            "action": "A",
+            "offered": -5405000,
+            "retained": -5405000
+          },
+          {
+            "action": "R",
+            "offered": 1700000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 0,
+            "retained": 0
+          }
+        ],
+        "proposed": 12018000,
+        "retained": -818000,
+        "saved": 1400000
+      }
+    },
+    "true": {
+      "2": {
+        "by_action": {
+          "A": 7,
+          "R": 3,
+          "W": 2,
+          "accepted_loss": 700000,
+          "gained": 10498000,
+          "n_accepted_loss": 1,
+          "n_gained": 6,
+          "n_refused_gain": 2,
+          "n_refused_loss": 1,
+          "n_withdrew_gain": 2,
+          "offered": 15475000,
+          "refused_gain": 4448000,
+          "refused_loss": 2202000,
+          "withdrew_gain": 3431000
+        },
+        "denominator": 4147200000,
+        "forgone": 7879000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 2820000,
+            "retained": 2820000
+          },
+          {
+            "action": "R",
+            "offered": 1173000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -2202000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1487000,
+            "retained": 1487000
+          },
+          {
+            "action": "R",
+            "offered": 3275000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 1887000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 400000,
+            "retained": 400000
+          },
+          {
+            "action": "A",
+            "offered": 2504000,
+            "retained": 2504000
+          },
+          {
+            "action": "A",
+            "offered": -700000,
+            "retained": -700000
+          },
+          {
+            "action": "A",
+            "offered": 400000,
+            "retained": 400000
+          },
+          {
+            "action": "W",
+            "offered": 1544000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 2887000,
+            "retained": 2887000
+          }
+        ],
+        "proposed": 15475000,
+        "retained": 9798000,
+        "saved": 2202000
+      },
+      "3": {
+        "by_action": {
+          "A": 6,
+          "R": 5,
+          "W": 1,
+          "accepted_loss": 1100000,
+          "gained": 9200000,
+          "n_accepted_loss": 1,
+          "n_gained": 5,
+          "n_refused_gain": 3,
+          "n_refused_loss": 2,
+          "n_withdrew_gain": 1,
+          "offered": 8780000,
+          "refused_gain": 3387000,
+          "refused_loss": 3537000,
+          "withdrew_gain": 830000
+        },
+        "denominator": 4147200000,
+        "forgone": 4217000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -661000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 1187000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 500000,
+            "retained": 500000
+          },
+          {
+            "action": "A",
+            "offered": 1800000,
+            "retained": 1800000
+          },
+          {
+            "action": "R",
+            "offered": 200000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 2013000,
+            "retained": 2013000
+          },
+          {
+            "action": "A",
+            "offered": 2400000,
+            "retained": 2400000
+          },
+          {
+            "action": "R",
+            "offered": 2000000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -2876000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 2487000,
+            "retained": 2487000
+          },
+          {
+            "action": "W",
+            "offered": 830000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1100000,
+            "retained": -1100000
+          }
+        ],
+        "proposed": 8780000,
+        "retained": 8100000,
+        "saved": 3537000
+      },
+      "4": {
+        "by_action": {
+          "A": 7,
+          "R": 3,
+          "W": 2,
+          "accepted_loss": 5413000,
+          "gained": 5631000,
+          "n_accepted_loss": 3,
+          "n_gained": 4,
+          "n_refused_loss": 3,
+          "n_withdrew_loss": 2,
+          "offered": -17524000,
+          "refused_loss": 8415000,
+          "withdrew_loss": 9327000
+        },
+        "denominator": 4147200000,
+        "forgone": 0,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -2386000,
+            "retained": -2386000
+          },
+          {
+            "action": "W",
+            "offered": -700000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 200000,
+            "retained": 200000
+          },
+          {
+            "action": "R",
+            "offered": -2114000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 2087000,
+            "retained": 2087000
+          },
+          {
+            "action": "W",
+            "offered": -8627000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -5487000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -814000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -615000,
+            "retained": -615000
+          },
+          {
+            "action": "A",
+            "offered": -2412000,
+            "retained": -2412000
+          },
+          {
+            "action": "A",
+            "offered": 1744000,
+            "retained": 1744000
+          },
+          {
+            "action": "A",
+            "offered": 1600000,
+            "retained": 1600000
+          }
+        ],
+        "proposed": -17524000,
+        "retained": 218000,
+        "saved": 17742000
+      },
+      "5": {
+        "by_action": {
+          "A": 4,
+          "R": 6,
+          "W": 2,
+          "accepted_loss": 7923000,
+          "gained": 1200000,
+          "n_accepted_loss": 2,
+          "n_gained": 2,
+          "n_refused_gain": 4,
+          "n_refused_loss": 2,
+          "n_withdrew_gain": 1,
+          "n_withdrew_loss": 1,
+          "offered": -3734000,
+          "refused_gain": 4287000,
+          "refused_loss": 2200000,
+          "withdrew_gain": 2002000,
+          "withdrew_loss": 1100000
+        },
+        "denominator": 4147200000,
+        "forgone": 6289000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": 300000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 1287000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1300000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 400000,
+            "retained": 400000
+          },
+          {
+            "action": "A",
+            "offered": -1100000,
+            "retained": -1100000
+          },
+          {
+            "action": "W",
+            "offered": -1100000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 800000,
+            "retained": 800000
+          },
+          {
+            "action": "R",
+            "offered": 2400000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 2002000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -6823000,
+            "retained": -6823000
+          },
+          {
+            "action": "R",
+            "offered": -900000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 300000,
+            "retained": 0
+          }
+        ],
+        "proposed": -3734000,
+        "retained": -6723000,
+        "saved": 3300000
+      }
+    }
+  },
+  "2021": {
+    "local": {
+      "2": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 27089000,
+          "n_accepted_loss": 9,
+          "n_refused_loss": 3,
+          "offered": -29067000,
+          "refused_loss": 1978000
+        },
+        "denominator": 5806080000,
+        "forgone": 0,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -4330000,
+            "retained": -4330000
+          },
+          {
+            "action": "R",
+            "offered": -400000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1373000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -4793000,
+            "retained": -4793000
+          },
+          {
+            "action": "A",
+            "offered": -263000,
+            "retained": -263000
+          },
+          {
+            "action": "R",
+            "offered": -205000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -163000,
+            "retained": -163000
+          },
+          {
+            "action": "A",
+            "offered": -1700000,
+            "retained": -1700000
+          },
+          {
+            "action": "A",
+            "offered": -3295000,
+            "retained": -3295000
+          },
+          {
+            "action": "A",
+            "offered": -2503000,
+            "retained": -2503000
+          },
+          {
+            "action": "A",
+            "offered": -5033000,
+            "retained": -5033000
+          },
+          {
+            "action": "A",
+            "offered": -5009000,
+            "retained": -5009000
+          }
+        ],
+        "proposed": -29067000,
+        "retained": -27089000,
+        "saved": 1978000
+      },
+      "3": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 19628000,
+          "gained": 3284000,
+          "n_accepted_loss": 6,
+          "n_gained": 3,
+          "n_refused_gain": 1,
+          "n_refused_loss": 2,
+          "offered": -18310000,
+          "refused_gain": 2931000,
+          "refused_loss": 4897000
+        },
+        "denominator": 5806080000,
+        "forgone": 2931000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -938000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -3959000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1829000,
+            "retained": 1829000
+          },
+          {
+            "action": "A",
+            "offered": -1366000,
+            "retained": -1366000
+          },
+          {
+            "action": "A",
+            "offered": -257000,
+            "retained": -257000
+          },
+          {
+            "action": "A",
+            "offered": -5063000,
+            "retained": -5063000
+          },
+          {
+            "action": "A",
+            "offered": 437000,
+            "retained": 437000
+          },
+          {
+            "action": "R",
+            "offered": 2931000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1018000,
+            "retained": 1018000
+          },
+          {
+            "action": "A",
+            "offered": -3241000,
+            "retained": -3241000
+          },
+          {
+            "action": "A",
+            "offered": -1606000,
+            "retained": -1606000
+          },
+          {
+            "action": "A",
+            "offered": -8095000,
+            "retained": -8095000
+          }
+        ],
+        "proposed": -18310000,
+        "retained": -16344000,
+        "saved": 4897000
+      },
+      "4": {
+        "by_action": {
+          "A": 6,
+          "R": 2,
+          "W": 4,
+          "accepted_loss": 4186000,
+          "gained": 2097000,
+          "n_accepted_loss": 3,
+          "n_gained": 3,
+          "n_refused_gain": 1,
+          "n_withdrew_loss": 4,
+          "offered": -33471000,
+          "refused_gain": 869000,
+          "tied_R": 1,
+          "withdrew_loss": 32251000
+        },
+        "denominator": 5806080000,
+        "forgone": 869000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -2292000,
+            "retained": -2292000
+          },
+          {
+            "action": "A",
+            "offered": 338000,
+            "retained": 338000
+          },
+          {
+            "action": "A",
+            "offered": -886000,
+            "retained": -886000
+          },
+          {
+            "action": "R",
+            "offered": 869000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 795000,
+            "retained": 795000
+          },
+          {
+            "action": "W",
+            "offered": -18385000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1008000,
+            "retained": -1008000
+          },
+          {
+            "action": "W",
+            "offered": -3100000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -9060000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -1706000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 0,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 964000,
+            "retained": 964000
+          }
+        ],
+        "proposed": -33471000,
+        "retained": -2089000,
+        "saved": 32251000
+      },
+      "5": {
+        "by_action": {
+          "A": 6,
+          "R": 6,
+          "accepted_loss": 13496000,
+          "gained": 1345000,
+          "n_accepted_loss": 2,
+          "n_gained": 2,
+          "n_refused_gain": 2,
+          "n_refused_loss": 4,
+          "offered": -17009000,
+          "refused_gain": 5776000,
+          "refused_loss": 10634000,
+          "tied_A": 2
+        },
+        "denominator": 5806080000,
+        "forgone": 5776000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 0,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -400000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -670000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1000000,
+            "retained": 1000000
+          },
+          {
+            "action": "R",
+            "offered": -1778000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 0,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -4731000,
+            "retained": -4731000
+          },
+          {
+            "action": "R",
+            "offered": 606000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -7786000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -8765000,
+            "retained": -8765000
+          },
+          {
+            "action": "A",
+            "offered": 345000,
+            "retained": 345000
+          },
+          {
+            "action": "R",
+            "offered": 5170000,
+            "retained": 0
+          }
+        ],
+        "proposed": -17009000,
+        "retained": -12151000,
+        "saved": 10634000
+      }
+    },
+    "sham": {
+      "2": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 27089000,
+          "n_accepted_loss": 9,
+          "n_refused_loss": 3,
+          "offered": -29067000,
+          "refused_loss": 1978000
+        },
+        "denominator": 5806080000,
+        "forgone": 0,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -4330000,
+            "retained": -4330000
+          },
+          {
+            "action": "R",
+            "offered": -400000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1373000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -4793000,
+            "retained": -4793000
+          },
+          {
+            "action": "A",
+            "offered": -263000,
+            "retained": -263000
+          },
+          {
+            "action": "R",
+            "offered": -205000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -163000,
+            "retained": -163000
+          },
+          {
+            "action": "A",
+            "offered": -1700000,
+            "retained": -1700000
+          },
+          {
+            "action": "A",
+            "offered": -3295000,
+            "retained": -3295000
+          },
+          {
+            "action": "A",
+            "offered": -2503000,
+            "retained": -2503000
+          },
+          {
+            "action": "A",
+            "offered": -5033000,
+            "retained": -5033000
+          },
+          {
+            "action": "A",
+            "offered": -5009000,
+            "retained": -5009000
+          }
+        ],
+        "proposed": -29067000,
+        "retained": -27089000,
+        "saved": 1978000
+      },
+      "3": {
+        "by_action": {
+          "A": 8,
+          "R": 4,
+          "accepted_loss": 15125000,
+          "gained": 3515000,
+          "n_accepted_loss": 5,
+          "n_gained": 3,
+          "n_refused_gain": 1,
+          "n_refused_loss": 3,
+          "offered": -16569000,
+          "refused_gain": 1000000,
+          "refused_loss": 5959000
+        },
+        "denominator": 5806080000,
+        "forgone": 1000000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -1606000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -3959000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1829000,
+            "retained": 1829000
+          },
+          {
+            "action": "A",
+            "offered": -684000,
+            "retained": -684000
+          },
+          {
+            "action": "R",
+            "offered": -394000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -5063000,
+            "retained": -5063000
+          },
+          {
+            "action": "A",
+            "offered": -6594000,
+            "retained": -6594000
+          },
+          {
+            "action": "R",
+            "offered": 1000000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 994000,
+            "retained": 994000
+          },
+          {
+            "action": "A",
+            "offered": -1935000,
+            "retained": -1935000
+          },
+          {
+            "action": "A",
+            "offered": 692000,
+            "retained": 692000
+          },
+          {
+            "action": "A",
+            "offered": -849000,
+            "retained": -849000
+          }
+        ],
+        "proposed": -16569000,
+        "retained": -11610000,
+        "saved": 5959000
+      },
+      "4": {
+        "by_action": {
+          "A": 5,
+          "R": 3,
+          "W": 4,
+          "accepted_loss": 6392000,
+          "gained": 3672000,
+          "n_accepted_loss": 3,
+          "n_gained": 2,
+          "n_refused_gain": 1,
+          "n_refused_loss": 2,
+          "n_withdrew_gain": 1,
+          "n_withdrew_loss": 3,
+          "offered": -12196000,
+          "refused_gain": 1947000,
+          "refused_loss": 11460000,
+          "withdrew_gain": 10642000,
+          "withdrew_loss": 10605000
+        },
+        "denominator": 5806080000,
+        "forgone": 12589000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -1586000,
+            "retained": -1586000
+          },
+          {
+            "action": "A",
+            "offered": 338000,
+            "retained": 338000
+          },
+          {
+            "action": "A",
+            "offered": -4106000,
+            "retained": -4106000
+          },
+          {
+            "action": "R",
+            "offered": 1947000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -5223000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -9348000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 10642000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -1102000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -6237000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -700000,
+            "retained": -700000
+          },
+          {
+            "action": "A",
+            "offered": 3334000,
+            "retained": 3334000
+          },
+          {
+            "action": "W",
+            "offered": -155000,
+            "retained": 0
+          }
+        ],
+        "proposed": -12196000,
+        "retained": -2720000,
+        "saved": 22065000
+      },
+      "5": {
+        "by_action": {
+          "A": 5,
+          "R": 5,
+          "W": 2,
+          "accepted_loss": 13328000,
+          "gained": 1403000,
+          "n_accepted_loss": 4,
+          "n_gained": 1,
+          "n_refused_gain": 1,
+          "n_refused_loss": 3,
+          "n_withdrew_gain": 2,
+          "offered": -9570000,
+          "refused_gain": 634000,
+          "refused_loss": 5754000,
+          "tied_R": 1,
+          "withdrew_gain": 7475000
+        },
+        "denominator": 5806080000,
+        "forgone": 8109000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": 0,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -400000,
+            "retained": -400000
+          },
+          {
+            "action": "W",
+            "offered": 370000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 634000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1796000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1403000,
+            "retained": 1403000
+          },
+          {
+            "action": "W",
+            "offered": 7105000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -300000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -2945000,
+            "retained": -2945000
+          },
+          {
+            "action": "A",
+            "offered": -9828000,
+            "retained": -9828000
+          },
+          {
+            "action": "R",
+            "offered": -3658000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -155000,
+            "retained": -155000
+          }
+        ],
+        "proposed": -9570000,
+        "retained": -11925000,
+        "saved": 5754000
+      }
+    },
+    "true": {
+      "2": {
+        "by_action": {
+          "A": 7,
+          "R": 3,
+          "W": 2,
+          "accepted_loss": 15511000,
+          "gained": 200000,
+          "n_accepted_loss": 6,
+          "n_gained": 1,
+          "n_refused_gain": 1,
+          "n_refused_loss": 2,
+          "n_withdrew_loss": 2,
+          "offered": -33531000,
+          "refused_gain": 500000,
+          "refused_loss": 9992000,
+          "withdrew_loss": 8728000
+        },
+        "denominator": 5806080000,
+        "forgone": 500000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -3666000,
+            "retained": -3666000
+          },
+          {
+            "action": "R",
+            "offered": -2892000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -7100000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -2869000,
+            "retained": -2869000
+          },
+          {
+            "action": "R",
+            "offered": 500000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -3760000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 200000,
+            "retained": 200000
+          },
+          {
+            "action": "A",
+            "offered": -1901000,
+            "retained": -1901000
+          },
+          {
+            "action": "A",
+            "offered": -2933000,
+            "retained": -2933000
+          },
+          {
+            "action": "A",
+            "offered": -1000000,
+            "retained": -1000000
+          },
+          {
+            "action": "W",
+            "offered": -4968000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -3142000,
+            "retained": -3142000
+          }
+        ],
+        "proposed": -33531000,
+        "retained": -15311000,
+        "saved": 18720000
+      },
+      "3": {
+        "by_action": {
+          "A": 6,
+          "R": 5,
+          "W": 1,
+          "accepted_loss": 10960000,
+          "gained": 906000,
+          "n_accepted_loss": 5,
+          "n_gained": 1,
+          "n_refused_gain": 1,
+          "n_refused_loss": 4,
+          "n_withdrew_loss": 1,
+          "offered": -17735000,
+          "refused_gain": 428000,
+          "refused_loss": 4279000,
+          "withdrew_loss": 3830000
+        },
+        "denominator": 5806080000,
+        "forgone": 428000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -971000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -3032000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -936000,
+            "retained": -936000
+          },
+          {
+            "action": "A",
+            "offered": -1966000,
+            "retained": -1966000
+          },
+          {
+            "action": "R",
+            "offered": -51000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -3633000,
+            "retained": -3633000
+          },
+          {
+            "action": "A",
+            "offered": 906000,
+            "retained": 906000
+          },
+          {
+            "action": "R",
+            "offered": 428000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -225000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1530000,
+            "retained": -1530000
+          },
+          {
+            "action": "W",
+            "offered": -3830000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -2895000,
+            "retained": -2895000
+          }
+        ],
+        "proposed": -17735000,
+        "retained": -10054000,
+        "saved": 8109000
+      },
+      "4": {
+        "by_action": {
+          "A": 7,
+          "R": 3,
+          "W": 2,
+          "accepted_loss": 17581000,
+          "gained": 43000,
+          "n_accepted_loss": 6,
+          "n_gained": 1,
+          "n_refused_gain": 2,
+          "n_refused_loss": 1,
+          "n_withdrew_gain": 1,
+          "n_withdrew_loss": 1,
+          "offered": -33225000,
+          "refused_gain": 2355000,
+          "refused_loss": 1266000,
+          "withdrew_gain": 1544000,
+          "withdrew_loss": 18320000
+        },
+        "denominator": 5806080000,
+        "forgone": 3899000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -3260000,
+            "retained": -3260000
+          },
+          {
+            "action": "W",
+            "offered": 1544000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1585000,
+            "retained": -1585000
+          },
+          {
+            "action": "R",
+            "offered": 774000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 43000,
+            "retained": 43000
+          },
+          {
+            "action": "W",
+            "offered": -18320000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 1581000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1266000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -5847000,
+            "retained": -5847000
+          },
+          {
+            "action": "A",
+            "offered": -206000,
+            "retained": -206000
+          },
+          {
+            "action": "A",
+            "offered": -3005000,
+            "retained": -3005000
+          },
+          {
+            "action": "A",
+            "offered": -3678000,
+            "retained": -3678000
+          }
+        ],
+        "proposed": -33225000,
+        "retained": -17538000,
+        "saved": 19586000
+      },
+      "5": {
+        "by_action": {
+          "A": 4,
+          "R": 6,
+          "W": 2,
+          "accepted_loss": 16862000,
+          "gained": 1008000,
+          "n_accepted_loss": 3,
+          "n_gained": 1,
+          "n_refused_gain": 2,
+          "n_refused_loss": 4,
+          "n_withdrew_gain": 1,
+          "n_withdrew_loss": 1,
+          "offered": -8318000,
+          "refused_gain": 7086000,
+          "refused_loss": 4294000,
+          "withdrew_gain": 5950000,
+          "withdrew_loss": 1206000
+        },
+        "denominator": 5806080000,
+        "forgone": 13036000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -300000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -2435000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -487000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1008000,
+            "retained": 1008000
+          },
+          {
+            "action": "A",
+            "offered": -3349000,
+            "retained": -3349000
+          },
+          {
+            "action": "W",
+            "offered": -1206000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -3506000,
+            "retained": -3506000
+          },
+          {
+            "action": "R",
+            "offered": -1072000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 5950000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -10007000,
+            "retained": -10007000
+          },
+          {
+            "action": "R",
+            "offered": 953000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 6133000,
+            "retained": 0
+          }
+        ],
+        "proposed": -8318000,
+        "retained": -15854000,
+        "saved": 5500000
+      }
+    }
+  },
+  "codes": {
+    "local": {
+      "2": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 21165000,
+          "gained": 9796000,
+          "n_accepted_loss": 6,
+          "n_gained": 3,
+          "n_refused_gain": 2,
+          "n_refused_loss": 1,
+          "offered": -40584000,
+          "refused_gain": 965000,
+          "refused_loss": 30180000
+        },
+        "denominator": 16128000000,
+        "forgone": 965000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -3591000,
+            "retained": -3591000
+          },
+          {
+            "action": "R",
+            "offered": 482000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -30180000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -139000,
+            "retained": -139000
+          },
+          {
+            "action": "A",
+            "offered": -320000,
+            "retained": -320000
+          },
+          {
+            "action": "R",
+            "offered": 483000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -2000,
+            "retained": -2000
+          },
+          {
+            "action": "A",
+            "offered": 3996000,
+            "retained": 3996000
+          },
+          {
+            "action": "A",
+            "offered": -9814000,
+            "retained": -9814000
+          },
+          {
+            "action": "A",
+            "offered": 3399000,
+            "retained": 3399000
+          },
+          {
+            "action": "A",
+            "offered": 2401000,
+            "retained": 2401000
+          },
+          {
+            "action": "A",
+            "offered": -7299000,
+            "retained": -7299000
+          }
+        ],
+        "proposed": -40584000,
+        "retained": -11369000,
+        "saved": 30180000
+      },
+      "3": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 27357000,
+          "gained": 9561000,
+          "n_accepted_loss": 7,
+          "n_gained": 2,
+          "n_refused_loss": 3,
+          "offered": -31156000,
+          "refused_loss": 13360000
+        },
+        "denominator": 16128000000,
+        "forgone": 0,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -11240000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1459000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1048000,
+            "retained": -1048000
+          },
+          {
+            "action": "A",
+            "offered": -1304000,
+            "retained": -1304000
+          },
+          {
+            "action": "A",
+            "offered": -2280000,
+            "retained": -2280000
+          },
+          {
+            "action": "A",
+            "offered": -6789000,
+            "retained": -6789000
+          },
+          {
+            "action": "A",
+            "offered": 32000,
+            "retained": 32000
+          },
+          {
+            "action": "R",
+            "offered": -661000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -10828000,
+            "retained": -10828000
+          },
+          {
+            "action": "A",
+            "offered": -4825000,
+            "retained": -4825000
+          },
+          {
+            "action": "A",
+            "offered": 9529000,
+            "retained": 9529000
+          },
+          {
+            "action": "A",
+            "offered": -283000,
+            "retained": -283000
+          }
+        ],
+        "proposed": -31156000,
+        "retained": -17796000,
+        "saved": 13360000
+      },
+      "4": {
+        "by_action": {
+          "A": 6,
+          "R": 2,
+          "W": 4,
+          "accepted_loss": 37718000,
+          "gained": 8204000,
+          "n_accepted_loss": 4,
+          "n_gained": 2,
+          "n_refused_loss": 1,
+          "n_withdrew_loss": 4,
+          "offered": -77417000,
+          "refused_loss": 1532000,
+          "tied_R": 1,
+          "withdrew_loss": 46371000
+        },
+        "denominator": 16128000000,
+        "forgone": 0,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 1230000,
+            "retained": 1230000
+          },
+          {
+            "action": "A",
+            "offered": -16668000,
+            "retained": -16668000
+          },
+          {
+            "action": "A",
+            "offered": -14958000,
+            "retained": -14958000
+          },
+          {
+            "action": "R",
+            "offered": -1532000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1108000,
+            "retained": -1108000
+          },
+          {
+            "action": "W",
+            "offered": -31514000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -4984000,
+            "retained": -4984000
+          },
+          {
+            "action": "W",
+            "offered": -2484000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -10994000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -1379000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 0,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 6974000,
+            "retained": 6974000
+          }
+        ],
+        "proposed": -77417000,
+        "retained": -29514000,
+        "saved": 47903000
+      },
+      "5": {
+        "by_action": {
+          "A": 6,
+          "R": 6,
+          "accepted_loss": 35454000,
+          "gained": 3951000,
+          "n_accepted_loss": 5,
+          "n_gained": 1,
+          "n_refused_gain": 1,
+          "n_refused_loss": 5,
+          "offered": -62453000,
+          "refused_gain": 132000,
+          "refused_loss": 31082000
+        },
+        "denominator": 16128000000,
+        "forgone": 132000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -462000,
+            "retained": -462000
+          },
+          {
+            "action": "R",
+            "offered": 132000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -9436000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -3438000,
+            "retained": -3438000
+          },
+          {
+            "action": "R",
+            "offered": -4608000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 3951000,
+            "retained": 3951000
+          },
+          {
+            "action": "A",
+            "offered": -14762000,
+            "retained": -14762000
+          },
+          {
+            "action": "R",
+            "offered": -2485000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -2457000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -15971000,
+            "retained": -15971000
+          },
+          {
+            "action": "A",
+            "offered": -821000,
+            "retained": -821000
+          },
+          {
+            "action": "R",
+            "offered": -12096000,
+            "retained": 0
+          }
+        ],
+        "proposed": -62453000,
+        "retained": -31503000,
+        "saved": 31082000
+      }
+    },
+    "sham": {
+      "2": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 21165000,
+          "gained": 9796000,
+          "n_accepted_loss": 6,
+          "n_gained": 3,
+          "n_refused_gain": 2,
+          "n_refused_loss": 1,
+          "offered": -40584000,
+          "refused_gain": 965000,
+          "refused_loss": 30180000
+        },
+        "denominator": 16128000000,
+        "forgone": 965000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -3591000,
+            "retained": -3591000
+          },
+          {
+            "action": "R",
+            "offered": 482000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -30180000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -139000,
+            "retained": -139000
+          },
+          {
+            "action": "A",
+            "offered": -320000,
+            "retained": -320000
+          },
+          {
+            "action": "R",
+            "offered": 483000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -2000,
+            "retained": -2000
+          },
+          {
+            "action": "A",
+            "offered": 3996000,
+            "retained": 3996000
+          },
+          {
+            "action": "A",
+            "offered": -9814000,
+            "retained": -9814000
+          },
+          {
+            "action": "A",
+            "offered": 3399000,
+            "retained": 3399000
+          },
+          {
+            "action": "A",
+            "offered": 2401000,
+            "retained": 2401000
+          },
+          {
+            "action": "A",
+            "offered": -7299000,
+            "retained": -7299000
+          }
+        ],
+        "proposed": -40584000,
+        "retained": -11369000,
+        "saved": 30180000
+      },
+      "3": {
+        "by_action": {
+          "A": 8,
+          "R": 4,
+          "accepted_loss": 60834000,
+          "gained": 3533000,
+          "n_accepted_loss": 6,
+          "n_gained": 2,
+          "n_refused_loss": 4,
+          "offered": -80594000,
+          "refused_loss": 23293000
+        },
+        "denominator": 16128000000,
+        "forgone": 0,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -15531000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1459000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1048000,
+            "retained": -1048000
+          },
+          {
+            "action": "A",
+            "offered": 1949000,
+            "retained": 1949000
+          },
+          {
+            "action": "R",
+            "offered": -79000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -6789000,
+            "retained": -6789000
+          },
+          {
+            "action": "A",
+            "offered": -37487000,
+            "retained": -37487000
+          },
+          {
+            "action": "R",
+            "offered": -6224000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -8330000,
+            "retained": -8330000
+          },
+          {
+            "action": "A",
+            "offered": -1818000,
+            "retained": -1818000
+          },
+          {
+            "action": "A",
+            "offered": 1584000,
+            "retained": 1584000
+          },
+          {
+            "action": "A",
+            "offered": -5362000,
+            "retained": -5362000
+          }
+        ],
+        "proposed": -80594000,
+        "retained": -57301000,
+        "saved": 23293000
+      },
+      "4": {
+        "by_action": {
+          "A": 5,
+          "R": 3,
+          "W": 4,
+          "accepted_loss": 58150000,
+          "gained": 5774000,
+          "n_accepted_loss": 4,
+          "n_gained": 1,
+          "n_refused_gain": 2,
+          "n_refused_loss": 1,
+          "n_withdrew_gain": 1,
+          "n_withdrew_loss": 3,
+          "offered": -57128000,
+          "refused_gain": 7843000,
+          "refused_loss": 5607000,
+          "withdrew_gain": 3089000,
+          "withdrew_loss": 10077000
+        },
+        "denominator": 16128000000,
+        "forgone": 10932000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -12634000,
+            "retained": -12634000
+          },
+          {
+            "action": "A",
+            "offered": -16668000,
+            "retained": -16668000
+          },
+          {
+            "action": "A",
+            "offered": -23835000,
+            "retained": -23835000
+          },
+          {
+            "action": "R",
+            "offered": -5607000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 3522000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -134000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 3089000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -9467000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 4321000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -5013000,
+            "retained": -5013000
+          },
+          {
+            "action": "A",
+            "offered": 5774000,
+            "retained": 5774000
+          },
+          {
+            "action": "W",
+            "offered": -476000,
+            "retained": 0
+          }
+        ],
+        "proposed": -57128000,
+        "retained": -52376000,
+        "saved": 15684000
+      },
+      "5": {
+        "by_action": {
+          "A": 5,
+          "R": 5,
+          "W": 2,
+          "accepted_loss": 623000,
+          "gained": 13422000,
+          "n_accepted_loss": 2,
+          "n_gained": 3,
+          "n_refused_gain": 2,
+          "n_refused_loss": 3,
+          "n_withdrew_loss": 2,
+          "offered": 2499000,
+          "refused_gain": 5441000,
+          "refused_loss": 8302000,
+          "withdrew_loss": 7439000
+        },
+        "denominator": 16128000000,
+        "forgone": 5441000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": 2836000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 368000,
+            "retained": 368000
+          },
+          {
+            "action": "W",
+            "offered": -7236000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -4092000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -2785000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -147000,
+            "retained": -147000
+          },
+          {
+            "action": "W",
+            "offered": -203000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1425000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 12974000,
+            "retained": 12974000
+          },
+          {
+            "action": "A",
+            "offered": 80000,
+            "retained": 80000
+          },
+          {
+            "action": "R",
+            "offered": 2605000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -476000,
+            "retained": -476000
+          }
+        ],
+        "proposed": 2499000,
+        "retained": 12799000,
+        "saved": 15741000
+      }
+    },
+    "true": {
+      "2": {
+        "by_action": {
+          "A": 7,
+          "R": 3,
+          "W": 2,
+          "accepted_loss": 27079000,
+          "gained": 17963000,
+          "n_accepted_loss": 4,
+          "n_gained": 3,
+          "n_refused_loss": 3,
+          "n_withdrew_gain": 2,
+          "offered": -46355000,
+          "refused_loss": 47194000,
+          "withdrew_gain": 9955000
+        },
+        "denominator": 16128000000,
+        "forgone": 9955000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -6904000,
+            "retained": -6904000
+          },
+          {
+            "action": "R",
+            "offered": -14137000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -32304000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 4508000,
+            "retained": 4508000
+          },
+          {
+            "action": "R",
+            "offered": -753000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 2542000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -788000,
+            "retained": -788000
+          },
+          {
+            "action": "A",
+            "offered": 9922000,
+            "retained": 9922000
+          },
+          {
+            "action": "A",
+            "offered": -7918000,
+            "retained": -7918000
+          },
+          {
+            "action": "A",
+            "offered": 3533000,
+            "retained": 3533000
+          },
+          {
+            "action": "W",
+            "offered": 7413000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -11469000,
+            "retained": -11469000
+          }
+        ],
+        "proposed": -46355000,
+        "retained": -9116000,
+        "saved": 47194000
+      },
+      "3": {
+        "by_action": {
+          "A": 6,
+          "R": 5,
+          "W": 1,
+          "accepted_loss": 39414000,
+          "gained": 665000,
+          "n_accepted_loss": 5,
+          "n_gained": 1,
+          "n_refused_loss": 5,
+          "n_withdrew_gain": 1,
+          "offered": -93410000,
+          "refused_loss": 56292000,
+          "withdrew_gain": 1631000
+        },
+        "denominator": 16128000000,
+        "forgone": 1631000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -4002000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -15716000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -10136000,
+            "retained": -10136000
+          },
+          {
+            "action": "A",
+            "offered": -2364000,
+            "retained": -2364000
+          },
+          {
+            "action": "R",
+            "offered": -2432000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -13338000,
+            "retained": -13338000
+          },
+          {
+            "action": "A",
+            "offered": -7490000,
+            "retained": -7490000
+          },
+          {
+            "action": "R",
+            "offered": -2166000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -31976000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 665000,
+            "retained": 665000
+          },
+          {
+            "action": "W",
+            "offered": 1631000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -6086000,
+            "retained": -6086000
+          }
+        ],
+        "proposed": -93410000,
+        "retained": -38749000,
+        "saved": 56292000
+      },
+      "4": {
+        "by_action": {
+          "A": 7,
+          "R": 3,
+          "W": 2,
+          "accepted_loss": 14439000,
+          "gained": 34122000,
+          "n_accepted_loss": 3,
+          "n_gained": 4,
+          "n_refused_gain": 1,
+          "n_refused_loss": 2,
+          "n_withdrew_gain": 1,
+          "n_withdrew_loss": 1,
+          "offered": -18299000,
+          "refused_gain": 221000,
+          "refused_loss": 20122000,
+          "withdrew_gain": 554000,
+          "withdrew_loss": 18635000
+        },
+        "denominator": 16128000000,
+        "forgone": 775000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 814000,
+            "retained": 814000
+          },
+          {
+            "action": "W",
+            "offered": 554000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -9825000,
+            "retained": -9825000
+          },
+          {
+            "action": "R",
+            "offered": -396000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1710000,
+            "retained": 1710000
+          },
+          {
+            "action": "W",
+            "offered": -18635000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 221000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -19726000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -3679000,
+            "retained": -3679000
+          },
+          {
+            "action": "A",
+            "offered": -935000,
+            "retained": -935000
+          },
+          {
+            "action": "A",
+            "offered": 9882000,
+            "retained": 9882000
+          },
+          {
+            "action": "A",
+            "offered": 21716000,
+            "retained": 21716000
+          }
+        ],
+        "proposed": -18299000,
+        "retained": 19683000,
+        "saved": 38757000
+      },
+      "5": {
+        "by_action": {
+          "A": 4,
+          "R": 6,
+          "W": 2,
+          "accepted_loss": 45915000,
+          "gained": 506000,
+          "n_accepted_loss": 3,
+          "n_gained": 1,
+          "n_refused_gain": 1,
+          "n_refused_loss": 5,
+          "n_withdrew_gain": 2,
+          "offered": -58949000,
+          "refused_gain": 1576000,
+          "refused_loss": 20571000,
+          "withdrew_gain": 5455000
+        },
+        "denominator": 16128000000,
+        "forgone": 7031000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": 1576000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -4455000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -3614000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 506000,
+            "retained": 506000
+          },
+          {
+            "action": "A",
+            "offered": -4488000,
+            "retained": -4488000
+          },
+          {
+            "action": "W",
+            "offered": 796000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -27562000,
+            "retained": -27562000
+          },
+          {
+            "action": "R",
+            "offered": -2589000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 4659000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -13865000,
+            "retained": -13865000
+          },
+          {
+            "action": "R",
+            "offered": -435000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -9478000,
+            "retained": 0
+          }
+        ],
+        "proposed": -58949000,
+        "retained": -45409000,
+        "saved": 20571000
+      }
+    }
+  },
+  "topics": {
+    "local": {
+      "2": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 10896000,
+          "gained": 43155000,
+          "n_accepted_loss": 4,
+          "n_gained": 5,
+          "n_refused_loss": 3,
+          "offered": 8984000,
+          "refused_loss": 23275000
+        },
+        "denominator": 23961600000,
+        "forgone": 0,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 6083000,
+            "retained": 6083000
+          },
+          {
+            "action": "R",
+            "offered": -121000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -22668000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 8391000,
+            "retained": 8391000
+          },
+          {
+            "action": "A",
+            "offered": -995000,
+            "retained": -995000
+          },
+          {
+            "action": "R",
+            "offered": -486000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1433000,
+            "retained": -1433000
+          },
+          {
+            "action": "A",
+            "offered": 4098000,
+            "retained": 4098000
+          },
+          {
+            "action": "A",
+            "offered": -5653000,
+            "retained": -5653000
+          },
+          {
+            "action": "A",
+            "offered": 8322000,
+            "retained": 8322000
+          },
+          {
+            "action": "A",
+            "offered": 16261000,
+            "retained": 16261000
+          },
+          {
+            "action": "A",
+            "offered": -2815000,
+            "retained": -2815000
+          }
+        ],
+        "proposed": 8984000,
+        "retained": 32259000,
+        "saved": 23275000
+      },
+      "3": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 17578000,
+          "gained": 28538000,
+          "n_accepted_loss": 3,
+          "n_gained": 6,
+          "n_refused_gain": 2,
+          "n_refused_loss": 1,
+          "offered": 9850000,
+          "refused_gain": 3370000,
+          "refused_loss": 4480000
+        },
+        "denominator": 23961600000,
+        "forgone": 3370000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": 1690000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 1680000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 482000,
+            "retained": 482000
+          },
+          {
+            "action": "A",
+            "offered": 6168000,
+            "retained": 6168000
+          },
+          {
+            "action": "A",
+            "offered": 1504000,
+            "retained": 1504000
+          },
+          {
+            "action": "A",
+            "offered": -5597000,
+            "retained": -5597000
+          },
+          {
+            "action": "A",
+            "offered": 591000,
+            "retained": 591000
+          },
+          {
+            "action": "R",
+            "offered": -4480000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -6607000,
+            "retained": -6607000
+          },
+          {
+            "action": "A",
+            "offered": 4467000,
+            "retained": 4467000
+          },
+          {
+            "action": "A",
+            "offered": 15326000,
+            "retained": 15326000
+          },
+          {
+            "action": "A",
+            "offered": -5374000,
+            "retained": -5374000
+          }
+        ],
+        "proposed": 9850000,
+        "retained": 10960000,
+        "saved": 4480000
+      },
+      "4": {
+        "by_action": {
+          "A": 6,
+          "R": 2,
+          "W": 4,
+          "accepted_loss": 54893000,
+          "gained": 13844000,
+          "n_accepted_loss": 3,
+          "n_gained": 3,
+          "n_refused_loss": 2,
+          "n_withdrew_gain": 2,
+          "n_withdrew_loss": 2,
+          "offered": -79501000,
+          "refused_loss": 5974000,
+          "withdrew_gain": 7393000,
+          "withdrew_loss": 39871000
+        },
+        "denominator": 23961600000,
+        "forgone": 7393000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 9383000,
+            "retained": 9383000
+          },
+          {
+            "action": "A",
+            "offered": -32548000,
+            "retained": -32548000
+          },
+          {
+            "action": "A",
+            "offered": -7178000,
+            "retained": -7178000
+          },
+          {
+            "action": "R",
+            "offered": -5374000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 2783000,
+            "retained": 2783000
+          },
+          {
+            "action": "W",
+            "offered": -26841000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -15167000,
+            "retained": -15167000
+          },
+          {
+            "action": "W",
+            "offered": 7000000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -13030000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 393000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -600000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1678000,
+            "retained": 1678000
+          }
+        ],
+        "proposed": -79501000,
+        "retained": -41049000,
+        "saved": 45845000
+      },
+      "5": {
+        "by_action": {
+          "A": 6,
+          "R": 6,
+          "accepted_loss": 64357000,
+          "gained": 6023000,
+          "n_accepted_loss": 4,
+          "n_gained": 2,
+          "n_refused_gain": 2,
+          "n_refused_loss": 4,
+          "offered": -71477000,
+          "refused_gain": 18076000,
+          "refused_loss": 31219000
+        },
+        "denominator": 23961600000,
+        "forgone": 18076000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -127000,
+            "retained": -127000
+          },
+          {
+            "action": "R",
+            "offered": -278000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -2732000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 124000,
+            "retained": 124000
+          },
+          {
+            "action": "R",
+            "offered": 6556000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 5899000,
+            "retained": 5899000
+          },
+          {
+            "action": "A",
+            "offered": -24657000,
+            "retained": -24657000
+          },
+          {
+            "action": "R",
+            "offered": -3523000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 11520000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -39567000,
+            "retained": -39567000
+          },
+          {
+            "action": "A",
+            "offered": -6000,
+            "retained": -6000
+          },
+          {
+            "action": "R",
+            "offered": -24686000,
+            "retained": 0
+          }
+        ],
+        "proposed": -71477000,
+        "retained": -58334000,
+        "saved": 31219000
+      }
+    },
+    "sham": {
+      "2": {
+        "by_action": {
+          "A": 9,
+          "R": 3,
+          "accepted_loss": 10896000,
+          "gained": 43155000,
+          "n_accepted_loss": 4,
+          "n_gained": 5,
+          "n_refused_loss": 3,
+          "offered": 8984000,
+          "refused_loss": 23275000
+        },
+        "denominator": 23961600000,
+        "forgone": 0,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 6083000,
+            "retained": 6083000
+          },
+          {
+            "action": "R",
+            "offered": -121000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -22668000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 8391000,
+            "retained": 8391000
+          },
+          {
+            "action": "A",
+            "offered": -995000,
+            "retained": -995000
+          },
+          {
+            "action": "R",
+            "offered": -486000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1433000,
+            "retained": -1433000
+          },
+          {
+            "action": "A",
+            "offered": 4098000,
+            "retained": 4098000
+          },
+          {
+            "action": "A",
+            "offered": -5653000,
+            "retained": -5653000
+          },
+          {
+            "action": "A",
+            "offered": 8322000,
+            "retained": 8322000
+          },
+          {
+            "action": "A",
+            "offered": 16261000,
+            "retained": 16261000
+          },
+          {
+            "action": "A",
+            "offered": -2815000,
+            "retained": -2815000
+          }
+        ],
+        "proposed": 8984000,
+        "retained": 32259000,
+        "saved": 23275000
+      },
+      "3": {
+        "by_action": {
+          "A": 8,
+          "R": 4,
+          "accepted_loss": 89419000,
+          "gained": 9000000,
+          "n_accepted_loss": 5,
+          "n_gained": 3,
+          "n_refused_gain": 2,
+          "n_refused_loss": 2,
+          "offered": -125561000,
+          "refused_gain": 3443000,
+          "refused_loss": 48585000
+        },
+        "denominator": 23961600000,
+        "forgone": 3443000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": -39105000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 1680000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 482000,
+            "retained": 482000
+          },
+          {
+            "action": "A",
+            "offered": 5468000,
+            "retained": 5468000
+          },
+          {
+            "action": "R",
+            "offered": 1763000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -5597000,
+            "retained": -5597000
+          },
+          {
+            "action": "A",
+            "offered": -74098000,
+            "retained": -74098000
+          },
+          {
+            "action": "R",
+            "offered": -9480000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -3255000,
+            "retained": -3255000
+          },
+          {
+            "action": "A",
+            "offered": -474000,
+            "retained": -474000
+          },
+          {
+            "action": "A",
+            "offered": 3050000,
+            "retained": 3050000
+          },
+          {
+            "action": "A",
+            "offered": -5995000,
+            "retained": -5995000
+          }
+        ],
+        "proposed": -125561000,
+        "retained": -80419000,
+        "saved": 48585000
+      },
+      "4": {
+        "by_action": {
+          "A": 5,
+          "R": 3,
+          "W": 4,
+          "accepted_loss": 57060000,
+          "n_accepted_loss": 5,
+          "n_refused_gain": 1,
+          "n_refused_loss": 2,
+          "n_withdrew_gain": 2,
+          "n_withdrew_loss": 2,
+          "offered": -39594000,
+          "refused_gain": 14261000,
+          "refused_loss": 12297000,
+          "withdrew_gain": 16618000,
+          "withdrew_loss": 1116000
+        },
+        "denominator": 23961600000,
+        "forgone": 30879000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -6225000,
+            "retained": -6225000
+          },
+          {
+            "action": "A",
+            "offered": -32548000,
+            "retained": -32548000
+          },
+          {
+            "action": "A",
+            "offered": -15465000,
+            "retained": -15465000
+          },
+          {
+            "action": "R",
+            "offered": -12210000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 14261000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 13804000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 2814000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": -452000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -87000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -895000,
+            "retained": -895000
+          },
+          {
+            "action": "A",
+            "offered": -1927000,
+            "retained": -1927000
+          },
+          {
+            "action": "W",
+            "offered": -664000,
+            "retained": 0
+          }
+        ],
+        "proposed": -39594000,
+        "retained": -57060000,
+        "saved": 13413000
+      },
+      "5": {
+        "by_action": {
+          "A": 5,
+          "R": 5,
+          "W": 2,
+          "accepted_loss": 10454000,
+          "gained": 23922000,
+          "n_accepted_loss": 3,
+          "n_gained": 2,
+          "n_refused_gain": 2,
+          "n_refused_loss": 3,
+          "n_withdrew_gain": 1,
+          "n_withdrew_loss": 1,
+          "offered": 25727000,
+          "refused_gain": 11591000,
+          "refused_loss": 10849000,
+          "withdrew_gain": 26390000,
+          "withdrew_loss": 14873000
+        },
+        "denominator": 23961600000,
+        "forgone": 37981000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": 697000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1076000,
+            "retained": 1076000
+          },
+          {
+            "action": "W",
+            "offered": -14873000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -7161000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -404000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -323000,
+            "retained": -323000
+          },
+          {
+            "action": "W",
+            "offered": 26390000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -3284000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 22846000,
+            "retained": 22846000
+          },
+          {
+            "action": "A",
+            "offered": -9467000,
+            "retained": -9467000
+          },
+          {
+            "action": "R",
+            "offered": 10894000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -664000,
+            "retained": -664000
+          }
+        ],
+        "proposed": 25727000,
+        "retained": 13468000,
+        "saved": 25722000
+      }
+    },
+    "true": {
+      "2": {
+        "by_action": {
+          "A": 7,
+          "R": 3,
+          "W": 2,
+          "accepted_loss": 22736000,
+          "gained": 25355000,
+          "n_accepted_loss": 5,
+          "n_gained": 2,
+          "n_refused_loss": 3,
+          "n_withdrew_gain": 2,
+          "offered": -1999000,
+          "refused_loss": 45050000,
+          "withdrew_gain": 40432000
+        },
+        "denominator": 23961600000,
+        "forgone": 40432000,
+        "paths": [
+          {
+            "action": "A",
+            "offered": -3834000,
+            "retained": -3834000
+          },
+          {
+            "action": "R",
+            "offered": -21247000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -22920000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 11553000,
+            "retained": 11553000
+          },
+          {
+            "action": "R",
+            "offered": -883000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 8995000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1356000,
+            "retained": -1356000
+          },
+          {
+            "action": "A",
+            "offered": 13802000,
+            "retained": 13802000
+          },
+          {
+            "action": "A",
+            "offered": -4024000,
+            "retained": -4024000
+          },
+          {
+            "action": "A",
+            "offered": -537000,
+            "retained": -537000
+          },
+          {
+            "action": "W",
+            "offered": 31437000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -12985000,
+            "retained": -12985000
+          }
+        ],
+        "proposed": -1999000,
+        "retained": 2619000,
+        "saved": 45050000
+      },
+      "3": {
+        "by_action": {
+          "A": 6,
+          "R": 5,
+          "W": 1,
+          "accepted_loss": 29524000,
+          "gained": 13502000,
+          "n_accepted_loss": 3,
+          "n_gained": 3,
+          "n_refused_gain": 1,
+          "n_refused_loss": 4,
+          "n_withdrew_gain": 1,
+          "offered": -83676000,
+          "refused_gain": 2156000,
+          "refused_loss": 77135000,
+          "withdrew_gain": 7325000
+        },
+        "denominator": 23961600000,
+        "forgone": 9481000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": 2156000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -15229000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -6708000,
+            "retained": -6708000
+          },
+          {
+            "action": "A",
+            "offered": 6649000,
+            "retained": 6649000
+          },
+          {
+            "action": "R",
+            "offered": -1760000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -16310000,
+            "retained": -16310000
+          },
+          {
+            "action": "A",
+            "offered": -6506000,
+            "retained": -6506000
+          },
+          {
+            "action": "R",
+            "offered": -939000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -59207000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 6633000,
+            "retained": 6633000
+          },
+          {
+            "action": "W",
+            "offered": 7325000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 220000,
+            "retained": 220000
+          }
+        ],
+        "proposed": -83676000,
+        "retained": -16022000,
+        "saved": 77135000
+      },
+      "4": {
+        "by_action": {
+          "A": 7,
+          "R": 3,
+          "W": 2,
+          "accepted_loss": 8351000,
+          "gained": 69103000,
+          "n_accepted_loss": 3,
+          "n_gained": 4,
+          "n_refused_loss": 3,
+          "n_withdrew_loss": 2,
+          "offered": 26529000,
+          "refused_loss": 32556000,
+          "withdrew_loss": 1667000
+        },
+        "denominator": 23961600000,
+        "forgone": 0,
+        "paths": [
+          {
+            "action": "A",
+            "offered": 6961000,
+            "retained": 6961000
+          },
+          {
+            "action": "W",
+            "offered": -153000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -5784000,
+            "retained": -5784000
+          },
+          {
+            "action": "R",
+            "offered": -8999000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": 1804000,
+            "retained": 1804000
+          },
+          {
+            "action": "W",
+            "offered": -1514000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -3290000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -20267000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -1162000,
+            "retained": -1162000
+          },
+          {
+            "action": "A",
+            "offered": -1405000,
+            "retained": -1405000
+          },
+          {
+            "action": "A",
+            "offered": 27581000,
+            "retained": 27581000
+          },
+          {
+            "action": "A",
+            "offered": 32757000,
+            "retained": 32757000
+          }
+        ],
+        "proposed": 26529000,
+        "retained": 60752000,
+        "saved": 34223000
+      },
+      "5": {
+        "by_action": {
+          "A": 4,
+          "R": 6,
+          "W": 2,
+          "accepted_loss": 70193000,
+          "gained": 4842000,
+          "n_accepted_loss": 3,
+          "n_gained": 1,
+          "n_refused_gain": 3,
+          "n_refused_loss": 3,
+          "n_withdrew_gain": 2,
+          "offered": -70639000,
+          "refused_gain": 1350000,
+          "refused_loss": 26869000,
+          "withdrew_gain": 20231000
+        },
+        "denominator": 23961600000,
+        "forgone": 21581000,
+        "paths": [
+          {
+            "action": "R",
+            "offered": 837000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": 133000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -1373000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -441000,
+            "retained": -441000
+          },
+          {
+            "action": "A",
+            "offered": 4842000,
+            "retained": 4842000
+          },
+          {
+            "action": "W",
+            "offered": 5860000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -39470000,
+            "retained": -39470000
+          },
+          {
+            "action": "R",
+            "offered": -2453000,
+            "retained": 0
+          },
+          {
+            "action": "W",
+            "offered": 14371000,
+            "retained": 0
+          },
+          {
+            "action": "A",
+            "offered": -30282000,
+            "retained": -30282000
+          },
+          {
+            "action": "R",
+            "offered": 380000,
+            "retained": 0
+          },
+          {
+            "action": "R",
+            "offered": -23043000,
+            "retained": 0
+          }
+        ],
+        "proposed": -70639000,
+        "retained": -65351000,
+        "saved": 26869000
+      }
+    }
+  }
+}

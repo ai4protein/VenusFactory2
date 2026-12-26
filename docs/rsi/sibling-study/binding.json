@@ -1,0 +1,436 @@
+{
+  "bindings_verified": true,
+  "exposed_paths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "exposure_checks": {
+    "descendants": true,
+    "final_prompts": true,
+    "valid": true
+  },
+  "finishes_before_locks": [
+    0,
+    12,
+    24
+  ],
+  "generations": [
+    {
+      "distinct_descendants": [],
+      "generation": 1,
+      "moves": {
+        "local": {
+          "changed": 0,
+          "cross_bin": 0,
+          "error_changed": 0,
+          "moved": 0,
+          "sign_changed": 0,
+          "sum_changed": 0,
+          "visible_cells": 0
+        },
+        "sham": {
+          "changed": 0,
+          "cross_bin": 0,
+          "error_changed": 0,
+          "moved": 0,
+          "sign_changed": 0,
+          "sum_changed": 0,
+          "visible_cells": 0
+        },
+        "true": {
+          "changed": 0,
+          "cross_bin": 0,
+          "error_changed": 0,
+          "moved": 0,
+          "sign_changed": 0,
+          "sum_changed": 0,
+          "visible_cells": 0
+        }
+      },
+      "physical": {
+        "failed": 0,
+        "known": {
+          "cached_input_tokens": 52224,
+          "input_tokens": 175716,
+          "output_tokens": 8131,
+          "reasoning_output_tokens": 6713,
+          "total_tokens": 183847
+        },
+        "missing": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        },
+        "seconds": 1334.481,
+        "slots": 12
+      },
+      "prompts_changed_by_shuffle": {
+        "local": 0,
+        "sham": 0,
+        "true": 0
+      },
+      "true_local_different": 0,
+      "valid": {
+        "local": 12,
+        "sham": 12,
+        "true": 12
+      }
+    },
+    {
+      "distinct_descendants": [],
+      "generation": 2,
+      "moves": {
+        "local": {
+          "changed": 4272,
+          "cross_bin": 2773,
+          "error_changed": 1724,
+          "moved": 4399,
+          "sign_changed": 1795,
+          "sum_changed": 4253,
+          "visible_cells": 187
+        },
+        "sham": {
+          "changed": 4272,
+          "cross_bin": 2773,
+          "error_changed": 1724,
+          "moved": 4399,
+          "sign_changed": 1795,
+          "sum_changed": 4253,
+          "visible_cells": 187
+        },
+        "true": {
+          "changed": 0,
+          "cross_bin": 0,
+          "error_changed": 0,
+          "moved": 0,
+          "sign_changed": 0,
+          "sum_changed": 0,
+          "visible_cells": 0
+        }
+      },
+      "physical": {
+        "failed": 0,
+        "known": {
+          "cached_input_tokens": 117504,
+          "input_tokens": 360604,
+          "output_tokens": 25015,
+          "reasoning_output_tokens": 21886,
+          "total_tokens": 385619
+        },
+        "missing": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        },
+        "seconds": 2916.121,
+        "slots": 24
+      },
+      "prompts_changed_by_shuffle": {
+        "local": 12,
+        "sham": 12,
+        "true": 0
+      },
+      "true_local_different": 12,
+      "valid": {
+        "local": 12,
+        "sham": 12,
+        "true": 12
+      }
+    },
+    {
+      "distinct_descendants": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "generation": 3,
+      "moves": {
+        "local": {
+          "changed": 4042,
+          "cross_bin": 3000,
+          "error_changed": 1796,
+          "moved": 4315,
+          "sign_changed": 2282,
+          "sum_changed": 3895,
+          "visible_cells": 198
+        },
+        "sham": {
+          "changed": 4063,
+          "cross_bin": 2994,
+          "error_changed": 1816,
+          "moved": 4316,
+          "sign_changed": 2322,
+          "sum_changed": 3924,
+          "visible_cells": 197
+        },
+        "true": {
+          "changed": 0,
+          "cross_bin": 0,
+          "error_changed": 0,
+          "moved": 0,
+          "sign_changed": 0,
+          "sum_changed": 0,
+          "visible_cells": 0
+        }
+      },
+      "physical": {
+        "failed": 0,
+        "known": {
+          "cached_input_tokens": 195840,
+          "input_tokens": 495833,
+          "output_tokens": 39199,
+          "reasoning_output_tokens": 34822,
+          "total_tokens": 535032
+        },
+        "missing": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        },
+        "seconds": 4173.812,
+        "slots": 33
+      },
+      "prompts_changed_by_shuffle": {
+        "local": 12,
+        "sham": 12,
+        "true": 0
+      },
+      "true_local_different": 12,
+      "valid": {
+        "local": 12,
+        "sham": 12,
+        "true": 12
+      }
+    },
+    {
+      "distinct_descendants": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "generation": 4,
+      "moves": {
+        "local": {
+          "changed": 4151,
+          "cross_bin": 3065,
+          "error_changed": 1906,
+          "moved": 4505,
+          "sign_changed": 2561,
+          "sum_changed": 3933,
+          "visible_cells": 189
+        },
+        "sham": {
+          "changed": 4140,
+          "cross_bin": 3013,
+          "error_changed": 1882,
+          "moved": 4505,
+          "sign_changed": 2495,
+          "sum_changed": 3907,
+          "visible_cells": 188
+        },
+        "true": {
+          "changed": 0,
+          "cross_bin": 0,
+          "error_changed": 0,
+          "moved": 0,
+          "sign_changed": 0,
+          "sum_changed": 0,
+          "visible_cells": 0
+        }
+      },
+      "physical": {
+        "failed": 0,
+        "known": {
+          "cached_input_tokens": 248064,
+          "input_tokens": 525889,
+          "output_tokens": 40511,
+          "reasoning_output_tokens": 35907,
+          "total_tokens": 566400
+        },
+        "missing": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        },
+        "seconds": 4395.831,
+        "slots": 35
+      },
+      "prompts_changed_by_shuffle": {
+        "local": 12,
+        "sham": 12,
+        "true": 0
+      },
+      "true_local_different": 12,
+      "valid": {
+        "local": 12,
+        "sham": 12,
+        "true": 12
+      }
+    },
+    {
+      "distinct_descendants": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "generation": 5,
+      "moves": {
+        "local": {
+          "changed": 4281,
+          "cross_bin": 2802,
+          "error_changed": 1786,
+          "moved": 4400,
+          "sign_changed": 1880,
+          "sum_changed": 4259,
+          "visible_cells": 180
+        },
+        "sham": {
+          "changed": 4284,
+          "cross_bin": 2823,
+          "error_changed": 1786,
+          "moved": 4401,
+          "sign_changed": 1871,
+          "sum_changed": 4264,
+          "visible_cells": 188
+        },
+        "true": {
+          "changed": 0,
+          "cross_bin": 0,
+          "error_changed": 0,
+          "moved": 0,
+          "sign_changed": 0,
+          "sum_changed": 0,
+          "visible_cells": 0
+        }
+      },
+      "physical": {
+        "failed": 0,
+        "known": {
+          "cached_input_tokens": 221952,
+          "input_tokens": 540932,
+          "output_tokens": 37258,
+          "reasoning_output_tokens": 32564,
+          "total_tokens": 578190
+        },
+        "missing": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 0
+        },
+        "seconds": 4355.735,
+        "slots": 36
+      },
+      "prompts_changed_by_shuffle": {
+        "local": 12,
+        "sham": 12,
+        "true": 0
+      },
+      "true_local_different": 12,
+      "valid": {
+        "local": 12,
+        "sham": 12,
+        "true": 12
+      }
+    }
+  ],
+  "logical": {
+    "failed": 0,
+    "known": {
+      "cached_input_tokens": 1018368,
+      "input_tokens": 2690810,
+      "output_tokens": 182367,
+      "reasoning_output_tokens": 159220,
+      "total_tokens": 2873177
+    },
+    "missing": {
+      "cached_input_tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 0
+    },
+    "seconds": 21775.125,
+    "slots": 180
+  },
+  "physical": {
+    "failed": 0,
+    "known": {
+      "cached_input_tokens": 835584,
+      "input_tokens": 2098974,
+      "output_tokens": 150114,
+      "reasoning_output_tokens": 131892,
+      "total_tokens": 2249088
+    },
+    "missing": {
+      "cached_input_tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 0
+    },
+    "seconds": 17175.98,
+    "slots": 140
+  },
+  "reused": 40,
+  "starts_before_locks": [
+    0,
+    18,
+    30
+  ],
+  "timing": {
+    "consistent": true,
+    "generation_barriers": 4,
+    "uncertain": [],
+    "wave_barriers": 19,
+    "waves": [
+      2,
+      4,
+      6,
+      6,
+      6
+    ]
+  }
+}

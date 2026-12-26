@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-26T20:10:32.541913+00:00",
+  "inputs": {
+    "docs/rsi/feedback-operator/panel.json": "ecad7acc386f9bb9b1b17095658dd7be8dde8f36a8634af791b54b6d1d8c9d7b",
+    "docs/rsi/feedback-operator/replication/panel.json": "dc14afd2c546be6fcce9b343956ed7a5dca0117ca375e7519727494b5bd2b11c",
+    "docs/rsi/lineage-study/2020_rank.json": "fafcbc06529ea0929ea9938e054c65cfd40162e84c0c834bfedf91a9d56ee931",
+    "docs/rsi/lineage-study/2021_rank.json": "1e9177f5ebfadf585cda82c3edef9edf0d47d5796e51ca1800ca2a1e59fe2485",
+    "docs/rsi/lineage-study/panel.json": "756a8af94a36eb4e67167670465b04ee5332b26f24a0bd4fdfec44c560165a72",
+    "docs/rsi/sibling-study/ASSESSMENT.md": "875d2efdec9636f1dfdf41e7200c64008969996e3e80139cd0f791b4da128ab7",
+    "docs/rsi/sibling-study/plan.json": "64de9a3efa52e27f6cd2064c41b0dc43a3aac603ed23455e17603aba1f76282c",
+    "scripts/evidence_lab/check_sibling.py": "d1d502fd3272467eac5647aecf193ff65e3ce5dba287971b705efd67383fc0d6",
+    "scripts/evidence_lab/check_sibling_transfer.py": "8696983f0cefca366f2c2260fada418f94ecc8e0826c3d8f7a76f7e050b99228",
+    "scripts/evidence_lab/evaluate_sibling.py": "a09d3274e44fcfdd15982251cac6516f41b56e2afb3159c2680fa0ec7ebf228d",
+    "scripts/evidence_lab/sibling_bootstrap.py": "ae03343674511f9c84e0455f029e314565056e9e36d341fc646fa48ce276331e",
+    "scripts/evidence_lab/sibling_scores.py": "9ba319dc447199e68c45335e1c7439a590f63120f0b037361a4537df1487e927"
+  }
+}

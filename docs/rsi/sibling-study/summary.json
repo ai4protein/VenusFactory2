@@ -1,0 +1,1338 @@
+{
+  "conclusions": {
+    "checks": {
+      "adjusted": false,
+      "delivered": true,
+      "descendant_exposure": true,
+      "growth": false,
+      "matched": true,
+      "refusal": false,
+      "separate_feedback": true
+    },
+    "joint": false,
+    "passing": {
+      "2020": [],
+      "2021": [],
+      "codes": [],
+      "topics": [
+        "fixed",
+        "retain_all"
+      ]
+    }
+  },
+  "coverage": {
+    "by_path": {
+      "1": {
+        "children": [
+          3,
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "10": {
+        "children": [
+          3,
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "11": {
+        "children": [
+          3,
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "12": {
+        "children": [
+          3,
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "2": {
+        "children": [
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "3": {
+        "children": [
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "4": {
+        "children": [
+          3,
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "5": {
+        "children": [
+          3,
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "6": {
+        "children": [
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "7": {
+        "children": [
+          3,
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "8": {
+        "children": [
+          3,
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      },
+      "9": {
+        "children": [
+          3,
+          4,
+          5
+        ],
+        "distinct_feedback": true
+      }
+    },
+    "distinct": 12,
+    "exposure": 12,
+    "submitted": {
+      "local": [
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "sham": [
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "true": [
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    }
+  },
+  "intervals": {
+    "2020": {
+      "balanced": {
+        "active_paths": 12,
+        "hi": 0.010063777970679012,
+        "leave_one_packet": [
+          -0.002921850887345679,
+          0.0006976092303240741
+        ],
+        "leave_one_path": [
+          -0.0018166035353535353,
+          -0.00013020833333333333
+        ],
+        "lo": -0.010860863052179783,
+        "mean": -0.0009699315200617284,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.003073052472499516,
+        "sha256": "49065d7b1f6d44d9b01bd0ac9aa98809722b44b5b79d202563440aefd6dc20cf"
+      },
+      "fixed": {
+        "active_paths": 12,
+        "hi": 0.020925594527633103,
+        "leave_one_packet": [
+          -0.0007794415509259259,
+          0.008901186342592593
+        ],
+        "leave_one_path": [
+          0.002250368265993266,
+          0.0053109217171717175
+        ],
+        "lo": -0.021017088035300925,
+        "mean": 0.003322241512345679,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.006714203631860874,
+        "sha256": "d769443aa3b21ecf176ce49ab44e090edede03707ccc47ffcbad85dfe4eb2b5b"
+      },
+      "growth": {
+        "active_paths": 12,
+        "hi": 0.008996937692901235,
+        "leave_one_packet": [
+          -0.0006920331790123456,
+          0.0008897569444444444
+        ],
+        "leave_one_path": [
+          -0.0010285143097643098,
+          0.0004348169191919192
+        ],
+        "lo": -0.0071612322771990745,
+        "mean": -5.015432098765432e-05,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0020932513720845207,
+        "sha256": "834ebd25ba53b2c3549b7937d6d16e44b81b06d0b50713b7e023cf5de6aa31a0"
+      },
+      "pooled": {
+        "active_paths": 12,
+        "hi": 0.014756965543016975,
+        "leave_one_packet": [
+          -0.0078001422646604935,
+          -0.0011332947530864198
+        ],
+        "leave_one_path": [
+          -0.004760627104377104,
+          -0.0017000736531986532
+        ],
+        "lo": -0.0196027099609375,
+        "mean": -0.0036887538580246916,
+        "nonzero_paths": 11,
+        "passed": false,
+        "se": 0.0051378061924625944,
+        "sha256": "c618ae1511e3a39979e53e66fd0531594489f249149bd067095deba099aa7597"
+      },
+      "retain_all": {
+        "active_paths": 12,
+        "hi": 0.0036101588119695216,
+        "leave_one_packet": [
+          -0.03113184799382716,
+          -0.018865740740740742
+        ],
+        "leave_one_path": [
+          -0.025287247474747476,
+          -0.022226694023569023
+        ],
+        "lo": -0.04836012219087577,
+        "mean": -0.02421537422839506,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.008496267065373484,
+        "sha256": "a4314ec58cde0a4a29d979e25dafa25d0e532cbc5b7c6796043e6a435f380d20"
+      },
+      "sham": {
+        "active_paths": 12,
+        "hi": 0.013527255889515817,
+        "leave_one_packet": [
+          -0.0005060643325617283,
+          0.0008550950038580247
+        ],
+        "leave_one_path": [
+          -0.0020486111111111113,
+          0.0020930660774410776
+        ],
+        "lo": -0.012221308352623457,
+        "mean": 0.00029586226851851854,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0035616089113550326,
+        "sha256": "5536a94b3cdd276e15ee3f77daa3a6a822c1eeee0baf50275ddc088129466465"
+      },
+      "sibling": {
+        "active_paths": 12,
+        "hi": 0.006880793065200617,
+        "leave_one_packet": [
+          -0.0010965229552469136,
+          0.0007083092206790123
+        ],
+        "leave_one_path": [
+          -0.0008675294612794613,
+          0.00019412878787878788
+        ],
+        "lo": -0.006064829885223766,
+        "mean": -0.0002290702160493827,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0017244030921335436,
+        "sha256": "e26ae4617b7c827062904ed39b57f7b2fe1a8abf3ee78dfda51aae9c2e2d468f"
+      },
+      "since1": {
+        "active_paths": 11,
+        "hi": 0.015419335183979553,
+        "leave_one_packet": [
+          0.0008930724344135803,
+          0.006158070505401235
+        ],
+        "leave_one_path": [
+          0.0020270412457912457,
+          0.0046667192760942765
+        ],
+        "lo": -0.014000122221016589,
+        "mean": 0.0027471547067901233,
+        "nonzero_paths": 11,
+        "passed": false,
+        "se": 0.004167506393256065,
+        "sha256": "cb00047f681eb27a09d5b444c50564049bcc3686f0b733ae15a27166e837ef25"
+      },
+      "since3": {
+        "active_paths": 9,
+        "hi": 0.008190394573447146,
+        "leave_one_packet": [
+          -0.0031699098186728394,
+          7.022810570987654e-05
+        ],
+        "leave_one_path": [
+          -0.0021698758417508417,
+          0.0007181186868686868
+        ],
+        "lo": -0.016414984658323688,
+        "mean": -0.0015685281635802468,
+        "nonzero_paths": 9,
+        "passed": false,
+        "se": 0.003353304768819803,
+        "sha256": "11b3618581638c2b1fb207c78dd1a8fa0bcba4ac4b27a45600d36a75378203ac"
+      },
+      "withdraw": {
+        "active_paths": 11,
+        "hi": -0.003638104021990741,
+        "leave_one_packet": [
+          -0.014212601273148148,
+          -0.01132028838734568
+        ],
+        "leave_one_path": [
+          -0.014176136363636363,
+          -0.011326020622895623
+        ],
+        "lo": -0.024693427493248456,
+        "mean": -0.012994791666666667,
+        "nonzero_paths": 11,
+        "passed": false,
+        "se": 0.0030825147027491564,
+        "sha256": "8f0b17bb2642183b7fd60919b02281d1ff272c0cfd8b548310d5609db9773da7"
+      }
+    },
+    "2021": {
+      "balanced": {
+        "active_paths": 12,
+        "hi": 0.015752798790233686,
+        "leave_one_packet": [
+          0.002066755883487654,
+          0.005185426311728395
+        ],
+        "leave_one_path": [
+          0.0023720275673400674,
+          0.0042584513287638286
+        ],
+        "lo": -0.00824833030633405,
+        "mean": 0.00334967826829806,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0032851247481593348,
+        "sha256": "c07a9c9d1fa7f1e1b7ee544a1f54dfd6fbc4b0a4f322e9f23d202707968c4cc1"
+      },
+      "fixed": {
+        "active_paths": 12,
+        "hi": 0.006507277608128031,
+        "leave_one_packet": [
+          -0.020211628729423867,
+          -0.01041184413580247
+        ],
+        "leave_one_path": [
+          -0.016286751443001443,
+          -0.014170349326599326
+        ],
+        "lo": -0.04115291728670635,
+        "mean": -0.015413842041446208,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.007395130243013028,
+        "sha256": "79715f95e71c5b3a4656458ecf75f62a352f6725e2f9e9eca429dc3da5ef9f2d"
+      },
+      "growth": {
+        "active_paths": 12,
+        "hi": 0.019319230659928903,
+        "leave_one_packet": [
+          0.0005720727237654321,
+          0.0030898357124485598
+        ],
+        "leave_one_path": [
+          -4.1148088023088025e-05,
+          0.002987463924963925
+        ],
+        "lo": -0.006483915998401675,
+        "mean": 0.00226572833994709,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0035912082217638788,
+        "sha256": "e798c4295f8453c7a28ee901af45ba96fff4435b50ca125e59939406dcaee88c"
+      },
+      "pooled": {
+        "active_paths": 12,
+        "hi": 0.030902565285011573,
+        "leave_one_packet": [
+          0.0004947112911522633,
+          0.009124228395061728
+        ],
+        "leave_one_path": [
+          0.005162487974987975,
+          0.007278890091390091
+        ],
+        "lo": -0.01428790046382413,
+        "mean": 0.0060353973765432094,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.006940258938701547,
+        "sha256": "a49ca7c046cd6658d0d55018f28ee0019a25288826347fa623ef1c8e8f4e7c3a"
+      },
+      "retain_all": {
+        "active_paths": 12,
+        "hi": 0.031897446082382604,
+        "leave_one_packet": [
+          -0.016346169302983538,
+          0.00049169720936214
+        ],
+        "leave_one_path": [
+          -0.009540719696969697,
+          -0.007424317580567581
+        ],
+        "lo": -0.05121819261016038,
+        "mean": -0.008667810295414462,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.013107735044857958,
+        "sha256": "d28bceda046b0a57382fa0d2ec6455995d100b69bc20d752eb56b3e59e968590"
+      },
+      "sham": {
+        "active_paths": 12,
+        "hi": 0.009908678919339726,
+        "leave_one_packet": [
+          -0.001758817193930041,
+          -0.00011373135288065844
+        ],
+        "leave_one_path": [
+          -0.001835693241943242,
+          -0.00032148118085618087
+        ],
+        "lo": -0.0128553358074639,
+        "mean": -0.0009322985559964726,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.002721884378684447,
+        "sha256": "1056d17f486a55a91bf01458a58a7031286f114bd4ac9dfa10dd26c238a85689"
+      },
+      "sibling": {
+        "active_paths": 12,
+        "hi": 0.016982742336481758,
+        "leave_one_packet": [
+          0.0004308127572016461,
+          0.002189629951131687
+        ],
+        "leave_one_path": [
+          -0.000947909151034151,
+          0.002015316859066859
+        ],
+        "lo": -0.006608450968639771,
+        "mean": 0.0014968791335978836,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0030691917006151178,
+        "sha256": "3ca5b9ec4ba1e38df2a5a32a82aab700315c155dd1105409f3c23d2cb9eff6e5"
+      },
+      "since1": {
+        "active_paths": 11,
+        "hi": 0.006142903968770668,
+        "leave_one_packet": [
+          -0.013074684927983539,
+          -0.006302846900720164
+        ],
+        "leave_one_path": [
+          -0.011039900493025494,
+          -0.008645607864357864
+        ],
+        "lo": -0.03349355406315448,
+        "mean": -0.01011990878527337,
+        "nonzero_paths": 11,
+        "passed": false,
+        "se": 0.0060624671244843276,
+        "sha256": "eef2e80c735048212c992dc36fa2a3a8f8e609a15b8aa79f02678aa8128ba275"
+      },
+      "since3": {
+        "active_paths": 9,
+        "hi": 0.006647345433579971,
+        "leave_one_packet": [
+          -0.007842038001543209,
+          -0.0035996174125514403
+        ],
+        "leave_one_path": [
+          -0.006463443963443964,
+          -0.004355121151996152
+        ],
+        "lo": -0.023756685125764714,
+        "mean": -0.005751212522045856,
+        "nonzero_paths": 9,
+        "passed": false,
+        "se": 0.0044169410861337735,
+        "sha256": "b7470e2bdabe04084c098e1143053a872cea1179278fa64a7c10748924d107ae"
+      },
+      "withdraw": {
+        "active_paths": 11,
+        "hi": 0.0073633658595816795,
+        "leave_one_packet": [
+          -0.006262458204732511,
+          -0.002341137795781893
+        ],
+        "leave_one_path": [
+          -0.004782760642135642,
+          -0.002525628306878307
+        ],
+        "lo": -0.02074193065717317,
+        "mean": -0.004149960041887125,
+        "nonzero_paths": 11,
+        "passed": false,
+        "se": 0.0041239705573546314,
+        "sha256": "9af08010898126ab714083c1d187bb10fd3e234e79e107154f0c0350e5f119a3"
+      }
+    },
+    "codes": {
+      "balanced": {
+        "active_paths": 12,
+        "hi": 0.00034195796906001983,
+        "leave_one_packet": [
+          -0.008626142514297386,
+          -0.006988389756944445
+        ],
+        "leave_one_path": [
+          -0.008703733766233766,
+          -0.006202448593073593
+        ],
+        "lo": -0.02057219964890253,
+        "mean": -0.008059771825396826,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0031670398883626824,
+        "sha256": "2ef73876da923febd0c08a1721db00390b68349850c4aecaa914652d8d59938a"
+      },
+      "fixed": {
+        "active_paths": 12,
+        "hi": 0.05570366935608879,
+        "leave_one_packet": [
+          0.017715418198529412,
+          0.024636757046568626
+        ],
+        "leave_one_path": [
+          0.022290516774891776,
+          0.02458989448051948
+        ],
+        "lo": -0.0013737009006076389,
+        "mean": 0.023003038194444443,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.008581506972351756,
+        "sha256": "611203065487fc85b6f6b8e663eeeb1dfb4b6e9e5617ed1f327a0652b09c28f0"
+      },
+      "growth": {
+        "active_paths": 12,
+        "hi": 0.007811074645027282,
+        "leave_one_packet": [
+          0.0002219924428104575,
+          0.0011430249183006537
+        ],
+        "leave_one_path": [
+          -5.120400432900433e-05,
+          0.0014400027056277057
+        ],
+        "lo": -0.00613052490234375,
+        "mean": 0.0005750868055555556,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0019666887245095945,
+        "sha256": "713093a0790992292f3b775ab128c943b5814d69f643451715b7fd39636e6dad"
+      },
+      "pooled": {
+        "active_paths": 12,
+        "hi": 0.002366483173673115,
+        "leave_one_packet": [
+          -0.010628829656862746,
+          -0.007841222426470588
+        ],
+        "leave_one_path": [
+          -0.009999661796536797,
+          -0.007700284090909091
+        ],
+        "lo": -0.024756929408482144,
+        "mean": -0.009287140376984127,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.004037147644814971,
+        "sha256": "f0b2b57684f5cd17c2202f2ccbb11a8e191c2bd337ed443adbfcf64da6142911"
+      },
+      "retain_all": {
+        "active_paths": 12,
+        "hi": 0.06028542526971726,
+        "leave_one_packet": [
+          0.02391939848856209,
+          0.03142858966503268
+        ],
+        "leave_one_path": [
+          0.0265643262987013,
+          0.028863704004329003
+        ],
+        "lo": -0.004681711232018849,
+        "mean": 0.027276847718253967,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.01021710507071521,
+        "sha256": "9666b5e55b6b6c809edfb760d1a430c0870b53db1df82ce3ddcb1c635e323192"
+      },
+      "sham": {
+        "active_paths": 12,
+        "hi": 0.011946170479910714,
+        "leave_one_packet": [
+          0.001425908905228758,
+          0.0024017693014705883
+        ],
+        "leave_one_path": [
+          0.0011741071428571428,
+          0.002834550865800866
+        ],
+        "lo": -0.005794863746279762,
+        "mean": 0.0021488095238095238,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0024216429841617654,
+        "sha256": "f2a53881b552306b1419dda788b2634a1ea4f8ee4c8a5d9fe8c765cbcdfda1f8"
+      },
+      "sibling": {
+        "active_paths": 12,
+        "hi": 0.006048465363033234,
+        "leave_one_packet": [
+          -0.00013965482026143792,
+          0.0004153262867647059
+        ],
+        "leave_one_path": [
+          -0.0002443181818181818,
+          0.0011028138528138528
+        ],
+        "lo": -0.006133407001798115,
+        "mean": 0.00021726190476190475,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0015305757323718636,
+        "sha256": "d40a754de1fe3fd68e69e0fb184ceed1e8d2b6aa5d50858fc11f0ba7b17267c4"
+      },
+      "since1": {
+        "active_paths": 11,
+        "hi": 0.006910253247457837,
+        "leave_one_packet": [
+          -0.005878076491013072,
+          -0.0036355570874183007
+        ],
+        "leave_one_path": [
+          -0.0056488771645021646,
+          -0.0025535037878787878
+        ],
+        "lo": -0.02116002933562748,
+        "mean": -0.004562934027777778,
+        "nonzero_paths": 11,
+        "passed": false,
+        "se": 0.004113637914716821,
+        "sha256": "84fe9e79d68e902b8e910bce3ba04b89b8652e9d1df62a974b7195e0577adb08"
+      },
+      "since3": {
+        "active_paths": 9,
+        "hi": 0.008757663884238591,
+        "leave_one_packet": [
+          -0.0023414522058823528,
+          -0.0012711907679738561
+        ],
+        "leave_one_path": [
+          -0.0032090097402597403,
+          0.0001241883116883117
+        ],
+        "lo": -0.015369615071614584,
+        "mean": -0.0015951140873015873,
+        "nonzero_paths": 9,
+        "passed": false,
+        "se": 0.0031489771910608666,
+        "sha256": "a61ab561a9837975444ae3613d92da9a6ce214743887a02a9e8f9d5f61638570"
+      },
+      "withdraw": {
+        "active_paths": 11,
+        "hi": 0.013496106538318453,
+        "leave_one_packet": [
+          0.0008386310253267974,
+          0.0032449320874183007
+        ],
+        "leave_one_path": [
+          0.001429383116883117,
+          0.003112215909090909
+        ],
+        "lo": -0.007294892926897322,
+        "mean": 0.002060515873015873,
+        "nonzero_paths": 11,
+        "passed": false,
+        "se": 0.0028931999439295326,
+        "sha256": "419846786bfa5746537819fff38c2f285a5e5b579776772b5906f9e90fc03cec"
+      }
+    },
+    "topics": {
+      "balanced": {
+        "active_paths": 12,
+        "hi": -0.00275119394155649,
+        "leave_one_packet": [
+          -0.01162181712962963,
+          -0.009457592933006536
+        ],
+        "leave_one_path": [
+          -0.012072088068181818,
+          -0.009671019085081585
+        ],
+        "lo": -0.024222511395837507,
+        "mean": -0.011068209134615384,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.003267746114384112,
+        "sha256": "68cde4765f726f4d7746091da09fd1341d3def6056a3c574b7462c10909a5f90"
+      },
+      "fixed": {
+        "active_paths": 12,
+        "hi": 0.05468388233673878,
+        "leave_one_packet": [
+          0.02512965516067538,
+          0.030698699618736384
+        ],
+        "leave_one_path": [
+          0.02746895032051282,
+          0.0299337576486014
+        ],
+        "lo": 0.004352709621853299,
+        "mean": 0.028519464476495726,
+        "nonzero_paths": 12,
+        "passed": true,
+        "se": 0.007645134089799536,
+        "sha256": "5e87133c935253589d0ec2b0c0a4f3e48a92b99a4ac67cb95fec7e28cecdc871"
+      },
+      "growth": {
+        "active_paths": 12,
+        "hi": 0.007352616425864717,
+        "leave_one_packet": [
+          0.00023956631263616558,
+          0.0007602719907407407
+        ],
+        "leave_one_path": [
+          -0.0004423441142191142,
+          0.001216082094988345
+        ],
+        "lo": -0.00646578134390024,
+        "mean": 0.0004933309962606838,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0020594813888615985,
+        "sha256": "f8184d6a4402df116174e72f8964b66f5c404c65e8e5d42ac636a9d7b04a693e"
+      },
+      "pooled": {
+        "active_paths": 12,
+        "hi": -0.0015917639577490651,
+        "leave_one_packet": [
+          -0.012223413671023965,
+          -0.009607375068082789
+        ],
+        "leave_one_path": [
+          -0.012449919871794871,
+          -0.009985112543706294
+        ],
+        "lo": -0.026646647213666868,
+        "mean": -0.011399405715811967,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.00389281604647332,
+        "sha256": "8a1479310c504ffb767f3fc74bb7698bb9f8a6999e8c13de97d3babda341b28c"
+      },
+      "retain_all": {
+        "active_paths": 12,
+        "hi": 0.0678899887476212,
+        "leave_one_packet": [
+          0.03105681508714597,
+          0.03750902096949891
+        ],
+        "leave_one_path": [
+          0.033467047275641024,
+          0.03593185460372961
+        ],
+        "lo": 0.0025781025943593084,
+        "mean": 0.03451756143162393,
+        "nonzero_paths": 12,
+        "passed": true,
+        "se": 0.010267646441495408,
+        "sha256": "277a59de043c7c11d62fc367949a9703e2bb39c5a31d8d31e3b93d1446d731c9"
+      },
+      "sham": {
+        "active_paths": 12,
+        "hi": 0.014893374451205262,
+        "leave_one_packet": [
+          0.0023998757489106753,
+          0.003391927083333333
+        ],
+        "leave_one_path": [
+          0.0019248069638694639,
+          0.004408280521561772
+        ],
+        "lo": -0.005786100234333267,
+        "mean": 0.0030778412126068375,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0028997892683318605,
+        "sha256": "85d583c7eb0c52e31555e3d349fc6ba2b0f7b33c362d9007de22942bf0fcdaa9"
+      },
+      "sibling": {
+        "active_paths": 12,
+        "hi": 0.0037213443593082265,
+        "leave_one_packet": [
+          -8.229507080610022e-05,
+          0.00016807938453159042
+        ],
+        "leave_one_path": [
+          -0.00038456985722610723,
+          0.0007125491695804196
+        ],
+        "lo": -0.004083804216955462,
+        "mean": 3.4972622863247866e-05,
+        "nonzero_paths": 12,
+        "passed": false,
+        "se": 0.0010301602883995428,
+        "sha256": "e7b94a59185640f72d0def63a0ece7597d057db71f640d8919822bed6a1d5e74"
+      },
+      "since1": {
+        "active_paths": 11,
+        "hi": 0.011506424967447916,
+        "leave_one_packet": [
+          -0.0016464545887799565,
+          0.00020829078159041394
+        ],
+        "leave_one_path": [
+          -0.0020752749854312355,
+          0.0013353183275058274
+        ],
+        "lo": -0.0157620357937283,
+        "mean": -0.0007512853899572649,
+        "nonzero_paths": 11,
+        "passed": false,
+        "se": 0.0040425459606882415,
+        "sha256": "11d896478f3c676f608b6832619e678ee0131b7b39d8dd55a8156015e55b94a2"
+      },
+      "since3": {
+        "active_paths": 9,
+        "hi": 0.010917984400040064,
+        "leave_one_packet": [
+          -0.0007052525871459695,
+          0.00028220315904139433
+        ],
+        "leave_one_path": [
+          -0.0017007211538461538,
+          0.0015875855914918415
+        ],
+        "lo": -0.013075926273704594,
+        "mean": -0.00019193209134615386,
+        "nonzero_paths": 9,
+        "passed": false,
+        "se": 0.0033378476645208152,
+        "sha256": "8a3f30c90624803776f0a0108bd423904b8dc03686583a820ee337f48b731b36"
+      },
+      "withdraw": {
+        "active_paths": 11,
+        "hi": 0.01889033492650741,
+        "leave_one_packet": [
+          0.0039032288262527233,
+          0.00558040577342048
+        ],
+        "leave_one_path": [
+          0.003568846518065268,
+          0.006423231716200466
+        ],
+        "lo": -0.005719551881969484,
+        "mean": 0.00483177250267094,
+        "nonzero_paths": 11,
+        "passed": false,
+        "se": 0.0036291963782387852,
+        "sha256": "da68063c259d7fdb38e1fe7130009401c647237a4af344fb87a2efef81ac19a7"
+      }
+    }
+  },
+  "sources": {
+    "2020": {
+      "sha256": "b61cba24ee4480f0eb046a530e97276e8d9f9f2838727422f4e045b863522163",
+      "shape": [
+        5,
+        48,
+        7
+      ]
+    },
+    "2021": {
+      "sha256": "ca0e8b35152581d9e2589fd81b5acfc3d661800b890c394bbe387ac081cab111",
+      "shape": [
+        7,
+        48,
+        7
+      ]
+    },
+    "codes": {
+      "sha256": "bef77cf158bfc599594aef039b28027886fbec3b64bd4015dc206f3a6cf390ef",
+      "shape": [
+        35,
+        48,
+        7
+      ]
+    },
+    "topics": {
+      "sha256": "4327d1f65c8bdb8d94fdd711f53ef292ee29f206594cd962b6dd3a9a02039853",
+      "shape": [
+        52,
+        48,
+        7
+      ]
+    }
+  },
+  "usage": {
+    "by_arm": {
+      "local": {
+        "delivery": {
+          "valid": 60
+        },
+        "fields": {
+          "actual_model": {
+            "known": [],
+            "unknown": 60
+          },
+          "cached_input_tokens": {
+            "known": 300288,
+            "unknown": 0
+          },
+          "cost_usd": {
+            "known": null,
+            "unknown": 60
+          },
+          "input_tokens": {
+            "known": 896948,
+            "unknown": 0
+          },
+          "output_tokens": {
+            "known": 59762,
+            "unknown": 0
+          },
+          "reasoning_output_tokens": {
+            "known": 52056,
+            "unknown": 0
+          },
+          "seconds": {
+            "known": 7228.964,
+            "unknown": 0
+          },
+          "total_tokens": {
+            "known": 956710,
+            "unknown": 0
+          }
+        },
+        "n": 60,
+        "reconnect_notices": 240,
+        "retries": 60
+      },
+      "sham": {
+        "delivery": {
+          "valid": 60
+        },
+        "fields": {
+          "actual_model": {
+            "known": [],
+            "unknown": 60
+          },
+          "cached_input_tokens": {
+            "known": 326400,
+            "unknown": 0
+          },
+          "cost_usd": {
+            "known": null,
+            "unknown": 60
+          },
+          "input_tokens": {
+            "known": 896924,
+            "unknown": 0
+          },
+          "output_tokens": {
+            "known": 59482,
+            "unknown": 0
+          },
+          "reasoning_output_tokens": {
+            "known": 51820,
+            "unknown": 0
+          },
+          "seconds": {
+            "known": 7206.761,
+            "unknown": 0
+          },
+          "total_tokens": {
+            "known": 956406,
+            "unknown": 0
+          }
+        },
+        "n": 60,
+        "reconnect_notices": 240,
+        "retries": 60
+      },
+      "true": {
+        "delivery": {
+          "valid": 60
+        },
+        "fields": {
+          "actual_model": {
+            "known": [],
+            "unknown": 60
+          },
+          "cached_input_tokens": {
+            "known": 391680,
+            "unknown": 0
+          },
+          "cost_usd": {
+            "known": null,
+            "unknown": 60
+          },
+          "input_tokens": {
+            "known": 896938,
+            "unknown": 0
+          },
+          "output_tokens": {
+            "known": 63123,
+            "unknown": 0
+          },
+          "reasoning_output_tokens": {
+            "known": 55344,
+            "unknown": 0
+          },
+          "seconds": {
+            "known": 7339.4,
+            "unknown": 0
+          },
+          "total_tokens": {
+            "known": 960061,
+            "unknown": 0
+          }
+        },
+        "n": 60,
+        "reconnect_notices": 240,
+        "retries": 60
+      }
+    },
+    "by_generation": [
+      {
+        "delivery": {
+          "valid": 12
+        },
+        "fields": {
+          "actual_model": {
+            "known": [],
+            "unknown": 12
+          },
+          "cached_input_tokens": {
+            "known": 52224,
+            "unknown": 0
+          },
+          "cost_usd": {
+            "known": null,
+            "unknown": 12
+          },
+          "input_tokens": {
+            "known": 175716,
+            "unknown": 0
+          },
+          "output_tokens": {
+            "known": 8131,
+            "unknown": 0
+          },
+          "reasoning_output_tokens": {
+            "known": 6713,
+            "unknown": 0
+          },
+          "seconds": {
+            "known": 1334.481,
+            "unknown": 0
+          },
+          "total_tokens": {
+            "known": 183847,
+            "unknown": 0
+          }
+        },
+        "n": 12,
+        "reconnect_notices": 48,
+        "retries": 12
+      },
+      {
+        "delivery": {
+          "valid": 24
+        },
+        "fields": {
+          "actual_model": {
+            "known": [],
+            "unknown": 24
+          },
+          "cached_input_tokens": {
+            "known": 117504,
+            "unknown": 0
+          },
+          "cost_usd": {
+            "known": null,
+            "unknown": 24
+          },
+          "input_tokens": {
+            "known": 360604,
+            "unknown": 0
+          },
+          "output_tokens": {
+            "known": 25015,
+            "unknown": 0
+          },
+          "reasoning_output_tokens": {
+            "known": 21886,
+            "unknown": 0
+          },
+          "seconds": {
+            "known": 2916.121,
+            "unknown": 0
+          },
+          "total_tokens": {
+            "known": 385619,
+            "unknown": 0
+          }
+        },
+        "n": 24,
+        "reconnect_notices": 96,
+        "retries": 24
+      },
+      {
+        "delivery": {
+          "valid": 33
+        },
+        "fields": {
+          "actual_model": {
+            "known": [],
+            "unknown": 33
+          },
+          "cached_input_tokens": {
+            "known": 195840,
+            "unknown": 0
+          },
+          "cost_usd": {
+            "known": null,
+            "unknown": 33
+          },
+          "input_tokens": {
+            "known": 495833,
+            "unknown": 0
+          },
+          "output_tokens": {
+            "known": 39199,
+            "unknown": 0
+          },
+          "reasoning_output_tokens": {
+            "known": 34822,
+            "unknown": 0
+          },
+          "seconds": {
+            "known": 4173.812,
+            "unknown": 0
+          },
+          "total_tokens": {
+            "known": 535032,
+            "unknown": 0
+          }
+        },
+        "n": 33,
+        "reconnect_notices": 132,
+        "retries": 33
+      },
+      {
+        "delivery": {
+          "valid": 35
+        },
+        "fields": {
+          "actual_model": {
+            "known": [],
+            "unknown": 35
+          },
+          "cached_input_tokens": {
+            "known": 248064,
+            "unknown": 0
+          },
+          "cost_usd": {
+            "known": null,
+            "unknown": 35
+          },
+          "input_tokens": {
+            "known": 525889,
+            "unknown": 0
+          },
+          "output_tokens": {
+            "known": 40511,
+            "unknown": 0
+          },
+          "reasoning_output_tokens": {
+            "known": 35907,
+            "unknown": 0
+          },
+          "seconds": {
+            "known": 4395.831,
+            "unknown": 0
+          },
+          "total_tokens": {
+            "known": 566400,
+            "unknown": 0
+          }
+        },
+        "n": 35,
+        "reconnect_notices": 140,
+        "retries": 35
+      },
+      {
+        "delivery": {
+          "valid": 36
+        },
+        "fields": {
+          "actual_model": {
+            "known": [],
+            "unknown": 36
+          },
+          "cached_input_tokens": {
+            "known": 221952,
+            "unknown": 0
+          },
+          "cost_usd": {
+            "known": null,
+            "unknown": 36
+          },
+          "input_tokens": {
+            "known": 540932,
+            "unknown": 0
+          },
+          "output_tokens": {
+            "known": 37258,
+            "unknown": 0
+          },
+          "reasoning_output_tokens": {
+            "known": 32564,
+            "unknown": 0
+          },
+          "seconds": {
+            "known": 4355.735,
+            "unknown": 0
+          },
+          "total_tokens": {
+            "known": 578190,
+            "unknown": 0
+          }
+        },
+        "n": 36,
+        "reconnect_notices": 144,
+        "retries": 36
+      }
+    ],
+    "physical": {
+      "delivery": {
+        "valid": 140
+      },
+      "fields": {
+        "actual_model": {
+          "known": [],
+          "unknown": 140
+        },
+        "cached_input_tokens": {
+          "known": 835584,
+          "unknown": 0
+        },
+        "cost_usd": {
+          "known": null,
+          "unknown": 140
+        },
+        "input_tokens": {
+          "known": 2098974,
+          "unknown": 0
+        },
+        "output_tokens": {
+          "known": 150114,
+          "unknown": 0
+        },
+        "reasoning_output_tokens": {
+          "known": 131892,
+          "unknown": 0
+        },
+        "seconds": {
+          "known": 17175.98,
+          "unknown": 0
+        },
+        "total_tokens": {
+          "known": 2249088,
+          "unknown": 0
+        }
+      },
+      "n": 140,
+      "reconnect_notices": 560,
+      "retries": 140
+    }
+  },
+  "verified": {
+    "2020": {
+      "contrasts": 10,
+      "final_counts": 9,
+      "final_means": 2,
+      "matched_cells": 600,
+      "original_decisions": 2880,
+      "packets": 5,
+      "paths": 12,
+      "sibling_means": 4,
+      "verified": true
+    },
+    "2021": {
+      "contrasts": 10,
+      "final_counts": 9,
+      "final_means": 2,
+      "matched_cells": 840,
+      "original_decisions": 4032,
+      "packets": 7,
+      "paths": 12,
+      "sibling_means": 4,
+      "verified": true
+    },
+    "codes": {
+      "contrasts": 10,
+      "final_counts": 9,
+      "final_means": 2,
+      "matched_cells": 4200,
+      "original_decisions": 20160,
+      "packets": 35,
+      "paths": 12,
+      "sibling_means": 4,
+      "verified": true
+    },
+    "topics": {
+      "contrasts": 10,
+      "final_counts": 9,
+      "final_means": 2,
+      "matched_cells": 6240,
+      "original_decisions": 29952,
+      "packets": 52,
+      "paths": 12,
+      "sibling_means": 4,
+      "verified": true
+    }
+  }
+}

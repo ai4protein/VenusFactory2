@@ -1,0 +1,100 @@
+{
+  "api/linux": {
+    "excerpt": [
+      "201 passed in 4.86s"
+    ],
+    "log_sha256": "1ed74816005650e4a6d603a8e6af527fba858d3fddde6b24f056a8008638bc1d"
+  },
+  "api/win": {
+    "excerpt": [
+      "143 passed in 4.90s"
+    ],
+    "log_sha256": "125eb21e02a92e1a4d6bb0e68894513a13065acb41fbe689aef0fda391609942"
+  },
+  "early/win/gateway": {
+    "excerpt": [
+      "40 failed, 167 passed in 12.83s"
+    ],
+    "log_sha256": "73bc70212f3d3b4d0fa4997e15cfbe42697d1e97f4bf08f1dc8351f31d19f1bd"
+  },
+  "early/win/modules": {
+    "excerpt": [
+      "2 errors in 2.18s"
+    ],
+    "log_sha256": "cfebaac6784c1f9268b2db686b84d85322ef77249da2510a972858cc83911aa3"
+  },
+  "fitting/linux": {
+    "excerpt": [
+      "Ran 5 tests in 0.260s",
+      "OK"
+    ],
+    "log_sha256": "050e4fdfef40a049083c33560ea19b56a4ca6f6d97852aa8cea4fe4c979067aa"
+  },
+  "fitting/win": {
+    "excerpt": [
+      "Ran 5 tests in 0.323s",
+      "OK"
+    ],
+    "log_sha256": "cc938f0848e5b75977f5946bdc5ef08efec7440a282beb71bee6eaf1b57985a6"
+  },
+  "focus/linux": {
+    "excerpt": [
+      "61 passed, 1 warning in 12.08s"
+    ],
+    "log_sha256": "19fd5448a1d09f0c3ab7945099c74d13ee7cf909ebe6f05aef390e891d50d174"
+  },
+  "focus/win": {
+    "excerpt": [
+      "61 passed in 11.76s"
+    ],
+    "log_sha256": "49fb7f9dc03bd1c7dc1d68b9fbe079bd44cb3745e50c80dec997f13f6228e13d"
+  },
+  "regression/linux": {
+    "excerpt": [
+      "SKIPPED [1] tests/rsi/test_benchmark_screen_active.py:153: Optional official ASReview environment",
+      "SKIPPED [1] tests/rsi/test_benchmark_screen_active.py:158: Optional official ASReview environment",
+      "1050 passed, 2 skipped, 1 warning, 566 subtests passed in 542.94s (0:09:02)"
+    ],
+    "log_sha256": "b4384e122121352c41a4f448e21354f388d95119b83db17acd5a85252ff65272"
+  },
+  "regression/win": {
+    "excerpt": [
+      "SKIPPED [1] tests\\rsi\\test_evidence_bridge.py:188: Linux spool permissions",
+      "SKIPPED [1] tests\\rsi\\test_evidence_bridge.py:204: Linux stdio server",
+      "1050 passed, 2 skipped, 2 warnings, 566 subtests passed in 531.44s (0:08:51)"
+    ],
+    "log_sha256": "c557b3795a94bac40418744933e9ea1f61bdd174491b1734882ef6a3853d73ee"
+  },
+  "ui/browser": {
+    "excerpt": [
+      "PASS synthetic model (original): reload during work, 3 rounds, 1 deliberate failure, 2 ZIPs",
+      "PASS synthetic model (adaptive-v1): reload during work, 3 rounds, 1 deliberate failure, 2 ZIPs",
+      "PASS synthetic model (learning-v1): reload during work, 3 rounds, 1 deliberate failure, 2 ZIPs"
+    ],
+    "log_sha256": "7d1fe2d25df7f5498115e4293e40fdcc500063a337089de88753e3be06c33c56"
+  },
+  "ui/build": {
+    "excerpt": [
+      "✓ built in 10.08s"
+    ],
+    "log_sha256": "adee9d36c9bfbfe0d373e7120f5bc66a5bbfcdc3b9f005c9a8e92992613e4a59"
+  },
+  "ui/doc": {
+    "excerpt": [
+      "Documentation views are consistent"
+    ],
+    "log_sha256": "46f58a0314eac6f759787791f7d7982c94cf6082ac9abe2f88b5334f317eb524"
+  },
+  "ui/tests": {
+    "excerpt": [
+      "ℹ tests 275",
+      "ℹ pass 275",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 3552.005"
+    ],
+    "log_sha256": "b2ce02a54a915f8b9ff49a465beeb65281e3baa61048309e1aa8c1ac315f0473"
+  }
+}
