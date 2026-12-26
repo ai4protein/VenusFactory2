@@ -61,7 +61,7 @@ The [supervisor assessment](supervision/PROTOCOL.md) fitted each checkpoint on 7
 | Better / worse / tied than continuing among withdrawals | 469 / 418 / 209 | 238 / 312 / 114 |
 | Saving against disabling withdrawal, crossed interval | 0.0005031 [−0.0034352, 0.0057652] | −0.0018808 [−0.0110390, 0.0047180] |
 
-The [supervisor results](supervision/tables.md) show no consistent reduction in regret. All changes originated in refusals. G5 changed one proposal across multiple topic triples and changed decisions in two paths for evidence codes. The original rule still withdrew trials. Forcing the same trials to continue isolates the last decision, with no change to who entered a trial. The [estimated effect of withdrawal](durability/tables.md) was small and uncertain on both collections.
+The [supervisor results](supervision/tables.md) show no consistent reduction in regret. All changes originated in refusals. On the topic assessment, G5 changed 52 decisions about one offer on path 8. For evidence codes, changes occurred on paths 1 and 8. The original rule still withdrew trials. Forcing the same trials to continue isolates the last decision, with no change to who entered a trial. The [estimated effect of withdrawal](durability/tables.md) was small and uncertain on both collections.
 
 ### Exploratory analysis of unchanged decisions
 
