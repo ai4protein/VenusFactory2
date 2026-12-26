@@ -1,0 +1,27 @@
+{
+  "frozen": "2026-12-26T11:04:58.341989+00:00",
+  "inputs": {
+    "docs/rsi/generator-inheritance/analysis.json": "af80aa1244a712e57d66755c218d2de27972b5dd3f53d68dfe37ceb60bdac6b8",
+    "docs/rsi/generator-inheritance/dispatch.json": "98fb3031a07d349f84687baef4cddf45cd426c8048e88bd432045291171f1978",
+    "docs/rsi/index-transfer/PROTOCOL.md": "9025c9038b89c989b2ebd2fc8f1a89c383b475be1ada5a3051bf534346d740eb",
+    "docs/rsi/trial-learning/decisions.json": "cffd31e79c36f36da294e2bce77eca1c2c82d5fbe3951f74ed55479aa06779c9",
+    "docs/rsi/trial-learning/evaluation.json": "59c5f3f1776d501f29e9b70b131fcadda644a648d205d51fbda26bfa61bd1782",
+    "scripts/evidence_lab/attribution_corpus.py": "884fc877fd5feb452e233c16d6e6904d6c484e3775181d4c3dd397ed02e3bfb7",
+    "scripts/evidence_lab/evaluate_index_transfer.py": "57197ac4645964956e40e65bfa081f226475553a6c8b4bc8bb6a9f9aa087e9fb",
+    "scripts/evidence_lab/fetch_mesh_records.py": "8940fa76e43919a38aa2575a4544e8e138168c06d16624b6286d643728febbaf",
+    "scripts/evidence_lab/index_calibration.py": "57bdfca4215de586c546e967dc0a0dee4cbdb552c7d23c2de007a70bb8c86733",
+    "scripts/evidence_lab/inheritance_transfer.py": "607c15842b29140802f8908e29d6567bbd8e6014cadb2f8d0e253212a1ce14a8",
+    "scripts/evidence_lab/mesh_panel.py": "41751ece1711edbec1e1eae59d0b8a63f19a4c666c9d66aa23332f7bc9d193e7",
+    "scripts/evidence_lab/relish_corpus.py": "73c748b30969d8280d6162741539888edd9d2f6a71a88a8024913c75a4a81279",
+    "scripts/evidence_lab/run_inheritance.py": "5c42c4a0c88986af8eaeee4dd95efefaa31238629dc19f3cf4e65af74570e258",
+    "scripts/evidence_lab/run_trial_learning.py": "1f2ddd0f5f21c47a1b5a0375faf787ea73491d8fb79d77362cb234b317580d0f",
+    "scripts/evidence_lab/score_trial_learning.py": "c4b9d792a4b6f19081e9edc90c6f906f4b1ac28398208907943c6e35a87f322e",
+    "scripts/evidence_lab/trial_citations.py": "8a248c1bb75f1177ed1e5cbf0bfcb46a09681e431fd95f721cc752ef9369816a",
+    "scripts/evidence_lab/trial_transfer.py": "194f0c812fdd9c8ac0b0342b8a2613e6b016dbfe58a8f7db28ec1f92a542467d",
+    "src/agent/scientist/evidence_lab/decision_memory.py": "fd3ab7e8fc61fc4113e3a2a5ab478aa277820a9699ca14924b44ea71ed653cc3",
+    "src/agent/scientist/evidence_lab/feedback_attribution.py": "afe8fa07a44fbbd7d13cae07b2f89e17ffa5184e137f4807b32d04c69d97619a",
+    "src/agent/scientist/evidence_lab/generator_inheritance.py": "368968e9712598ecf3764f93bcccd8299fe80c71a846897b3a6de5c8b48ee932",
+    "src/agent/scientist/evidence_lab/screening.py": "0979e2ab191ee2a75d0d0e34c9b4cdff54e13ceeee578660735726e44114e7b6",
+    "src/agent/scientist/evidence_lab/trial_learning.py": "864bfee46060a7756d37ba1deb8142eb785edcda8e0d872cccc5c097a42c1190"
+  }
+}
