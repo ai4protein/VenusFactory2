@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "fa207000ac79c0c5e82be01365b7c551de77cbe6c8c0fd3174fb9c65fb8dc18c",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:07:18.508803+00:00",
+  "https_retry": true,
+  "id": "g4-c1-sham",
+  "input_tokens": 14558,
+  "output_tokens": 987,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":1,\"current\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"generation\":4,\"previous\":{\"++\":[115,414933,357839,-58681,0,0,107407],\"+-\":[50,110532,-136697,-29091,0,34579,16931],\"+0\":[64,157717,0,33989,0,0,47211],\"-+\":[66,-161675,139648,14922,0,51437,39605],\"--\":[143,-436547,-338545,-34612,0,96055,0],\"-0\":[76,-182006,0,-17110,0,62964,0],\"0+\":[67,0,183663,-29090,0,0,87738],\"0-\":[111,0,-326484,16810,0,149341,0],\"00\":[98,0,0,-15370,0,100039,0]}}",
+  "prompt_sha256": "105378179b98619fb2ded548d7dc37d6c9cda94009d4dad2ebdbf8a44d4f7fd5",
+  "raw": "{\"falsifier\":\"The proposed rule fails if fresh proposals yield equal or higher mean regret than the current rule.\",\"hypothesis\":\"Accepting only -+, 0- and +0 will reduce mean regret on new rankings.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,0,-10001,-10001,0,10000,10000,0,10000]}\",\"rationale\":\"Only these three cells had positive historical mean gains, although this rule also blocks future ++ updates.\"}",
+  "reasoning_output_tokens": 867,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 123.359,
+  "started": "2026-12-26T09:05:15.149991+00:00",
+  "total_tokens": 15545,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

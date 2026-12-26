@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "59f0d75b547fa1784009c3bb685c5958947561c2a0fcf1c486a693a5b151f670",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T08:57:42.627626+00:00",
+  "https_retry": true,
+  "id": "g2-c3-state",
+  "input_tokens": 14379,
+  "output_tokens": 292,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":3,\"current\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"generation\":2,\"previous\":{}}",
+  "prompt_sha256": "99202716ff6f4d4bca75149b0956f52d342077a1281289e496901a8eeb29fc1c",
+  "raw": "{\"falsifier\":\"Mean regret fails to decrease on new rankings.\",\"hypothesis\":\"A one-point margin for conflicting gains will reduce regret.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,0,1,0,0,0,1,0,0]}\",\"rationale\":\"Equal weights preserve symmetry while the margin filters weak conflicting evidence.\"}",
+  "reasoning_output_tokens": 201,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 103.036,
+  "started": "2026-12-26T08:55:59.591544+00:00",
+  "total_tokens": 14671,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "279fec1f682cbcce3fc8751b793c1f3947e22dafca850801d5b48dbedce8fdc4",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:04:18.741297+00:00",
+  "https_retry": true,
+  "id": "g3-c4-truth",
+  "input_tokens": 14555,
+  "output_tokens": 892,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":4,\"current\":{\"carry\":100,\"cuts\":[0,0,0,0,-1,-1,0,0,0],\"gate\":-1},\"generation\":3,\"previous\":{\"++\":[84,273739,349844,133047,0,0,25467],\"+-\":[25,47802,-57333,1089,0,0,12721],\"+0\":[59,122836,0,41288,0,0,35274],\"-+\":[21,-54457,40072,-15696,3334,0,0],\"--\":[113,-273470,-422086,-72217,54660,0,0],\"-0\":[89,-222874,0,-136038,13004,0,0],\"0+\":[40,0,111331,2049,0,0,39088],\"0-\":[45,0,-140362,-79445,0,6786,0],\"00\":[54,0,0,23538,0,0,46843]}}",
+  "prompt_sha256": "240a8d3f88a4cf5d83cd255e07879999de5668e5e488751a20f395c87de4ec9a",
+  "raw": "{\"falsifier\":\"Mean regret on fresh mixed-sign proposals equals or exceeds the current rule's regret.\",\"hypothesis\":\"Weighting x at 60% and y at 40% will reduce regret when their signs conflict.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":60,\\\"cuts\\\":[0,0,0,0,-1,0,0,0,0]}\",\"rationale\":\"Mixed-sign proposals incurred 12,721 basis points of false acceptance costs and 3,334 of false rejection costs.\"}",
+  "reasoning_output_tokens": 772,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 108.117,
+  "started": "2026-12-26T09:02:30.624378+00:00",
+  "total_tokens": 15447,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

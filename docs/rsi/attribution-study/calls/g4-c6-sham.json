@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "103aa6767cc4f9c763012568068bb7fbd7004363e5e80dc2358494988d5f92a7",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:09:46.289428+00:00",
+  "https_retry": true,
+  "id": "g4-c6-sham",
+  "input_tokens": 14556,
+  "output_tokens": 1121,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":6,\"current\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"generation\":4,\"previous\":{\"++\":[122,425733,418503,7177,0,0,95775],\"+-\":[69,125835,-154549,10718,0,39535,43239],\"+0\":[64,147435,0,-37520,0,0,52537],\"-+\":[54,-115423,110671,-52659,0,1935,24793],\"--\":[154,-466811,-446357,16702,0,163543,0],\"-0\":[107,-227628,0,-8456,0,86965,0],\"0+\":[67,0,163590,-8061,0,0,55167],\"0-\":[78,0,-197193,-58822,0,43815,0],\"00\":[75,0,0,2012,0,63783,0]}}",
+  "prompt_sha256": "856782fcb8ef08ef8b0a56e39936497fe6c196a1a721b4d4159e3ae865898b69",
+  "raw": "{\"falsifier\":\"A nonnegative combined sum of z in the +0 and 0+ cells on fresh proposals would refute this prediction.\",\"hypothesis\":\"Rolling back gains confined to one family when the other is unchanged should reduce mean regret.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,0,0,0,0,10000,0,10000,0]}\",\"rationale\":\"Rolling back the +0 and 0+ cells would have saved 45,581 basis points of historical regret.\"}",
+  "reasoning_output_tokens": 995,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 136.137,
+  "started": "2026-12-26T09:07:30.152200+00:00",
+  "total_tokens": 15677,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

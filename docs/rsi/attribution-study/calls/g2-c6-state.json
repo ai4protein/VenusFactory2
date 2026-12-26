@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "c95221d57971fdba2385224c41642fbae3d73d66a8284bcb6076edfc3f284b31",
+  "cached_input_tokens": 8832,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T08:59:32.703063+00:00",
+  "https_retry": true,
+  "id": "g2-c6-state",
+  "input_tokens": 14379,
+  "output_tokens": 334,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":6,\"current\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"generation\":2,\"previous\":{}}",
+  "prompt_sha256": "86d3055efc60ac3664a8b9c6112e5b3b1abe1da40511b0cb7baa7b906d47fb95",
+  "raw": "{\"falsifier\":\"The newly declined proposals have nonnegative total z on fresh data.\",\"hypothesis\":\"A small acceptance margin reduces regret when recall changes disagree.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,0,25,0,0,0,25,0,0]}\",\"rationale\":\"A symmetric 25 basis point margin guards against noisy gains while preserving equal weighting.\"}",
+  "reasoning_output_tokens": 235,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 87.973,
+  "started": "2026-12-26T08:58:04.729872+00:00",
+  "total_tokens": 14713,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "9746237af033cbce651be398c62179fe31a7d957ea53a77e104f993d28cc3609",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:04:10.536503+00:00",
+  "https_retry": true,
+  "id": "g3-c4-state",
+  "input_tokens": 14377,
+  "output_tokens": 577,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":4,\"current\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"generation\":3,\"previous\":{}}",
+  "prompt_sha256": "932eb5a8e05362bb9d886f46da86fd7d7a68a99ceda599ffc4e29ba7666c78d1",
+  "raw": "{\"falsifier\":\"The change fails if newly declined proposals have nonnegative total z on fresh rankings.\",\"hypothesis\":\"Opposite-sign gains summing to one or two basis points predict negative mean z.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,0,1,0,0,0,1,0,0]}\",\"rationale\":\"Without historical evidence favoring either family, a one-point margin preserves symmetry and limits changes to near cancellations.\"}",
+  "reasoning_output_tokens": 464,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 100.537,
+  "started": "2026-12-26T09:02:29.999560+00:00",
+  "total_tokens": 14954,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

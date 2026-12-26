@@ -1,0 +1,765 @@
+{
+  "arms": {
+    "empirical": [
+      {
+        "actions": {
+          "accept": 246,
+          "reject": 5646,
+          "rollback": 828
+        },
+        "costs_pp": {
+          "false_accept": 0.14033035714285713,
+          "false_reject": 3.220401785714286,
+          "false_rollback": 0.8522589285714286
+        },
+        "mistakes": {
+          "false_accept": 36,
+          "false_reject": 924,
+          "false_rollback": 216
+        },
+        "regret_pp": 4.212991071428571
+      },
+      {
+        "actions": {
+          "accept": 1298,
+          "reject": 1882,
+          "rollback": 3540
+        },
+        "adjacent_gain_pp": 0.2549702380952381,
+        "changed_actions": 4260,
+        "changed_choices": 1052,
+        "costs_pp": {
+          "false_accept": 0.7670089285714285,
+          "false_reject": 1.0734672619047618,
+          "false_rollback": 2.1175446428571427
+        },
+        "mistakes": {
+          "false_accept": 192,
+          "false_reject": 308,
+          "false_rollback": 544
+        },
+        "paired": {
+          "losses": 156,
+          "ties": 6276,
+          "wins": 288
+        },
+        "regret_pp": 3.9580208333333333
+      },
+      {
+        "actions": {
+          "accept": 1925,
+          "reject": 941,
+          "rollback": 3854
+        },
+        "adjacent_gain_pp": -0.02486309523809524,
+        "changed_actions": 1118,
+        "changed_choices": 705,
+        "costs_pp": {
+          "false_accept": 1.284360119047619,
+          "false_reject": 0.5367336309523809,
+          "false_rollback": 2.1617901785714286
+        },
+        "mistakes": {
+          "false_accept": 313,
+          "false_reject": 154,
+          "false_rollback": 563
+        },
+        "paired": {
+          "losses": 137,
+          "ties": 6432,
+          "wins": 151
+        },
+        "regret_pp": 3.9828839285714284
+      },
+      {
+        "actions": {
+          "accept": 1880,
+          "reject": 941,
+          "rollback": 3899
+        },
+        "adjacent_gain_pp": 0.017349702380952382,
+        "changed_actions": 73,
+        "changed_choices": 73,
+        "costs_pp": {
+          "false_accept": 1.2427291666666667,
+          "false_reject": 0.5367336309523809,
+          "false_rollback": 2.1860714285714287
+        },
+        "mistakes": {
+          "false_accept": 304,
+          "false_reject": 154,
+          "false_rollback": 572
+        },
+        "paired": {
+          "losses": 13,
+          "ties": 6694,
+          "wins": 13
+        },
+        "regret_pp": 3.965534226190476
+      },
+      {
+        "actions": {
+          "accept": 1876,
+          "reject": 941,
+          "rollback": 3903
+        },
+        "adjacent_gain_pp": -0.021114583333333332,
+        "changed_actions": 74,
+        "changed_choices": 74,
+        "costs_pp": {
+          "false_accept": 1.2394285714285713,
+          "false_reject": 0.5367336309523809,
+          "false_rollback": 2.2104866071428573
+        },
+        "mistakes": {
+          "false_accept": 305,
+          "false_reject": 154,
+          "false_rollback": 578
+        },
+        "paired": {
+          "losses": 17,
+          "ties": 6693,
+          "wins": 10
+        },
+        "regret_pp": 3.9866488095238095
+      }
+    ],
+    "sham": [
+      {
+        "actions": {
+          "accept": 246,
+          "reject": 5646,
+          "rollback": 828
+        },
+        "costs_pp": {
+          "false_accept": 0.14033035714285713,
+          "false_reject": 3.220401785714286,
+          "false_rollback": 0.8522589285714286
+        },
+        "mistakes": {
+          "false_accept": 36,
+          "false_reject": 924,
+          "false_rollback": 216
+        },
+        "regret_pp": 4.212991071428571
+      },
+      {
+        "actions": {
+          "accept": 1298,
+          "reject": 1882,
+          "rollback": 3540
+        },
+        "adjacent_gain_pp": 0.2549702380952381,
+        "changed_actions": 4260,
+        "changed_choices": 1052,
+        "costs_pp": {
+          "false_accept": 0.7670089285714285,
+          "false_reject": 1.0734672619047618,
+          "false_rollback": 2.1175446428571427
+        },
+        "mistakes": {
+          "false_accept": 192,
+          "false_reject": 308,
+          "false_rollback": 544
+        },
+        "paired": {
+          "losses": 156,
+          "ties": 6276,
+          "wins": 288
+        },
+        "regret_pp": 3.9580208333333333
+      },
+      {
+        "actions": {
+          "accept": 1298,
+          "reject": 1882,
+          "rollback": 3540
+        },
+        "adjacent_gain_pp": 0.0,
+        "changed_actions": 0,
+        "changed_choices": 0,
+        "costs_pp": {
+          "false_accept": 0.7670089285714285,
+          "false_reject": 1.0734672619047618,
+          "false_rollback": 2.1175446428571427
+        },
+        "mistakes": {
+          "false_accept": 192,
+          "false_reject": 308,
+          "false_rollback": 544
+        },
+        "paired": {
+          "losses": 0,
+          "ties": 6720,
+          "wins": 0
+        },
+        "regret_pp": 3.9580208333333333
+      },
+      {
+        "actions": {
+          "accept": 1298,
+          "reject": 1882,
+          "rollback": 3540
+        },
+        "adjacent_gain_pp": 0.0,
+        "changed_actions": 0,
+        "changed_choices": 0,
+        "costs_pp": {
+          "false_accept": 0.7670089285714285,
+          "false_reject": 1.0734672619047618,
+          "false_rollback": 2.1175446428571427
+        },
+        "mistakes": {
+          "false_accept": 192,
+          "false_reject": 308,
+          "false_rollback": 544
+        },
+        "paired": {
+          "losses": 0,
+          "ties": 6720,
+          "wins": 0
+        },
+        "regret_pp": 3.9580208333333333
+      },
+      {
+        "actions": {
+          "accept": 1298,
+          "reject": 1882,
+          "rollback": 3540
+        },
+        "adjacent_gain_pp": 0.0,
+        "changed_actions": 0,
+        "changed_choices": 0,
+        "costs_pp": {
+          "false_accept": 0.7670089285714285,
+          "false_reject": 1.0734672619047618,
+          "false_rollback": 2.1175446428571427
+        },
+        "mistakes": {
+          "false_accept": 192,
+          "false_reject": 308,
+          "false_rollback": 544
+        },
+        "paired": {
+          "losses": 0,
+          "ties": 6720,
+          "wins": 0
+        },
+        "regret_pp": 3.9580208333333333
+      }
+    ],
+    "state": [
+      {
+        "actions": {
+          "accept": 246,
+          "reject": 5646,
+          "rollback": 828
+        },
+        "costs_pp": {
+          "false_accept": 0.14033035714285713,
+          "false_reject": 3.220401785714286,
+          "false_rollback": 0.8522589285714286
+        },
+        "mistakes": {
+          "false_accept": 36,
+          "false_reject": 924,
+          "false_rollback": 216
+        },
+        "regret_pp": 4.212991071428571
+      },
+      {
+        "actions": {
+          "accept": 1298,
+          "reject": 1882,
+          "rollback": 3540
+        },
+        "adjacent_gain_pp": 0.2549702380952381,
+        "changed_actions": 4260,
+        "changed_choices": 1052,
+        "costs_pp": {
+          "false_accept": 0.7670089285714285,
+          "false_reject": 1.0734672619047618,
+          "false_rollback": 2.1175446428571427
+        },
+        "mistakes": {
+          "false_accept": 192,
+          "false_reject": 308,
+          "false_rollback": 544
+        },
+        "paired": {
+          "losses": 156,
+          "ties": 6276,
+          "wins": 288
+        },
+        "regret_pp": 3.9580208333333333
+      },
+      {
+        "actions": {
+          "accept": 1824,
+          "reject": 0,
+          "rollback": 4896
+        },
+        "adjacent_gain_pp": 0.12748511904761906,
+        "changed_actions": 2130,
+        "changed_choices": 526,
+        "costs_pp": {
+          "false_accept": 1.0803482142857144,
+          "false_reject": 0.0,
+          "false_rollback": 2.7501875
+        },
+        "mistakes": {
+          "false_accept": 270,
+          "false_reject": 0,
+          "false_rollback": 708
+        },
+        "paired": {
+          "losses": 78,
+          "ties": 6498,
+          "wins": 144
+        },
+        "regret_pp": 3.8305357142857144
+      },
+      {
+        "actions": {
+          "accept": 1824,
+          "reject": 0,
+          "rollback": 4896
+        },
+        "adjacent_gain_pp": 0.0,
+        "changed_actions": 0,
+        "changed_choices": 0,
+        "costs_pp": {
+          "false_accept": 1.0803482142857144,
+          "false_reject": 0.0,
+          "false_rollback": 2.7501875
+        },
+        "mistakes": {
+          "false_accept": 270,
+          "false_reject": 0,
+          "false_rollback": 708
+        },
+        "paired": {
+          "losses": 0,
+          "ties": 6720,
+          "wins": 0
+        },
+        "regret_pp": 3.8305357142857144
+      },
+      {
+        "actions": {
+          "accept": 1824,
+          "reject": 0,
+          "rollback": 4896
+        },
+        "adjacent_gain_pp": 0.0,
+        "changed_actions": 0,
+        "changed_choices": 0,
+        "costs_pp": {
+          "false_accept": 1.0803482142857144,
+          "false_reject": 0.0,
+          "false_rollback": 2.7501875
+        },
+        "mistakes": {
+          "false_accept": 270,
+          "false_reject": 0,
+          "false_rollback": 708
+        },
+        "paired": {
+          "losses": 0,
+          "ties": 6720,
+          "wins": 0
+        },
+        "regret_pp": 3.8305357142857144
+      }
+    ],
+    "truth": [
+      {
+        "actions": {
+          "accept": 246,
+          "reject": 5646,
+          "rollback": 828
+        },
+        "costs_pp": {
+          "false_accept": 0.14033035714285713,
+          "false_reject": 3.220401785714286,
+          "false_rollback": 0.8522589285714286
+        },
+        "mistakes": {
+          "false_accept": 36,
+          "false_reject": 924,
+          "false_rollback": 216
+        },
+        "regret_pp": 4.212991071428571
+      },
+      {
+        "actions": {
+          "accept": 1298,
+          "reject": 1882,
+          "rollback": 3540
+        },
+        "adjacent_gain_pp": 0.2549702380952381,
+        "changed_actions": 4260,
+        "changed_choices": 1052,
+        "costs_pp": {
+          "false_accept": 0.7670089285714285,
+          "false_reject": 1.0734672619047618,
+          "false_rollback": 2.1175446428571427
+        },
+        "mistakes": {
+          "false_accept": 192,
+          "false_reject": 308,
+          "false_rollback": 544
+        },
+        "paired": {
+          "losses": 156,
+          "ties": 6276,
+          "wins": 288
+        },
+        "regret_pp": 3.9580208333333333
+      },
+      {
+        "actions": {
+          "accept": 1915,
+          "reject": 1194,
+          "rollback": 3611
+        },
+        "adjacent_gain_pp": -0.02486309523809524,
+        "changed_actions": 875,
+        "changed_choices": 715,
+        "costs_pp": {
+          "false_accept": 1.2818794642857143,
+          "false_reject": 0.6205669642857143,
+          "false_rollback": 2.0804375
+        },
+        "mistakes": {
+          "false_accept": 312,
+          "false_reject": 174,
+          "false_rollback": 544
+        },
+        "paired": {
+          "losses": 138,
+          "ties": 6430,
+          "wins": 152
+        },
+        "regret_pp": 3.9828839285714284
+      },
+      {
+        "actions": {
+          "accept": 1902,
+          "reject": 1194,
+          "rollback": 3624
+        },
+        "adjacent_gain_pp": 0.0012395833333333334,
+        "changed_actions": 544,
+        "changed_choices": 75,
+        "costs_pp": {
+          "false_accept": 1.2781592261904762,
+          "false_reject": 0.6205669642857143,
+          "false_rollback": 2.082918154761905
+        },
+        "mistakes": {
+          "false_accept": 311,
+          "false_reject": 174,
+          "false_rollback": 545
+        },
+        "paired": {
+          "losses": 10,
+          "ties": 6700,
+          "wins": 10
+        },
+        "regret_pp": 3.981644345238095
+      },
+      {
+        "actions": {
+          "accept": 1877,
+          "reject": 1194,
+          "rollback": 3649
+        },
+        "adjacent_gain_pp": 0.011989583333333333,
+        "changed_actions": 55,
+        "changed_choices": 55,
+        "costs_pp": {
+          "false_accept": 1.2613497023809523,
+          "false_reject": 0.6205669642857143,
+          "false_rollback": 2.087738095238095
+        },
+        "mistakes": {
+          "false_accept": 306,
+          "false_reject": 174,
+          "false_rollback": 549
+        },
+        "paired": {
+          "losses": 6,
+          "ties": 6707,
+          "wins": 7
+        },
+        "regret_pp": 3.9696547619047617
+      }
+    ]
+  },
+  "contrasts": {
+    "acceleration": {
+      "adjusted": [
+        -1.5878034937261196,
+        1.1540475413451672
+      ],
+      "by_chain": [
+        -0.38245535714285717,
+        -0.3681785714285714,
+        -0.21448214285714284,
+        0.038848214285714285,
+        0.0,
+        -0.375
+      ],
+      "chain_se": 0.07910920609835793,
+      "cluster_se": 0.3151393819610939,
+      "leave_chain": [
+        -0.2680232142857143,
+        -0.1837625
+      ],
+      "leave_cluster": [
+        -0.4305937311633514,
+        -0.11263110307414105
+      ],
+      "pp": -0.2168779761904762,
+      "se": 0.32491706103609386
+    },
+    "empirical": {
+      "adjusted": [
+        -0.2082791994415261,
+        0.24226729467962135
+      ],
+      "by_chain": [
+        0.014276785714285714,
+        0.0,
+        0.04959821428571429,
+        -0.09605357142857143,
+        0.0,
+        0.13414285714285715
+      ],
+      "chain_se": 0.03063310749849209,
+      "cluster_se": 0.04372887481366207,
+      "leave_chain": [
+        -0.006435714285714286,
+        0.039603571428571425
+      ],
+      "leave_cluster": [
+        -0.0016274864376130199,
+        0.05237040385774563
+      ],
+      "paired": {
+        "losses": 16,
+        "ties": 6680,
+        "wins": 24
+      },
+      "pp": 0.01699404761904762,
+      "se": 0.053391027031544365
+    },
+    "g1_to_g4": {
+      "adjusted": [
+        -0.4348176731939901,
+        0.41154981605113294
+      ],
+      "by_chain": [
+        0.0,
+        -0.014276785714285714,
+        0.1679732142857143,
+        -0.23095535714285714,
+        0.0,
+        0.007455357142857143
+      ],
+      "chain_se": 0.051962389253153655,
+      "cluster_se": 0.08578685193685347,
+      "leave_chain": [
+        -0.04755535714285714,
+        0.032230357142857144
+      ],
+      "leave_cluster": [
+        -0.04694394213381555,
+        0.018357444243520194
+      ],
+      "paired": {
+        "losses": 149,
+        "ties": 6407,
+        "wins": 164
+      },
+      "pp": -0.011633928571428571,
+      "se": 0.10029692847805399
+    },
+    "initial": {
+      "adjusted": [
+        -1.168528334004192,
+        1.655200953051811
+      ],
+      "by_chain": [
+        0.38245535714285717,
+        0.3681785714285714,
+        0.5504285714285714,
+        -0.23095535714285714,
+        0.0,
+        0.3899107142857143
+      ],
+      "chain_se": 0.12040135074313316,
+      "cluster_se": 0.3122082130258037,
+      "leave_chain": [
+        0.18191785714285713,
+        0.33819464285714285
+      ],
+      "leave_cluster": [
+        0.13942435201928874,
+        0.4573869801084991
+      ],
+      "paired": {
+        "losses": 270,
+        "ties": 6033,
+        "wins": 417
+      },
+      "pp": 0.24333630952380952,
+      "se": 0.334619864236325
+    },
+    "sham": {
+      "adjusted": [
+        -0.4348176731939901,
+        0.41154981605113294
+      ],
+      "by_chain": [
+        0.0,
+        -0.014276785714285714,
+        0.1679732142857143,
+        -0.23095535714285714,
+        0.0,
+        0.007455357142857143
+      ],
+      "chain_se": 0.051962389253153655,
+      "cluster_se": 0.08578685193685347,
+      "leave_chain": [
+        -0.04755535714285714,
+        0.032230357142857144
+      ],
+      "leave_cluster": [
+        -0.04694394213381555,
+        0.018357444243520194
+      ],
+      "leave_proposal_pp": [
+        -0.12041987179487179,
+        0.036314102564102564,
+        0.029375,
+        0.053967948717948716,
+        0.025767628205128207,
+        -0.08579006410256411,
+        0.04479166666666667,
+        -0.043708333333333335,
+        -0.02818429487179487,
+        -0.038815705128205126,
+        0.018657051282051283,
+        0.0213125,
+        -0.0022900641025641027,
+        -0.0738525641025641
+      ],
+      "paired": {
+        "losses": 149,
+        "ties": 6407,
+        "wins": 164
+      },
+      "pp": -0.011633928571428571,
+      "se": 0.10029692847805399
+    },
+    "state": {
+      "adjusted": [
+        -0.8344042733006829,
+        0.5561661780625877
+      ],
+      "by_chain": [
+        0.0,
+        -0.014276785714285714,
+        0.1679732142857143,
+        -0.6134107142857143,
+        -0.38245535714285717,
+        0.007455357142857143
+      ],
+      "chain_se": 0.12040135074313317,
+      "cluster_se": 0.11250826086474237,
+      "leave_chain": [
+        -0.2005375,
+        -0.044260714285714285
+      ],
+      "leave_cluster": [
+        -0.20115732368896927,
+        -0.11074141048824593
+      ],
+      "paired": {
+        "losses": 183,
+        "ties": 6405,
+        "wins": 132
+      },
+      "pp": -0.13911904761904761,
+      "se": 0.1647865104417831
+    }
+  },
+  "controls": {
+    "accept": {
+      "actions": {
+        "accept": 1120,
+        "reject": 0,
+        "rollback": 0
+      },
+      "costs_pp": {
+        "false_accept": 7.683125,
+        "false_reject": 0.0,
+        "false_rollback": 0.0
+      },
+      "mistakes": {
+        "false_accept": 287,
+        "false_reject": 0,
+        "false_rollback": 0
+      },
+      "regret_pp": 7.683125
+    },
+    "keep": {
+      "actions": {
+        "accept": 0,
+        "reject": 1120,
+        "rollback": 0
+      },
+      "costs_pp": {
+        "false_accept": 0.0,
+        "false_reject": 4.398785714285714,
+        "false_rollback": 0.0
+      },
+      "mistakes": {
+        "false_accept": 0,
+        "false_reject": 203,
+        "false_rollback": 0
+      },
+      "regret_pp": 4.398785714285714
+    },
+    "mean": {
+      "actions": {
+        "accept": 304,
+        "reject": 0,
+        "rollback": 816
+      },
+      "costs_pp": {
+        "false_accept": 1.0803482142857144,
+        "false_reject": 0.0,
+        "false_rollback": 2.7501875
+      },
+      "mistakes": {
+        "false_accept": 45,
+        "false_reject": 0,
+        "false_rollback": 118
+      },
+      "regret_pp": 3.8305357142857144
+    }
+  },
+  "panel": {
+    "chains": 6,
+    "clusters": 80,
+    "future": {
+      "losses": 287,
+      "ties": 630,
+      "wins": 203
+    },
+    "proposals": 14
+  }
+}

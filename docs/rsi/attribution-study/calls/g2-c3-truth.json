@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "79223e5214ed56afeae12e4c5459fc72f07998aac65903bd26af83fa70920d0c",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T08:57:48.726643+00:00",
+  "https_retry": true,
+  "id": "g2-c3-truth",
+  "input_tokens": 14557,
+  "output_tokens": 556,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":3,\"current\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"generation\":2,\"previous\":{\"++\":[47,159732,137449,30780,0,0,14765],\"+-\":[21,50169,-55322,39000,0,21471,3750],\"+0\":[13,38184,0,19368,0,0,833],\"-+\":[13,-31841,50705,-46089,0,2000,48610],\"--\":[58,-190765,-142896,-36176,0,9277,0],\"-0\":[33,-101143,0,-14977,0,9536,0],\"0+\":[25,0,102858,17900,0,0,5791],\"0-\":[35,0,-122970,-19697,0,12114,0],\"00\":[25,0,0,-9866,0,11601,0]}}",
+  "prompt_sha256": "76a778e9cac97de334b72084e84db1b179c66f51c1994508c6eee32771272f2b",
+  "raw": "{\"falsifier\":\"The proposed rule fails if held-out mean regret does not decrease.\",\"hypothesis\":\"Following x when signs conflict should reduce regret on new rankings.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,0,10000,0,0,0,-10001,0,0]}\",\"rationale\":\"Historical replay shows a total regret reduction of 64,331 basis points across both conflicting cells.\"}",
+  "reasoning_output_tokens": 451,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 109.135,
+  "started": "2026-12-26T08:55:59.592103+00:00",
+  "total_tokens": 15113,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

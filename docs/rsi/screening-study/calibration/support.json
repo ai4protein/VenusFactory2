@@ -1,0 +1,105 @@
+{
+  "aggregate": {
+    "action_changes": 29376,
+    "avoided_loss_pp": 0.02335476925148239,
+    "choice_changes": 1648,
+    "missed_gain_pp": 0.03096151459232533,
+    "opportunities": 176256,
+    "regret_reduction_pp": -0.0076067453408429405,
+    "rollback_to_reject": 27728
+  },
+  "directions": [
+    {
+      "action_changes": 0,
+      "avoided_loss_pp": 0.0,
+      "better": 8,
+      "candidate": "Log_Likelihood",
+      "choice_changes": 0,
+      "missed_gain_pp": 0.0,
+      "opportunities": 29376,
+      "parent": "Chi-Squared",
+      "regret_reduction_pp": 0.0,
+      "rollback_to_reject": 0,
+      "tied": 8,
+      "worse": 2
+    },
+    {
+      "action_changes": 3264,
+      "avoided_loss_pp": 0.01702069716775599,
+      "better": 9,
+      "candidate": "Odds_Ratio",
+      "choice_changes": 544,
+      "missed_gain_pp": 0.08717392744947257,
+      "opportunities": 29376,
+      "parent": "Chi-Squared",
+      "regret_reduction_pp": -0.07015323028171658,
+      "rollback_to_reject": 2720,
+      "tied": 7,
+      "worse": 2
+    },
+    {
+      "action_changes": 8160,
+      "avoided_loss_pp": 0.0,
+      "better": 2,
+      "candidate": "Chi-Squared",
+      "choice_changes": 0,
+      "missed_gain_pp": 0.0,
+      "opportunities": 29376,
+      "parent": "Log_Likelihood",
+      "regret_reduction_pp": 0.0,
+      "rollback_to_reject": 8160,
+      "tied": 8,
+      "worse": 8
+    },
+    {
+      "action_changes": 6528,
+      "avoided_loss_pp": 0.05660754445147235,
+      "better": 9,
+      "candidate": "Odds_Ratio",
+      "choice_changes": 560,
+      "missed_gain_pp": 0.057025615122010126,
+      "opportunities": 29376,
+      "parent": "Log_Likelihood",
+      "regret_reduction_pp": -0.00041807067053778154,
+      "rollback_to_reject": 5968,
+      "tied": 4,
+      "worse": 5
+    },
+    {
+      "action_changes": 6528,
+      "avoided_loss_pp": 0.020951935894465465,
+      "better": 2,
+      "candidate": "Chi-Squared",
+      "choice_changes": 128,
+      "missed_gain_pp": 0.0022694262890341323,
+      "opportunities": 29376,
+      "parent": "Odds_Ratio",
+      "regret_reduction_pp": 0.018682509605431333,
+      "rollback_to_reject": 6400,
+      "tied": 7,
+      "worse": 9
+    },
+    {
+      "action_changes": 4896,
+      "avoided_loss_pp": 0.045548437995200544,
+      "better": 5,
+      "candidate": "Log_Likelihood",
+      "choice_changes": 416,
+      "missed_gain_pp": 0.03930011869343516,
+      "opportunities": 29376,
+      "parent": "Odds_Ratio",
+      "regret_reduction_pp": 0.006248319301765386,
+      "rollback_to_reject": 4480,
+      "tied": 4,
+      "worse": 9
+    }
+  ],
+  "families": 18,
+  "generation": 4,
+  "input_sha256_lf": {
+    "cohort.json": "3d4a01246625fbe6eaa5b05bbacb7a3d982fbfc13da3148c9f16f200cfec0ed3",
+    "frozen.json": "7fac47e13a18cc843741d81f2e29fc1df7ce6de32dd6c337435edebe25a291bb"
+  },
+  "paths": 6,
+  "scope": "Post hoc, repeated use of the 2019 families. No new inference."
+}

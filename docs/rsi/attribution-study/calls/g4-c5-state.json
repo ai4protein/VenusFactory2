@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "08a0588e67c01fef3f66379e2ec6fa280840fe2f238b08007942f32477a16606",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:08:55.880502+00:00",
+  "https_retry": true,
+  "id": "g4-c5-state",
+  "input_tokens": 14379,
+  "output_tokens": 445,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":5,\"current\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"generation\":4,\"previous\":{}}",
+  "prompt_sha256": "919c24319df08d87b5f1adf58a869e942b8e778b41d8151abf0e81b7eb0a9e97",
+  "raw": "{\"falsifier\":\"A nonnegative mean z on new mixed-sign cases with x+y equal to 1 or 2 would refute this.\",\"hypothesis\":\"Marginal gains when the two families disagree predict negative average transfer.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,0,1,0,0,0,1,0,0]}\",\"rationale\":\"Without historical evidence, equal weights and a small disagreement margin limit speculative changes.\"}",
+  "reasoning_output_tokens": 333,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 95.499,
+  "started": "2026-12-26T09:07:20.381925+00:00",
+  "total_tokens": 14824,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

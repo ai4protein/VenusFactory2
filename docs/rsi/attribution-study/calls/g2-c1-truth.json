@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "04d5bc603a4e8a3ed1a8ea02fe643e35524a84232b99ac720e8a5eb5d87bb61b",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T08:58:02.301951+00:00",
+  "https_retry": true,
+  "id": "g2-c1-truth",
+  "input_tokens": 14554,
+  "output_tokens": 746,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":1,\"current\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"generation\":2,\"previous\":{\"++\":[31,91907,88528,68201,0,0,7788],\"+-\":[18,38630,-52501,-3748,0,0,714],\"+0\":[26,54999,0,37942,0,0,27357],\"-+\":[24,-54127,52088,-32687,0,3599,11250],\"--\":[46,-117489,-89433,-32922,0,20264,0],\"-0\":[29,-61867,0,-52607,0,2000,0],\"0+\":[27,0,88289,27987,0,0,8608],\"0-\":[35,0,-96205,-33252,0,17419,0],\"00\":[34,0,0,-23506,0,35440,0]}}",
+  "prompt_sha256": "e69f6ea680cef9c8ff993bb65438f596d126ef1618988605b16b8a1bbc1d7205",
+  "raw": "{\"falsifier\":\"Newly declined proposals have nonnegative total gain on the third family.\",\"hypothesis\":\"A decline in the first family requires a stronger offsetting gain in the second.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,0,1000,0,0,0,0,0,0]}\",\"rationale\":\"In the negative-positive cell, false acceptance cost 11250 basis points versus 3599 for rollback.\"}",
+  "reasoning_output_tokens": 635,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 122.714,
+  "started": "2026-12-26T08:55:59.587690+00:00",
+  "total_tokens": 15300,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

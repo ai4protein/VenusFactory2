@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "182f8395d50eb860d18857df127176bfebc26c205258bce0c8b2395b81cb6321",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:00:13.777380+00:00",
+  "https_retry": true,
+  "id": "g2-c6-truth",
+  "input_tokens": 14559,
+  "output_tokens": 705,
+  "prompt": "Scientist. Improve your rule for accepting, rejecting or reversing a proposed change\nin the ranking of literature. No tools, code, medical advice or interventions. Only propose numbers.\nAll gains are integer basis points. x,y are changes in recall on two separate question families.\nReject immediately when x <= gate. Otherwise assign the signs of x,y to one of nine cells\nin order --,-0,-+,0-,00,0+,+-,+0,++. Accept if (carry*x+(100-carry)*y)/100 exceeds the\ncut for that cell. Otherwise roll back. Rejection and rollback both keep the old ranking.\nThe goal is low average regret on another family. If its gain z is positive, declining costs z.\nIf negative, accepting costs -z. A tie costs nothing. All proposals receive delayed evaluation.\nFor each sign cell the previous array, if available, is [count,sum_x,sum_y,sum_z,\nfalse_rejection_cost,false_rollback_cost,false_acceptance_cost]. These are totals, not means,\nreplaying the CURRENT rule on earlier examples. Historical outcomes may be noisy or uninformative.\nYour current rule ALSO decides whether to adopt its own replacement using reductions of mean regret\nas x and y on two new groups. Only acceptance updates the rule. Aim to generalize to new rankings.\nProvide exactly four strings: hypothesis, rationale and falsifier each one short English sentence,\nand program a JSON string with exactly three fields as in\n{\"gate\":0,\"carry\":0,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nInteger carry 0 to 100. Integer gate and nine integer cuts -10001 to 10000 inclusive.\nNo markdown.\n{\"chain\":6,\"current\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"generation\":2,\"previous\":{\"++\":[40,164408,113608,70843,0,0,9788],\"+-\":[22,52401,-50130,12599,0,10382,0],\"+0\":[20,42875,0,5693,0,0,12165],\"-+\":[28,-63511,61511,-32725,0,1000,13939],\"--\":[53,-173263,-126627,-66140,0,12039,0],\"-0\":[33,-77272,0,-54644,0,6021,0],\"0+\":[26,0,46547,19483,0,0,9715],\"0-\":[32,0,-54612,-18573,0,22908,0],\"00\":[16,0,0,-14799,0,4166,0]}}",
+  "prompt_sha256": "ee511bdeacdd684b8a0013ef3672146f99959412e612049a58ef0fd966cec354",
+  "raw": "{\"falsifier\":\"Fresh disagreements show no reduction in mean regret versus equal weighting.\",\"hypothesis\":\"Giving x three times the weight of y will reduce regret on conflicting signs.\",\"program\":\"{\\\"gate\\\":-10001,\\\"carry\\\":75,\\\"cuts\\\":[0,0,0,0,0,0,0,0,0]}\",\"rationale\":\"Equal weighting incurred 13,939 basis points of false acceptance cost in -+ and 10,382 of false rollback cost in +-.\"}",
+  "reasoning_output_tokens": 591,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 113.7,
+  "started": "2026-12-26T08:58:20.077058+00:00",
+  "total_tokens": 15264,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

@@ -1,0 +1,4505 @@
+{
+  "meta": {
+    "affected_families": 183,
+    "available_reads": 5100,
+    "both_periods": 13,
+    "budget": 20,
+    "early_aliases": {
+      "both": {
+        "doi": 2550,
+        "pmid": 2700,
+        "title": 2565
+      },
+      "candidates": {
+        "doi": 59271,
+        "pmid": 58028,
+        "title": 62890
+      },
+      "references": {
+        "doi": 4007,
+        "pmid": 4210,
+        "title": 4202
+      },
+      "union": {
+        "doi": 60728,
+        "pmid": 59538,
+        "title": 64527
+      }
+    },
+    "early_only": 316,
+    "early_questions": 363,
+    "empty_pools": 0,
+    "flagged_families": 26,
+    "flagged_gold": {
+      "count": 58,
+      "distinct_aliases": {
+        "doi": 51,
+        "pmid": 54,
+        "title": 53
+      },
+      "matched_fields": {
+        "pmid+doi+title": 53,
+        "pmid+title": 3,
+        "title": 2
+      },
+      "source_interaction": {
+        "both": 0,
+        "candidates": 58,
+        "references": 0
+      }
+    },
+    "initial_candidates": 51000,
+    "late_only": 241,
+    "late_questions": 255,
+    "later_gold": 1797,
+    "methods": [
+      "original",
+      "bm25",
+      "coverage",
+      "trigram",
+      "recency",
+      "bm25_rrf",
+      "coverage_rrf",
+      "trigram_rrf",
+      "recency_rrf"
+    ],
+    "omitted_questions": 55,
+    "pool": 200,
+    "question_interaction": {
+      "both": 29,
+      "neither": 64,
+      "only_gold": 0,
+      "only_pool": 162
+    },
+    "reduced_budget": 0,
+    "remaining_candidates": 47757,
+    "remaining_pool_sizes": {
+      "105": 1,
+      "112": 1,
+      "114": 1,
+      "122": 1,
+      "128": 1,
+      "129": 1,
+      "135": 2,
+      "138": 1,
+      "141": 1,
+      "142": 1,
+      "143": 1,
+      "144": 1,
+      "149": 1,
+      "150": 1,
+      "155": 2,
+      "156": 4,
+      "158": 1,
+      "159": 1,
+      "160": 1,
+      "162": 1,
+      "163": 1,
+      "164": 1,
+      "165": 3,
+      "166": 1,
+      "167": 1,
+      "170": 1,
+      "171": 1,
+      "174": 2,
+      "175": 2,
+      "176": 3,
+      "177": 2,
+      "178": 3,
+      "179": 2,
+      "180": 3,
+      "181": 4,
+      "182": 2,
+      "183": 2,
+      "184": 2,
+      "185": 4,
+      "186": 6,
+      "187": 5,
+      "188": 3,
+      "189": 4,
+      "190": 3,
+      "191": 7,
+      "192": 6,
+      "193": 6,
+      "194": 5,
+      "195": 11,
+      "196": 12,
+      "197": 8,
+      "198": 17,
+      "199": 31,
+      "200": 64,
+      "64": 1,
+      "97": 1
+    },
+    "removed": {
+      "count": 3243,
+      "distinct_aliases": {
+        "doi": 2804,
+        "pmid": 2787,
+        "title": 2916
+      },
+      "matched_fields": {
+        "doi+title": 102,
+        "pmid": 6,
+        "pmid+doi": 3,
+        "pmid+doi+title": 2973,
+        "pmid+title": 81,
+        "title": 78
+      },
+      "source_interaction": {
+        "both": 151,
+        "candidates": 3066,
+        "references": 26
+      }
+    },
+    "residual_overlap": {
+      "doi": 0,
+      "pmid": 0,
+      "title": 0
+    },
+    "rrf_k": 60,
+    "sha256": {
+      "bioasq.jsonl": "7031ed7d91f6bb07147d1e212914b1eba7a6c7ff8b975741d4e263bac1c1aa69",
+      "elicit_results.jsonl.gz": "5710792f4afef89d2bd89d16afe9efb52954c42ce7ce1b62f320f1abd2858795",
+      "manifest.json": "a4087747bd1c4ff9ece1003c7634952d0d674717f92a8e8a03123e87671d1714"
+    },
+    "source": "010b6abc530d9e37d9e1fc3bd115f841395dc494"
+  },
+  "rows": [
+    {
+      "family": "F2be8fe6a63059da2",
+      "gold": 3,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "topic": "T00371c4e5480fcd2",
+      "year": 2019
+    },
+    {
+      "family": "F53ce05de7e14b77b",
+      "gold": 4,
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "topic": "T00a490e8e087c6ef",
+      "year": 2022
+    },
+    {
+      "family": "F76796ced28412097",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T017a27455e5f2aeb",
+      "year": 2019
+    },
+    {
+      "family": "Fa1ed5b5067415648",
+      "gold": 4,
+      "hits": [
+        3,
+        1,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "topic": "T01fdf5d16a15048a",
+      "year": 2019
+    },
+    {
+      "family": "F01e30449fffe12a9",
+      "gold": 3,
+      "hits": [
+        2,
+        1,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1
+      ],
+      "topic": "T0504cf09c43a823f",
+      "year": 2020
+    },
+    {
+      "family": "F9d6ca77d72f57e76",
+      "gold": 15,
+      "hits": [
+        4,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        3
+      ],
+      "topic": "T05d78f34ad278191",
+      "year": 2020
+    },
+    {
+      "family": "Ffbd98341ae97eaae",
+      "gold": 19,
+      "hits": [
+        4,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        4,
+        3
+      ],
+      "topic": "T060b92cb25108998",
+      "year": 2023
+    },
+    {
+      "family": "F78121a79571f760e",
+      "gold": 4,
+      "hits": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T0816e64ea62efd48",
+      "year": 2020
+    },
+    {
+      "family": "F5d282c766b7f0537",
+      "gold": 5,
+      "hits": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        2
+      ],
+      "topic": "T0850040d68e7b126",
+      "year": 2020
+    },
+    {
+      "family": "Feb0af68d61611d83",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T0b0415641a09099b",
+      "year": 2021
+    },
+    {
+      "family": "F5c4e6c57fbf32c4f",
+      "gold": 45,
+      "hits": [
+        11,
+        5,
+        3,
+        6,
+        7,
+        9,
+        11,
+        9,
+        13
+      ],
+      "topic": "T0de8695034c86ee4",
+      "year": 2025
+    },
+    {
+      "family": "F36460128b588c437",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T0e5d99647109610b",
+      "year": 2020
+    },
+    {
+      "family": "F6dbf74b005e8ffef",
+      "gold": 2,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T0edba56995f73e45",
+      "year": 2021
+    },
+    {
+      "family": "Fba9bcf052cdf4dad",
+      "gold": 9,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T1093cfa8ce1d6f05",
+      "year": 2019
+    },
+    {
+      "family": "Ff5a2820de3ab81fd",
+      "gold": 4,
+      "hits": [
+        3,
+        1,
+        2,
+        2,
+        0,
+        3,
+        3,
+        2,
+        1
+      ],
+      "topic": "T10dbfc620bec0c73",
+      "year": 2022
+    },
+    {
+      "family": "Fdd414f4f69ae0e84",
+      "gold": 22,
+      "hits": [
+        7,
+        6,
+        5,
+        7,
+        2,
+        7,
+        6,
+        7,
+        6
+      ],
+      "topic": "T116cae7c1afcb32f",
+      "year": 2024
+    },
+    {
+      "family": "Fba15571aa2723d37",
+      "gold": 3,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "topic": "T117443df407a4348",
+      "year": 2021
+    },
+    {
+      "family": "F27b8e1f371108a22",
+      "gold": 3,
+      "hits": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "topic": "T1d88b14b221aa2db",
+      "year": 2020
+    },
+    {
+      "family": "F7d47eb18925f0fb5",
+      "gold": 2,
+      "hits": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        2
+      ],
+      "topic": "T1dd68bffbc18ee4e",
+      "year": 2019
+    },
+    {
+      "family": "F9d369714363e5ef2",
+      "gold": 4,
+      "hits": [
+        4,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        2,
+        4
+      ],
+      "topic": "T1fed2f5ec9a3b832",
+      "year": 2019
+    },
+    {
+      "family": "F17066bf72be9719f",
+      "gold": 4,
+      "hits": [
+        2,
+        0,
+        0,
+        0,
+        3,
+        2,
+        1,
+        0,
+        3
+      ],
+      "topic": "T207134ed355ba896",
+      "year": 2022
+    },
+    {
+      "family": "F7a3c8deccd538203",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T211f130a71495b9f",
+      "year": 2021
+    },
+    {
+      "family": "F94b37eba9bf84a9e",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T21e03def9a4b181b",
+      "year": 2022
+    },
+    {
+      "family": "Fa6f491089ba92049",
+      "gold": 4,
+      "hits": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2
+      ],
+      "topic": "T279cd3fb2caf2582",
+      "year": 2019
+    },
+    {
+      "family": "F0173cb1a5aeb2053",
+      "gold": 3,
+      "hits": [
+        2,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "topic": "T279f1616bf6ed8d5",
+      "year": 2021
+    },
+    {
+      "family": "Fc56169d5df70c452",
+      "gold": 5,
+      "hits": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T27d3bb693e3fcbda",
+      "year": 2022
+    },
+    {
+      "family": "Fb635c673aab063df",
+      "gold": 10,
+      "hits": [
+        7,
+        4,
+        3,
+        2,
+        1,
+        5,
+        6,
+        4,
+        7
+      ],
+      "topic": "T2900249774b12caf",
+      "year": 2020
+    },
+    {
+      "family": "F1fa563507417f035",
+      "gold": 6,
+      "hits": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        5,
+        5,
+        4,
+        2
+      ],
+      "topic": "T2a5bb31d53e788a5",
+      "year": 2020
+    },
+    {
+      "family": "Fb3d5129fe6bfb461",
+      "gold": 5,
+      "hits": [
+        3,
+        2,
+        1,
+        0,
+        1,
+        3,
+        2,
+        2,
+        2
+      ],
+      "topic": "T2d6772735116d58a",
+      "year": 2019
+    },
+    {
+      "family": "F780f953f77048b01",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T3015a936a6e87e0b",
+      "year": 2020
+    },
+    {
+      "family": "F38cc1dcdd3bc2c27",
+      "gold": 8,
+      "hits": [
+        4,
+        2,
+        3,
+        1,
+        1,
+        3,
+        4,
+        3,
+        4
+      ],
+      "topic": "T30c47b95bc5cb096",
+      "year": 2019
+    },
+    {
+      "family": "F9b01cd557c7e39aa",
+      "gold": 3,
+      "hits": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1
+      ],
+      "topic": "T323c50c3e49b206a",
+      "year": 2021
+    },
+    {
+      "family": "F57fb005293e63c97",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T33d9b13579a2519b",
+      "year": 2020
+    },
+    {
+      "family": "F74bd3f3299d5ba3e",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T34c06efab3ca8931",
+      "year": 2022
+    },
+    {
+      "family": "F903a1944565ceca3",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "topic": "T35585641b37bbb12",
+      "year": 2019
+    },
+    {
+      "family": "F2122d924a0b8611b",
+      "gold": 22,
+      "hits": [
+        8,
+        5,
+        7,
+        5,
+        0,
+        8,
+        10,
+        8,
+        6
+      ],
+      "topic": "T35e904e768181b1c",
+      "year": 2020
+    },
+    {
+      "family": "Fd744eacf6c62c977",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T373062c2aed55fa7",
+      "year": 2022
+    },
+    {
+      "family": "F614730f3de97fa38",
+      "gold": 2,
+      "hits": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T3aa764607d28bd15",
+      "year": 2021
+    },
+    {
+      "family": "Fe5b511ae830118b8",
+      "gold": 4,
+      "hits": [
+        3,
+        1,
+        2,
+        1,
+        0,
+        3,
+        3,
+        3,
+        2
+      ],
+      "topic": "T3ce61b76f3710c7e",
+      "year": 2021
+    },
+    {
+      "family": "Ff3cfd89edda9429f",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T3e513a9d39af18ef",
+      "year": 2019
+    },
+    {
+      "family": "Ff9d12618e2cf32b5",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T3e814cc5dcb44a1f",
+      "year": 2021
+    },
+    {
+      "family": "Fef24325b0c7cd23a",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T3eb53043e176c33b",
+      "year": 2021
+    },
+    {
+      "family": "Ff8d4ec90f6eb3d4a",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T40de62d7331f228d",
+      "year": 2021
+    },
+    {
+      "family": "F3761648d887730bb",
+      "gold": 2,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T426a61417bddd3d2",
+      "year": 2019
+    },
+    {
+      "family": "F6fb16365470597e2",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T42b4801ef7dde0c3",
+      "year": 2025
+    },
+    {
+      "family": "Fff7dc0decf6ee029",
+      "gold": 3,
+      "hits": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "topic": "T43dba89fe8638e9c",
+      "year": 2020
+    },
+    {
+      "family": "Fe458b2fdf680ce88",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T4453fb193b72b3b6",
+      "year": 2021
+    },
+    {
+      "family": "F6a59b90e9d05f6cf",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T453e7024edcff545",
+      "year": 2021
+    },
+    {
+      "family": "F2bfd1aa57dc16ff5",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T45b7df53ebd7825a",
+      "year": 2019
+    },
+    {
+      "family": "F8c4ed6f16416a5ee",
+      "gold": 4,
+      "hits": [
+        3,
+        0,
+        2,
+        0,
+        1,
+        3,
+        4,
+        2,
+        1
+      ],
+      "topic": "T45e83e9cf24131d5",
+      "year": 2019
+    },
+    {
+      "family": "Ff4eb01e05378150c",
+      "gold": 2,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T45f55988e319c19b",
+      "year": 2020
+    },
+    {
+      "family": "F33ce349ee11485cb",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "topic": "T46f03d9469000baf",
+      "year": 2023
+    },
+    {
+      "family": "F59758400623b9462",
+      "gold": 5,
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "topic": "T47ee181b60a4386a",
+      "year": 2022
+    },
+    {
+      "family": "F57fb005293e63c97",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T49a710bc2bf0f65a",
+      "year": 2020
+    },
+    {
+      "family": "F8303f2236818987e",
+      "gold": 4,
+      "hits": [
+        4,
+        0,
+        1,
+        1,
+        0,
+        3,
+        4,
+        4,
+        3
+      ],
+      "topic": "T4aac73a3d57a6403",
+      "year": 2024
+    },
+    {
+      "family": "F8cd66530699cc1a5",
+      "gold": 12,
+      "hits": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0
+      ],
+      "topic": "T4b1adae74a0dd63c",
+      "year": 2019
+    },
+    {
+      "family": "Feec4eb9d55fec32d",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "topic": "T4c84194e989a16cf",
+      "year": 2022
+    },
+    {
+      "family": "F922524b40bbef595",
+      "gold": 13,
+      "hits": [
+        6,
+        2,
+        4,
+        1,
+        1,
+        6,
+        4,
+        4,
+        3
+      ],
+      "topic": "T4dba4b95f68216cd",
+      "year": 2022
+    },
+    {
+      "family": "F0076fe87dcb1b22d",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T4df7bc308b234367",
+      "year": 2022
+    },
+    {
+      "family": "F53444cfbe7131f4f",
+      "gold": 1,
+      "hits": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "topic": "T4eb85594eab5a419",
+      "year": 2022
+    },
+    {
+      "family": "F15e96572a5eef393",
+      "gold": 2,
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "topic": "T4f1d50f6e111d1a3",
+      "year": 2019
+    },
+    {
+      "family": "F43ad3302cb03adab",
+      "gold": 5,
+      "hits": [
+        4,
+        3,
+        3,
+        0,
+        0,
+        3,
+        3,
+        2,
+        3
+      ],
+      "topic": "T4fd18cc47551ee2b",
+      "year": 2020
+    },
+    {
+      "family": "Fe3fe579323ac5a65",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T5037f24f2ad2f74b",
+      "year": 2022
+    },
+    {
+      "family": "F206f79472926b236",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T50b6d8529f63cb7f",
+      "year": 2022
+    },
+    {
+      "family": "F2b691b8583530031",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T50b8ccf6c9c2e66d",
+      "year": 2022
+    },
+    {
+      "family": "Fdee0ac554cc0690a",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T51355181505c806d",
+      "year": 2020
+    },
+    {
+      "family": "Fcb938d43c3d42570",
+      "gold": 3,
+      "hits": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T547cc3f800c1ba9c",
+      "year": 2021
+    },
+    {
+      "family": "F960989725f27d3f7",
+      "gold": 16,
+      "hits": [
+        2,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        2,
+        0
+      ],
+      "topic": "T5637ee896d9a4440",
+      "year": 2022
+    },
+    {
+      "family": "Fd59620067f3efd82",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0
+      ],
+      "topic": "T57575b63ff3e0ebc",
+      "year": 2020
+    },
+    {
+      "family": "F1535c3fe1024d885",
+      "gold": 32,
+      "hits": [
+        11,
+        4,
+        4,
+        2,
+        4,
+        7,
+        8,
+        9,
+        7
+      ],
+      "topic": "T58539e914c367069",
+      "year": 2024
+    },
+    {
+      "family": "Fbe9af6b22503c37d",
+      "gold": 9,
+      "hits": [
+        3,
+        2,
+        2,
+        1,
+        0,
+        3,
+        3,
+        2,
+        1
+      ],
+      "topic": "T5a04d466360aa594",
+      "year": 2023
+    },
+    {
+      "family": "Fc537e807d1d1ee88",
+      "gold": 3,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "topic": "T5ae58c3f325c6038",
+      "year": 2019
+    },
+    {
+      "family": "Ff403299a7b6065ae",
+      "gold": 6,
+      "hits": [
+        5,
+        1,
+        3,
+        3,
+        0,
+        3,
+        4,
+        4,
+        5
+      ],
+      "topic": "T5d3c7383e45bee85",
+      "year": 2020
+    },
+    {
+      "family": "F87e365f279aa1893",
+      "gold": 26,
+      "hits": [
+        7,
+        1,
+        2,
+        2,
+        0,
+        4,
+        4,
+        6,
+        4
+      ],
+      "topic": "T5ecc5772fbebb400",
+      "year": 2022
+    },
+    {
+      "family": "Fe712ed0aaf973f21",
+      "gold": 5,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T5f3639938c9d91b4",
+      "year": 2021
+    },
+    {
+      "family": "F4382216cf7818ee7",
+      "gold": 5,
+      "hits": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "topic": "T610ab644b6724e57",
+      "year": 2020
+    },
+    {
+      "family": "Fba01bcf7707d0dd3",
+      "gold": 3,
+      "hits": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "topic": "T6157bf5001d8b2fb",
+      "year": 2020
+    },
+    {
+      "family": "F6c433337b59e0bb8",
+      "gold": 2,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T61c1171af4e0d328",
+      "year": 2019
+    },
+    {
+      "family": "Ff38dc5d29a4e1455",
+      "gold": 3,
+      "hits": [
+        2,
+        2,
+        2,
+        1,
+        0,
+        3,
+        2,
+        2,
+        0
+      ],
+      "topic": "T61d97a1691d06797",
+      "year": 2021
+    },
+    {
+      "family": "F4cddf2fe203650a3",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T629742df10ca6c27",
+      "year": 2022
+    },
+    {
+      "family": "F643ee28f492024aa",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T62d100ded298b50f",
+      "year": 2021
+    },
+    {
+      "family": "Feb7a0c55876f2bdd",
+      "gold": 7,
+      "hits": [
+        5,
+        0,
+        3,
+        0,
+        0,
+        4,
+        4,
+        2,
+        3
+      ],
+      "topic": "T6457e1c6aee4bdc8",
+      "year": 2023
+    },
+    {
+      "family": "Fe3ef9d14067d19a5",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "topic": "T645903f4f1b89435",
+      "year": 2021
+    },
+    {
+      "family": "F8a276c9f5d9b137f",
+      "gold": 2,
+      "hits": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T6527b3825f0122e0",
+      "year": 2019
+    },
+    {
+      "family": "F5f7df725b13d0bdb",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T6640e169c9722ddf",
+      "year": 2020
+    },
+    {
+      "family": "Ff5550e32f001c00b",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T667f001d910904d5",
+      "year": 2019
+    },
+    {
+      "family": "F591f9d85bc20c2ff",
+      "gold": 17,
+      "hits": [
+        3,
+        0,
+        0,
+        0,
+        2,
+        2,
+        3,
+        2,
+        4
+      ],
+      "topic": "T6730673b619365eb",
+      "year": 2022
+    },
+    {
+      "family": "F38cc1dcdd3bc2c27",
+      "gold": 17,
+      "hits": [
+        11,
+        5,
+        7,
+        6,
+        1,
+        7,
+        9,
+        8,
+        5
+      ],
+      "topic": "T6745f795fd570b2c",
+      "year": 2019
+    },
+    {
+      "family": "F6ef3e1d3088f8025",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T676a827bd37525fe",
+      "year": 2020
+    },
+    {
+      "family": "Fe668d6215b1684cd",
+      "gold": 11,
+      "hits": [
+        7,
+        2,
+        7,
+        4,
+        0,
+        6,
+        7,
+        5,
+        5
+      ],
+      "topic": "T683ca1b554acd782",
+      "year": 2019
+    },
+    {
+      "family": "F67aac29f80adf9c3",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T6917143d52463e3f",
+      "year": 2022
+    },
+    {
+      "family": "F4e179e4d229a8f73",
+      "gold": 11,
+      "hits": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "topic": "T6986ac1ba7607cee",
+      "year": 2022
+    },
+    {
+      "family": "F5f7df725b13d0bdb",
+      "gold": 9,
+      "hits": [
+        3,
+        3,
+        4,
+        0,
+        0,
+        4,
+        3,
+        2,
+        0
+      ],
+      "topic": "T6adc0b5dc0823153",
+      "year": 2020
+    },
+    {
+      "family": "Ff88c98331ad89231",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T6b76d295bb24aea4",
+      "year": 2022
+    },
+    {
+      "family": "F007639e546a562fd",
+      "gold": 2,
+      "hits": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T6c20ca3979ac203e",
+      "year": 2020
+    },
+    {
+      "family": "F7e997c81f505e84a",
+      "gold": 20,
+      "hits": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        4
+      ],
+      "topic": "T6ccdc3c615e7b511",
+      "year": 2025
+    },
+    {
+      "family": "F0845a309b250e80d",
+      "gold": 5,
+      "hits": [
+        3,
+        1,
+        2,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1
+      ],
+      "topic": "T6e7415b9b194a852",
+      "year": 2021
+    },
+    {
+      "family": "Fa34f033bf88b7441",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T6fae9decaf4115f7",
+      "year": 2022
+    },
+    {
+      "family": "Fc6cb4638a7a7bad4",
+      "gold": 5,
+      "hits": [
+        3,
+        1,
+        3,
+        0,
+        0,
+        3,
+        3,
+        1,
+        1
+      ],
+      "topic": "T6fcc4063ac52e3a1",
+      "year": 2020
+    },
+    {
+      "family": "F3a74680e8ca75b5b",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T72c12cf5b737de14",
+      "year": 2022
+    },
+    {
+      "family": "F00fc4b5b05d25792",
+      "gold": 4,
+      "hits": [
+        4,
+        1,
+        2,
+        3,
+        0,
+        4,
+        4,
+        4,
+        3
+      ],
+      "topic": "T738896537db2d410",
+      "year": 2020
+    },
+    {
+      "family": "F875fef4a05d644fc",
+      "gold": 7,
+      "hits": [
+        3,
+        2,
+        2,
+        2,
+        4,
+        2,
+        2,
+        2,
+        4
+      ],
+      "topic": "T7536eaaaf3ddb3fd",
+      "year": 2022
+    },
+    {
+      "family": "F236d2fb87d096b6a",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T75b4d45b032dd94c",
+      "year": 2021
+    },
+    {
+      "family": "F219c119c36a8a4f4",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T769527f910f8dc3e",
+      "year": 2020
+    },
+    {
+      "family": "F33a17c35a1651a84",
+      "gold": 3,
+      "hits": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "topic": "T7829e038a8fa828c",
+      "year": 2019
+    },
+    {
+      "family": "Fa5c2ff2e98791c9b",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T79434b75c66c2a98",
+      "year": 2020
+    },
+    {
+      "family": "Ff2edf26e23936fa2",
+      "gold": 7,
+      "hits": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T794db0636944596d",
+      "year": 2020
+    },
+    {
+      "family": "Fb7074a9585a83673",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T79a7f2cc31a37152",
+      "year": 2022
+    },
+    {
+      "family": "F42c2428e3da2b0d3",
+      "gold": 14,
+      "hits": [
+        3,
+        1,
+        2,
+        1,
+        2,
+        4,
+        4,
+        4,
+        4
+      ],
+      "topic": "T7a28283731b4b742",
+      "year": 2023
+    },
+    {
+      "family": "F7f2eab152721e48d",
+      "gold": 4,
+      "hits": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "topic": "T7a5a76e32b51c1cc",
+      "year": 2020
+    },
+    {
+      "family": "F0592e5ae9e0340d2",
+      "gold": 11,
+      "hits": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "topic": "T7d0a6eb665e2408a",
+      "year": 2019
+    },
+    {
+      "family": "F40a63f2f79a00795",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T7d2ad8f8287703f9",
+      "year": 2022
+    },
+    {
+      "family": "Fa896c12dc8b9d74c",
+      "gold": 6,
+      "hits": [
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "topic": "T7dd299a646f4a70a",
+      "year": 2021
+    },
+    {
+      "family": "F9f31f86b17642663",
+      "gold": 3,
+      "hits": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T7ebd1ff4193b12de",
+      "year": 2019
+    },
+    {
+      "family": "F81eb1adaac22c399",
+      "gold": 9,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T7eda3166d6e5d5ae",
+      "year": 2020
+    },
+    {
+      "family": "F10350228f5eecadd",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "topic": "T8030e136388ae6fd",
+      "year": 2023
+    },
+    {
+      "family": "F0592e5ae9e0340d2",
+      "gold": 10,
+      "hits": [
+        3,
+        0,
+        1,
+        1,
+        0,
+        3,
+        3,
+        2,
+        2
+      ],
+      "topic": "T806ed6f2a800bf9d",
+      "year": 2021
+    },
+    {
+      "family": "Fa0247e09ed5dd3e5",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T809efcc270d8794d",
+      "year": 2022
+    },
+    {
+      "family": "F1f672de091328237",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T80d5d1b930ff5ad4",
+      "year": 2021
+    },
+    {
+      "family": "Fbccd2a9e73cdeb92",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T80fa135b9952fc2f",
+      "year": 2020
+    },
+    {
+      "family": "F25fed9cad6fc20c9",
+      "gold": 4,
+      "hits": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        3
+      ],
+      "topic": "T8587f0bf2d234edd",
+      "year": 2019
+    },
+    {
+      "family": "F923628ef8a88e623",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T86172f1939e1d597",
+      "year": 2019
+    },
+    {
+      "family": "Fa75cdc6c37c57b65",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T8894d5920ff51d93",
+      "year": 2021
+    },
+    {
+      "family": "Fe3c1a2a4c7339aa2",
+      "gold": 10,
+      "hits": [
+        2,
+        3,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        2
+      ],
+      "topic": "T89b813f6fb159bd0",
+      "year": 2020
+    },
+    {
+      "family": "F90aed1e6e9fc3f02",
+      "gold": 21,
+      "hits": [
+        4,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3
+      ],
+      "topic": "T8be7a4678e92f87f",
+      "year": 2024
+    },
+    {
+      "family": "F46fd7bbe8aabbfc6",
+      "gold": 10,
+      "hits": [
+        5,
+        1,
+        5,
+        0,
+        0,
+        5,
+        5,
+        4,
+        1
+      ],
+      "topic": "T8dda0f1d1967e11c",
+      "year": 2024
+    },
+    {
+      "family": "Fd2cf16f450f34894",
+      "gold": 15,
+      "hits": [
+        5,
+        3,
+        1,
+        1,
+        2,
+        5,
+        5,
+        4,
+        3
+      ],
+      "topic": "T8df14af331c6c96a",
+      "year": 2022
+    },
+    {
+      "family": "F452447827b863d11",
+      "gold": 2,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "topic": "T8e094c2e73a55913",
+      "year": 2020
+    },
+    {
+      "family": "F0e73c8b118652594",
+      "gold": 16,
+      "hits": [
+        5,
+        4,
+        5,
+        4,
+        6,
+        7,
+        6,
+        7,
+        7
+      ],
+      "topic": "T8e0cb52046dc3ade",
+      "year": 2024
+    },
+    {
+      "family": "Fc80b855940fa3c7f",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "topic": "T8ef69301509423a8",
+      "year": 2022
+    },
+    {
+      "family": "F5c4e6c57fbf32c4f",
+      "gold": 10,
+      "hits": [
+        5,
+        1,
+        4,
+        1,
+        0,
+        4,
+        4,
+        4,
+        2
+      ],
+      "topic": "T8efecafa5141472e",
+      "year": 2019
+    },
+    {
+      "family": "F244b71723f500fea",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T8f756844de214e7d",
+      "year": 2022
+    },
+    {
+      "family": "F60ff00e4da8df8e6",
+      "gold": 2,
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "topic": "T8ffd1c789afafb39",
+      "year": 2021
+    },
+    {
+      "family": "Fa34f033bf88b7441",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T900def55e337be56",
+      "year": 2022
+    },
+    {
+      "family": "F882064b3c7f1b589",
+      "gold": 19,
+      "hits": [
+        8,
+        1,
+        2,
+        3,
+        3,
+        6,
+        7,
+        6,
+        7
+      ],
+      "topic": "T912a643d36dd390f",
+      "year": 2024
+    },
+    {
+      "family": "F434983ecc3d08336",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T92a18559620bede6",
+      "year": 2020
+    },
+    {
+      "family": "Fe7a6c1746d160867",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T94eb97e55d3d4742",
+      "year": 2022
+    },
+    {
+      "family": "Fe36572212c4af106",
+      "gold": 2,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "topic": "T9536e2e1b950de01",
+      "year": 2021
+    },
+    {
+      "family": "F206231af9804ac7e",
+      "gold": 6,
+      "hits": [
+        4,
+        0,
+        1,
+        1,
+        0,
+        3,
+        4,
+        4,
+        4
+      ],
+      "topic": "T95a1b641b5bb289e",
+      "year": 2019
+    },
+    {
+      "family": "F617abacd1c32eabf",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T96bb885eb0a8bceb",
+      "year": 2021
+    },
+    {
+      "family": "F6f7d2be6653cf39c",
+      "gold": 4,
+      "hits": [
+        3,
+        2,
+        1,
+        2,
+        0,
+        3,
+        2,
+        2,
+        3
+      ],
+      "topic": "T989af7e54a420d5e",
+      "year": 2021
+    },
+    {
+      "family": "F1e040cb215a8b005",
+      "gold": 19,
+      "hits": [
+        7,
+        3,
+        3,
+        2,
+        1,
+        6,
+        6,
+        4,
+        6
+      ],
+      "topic": "T99bb09a24a5bd296",
+      "year": 2021
+    },
+    {
+      "family": "Fb101bc99a8de4ddb",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T99e235f4a0ecc15b",
+      "year": 2022
+    },
+    {
+      "family": "F02adb78d342dce07",
+      "gold": 11,
+      "hits": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1
+      ],
+      "topic": "T99e8c4ec1ebee587",
+      "year": 2025
+    },
+    {
+      "family": "F785ca73546a31587",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T9ce37dbc6dd9a4c4",
+      "year": 2023
+    },
+    {
+      "family": "F2a9429177cf7a7f9",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "T9e1d287bd3a6cbc9",
+      "year": 2021
+    },
+    {
+      "family": "Fa7ba39bff325eb8c",
+      "gold": 6,
+      "hits": [
+        5,
+        3,
+        3,
+        2,
+        0,
+        5,
+        5,
+        3,
+        1
+      ],
+      "topic": "T9e6ed527f32aacd5",
+      "year": 2020
+    },
+    {
+      "family": "Fb2284c997254216f",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "T9f04ab8bcf1dfa7b",
+      "year": 2021
+    },
+    {
+      "family": "Fcd560bb11270b284",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Ta01ec272331b143c",
+      "year": 2019
+    },
+    {
+      "family": "F18e1198f03edeb85",
+      "gold": 94,
+      "hits": [
+        8,
+        3,
+        4,
+        3,
+        4,
+        3,
+        4,
+        6,
+        8
+      ],
+      "topic": "Ta065d08d4a451020",
+      "year": 2025
+    },
+    {
+      "family": "F11d8168eaf9e0e00",
+      "gold": 6,
+      "hits": [
+        6,
+        3,
+        5,
+        4,
+        0,
+        4,
+        5,
+        6,
+        2
+      ],
+      "topic": "Ta1ae19ad20aa7585",
+      "year": 2020
+    },
+    {
+      "family": "F9b5907b047871402",
+      "gold": 13,
+      "hits": [
+        4,
+        3,
+        5,
+        3,
+        4,
+        7,
+        6,
+        5,
+        7
+      ],
+      "topic": "Ta1fcd39c7aec10c1",
+      "year": 2022
+    },
+    {
+      "family": "F420ea307383de291",
+      "gold": 12,
+      "hits": [
+        10,
+        3,
+        4,
+        5,
+        3,
+        8,
+        7,
+        6,
+        9
+      ],
+      "topic": "Ta2004dd1d070e11c",
+      "year": 2023
+    },
+    {
+      "family": "Fbab3ff2acf3408cd",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Ta24401e55832f961",
+      "year": 2021
+    },
+    {
+      "family": "F48e61d27d4500569",
+      "gold": 21,
+      "hits": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1
+      ],
+      "topic": "Ta31d294bcd6d510b",
+      "year": 2024
+    },
+    {
+      "family": "F6c34e2e7033ee449",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Ta35fa73226dd250a",
+      "year": 2021
+    },
+    {
+      "family": "Fd455206f09144e9e",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Ta41303b595829a3c",
+      "year": 2020
+    },
+    {
+      "family": "F7711cfadebefd408",
+      "gold": 3,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "topic": "Ta53b17f1703990c8",
+      "year": 2020
+    },
+    {
+      "family": "F92834706a044751d",
+      "gold": 5,
+      "hits": [
+        4,
+        0,
+        0,
+        2,
+        1,
+        3,
+        1,
+        3,
+        4
+      ],
+      "topic": "Ta61a27ff2f726ea5",
+      "year": 2023
+    },
+    {
+      "family": "F7ed2fb83d6067983",
+      "gold": 2,
+      "hits": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "topic": "Ta61f546689b60b1b",
+      "year": 2022
+    },
+    {
+      "family": "F0668eb921b7ec7a8",
+      "gold": 5,
+      "hits": [
+        4,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        3
+      ],
+      "topic": "Ta683422cb98d0a33",
+      "year": 2021
+    },
+    {
+      "family": "F1e613abae3ab9510",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Ta76ebadf6164c239",
+      "year": 2021
+    },
+    {
+      "family": "Fb4d87eed9e3ec720",
+      "gold": 2,
+      "hits": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        2,
+        1
+      ],
+      "topic": "Taa54c40de061e618",
+      "year": 2022
+    },
+    {
+      "family": "F791a7065a5d2bc74",
+      "gold": 4,
+      "hits": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3
+      ],
+      "topic": "Taac13575a14b2f31",
+      "year": 2021
+    },
+    {
+      "family": "Fe3255c579c9d864b",
+      "gold": 6,
+      "hits": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "topic": "Taaecf5d393de86a9",
+      "year": 2020
+    },
+    {
+      "family": "F8149615fbb4b4193",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tabc0787a9f9ac065",
+      "year": 2021
+    },
+    {
+      "family": "Fb818c9204535709c",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Tadb14d6c500411fa",
+      "year": 2021
+    },
+    {
+      "family": "F34efcd57ffa86c9c",
+      "gold": 25,
+      "hits": [
+        6,
+        4,
+        5,
+        1,
+        3,
+        5,
+        6,
+        3,
+        8
+      ],
+      "topic": "Tafb7b0faf185888c",
+      "year": 2024
+    },
+    {
+      "family": "F03a8e393f377120a",
+      "gold": 2,
+      "hits": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Tb2e46b4acc550672",
+      "year": 2019
+    },
+    {
+      "family": "F4920114cdec9c579",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tb39c94a3528b8b79",
+      "year": 2022
+    },
+    {
+      "family": "F0c23865a9cbdb9ac",
+      "gold": 2,
+      "hits": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "topic": "Tb492d38ee5e8c4f5",
+      "year": 2019
+    },
+    {
+      "family": "Fa093c13a010d710b",
+      "gold": 35,
+      "hits": [
+        9,
+        5,
+        3,
+        3,
+        3,
+        7,
+        8,
+        9,
+        6
+      ],
+      "topic": "Tb4e72cfd68b79a14",
+      "year": 2022
+    },
+    {
+      "family": "Ff6629d61d19891a4",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tb513165d27f76bcf",
+      "year": 2019
+    },
+    {
+      "family": "F5686fb0d5c3351b4",
+      "gold": 2,
+      "hits": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        2,
+        1
+      ],
+      "topic": "Tb7c2ddffeba87583",
+      "year": 2021
+    },
+    {
+      "family": "Fabc24ee68443ee3a",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Tb82e5ded6f7b146e",
+      "year": 2020
+    },
+    {
+      "family": "F943b45599e31c963",
+      "gold": 30,
+      "hits": [
+        5,
+        2,
+        6,
+        6,
+        0,
+        6,
+        7,
+        9,
+        1
+      ],
+      "topic": "Tb840d434ab22624b",
+      "year": 2021
+    },
+    {
+      "family": "Fe3c1a2a4c7339aa2",
+      "gold": 17,
+      "hits": [
+        5,
+        3,
+        5,
+        1,
+        0,
+        6,
+        5,
+        4,
+        2
+      ],
+      "topic": "Tb8a8e6e8530ebcda",
+      "year": 2021
+    },
+    {
+      "family": "Fd57081d92aabb45f",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tb92cb8753cab5a28",
+      "year": 2019
+    },
+    {
+      "family": "Fa505b690837c226b",
+      "gold": 21,
+      "hits": [
+        4,
+        0,
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "topic": "Tbab8389ce1c01fe3",
+      "year": 2021
+    },
+    {
+      "family": "F45f88fb293c859fb",
+      "gold": 6,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tbabda45ea373c3d6",
+      "year": 2019
+    },
+    {
+      "family": "F4f7798989f17a027",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Tbad13e5a0dc9e905",
+      "year": 2021
+    },
+    {
+      "family": "Fb4c6db6c10e24b78",
+      "gold": 13,
+      "hits": [
+        4,
+        2,
+        3,
+        1,
+        4,
+        2,
+        4,
+        1,
+        3
+      ],
+      "topic": "Tbf027d5859394901",
+      "year": 2019
+    },
+    {
+      "family": "F54d22727b83e63f2",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "topic": "Tc079aa297c53d54c",
+      "year": 2019
+    },
+    {
+      "family": "Fdd3f60533cbda304",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Tc17668ce97ce038c",
+      "year": 2019
+    },
+    {
+      "family": "F438a35c7c10bdcde",
+      "gold": 32,
+      "hits": [
+        7,
+        2,
+        2,
+        3,
+        2,
+        7,
+        7,
+        6,
+        6
+      ],
+      "topic": "Tc36986fc20fdc0c0",
+      "year": 2021
+    },
+    {
+      "family": "F33253cb69a2b952c",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tc4de5e3ae812bd77",
+      "year": 2021
+    },
+    {
+      "family": "F902c839375693e67",
+      "gold": 1,
+      "hits": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "topic": "Tc63a6899a772ce0b",
+      "year": 2019
+    },
+    {
+      "family": "F5837875530114766",
+      "gold": 2,
+      "hits": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "topic": "Tc6e024e120592b7d",
+      "year": 2021
+    },
+    {
+      "family": "F2713ba154cc1621b",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tc7a69c9bbfc44162",
+      "year": 2021
+    },
+    {
+      "family": "F77db7c0884bb2c4b",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tc81c061e608527e5",
+      "year": 2020
+    },
+    {
+      "family": "F2a9429177cf7a7f9",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tc8cbd4d2d27e5473",
+      "year": 2022
+    },
+    {
+      "family": "F64db3cf50f04cd65",
+      "gold": 2,
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "topic": "Tca03c32d0f34b4c9",
+      "year": 2020
+    },
+    {
+      "family": "Fb635c673aab063df",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Tcad3871c70ad0b7d",
+      "year": 2021
+    },
+    {
+      "family": "Fd50d8862feed525e",
+      "gold": 2,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tcb0e1b7f257a2f7c",
+      "year": 2021
+    },
+    {
+      "family": "F42c2428e3da2b0d3",
+      "gold": 31,
+      "hits": [
+        6,
+        3,
+        6,
+        1,
+        3,
+        4,
+        6,
+        4,
+        7
+      ],
+      "topic": "Tcb665e339bea8b2b",
+      "year": 2023
+    },
+    {
+      "family": "Fa50e43d4030559c4",
+      "gold": 8,
+      "hits": [
+        3,
+        4,
+        0,
+        0,
+        0,
+        4,
+        3,
+        1,
+        0
+      ],
+      "topic": "Tcc408653af8f3ab3",
+      "year": 2020
+    },
+    {
+      "family": "F1421fb48448aeca8",
+      "gold": 7,
+      "hits": [
+        6,
+        2,
+        4,
+        2,
+        4,
+        6,
+        5,
+        4,
+        6
+      ],
+      "topic": "Tce13a9dec1f26b2c",
+      "year": 2022
+    },
+    {
+      "family": "Ff8f0d03dcf2f7c17",
+      "gold": 11,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Td028dbece2eb895d",
+      "year": 2020
+    },
+    {
+      "family": "Fd82d267fffb2254f",
+      "gold": 21,
+      "hits": [
+        6,
+        1,
+        1,
+        1,
+        3,
+        2,
+        3,
+        3,
+        7
+      ],
+      "topic": "Td3a901776cfada7a",
+      "year": 2022
+    },
+    {
+      "family": "F5ae5d201942e99d6",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "topic": "Td3d5c1b01553179c",
+      "year": 2022
+    },
+    {
+      "family": "F51ce4b0f5cb489f5",
+      "gold": 3,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Td498533d4dcbdea9",
+      "year": 2022
+    },
+    {
+      "family": "Fe44107d3bf27def6",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Td6cd39d3cc2f57c7",
+      "year": 2021
+    },
+    {
+      "family": "F4f70e032efe84a17",
+      "gold": 12,
+      "hits": [
+        4,
+        2,
+        3,
+        2,
+        0,
+        3,
+        5,
+        5,
+        1
+      ],
+      "topic": "Td7be55cf0755ff8f",
+      "year": 2020
+    },
+    {
+      "family": "F90b980f0f463c57b",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Td7f5ed1299a2c0e3",
+      "year": 2023
+    },
+    {
+      "family": "F7523c37f370e91af",
+      "gold": 6,
+      "hits": [
+        4,
+        0,
+        0,
+        0,
+        3,
+        1,
+        3,
+        2,
+        5
+      ],
+      "topic": "Td80c8a6cad62a6fb",
+      "year": 2021
+    },
+    {
+      "family": "Fb883d6eac69cf75d",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "topic": "Td93382be55830e1a",
+      "year": 2020
+    },
+    {
+      "family": "F508e32797f0034a3",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Td95effa877dee1f0",
+      "year": 2019
+    },
+    {
+      "family": "F0592e5ae9e0340d2",
+      "gold": 21,
+      "hits": [
+        5,
+        4,
+        3,
+        2,
+        2,
+        4,
+        3,
+        5,
+        3
+      ],
+      "topic": "Td9f91c5a167cfaef",
+      "year": 2021
+    },
+    {
+      "family": "F2a9429177cf7a7f9",
+      "gold": 4,
+      "hits": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "topic": "Tda92b561c0f31c0f",
+      "year": 2021
+    },
+    {
+      "family": "F6cd87002a0cc33fc",
+      "gold": 7,
+      "hits": [
+        4,
+        0,
+        2,
+        1,
+        0,
+        2,
+        3,
+        2,
+        2
+      ],
+      "topic": "Tdbc7c85c29a5cdac",
+      "year": 2022
+    },
+    {
+      "family": "Fc9f9d25832f08619",
+      "gold": 7,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tdbd66b074c414476",
+      "year": 2020
+    },
+    {
+      "family": "Fa347a4433f23c370",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "topic": "Tdc75a23366edc6fe",
+      "year": 2022
+    },
+    {
+      "family": "Fd8ec9244d16c4706",
+      "gold": 11,
+      "hits": [
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        2,
+        1
+      ],
+      "topic": "Tdee2d42e293246c1",
+      "year": 2023
+    },
+    {
+      "family": "F6008c17bfcdc81f1",
+      "gold": 4,
+      "hits": [
+        2,
+        0,
+        2,
+        1,
+        0,
+        2,
+        3,
+        3,
+        2
+      ],
+      "topic": "Tdf9b218296045036",
+      "year": 2019
+    },
+    {
+      "family": "F7331d469372ec471",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tdfcf5c352e69ceee",
+      "year": 2021
+    },
+    {
+      "family": "Fa2d4e2d17d8bbf6b",
+      "gold": 25,
+      "hits": [
+        5,
+        0,
+        2,
+        1,
+        1,
+        3,
+        4,
+        4,
+        3
+      ],
+      "topic": "Te03622ad589273bd",
+      "year": 2025
+    },
+    {
+      "family": "Fd9f6e38885f1d98c",
+      "gold": 25,
+      "hits": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1
+      ],
+      "topic": "Te24af29cbc3db6c9",
+      "year": 2022
+    },
+    {
+      "family": "Fce829f24de0a5b3b",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Te26eb6c33459754a",
+      "year": 2021
+    },
+    {
+      "family": "F9ca8cb746d3744fd",
+      "gold": 3,
+      "hits": [
+        2,
+        0,
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "topic": "Te3cd066bf96e6ccb",
+      "year": 2022
+    },
+    {
+      "family": "F5171b06a21cfc725",
+      "gold": 4,
+      "hits": [
+        2,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3
+      ],
+      "topic": "Te3e4b2eac2b3f42d",
+      "year": 2019
+    },
+    {
+      "family": "Fc53925cc110ed1c5",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Te503a4477e0cdcec",
+      "year": 2021
+    },
+    {
+      "family": "F0c1348c18522a083",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Te5118dad80920fc7",
+      "year": 2022
+    },
+    {
+      "family": "F173d51ba1dea9c66",
+      "gold": 6,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Te57d7722dcc865e2",
+      "year": 2022
+    },
+    {
+      "family": "F138107db3bceb67b",
+      "gold": 21,
+      "hits": [
+        10,
+        1,
+        2,
+        2,
+        2,
+        4,
+        6,
+        7,
+        6
+      ],
+      "topic": "Te6f888a248cd2789",
+      "year": 2022
+    },
+    {
+      "family": "F780af9dbfb744b0e",
+      "gold": 2,
+      "hits": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "topic": "Te8800cb2f45d7ff9",
+      "year": 2021
+    },
+    {
+      "family": "F65d2bb7f5f528e36",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Te8cc43e26f2adf8c",
+      "year": 2020
+    },
+    {
+      "family": "Ff3c637d98d5cd173",
+      "gold": 30,
+      "hits": [
+        8,
+        2,
+        5,
+        2,
+        2,
+        7,
+        8,
+        7,
+        3
+      ],
+      "topic": "Teaea49346da214b0",
+      "year": 2021
+    },
+    {
+      "family": "F1932aa63e4b2b30e",
+      "gold": 2,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Teb0fc31a3d62fd18",
+      "year": 2022
+    },
+    {
+      "family": "F25d1479d18914966",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Teb55059fdbd8de1a",
+      "year": 2022
+    },
+    {
+      "family": "F509a03b3be0893d4",
+      "gold": 3,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tebc725e25a1b9c63",
+      "year": 2022
+    },
+    {
+      "family": "F02903e6a37babeb2",
+      "gold": 17,
+      "hits": [
+        8,
+        2,
+        3,
+        2,
+        4,
+        7,
+        7,
+        6,
+        5
+      ],
+      "topic": "Tec9898692e313d9b",
+      "year": 2024
+    },
+    {
+      "family": "Fb54a2d0fcc242188",
+      "gold": 5,
+      "hits": [
+        2,
+        2,
+        2,
+        3,
+        1,
+        3,
+        3,
+        3,
+        3
+      ],
+      "topic": "Tecdc8b174afaaa12",
+      "year": 2022
+    },
+    {
+      "family": "F517ff87c3c86be66",
+      "gold": 12,
+      "hits": [
+        5,
+        2,
+        2,
+        1,
+        2,
+        3,
+        4,
+        3,
+        5
+      ],
+      "topic": "Ted85754fe99efdd9",
+      "year": 2025
+    },
+    {
+      "family": "Fe4bf5f51a972df5a",
+      "gold": 3,
+      "hits": [
+        3,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1
+      ],
+      "topic": "Tedb0aa256b40b268",
+      "year": 2021
+    },
+    {
+      "family": "F4bcea306b3b98487",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Teea967a60501421d",
+      "year": 2021
+    },
+    {
+      "family": "F2e44ccdf99419cc3",
+      "gold": 1,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "topic": "Tf00bed79b3c57765",
+      "year": 2020
+    },
+    {
+      "family": "F33b309eb4fe4241a",
+      "gold": 5,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tf05eb5c76a1b3c54",
+      "year": 2019
+    },
+    {
+      "family": "F88c175c598fc55a1",
+      "gold": 10,
+      "hits": [
+        3,
+        2,
+        2,
+        1,
+        0,
+        3,
+        2,
+        2,
+        2
+      ],
+      "topic": "Tf0805c63a56fbda8",
+      "year": 2021
+    },
+    {
+      "family": "Fb84afc7d3d9468f5",
+      "gold": 8,
+      "hits": [
+        6,
+        2,
+        3,
+        0,
+        0,
+        5,
+        5,
+        5,
+        3
+      ],
+      "topic": "Tf3f14b5e565509e0",
+      "year": 2022
+    },
+    {
+      "family": "Fa577f3b8d1455a18",
+      "gold": 6,
+      "hits": [
+        1,
+        0,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        3
+      ],
+      "topic": "Tf4a5989816157a56",
+      "year": 2021
+    },
+    {
+      "family": "F485951fe9a928efa",
+      "gold": 2,
+      "hits": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        2
+      ],
+      "topic": "Tf5453e8c79c0be6c",
+      "year": 2022
+    },
+    {
+      "family": "F6e10a7fc82bdb616",
+      "gold": 1,
+      "hits": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "topic": "Tf57c3a53e7478213",
+      "year": 2020
+    },
+    {
+      "family": "F1fa563507417f035",
+      "gold": 10,
+      "hits": [
+        6,
+        2,
+        2,
+        2,
+        0,
+        6,
+        7,
+        6,
+        2
+      ],
+      "topic": "Tf619573267664d63",
+      "year": 2020
+    },
+    {
+      "family": "F5543aa23bdcf473f",
+      "gold": 1,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tf6b165bf9cd7a583",
+      "year": 2019
+    },
+    {
+      "family": "Fabcd899063b9e3c3",
+      "gold": 9,
+      "hits": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      "topic": "Tf71750c9785a6fc4",
+      "year": 2020
+    },
+    {
+      "family": "F75d28078fa107d31",
+      "gold": 2,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "topic": "Tf7b3178fe5a49199",
+      "year": 2019
+    },
+    {
+      "family": "F9b5907b047871402",
+      "gold": 8,
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "topic": "Tf83bb4d67b3e0c38",
+      "year": 2022
+    },
+    {
+      "family": "F4cf1c7cc228b78d2",
+      "gold": 5,
+      "hits": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "topic": "Tf84b2a45a37abb41",
+      "year": 2021
+    },
+    {
+      "family": "F945a4bf65f888315",
+      "gold": 51,
+      "hits": [
+        5,
+        1,
+        0,
+        1,
+        1,
+        2,
+        3,
+        3,
+        5
+      ],
+      "topic": "Tf886021bc1ffa9ca",
+      "year": 2024
+    },
+    {
+      "family": "Fe2a22825e5abb7ed",
+      "gold": 15,
+      "hits": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "topic": "Tf9fbaa209747bb28",
+      "year": 2021
+    },
+    {
+      "family": "Fa9faa6fd9f052083",
+      "gold": 7,
+      "hits": [
+        5,
+        1,
+        2,
+        1,
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "topic": "Tfa913658f74c2340",
+      "year": 2020
+    },
+    {
+      "family": "F88275f40702a6d35",
+      "gold": 19,
+      "hits": [
+        10,
+        4,
+        9,
+        8,
+        1,
+        8,
+        11,
+        11,
+        6
+      ],
+      "topic": "Tfc8d1166bc76b979",
+      "year": 2021
+    },
+    {
+      "family": "F1a2bde96d03bc812",
+      "gold": 4,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "topic": "Tfcc98f8f1678c108",
+      "year": 2022
+    },
+    {
+      "family": "F768909a6f64cafc4",
+      "gold": 4,
+      "hits": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "topic": "Tfea9fb5e420e0bd1",
+      "year": 2021
+    },
+    {
+      "family": "F402d32d33f5af8ec",
+      "gold": 9,
+      "hits": [
+        4,
+        4,
+        4,
+        4,
+        0,
+        4,
+        4,
+        4,
+        4
+      ],
+      "topic": "Tff0edd953600b80e",
+      "year": 2023
+    }
+  ]
+}

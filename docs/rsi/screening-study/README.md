@@ -4,6 +4,8 @@
 
 This directory records two offline Scientist studies of bibliographic decisions. The first asks whether feedback improves ranking and admission. The second asks whether the current admission rule can judge a proposed change to itself. A later threshold calibration replay uses an additional year and no new calls. Neither script replaces the deployed policy. No prompt contains review text. Only the protocol, numeric results and short proposed rules enter the experiment.
 
+A [follow-up on protein literature](../attribution-study/README.md) tests whether the correspondence between errors and proposals matters. A [separate post hoc calculation](calibration/support.md) checks how often a different decision changes the retained ranking.
+
 ## Reproduce the archived results
 
 From the repository root, run the following command with Python 3.12 or newer. The replay uses the standard library. It needs no account, API key, network connection or local Codex installation.

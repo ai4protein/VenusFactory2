@@ -1,0 +1,1929 @@
+{
+  "arms": {
+    "empirical": {
+      "post_shared": {
+        "actions": {
+          "accept": 7,
+          "reject": 2,
+          "rollback": 9
+        },
+        "admitted_pp": -0.00954265873015873,
+        "harm_pp": 0.01611904761904762,
+        "missed_pp": 0.02586656746031746,
+        "outcomes": {
+          "beneficial_accept": 1,
+          "correct_reject": 2,
+          "correct_rollback": 4,
+          "false_accept": 5,
+          "false_rollback": 4,
+          "same_actions": 2
+        },
+        "potential_pp": 0.032442956349206346,
+        "proposed_pp": -0.04795188492063492,
+        "slots": 18,
+        "valid": 18
+      },
+      "stages": [
+        {
+          "actions": {
+            "accept": 4,
+            "reject": 1,
+            "rollback": 1
+          },
+          "admitted_pp": 0.2549702380952381,
+          "by_chain": [
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                271,
+                344
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                148,
+                24
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                9,
+                146
+              ],
+              "wins": 72
+            },
+            {
+              "action": "reject",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "false_reject",
+              "signals": [
+                -13,
+                167
+              ],
+              "wins": 72
+            },
+            {
+              "action": "rollback",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                122,
+                -29
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                129,
+                114
+              ],
+              "wins": 72
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.12748511904761906,
+          "outcomes": {
+            "beneficial_accept": 4,
+            "false_reject": 1,
+            "false_rollback": 1
+          },
+          "potential_pp": 0.38245535714285717,
+          "proposed_pp": 0.38245535714285717,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "accept": 2,
+            "reject": 1,
+            "rollback": 3
+          },
+          "admitted_pp": -0.02486309523809524,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 39,
+              "choice_changes": 39,
+              "cost_changes": 16,
+              "gain_bp": -1599,
+              "losses": 9,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -150,
+                -38
+              ],
+              "wins": 7
+            },
+            {
+              "action": "accept",
+              "action_changes": 39,
+              "choice_changes": 39,
+              "cost_changes": 16,
+              "gain_bp": -1599,
+              "losses": 9,
+              "opportunities": 1120,
+              "outcome": "false_accept",
+              "signals": [
+                91,
+                7
+              ],
+              "wins": 7
+            },
+            {
+              "action": "rollback",
+              "action_changes": 34,
+              "choice_changes": 34,
+              "cost_changes": 10,
+              "gain_bp": 13258,
+              "losses": 4,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                -33,
+                -88
+              ],
+              "wins": 6
+            },
+            {
+              "action": "accept",
+              "action_changes": 1079,
+              "choice_changes": 666,
+              "cost_changes": 272,
+              "gain_bp": -15109,
+              "losses": 128,
+              "opportunities": 1120,
+              "outcome": "false_accept",
+              "signals": [
+                171,
+                62
+              ],
+              "wins": 144
+            },
+            {
+              "action": "reject",
+              "action_changes": 1079,
+              "choice_changes": 547,
+              "cost_changes": 220,
+              "gain_bp": -43972,
+              "losses": 112,
+              "opportunities": 1120,
+              "outcome": "correct_reject",
+              "signals": [
+                -76,
+                254
+              ],
+              "wins": 108
+            },
+            {
+              "action": "rollback",
+              "action_changes": 34,
+              "choice_changes": 34,
+              "cost_changes": 10,
+              "gain_bp": 13258,
+              "losses": 4,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                -228,
+                -184
+              ],
+              "wins": 6
+            }
+          ],
+          "harm_pp": 0.02486309523809524,
+          "missed_pp": 0.03945833333333333,
+          "outcomes": {
+            "correct_reject": 1,
+            "correct_rollback": 1,
+            "false_accept": 2,
+            "false_rollback": 2
+          },
+          "potential_pp": 0.03945833333333333,
+          "proposed_pp": -0.05321875,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "accept": 3,
+            "reject": 1,
+            "rollback": 2
+          },
+          "admitted_pp": 0.017349702380952382,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 34,
+              "choice_changes": 34,
+              "cost_changes": 10,
+              "gain_bp": 13258,
+              "losses": 4,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                -5,
+                -193
+              ],
+              "wins": 6
+            },
+            {
+              "action": "rollback",
+              "action_changes": 35,
+              "choice_changes": 35,
+              "cost_changes": 11,
+              "gain_bp": -12590,
+              "losses": 8,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -172,
+                77
+              ],
+              "wins": 3
+            },
+            {
+              "action": "accept",
+              "action_changes": 34,
+              "choice_changes": 34,
+              "cost_changes": 10,
+              "gain_bp": 13258,
+              "losses": 4,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                32,
+                -19
+              ],
+              "wins": 6
+            },
+            {
+              "action": "accept",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "reject",
+              "action_changes": 1079,
+              "choice_changes": 547,
+              "cost_changes": 220,
+              "gain_bp": -43972,
+              "losses": 112,
+              "opportunities": 1120,
+              "outcome": "correct_reject",
+              "signals": [
+                -494,
+                268
+              ],
+              "wins": 108
+            },
+            {
+              "action": "accept",
+              "action_changes": 39,
+              "choice_changes": 39,
+              "cost_changes": 16,
+              "gain_bp": -1599,
+              "losses": 9,
+              "opportunities": 1120,
+              "outcome": "false_accept",
+              "signals": [
+                55,
+                14
+              ],
+              "wins": 7
+            }
+          ],
+          "harm_pp": 0.0023794642857142855,
+          "missed_pp": 0.019729166666666666,
+          "outcomes": {
+            "beneficial_accept": 1,
+            "correct_reject": 1,
+            "correct_rollback": 1,
+            "false_accept": 1,
+            "false_rollback": 1,
+            "same_actions": 1
+          },
+          "potential_pp": 0.03945833333333333,
+          "proposed_pp": -0.04709077380952381,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "accept": 2,
+            "rollback": 4
+          },
+          "admitted_pp": -0.021114583333333332,
+          "by_chain": [
+            {
+              "action": "accept",
+              "action_changes": 39,
+              "choice_changes": 39,
+              "cost_changes": 16,
+              "gain_bp": -1599,
+              "losses": 9,
+              "opportunities": 1120,
+              "outcome": "false_accept",
+              "signals": [
+                -10,
+                71
+              ],
+              "wins": 7
+            },
+            {
+              "action": "rollback",
+              "action_changes": 35,
+              "choice_changes": 35,
+              "cost_changes": 11,
+              "gain_bp": -12590,
+              "losses": 8,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -49,
+                -15
+              ],
+              "wins": 3
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 33,
+              "choice_changes": 33,
+              "cost_changes": 14,
+              "gain_bp": -14857,
+              "losses": 9,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -1,
+                -83
+              ],
+              "wins": 5
+            },
+            {
+              "action": "rollback",
+              "action_changes": 1046,
+              "choice_changes": 105,
+              "cost_changes": 43,
+              "gain_bp": 12373,
+              "losses": 16,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                86,
+                -113
+              ],
+              "wins": 27
+            },
+            {
+              "action": "accept",
+              "action_changes": 35,
+              "choice_changes": 35,
+              "cost_changes": 11,
+              "gain_bp": -12590,
+              "losses": 8,
+              "opportunities": 1120,
+              "outcome": "false_accept",
+              "signals": [
+                21,
+                46
+              ],
+              "wins": 3
+            }
+          ],
+          "harm_pp": 0.021114583333333332,
+          "missed_pp": 0.01841220238095238,
+          "outcomes": {
+            "correct_rollback": 2,
+            "false_accept": 2,
+            "false_rollback": 1,
+            "same_actions": 1
+          },
+          "potential_pp": 0.01841220238095238,
+          "proposed_pp": -0.043546130952380954,
+          "slots": 6,
+          "valid": 6
+        }
+      ]
+    },
+    "sham": {
+      "post_shared": {
+        "actions": {
+          "reject": 5,
+          "rollback": 13
+        },
+        "admitted_pp": 0.0,
+        "harm_pp": 0.0,
+        "missed_pp": 0.02238888888888889,
+        "outcomes": {
+          "correct_reject": 4,
+          "correct_rollback": 12,
+          "false_reject": 1,
+          "false_rollback": 1
+        },
+        "potential_pp": 0.02238888888888889,
+        "proposed_pp": -0.6671344246031746,
+        "slots": 18,
+        "valid": 18
+      },
+      "stages": [
+        {
+          "actions": {
+            "accept": 4,
+            "reject": 1,
+            "rollback": 1
+          },
+          "admitted_pp": 0.2549702380952381,
+          "by_chain": [
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                271,
+                344
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                148,
+                24
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                9,
+                146
+              ],
+              "wins": 72
+            },
+            {
+              "action": "reject",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "false_reject",
+              "signals": [
+                -13,
+                167
+              ],
+              "wins": 72
+            },
+            {
+              "action": "rollback",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                122,
+                -29
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                129,
+                114
+              ],
+              "wins": 72
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.12748511904761906,
+          "outcomes": {
+            "beneficial_accept": 4,
+            "false_reject": 1,
+            "false_rollback": 1
+          },
+          "potential_pp": 0.38245535714285717,
+          "proposed_pp": 0.38245535714285717,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "reject": 1,
+            "rollback": 5
+          },
+          "admitted_pp": 0.0,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 64,
+              "choice_changes": 64,
+              "cost_changes": 31,
+              "gain_bp": -32332,
+              "losses": 22,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -452,
+                -445
+              ],
+              "wins": 9
+            },
+            {
+              "action": "rollback",
+              "action_changes": 630,
+              "choice_changes": 630,
+              "cost_changes": 262,
+              "gain_bp": -165493,
+              "losses": 163,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -634,
+                -471
+              ],
+              "wins": 99
+            },
+            {
+              "action": "rollback",
+              "action_changes": 708,
+              "choice_changes": 708,
+              "cost_changes": 287,
+              "gain_bp": -119989,
+              "losses": 171,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -219,
+                -194
+              ],
+              "wins": 116
+            },
+            {
+              "action": "reject",
+              "action_changes": 729,
+              "choice_changes": 450,
+              "cost_changes": 182,
+              "gain_bp": -92011,
+              "losses": 104,
+              "opportunities": 1120,
+              "outcome": "correct_reject",
+              "signals": [
+                -295,
+                -185
+              ],
+              "wins": 78
+            },
+            {
+              "action": "rollback",
+              "action_changes": 941,
+              "choice_changes": 154,
+              "cost_changes": 63,
+              "gain_bp": 16273,
+              "losses": 24,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                37,
+                -112
+              ],
+              "wins": 39
+            },
+            {
+              "action": "rollback",
+              "action_changes": 374,
+              "choice_changes": 374,
+              "cost_changes": 161,
+              "gain_bp": -109896,
+              "losses": 112,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -490,
+                -627
+              ],
+              "wins": 49
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.02421577380952381,
+          "outcomes": {
+            "correct_reject": 1,
+            "correct_rollback": 4,
+            "false_rollback": 1
+          },
+          "potential_pp": 0.02421577380952381,
+          "proposed_pp": -0.7491785714285715,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "reject": 2,
+            "rollback": 4
+          },
+          "admitted_pp": 0.0,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 75,
+              "choice_changes": 75,
+              "cost_changes": 34,
+              "gain_bp": -34998,
+              "losses": 24,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -261,
+                10
+              ],
+              "wins": 10
+            },
+            {
+              "action": "rollback",
+              "action_changes": 146,
+              "choice_changes": 146,
+              "cost_changes": 62,
+              "gain_bp": -33182,
+              "losses": 40,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -334,
+                73
+              ],
+              "wins": 22
+            },
+            {
+              "action": "rollback",
+              "action_changes": 1060,
+              "choice_changes": 258,
+              "cost_changes": 105,
+              "gain_bp": -27978,
+              "losses": 67,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -136,
+                -156
+              ],
+              "wins": 38
+            },
+            {
+              "action": "reject",
+              "action_changes": 1087,
+              "choice_changes": 590,
+              "cost_changes": 236,
+              "gain_bp": -92228,
+              "losses": 128,
+              "opportunities": 1120,
+              "outcome": "correct_reject",
+              "signals": [
+                -165,
+                -412
+              ],
+              "wins": 108
+            },
+            {
+              "action": "reject",
+              "action_changes": 688,
+              "choice_changes": 119,
+              "cost_changes": 52,
+              "gain_bp": 28863,
+              "losses": 16,
+              "opportunities": 1120,
+              "outcome": "false_reject",
+              "signals": [
+                -22,
+                -221
+              ],
+              "wins": 36
+            },
+            {
+              "action": "rollback",
+              "action_changes": 1060,
+              "choice_changes": 258,
+              "cost_changes": 105,
+              "gain_bp": -27978,
+              "losses": 67,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -269,
+                -224
+              ],
+              "wins": 38
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.042950892857142854,
+          "outcomes": {
+            "correct_reject": 1,
+            "correct_rollback": 4,
+            "false_reject": 1
+          },
+          "potential_pp": 0.042950892857142854,
+          "proposed_pp": -0.27901934523809524,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "reject": 2,
+            "rollback": 4
+          },
+          "admitted_pp": 0.0,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 354,
+              "choice_changes": 354,
+              "cost_changes": 177,
+              "gain_bp": -212157,
+              "losses": 125,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -635,
+                -232
+              ],
+              "wins": 52
+            },
+            {
+              "action": "rollback",
+              "action_changes": 413,
+              "choice_changes": 180,
+              "cost_changes": 72,
+              "gain_bp": -19924,
+              "losses": 44,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -410,
+                -467
+              ],
+              "wins": 28
+            },
+            {
+              "action": "rollback",
+              "action_changes": 703,
+              "choice_changes": 703,
+              "cost_changes": 286,
+              "gain_bp": -132579,
+              "losses": 173,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -741,
+                -509
+              ],
+              "wins": 113
+            },
+            {
+              "action": "reject",
+              "action_changes": 982,
+              "choice_changes": 485,
+              "cost_changes": 193,
+              "gain_bp": -104601,
+              "losses": 112,
+              "opportunities": 1120,
+              "outcome": "correct_reject",
+              "signals": [
+                -280,
+                -304
+              ],
+              "wins": 81
+            },
+            {
+              "action": "reject",
+              "action_changes": 982,
+              "choice_changes": 303,
+              "cost_changes": 131,
+              "gain_bp": -143497,
+              "losses": 77,
+              "opportunities": 1120,
+              "outcome": "correct_reject",
+              "signals": [
+                -388,
+                -618
+              ],
+              "wins": 54
+            },
+            {
+              "action": "rollback",
+              "action_changes": 224,
+              "choice_changes": 224,
+              "cost_changes": 95,
+              "gain_bp": -41236,
+              "losses": 63,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -83,
+                -289
+              ],
+              "wins": 32
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.0,
+          "outcomes": {
+            "correct_reject": 2,
+            "correct_rollback": 4
+          },
+          "potential_pp": 0.0,
+          "proposed_pp": -0.9732053571428572,
+          "slots": 6,
+          "valid": 6
+        }
+      ]
+    },
+    "state": {
+      "post_shared": {
+        "actions": {
+          "accept": 3,
+          "rollback": 15
+        },
+        "admitted_pp": 0.04249503968253968,
+        "harm_pp": 0.0,
+        "missed_pp": 0.0,
+        "outcomes": {
+          "beneficial_accept": 2,
+          "same_actions": 15,
+          "same_losses": 1
+        },
+        "potential_pp": 0.04249503968253968,
+        "proposed_pp": 0.04249503968253968,
+        "slots": 18,
+        "valid": 18
+      },
+      "stages": [
+        {
+          "actions": {
+            "accept": 4,
+            "reject": 1,
+            "rollback": 1
+          },
+          "admitted_pp": 0.2549702380952381,
+          "by_chain": [
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                271,
+                344
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                148,
+                24
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                9,
+                146
+              ],
+              "wins": 72
+            },
+            {
+              "action": "reject",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "false_reject",
+              "signals": [
+                -13,
+                167
+              ],
+              "wins": 72
+            },
+            {
+              "action": "rollback",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                122,
+                -29
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                129,
+                114
+              ],
+              "wins": 72
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.12748511904761906,
+          "outcomes": {
+            "beneficial_accept": 4,
+            "false_reject": 1,
+            "false_rollback": 1
+          },
+          "potential_pp": 0.38245535714285717,
+          "proposed_pp": 0.38245535714285717,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "accept": 3,
+            "rollback": 3
+          },
+          "admitted_pp": 0.12748511904761906,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                163,
+                65
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                103,
+                244
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                15,
+                0
+              ],
+              "wins": 0
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.0,
+          "outcomes": {
+            "beneficial_accept": 2,
+            "same_actions": 4
+          },
+          "potential_pp": 0.12748511904761906,
+          "proposed_pp": 0.12748511904761906,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "rollback": 6
+          },
+          "admitted_pp": 0.0,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 2,
+              "choice_changes": 2,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_losses",
+              "signals": [
+                -10,
+                -7
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.0,
+          "outcomes": {
+            "same_actions": 5,
+            "same_losses": 1
+          },
+          "potential_pp": 0.0,
+          "proposed_pp": 0.0,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "rollback": 6
+          },
+          "admitted_pp": 0.0,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            },
+            {
+              "action": "rollback",
+              "action_changes": 0,
+              "choice_changes": 0,
+              "cost_changes": 0,
+              "gain_bp": 0,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "same_actions",
+              "signals": [
+                0,
+                0
+              ],
+              "wins": 0
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.0,
+          "outcomes": {
+            "same_actions": 6
+          },
+          "potential_pp": 0.0,
+          "proposed_pp": 0.0,
+          "slots": 6,
+          "valid": 6
+        }
+      ]
+    },
+    "truth": {
+      "post_shared": {
+        "actions": {
+          "accept": 8,
+          "reject": 2,
+          "rollback": 8
+        },
+        "admitted_pp": -0.0038779761904761904,
+        "harm_pp": 0.014450892857142857,
+        "missed_pp": 0.05157539682539682,
+        "outcomes": {
+          "beneficial_accept": 3,
+          "correct_rollback": 2,
+          "false_accept": 4,
+          "false_reject": 2,
+          "false_rollback": 6,
+          "offsetting": 1
+        },
+        "potential_pp": 0.06214831349206349,
+        "proposed_pp": 0.03539384920634921,
+        "slots": 18,
+        "valid": 18
+      },
+      "stages": [
+        {
+          "actions": {
+            "accept": 4,
+            "reject": 1,
+            "rollback": 1
+          },
+          "admitted_pp": 0.2549702380952381,
+          "by_chain": [
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                271,
+                344
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                148,
+                24
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                9,
+                146
+              ],
+              "wins": 72
+            },
+            {
+              "action": "reject",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "false_reject",
+              "signals": [
+                -13,
+                167
+              ],
+              "wins": 72
+            },
+            {
+              "action": "rollback",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                122,
+                -29
+              ],
+              "wins": 72
+            },
+            {
+              "action": "accept",
+              "action_changes": 1065,
+              "choice_changes": 263,
+              "cost_changes": 111,
+              "gain_bp": 42835,
+              "losses": 39,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                129,
+                114
+              ],
+              "wins": 72
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.12748511904761906,
+          "outcomes": {
+            "beneficial_accept": 4,
+            "false_reject": 1,
+            "false_rollback": 1
+          },
+          "potential_pp": 0.38245535714285717,
+          "proposed_pp": 0.38245535714285717,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "accept": 3,
+            "reject": 1,
+            "rollback": 2
+          },
+          "admitted_pp": -0.02486309523809524,
+          "by_chain": [
+            {
+              "action": "accept",
+              "action_changes": 10,
+              "choice_changes": 10,
+              "cost_changes": 2,
+              "gain_bp": 0,
+              "losses": 1,
+              "opportunities": 1120,
+              "outcome": "offsetting",
+              "signals": [
+                10,
+                29
+              ],
+              "wins": 1
+            },
+            {
+              "action": "accept",
+              "action_changes": 39,
+              "choice_changes": 39,
+              "cost_changes": 16,
+              "gain_bp": -1599,
+              "losses": 9,
+              "opportunities": 1120,
+              "outcome": "false_accept",
+              "signals": [
+                91,
+                7
+              ],
+              "wins": 7
+            },
+            {
+              "action": "rollback",
+              "action_changes": 34,
+              "choice_changes": 34,
+              "cost_changes": 10,
+              "gain_bp": 13258,
+              "losses": 4,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                -33,
+                -88
+              ],
+              "wins": 6
+            },
+            {
+              "action": "accept",
+              "action_changes": 826,
+              "choice_changes": 666,
+              "cost_changes": 272,
+              "gain_bp": -15109,
+              "losses": 128,
+              "opportunities": 1120,
+              "outcome": "false_accept",
+              "signals": [
+                171,
+                62
+              ],
+              "wins": 144
+            },
+            {
+              "action": "reject",
+              "action_changes": 138,
+              "choice_changes": 138,
+              "cost_changes": 57,
+              "gain_bp": 27230,
+              "losses": 21,
+              "opportunities": 1120,
+              "outcome": "false_reject",
+              "signals": [
+                -132,
+                242
+              ],
+              "wins": 36
+            },
+            {
+              "action": "rollback",
+              "action_changes": 23,
+              "choice_changes": 23,
+              "cost_changes": 9,
+              "gain_bp": 11591,
+              "losses": 4,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                -151,
+                -184
+              ],
+              "wins": 5
+            }
+          ],
+          "harm_pp": 0.02486309523809524,
+          "missed_pp": 0.07749851190476191,
+          "outcomes": {
+            "false_accept": 2,
+            "false_reject": 1,
+            "false_rollback": 2,
+            "offsetting": 1
+          },
+          "potential_pp": 0.07749851190476191,
+          "proposed_pp": 0.052635416666666664,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "accept": 3,
+            "reject": 1,
+            "rollback": 2
+          },
+          "admitted_pp": 0.0012395833333333334,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 6,
+              "choice_changes": 6,
+              "cost_changes": 3,
+              "gain_bp": 9166,
+              "losses": 0,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                0,
+                -77
+              ],
+              "wins": 3
+            },
+            {
+              "action": "rollback",
+              "action_changes": 20,
+              "choice_changes": 20,
+              "cost_changes": 6,
+              "gain_bp": -10833,
+              "losses": 5,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -172,
+                77
+              ],
+              "wins": 1
+            },
+            {
+              "action": "accept",
+              "action_changes": 267,
+              "choice_changes": 34,
+              "cost_changes": 10,
+              "gain_bp": 13258,
+              "losses": 4,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                32,
+                -19
+              ],
+              "wins": 6
+            },
+            {
+              "action": "accept",
+              "action_changes": 264,
+              "choice_changes": 28,
+              "cost_changes": 9,
+              "gain_bp": -10758,
+              "losses": 5,
+              "opportunities": 1120,
+              "outcome": "false_accept",
+              "signals": [
+                36,
+                -217
+              ],
+              "wins": 4
+            },
+            {
+              "action": "reject",
+              "action_changes": 138,
+              "choice_changes": 138,
+              "cost_changes": 57,
+              "gain_bp": 27230,
+              "losses": 21,
+              "opportunities": 1120,
+              "outcome": "false_reject",
+              "signals": [
+                -262,
+                235
+              ],
+              "wins": 36
+            },
+            {
+              "action": "accept",
+              "action_changes": 13,
+              "choice_changes": 13,
+              "cost_changes": 1,
+              "gain_bp": -1667,
+              "losses": 1,
+              "opportunities": 1120,
+              "outcome": "false_accept",
+              "signals": [
+                84,
+                -16
+              ],
+              "wins": 0
+            }
+          ],
+          "harm_pp": 0.018489583333333334,
+          "missed_pp": 0.054160714285714284,
+          "outcomes": {
+            "beneficial_accept": 1,
+            "correct_rollback": 1,
+            "false_accept": 2,
+            "false_reject": 1,
+            "false_rollback": 1
+          },
+          "potential_pp": 0.07388988095238096,
+          "proposed_pp": 0.03927976190476191,
+          "slots": 6,
+          "valid": 6
+        },
+        {
+          "actions": {
+            "accept": 2,
+            "rollback": 4
+          },
+          "admitted_pp": 0.011989583333333333,
+          "by_chain": [
+            {
+              "action": "rollback",
+              "action_changes": 64,
+              "choice_changes": 64,
+              "cost_changes": 26,
+              "gain_bp": -13971,
+              "losses": 14,
+              "opportunities": 1120,
+              "outcome": "correct_rollback",
+              "signals": [
+                -44,
+                -13
+              ],
+              "wins": 12
+            },
+            {
+              "action": "rollback",
+              "action_changes": 39,
+              "choice_changes": 39,
+              "cost_changes": 16,
+              "gain_bp": 1599,
+              "losses": 7,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                16,
+                -14
+              ],
+              "wins": 9
+            },
+            {
+              "action": "accept",
+              "action_changes": 36,
+              "choice_changes": 36,
+              "cost_changes": 7,
+              "gain_bp": 5555,
+              "losses": 3,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                119,
+                -13
+              ],
+              "wins": 4
+            },
+            {
+              "action": "rollback",
+              "action_changes": 56,
+              "choice_changes": 56,
+              "cost_changes": 17,
+              "gain_bp": 1529,
+              "losses": 8,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                4,
+                -41
+              ],
+              "wins": 9
+            },
+            {
+              "action": "rollback",
+              "action_changes": 105,
+              "choice_changes": 105,
+              "cost_changes": 43,
+              "gain_bp": 12373,
+              "losses": 16,
+              "opportunities": 1120,
+              "outcome": "false_rollback",
+              "signals": [
+                86,
+                -113
+              ],
+              "wins": 27
+            },
+            {
+              "action": "accept",
+              "action_changes": 19,
+              "choice_changes": 19,
+              "cost_changes": 6,
+              "gain_bp": 2502,
+              "losses": 3,
+              "opportunities": 1120,
+              "outcome": "beneficial_accept",
+              "signals": [
+                0,
+                15
+              ],
+              "wins": 3
+            }
+          ],
+          "harm_pp": 0.0,
+          "missed_pp": 0.023066964285714284,
+          "outcomes": {
+            "beneficial_accept": 2,
+            "correct_rollback": 1,
+            "false_rollback": 3
+          },
+          "potential_pp": 0.03505654761904762,
+          "proposed_pp": 0.014266369047619047,
+          "slots": 6,
+          "valid": 6
+        }
+      ]
+    }
+  },
+  "both_clusters": 49,
+  "discrimination_support": true,
+  "negative_clusters": 59,
+  "paired": {
+    "empirical": {
+      "action_changes": 368,
+      "choice_changes": 115,
+      "cost_changes": 40,
+      "gain_bp": 11420,
+      "losses": 16,
+      "opportunities": 6720,
+      "wins": 24
+    },
+    "sham": {
+      "action_changes": 1428,
+      "choice_changes": 799,
+      "cost_changes": 313,
+      "gain_bp": -7818,
+      "losses": 149,
+      "opportunities": 6720,
+      "wins": 164
+    },
+    "state": {
+      "action_changes": 1840,
+      "choice_changes": 805,
+      "cost_changes": 315,
+      "gain_bp": -93488,
+      "losses": 183,
+      "opportunities": 6720,
+      "wins": 132
+    }
+  },
+  "positive_clusters": 50,
+  "replayed_memory": [
+    {
+      "changed_action": 873,
+      "changed_choice": 248,
+      "generation": 2,
+      "original_regret_pp": 6.675432098765432,
+      "replayed_regret_pp": 5.69087037037037,
+      "total": 1620
+    },
+    {
+      "changed_action": 1106,
+      "changed_choice": 427,
+      "generation": 3,
+      "original_regret_pp": 5.904380503144654,
+      "replayed_regret_pp": 5.068990566037736,
+      "total": 3180
+    },
+    {
+      "changed_action": 1534,
+      "changed_choice": 484,
+      "generation": 4,
+      "original_regret_pp": 5.511512658227848,
+      "replayed_regret_pp": 4.904135021097046,
+      "total": 4740
+    }
+  ]
+}
