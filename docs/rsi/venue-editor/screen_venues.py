@@ -70,7 +70,12 @@ def verify_receipts(directory):
         last = start
         stamp = event["request"]
         require(stamp not in completed,"repeated success")
-        if "error" in event:
+        # A socket read can abort outside the original fetcher's caught errors.
+        # Its finally block still appends the unchanged request-only receipt.
+        if set(event)=={"at","attempt","endpoint","request"} and event["endpoint"]=="efetch":
+            unresolved.add(stamp)
+            failed[("efetch","interrupted")] += 1
+        elif "error" in event:
             unresolved.add(stamp)
             failed[(event["endpoint"],event["error"])] += 1
         else:

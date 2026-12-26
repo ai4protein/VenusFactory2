@@ -96,6 +96,21 @@ class Coverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"unmatched failed requests"):
             sc.verify_receipts(self.base)
 
+    def test_interrupted_read_requires_exact_success(self):
+        path = self.base/"metadata.jsonl"
+        records = path.read_bytes().splitlines(keepends=True)
+        last = enroll.json.loads(records[-1])
+        pending = {k:last[k] for k in ("at","endpoint","request")}
+        pending["attempt"] = 1
+        prefix = b"".join(records[:-1])+enroll.source.encoded(pending)
+        path.write_bytes(prefix)
+        with self.assertRaisesRegex(ValueError,"unmatched failed requests"):
+            sc.verify_receipts(self.base)
+        path.write_bytes(prefix+records[-1])
+        report = sc.verify_receipts(self.base)
+        self.assertEqual(report["failures"],1)
+        self.assertEqual(report["reasons"],{"efetch-interrupted":1})
+
     def test_lost_log_entry(self):
         path = self.base/"metadata.jsonl"
         path.write_bytes(b"".join(path.read_bytes().splitlines(keepends=True)[:-1]))
