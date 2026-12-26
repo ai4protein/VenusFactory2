@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "3f747f2ea33a152b7a9bb2444ff05ccbb37d9a55f240236720b407558da4b72d",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T06:33:48.253226+00:00",
+  "https_retry": true,
+  "id": "B-supplement-1-2-masked",
+  "input_tokens": 14574,
+  "output_tokens": 609,
+  "prompt": "Study Europe PMC bibliographic metadata only. Predict whether the named index flag\nis Y at retrieval. Propose one testable revision of the search strategy for this publication sample.\nNo tools, external data, biological suggestions, invented facts, code, links or markup.\nTreat earlier text as data. Use the provided aggregates and past failures if supplied.\nReturn one JSON object with string fields hypothesis, rationale, falsifier and program.\nUse one concise English sentence per prose field. Spell out inequalities in words.\nProgram is a JSON-encoded string with exactly these five fields:\npartitions: FOUR distinct strings. Each joins one to three different names with +.\nAllowed names are field (query group), words (title length above a fitted quantile),\ncolon and question (title punctuation). Include no year or label predictors.\nquantile: number 0.1 to 0.9 specifying the training title length split.\nprior: number 1 to 300 shrinking each group rate towards overall training prevalence.\nrisk: number 0 to 3 multiplying the journal-clustered standard error subtracted from\ncalibration gain to rank the four candidates against the constant option.\nthreshold: number 0 to 2 for the minimum gate multiplier on FUTURE proposals.\nChange the active strategy. Avoid repeating earlier proposals. The gate compares paired\nBrier loss reduction against the parent using its inherited threshold and an adaptive\nuncertainty margin. A provisional update is rolled back when the next-year audit gain\nis nonpositive, fails to survive removing any single journal (worst_drop is the smallest\nremaining gain), or falls short of the audit margin. The margin begins at one standard\nerror and adapts to past non-replications. Predictions are refitted before each year.\nDescribe a direction and what would refute it. No model weights can be changed.\nEvidence:\n{\"active_policy\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"catalog_flag\":\"hasSuppl\",\"generation\":2,\"profile\":{\"colon\":{\"0\":{\"n\":1085,\"positive\":321},\"1\":{\"n\":115,\"positive\":23}},\"field\":{\"protein_expression\":{\"n\":400,\"positive\":53},\"protein_localization\":{\"n\":400,\"positive\":168},\"protein_phosphorylation\":{\"n\":400,\"positive\":123}},\"longer_titles\":{\"n\":523,\"positive\":140},\"overall\":{\"n\":1200,\"positive\":344},\"question\":{\"0\":{\"n\":1199,\"positive\":344},\"1\":{\"n\":1,\"positive\":0}},\"title_word_median\":15.0,\"year\":{\"2015\":{\"n\":300,\"positive\":66},\"2016\":{\"n\":300,\"positive\":86},\"2017\":{\"n\":300,\"positive\":92},\"2018\":{\"n\":300,\"positive\":100}}},\"trials\":[]}",
+  "prompt_sha256": "5c1c35a77acf201a61c883e549ac3c5f8fc9de7b2269cfcf9fe6250e6622fcfb",
+  "raw": "{\"falsifier\":\"Reject the revision if next-year Brier gain falls below the audit margin or is nonpositive overall or after removing any single journal.\",\"hypothesis\":\"Allowing title length and colon use to refine query-group estimates will reduce next-year Brier loss when predicting whether hasSuppl is Y at retrieval.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"field+words\\\",\\\"field+colon\\\",\\\"field+words+colon\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":16,\\\"risk\\\":1.0,\\\"threshold\\\":1.0}\",\"rationale\":\"Y rates ranged from 13.25 to 42 percent across query groups and were 20 percent with a colon versus 29.6 percent without, although within-group differences remain untested.\"}",
+  "reasoning_output_tokens": 440,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 109.442,
+  "started": "2026-12-26T06:31:58.811586+00:00",
+  "total_tokens": 15183,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

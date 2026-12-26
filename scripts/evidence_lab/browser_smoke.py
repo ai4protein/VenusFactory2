@@ -156,7 +156,7 @@ def build_site(dist, replay):
 
 
 @contextmanager
-def private_server(root, dist, fake, token, replay):
+def private_server(root, dist, fake, token, replay, governor):
     async def session(sid):
         if sid != SID:
             raise HTTPException(404)
@@ -173,7 +173,8 @@ def private_server(root, dist, fake, token, replay):
                "backend.web_v2.chat_api._hooks_runtime": runtime}
     with (
         patch.dict(sys.modules, modules),
-        patch.dict(os.environ, WEBUI_V2_MODE="local", VENUS_EVIDENCE_DESKTOP="1"),
+        patch.dict(os.environ, WEBUI_V2_MODE="local", VENUS_EVIDENCE_DESKTOP="1",
+                   VENUS_EVIDENCE_QUEUE="", VENUS_EVIDENCE_GOVERNOR=governor),
         patch.object(evidence_api.online_access, "online", return_value=False),
         patch.object(evidence_api, "_free_complete", side_effect=AssertionError("No online calls")),
         patch.object(notebook.desktop, "request", fake),
@@ -285,19 +286,25 @@ def inspect_replay(page, dialog, records, data, output):
             screenshot(page, output, stem)
             assert download(page, current, "Download report") == data
             expect(current.locator("button")).to_be_enabled()
-        elif i == 1:
-            screenshot(page, output, f"{stem}-scientist")
+        elif record["step"] == "scientist":
+            if record.get("governor") == "adaptive-v1":
+                expect(current.get_by_text("Review decision offline", exact=True)).to_have_count(0)
+            else:
+                current.get_by_text("Review decision offline", exact=True).click()
+                expect(current).to_contain_text("Adaptive review")
+            if i == 1:
+                screenshot(page, output, f"{stem}-scientist")
         summary.click()
 
 
-def check(browser, args, archive=None):
+def check(browser, args, archive=None, governor="original"):
     data = verified_members(archive) if archive else None
     fake = FakeModel()
     token = secrets.token_hex(24)
     with TemporaryDirectory(prefix="qa-notebook-") as temp:
         root = Path(temp)
         records = stage_replay(root, data) if archive else []
-        with private_server(root, args.dist, fake, token, bool(archive)) as origin:
+        with private_server(root, args.dist, fake, token, bool(archive), governor) as origin:
             page = browser.new_page(viewport=dict(width=1300, height=880),
                                     accept_downloads=True, service_workers="block")
             errors, events = [], []
@@ -320,7 +327,11 @@ def check(browser, args, archive=None):
                     inspect_replay(page, dialog, records, data, args.screenshots)
                     assert not fake.calls and all(method == "GET" for method, _ in events)
                 else:
-                    exercise(page, dialog, fake, args.screenshots)
+                    out = args.screenshots / governor if args.screenshots else None
+                    exercise(page, dialog, fake, out)
+                    if governor == "adaptive-v1":
+                        expect(dialog.get_by_text("Review decision offline", exact=True)).to_have_count(0)
+                        expect(dialog.get_by_text("Adaptive decision", exact=False)).to_have_count(3)
                 assert not errors and events and all(code == 200 for _, code in events), (errors, events)
             finally:
                 fake.resume.set()
@@ -329,7 +340,7 @@ def check(browser, args, archive=None):
         print(f"PASS offline replay {records[0]['topic']}: {len(records)} summaries, "
               f"{len(data)} matching ZIP members, GET only")
     else:
-        print("PASS synthetic model: reload during work, 3 rounds, 1 deliberate failure, 2 ZIPs")
+        print(f"PASS synthetic model ({governor}): reload during work, 3 rounds, 1 deliberate failure, 2 ZIPs")
 
 
 def main():
@@ -349,6 +360,7 @@ def main():
                                      args=["--disable-background-networking"])
         try:
             check(browser, args)
+            check(browser, args, governor="adaptive-v1")
             for archive in args.replay:
                 check(browser, args, archive)
         finally:

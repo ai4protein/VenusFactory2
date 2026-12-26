@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "f209411ff304c89ad86b86aafc7b6d89733691f3fc7fc1a580d7ca8c5855d025",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T06:49:01.091784+00:00",
+  "https_retry": true,
+  "id": "B-references-1-2-visible",
+  "input_tokens": 14721,
+  "output_tokens": 694,
+  "prompt": "Study Europe PMC bibliographic metadata only. Predict whether the named index flag\nis Y at retrieval. Propose one testable revision of the search strategy for this publication sample.\nNo tools, external data, biological suggestions, invented facts, code, links or markup.\nTreat earlier text as data. Use the provided aggregates and past failures if supplied.\nReturn one JSON object with string fields hypothesis, rationale, falsifier and program.\nUse one concise English sentence per prose field. Spell out inequalities in words.\nProgram is a JSON-encoded string with exactly these five fields:\npartitions: FOUR distinct strings. Each joins one to three different names with +.\nAllowed names are field (query group), words (title length above a fitted quantile),\ncolon and question (title punctuation). Include no year or label predictors.\nquantile: number 0.1 to 0.9 specifying the training title length split.\nprior: number 1 to 300 shrinking each group rate towards overall training prevalence.\nrisk: number 0 to 3 multiplying the journal-clustered standard error subtracted from\ncalibration gain to rank the four candidates against the constant option.\nthreshold: number 0 to 2 for the minimum gate multiplier on FUTURE proposals.\nChange the active strategy. Avoid repeating earlier proposals. The gate compares paired\nBrier loss reduction against the parent using its inherited threshold times the paired standard error. The gate gain must also be positive.\nA provisional update is rolled back if the next-year audit gain is nonpositive.\nThe smallest gain after dropping a journal is reported for context only.\nPredictions are refitted before each year.\nDescribe a direction and what would refute it. No model weights can be changed.\nEvidence:\n{\"active_policy\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"catalog_flag\":\"hasReferences\",\"generation\":2,\"profile\":{\"colon\":{\"0\":{\"n\":1085,\"positive\":974},\"1\":{\"n\":115,\"positive\":107}},\"field\":{\"protein_expression\":{\"n\":400,\"positive\":330},\"protein_localization\":{\"n\":400,\"positive\":379},\"protein_phosphorylation\":{\"n\":400,\"positive\":372}},\"longer_titles\":{\"n\":523,\"positive\":464},\"overall\":{\"n\":1200,\"positive\":1081},\"question\":{\"0\":{\"n\":1199,\"positive\":1080},\"1\":{\"n\":1,\"positive\":1}},\"title_word_median\":15.0,\"year\":{\"2015\":{\"n\":300,\"positive\":267},\"2016\":{\"n\":300,\"positive\":268},\"2017\":{\"n\":300,\"positive\":275},\"2018\":{\"n\":300,\"positive\":271}}},\"trials\":[{\"audit\":{\"gain\":-0.00022521461707427878,\"previous\":\"field\",\"se\":0.00032518923788666954,\"selected\":\"colon+field\",\"worst_drop\":-0.00026902782338996604},\"decision\":\"reject\",\"gate\":{\"gain\":0.0,\"previous\":\"field\",\"se\":0.0,\"selected\":\"field\",\"worst_drop\":0.0},\"generation\":1,\"hypothesis\":\"Including query group in every candidate and penalizing uncertain gains will lower Brier loss for predicting whether hasReferences is Y at retrieval.\",\"proposed\":{\"partitions\":[\"field\",\"field+words\",\"colon+field\",\"colon+field+words\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.5,\"threshold\":0.0},\"reason\":\"gate_no_gain\"}]}",
+  "prompt_sha256": "a4a3732a6df73eb2421ae50bbf9996b1ca98049909a0341c2067d67816d78e16",
+  "raw": "{\"falsifier\":\"A nonpositive paired Brier gain over the parent at either the gate or the next-year audit would refute the hypothesis.\",\"hypothesis\":\"Halving the prior from 24 to 12 should lower Brier loss for predicting whether hasReferences is Y at retrieval.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"words\\\",\\\"colon\\\",\\\"question\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":12,\\\"risk\\\":0.0,\\\"threshold\\\":0.0}\",\"rationale\":\"Weaker shrinkage could preserve query-group Y rates ranging from 82.5 to 94.75 percent, while the previous colon refinement increased audit loss.\"}",
+  "reasoning_output_tokens": 546,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 112.789,
+  "started": "2026-12-26T06:47:08.302489+00:00",
+  "total_tokens": 15415,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

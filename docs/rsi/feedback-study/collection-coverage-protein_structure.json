@@ -1,0 +1,55 @@
+{
+  "method": "2025 cursor coverage check from *, pages of 500, prior archive and previous CSV PMID exclusions. No outcomes inspected.",
+  "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein structure\"",
+  "pages": [
+    {
+      "page": 1,
+      "utc": "2026-12-26T06:23:54+00:00",
+      "response_sha256": "bcd825568995a15449b81b3640eda047b7f8c2739f4a86c3d970660c5b17e76e",
+      "hits": 1633,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 498,
+        "invalid_metadata": 2
+      }
+    },
+    {
+      "page": 2,
+      "utc": "2026-12-26T06:24:01+00:00",
+      "response_sha256": "1f7b53e85fd17019ac140818f94e3af1949e060ebd52bb073fc76d3b58bc1a7a",
+      "hits": 1633,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 499,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "page": 3,
+      "utc": "2026-12-26T06:24:11+00:00",
+      "response_sha256": "6ae6227b67c81858475a4cdc879ea78aa6c8a63b91458847c0b61188de055e11",
+      "hits": 1633,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 500
+      }
+    },
+    {
+      "page": 4,
+      "utc": "2026-12-26T06:24:14+00:00",
+      "response_sha256": "bfa1711ff41ebc2a256c5f2ad1f656cea4375e4ead830adbc70caa9ff6294975",
+      "hits": 1633,
+      "received": 134,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 134
+      }
+    }
+  ],
+  "unique_IDS": 1633,
+  "eligible_to_quota": 0,
+  "request_failures": []
+}

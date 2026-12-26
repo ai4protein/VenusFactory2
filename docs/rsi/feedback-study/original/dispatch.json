@@ -1,0 +1,65 @@
+{
+  "effort": "ultra",
+  "inputs": {
+    "PROTOCOL.md": "8bb9df5c638d045585e0fddc0d6fb65eb451e12b015d9cc05b46ee98b7e82030",
+    "desktop.py": "5d05ee833f9a7b8b38976a586571713aaa8bbcf9ba0624a010bbf53ecce4291f",
+    "engine.py": "2d88b8941c5bc57828a7aef13adf17a59da48420f3e8cfc399830b7865d95b2d",
+    "feedback.py": "d45e1ee44da8de52ae325694a33cd7082a6b76f9f84653e1542b2eddee3f5e5c",
+    "original.py": "438c415995bf281d3e930ebcd38adeb38c6c5582b512d41f2321460f6a41e689",
+    "prompts.py": "e247245dfc9d78743d16413c76096897dc0f7f27c692565d2f3d5e949ebfab34",
+    "provenance.json": "f353f39b771b4e5df78705439585f72f886f764b03ba77db7a1d75db7b66ab0b",
+    "records.csv": "64579ecd59deb5f285280c1b93f5c877d7dd2e5a7cc58a6c5e131e877e7ae6fd",
+    "run_feedback.py": "5924b0a670680379b68c77456f8c8ff53ac6f3926117de6e969b0b58dcca0386"
+  },
+  "order": [
+    "A-references-1-1-shared",
+    "A-supplement-1-1-shared",
+    "B-references-1-1-shared",
+    "B-supplement-1-1-shared",
+    "A-references-1-2-visible",
+    "A-references-1-2-masked",
+    "A-supplement-1-2-masked",
+    "A-supplement-1-2-visible",
+    "B-references-1-2-visible",
+    "B-references-1-2-masked",
+    "B-supplement-1-2-masked",
+    "B-supplement-1-2-visible",
+    "A-references-1-3-masked",
+    "A-references-1-3-visible",
+    "A-supplement-1-3-visible",
+    "A-supplement-1-3-masked",
+    "B-references-1-3-masked",
+    "B-references-1-3-visible",
+    "B-supplement-1-3-visible",
+    "B-supplement-1-3-masked",
+    "A-references-1-4-visible",
+    "A-references-1-4-masked",
+    "A-supplement-1-4-masked",
+    "A-supplement-1-4-visible",
+    "B-references-1-4-visible",
+    "B-references-1-4-masked",
+    "B-supplement-1-4-masked",
+    "B-supplement-1-4-visible"
+  ],
+  "probes": 4,
+  "requested": "gpt-6.3-astra",
+  "schedule": [
+    [
+      2017,
+      2018
+    ],
+    [
+      2019,
+      2020
+    ],
+    [
+      2021,
+      2022
+    ],
+    [
+      2023,
+      2024
+    ]
+  ],
+  "timeout": 360
+}

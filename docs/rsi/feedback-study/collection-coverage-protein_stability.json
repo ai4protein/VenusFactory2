@@ -1,0 +1,42 @@
+{
+  "method": "2025 cursor coverage check from *, pages of 500, prior archive and previous CSV PMID exclusions. No outcomes inspected.",
+  "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein stability\"",
+  "pages": [
+    {
+      "page": 1,
+      "utc": "2026-12-26T06:23:53+00:00",
+      "response_sha256": "cea77f638d346126f99177b4f69ca654206694d1805f2301faa35c57e3a0bbb7",
+      "hits": 1181,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 500
+      }
+    },
+    {
+      "page": 2,
+      "utc": "2026-12-26T06:23:58+00:00",
+      "response_sha256": "823d74fc2466fe22618e12f61c416b7ba11caf34be7cf376b3f6f6463b5c42e1",
+      "hits": 1181,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 500
+      }
+    },
+    {
+      "page": 3,
+      "utc": "2026-12-26T06:24:07+00:00",
+      "response_sha256": "c276dc7f545de56da9001ff1ee4101f4cfee46354626824969ac4c5cf27b589c",
+      "hits": 1181,
+      "received": 181,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 181
+      }
+    }
+  ],
+  "unique_IDS": 1181,
+  "eligible_to_quota": 0,
+  "request_failures": []
+}

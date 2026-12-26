@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "e49603d9b75df2d066c317c836c453c4f3ed1b1d161a3b8c097cad69b92df71c",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T06:46:59.387536+00:00",
+  "https_retry": true,
+  "id": "B-references-1-1-shared",
+  "input_tokens": 14516,
+  "output_tokens": 451,
+  "prompt": "Study Europe PMC bibliographic metadata only. Predict whether the named index flag\nis Y at retrieval. Propose one testable revision of the search strategy for this publication sample.\nNo tools, external data, biological suggestions, invented facts, code, links or markup.\nTreat earlier text as data. Use the provided aggregates and past failures if supplied.\nReturn one JSON object with string fields hypothesis, rationale, falsifier and program.\nUse one concise English sentence per prose field. Spell out inequalities in words.\nProgram is a JSON-encoded string with exactly these five fields:\npartitions: FOUR distinct strings. Each joins one to three different names with +.\nAllowed names are field (query group), words (title length above a fitted quantile),\ncolon and question (title punctuation). Include no year or label predictors.\nquantile: number 0.1 to 0.9 specifying the training title length split.\nprior: number 1 to 300 shrinking each group rate towards overall training prevalence.\nrisk: number 0 to 3 multiplying the journal-clustered standard error subtracted from\ncalibration gain to rank the four candidates against the constant option.\nthreshold: number 0 to 2 for the minimum gate multiplier on FUTURE proposals.\nChange the active strategy. Avoid repeating earlier proposals. The gate compares paired\nBrier loss reduction against the parent using its inherited threshold times the paired standard error. The gate gain must also be positive.\nA provisional update is rolled back if the next-year audit gain is nonpositive.\nThe smallest gain after dropping a journal is reported for context only.\nPredictions are refitted before each year.\nDescribe a direction and what would refute it. No model weights can be changed.\nEvidence:\n{\"active_policy\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"catalog_flag\":\"hasReferences\",\"generation\":1,\"profile\":{\"colon\":{\"0\":{\"n\":549,\"positive\":487},\"1\":{\"n\":51,\"positive\":48}},\"field\":{\"protein_expression\":{\"n\":200,\"positive\":161},\"protein_localization\":{\"n\":200,\"positive\":186},\"protein_phosphorylation\":{\"n\":200,\"positive\":188}},\"longer_titles\":{\"n\":263,\"positive\":231},\"overall\":{\"n\":600,\"positive\":535},\"question\":{\"0\":{\"n\":600,\"positive\":535}},\"title_word_median\":15.0,\"year\":{\"2015\":{\"n\":300,\"positive\":267},\"2016\":{\"n\":300,\"positive\":268}}},\"trials\":[]}",
+  "prompt_sha256": "2bdab0496cfa3c4fa558a1209dda80e863866ed6c4e0c80d4c4a68e3101c51db",
+  "raw": "{\"falsifier\":\"The revision fails if paired Brier loss reduction against the parent is zero or less at the gate or next-year audit.\",\"hypothesis\":\"Including query group in every candidate and penalizing uncertain gains will lower Brier loss for predicting whether hasReferences is Y at retrieval.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"field+words\\\",\\\"field+colon\\\",\\\"field+words+colon\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":24,\\\"risk\\\":0.5,\\\"threshold\\\":0.0}\",\"rationale\":\"Observed Y rates ranged from 80.5 to 94 percent across query groups, while only 51 titles contained a colon and none contained a question mark.\"}",
+  "reasoning_output_tokens": 295,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 102.271,
+  "started": "2026-12-26T06:45:17.116821+00:00",
+  "total_tokens": 14967,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

@@ -1,0 +1,1341 @@
+{
+  "source": "Europe PMC",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "started_utc": "2026-12-26T06:24:46+00:00",
+  "result_type": "lite",
+  "panels": {
+    "A": [
+      "protein_aggregation",
+      "protein_binding",
+      "protein_conformation"
+    ],
+    "B": [
+      "protein_expression",
+      "protein_localization",
+      "protein_phosphorylation"
+    ]
+  },
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "target_per_stratum": 100,
+  "page_size": 500,
+  "previous_samples": [
+    {
+      "path": "scientist-review-v4/dataset/records.jsonl",
+      "sha256": "485c501801c0491f49a67adae0670c82a59309b1350f5343f40d3671462cdb2b",
+      "rows": 26563
+    },
+    {
+      "path": "scientist-protein-evidence-v5/input/records.jsonl",
+      "sha256": "e49837019971b5e127c140989ddb55493ca80b25939d1b2f5e47377e9a7c1095",
+      "rows": 2932
+    },
+    {
+      "path": "scientist-codex-pilot/input/records.jsonl",
+      "sha256": "76fef2f61231f6d2a284a09752fdf10399462740598fc171a27b06166dda1300",
+      "rows": 3722
+    },
+    {
+      "path": "src/agent/scientist/evidence_lab/data/records.csv",
+      "rows": 2700,
+      "sha256": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47"
+    },
+    {
+      "path": "docs/rsi/evidence-lab/external/records.csv",
+      "rows": 1200,
+      "sha256": "26c27ec156c3e4b82558e7a15d1b5fb6b561552deee656a330ca08952d24223a"
+    }
+  ],
+  "lookup": {
+    "query": "SRC:MED AND EXT_ID:(PMIDs joined by OR)",
+    "order": "Concatenate the two prior CSVs in manifest order, retaining their row order. Batches start at 1.",
+    "batch_size": 120,
+    "queries": [
+      {
+        "batch": 1,
+        "utc": "2026-12-26T06:24:49+00:00",
+        "response_sha256": "09beffdd88e74aff1b7aee662a4151656e026bcd14aabf32d76a11d161af87dd",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 2,
+        "utc": "2026-12-26T06:24:49+00:00",
+        "response_sha256": "86d61196c3a805daf8e874b58fe8a562ab6bd4e9380c161ba73696db90b8b579",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 3,
+        "utc": "2026-12-26T06:24:49+00:00",
+        "response_sha256": "182fda58382f0234bbd34a9d2f2765532a921f6639161648c927dfbe3dd430ef",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 4,
+        "utc": "2026-12-26T06:24:52+00:00",
+        "response_sha256": "b5f6e1c3e15685885ae6cbf5083fadd5aac6e29d1ad93b6a476ddf9dac1fcef2",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 5,
+        "utc": "2026-12-26T06:24:52+00:00",
+        "response_sha256": "f46ab427bf106efe59f48211e7a8ea3db1bb5200f0b633d3fc441bbfb55dfc55",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 6,
+        "utc": "2026-12-26T06:24:53+00:00",
+        "response_sha256": "cde34b239bf561e45512c9a1fdec0287f6e6a8ed82ab6fa330d5cd88338481e6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 7,
+        "utc": "2026-12-26T06:24:55+00:00",
+        "response_sha256": "72ea6f7a0d501eb3fa1d7ac292975f90d6217c9c45ca61a64d4dd476323aceae",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 8,
+        "utc": "2026-12-26T06:24:58+00:00",
+        "response_sha256": "daba8c853bb987ecba2de5b29f9685b48dd56d819da3761e7b05b0461a065a99",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 9,
+        "utc": "2026-12-26T06:24:57+00:00",
+        "response_sha256": "6bdb591e165608d45f31f16ab91b890d04716c8494aa06aa728137122d5c761b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 10,
+        "utc": "2026-12-26T06:24:59+00:00",
+        "response_sha256": "8a88cf576bb0f9ce1a2a3b6c8c29d68e133c32e69d2ceb128788ba19e1545ca5",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 11,
+        "utc": "2026-12-26T06:25:00+00:00",
+        "response_sha256": "42219c767821becd0198dd0f4ee5e3faa32546b9c3fc602d466d533ccf7679aa",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 12,
+        "utc": "2026-12-26T06:25:01+00:00",
+        "response_sha256": "c310266757f67a03b3d8a54ec5a90c9db138b9a3fbac0519533401cb18558494",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 13,
+        "utc": "2026-12-26T06:25:02+00:00",
+        "response_sha256": "8d95bca9de81b258506f305ec7407209976d92cb9990109d2720b58fb61df5a7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 14,
+        "utc": "2026-12-26T06:25:03+00:00",
+        "response_sha256": "84ec610aa4a9fc620b424f380f6219062f4ff9f0af9ed3f5b10b7d3cc729c6b7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 15,
+        "utc": "2026-12-26T06:25:04+00:00",
+        "response_sha256": "2c84b77edc19840c9ba4f169f6176cd9cdf217c931c91395624fbc4d738fc81b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 16,
+        "utc": "2026-12-26T06:25:05+00:00",
+        "response_sha256": "4a619a5dd3615c5c8ea012cd3f14bd75decdd15c34159d9766662c926ddd390a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 17,
+        "utc": "2026-12-26T06:25:07+00:00",
+        "response_sha256": "b434c072b1ee6117eb24c9f2382a65a89f4310742e08906d8191f9772b3055e9",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 18,
+        "utc": "2026-12-26T06:25:08+00:00",
+        "response_sha256": "4427ee562e4ecd8a1ac39ea0613f179237afbc2493161774e776692cc547c2cd",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 19,
+        "utc": "2026-12-26T06:25:09+00:00",
+        "response_sha256": "ef2b1b74b451c8a3521fa85c8beafd7c56b4ec9a8803c78e3c4e9a9b99c33738",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 20,
+        "utc": "2026-12-26T06:25:10+00:00",
+        "response_sha256": "5bb19a7d8252186029b309c59f576730dee1b95ebfdae361b3a0d6580c5e3139",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 21,
+        "utc": "2026-12-26T06:25:11+00:00",
+        "response_sha256": "da66f7be4a025039d57090988bfde5ec045947b20813fab91ddf0b8987c8d85f",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 22,
+        "utc": "2026-12-26T06:25:12+00:00",
+        "response_sha256": "9840e14aaa90073f580578fb97058f2c1618d8f75c92c711e94cef3d0fd93c6b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 23,
+        "utc": "2026-12-26T06:25:14+00:00",
+        "response_sha256": "505054769d0ba0a405f7f0241af8297a7ee2a67f1a0823852904bd9583537086",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 24,
+        "utc": "2026-12-26T06:25:15+00:00",
+        "response_sha256": "215e95e84e7b1dc3ae3ae98044d393d76195c3353f8f5a142a00291f58fdbe4c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 25,
+        "utc": "2026-12-26T06:25:15+00:00",
+        "response_sha256": "20039a8a48dac751e0a5b5f993973348f38c24b7b29a37a499b72dd5e78aebb6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 26,
+        "utc": "2026-12-26T06:25:17+00:00",
+        "response_sha256": "068835e2689713348a06c843215a67821d13a4246c785153e138d08645c7af44",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 27,
+        "utc": "2026-12-26T06:25:18+00:00",
+        "response_sha256": "8754f481b8851da602aebfa042f30fc8eb2e50778ce1b3553b951683e78a6d74",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 28,
+        "utc": "2026-12-26T06:25:19+00:00",
+        "response_sha256": "5fc17bb481e38d8e290f142b57f4d5a1efeb32389ef884ecb25c12b348738071",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 29,
+        "utc": "2026-12-26T06:25:20+00:00",
+        "response_sha256": "07c15f1d7adcf904b1ae78cd7c43a0f17057af7e39b4183754a05b2920e7713c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 30,
+        "utc": "2026-12-26T06:25:21+00:00",
+        "response_sha256": "7a1b344761b3f8bc1b66e855ab76ed09553f24cf554a5500fdfc2a20ec22603d",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 31,
+        "utc": "2026-12-26T06:25:24+00:00",
+        "response_sha256": "6ddd3d44748a8151999bf25bd0fe7c9afb88c5c56d4bae50f2e60a9b75994231",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 32,
+        "utc": "2026-12-26T06:25:24+00:00",
+        "response_sha256": "de2af82e3c1fecae490fc92bf68fda96ad690ca5f4aab59b6727c6fd19a69be4",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 33,
+        "utc": "2026-12-26T06:25:24+00:00",
+        "response_sha256": "f9b7eb3bbb4730ea72bd8d838608cb6bfa857ce961eb8a99c1dd7a8ebe89b9f0",
+        "hits": 60,
+        "received": 60
+      }
+    ]
+  },
+  "sampling": "First page in default index order per query. Require matching MED PMID and publication year, nonempty title words, journal and publication types, and valid Y/N isOpenAccess, hasReferences and hasSuppl flags. Select by ascending SHA-256 of decimal PMID, without ranking by outcomes. Within ascending year, process A then B in listed field order. Exclude shared PMIDs, nonempty lowercased DOIs and normalized title hashes against the five prior corpora and retained records.",
+  "definitions": {
+    "id": "MED/PMID. Resolve at https://europepmc.org/article/MED/{PMID}",
+    "year": "Europe PMC pubYear",
+    "field": "Membership in a title or abstract phrase search, assigned before analysis",
+    "journal": "First 20 SHA-256 hex digits of whitespace-normalised casefolded journalTitle",
+    "words": "Number of runs of Unicode letters or digits in the indexed title",
+    "question": "Presence of ASCII question mark in the title",
+    "colon": "Presence of ASCII colon in the title",
+    "panel": "Query group A or B fixed after checking availability and before outcome analysis",
+    "references": "1 if Europe PMC lite hasReferences=Y and 0 if N at collection",
+    "supplement": "1 if Europe PMC lite hasSuppl=Y and 0 if N at collection"
+  },
+  "limitations": [
+    "In 2025 no eligible records remained for protein folding, structure, stability or interactions. Replacement queries were applied to all years after coverage checks. See collection-coverage-*.json.",
+    "These flags record the state of indexing at collection. An N flag does not establish absence in an article.",
+    "Title and abstract searches can overlap. First-page ranking, quotas, deduplication and metadata availability affect selection.",
+    "Unique MED records can share journals, years, authors and subjects. Panels may therefore be correlated.",
+    "The two prior CSVs' DOI and title keys were recovered by PMID at collection and can change over time."
+  ],
+  "pages": [
+    {
+      "utc": "2026-12-26T06:25:30+00:00",
+      "response_sha256": "60ae934ef82c1397da99dd2bb6a6c1f0e3ec92bc1decae858e717625da7c6802",
+      "hits": 368,
+      "received": 368,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "invalid_metadata": 1,
+        "over_quota": 266,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:25:31+00:00",
+      "response_sha256": "8b51bd06c64483734f08723ec22d5a8c49ef3de7f2b4221320f8501629abd80d",
+      "hits": 754,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 399,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:25:29+00:00",
+      "response_sha256": "74b4e7799cae93689f06aaa966d8ad74f91a5da5e329a545506021133a835747",
+      "hits": 133,
+      "received": 133,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "over_quota": 31
+      }
+    },
+    {
+      "utc": "2026-12-26T06:25:45+00:00",
+      "response_sha256": "446b6736ae2b341d70566547351d7ca070835027238f378c3141f53274162011",
+      "hits": 8549,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 400
+      }
+    },
+    {
+      "utc": "2026-12-26T06:25:35+00:00",
+      "response_sha256": "3fc84b6d25251bc2cd0cde114167b70f22b8a8cb0415d35506f73c649feba318",
+      "hits": 195,
+      "received": 195,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "invalid_metadata": 1,
+        "over_quota": 93
+      }
+    },
+    {
+      "utc": "2026-12-26T06:25:39+00:00",
+      "response_sha256": "05ccb2272eb6e1880e5dea9de5313ba6ab05485c982b84de7846bcfd44d066a4",
+      "hits": 348,
+      "received": 348,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 248
+      }
+    },
+    {
+      "utc": "2026-12-26T06:25:45+00:00",
+      "response_sha256": "48619c42e8d3e60af56fdb1c46974938e41156cdeba98ce23beeef5f3c3710c8",
+      "hits": 405,
+      "received": 405,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "over_quota": 302
+      }
+    },
+    {
+      "utc": "2026-12-26T06:25:45+00:00",
+      "response_sha256": "368716c3694648b2833bdfa4f273ab39cd0e59a1a4c5c89bb4d02b49066c4d2d",
+      "hits": 721,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 398,
+        "prior_corpus": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:25:49+00:00",
+      "response_sha256": "2fbafe61526efd90113b167f29cd4dfa5f80ba0b2432061e7900c856fa4e5adf",
+      "hits": 111,
+      "received": 111,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 11
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:06+00:00",
+      "response_sha256": "1f11b975ae9155a507316516cd8db8c1c464e367cba9d8773f0c7dd06ca4abf3",
+      "hits": 8595,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 399,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:25:54+00:00",
+      "response_sha256": "b5aca0515452c3a559efb5402791369f4f4f6c31af715f20911c4b459012791c",
+      "hits": 167,
+      "received": 167,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "invalid_metadata": 1,
+        "over_quota": 66
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:06+00:00",
+      "response_sha256": "2e76668d40d22698eabf9db9246a4936069e008643a37f024f393b68a92ea379",
+      "hits": 332,
+      "received": 332,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "over_quota": 230
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:13+00:00",
+      "response_sha256": "3804d562209821c6c7327a2afc319dcc56bbbfb2a61313b1ef3bc7ff5ea06c07",
+      "hits": 456,
+      "received": 456,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 355,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:22+00:00",
+      "response_sha256": "cf56ad28082b970fbf158897cc9e55711cf3744312a2b0ed24ff7912764d6b6a",
+      "hits": 785,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 399,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:14+00:00",
+      "response_sha256": "423cdbf705f7d15cd87849c459177acdc19b6082ab9cba818eab2a42b36593e2",
+      "hits": 120,
+      "received": 120,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "over_quota": 16,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:25+00:00",
+      "response_sha256": "95fe61708cd95ad4a0d4e5c350ac8efd4d558fb9d5c505b08fff9cc7b80b985c",
+      "hits": 9054,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 397,
+        "prior_corpus": 1,
+        "duplicate": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:22+00:00",
+      "response_sha256": "cbcee44d5c63d8ae122d082159ef208fd5d2abbb8e4686b5fcec59d67f46f0b0",
+      "hits": 176,
+      "received": 176,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 2,
+        "over_quota": 73
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:27+00:00",
+      "response_sha256": "7163e90729f199c1d03d72153ea90d66cf477455664bdf82c7c7be4269fd0d37",
+      "hits": 329,
+      "received": 329,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 4,
+        "prior_corpus": 1,
+        "over_quota": 224
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:28+00:00",
+      "response_sha256": "d2240a8e295f712a25e4470f76d10000dbe97d423d42432b65864322ac6fd57b",
+      "hits": 504,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 400
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:33+00:00",
+      "response_sha256": "b88214f818fba5947ef3142e46bdf594f0ff163a99a81f4e21c2eb77aa89eb07",
+      "hits": 813,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 7,
+        "over_quota": 392
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:30+00:00",
+      "response_sha256": "8e0f0290b2425765f0f3781907a4b12d872b263ec98fc196078794533c97c7af",
+      "hits": 132,
+      "received": 132,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "prior_corpus": 3,
+        "over_quota": 27
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:38+00:00",
+      "response_sha256": "04b1577950e6e742153f8e18a9067c26b4c1e47572f88f700d66150c867279cc",
+      "hits": 9430,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 399
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:34+00:00",
+      "response_sha256": "fc7336e8dd09f549dc1334b96d91211d908e6d7518b2d8212cd93ba1b104f9f6",
+      "hits": 188,
+      "received": 188,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 86
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:38+00:00",
+      "response_sha256": "9f1492e6613a4225d63bf684caad9b37e3b0b2d358894574abf73e5851c94ba5",
+      "hits": 333,
+      "received": 333,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "duplicate": 2,
+        "over_quota": 230
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:41+00:00",
+      "response_sha256": "633476d072a23f3955a22376e43b36286123042ea1e44597138dae7ddba8bf17",
+      "hits": 489,
+      "received": 489,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "over_quota": 385,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:45+00:00",
+      "response_sha256": "e934593e61ab419f8d67f74533228d4d281b195312bb93388ba07166547339cd",
+      "hits": 870,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 396
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:42+00:00",
+      "response_sha256": "12e3dc3e490ce55cd0bee908a7d4b2399ba420300493708789eea0bd6363cc2b",
+      "hits": 137,
+      "received": 137,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 35
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:48+00:00",
+      "response_sha256": "2e2ec262b0cb7ff2cce6593ddcc85428417f082fb4294c664e74b036f0277ac4",
+      "hits": 9581,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 396,
+        "duplicate": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:46+00:00",
+      "response_sha256": "6d0c6fa79bcdb0a3a7ca9ef57289f025de2e75a9599ed7d9487ac3d74c580536",
+      "hits": 169,
+      "received": 169,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "over_quota": 67
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:51+00:00",
+      "response_sha256": "e3808bdc8bffd8c5f1f3133356cadac2a8cd16d13ce62abda1977f2472a6a1c5",
+      "hits": 357,
+      "received": 357,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 257
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:51+00:00",
+      "response_sha256": "3fc98f9cf9d20f055145b096e84e29f8454616c8a1c461d3469db9750f046919",
+      "hits": 629,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 398
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:54+00:00",
+      "response_sha256": "fa9df6c794a64abdae52d003bedeabfcd18dbdf9e75bfa7764a4cfd76d8c7e59",
+      "hits": 901,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 2,
+        "over_quota": 397
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:54+00:00",
+      "response_sha256": "d1fbc1f4b07bd41282e3b0d92cc7caf93828822a3872edbfbfffe142a780a7c0",
+      "hits": 137,
+      "received": 137,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 1,
+        "over_quota": 35
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:59+00:00",
+      "response_sha256": "48c437ae56eb6a6552a608c533a6d2c6386ade12a55c7bac72503997bb7c7740",
+      "hits": 10031,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "over_quota": 395
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:58+00:00",
+      "response_sha256": "21acc1affec08d9dcb5d622f778b967436ffcb823381e16ca599cb4ffef8e889",
+      "hits": 188,
+      "received": 188,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 88
+      }
+    },
+    {
+      "utc": "2026-12-26T06:26:59+00:00",
+      "response_sha256": "0a72db0a0c98d6d75d02cefe75d71668faf03572a35d66820bd3c8e07a620df5",
+      "hits": 393,
+      "received": 393,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 2,
+        "over_quota": 290
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:04+00:00",
+      "response_sha256": "fa10b039b2a25fbf5ae0877b50400ec5e2e81ba2313926b4a429c4dcc36ec7b2",
+      "hits": 634,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 399,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:05+00:00",
+      "response_sha256": "ee0b40d63e70bf2415f7b1217f6b6c1c1758f8192537084871e5e6e07d154271",
+      "hits": 949,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 394,
+        "invalid_metadata": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:03+00:00",
+      "response_sha256": "847f3ac006539ec55241484544b87c73544d0b0cf4bb945a693138d2593eff88",
+      "hits": 151,
+      "received": 151,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 2,
+        "over_quota": 48
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:11+00:00",
+      "response_sha256": "d6e1cb029f4c6ba4dcebdc837eb98e8337487eaa592d6c04eab81e8c1fe0af43",
+      "hits": 10520,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 397,
+        "prior_corpus": 1,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:09+00:00",
+      "response_sha256": "890978a6d650cb85c1b55b863e203b37812c15073d804ab7daa0143a1cfd8abe",
+      "hits": 205,
+      "received": 205,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 103
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:10+00:00",
+      "response_sha256": "2be33aafb888a354b604bcdc09083b04e1c78118e6127d9a60688b8098f6bcd3",
+      "hits": 414,
+      "received": 414,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 314
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:14+00:00",
+      "response_sha256": "468e3ae031268423d1d43d8fd128588431e21116434924c6bf894513266d75b9",
+      "hits": 595,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 397,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:16+00:00",
+      "response_sha256": "68f55594f261ef33748e12b248bc60ede53dc5df9bc448aba52a096e6e5b2483",
+      "hits": 1002,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 394
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:14+00:00",
+      "response_sha256": "b31143a95ce7483d07ddbcb2347c83c26256dcc0da55e99f35d540f71d8b152b",
+      "hits": 136,
+      "received": 136,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "prior_corpus": 2,
+        "over_quota": 32
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:21+00:00",
+      "response_sha256": "7c7c3161dd0b7c66793f3317428659425db1331d12bb7b3aa9eefd7a45b66e64",
+      "hits": 10045,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 398
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:18+00:00",
+      "response_sha256": "9fc5e4f3ab5d4e3002b073b64076dbf6e7d14f282c3f23a43b52a33a1a675b4b",
+      "hits": 180,
+      "received": 180,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "invalid_metadata": 1,
+        "over_quota": 76,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:25+00:00",
+      "response_sha256": "1d1de5536ebaae556a565738aaaf06f82879b4a53b3a96360896acacff58dd7a",
+      "hits": 459,
+      "received": 459,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "prior_corpus": 2,
+        "over_quota": 352,
+        "invalid_metadata": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:23+00:00",
+      "response_sha256": "f7efc2a3c54437e71173b3fd88190b79ebcda15bc8bfe4611983a0e90f7756ec",
+      "hits": 620,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 5,
+        "over_quota": 394
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:31+00:00",
+      "response_sha256": "2decb7d899ee9cf884d74f6d116c57d03640128e961ee3f3b7bace61b2890041",
+      "hits": 911,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 399
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:26+00:00",
+      "response_sha256": "582a7339cceed3a5b8947c294612d3f069ea8e277c005d03bda1ec06af9ac97a",
+      "hits": 141,
+      "received": 141,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "duplicate": 3,
+        "over_quota": 36
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:34+00:00",
+      "response_sha256": "cf572643ba6c11c8e58be4a5e530274f859b99647b14bccc9b15adf809d9e994",
+      "hits": 9214,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "invalid_metadata": 1,
+        "duplicate": 2,
+        "over_quota": 395,
+        "prior_corpus": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:31+00:00",
+      "response_sha256": "9975c0bc1d29f1adbedb31469761009fbd4171ef399628900149a8b9d589ffdb",
+      "hits": 188,
+      "received": 188,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "duplicate": 1,
+        "over_quota": 83
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:37+00:00",
+      "response_sha256": "86e136b3f02ddd6925cb56a9f211f4cc611b1be1a06c8292dbeb07b8d8fd66c2",
+      "hits": 398,
+      "received": 398,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "invalid_metadata": 1,
+        "over_quota": 296
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:37+00:00",
+      "response_sha256": "afbda48d9037ac4fa3fb11b95eafac78031c82ffe49e52b0ddffca318d72b22a",
+      "hits": 697,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "over_quota": 397
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:43+00:00",
+      "response_sha256": "ec312860b692117e902ffdf0411136378228622a75b61722f3b88182431d9d6b",
+      "hits": 937,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "over_quota": 395
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:41+00:00",
+      "response_sha256": "58065a06ba8f38adee3d5e2136496c69acc177baf5578ecb5556ad861ed86936",
+      "hits": 184,
+      "received": 184,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 82
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:47+00:00",
+      "response_sha256": "6b435c1576b204dfd8a7d6e458b331edd74398eeecd9c4a99279ad750794b9f9",
+      "hits": 9438,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "over_quota": 397
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:45+00:00",
+      "response_sha256": "668833e46553a7de8d155e340bc4b7c17851588eaafff4b4705793fd179fc741",
+      "hits": 223,
+      "received": 223,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "duplicate": 1,
+        "over_quota": 121
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:50+00:00",
+      "response_sha256": "143520f06f04a348403fc1dcb2d17b5c3d8707c2cae3aa42c0c66fd7ed332c1a",
+      "hits": 416,
+      "received": 416,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 316
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:56+00:00",
+      "response_sha256": "cb1555a197b05df734077b0131c63454eb1b66f51834938fb61dba9e559f4f14",
+      "hits": 905,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_aggregation",
+      "year": 2025,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein aggregation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 55,
+        "over_quota": 345
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:58+00:00",
+      "response_sha256": "7605bc498dd54b5ae4d088bc7b2138cfd69a74cebdbb25fe8c88366998295774",
+      "hits": 991,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2025,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 62,
+        "over_quota": 338
+      }
+    },
+    {
+      "utc": "2026-12-26T06:27:56+00:00",
+      "response_sha256": "be2af6f5a99a035c7b4454b0591eff02daeff7f739603b2376e625a45f2abc2b",
+      "hits": 207,
+      "received": 207,
+      "panel": "A",
+      "field": "protein_conformation",
+      "year": 2025,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein conformation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 50,
+        "duplicate": 1,
+        "over_quota": 56
+      }
+    },
+    {
+      "utc": "2026-12-26T06:28:07+00:00",
+      "response_sha256": "f27b4cd63ade93f205143c3be2f3f89be62aba32480eb6aa7cd1b0361478a5d2",
+      "hits": 10229,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2025,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 6,
+        "over_quota": 392,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:28:00+00:00",
+      "response_sha256": "20938361ce68873fbfec037885324fb7ed551071731e9bc8324108c001532e28",
+      "hits": 233,
+      "received": 233,
+      "panel": "B",
+      "field": "protein_localization",
+      "year": 2025,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein localization\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 26,
+        "over_quota": 107
+      }
+    },
+    {
+      "utc": "2026-12-26T06:28:08+00:00",
+      "response_sha256": "a03f45e73546648d5af565e5b414e9af25ebc4ab8ff6e890d8a670895d95b1e4",
+      "hits": 396,
+      "received": 396,
+      "panel": "B",
+      "field": "protein_phosphorylation",
+      "year": 2025,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein phosphorylation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 18,
+        "duplicate": 1,
+        "over_quota": 277
+      }
+    }
+  ],
+  "request_failures": [],
+  "sha256": "64579ecd59deb5f285280c1b93f5c877d7dd2e5a7cc58a6c5e131e877e7ae6fd",
+  "rows": 6600,
+  "snapshot_utc": "2026-12-26T06:28:09+00:00"
+}

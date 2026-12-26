@@ -1,0 +1,14 @@
+grouping,name,slots,valid,repeated,helped_if_adopted,hurt_if_adopted,tied,average_next_gain,action_changed
+reason,audit_no_gain,13,13,0,6,4,3,0.00020090989731234697,0
+reason,audit_uncertain,8,8,0,7,1,0,0.0022029324717666673,0
+reason,gate_no_gain,25,25,0,10,14,1,-7.188061413151403e-05,0
+reason,gate_uncertain,5,5,0,1,3,1,-8.619421342181562e-05,5
+reason,journal_sensitive,4,4,0,2,0,2,0.001491972569074325,0
+reason,repeated_policy,1,0,1,0,0,0,,0
+generation,1,8,8,0,3,1,4,0.00023508295194514737,0
+generation,2,16,16,0,7,9,0,0.0010542992551442311,2
+generation,3,16,16,0,7,8,1,0.00041162928019620077,2
+generation,4,16,15,1,9,4,2,-9.068852572759118e-05,1
+arm,masked,24,23,1,12,10,1,0.0007664153525126046,1
+arm,shared,8,8,0,3,1,4,0.00023508295194514737,0
+arm,visible,24,24,0,11,11,2,0.00018612398215596396,4

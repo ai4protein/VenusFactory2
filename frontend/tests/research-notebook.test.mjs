@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  fetchBundle, loadNotebook, notebookOptions, parentRuns, stepRequest, submitStep,
+  fetchBundle, fetchDiagnostic, loadNotebook, notebookOptions, parentRuns, stepRequest, submitStep,
 } from "../src/lib/researchNotebook.ts";
 
 const agent = {
@@ -41,6 +41,37 @@ test("the final generation can be reported, with earlier branches still availabl
   assert.equal(stepRequest(data, final.topic, "scientist", scientist.id).parent_id, scientist.id);
   for (const record of [{ generation: -1 }, { generation: 0.5 }, { parent_id: "../" }, { created_at: "unknown" }]) {
     assert.equal(notebookOptions({ ...book, runs: [{ ...final, ...record }] }, true), null);
+  }
+});
+
+test("a historical review is opt-in on desktop and never resubmits a model request", async t => {
+  assert.equal(notebookOptions(book, true).diagnostics, false);
+  assert.equal(notebookOptions({ ...book, diagnostics: true }, true).diagnostics, true);
+  assert.equal(notebookOptions({ ...book, route: "free", diagnostics: true, runs: [] }, false).diagnostics, false);
+  const calls = [];
+  const run = { ...scientist, decision: "accept", generation: 2 };
+  const review = { run_id: run.id, recorded: "accept", action: "rollback", reason: "audit_uncertain",
+    gate_year: 2021, audit_year: 2022, gate_z: 0, audit_z: 2/3, positive_gates: 1, misses: 0 };
+  const queue = [review, { ...review, recorded: "reject" }, { ...review, run_id: agent.id },
+    { ...review, reason: "replicated" }, { ...review, reason: "unexpected" }, { ...review, misses: 2 }];
+  mockGlobals(t, {
+    localStorage: { getItem: k => k === "vf2_chat_session_token_map" ? JSON.stringify({ sid: { token: "qa" } }) : null },
+    fetch: async (url, req) => { calls.push([url, req]); return Response.json(queue.shift()); },
+  });
+  const { signal } = new AbortController();
+  for (const r of [agent, failed, report, { ...run, route: "free" }, { ...run, governor: "adaptive-v1" }]) {
+    assert.equal(await fetchDiagnostic("sid", r, signal), null);
+  }
+  assert.equal(calls.length, 0);
+  assert.deepEqual(await fetchDiagnostic("sid", run, signal), review);
+  while (queue.length) assert.equal(await fetchDiagnostic("sid", run, signal), null);
+  for (const [url, req] of calls) {
+    assert.equal(url, "/api/chat/sessions/sid/evidence/" + run.id + "/diagnostic");
+    assert.equal(req.headers["x-session-access-token"], "qa");
+    assert.equal(req.mode, "same-origin");
+    assert.equal(req.cache, "no-store");
+    assert.equal(req.body, undefined);
+    assert.equal(req.method ?? "GET", "GET");
   }
 });
 

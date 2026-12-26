@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -14,14 +15,14 @@ import uuid
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from ..literature_fallback import desktop
-from . import engine, prompts
+from . import adaptive, engine, feedback, prompts
 
 MODEL = "gpt-6.3-astra"
 ID = re.compile(r"[0-9a-f]{32}")
 ARTIFACTS = ("run.json", "protocol.json", "response.json", "evidence.json", "predictions.json",
              "usage.json", "README.md", "snapshot.json", "sources.csv", "request.txt")
 PUBLIC = ("id", "step", "topic", "route", "model", "created_at", "status", "summary",
-          "total_tokens", "parent_id", "error", "decision", "generation")
+          "total_tokens", "parent_id", "error", "decision", "generation", "governor", "decision_reason")
 
 
 def utc():
@@ -100,6 +101,62 @@ def list_runs(directory):
     return records
 
 
+def diagnostic(directory, run_id):
+    """Review one original decision on demand. Never advance an alternative lineage."""
+    try:
+        run = _read(Path(directory), run_id)
+    except (TypeError, KeyError) as exc:
+        raise ValueError("Invalid notebook record") from exc
+    if (run.get("route"), run.get("step"), run.get("status")) != ("desktop", "scientist", "complete"):
+        raise ValueError("Expected a completed desktop Scientist run")
+    if run.get("governor") == adaptive.VERSION:
+        raise ValueError("This record already uses adaptive admission")
+    history = run.get("history")
+    if not isinstance(history, list) or not 1 <= len(history) <= len(engine.SCHEDULE):
+        raise ValueError("Invalid notebook history")
+    try:
+        # Validate the actual lineage, including reversals. No feedback-series
+        # schedule, alternative parents or subsequent holdout outcomes are used.
+        prior, trial = history[:-1], history[-1]
+        active = engine.FOUNDER
+        for generation, entry in enumerate(history, 1):
+            gate, audit = entry["gate"], entry["audit"]
+            if (entry["generation"] != generation or entry["parent"] != active
+                    or (gate["year"], audit["year"]) != engine.SCHEDULE[generation - 1]
+                    or any(not math.isfinite(s["gain"]) or not math.isfinite(s["se"]) or s["se"] < 0
+                           for s in (gate, audit))):
+                raise ValueError("Incompatible trial history")
+            action = engine.decide(gate, audit, active["threshold"])
+            if action == "accept":
+                active = engine.policy(entry["proposed"])
+            if entry["decision"] != action or entry["active"] != active:
+                raise ValueError("Inconsistent recorded decision")
+
+        decision = trial["decision"]
+        proposal = engine.policy(trial["proposed"])
+        years = engine.SCHEDULE[len(prior)]
+        rows, source = engine.load(run["topic"])
+        if (run["snapshot"] != source["sha256"] or run["decision"] != decision
+                or proposal != engine.policy(run["answer"]["program"])):
+            raise ValueError("Incompatible record or snapshot")
+        rule = feedback.margins(prior)
+        parent = feedback.current(prior)
+        gate, audit = [feedback.measure([r for r in rows if r.year <= year], year, parent, proposal)
+                       for year in years]
+        for actual, recorded in ((gate, trial["gate"]), (audit, trial["audit"])):
+            if (any(actual[k] != recorded[k] for k in ("year", "n", "journals"))
+                    or any(not math.isclose(actual[k], recorded[k], abs_tol=1e-14, rel_tol=1e-10)
+                           for k in ("gain", "se"))):
+                raise ValueError("Replay differs from the record")
+        action, reason = adaptive.choose(gate, audit, rule)
+        return {"run_id": run_id, "recorded": decision, "action": action, "reason": reason,
+                "gate_year": years[0], "audit_year": years[1], "gate_z": rule["gate_z"],
+                "audit_z": rule["audit_z"], "positive_gates": rule["positive_gates"],
+                "misses": rule["misses"]}
+    except (KeyError, TypeError, AttributeError, ArithmeticError) as exc:
+        raise ValueError("Incomplete review evidence") from exc
+
+
 def _parent(directory, parent_id, step, topic, route):
     if step not in prompts.FIELDS or topic not in engine.TOPICS:
         raise ValueError("Invalid step or topic")
@@ -134,7 +191,14 @@ def _prepare(rows, run, parent):
         context["final_scores"] = [_brief(x) | {"generation": x["checkpoint"]} for x in results]
     prior = [{"hypothesis": x["hypothesis"], "decision": x["decision"], "policy": x["proposed"],
               "gate": _brief(x["gate"]), "audit": _brief(x["audit"])} for x in history]
+    guarded = run.get("governor") == adaptive.VERSION
+    if guarded:
+        context.update(governor=adaptive.VERSION, margins=feedback.margins(history))
+        for record, trial in zip(prior, history, strict=True):
+            record.update(reason=trial["reason"], worst_drop=trial["audit"]["worst_drop"])
     prompt = prompts.prompt(run["step"], run["topic"], summary, prior, context)
+    if guarded:
+        prompt = adaptive.describe(prompt, run["step"])
     return prompt, summary, results, evidence
 
 
@@ -176,6 +240,7 @@ def execute(directory: Path, step: str, topic: str, parent_id: str | None = None
     with _exclusive(directory):
         _recover(directory)
         parent = _parent(directory, parent_id, step, topic, route)
+        mode = adaptive.select(parent, route)
         rows, provenance = engine.load(topic)
         if parent and parent["snapshot"] != provenance["sha256"]:
             raise ValueError("Snapshot changed since the previous run")
@@ -187,7 +252,7 @@ def execute(directory: Path, step: str, topic: str, parent_id: str | None = None
         folder.mkdir()
         run = dict(id=ident, step=step, topic=topic, parent_id=parent_id, route=route, model=model,
                    created_at=utc(), status="running", summary="", total_tokens=None,
-                   snapshot=provenance["sha256"], history=parent.get("history", []))
+                   snapshot=provenance["sha256"], history=parent.get("history", []), governor=mode)
         _store(folder / "run.json", run)
         usage = dict(route=route, requested=model, stage=step)
         failure = "preparation_failed"
@@ -195,7 +260,7 @@ def execute(directory: Path, step: str, topic: str, parent_id: str | None = None
             prompt, profile, final, predictions = _prepare(rows, run, parent)
             _store(folder / "protocol.json", {"schedule": engine.SCHEDULE, "founder": engine.FOUNDER,
                                              "probes": engine.BUDGET, "topic": topic, "step": step,
-                                             "snapshot": run["snapshot"], "parent": parent_id})
+                                             "snapshot": run["snapshot"], "parent": parent_id, "governor": mode})
             _store(folder / "snapshot.json", provenance)
             _store(folder / "evidence.json", {"profile": profile, "final": final})
             failure = "model_or_format_error"
@@ -206,13 +271,15 @@ def execute(directory: Path, step: str, topic: str, parent_id: str | None = None
                 spec = answer["program"]
                 if spec in [engine.policy(engine.FOUNDER)] + [r["proposed"] for r in run["history"]]:
                     raise ValueError("Duplicate policy")
-                result, predictions = engine.evaluate(rows, run["history"], spec)
+                result, predictions = adaptive.evaluate(rows, run["history"], spec, mode)
                 result.update(hypothesis=answer["hypothesis"], falsifier=answer["falsifier"])
                 run["history"] = [*run["history"], result]
                 run["decision"] = result["decision"]
                 run["summary"] = (f"G{result['generation']} · {result['decision']} · "
                                   f"gate {result['gate']['gain']:+.5f}, audit {result['audit']['gain']:+.5f}. "
                                   + answer["hypothesis"])
+                if mode == adaptive.VERSION:
+                    run["decision_reason"] = result["reason"]
             else:
                 run["summary"] = answer["finding"] if step == "researcher" else answer["observation"]
             _store(folder / "predictions.json", predictions)
@@ -251,6 +318,11 @@ def _markdown(run):
             m = h[stage]
             lines.append(f"- {stage.title()} in {m['year']} with {m['n']} articles. "
                          f"Paired Brier gain {m['gain']:+.6f}, clustered SE {m['se']:.6f}.")
+        if "rule" in h:
+            lines.append(f"- Adaptive decision {h['reason'].replace('_', ' ')}. "
+                         f"Gate margin {h['rule']['gate_z']:.3f} SE, "
+                         f"audit margin {h['rule']['audit_z']:.3f} SE. "
+                         f"Minimum audit gain after omitting one journal {h['audit']['worst_drop']:+.6f}.")
         lines.extend(["", "Proposed partitions: " + ", ".join(h["proposed"]["partitions"])])
     if run["final"]:
         lines += ["", "## Common held-out year", "", "|Policy|Brier loss|Gain over founder|Cluster SE|",
@@ -265,8 +337,9 @@ def _markdown(run):
         if k != "program":
             lines += ["### " + k.replace("_", " ").title(), "", plain(value), ""]
     lines += ["## Scope and sources", "",
-              "Positive paired gain means lower Brier loss. The gate uses the parent threshold. "
-              "A nonpositive subsequent audit reverses a provisional change. "
+              "Positive paired gain means lower Brier loss. The gate respects the parent threshold. "
+              "A nonpositive audit reverses a provisional change. "
+              "Adaptive decisions also check uncertainty and sensitivity to individual journals. "
               "This retrospective screen is exploratory. It does not establish causation or sustained improvement.",
               "", "The source list identifies articles from Europe PMC. "
               "Sampling details and the snapshot checksum are in snapshot.json. "

@@ -1,0 +1,88 @@
+{
+  "method": "Initial quota-only coverage probes. One lite page per 2025 query, pageSize 1000. Prior three archives plus both previous CSV PMID sets excluded independently per field. These counts and the two retried timeout events were transcribed from console output. No response digests were recorded in the initial probes. Fields with remaining results were then checked via cursor pagination.",
+  "query_template": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"{field with underscores replaced by spaces}\"",
+  "probes": [
+    {
+      "field": "protein_folding",
+      "hits": 763,
+      "received": 763,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 762,
+        "invalid_metadata": 1,
+        "over_quota": 0
+      }
+    },
+    {
+      "field": "protein_structure",
+      "hits": 1633,
+      "received": 1000,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 997,
+        "invalid_metadata": 3,
+        "over_quota": 0
+      }
+    },
+    {
+      "field": "protein_binding",
+      "hits": 991,
+      "received": 991,
+      "eligible_to_quota": 100,
+      "exclusions": {
+        "prior_corpus": 104,
+        "invalid_metadata": 2,
+        "over_quota": 785
+      }
+    },
+    {
+      "field": "protein_interactions",
+      "hits": 2575,
+      "received": 1000,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 1000,
+        "invalid_metadata": 0,
+        "over_quota": 0
+      }
+    },
+    {
+      "field": "protein_expression",
+      "hits": 10229,
+      "received": 1000,
+      "eligible_to_quota": 100,
+      "exclusions": {
+        "prior_corpus": 16,
+        "invalid_metadata": 1,
+        "over_quota": 883
+      }
+    },
+    {
+      "field": "protein_stability",
+      "hits": 1181,
+      "received": 1000,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 1000,
+        "invalid_metadata": 0,
+        "over_quota": 0
+      }
+    }
+  ],
+  "request_failures": [
+    {
+      "label": "protein_expression",
+      "attempt": 1,
+      "error": "TimeoutError",
+      "http": null,
+      "at": "2026-12-26T06:22:41+00:00"
+    },
+    {
+      "label": "protein_stability",
+      "attempt": 1,
+      "error": "TimeoutError",
+      "http": null,
+      "at": "2026-12-26T06:22:45+00:00"
+    }
+  ]
+}

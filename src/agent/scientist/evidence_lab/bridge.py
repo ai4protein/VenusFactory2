@@ -17,7 +17,7 @@ import uuid
 
 from ..literature_fallback import desktop
 from ..literature_fallback.accounting import usage
-from . import engine, notebook, prompts
+from . import adaptive, engine, notebook, prompts
 
 _MAX = 65536
 _QUEUE_SECONDS = 600
@@ -208,26 +208,30 @@ def _validate(item, receipts):
     rows, _ = engine.load(topic)
     history = []
     parent = {"history": history}
+    mode = data["context"].get("governor", adaptive.ORIGINAL)
+    if mode not in (adaptive.ORIGINAL, adaptive.VERSION):
+        raise ValueError("Unknown governor")
+    scope = topic if mode == adaptive.ORIGINAL else topic + "/" + mode
     for trial in trials:
         spec = engine.policy(trial["policy"])
         if spec in [engine.policy(engine.FOUNDER)] + [r["proposed"] for r in history]:
             raise ValueError("Repeated policy")
-        if _fingerprint(topic, trial["hypothesis"], spec) not in receipts:
+        if _fingerprint(scope, trial["hypothesis"], spec) not in receipts:
             raise ValueError("Unrecognized prior hypothesis")
-        result, _ = engine.evaluate(rows, history, spec)
+        result, _ = adaptive.evaluate(rows, history, spec, mode)
         result["hypothesis"] = trial["hypothesis"]
         history.append(result)
     if "question" in data["context"]:
         question = data["context"]["question"]
-        if history or step == "agent" or _fingerprint(topic, question) not in receipts:
+        if history or step == "agent" or _fingerprint(scope, question) not in receipts:
             raise ValueError("Unrecognized prior question")
         parent.update(step="agent", answer={"question": question})
     elif step == "researcher" and not history:
         raise ValueError("Missing parent")
-    expected, *_ = notebook._prepare(rows, {"topic": topic, "step": step}, parent)
+    expected, *_ = notebook._prepare(rows, {"topic": topic, "step": step, "governor": mode}, parent)
     if text != expected:
         raise ValueError("Snapshot, trial or template mismatch")
-    return topic
+    return scope
 
 
 def _answer(item, receipts, journal=None):

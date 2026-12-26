@@ -13,10 +13,21 @@ export type EvidenceRun = {
   id: string; topic: Topic; step: Step; status: "complete" | "failed" | "running";
   route: string; model: string; summary: string; total_tokens: number | null;
   created_at: string; parent_id?: string | null; decision?: string | null; error?: string | null;
-  generation?: number;
+  generation?: number; governor?: string; decision_reason?: DecisionReview["reason"];
 };
 export type Notebook = {
   route: "desktop" | "free"; model: string; steps: Step[]; runs: EvidenceRun[];
+  diagnostics?: boolean;
+};
+
+const reviewActions = {
+  gate_no_gain: "reject", gate_uncertain: "reject", audit_no_gain: "rollback",
+  journal_sensitive: "rollback", audit_uncertain: "rollback", replicated: "accept",
+} as const;
+export type DecisionReview = {
+  run_id: string; recorded: string; reason: keyof typeof reviewActions;
+  action: "reject" | "rollback" | "accept"; gate_year: number; audit_year: number;
+  gate_z: number; audit_z: number; positive_gates: number; misses: number;
 };
 
 function isRun(value: unknown): value is EvidenceRun {
@@ -25,6 +36,9 @@ function isRun(value: unknown): value is EvidenceRun {
   return typeof r.id === "string" && runIdPattern.test(r.id)
     && (r.parent_id == null || (typeof r.parent_id === "string" && runIdPattern.test(r.parent_id)))
     && (r.generation === undefined || (Number.isSafeInteger(r.generation) && r.generation >= 0))
+    && (r.governor === undefined || typeof r.governor === "string")
+    && (r.decision_reason === undefined || (Object.prototype.hasOwnProperty.call(reviewActions, r.decision_reason)
+      && reviewActions[r.decision_reason] === r.decision))
     && topics.includes(r.topic) && steps.includes(r.step)
     && ["complete", "failed", "running"].includes(r.status)
     && [r.summary, r.route, r.model, r.created_at].every(v => typeof v === "string")
@@ -41,7 +55,8 @@ export function notebookOptions(value: unknown, local: boolean): Notebook | null
     || !Array.isArray(data.runs) || !data.runs.every(r => isRun(r) && r.route === data.route
       && !(r.route === "free" && r.step === "scientist"))) return null;
   const allowed = steps.filter(step => data.steps.includes(step) && (step !== "scientist" || data.route === "desktop"));
-  return allowed.length ? { route: data.route, model: data.model, steps: allowed, runs: data.runs } : null;
+  const diagnostics = data.diagnostics === true && data.route === "desktop" && allowed.includes("scientist");
+  return allowed.length ? { route: data.route, model: data.model, steps: allowed, runs: data.runs, diagnostics } : null;
 }
 
 export function parentRuns(runs: EvidenceRun[], topic: Topic) {
@@ -93,4 +108,18 @@ export async function fetchBundle(sessionId: string, runId: string, signal: Abor
   if (!response.ok) throw new Error(await readResponseError(response, quotaError));
   if (!/^application\/(?:zip|octet-stream)\b/i.test(response.headers.get("Content-Type") || "")) return null;
   return response.blob();
+}
+
+export async function fetchDiagnostic(sessionId: string, run: EvidenceRun, signal: AbortSignal) {
+  if (!runIdPattern.test(run.id) || run.route !== "desktop" || run.status !== "complete"
+    || run.step !== "scientist" || run.governor === "adaptive-v1" || !run.decision) return null;
+  const response = await fetch(`${endpoint(sessionId)}/${run.id}/diagnostic`, options(sessionId, signal));
+  if (!response.ok) return null;
+  const d: DecisionReview = await response.json();
+  if (!d || d.run_id !== run.id || d.recorded !== run.decision
+    || !Object.prototype.hasOwnProperty.call(reviewActions, d.reason) || reviewActions[d.reason] !== d.action
+    || ![d.gate_year, d.audit_year, d.positive_gates, d.misses].every(Number.isSafeInteger)
+    || d.gate_year + 1 !== d.audit_year || d.misses < 0 || d.misses > d.positive_gates
+    || ![d.gate_z, d.audit_z].every(z => Number.isFinite(z) && z >= 0)) return null;
+  return d;
 }

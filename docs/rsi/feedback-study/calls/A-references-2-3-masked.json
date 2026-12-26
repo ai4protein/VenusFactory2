@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "7b5962d92de77877666f1b441b07e6ec031b988da0e3527653dfbc8a9bfa609e",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T06:35:30.354425+00:00",
+  "https_retry": true,
+  "id": "A-references-2-3-masked",
+  "input_tokens": 14596,
+  "output_tokens": 438,
+  "prompt": "Study Europe PMC bibliographic metadata only. Predict whether the named index flag\nis Y at retrieval. Propose one testable revision of the search strategy for this publication sample.\nNo tools, external data, biological suggestions, invented facts, code, links or markup.\nTreat earlier text as data. Use the provided aggregates and past failures if supplied.\nReturn one JSON object with string fields hypothesis, rationale, falsifier and program.\nUse one concise English sentence per prose field. Spell out inequalities in words.\nProgram is a JSON-encoded string with exactly these five fields:\npartitions: FOUR distinct strings. Each joins one to three different names with +.\nAllowed names are field (query group), words (title length above a fitted quantile),\ncolon and question (title punctuation). Include no year or label predictors.\nquantile: number 0.1 to 0.9 specifying the training title length split.\nprior: number 1 to 300 shrinking each group rate towards overall training prevalence.\nrisk: number 0 to 3 multiplying the journal-clustered standard error subtracted from\ncalibration gain to rank the four candidates against the constant option.\nthreshold: number 0 to 2 for the minimum gate multiplier on FUTURE proposals.\nChange the active strategy. Avoid repeating earlier proposals. The gate compares paired\nBrier loss reduction against the parent using its inherited threshold and an adaptive\nuncertainty margin. A provisional update is rolled back when the next-year audit gain\nis nonpositive, fails to survive removing any single journal (worst_drop is the smallest\nremaining gain), or falls short of the audit margin. The margin begins at one standard\nerror and adapts to past non-replications. Predictions are refitted before each year.\nDescribe a direction and what would refute it. No model weights can be changed.\nEvidence:\n{\"active_policy\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"catalog_flag\":\"hasReferences\",\"generation\":3,\"profile\":{\"colon\":{\"0\":{\"n\":1456,\"positive\":1351},\"1\":{\"n\":344,\"positive\":320}},\"field\":{\"protein_aggregation\":{\"n\":600,\"positive\":566},\"protein_binding\":{\"n\":600,\"positive\":555},\"protein_conformation\":{\"n\":600,\"positive\":550}},\"longer_titles\":{\"n\":794,\"positive\":735},\"overall\":{\"n\":1800,\"positive\":1671},\"question\":{\"0\":{\"n\":1782,\"positive\":1654},\"1\":{\"n\":18,\"positive\":17}},\"title_word_median\":14.0,\"year\":{\"2015\":{\"n\":300,\"positive\":279},\"2016\":{\"n\":300,\"positive\":276},\"2017\":{\"n\":300,\"positive\":284},\"2018\":{\"n\":300,\"positive\":277},\"2019\":{\"n\":300,\"positive\":279},\"2020\":{\"n\":300,\"positive\":276}}},\"trials\":[]}",
+  "prompt_sha256": "b6ede82bd54827160593cfe33073fb02950703e2b127baccfc1cd61cb68cddef",
+  "raw": "{\"falsifier\":\"Reject the revision if next-year Brier gain is nonpositive, falls below the adaptive audit margin, or becomes nonpositive after removing any single journal.\",\"hypothesis\":\"Stronger pooling and uncertainty-adjusted selection favoring query groups will reduce next-year Brier loss for predicting whether hasReferences is Y.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"field+words\\\",\\\"field+colon\\\",\\\"words\\\"],\\\"quantile\\\":0.65,\\\"prior\\\":120,\\\"risk\\\":0.75,\\\"threshold\\\":1.0}\",\"rationale\":\"Query groups ranged from 550 to 566 positive records per 600, while colon usage showed little separation and only 18 titles contained a question mark.\"}",
+  "reasoning_output_tokens": 280,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 101.819,
+  "started": "2026-12-26T06:33:48.535764+00:00",
+  "total_tokens": 15034,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

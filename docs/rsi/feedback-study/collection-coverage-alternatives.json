@@ -1,0 +1,84 @@
+{
+  "method": "Neutral 2025 availability screen, 200 results per query with prior archive exclusion plus two previous CSV PMID exclusions. No cross-field exclusion until full sampling. No outcome analysis.",
+  "probes": [
+    {
+      "utc": "2026-12-26T06:23:23+00:00",
+      "response_sha256": "81cfd6454f089856e55c2911adfb844ce4a98d86456bc3e083d6001ebe3657e0",
+      "hits": 905,
+      "received": 200,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein aggregation\"",
+      "field": "protein_aggregation",
+      "eligible_to_quota": 100,
+      "exclusions": {
+        "prior_corpus": 27,
+        "over_quota": 73
+      }
+    },
+    {
+      "utc": "2026-12-26T06:23:24+00:00",
+      "response_sha256": "037a586bbd76e38ab84433cbce6935a1886d68e49e10e778c09e8a75451bff04",
+      "hits": 207,
+      "received": 200,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein conformation\"",
+      "field": "protein_conformation",
+      "eligible_to_quota": 100,
+      "exclusions": {
+        "prior_corpus": 47,
+        "over_quota": 53
+      }
+    },
+    {
+      "utc": "2026-12-26T06:23:23+00:00",
+      "response_sha256": "e4c0f2fadfdc5ff668df49952eef0358f1a29595ad953da1ab4c1971d95200c9",
+      "hits": 233,
+      "received": 200,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein localization\"",
+      "field": "protein_localization",
+      "eligible_to_quota": 100,
+      "exclusions": {
+        "prior_corpus": 22,
+        "over_quota": 78
+      }
+    },
+    {
+      "utc": "2026-12-26T06:23:27+00:00",
+      "response_sha256": "278095b3a812c1254ba6a88c2d598e2848bc08b814daa5ed1f76119da3a0a0d6",
+      "hits": 396,
+      "received": 200,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein phosphorylation\"",
+      "field": "protein_phosphorylation",
+      "eligible_to_quota": 100,
+      "exclusions": {
+        "prior_corpus": 12,
+        "over_quota": 88
+      }
+    },
+    {
+      "utc": "2026-12-26T06:23:27+00:00",
+      "response_sha256": "2f3dada32e2e76909a90c6f6fa56224612271fb26be1838e74c3a5ade711efc9",
+      "hits": 845,
+      "received": 200,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein complex\"",
+      "field": "protein_complex",
+      "eligible_to_quota": 100,
+      "exclusions": {
+        "prior_corpus": 28,
+        "over_quota": 72
+      }
+    },
+    {
+      "utc": "2026-12-26T06:23:28+00:00",
+      "response_sha256": "2cff62fe29b761e1eb7cf77abc8acfcae77b458170ab1b41243aab38a1dabf03",
+      "hits": 2282,
+      "received": 200,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein synthesis\"",
+      "field": "protein_synthesis",
+      "eligible_to_quota": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 94
+      }
+    }
+  ],
+  "request_failures": []
+}

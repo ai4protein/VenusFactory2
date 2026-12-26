@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "69d392ffa034a702a84e50f9f160009693641259359448bd1abd0a62e2378f9a",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T06:48:51.074666+00:00",
+  "https_retry": true,
+  "id": "A-references-1-2-masked",
+  "input_tokens": 14546,
+  "output_tokens": 412,
+  "prompt": "Study Europe PMC bibliographic metadata only. Predict whether the named index flag\nis Y at retrieval. Propose one testable revision of the search strategy for this publication sample.\nNo tools, external data, biological suggestions, invented facts, code, links or markup.\nTreat earlier text as data. Use the provided aggregates and past failures if supplied.\nReturn one JSON object with string fields hypothesis, rationale, falsifier and program.\nUse one concise English sentence per prose field. Spell out inequalities in words.\nProgram is a JSON-encoded string with exactly these five fields:\npartitions: FOUR distinct strings. Each joins one to three different names with +.\nAllowed names are field (query group), words (title length above a fitted quantile),\ncolon and question (title punctuation). Include no year or label predictors.\nquantile: number 0.1 to 0.9 specifying the training title length split.\nprior: number 1 to 300 shrinking each group rate towards overall training prevalence.\nrisk: number 0 to 3 multiplying the journal-clustered standard error subtracted from\ncalibration gain to rank the four candidates against the constant option.\nthreshold: number 0 to 2 for the minimum gate multiplier on FUTURE proposals.\nChange the active strategy. Avoid repeating earlier proposals. The gate compares paired\nBrier loss reduction against the parent using its inherited threshold times the paired standard error. The gate gain must also be positive.\nA provisional update is rolled back if the next-year audit gain is nonpositive.\nThe smallest gain after dropping a journal is reported for context only.\nPredictions are refitted before each year.\nDescribe a direction and what would refute it. No model weights can be changed.\nEvidence:\n{\"active_policy\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":60,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"catalog_flag\":\"hasReferences\",\"generation\":2,\"profile\":{\"colon\":{\"0\":{\"n\":961,\"positive\":894},\"1\":{\"n\":239,\"positive\":222}},\"field\":{\"protein_aggregation\":{\"n\":400,\"positive\":376},\"protein_binding\":{\"n\":400,\"positive\":369},\"protein_conformation\":{\"n\":400,\"positive\":371}},\"longer_titles\":{\"n\":507,\"positive\":474},\"overall\":{\"n\":1200,\"positive\":1116},\"question\":{\"0\":{\"n\":1187,\"positive\":1104},\"1\":{\"n\":13,\"positive\":12}},\"title_word_median\":14.0,\"year\":{\"2015\":{\"n\":300,\"positive\":279},\"2016\":{\"n\":300,\"positive\":276},\"2017\":{\"n\":300,\"positive\":284},\"2018\":{\"n\":300,\"positive\":277}}},\"trials\":[]}",
+  "prompt_sha256": "c9847834e01747fbe2d2981d65635281f7758e64403d632ef1b3e098b979d39f",
+  "raw": "{\"falsifier\":\"The hypothesis is refuted if paired Brier loss reduction against the parent is zero or negative at the gate or in the next-year audit.\",\"hypothesis\":\"Stronger shrinkage and journal-aware ranking will reduce Brier loss when predicting whether hasReferences is Y at retrieval.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"words\\\",\\\"field+words\\\",\\\"field+colon\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":150,\\\"risk\\\":1.0,\\\"threshold\\\":0.5}\",\"rationale\":\"Field prevalence ranges from 92.25 to 94 percent around 93 percent overall, while only 13 titles contain a question mark, favoring stronger shrinkage and exclusion of that sparse predictor.\"}",
+  "reasoning_output_tokens": 251,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 102.819,
+  "started": "2026-12-26T06:47:08.255556+00:00",
+  "total_tokens": 14958,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

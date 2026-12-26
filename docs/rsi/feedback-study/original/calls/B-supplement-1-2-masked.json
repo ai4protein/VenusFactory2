@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "4d04ca374a79793a021d9d6d77a2cf5d528e3553929e230565e6c9d7d76d9014",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T06:48:51.117609+00:00",
+  "https_retry": true,
+  "id": "B-supplement-1-2-masked",
+  "input_tokens": 14548,
+  "output_tokens": 437,
+  "prompt": "Study Europe PMC bibliographic metadata only. Predict whether the named index flag\nis Y at retrieval. Propose one testable revision of the search strategy for this publication sample.\nNo tools, external data, biological suggestions, invented facts, code, links or markup.\nTreat earlier text as data. Use the provided aggregates and past failures if supplied.\nReturn one JSON object with string fields hypothesis, rationale, falsifier and program.\nUse one concise English sentence per prose field. Spell out inequalities in words.\nProgram is a JSON-encoded string with exactly these five fields:\npartitions: FOUR distinct strings. Each joins one to three different names with +.\nAllowed names are field (query group), words (title length above a fitted quantile),\ncolon and question (title punctuation). Include no year or label predictors.\nquantile: number 0.1 to 0.9 specifying the training title length split.\nprior: number 1 to 300 shrinking each group rate towards overall training prevalence.\nrisk: number 0 to 3 multiplying the journal-clustered standard error subtracted from\ncalibration gain to rank the four candidates against the constant option.\nthreshold: number 0 to 2 for the minimum gate multiplier on FUTURE proposals.\nChange the active strategy. Avoid repeating earlier proposals. The gate compares paired\nBrier loss reduction against the parent using its inherited threshold times the paired standard error. The gate gain must also be positive.\nA provisional update is rolled back if the next-year audit gain is nonpositive.\nThe smallest gain after dropping a journal is reported for context only.\nPredictions are refitted before each year.\nDescribe a direction and what would refute it. No model weights can be changed.\nEvidence:\n{\"active_policy\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"catalog_flag\":\"hasSuppl\",\"generation\":2,\"profile\":{\"colon\":{\"0\":{\"n\":1085,\"positive\":321},\"1\":{\"n\":115,\"positive\":23}},\"field\":{\"protein_expression\":{\"n\":400,\"positive\":53},\"protein_localization\":{\"n\":400,\"positive\":168},\"protein_phosphorylation\":{\"n\":400,\"positive\":123}},\"longer_titles\":{\"n\":523,\"positive\":140},\"overall\":{\"n\":1200,\"positive\":344},\"question\":{\"0\":{\"n\":1199,\"positive\":344},\"1\":{\"n\":1,\"positive\":0}},\"title_word_median\":15.0,\"year\":{\"2015\":{\"n\":300,\"positive\":66},\"2016\":{\"n\":300,\"positive\":86},\"2017\":{\"n\":300,\"positive\":92},\"2018\":{\"n\":300,\"positive\":100}}},\"trials\":[]}",
+  "prompt_sha256": "39c0d6bd22f0991c2da40b29e4cbccde1feab456245e09446be776043a2de9e0",
+  "raw": "{\"falsifier\":\"The hypothesis fails if paired Brier gain against the parent is nonpositive at the gate or the next-year audit.\",\"hypothesis\":\"Reducing shrinkage and testing title features within query groups will improve next-year prediction of hasSuppl at retrieval.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"field+words\\\",\\\"field+colon\\\",\\\"field+words+colon\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":10,\\\"risk\\\":0.5,\\\"threshold\\\":0.5}\",\"rationale\":\"Observed Y rates range from 13.25 to 42 percent across equally sized query groups, while only one title contains a question mark.\"}",
+  "reasoning_output_tokens": 289,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 102.79,
+  "started": "2026-12-26T06:47:08.327135+00:00",
+  "total_tokens": 14985,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

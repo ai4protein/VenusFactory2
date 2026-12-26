@@ -1,0 +1,1284 @@
+{
+  "source": "Europe PMC",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "started_utc": "2026-12-26T06:17:39+00:00",
+  "result_type": "lite",
+  "panels": {
+    "A": [
+      "protein_folding",
+      "protein_binding",
+      "protein_structure"
+    ],
+    "B": [
+      "protein_expression",
+      "protein_stability",
+      "protein_interactions"
+    ]
+  },
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "target_per_stratum": 100,
+  "page_size": 500,
+  "previous_samples": [
+    {
+      "path": "scientist-review-v4/dataset/records.jsonl",
+      "sha256": "485c501801c0491f49a67adae0670c82a59309b1350f5343f40d3671462cdb2b",
+      "rows": 26563
+    },
+    {
+      "path": "scientist-protein-evidence-v5/input/records.jsonl",
+      "sha256": "e49837019971b5e127c140989ddb55493ca80b25939d1b2f5e47377e9a7c1095",
+      "rows": 2932
+    },
+    {
+      "path": "scientist-codex-pilot/input/records.jsonl",
+      "sha256": "76fef2f61231f6d2a284a09752fdf10399462740598fc171a27b06166dda1300",
+      "rows": 3722
+    },
+    {
+      "path": "src/agent/scientist/evidence_lab/data/records.csv",
+      "rows": 2700,
+      "sha256": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47"
+    },
+    {
+      "path": "docs/rsi/evidence-lab/external/records.csv",
+      "rows": 1200,
+      "sha256": "26c27ec156c3e4b82558e7a15d1b5fb6b561552deee656a330ca08952d24223a"
+    }
+  ],
+  "lookup": {
+    "query": "SRC:MED AND EXT_ID:(PMIDs joined by OR)",
+    "order": "Concatenate the two prior CSVs in manifest order, retaining their row order. Batches start at 1.",
+    "batch_size": 120,
+    "queries": [
+      {
+        "batch": 1,
+        "utc": "2026-12-26T06:17:42+00:00",
+        "response_sha256": "09beffdd88e74aff1b7aee662a4151656e026bcd14aabf32d76a11d161af87dd",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 2,
+        "utc": "2026-12-26T06:17:42+00:00",
+        "response_sha256": "86d61196c3a805daf8e874b58fe8a562ab6bd4e9380c161ba73696db90b8b579",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 3,
+        "utc": "2026-12-26T06:17:42+00:00",
+        "response_sha256": "182fda58382f0234bbd34a9d2f2765532a921f6639161648c927dfbe3dd430ef",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 4,
+        "utc": "2026-12-26T06:17:46+00:00",
+        "response_sha256": "b5f6e1c3e15685885ae6cbf5083fadd5aac6e29d1ad93b6a476ddf9dac1fcef2",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 5,
+        "utc": "2026-12-26T06:17:46+00:00",
+        "response_sha256": "f46ab427bf106efe59f48211e7a8ea3db1bb5200f0b633d3fc441bbfb55dfc55",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 6,
+        "utc": "2026-12-26T06:17:46+00:00",
+        "response_sha256": "cde34b239bf561e45512c9a1fdec0287f6e6a8ed82ab6fa330d5cd88338481e6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 7,
+        "utc": "2026-12-26T06:17:50+00:00",
+        "response_sha256": "72ea6f7a0d501eb3fa1d7ac292975f90d6217c9c45ca61a64d4dd476323aceae",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 8,
+        "utc": "2026-12-26T06:17:50+00:00",
+        "response_sha256": "daba8c853bb987ecba2de5b29f9685b48dd56d819da3761e7b05b0461a065a99",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 9,
+        "utc": "2026-12-26T06:17:49+00:00",
+        "response_sha256": "6bdb591e165608d45f31f16ab91b890d04716c8494aa06aa728137122d5c761b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 10,
+        "utc": "2026-12-26T06:17:53+00:00",
+        "response_sha256": "6d0e9fdcd574bc6bbcdcc12e2698c5b53e9da37269df4ccd38fcf67557980ba0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 11,
+        "utc": "2026-12-26T06:17:54+00:00",
+        "response_sha256": "42219c767821becd0198dd0f4ee5e3faa32546b9c3fc602d466d533ccf7679aa",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 12,
+        "utc": "2026-12-26T06:17:54+00:00",
+        "response_sha256": "2924c46c17ecd30c96821e3e039a920f3dba5188ca979fe47a5422de04c3c636",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 13,
+        "utc": "2026-12-26T06:17:57+00:00",
+        "response_sha256": "8d95bca9de81b258506f305ec7407209976d92cb9990109d2720b58fb61df5a7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 14,
+        "utc": "2026-12-26T06:17:57+00:00",
+        "response_sha256": "84ec610aa4a9fc620b424f380f6219062f4ff9f0af9ed3f5b10b7d3cc729c6b7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 15,
+        "utc": "2026-12-26T06:17:58+00:00",
+        "response_sha256": "2c84b77edc19840c9ba4f169f6176cd9cdf217c931c91395624fbc4d738fc81b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 16,
+        "utc": "2026-12-26T06:18:02+00:00",
+        "response_sha256": "4a619a5dd3615c5c8ea012cd3f14bd75decdd15c34159d9766662c926ddd390a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 17,
+        "utc": "2026-12-26T06:18:02+00:00",
+        "response_sha256": "b434c072b1ee6117eb24c9f2382a65a89f4310742e08906d8191f9772b3055e9",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 18,
+        "utc": "2026-12-26T06:18:01+00:00",
+        "response_sha256": "4427ee562e4ecd8a1ac39ea0613f179237afbc2493161774e776692cc547c2cd",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 19,
+        "utc": "2026-12-26T06:18:05+00:00",
+        "response_sha256": "ef2b1b74b451c8a3521fa85c8beafd7c56b4ec9a8803c78e3c4e9a9b99c33738",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 20,
+        "utc": "2026-12-26T06:18:06+00:00",
+        "response_sha256": "5bb19a7d8252186029b309c59f576730dee1b95ebfdae361b3a0d6580c5e3139",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 21,
+        "utc": "2026-12-26T06:18:06+00:00",
+        "response_sha256": "da66f7be4a025039d57090988bfde5ec045947b20813fab91ddf0b8987c8d85f",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 22,
+        "utc": "2026-12-26T06:18:09+00:00",
+        "response_sha256": "9840e14aaa90073f580578fb97058f2c1618d8f75c92c711e94cef3d0fd93c6b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 23,
+        "utc": "2026-12-26T06:18:09+00:00",
+        "response_sha256": "505054769d0ba0a405f7f0241af8297a7ee2a67f1a0823852904bd9583537086",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 24,
+        "utc": "2026-12-26T06:18:09+00:00",
+        "response_sha256": "215e95e84e7b1dc3ae3ae98044d393d76195c3353f8f5a142a00291f58fdbe4c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 25,
+        "utc": "2026-12-26T06:18:12+00:00",
+        "response_sha256": "20039a8a48dac751e0a5b5f993973348f38c24b7b29a37a499b72dd5e78aebb6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 26,
+        "utc": "2026-12-26T06:18:12+00:00",
+        "response_sha256": "068835e2689713348a06c843215a67821d13a4246c785153e138d08645c7af44",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 27,
+        "utc": "2026-12-26T06:18:13+00:00",
+        "response_sha256": "8754f481b8851da602aebfa042f30fc8eb2e50778ce1b3553b951683e78a6d74",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 28,
+        "utc": "2026-12-26T06:18:15+00:00",
+        "response_sha256": "5fc17bb481e38d8e290f142b57f4d5a1efeb32389ef884ecb25c12b348738071",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 29,
+        "utc": "2026-12-26T06:18:15+00:00",
+        "response_sha256": "07c15f1d7adcf904b1ae78cd7c43a0f17057af7e39b4183754a05b2920e7713c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 30,
+        "utc": "2026-12-26T06:18:17+00:00",
+        "response_sha256": "7a1b344761b3f8bc1b66e855ab76ed09553f24cf554a5500fdfc2a20ec22603d",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 31,
+        "utc": "2026-12-26T06:18:19+00:00",
+        "response_sha256": "6ddd3d44748a8151999bf25bd0fe7c9afb88c5c56d4bae50f2e60a9b75994231",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 32,
+        "utc": "2026-12-26T06:18:21+00:00",
+        "response_sha256": "de2af82e3c1fecae490fc92bf68fda96ad690ca5f4aab59b6727c6fd19a69be4",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 33,
+        "utc": "2026-12-26T06:18:24+00:00",
+        "response_sha256": "f9b7eb3bbb4730ea72bd8d838608cb6bfa857ce961eb8a99c1dd7a8ebe89b9f0",
+        "hits": 60,
+        "received": 60
+      }
+    ]
+  },
+  "sampling": "First page in default index order per query. Require matching MED PMID and publication year, nonempty title words, journal and publication types, and valid Y/N isOpenAccess, hasReferences and hasSuppl flags. Select by ascending SHA-256 of decimal PMID, without ranking by outcomes. Within ascending year, process A then B in listed field order. Exclude shared PMIDs, nonempty lowercased DOIs and normalized title hashes against the five prior corpora and retained records.",
+  "definitions": {
+    "id": "MED/PMID. Resolve at https://europepmc.org/article/MED/{PMID}",
+    "year": "Europe PMC pubYear",
+    "field": "Membership in a title or abstract phrase search, assigned before analysis",
+    "journal": "First 20 SHA-256 hex digits of whitespace-normalised casefolded journalTitle",
+    "words": "Number of runs of Unicode letters or digits in the indexed title",
+    "question": "Presence of ASCII question mark in the title",
+    "colon": "Presence of ASCII colon in the title",
+    "panel": "Prespecified query group A or B",
+    "references": "1 if Europe PMC lite hasReferences=Y and 0 if N at collection",
+    "supplement": "1 if Europe PMC lite hasSuppl=Y and 0 if N at collection"
+  },
+  "limitations": [
+    "These flags record the state of indexing at collection. An N flag does not establish absence in an article.",
+    "Title and abstract searches can overlap. First-page ranking, quotas, deduplication and metadata availability affect selection.",
+    "Unique MED records can share journals, years, authors and subjects. Panels may therefore be correlated.",
+    "The two prior CSVs' DOI and title keys were recovered by PMID at collection and can change over time."
+  ],
+  "pages": [
+    {
+      "utc": "2026-12-26T06:18:35+00:00",
+      "response_sha256": "1d62bb671f2abba256efe0447fb68a1bdf5ffd71d7d3532abc4020b2e48b10f0",
+      "hits": 719,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 397,
+        "prior_corpus": 2,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:18:33+00:00",
+      "response_sha256": "a6fbf2cbff85b08b09280377e25b2de2158de9e936e9411783de907b8c3810da",
+      "hits": 754,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 400
+      }
+    },
+    {
+      "utc": "2026-12-26T06:18:33+00:00",
+      "response_sha256": "a81f3fd0e8c593add8b400b527f69c6c134f33f54b63a74eb560b4bf33893546",
+      "hits": 811,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 4,
+        "prior_corpus": 4,
+        "over_quota": 392
+      }
+    },
+    {
+      "utc": "2026-12-26T06:18:42+00:00",
+      "response_sha256": "f8f13fe5dbea06ac7a137292c8442d7eddf8f471818f8ff99a67f93f243b8303",
+      "hits": 8549,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 400
+      }
+    },
+    {
+      "utc": "2026-12-26T06:18:42+00:00",
+      "response_sha256": "286b3c0bf7d9dd62946fb70af49099062416e10c4529a0b96e47b7c049f9b86d",
+      "hits": 526,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 6,
+        "prior_corpus": 7,
+        "over_quota": 387
+      }
+    },
+    {
+      "utc": "2026-12-26T06:18:45+00:00",
+      "response_sha256": "64575168a3cb3cfbbc401ed4c83cd9d6ae27f477f5f50aa92765858314865e8c",
+      "hits": 1763,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2015,
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 10,
+        "prior_corpus": 1,
+        "over_quota": 387,
+        "invalid_metadata": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:18:55+00:00",
+      "response_sha256": "995f6496a62b7483af002345fad2267c5cd78af34584294566f65556511fa4df",
+      "hits": 685,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "over_quota": 395
+      }
+    },
+    {
+      "utc": "2026-12-26T06:18:55+00:00",
+      "response_sha256": "3c7b5b18ea847b53eaef1580560a38da43091aa33c071deb6e26a900384d375b",
+      "hits": 721,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 398,
+        "prior_corpus": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:18:58+00:00",
+      "response_sha256": "9e21297af59e1b6fb489fdbcbfe75a204746465502e5846b50bc9b8634712b62",
+      "hits": 832,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "prior_corpus": 5,
+        "over_quota": 392
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:05+00:00",
+      "response_sha256": "996ae788a023e7674219a7b7383758a6e9c6dafe36e5674bbfd0698c8f130c52",
+      "hits": 8595,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 399,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:05+00:00",
+      "response_sha256": "8f77eb190aefa9721285275c9b44d534ee7f51e21f306892253af5df55688331",
+      "hits": 525,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 5,
+        "prior_corpus": 7,
+        "over_quota": 388
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:09+00:00",
+      "response_sha256": "e05df413ae264cfc0d47cda66863a6a1247cee285667fba75697d200f159995e",
+      "hits": 1713,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2016,
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "prior_corpus": 3,
+        "over_quota": 395
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:14+00:00",
+      "response_sha256": "4369253d7ac059cbe16ad966257cd5495f302228df989a9795dc7f92a5446e3b",
+      "hits": 705,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "over_quota": 394,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:13+00:00",
+      "response_sha256": "cf0d4aa1c6f9218a00497b6c0d49c0b62044cf5dbb0fa687bf89d8b186a81117",
+      "hits": 785,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 399,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:15+00:00",
+      "response_sha256": "86d21895b352f2c4bb6704ac440e8d8acd8f42dc16d128fd1d79e1abbb781939",
+      "hits": 853,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 12,
+        "duplicate": 7,
+        "over_quota": 381
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:20+00:00",
+      "response_sha256": "adcb828f52c765207c3561c9422df342a25e9581ebb7ad8ba9985c6604a08391",
+      "hits": 9054,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 397,
+        "prior_corpus": 1,
+        "duplicate": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:20+00:00",
+      "response_sha256": "a0838adff0da6511d8732155d25944497d5d751cb962153de1ec20d1006f8903",
+      "hits": 510,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "prior_corpus": 15,
+        "over_quota": 382
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:22+00:00",
+      "response_sha256": "2937ae6fc62f2a996bb89ef56d21fda5484699560e057dfe64715fe8bf5557ce",
+      "hits": 1700,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2017,
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 6,
+        "prior_corpus": 4,
+        "over_quota": 390
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:26+00:00",
+      "response_sha256": "cf0ebbc45b03da6613c3f4ac278a9e8c17c3bafc8cf8f1249e0257e483748f10",
+      "hits": 653,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 7,
+        "over_quota": 392,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:26+00:00",
+      "response_sha256": "3e20818175863c26351686890c32613d8b749003c1cfd52c78d37a3840034330",
+      "hits": 813,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 7,
+        "over_quota": 393
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:28+00:00",
+      "response_sha256": "1da291da3b9b27cda2d0d1685c9b887899ecce8440f7404d0d21dc39df4f3bff",
+      "hits": 890,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 5,
+        "prior_corpus": 10,
+        "over_quota": 385
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:32+00:00",
+      "response_sha256": "f61d660f9ff77797b13a7ac6e8ae647b0c77fd66a9bf875d5d55ddec7d600a56",
+      "hits": 9430,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "prior_corpus": 1,
+        "over_quota": 397
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:33+00:00",
+      "response_sha256": "379ee0cf5ec0b72b97ddcbd25a019802c9d1a2e7c1c0a146d2ef5537fb945050",
+      "hits": 531,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 10,
+        "prior_corpus": 10,
+        "over_quota": 380
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:34+00:00",
+      "response_sha256": "cb1e67a98f6ca321ae02fc6ccaf036a39dd567d067e72026ee07e06ef8373eab",
+      "hits": 1700,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2018,
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "duplicate": 4,
+        "over_quota": 392
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:39+00:00",
+      "response_sha256": "da496584668d4b96bb4cbd67bffda7c6556ab353bac47dda7c1ec072e5dee2bd",
+      "hits": 654,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 396
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:39+00:00",
+      "response_sha256": "73647dad20a8af9aa3a6cad8ecdbd7785ac7d9f0237c3007a92acf3791eebfed",
+      "hits": 870,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 396
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:42+00:00",
+      "response_sha256": "4f7c952e7b1b82d6184d1ff9379c16cf07e08fb27844f82fd76be6c02ed34a4c",
+      "hits": 984,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 9,
+        "duplicate": 7,
+        "over_quota": 384
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:47+00:00",
+      "response_sha256": "c73d697ba839d7b4c566decb732d86aa00a73949dde090514f86e4d12ba044d1",
+      "hits": 9581,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 398
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:46+00:00",
+      "response_sha256": "6c124beba22ec323971e2a404708edc5a11d00f6d9f3299040637cd483f2df4b",
+      "hits": 595,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 5,
+        "prior_corpus": 6,
+        "over_quota": 389
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:49+00:00",
+      "response_sha256": "395d3c503b019e40e4e10824196a17311e467866f7707e9498aa10170eb9e6ab",
+      "hits": 1744,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2019,
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 4,
+        "prior_corpus": 9,
+        "over_quota": 387
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:52+00:00",
+      "response_sha256": "dc0ad92ed3fdd7f21a0ee4696e203bc8d3bd76811d2b9d1bde5c2442844f6032",
+      "hits": 692,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 396
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:54+00:00",
+      "response_sha256": "96e7b414b17500ddf39cb82f05149348ac2b5c805b2231df012e08b9729be3e9",
+      "hits": 901,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "duplicate": 1,
+        "over_quota": 397
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:56+00:00",
+      "response_sha256": "e357b3cba358076ba7febf15f0083b8a56708c340fcdc6d7bb53757341d98cae",
+      "hits": 1054,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 7,
+        "prior_corpus": 14,
+        "over_quota": 379
+      }
+    },
+    {
+      "utc": "2026-12-26T06:19:59+00:00",
+      "response_sha256": "5dff3fdb0576a76bac5fe3fa2e61bd7116fc68911929e97dbe9507cf3c085536",
+      "hits": 10031,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "over_quota": 395
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:01+00:00",
+      "response_sha256": "ba4c756a71ca7d48dd20571544c03f167e718e24643902d0565e01f67c457e1e",
+      "hits": 649,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 8,
+        "prior_corpus": 8,
+        "over_quota": 384
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:05+00:00",
+      "response_sha256": "c2e7a06be88dd83bb13f98ce864abfa67ec8b57c99d44bfd020658a783597c91",
+      "hits": 1872,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2020,
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "duplicate": 2,
+        "over_quota": 394
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:08+00:00",
+      "response_sha256": "3289e8f3a33092a74d8359afa22e53f97427b93a7728d1378ae101bd750c8980",
+      "hits": 805,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 394
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:08+00:00",
+      "response_sha256": "ddf244dc62b45a7d0197f964597c7e5709d48adafd89bce8ab62e24033a2e8d8",
+      "hits": 949,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "duplicate": 2,
+        "over_quota": 392,
+        "invalid_metadata": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:11+00:00",
+      "response_sha256": "1781cf29b6201442347edc7a9a0b2c400d5a78fb5d1e1e7297454a64c37bba9a",
+      "hits": 1231,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 6,
+        "prior_corpus": 10,
+        "over_quota": 384
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:21+00:00",
+      "response_sha256": "9d511c7d09cddfd7bc937e0d19eee55f446bde3759666f700e95917741eb4c2c",
+      "hits": 10520,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 397,
+        "prior_corpus": 1,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:18+00:00",
+      "response_sha256": "cc20b41dd476afaa689889d2a9a803e46cf439fedcf07d83fc64573bf182268d",
+      "hits": 729,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 4,
+        "prior_corpus": 7,
+        "over_quota": 389
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:21+00:00",
+      "response_sha256": "af31034f5d48e291fdb27035f0b1d7e55cd04de795c71c1a0e0a96503015c0c5",
+      "hits": 2195,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2021,
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "duplicate": 5,
+        "over_quota": 392
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:27+00:00",
+      "response_sha256": "ff3c0b3ca02728d800f4ac3392e9c7dadb6d4f4ab109f540a8bf6d7e8809c699",
+      "hits": 720,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 7,
+        "over_quota": 392,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:29+00:00",
+      "response_sha256": "d07fae0d6c102ab51db46beaafc789ffd49af13bcf299770db73c8ae624159e7",
+      "hits": 1002,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 394
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:29+00:00",
+      "response_sha256": "c31dd0d47581a55375799c62a97b5770fda4ea14dd656ff13923593f991cbe17",
+      "hits": 1408,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 17,
+        "duplicate": 8,
+        "invalid_metadata": 2,
+        "over_quota": 373
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:43+00:00",
+      "response_sha256": "07d5dc752cf15bd0cd4869be89cbc6128d47b2d31c4e7d4fe25895feb9ded7c1",
+      "hits": 10045,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 398
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:43+00:00",
+      "response_sha256": "a2a2db3333c9cb6dbc78ed940f51cd0e729820d6eb3f446d8d4fc691fb36028e",
+      "hits": 712,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "prior_corpus": 9,
+        "over_quota": 388
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:43+00:00",
+      "response_sha256": "8b64be6fbfccb87b93fe4ed95c0b01a7b5bde19f5e91081b85e07bfc181bc704",
+      "hits": 2184,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2022,
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "duplicate": 5,
+        "over_quota": 387,
+        "invalid_metadata": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:54+00:00",
+      "response_sha256": "af4fc53ccdbaf097703f4e6c1140a5ba44df2b4717c224b618b98d4c9d339e2d",
+      "hits": 623,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 9,
+        "over_quota": 390
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:56+00:00",
+      "response_sha256": "32e89d72edf56c507c26aa7d0f944b04d5f1a8e11a093d4d414d1093230da323",
+      "hits": 911,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 1,
+        "over_quota": 398
+      }
+    },
+    {
+      "utc": "2026-12-26T06:20:59+00:00",
+      "response_sha256": "19d80a8fdbd265340838a6923baf4482ed90d3c9f8a2fc66a4438f7cb3a33316",
+      "hits": 1415,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 26,
+        "duplicate": 5,
+        "over_quota": 368,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:06+00:00",
+      "response_sha256": "36c18a3ece2fd2738d2ab3a2165fec0f48306954975eb4ebf9b15a422caf90a5",
+      "hits": 9214,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "invalid_metadata": 1,
+        "over_quota": 397,
+        "prior_corpus": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:08+00:00",
+      "response_sha256": "0b150a52497a9690b0a2b01efd9484c2832e9029005660a84d757886b1d3706d",
+      "hits": 762,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 4,
+        "prior_corpus": 12,
+        "over_quota": 384
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:08+00:00",
+      "response_sha256": "e8db06cc798e58de027fb465c38c46c0d840cadcb06d1d75a57cbfa89cdccbb6",
+      "hits": 2012,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2023,
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 7,
+        "duplicate": 5,
+        "over_quota": 388
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:12+00:00",
+      "response_sha256": "7fad345d25aaeda5de4c03753d509c35e4db484e4677afda99e20ac66c8c9495",
+      "hits": 671,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein folding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 10,
+        "over_quota": 390
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:15+00:00",
+      "response_sha256": "37c58f2af3f232995f4d59e66c42c59ec455328e47380f05d8b4bee6248a63ff",
+      "hits": 937,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_binding",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein binding\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "duplicate": 2,
+        "over_quota": 393
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:17+00:00",
+      "response_sha256": "b05213762dcf5048b8382a3d3b6f7dbfebe0eb84d63b41024de70c10aaf17766",
+      "hits": 1502,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_structure",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein structure\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 5,
+        "prior_corpus": 22,
+        "over_quota": 373
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:20+00:00",
+      "response_sha256": "b0e76440de80ae1490793876965e1df3d34845abe457aca100337c07d7a5d789",
+      "hits": 9438,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_expression",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein expression\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "over_quota": 397
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:21+00:00",
+      "response_sha256": "1559b4194f47e256e481d5870b629aefaeb0844901e667bb8bc7f57186a42d78",
+      "hits": 953,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_stability",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein stability\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "prior_corpus": 9,
+        "over_quota": 389
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:26+00:00",
+      "response_sha256": "3be7acede32832e4fca21a943f55c036484578e8186b8257ce4a50c7693473cc",
+      "hits": 2243,
+      "received": 500,
+      "panel": "B",
+      "field": "protein_interactions",
+      "year": 2024,
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein interactions\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 14,
+        "duplicate": 7,
+        "over_quota": 379
+      }
+    },
+    {
+      "utc": "2026-12-26T06:21:26+00:00",
+      "response_sha256": "017c6c396c0cff036e581383b2de1d0f478504500c3dd5d77b228fa5dcd64d1e",
+      "hits": 763,
+      "received": 500,
+      "panel": "A",
+      "field": "protein_folding",
+      "year": 2025,
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein folding\"",
+      "retained": 0,
+      "exclusions": {
+        "prior_corpus": 499,
+        "invalid_metadata": 1
+      }
+    }
+  ],
+  "request_failures": [],
+  "error": "ValueError",
+  "failed_utc": "2026-12-26T06:21:35+00:00"
+}

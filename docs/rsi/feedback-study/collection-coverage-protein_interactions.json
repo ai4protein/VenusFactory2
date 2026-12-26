@@ -1,0 +1,75 @@
+{
+  "method": "2025 cursor coverage check from *, pages of 500, prior archive and previous CSV PMID exclusions. No outcomes inspected.",
+  "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein interactions\"",
+  "pages": [
+    {
+      "page": 1,
+      "utc": "2026-12-26T06:23:54+00:00",
+      "response_sha256": "10d02dfa5691609097dd0b4f68e66d266832fb26b3cbeebc481c473fbf05cd4c",
+      "hits": 2575,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 500
+      }
+    },
+    {
+      "page": 2,
+      "utc": "2026-12-26T06:24:01+00:00",
+      "response_sha256": "76457a9e841700d62fc4791151a0e85d107c3c689b2dc905cf3d802060606e83",
+      "hits": 2575,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 500
+      }
+    },
+    {
+      "page": 3,
+      "utc": "2026-12-26T06:24:11+00:00",
+      "response_sha256": "31f06b0f00da5f24491a4ba0dbc61dd60b7fa6f6c21d8fdba540417105bc6002",
+      "hits": 2575,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 500
+      }
+    },
+    {
+      "page": 4,
+      "utc": "2026-12-26T06:24:17+00:00",
+      "response_sha256": "23f063f65137f2d3771fc4e295b15c589dc29826616841235297e039ce07d78c",
+      "hits": 2575,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 500
+      }
+    },
+    {
+      "page": 5,
+      "utc": "2026-12-26T06:24:22+00:00",
+      "response_sha256": "db8deaa2dc94fd60eef87eeef1041fbe399d24ff23d37ee7145aeb8217040f92",
+      "hits": 2575,
+      "received": 500,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 500
+      }
+    },
+    {
+      "page": 6,
+      "utc": "2026-12-26T06:24:25+00:00",
+      "response_sha256": "2081974d184e54fbc5f315ddcf287b3f704fdc063e43e23ffeb350b7985a343e",
+      "hits": 2575,
+      "received": 75,
+      "eligible_to_quota": 0,
+      "exclusions": {
+        "prior_corpus": 75
+      }
+    }
+  ],
+  "unique_IDS": 2575,
+  "eligible_to_quota": 0,
+  "request_failures": []
+}

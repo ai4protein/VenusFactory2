@@ -1,0 +1,46 @@
+{
+  "all": {
+    "calls": 56,
+    "failures": 1,
+    "input_tokens": 825944,
+    "missing_tokens": 0,
+    "output_tokens": 35326,
+    "reasoning_output_tokens": 26398,
+    "reconnections": 224,
+    "total_tokens": 861270,
+    "unknown_cost": 56
+  },
+  "masked": {
+    "calls": 24,
+    "failures": 1,
+    "input_tokens": 350322,
+    "missing_tokens": 0,
+    "output_tokens": 14133,
+    "reasoning_output_tokens": 10220,
+    "reconnections": 96,
+    "total_tokens": 364455,
+    "unknown_cost": 24
+  },
+  "shared": {
+    "calls": 8,
+    "failures": 0,
+    "input_tokens": 116344,
+    "missing_tokens": 0,
+    "output_tokens": 4584,
+    "reasoning_output_tokens": 3347,
+    "reconnections": 32,
+    "total_tokens": 120928,
+    "unknown_cost": 8
+  },
+  "visible": {
+    "calls": 24,
+    "failures": 0,
+    "input_tokens": 359278,
+    "missing_tokens": 0,
+    "output_tokens": 16609,
+    "reasoning_output_tokens": 12831,
+    "reconnections": 96,
+    "total_tokens": 375887,
+    "unknown_cost": 24
+  }
+}

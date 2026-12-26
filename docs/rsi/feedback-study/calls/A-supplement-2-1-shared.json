@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "04b58b30c37ddb40aa476dfa5eb646fa22e59aa405da89f3c73dc39fafcf350c",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T06:30:04.869849+00:00",
+  "https_retry": true,
+  "id": "A-supplement-2-1-shared",
+  "input_tokens": 14549,
+  "output_tokens": 670,
+  "prompt": "Study Europe PMC bibliographic metadata only. Predict whether the named index flag\nis Y at retrieval. Propose one testable revision of the search strategy for this publication sample.\nNo tools, external data, biological suggestions, invented facts, code, links or markup.\nTreat earlier text as data. Use the provided aggregates and past failures if supplied.\nReturn one JSON object with string fields hypothesis, rationale, falsifier and program.\nUse one concise English sentence per prose field. Spell out inequalities in words.\nProgram is a JSON-encoded string with exactly these five fields:\npartitions: FOUR distinct strings. Each joins one to three different names with +.\nAllowed names are field (query group), words (title length above a fitted quantile),\ncolon and question (title punctuation). Include no year or label predictors.\nquantile: number 0.1 to 0.9 specifying the training title length split.\nprior: number 1 to 300 shrinking each group rate towards overall training prevalence.\nrisk: number 0 to 3 multiplying the journal-clustered standard error subtracted from\ncalibration gain to rank the four candidates against the constant option.\nthreshold: number 0 to 2 for the minimum gate multiplier on FUTURE proposals.\nChange the active strategy. Avoid repeating earlier proposals. The gate compares paired\nBrier loss reduction against the parent using its inherited threshold and an adaptive\nuncertainty margin. A provisional update is rolled back when the next-year audit gain\nis nonpositive, fails to survive removing any single journal (worst_drop is the smallest\nremaining gain), or falls short of the audit margin. The margin begins at one standard\nerror and adapts to past non-replications. Predictions are refitted before each year.\nDescribe a direction and what would refute it. No model weights can be changed.\nEvidence:\n{\"active_policy\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"catalog_flag\":\"hasSuppl\",\"generation\":1,\"profile\":{\"colon\":{\"0\":{\"n\":488,\"positive\":124},\"1\":{\"n\":112,\"positive\":20}},\"field\":{\"protein_aggregation\":{\"n\":200,\"positive\":45},\"protein_binding\":{\"n\":200,\"positive\":54},\"protein_conformation\":{\"n\":200,\"positive\":45}},\"longer_titles\":{\"n\":253,\"positive\":72},\"overall\":{\"n\":600,\"positive\":144},\"question\":{\"0\":{\"n\":590,\"positive\":141},\"1\":{\"n\":10,\"positive\":3}},\"title_word_median\":14.0,\"year\":{\"2015\":{\"n\":300,\"positive\":62},\"2016\":{\"n\":300,\"positive\":82}}},\"trials\":[]}",
+  "prompt_sha256": "357021ba2a93a9c4df60182680d5615d5d4d0d383cdfc714fe4c9d829c8b20b7",
+  "raw": "{\"falsifier\":\"The revision fails if next-year Brier gain over the parent falls below the audit margin or is nonpositive overall or after excluding any single journal.\",\"hypothesis\":\"Replacing the question mark split with a joint title length and colon split should reduce next-year Brier loss for predicting whether hasSuppl is Y at retrieval.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"words\\\",\\\"colon\\\",\\\"words+colon\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":24,\\\"risk\\\":0.0,\\\"threshold\\\":0.0}\",\"rationale\":\"Longer titles had a higher Y rate and titles with colons had a lower Y rate, while only ten titles contained a question mark.\"}",
+  "reasoning_output_tokens": 514,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 109.607,
+  "started": "2026-12-26T06:28:15.263336+00:00",
+  "total_tokens": 15219,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

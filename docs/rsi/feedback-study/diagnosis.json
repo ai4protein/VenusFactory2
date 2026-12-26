@@ -1,0 +1,2105 @@
+{
+  "external_sha256": "26c27ec156c3e4b82558e7a15d1b5fb6b561552deee656a330ca08952d24223a",
+  "original_sha256": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+  "quantity": "G2 Brier loss minus proposed G3 loss, unless otherwise indicated",
+  "series": {
+    "open_access": {
+      "G2": {
+        "partitions": [
+          "field",
+          "words",
+          "colon",
+          "colon+field"
+        ],
+        "prior": 48,
+        "quantile": 0.5,
+        "risk": 0.0,
+        "threshold": 0.0
+      },
+      "decision": "reject",
+      "decision_path": [
+        "reject",
+        "accept",
+        "reject"
+      ],
+      "phases": {
+        "audit": {
+          "G2": {
+            "calibration_journals": 195,
+            "changed_winner_deletions": 3,
+            "margin": 0.0004874685902503985,
+            "scores": {
+              "colon": -0.0028303205933346088,
+              "colon+field": 0.008282705333101393,
+              "constant": 0.0,
+              "field": 0.008770173923351792,
+              "words": 0.005675312546268518
+            },
+            "selected": "field"
+          },
+          "G2_vs_founder": {
+            "gain": 0.0003393068849348966,
+            "journals": 194,
+            "n": 300,
+            "se": 0.000284119253348904
+          },
+          "active_vs_G2": {
+            "gain": 0.0,
+            "journals": 194,
+            "n": 300,
+            "se": 0.0
+          },
+          "active_vs_founder": {
+            "gain": 0.0003393068849348966,
+            "journals": 194,
+            "n": 300,
+            "se": 0.000284119253348904
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            },
+            "prior": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 1800,
+          "journal_deletion": {
+            "at_or_below_floor": 194,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "sign_reversals": 0,
+            "top_five_absolute_share": null
+          },
+          "proposal": {
+            "calibration_journals": 195,
+            "changed_winner_deletions": 4,
+            "margin": 0.00044060232072594147,
+            "scores": {
+              "colon+field": 0.004881169134685805,
+              "colon+words": 0.00022224870095354475,
+              "constant": 0.0,
+              "field": 0.005321771455411747,
+              "words": 0.0037388461332968125
+            },
+            "selected": "field"
+          },
+          "proposal_vs_G2": {
+            "gain": 0.0,
+            "journals": 194,
+            "n": 300,
+            "se": 0.0
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field"
+            },
+            "partitions": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field"
+            },
+            "partitions,risk": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field"
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field"
+            }
+          },
+          "year": 2024
+        },
+        "external": {
+          "G2": {
+            "calibration_journals": 208,
+            "changed_winner_deletions": 0,
+            "margin": 0.0002207401454473426,
+            "scores": {
+              "colon": 0.0002207401454473426,
+              "colon+field": -0.006074350185291924,
+              "constant": 0.0,
+              "field": -0.0057473407330327205,
+              "words": -0.001352059757170758
+            },
+            "selected": "colon"
+          },
+          "G2_gain_from_reranking": {
+            "gain": 0.0034073160922077476,
+            "journals": 203,
+            "n": 300,
+            "se": 0.005485428449841192
+          },
+          "G2_vs_founder": {
+            "gain": -3.0426561763178736e-05,
+            "journals": 203,
+            "n": 300,
+            "se": 3.8559633810602744e-05
+          },
+          "active_vs_G2": {
+            "gain": 0.0,
+            "journals": 203,
+            "n": 300,
+            "se": 0.0
+          },
+          "active_vs_founder": {
+            "gain": -3.0426561763178736e-05,
+            "journals": 203,
+            "n": 300,
+            "se": 3.8559633810602744e-05
+          },
+          "audit_winners_refit": {
+            "gain": 0.0,
+            "journals": 203,
+            "n": 300,
+            "se": 0.0
+          },
+          "by_field": {
+            "cell_biology": {
+              "gain": -0.00046012223943826976,
+              "journals": 82,
+              "n": 100,
+              "se": 0.0004728290030072665
+            },
+            "computational_biology": {
+              "gain": -0.0002365265401698826,
+              "journals": 76,
+              "n": 100,
+              "se": 0.000514273604017069
+            },
+            "mass_spectrometry": {
+              "gain": 5.5432379502426074e-05,
+              "journals": 63,
+              "n": 100,
+              "se": 0.00046283265481573407
+            }
+          },
+          "by_question_mark": {
+            "0": {
+              "contribution_to_partition_gain": -0.00015940202294019228,
+              "contribution_to_total_gain": -0.00015940202294019228,
+              "n": 294
+            },
+            "1": {
+              "contribution_to_partition_gain": -5.433677709504981e-05,
+              "contribution_to_total_gain": -5.433677709504981e-05,
+              "n": 6
+            }
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": -0.0002137388000352421,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00029994906551326006
+            },
+            "prior": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 600,
+          "journal_deletion": {
+            "at_or_below_floor": 203,
+            "maximum": -0.00015903268835574746,
+            "minimum": -0.0003045573657632861,
+            "sign_reversals": 0,
+            "top_five_absolute_share": 0.08210340036672027
+          },
+          "proposal": {
+            "calibration_journals": 208,
+            "changed_winner_deletions": 0,
+            "margin": 0.0016394429521560247,
+            "scores": {
+              "colon+field": -0.008722798391342212,
+              "colon+words": -0.003486214463621588,
+              "constant": 0.0,
+              "field": -0.008731781183085813,
+              "words": -0.0016394429521560247
+            },
+            "selected": "constant"
+          },
+          "proposal_gain_from_reranking": {
+            "gain": 0.0031935772921725053,
+            "journals": 203,
+            "n": 300,
+            "se": 0.005501836997650019
+          },
+          "proposal_vs_G2": {
+            "gain": -0.0002137388000352421,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00029994906551326006
+          },
+          "reranked_minus_frozen": {
+            "gain": -0.0002137388000352421,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00029994906551326006
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon"
+            },
+            "partitions": {
+              "gain": -0.0002137388000352421,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00029994906551326006,
+              "selected": "constant"
+            },
+            "partitions,risk": {
+              "gain": -0.0002137388000352421,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00029994906551326006,
+              "selected": "constant"
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon"
+            }
+          },
+          "year": 2025
+        },
+        "gate": {
+          "G2": {
+            "calibration_journals": 213,
+            "changed_winner_deletions": 71,
+            "margin": 0.00023188457289333685,
+            "scores": {
+              "colon": 0.0014358156025903127,
+              "colon+field": 0.010225459974294015,
+              "constant": 0.0,
+              "field": 0.00790618099585013,
+              "words": 0.010457344547187351
+            },
+            "selected": "words"
+          },
+          "G2_vs_founder": {
+            "gain": -0.0001834319244067258,
+            "journals": 195,
+            "n": 300,
+            "se": 0.00010562755324144007
+          },
+          "active_vs_G2": {
+            "gain": 0.0,
+            "journals": 195,
+            "n": 300,
+            "se": 0.0
+          },
+          "active_vs_founder": {
+            "gain": -0.0001834319244067258,
+            "journals": 195,
+            "n": 300,
+            "se": 0.00010562755324144007
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": -0.0030183216187681335,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0017946692567835975
+            },
+            "prior": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 1500,
+          "journal_deletion": {
+            "at_or_below_floor": 195,
+            "maximum": -0.0023476424733161133,
+            "minimum": -0.0032961880635946792,
+            "sign_reversals": 0,
+            "top_five_absolute_share": 0.15326987102391232
+          },
+          "proposal": {
+            "calibration_journals": 213,
+            "changed_winner_deletions": 0,
+            "margin": 0.0013824107371824337,
+            "scores": {
+              "colon+field": 0.007193711912491867,
+              "colon+words": 0.010361904333856151,
+              "constant": 0.0,
+              "field": 0.00466388225160805,
+              "words": 0.008979493596673717
+            },
+            "selected": "colon+words"
+          },
+          "proposal_vs_G2": {
+            "gain": -0.0030183216187681335,
+            "journals": 195,
+            "n": 300,
+            "se": 0.0017946692567835975
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0,
+              "selected": "words"
+            },
+            "partitions": {
+              "gain": -0.0030183216187681335,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0017946692567835975,
+              "selected": "colon+words"
+            },
+            "partitions,risk": {
+              "gain": -0.0030183216187681335,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0017946692567835975,
+              "selected": "colon+words"
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0,
+              "selected": "words"
+            }
+          },
+          "year": 2023
+        },
+        "original": {
+          "G2": {
+            "calibration_journals": 194,
+            "changed_winner_deletions": 0,
+            "margin": 0.003066228197142629,
+            "scores": {
+              "colon": -0.0010607997637240092,
+              "colon+field": 0.0010884843202836714,
+              "constant": 0.0,
+              "field": 0.002264243568112709,
+              "words": 0.005330471765255338
+            },
+            "selected": "words"
+          },
+          "G2_gain_from_reranking": {
+            "gain": -0.002722382835144643,
+            "journals": 198,
+            "n": 300,
+            "se": 0.006370403913058955
+          },
+          "G2_vs_founder": {
+            "gain": 3.246693739726086e-05,
+            "journals": 198,
+            "n": 300,
+            "se": 8.812982291233678e-05
+          },
+          "active_vs_G2": {
+            "gain": 0.0,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0
+          },
+          "active_vs_founder": {
+            "gain": 3.246693739726086e-05,
+            "journals": 198,
+            "n": 300,
+            "se": 8.812982291233678e-05
+          },
+          "audit_winners_refit": {
+            "gain": 0.0,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0
+          },
+          "by_field": {
+            "bioinformatics": {
+              "gain": 0.0,
+              "journals": 70,
+              "n": 100,
+              "se": 0.0
+            },
+            "protein_structure": {
+              "gain": 0.0,
+              "journals": 77,
+              "n": 100,
+              "se": 0.0
+            },
+            "proteomics": {
+              "gain": 0.0,
+              "journals": 70,
+              "n": 100,
+              "se": 0.0
+            }
+          },
+          "by_question_mark": {
+            "0": {
+              "contribution_to_partition_gain": 0.0,
+              "contribution_to_total_gain": 0.0,
+              "n": 298
+            },
+            "1": {
+              "contribution_to_partition_gain": 0.0,
+              "contribution_to_total_gain": 0.0,
+              "n": 2
+            }
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            },
+            "prior": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 2100,
+          "journal_deletion": {
+            "at_or_below_floor": 198,
+            "maximum": 0.0,
+            "minimum": 0.0,
+            "sign_reversals": 0,
+            "top_five_absolute_share": null
+          },
+          "proposal": {
+            "calibration_journals": 194,
+            "changed_winner_deletions": 0,
+            "margin": 0.0011510753418871368,
+            "scores": {
+              "colon+field": -0.0024862342303289234,
+              "colon+words": 0.0020766875938284433,
+              "constant": 0.0,
+              "field": -0.0014041290899885106,
+              "words": 0.00322776293571558
+            },
+            "selected": "words"
+          },
+          "proposal_gain_from_reranking": {
+            "gain": -0.002722382835144643,
+            "journals": 198,
+            "n": 300,
+            "se": 0.006370403913058955
+          },
+          "proposal_vs_G2": {
+            "gain": 0.0,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0
+          },
+          "reranked_minus_frozen": {
+            "gain": 0.0,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0,
+              "selected": "words"
+            },
+            "partitions": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0,
+              "selected": "words"
+            },
+            "partitions,risk": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0,
+              "selected": "words"
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0,
+              "selected": "words"
+            }
+          },
+          "year": 2025
+        }
+      },
+      "proposed_G3": {
+        "partitions": [
+          "field",
+          "words",
+          "colon+field",
+          "colon+words"
+        ],
+        "prior": 48,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "retrospective_rule": {
+        "action": "reject",
+        "audit_flags": {
+          "below_or_at_margin": true,
+          "nonpositive": true,
+          "single_journal": true
+        },
+        "audit_multiplier": 0.6666666666666666,
+        "failure_probability": 0.3333333333333333,
+        "gate_multiplier": 0.0,
+        "gate_pass": false,
+        "gate_to_audit_winner_changed": {
+          "candidate_search": true,
+          "reference_search": true
+        },
+        "prior_nonpositive_audits": 0,
+        "prior_positive_gates": 1
+      },
+      "sha256": "50931ebba065fc94be722be61f36a4026d0fc75b94845c920d75f84d16267c97",
+      "topic": "open_access"
+    },
+    "review_indexing": {
+      "G2": {
+        "partitions": [
+          "field",
+          "words",
+          "field+words",
+          "colon+field+words"
+        ],
+        "prior": 8,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "decision": "accept",
+      "decision_path": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "phases": {
+        "audit": {
+          "G2": {
+            "calibration_journals": 195,
+            "changed_winner_deletions": 0,
+            "margin": 0.003725556202237251,
+            "scores": {
+              "colon+field+words": 0.007365794556221146,
+              "constant": 0.0,
+              "field": -0.0014974509250590881,
+              "field+words": 0.004052002174770212,
+              "words": 0.011091350758458397
+            },
+            "selected": "words"
+          },
+          "G2_vs_founder": {
+            "gain": 9.529962527631126e-05,
+            "journals": 194,
+            "n": 300,
+            "se": 7.986246534191637e-05
+          },
+          "active_vs_G2": {
+            "gain": 0.0014233869548711446,
+            "journals": 194,
+            "n": 300,
+            "se": 0.005880061806039089
+          },
+          "active_vs_founder": {
+            "gain": 0.0015186865801474557,
+            "journals": 194,
+            "n": 300,
+            "se": 0.005895147027359495
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": 0.0013153969633066488,
+              "journals": 194,
+              "n": 300,
+              "se": 0.005964344721135289
+            },
+            "prior": {
+              "gain": 0.0001079899915644958,
+              "journals": 194,
+              "n": 300,
+              "se": 0.00011475690195332316
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 1800,
+          "journal_deletion": {
+            "at_or_below_floor": 2,
+            "maximum": 0.0026247047586959176,
+            "minimum": -0.0011377296857344248,
+            "sign_reversals": 2,
+            "top_five_absolute_share": 0.1417736000315467
+          },
+          "proposal": {
+            "calibration_journals": 195,
+            "changed_winner_deletions": 0,
+            "margin": 0.0035765226586672878,
+            "scores": {
+              "colon+field+words": 0.006027858911538155,
+              "constant": 0.0,
+              "field": -0.0027987810539713163,
+              "field+question+words": 0.0023967021485377243,
+              "field+words": 0.0024513362528708676
+            },
+            "selected": "colon+field+words"
+          },
+          "proposal_vs_G2": {
+            "gain": 0.0014233869548711446,
+            "journals": 194,
+            "n": 300,
+            "se": 0.005880061806039089
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0,
+              "selected": "words"
+            },
+            "partitions": {
+              "gain": 0.0011838442589176966,
+              "journals": 194,
+              "n": 300,
+              "se": 0.00604559917375312,
+              "selected": "colon+field+words"
+            },
+            "partitions,prior": {
+              "gain": 0.0014233869548711446,
+              "journals": 194,
+              "n": 300,
+              "se": 0.005880061806039089,
+              "selected": "colon+field+words"
+            },
+            "partitions,prior,risk": {
+              "gain": 0.0014233869548711446,
+              "journals": 194,
+              "n": 300,
+              "se": 0.005880061806039089,
+              "selected": "colon+field+words"
+            },
+            "partitions,risk": {
+              "gain": 0.0011838442589176966,
+              "journals": 194,
+              "n": 300,
+              "se": 0.00604559917375312,
+              "selected": "colon+field+words"
+            },
+            "prior": {
+              "gain": -2.356271282445634e-05,
+              "journals": 194,
+              "n": 300,
+              "se": 2.022445788071604e-05,
+              "selected": "words"
+            },
+            "prior,risk": {
+              "gain": -2.356271282445634e-05,
+              "journals": 194,
+              "n": 300,
+              "se": 2.022445788071604e-05,
+              "selected": "words"
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0,
+              "selected": "words"
+            }
+          },
+          "year": 2024
+        },
+        "external": {
+          "G2": {
+            "calibration_journals": 208,
+            "changed_winner_deletions": 0,
+            "margin": 0.001186090364223482,
+            "scores": {
+              "colon+field+words": 0.01439037364225216,
+              "constant": 0.0,
+              "field": 0.012651222786465122,
+              "field+words": 0.015576464006475641,
+              "words": 0.005268720158997783
+            },
+            "selected": "field+words"
+          },
+          "G2_gain_from_reranking": {
+            "gain": 0.012920465094916291,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00575739127227535
+          },
+          "G2_vs_founder": {
+            "gain": 0.010366037974761357,
+            "journals": 203,
+            "n": 300,
+            "se": 0.004366907489719355
+          },
+          "active_vs_G2": {
+            "gain": -0.0002412042513445687,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00023471226598468842
+          },
+          "active_vs_founder": {
+            "gain": 0.010124833723416788,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00426014183215274
+          },
+          "audit_winners_refit": {
+            "gain": 0.013897477842773282,
+            "journals": 203,
+            "n": 300,
+            "se": 0.0058090293610533325
+          },
+          "by_field": {
+            "cell_biology": {
+              "gain": -0.0011681824967953384,
+              "journals": 82,
+              "n": 100,
+              "se": 0.0005401062065860898
+            },
+            "computational_biology": {
+              "gain": -8.631831796383772e-05,
+              "journals": 76,
+              "n": 100,
+              "se": 0.00027943350752950344
+            },
+            "mass_spectrometry": {
+              "gain": 0.00053088806072547,
+              "journals": 63,
+              "n": 100,
+              "se": 0.00035484259469003513
+            }
+          },
+          "by_question_mark": {
+            "0": {
+              "contribution_to_partition_gain": 0.0,
+              "contribution_to_total_gain": -0.00021297243660633704,
+              "n": 294
+            },
+            "1": {
+              "contribution_to_partition_gain": 0.0,
+              "contribution_to_total_gain": -2.823181473823166e-05,
+              "n": 6
+            }
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            },
+            "prior": {
+              "gain": -0.0002412042513445687,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00023471226598468842
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 600,
+          "journal_deletion": {
+            "at_or_below_floor": 203,
+            "maximum": -0.00016303423868838896,
+            "minimum": -0.00028651559202755533,
+            "sign_reversals": 0,
+            "top_five_absolute_share": 0.10989699233495467
+          },
+          "proposal": {
+            "calibration_journals": 208,
+            "changed_winner_deletions": 0,
+            "margin": 0.0013414194939487568,
+            "scores": {
+              "colon+field+words": 0.012543879531264193,
+              "constant": 0.0,
+              "field": 0.010986591804758961,
+              "field+question+words": 0.0120447251990644,
+              "field+words": 0.01388529902521295
+            },
+            "selected": "field+words"
+          },
+          "proposal_gain_from_reranking": {
+            "gain": -0.0012182169992015599,
+            "journals": 203,
+            "n": 300,
+            "se": 0.0032043557167084585
+          },
+          "proposal_vs_G2": {
+            "gain": -0.0002412042513445687,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00023471226598468842
+          },
+          "reranked_minus_frozen": {
+            "gain": -0.01413868209411785,
+            "journals": 203,
+            "n": 300,
+            "se": 0.005908209763282895
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field+words"
+            },
+            "partitions": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field+words"
+            },
+            "partitions,prior": {
+              "gain": -0.0002412042513445687,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00023471226598468842,
+              "selected": "field+words"
+            },
+            "partitions,prior,risk": {
+              "gain": -0.0002412042513445687,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00023471226598468842,
+              "selected": "field+words"
+            },
+            "partitions,risk": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field+words"
+            },
+            "prior": {
+              "gain": -0.0002412042513445687,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00023471226598468842,
+              "selected": "field+words"
+            },
+            "prior,risk": {
+              "gain": -0.0002412042513445687,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00023471226598468842,
+              "selected": "field+words"
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field+words"
+            }
+          },
+          "year": 2025
+        },
+        "gate": {
+          "G2": {
+            "calibration_journals": 213,
+            "changed_winner_deletions": 0,
+            "margin": 0.0019440784547493546,
+            "scores": {
+              "colon+field+words": 0.0261578619193582,
+              "constant": 0.0,
+              "field": 0.01170808591314363,
+              "field+words": 0.024213783464608847,
+              "words": 0.011436542578978876
+            },
+            "selected": "colon+field+words"
+          },
+          "G2_vs_founder": {
+            "gain": 0.009422584910661384,
+            "journals": 195,
+            "n": 300,
+            "se": 0.004313650232625626
+          },
+          "active_vs_G2": {
+            "gain": 0.0003530127155569688,
+            "journals": 195,
+            "n": 300,
+            "se": 0.00021512516663453496
+          },
+          "active_vs_founder": {
+            "gain": 0.009775597626218352,
+            "journals": 195,
+            "n": 300,
+            "se": 0.004182371087625893
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            },
+            "prior": {
+              "gain": 0.0003530127155569688,
+              "journals": 195,
+              "n": 300,
+              "se": 0.00021512516663453496
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 1500,
+          "journal_deletion": {
+            "at_or_below_floor": 0,
+            "maximum": 0.00041665094128396534,
+            "minimum": 0.000304100256167625,
+            "sign_reversals": 0,
+            "top_five_absolute_share": 0.13845463700839766
+          },
+          "proposal": {
+            "calibration_journals": 213,
+            "changed_winner_deletions": 0,
+            "margin": 0.0020915855739782017,
+            "scores": {
+              "colon+field+words": 0.02432043585635933,
+              "constant": 0.0,
+              "field": 0.010119706873488564,
+              "field+question+words": 0.02221798842499475,
+              "field+words": 0.022228850282381127
+            },
+            "selected": "colon+field+words"
+          },
+          "proposal_vs_G2": {
+            "gain": 0.0003530127155569688,
+            "journals": 195,
+            "n": 300,
+            "se": 0.00021512516663453496
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon+field+words"
+            },
+            "partitions": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon+field+words"
+            },
+            "partitions,prior": {
+              "gain": 0.0003530127155569688,
+              "journals": 195,
+              "n": 300,
+              "se": 0.00021512516663453496,
+              "selected": "colon+field+words"
+            },
+            "partitions,prior,risk": {
+              "gain": 0.0003530127155569688,
+              "journals": 195,
+              "n": 300,
+              "se": 0.00021512516663453496,
+              "selected": "colon+field+words"
+            },
+            "partitions,risk": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon+field+words"
+            },
+            "prior": {
+              "gain": 0.0003530127155569688,
+              "journals": 195,
+              "n": 300,
+              "se": 0.00021512516663453496,
+              "selected": "colon+field+words"
+            },
+            "prior,risk": {
+              "gain": 0.0003530127155569688,
+              "journals": 195,
+              "n": 300,
+              "se": 0.00021512516663453496,
+              "selected": "colon+field+words"
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon+field+words"
+            }
+          },
+          "year": 2023
+        },
+        "original": {
+          "G2": {
+            "calibration_journals": 194,
+            "changed_winner_deletions": 0,
+            "margin": 0.003114329789018929,
+            "scores": {
+              "colon+field+words": 0.01147109146720698,
+              "constant": 0.0,
+              "field": 0.006280125137137647,
+              "field+words": 0.01458542125622591,
+              "words": 0.011467952101556014
+            },
+            "selected": "field+words"
+          },
+          "G2_gain_from_reranking": {
+            "gain": 0.018052405752275607,
+            "journals": 198,
+            "n": 300,
+            "se": 0.005703026489746546
+          },
+          "G2_vs_founder": {
+            "gain": 0.018027941117658833,
+            "journals": 198,
+            "n": 300,
+            "se": 0.005697162617569799
+          },
+          "active_vs_G2": {
+            "gain": -0.00014492536883265294,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0002585674711148896
+          },
+          "active_vs_founder": {
+            "gain": 0.01788301574882618,
+            "journals": 198,
+            "n": 300,
+            "se": 0.005625935690196607
+          },
+          "audit_winners_refit": {
+            "gain": 0.017847073494745597,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0067067410625877176
+          },
+          "by_field": {
+            "bioinformatics": {
+              "gain": -0.0005459052591086908,
+              "journals": 70,
+              "n": 100,
+              "se": 0.0005363826525464343
+            },
+            "protein_structure": {
+              "gain": -0.0003878978631792579,
+              "journals": 77,
+              "n": 100,
+              "se": 0.00044004850218534605
+            },
+            "proteomics": {
+              "gain": 0.00049902701578999,
+              "journals": 70,
+              "n": 100,
+              "se": 0.0002631617848298399
+            }
+          },
+          "by_question_mark": {
+            "0": {
+              "contribution_to_partition_gain": 8.383139134622793e-05,
+              "contribution_to_total_gain": 3.3868517469246084e-05,
+              "n": 298
+            },
+            "1": {
+              "contribution_to_partition_gain": -0.0001446226426915679,
+              "contribution_to_total_gain": -0.00017879388630189904,
+              "n": 2
+            }
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": -6.0791251345339955e-05,
+              "journals": 198,
+              "n": 300,
+              "se": 0.00024025490323240423
+            },
+            "prior": {
+              "gain": -8.413411748731299e-05,
+              "journals": 198,
+              "n": 300,
+              "se": 8.786476004815187e-05
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 2100,
+          "journal_deletion": {
+            "at_or_below_floor": 197,
+            "maximum": 3.1616934085432893e-05,
+            "minimum": -0.0002144960679032095,
+            "sign_reversals": 1,
+            "top_five_absolute_share": 0.18669054739448313
+          },
+          "proposal": {
+            "calibration_journals": 194,
+            "changed_winner_deletions": 0,
+            "margin": 0.0001720280028380452,
+            "scores": {
+              "colon+field+words": 0.009689132210162937,
+              "constant": 0.0,
+              "field": 0.004770070951139493,
+              "field+question+words": 0.012790739868971722,
+              "field+words": 0.012618711866133676
+            },
+            "selected": "field+question+words"
+          },
+          "proposal_gain_from_reranking": {
+            "gain": 6.0406888697354494e-05,
+            "journals": 198,
+            "n": 300,
+            "se": 0.002167502460355803
+          },
+          "proposal_vs_G2": {
+            "gain": -0.00014492536883265294,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0002585674711148896
+          },
+          "reranked_minus_frozen": {
+            "gain": -0.01799199886357825,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0067676161634809655
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field+words"
+            },
+            "partitions": {
+              "gain": -3.0286629604576724e-05,
+              "journals": 198,
+              "n": 300,
+              "se": 0.00026415686900163214,
+              "selected": "field+question+words"
+            },
+            "partitions,prior": {
+              "gain": -0.00014492536883265294,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0002585674711148896,
+              "selected": "field+question+words"
+            },
+            "partitions,prior,risk": {
+              "gain": -0.00014492536883265294,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0002585674711148896,
+              "selected": "field+question+words"
+            },
+            "partitions,risk": {
+              "gain": -3.0286629604576724e-05,
+              "journals": 198,
+              "n": 300,
+              "se": 0.00026415686900163214,
+              "selected": "field+question+words"
+            },
+            "prior": {
+              "gain": -5.362949574654975e-05,
+              "journals": 198,
+              "n": 300,
+              "se": 7.315706951064517e-05,
+              "selected": "field+words"
+            },
+            "prior,risk": {
+              "gain": -5.362949574654975e-05,
+              "journals": 198,
+              "n": 300,
+              "se": 7.315706951064517e-05,
+              "selected": "field+words"
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field+words"
+            }
+          },
+          "year": 2025
+        }
+      },
+      "proposed_G3": {
+        "partitions": [
+          "field",
+          "field+words",
+          "colon+field+words",
+          "field+question+words"
+        ],
+        "prior": 12,
+        "quantile": 0.5,
+        "risk": 0.75,
+        "threshold": 0.0
+      },
+      "retrospective_rule": {
+        "action": "rollback",
+        "audit_flags": {
+          "below_or_at_margin": true,
+          "nonpositive": false,
+          "single_journal": true
+        },
+        "audit_multiplier": 0.5,
+        "failure_probability": 0.25,
+        "gate_multiplier": 0.0,
+        "gate_pass": true,
+        "gate_to_audit_winner_changed": {
+          "candidate_search": false,
+          "reference_search": true
+        },
+        "prior_nonpositive_audits": 0,
+        "prior_positive_gates": 2
+      },
+      "sha256": "103fac304ae18b5727efcdb8d28ae647a0db5e40a2035bf3744dc5bcb2dc09ec",
+      "topic": "review_indexing"
+    },
+    "ssh_repeat": {
+      "G2": {
+        "partitions": [
+          "field",
+          "field+words",
+          "colon+field",
+          "colon+field+words"
+        ],
+        "prior": 12,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "decision": "accept",
+      "decision_path": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "phases": {
+        "audit": {
+          "G2": {
+            "calibration_journals": 195,
+            "changed_winner_deletions": 0,
+            "margin": 0.0035310619599907816,
+            "scores": {
+              "colon+field": 0.00027325053031404273,
+              "colon+field+words": 0.0077624786616083755,
+              "constant": 0.0,
+              "field": -0.001398544058653386,
+              "field+words": 0.004231416701617594
+            },
+            "selected": "colon+field+words"
+          },
+          "G2_vs_founder": {
+            "gain": 0.0015186865801474557,
+            "journals": 194,
+            "n": 300,
+            "se": 0.005895147027359495
+          },
+          "active_vs_G2": {
+            "gain": 0.0002764670520585484,
+            "journals": 194,
+            "n": 300,
+            "se": 0.00029934017158887976
+          },
+          "active_vs_founder": {
+            "gain": 0.0017951536322060042,
+            "journals": 194,
+            "n": 300,
+            "se": 0.0056679987893535
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            },
+            "prior": {
+              "gain": 0.0002764670520585484,
+              "journals": 194,
+              "n": 300,
+              "se": 0.00029934017158887976
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 1800,
+          "journal_deletion": {
+            "at_or_below_floor": 0,
+            "maximum": 0.00038994507380603224,
+            "minimum": 0.00019120736881485327,
+            "sign_reversals": 0,
+            "top_five_absolute_share": 0.1690595202317106
+          },
+          "proposal": {
+            "calibration_journals": 195,
+            "changed_winner_deletions": 0,
+            "margin": 0.003741396446000061,
+            "scores": {
+              "colon+field+words": 0.008266111964311477,
+              "constant": 0.0,
+              "field": -0.001254730862543918,
+              "field+question+words": 0.004524715518311417,
+              "field+words": 0.0044828857361800065
+            },
+            "selected": "colon+field+words"
+          },
+          "proposal_vs_G2": {
+            "gain": 0.0002764670520585484,
+            "journals": 194,
+            "n": 300,
+            "se": 0.00029934017158887976
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon+field+words"
+            },
+            "partitions": {
+              "gain": 0.0,
+              "journals": 194,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon+field+words"
+            },
+            "partitions,prior": {
+              "gain": 0.0002764670520585484,
+              "journals": 194,
+              "n": 300,
+              "se": 0.00029934017158887976,
+              "selected": "colon+field+words"
+            },
+            "prior": {
+              "gain": 0.0002764670520585484,
+              "journals": 194,
+              "n": 300,
+              "se": 0.00029934017158887976,
+              "selected": "colon+field+words"
+            }
+          },
+          "year": 2024
+        },
+        "external": {
+          "G2": {
+            "calibration_journals": 208,
+            "changed_winner_deletions": 0,
+            "margin": 0.0013880561860501375,
+            "scores": {
+              "colon+field": 0.011035531219073615,
+              "colon+field+words": 0.01436889506578551,
+              "constant": 0.0,
+              "field": 0.012698061189987508,
+              "field+words": 0.015756951251835648
+            },
+            "selected": "field+words"
+          },
+          "G2_gain_from_reranking": {
+            "gain": -0.0012182169992015599,
+            "journals": 203,
+            "n": 300,
+            "se": 0.0032043557167084585
+          },
+          "G2_vs_founder": {
+            "gain": 0.010124833723416788,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00426014183215274
+          },
+          "active_vs_G2": {
+            "gain": -0.00040391459701104776,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00032721288755219673
+          },
+          "active_vs_founder": {
+            "gain": 0.00972091912640574,
+            "journals": 203,
+            "n": 300,
+            "se": 0.004126286203156911
+          },
+          "audit_winners_refit": {
+            "gain": -0.0016391619054131393,
+            "journals": 203,
+            "n": 300,
+            "se": 0.000573425282522638
+          },
+          "by_field": {
+            "cell_biology": {
+              "gain": -0.0017128797839504515,
+              "journals": 82,
+              "n": 100,
+              "se": 0.0007559994568464749
+            },
+            "computational_biology": {
+              "gain": -0.00017244331070894278,
+              "journals": 76,
+              "n": 100,
+              "se": 0.00038428386695174446
+            },
+            "mass_spectrometry": {
+              "gain": 0.0006735793036262511,
+              "journals": 63,
+              "n": 100,
+              "se": 0.0004915144482590151
+            }
+          },
+          "by_question_mark": {
+            "0": {
+              "contribution_to_partition_gain": 0.0,
+              "contribution_to_total_gain": -0.00036506526845042636,
+              "n": 294
+            },
+            "1": {
+              "contribution_to_partition_gain": 0.0,
+              "contribution_to_total_gain": -3.884932856062138e-05,
+              "n": 6
+            }
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            },
+            "prior": {
+              "gain": -0.00040391459701104776,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00032721288755219673
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 600,
+          "journal_deletion": {
+            "at_or_below_floor": 203,
+            "maximum": -0.00029368390866023623,
+            "minimum": -0.0004664731218820671,
+            "sign_reversals": 0,
+            "top_five_absolute_share": 0.11114607488951152
+          },
+          "proposal": {
+            "calibration_journals": 208,
+            "changed_winner_deletions": 0,
+            "margin": 0.0016409048280536659,
+            "scores": {
+              "colon+field+words": 0.014302607003663786,
+              "constant": 0.0,
+              "field": 0.012745960289776632,
+              "field+question+words": 0.01423347018214326,
+              "field+words": 0.015943511831717452
+            },
+            "selected": "field+words"
+          },
+          "proposal_gain_from_reranking": {
+            "gain": 1.703030920053166e-05,
+            "journals": 203,
+            "n": 300,
+            "se": 0.0031518102252454483
+          },
+          "proposal_vs_G2": {
+            "gain": -0.00040391459701104776,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00032721288755219673
+          },
+          "reranked_minus_frozen": {
+            "gain": 0.0012352473084020915,
+            "journals": 203,
+            "n": 300,
+            "se": 0.00033315251339973453
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field+words"
+            },
+            "partitions": {
+              "gain": 0.0,
+              "journals": 203,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field+words"
+            },
+            "partitions,prior": {
+              "gain": -0.00040391459701104776,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00032721288755219673,
+              "selected": "field+words"
+            },
+            "prior": {
+              "gain": -0.00040391459701104776,
+              "journals": 203,
+              "n": 300,
+              "se": 0.00032721288755219673,
+              "selected": "field+words"
+            }
+          },
+          "year": 2025
+        },
+        "gate": {
+          "G2": {
+            "calibration_journals": 213,
+            "changed_winner_deletions": 0,
+            "margin": 0.0020053237732170527,
+            "scores": {
+              "colon+field": 0.01210052334823974,
+              "colon+field+words": 0.026161274313346704,
+              "constant": 0.0,
+              "field": 0.01172097211704793,
+              "field+words": 0.024155950540129652
+            },
+            "selected": "colon+field+words"
+          },
+          "G2_vs_founder": {
+            "gain": 0.009775597626218352,
+            "journals": 195,
+            "n": 300,
+            "se": 0.004182371087625893
+          },
+          "active_vs_G2": {
+            "gain": 0.0004141586184202198,
+            "journals": 195,
+            "n": 300,
+            "se": 0.00029083012575265433
+          },
+          "active_vs_founder": {
+            "gain": 0.010189756244638573,
+            "journals": 195,
+            "n": 300,
+            "se": 0.004015257845994942
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            },
+            "prior": {
+              "gain": 0.0004141586184202198,
+              "journals": 195,
+              "n": 300,
+              "se": 0.00029083012575265433
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 1500,
+          "journal_deletion": {
+            "at_or_below_floor": 0,
+            "maximum": 0.0005032754692146341,
+            "minimum": 0.00034838992655415507,
+            "sign_reversals": 0,
+            "top_five_absolute_share": 0.13629634004013422
+          },
+          "proposal": {
+            "calibration_journals": 213,
+            "changed_winner_deletions": 0,
+            "margin": 0.0020224053170833957,
+            "scores": {
+              "colon+field+words": 0.0260820908475532,
+              "constant": 0.0,
+              "field": 0.011736938314454912,
+              "field+question+words": 0.024059685530469804,
+              "field+words": 0.024057906423848637
+            },
+            "selected": "colon+field+words"
+          },
+          "proposal_vs_G2": {
+            "gain": 0.0004141586184202198,
+            "journals": 195,
+            "n": 300,
+            "se": 0.00029083012575265433
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon+field+words"
+            },
+            "partitions": {
+              "gain": 0.0,
+              "journals": 195,
+              "n": 300,
+              "se": 0.0,
+              "selected": "colon+field+words"
+            },
+            "partitions,prior": {
+              "gain": 0.0004141586184202198,
+              "journals": 195,
+              "n": 300,
+              "se": 0.00029083012575265433,
+              "selected": "colon+field+words"
+            },
+            "prior": {
+              "gain": 0.0004141586184202198,
+              "journals": 195,
+              "n": 300,
+              "se": 0.00029083012575265433,
+              "selected": "colon+field+words"
+            }
+          },
+          "year": 2023
+        },
+        "original": {
+          "G2": {
+            "calibration_journals": 194,
+            "changed_winner_deletions": 0,
+            "margin": 0.0028958723976003093,
+            "scores": {
+              "colon+field": 0.005239573465127548,
+              "colon+field+words": 0.011744475149217764,
+              "constant": 0.0,
+              "field": 0.006311900274804279,
+              "field+words": 0.014640347546818073
+            },
+            "selected": "field+words"
+          },
+          "G2_gain_from_reranking": {
+            "gain": 0.0001517027617834577,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0021762502835680573
+          },
+          "G2_vs_founder": {
+            "gain": 0.017974311621912285,
+            "journals": 198,
+            "n": 300,
+            "se": 0.00564776078544279
+          },
+          "active_vs_G2": {
+            "gain": -0.0002473715825468337,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0002796402085506492
+          },
+          "active_vs_founder": {
+            "gain": 0.01772694003936545,
+            "journals": 198,
+            "n": 300,
+            "se": 0.005555957893061521
+          },
+          "audit_winners_refit": {
+            "gain": -0.00041546401167095787,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0002596704632567199
+          },
+          "by_field": {
+            "bioinformatics": {
+              "gain": -0.00045167261934431967,
+              "journals": 70,
+              "n": 100,
+              "se": 0.0004749592995426288
+            },
+            "protein_structure": {
+              "gain": -0.0005399600131473342,
+              "journals": 77,
+              "n": 100,
+              "se": 0.0005060001807489738
+            },
+            "proteomics": {
+              "gain": 0.00024951788485115273,
+              "journals": 70,
+              "n": 100,
+              "se": 0.0003902713947449894
+            }
+          },
+          "by_question_mark": {
+            "0": {
+              "contribution_to_partition_gain": 7.881758692752615e-05,
+              "contribution_to_total_gain": -2.2815991967201266e-06,
+              "n": 298
+            },
+            "1": {
+              "contribution_to_partition_gain": -0.000204964029440274,
+              "contribution_to_total_gain": -0.00024508998335011356,
+              "n": 2
+            }
+          },
+          "calibration_n": 300,
+          "contributions": {
+            "partitions": {
+              "gain": -0.00012614644251274785,
+              "journals": 198,
+              "n": 300,
+              "se": 0.00021733075565242982
+            },
+            "prior": {
+              "gain": -0.00012122514003408584,
+              "journals": 198,
+              "n": 300,
+              "se": 0.00011802537331921203
+            },
+            "quantile": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            },
+            "risk": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            },
+            "threshold": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0
+            }
+          },
+          "fit_n": 2100,
+          "journal_deletion": {
+            "at_or_below_floor": 198,
+            "maximum": -9.237823753548105e-05,
+            "minimum": -0.00033091506664396247,
+            "sign_reversals": 0,
+            "top_five_absolute_share": 0.18487718933659164
+          },
+          "proposal": {
+            "calibration_journals": 194,
+            "changed_winner_deletions": 0,
+            "margin": 0.0002453390256636698,
+            "scores": {
+              "colon+field+words": 0.0120849221217242,
+              "constant": 0.0,
+              "field": 0.006357508339016246,
+              "field+question+words": 0.014958814973892478,
+              "field+words": 0.014713475948228808
+            },
+            "selected": "field+question+words"
+          },
+          "proposal_gain_from_reranking": {
+            "gain": 0.00031979519090758184,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0020440397063247475
+          },
+          "proposal_vs_G2": {
+            "gain": -0.0002473715825468337,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0002796402085506492
+          },
+          "reranked_minus_frozen": {
+            "gain": 0.00016809242912412415,
+            "journals": 198,
+            "n": 300,
+            "se": 0.0002729709397454925
+          },
+          "swaps": {
+            "none": {
+              "gain": 0.0,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0,
+              "selected": "field+words"
+            },
+            "partitions": {
+              "gain": -9.12958730861032e-05,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0002231792344519121,
+              "selected": "field+question+words"
+            },
+            "partitions,prior": {
+              "gain": -0.0002473715825468337,
+              "journals": 198,
+              "n": 300,
+              "se": 0.0002796402085506492,
+              "selected": "field+question+words"
+            },
+            "prior": {
+              "gain": -8.637457060744119e-05,
+              "journals": 198,
+              "n": 300,
+              "se": 0.00010719732872212347,
+              "selected": "field+words"
+            }
+          },
+          "year": 2025
+        }
+      },
+      "proposed_G3": {
+        "partitions": [
+          "field",
+          "field+words",
+          "colon+field+words",
+          "field+question+words"
+        ],
+        "prior": 18,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "retrospective_rule": {
+        "action": "accept",
+        "audit_flags": {
+          "below_or_at_margin": false,
+          "nonpositive": false,
+          "single_journal": false
+        },
+        "audit_multiplier": 0.5,
+        "failure_probability": 0.25,
+        "gate_multiplier": 0.0,
+        "gate_pass": true,
+        "gate_to_audit_winner_changed": {
+          "candidate_search": false,
+          "reference_search": false
+        },
+        "prior_nonpositive_audits": 0,
+        "prior_positive_gates": 2
+      },
+      "sha256": "c0d8e9af8f65ff1a1f4d94789bbd738bd2cec83fcddb4ef60bbc99f86f641e5b",
+      "topic": "review_indexing"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { fetchBundle, loadNotebook, maxGeneration, parentRuns, stepRequest, submitStep, topics,
-  type EvidenceRun, type Notebook, type Step, type Topic } from "../lib/researchNotebook";
+import { fetchBundle, fetchDiagnostic, loadNotebook, maxGeneration, parentRuns, stepRequest, submitStep, topics,
+  type DecisionReview, type EvidenceRun, type Notebook, type Step, type Topic } from "../lib/researchNotebook";
 import "./ResearchNotebook.css";
 
 type Props = {
@@ -12,6 +12,60 @@ type Props = {
 };
 
 const roles = { agent: "Agent", scientist: "Scientist", researcher: "Researcher" };
+
+function decisionReason(code: DecisionReview["reason"], lang: "zh" | "en") {
+  const say = (en: string, zh: string) => lang === "zh" ? zh : en;
+  return {
+    gate_no_gain: say("No gain at the initial check.", "初次检验未见增益。"),
+    gate_uncertain: say("The initial gain did not clear the uncertainty margin.", "初次检验的增益未超过不确定性阈值。"),
+    audit_no_gain: say("The gain did not persist the next year.", "次年复验未保留增益。"),
+    journal_sensitive: say("Omitting a single journal could erase the audit gain.", "去掉某一本期刊后，次年复验的增益便消失。"),
+    audit_uncertain: say("The audit gain did not clear the uncertainty margin.", "次年复验的增益未超过不确定性阈值。"),
+    replicated: say("The gain survived the audit margin and every single-journal exclusion.",
+      "次年复验增益超过阈值，且逐一排除单本期刊后仍为正。"),
+  }[code];
+}
+
+function Diagnostic({ sessionId, lang, run }: Pick<Props, "sessionId" | "lang"> & { run: EvidenceRun }) {
+  const say = (en: string, zh: string) => lang === "zh" ? zh : en;
+  const [result, setResult] = useState<DecisionReview | null>(null);
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const task = useRef<AbortController | null>(null);
+  useEffect(() => () => task.current?.abort(), []);
+
+  async function review() {
+    if (task.current) return;
+    const current = new AbortController();
+    task.current = current;
+    setStatus("loading");
+    const data = await fetchDiagnostic(sessionId, run, current.signal).catch(() => null);
+    if (current.signal.aborted) return;
+    task.current = null;
+    setStatus(data ? "idle" : "error");
+    setResult(data);
+  }
+
+  if (!result) return <p>
+    <button type="button" disabled={status === "loading"} onClick={() => void review()}>
+      {status === "loading" ? say("Reviewing…", "正在复核…") : say("Review decision offline", "离线复核决策")}
+    </button>
+    {status === "error" && <span role="alert">{say(" Unable to verify the original evidence.", " 未能核实原始证据。")}</span>}
+  </p>;
+  const action = {
+    accept: say("Would accept", "将接受"), reject: say("Would reject", "将拒绝"), rollback: say("Would roll back", "将回滚"),
+  }[result.action];
+  const reason = decisionReason(result.reason, lang);
+  return <div role="status">
+    <strong>{say("Adaptive review", "自适应规则复核")} · {action}</strong>
+    <p>{reason} {say("This checks one round against its original parent. It does not change the recorded decision.",
+      "仅用原始上轮策略复核本轮，已记录的决策不变。")}</p>
+    <p className="notebook-metrics">
+      {say("Margins in standard errors", "阈值（标准误倍数）")} · {result.gate_year} ({result.gate_z.toFixed(2)}) · {result.audit_year} ({result.audit_z.toFixed(2)})
+      {" · "}{result.positive_gates ? say(`Earlier gains lost on audit ${result.misses}/${result.positive_gates}`,
+        `此前正增益在复验中消失的次数 ${result.misses}/${result.positive_gates}`) : say("No earlier positive gains", "此前无正增益")}
+    </p>
+  </div>;
+}
 
 export function ResearchNotebook({ sessionId, local, lang, backToChat }: Props) {
   const say = (en: string, zh: string) => lang === "zh" ? zh : en;
@@ -179,9 +233,14 @@ export function ResearchNotebook({ sessionId, local, lang, backToChat }: Props) 
           ? say("Tokens unavailable", "Token 用量未知") : r.total_tokens.toLocaleString(lang) + " tokens"}
           {r.parent_id && <> · {say("Based on", "基于")} {r.parent_id.slice(0, 7)}</>}
         </div>
-        {r.decision && <strong>{say("Decision", "决策")} · {r.decision}</strong>}
+        {r.decision && <strong>{r.governor === "adaptive-v1" ? say("Adaptive decision", "自适应策略实际决策")
+          : say("Recorded decision", "实际决策")} · {lang === "zh" ?
+            (r.decision === "accept" ? "接受" : r.decision === "reject" ? "拒绝" : "回滚") : r.decision}</strong>}
+        {r.decision_reason && <div className="notebook-metrics">{decisionReason(r.decision_reason, lang)}</div>}
         {r.summary && <p>{r.summary}</p>}
         {r.error && <p role="alert">{r.error}</p>}
+        {book.diagnostics && r.step === "scientist" && r.status === "complete" && r.decision && r.governor !== "adaptive-v1" &&
+          <Diagnostic sessionId={sessionId} lang={lang} run={r} />}
         {r.status !== "running" &&
           <button type="button" disabled={inProgress} onClick={() => void act("download", r.id)}>
             {r.status === "failed" ? say("Download failure record (.zip)", "下载失败记录（ZIP）")

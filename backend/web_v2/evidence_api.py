@@ -26,7 +26,7 @@ _DESKTOP_MODEL = "gpt-6.3-astra"
 _PRIVATE = {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff"}
 _FIELDS = frozenset({
     "id", "topic", "step", "status", "summary", "route", "model", "total_tokens",
-    "decision", "error", "created_at", "parent_id", "generation",
+    "decision", "decision_reason", "error", "created_at", "parent_id", "generation", "governor",
 })
 
 
@@ -176,8 +176,20 @@ async def history(session_id: str, request: Request, response: Response):
     access = await _access(session_id, request)
     response.headers.update(_PRIVATE)
     runs = await _call(_notebook().list_runs, access.directory) if access.steps else []
-    return {"enabled": bool(access.steps), "route": access.route, "model": access.model,
-            "steps": access.steps, "runs": [_public(run) for run in runs]}
+    result = {"enabled": bool(access.steps), "route": access.route, "model": access.model,
+              "steps": access.steps, "runs": [_public(run) for run in runs]}
+    if access.route == "desktop" and "scientist" in access.steps:
+        result["diagnostics"] = True
+    return result
+
+
+@router.get("/{run_id}/diagnostic")
+async def diagnostic(session_id: str, run_id: str, request: Request, response: Response):
+    access = await _access(session_id, request)
+    if access.route != "desktop" or "scientist" not in access.steps or not re.fullmatch(_RUN_ID, run_id):
+        raise HTTPException(404, "Evidence record not found.")
+    response.headers.update(_PRIVATE)
+    return await _call(_notebook().diagnostic, access.directory, run_id)
 
 
 @router.post("")
