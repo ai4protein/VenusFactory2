@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "62fde63499e36ef88ebc0ba9f00da39867326af9738e44601110c76ba17ea849",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:58:58.299555+00:00",
+  "https_retry": true,
+  "id": "g3-c5-fixed",
+  "input_tokens": 14824,
+  "output_tokens": 467,
+  "prompt": "Scientist. Study only bibliographic ranking. No tools, code, citations or interventions.\nPropose one falsifiable update. Maximize family-average recall on new review topics at a fixed\nreading budget. A known included seed counts against the budget but is excluded from recall.\nAll rankers first screen 10% by seed cosine, then select the next 10% by weighted midrank sum.\nThe six ranks, all higher better, are seed text TF-IDF cosine, seed BM25, title cosine, positive\ncentroid cosine, positive minus negative centroid cosine, length-normalized multinomial Bayes.\nUse weights high if at least cut additional inclusions appeared in the first 10%, else low.\nReturn only four strings hypothesis, rationale, falsifier (one short sentence each), and program.\nprogram must itself be a JSON string encoding precisely six keys, with integers only:\n{\"cut\":1,\"low\":[1,0,0,0,0,0],\"high\":[1,0,0,0,0,0],\"gate\":0,\"audit\":0,\"carry\":0}\nEach weight 0..100, each vector nonzero, cut 1..100, gate and audit -1000..1000, carry 0..100.\nAlso improve the upgrade decision for future rounds. Existing rule evaluates this proposal:\nreject when gate gain <= gate threshold. Otherwise retain only if the carry percent blend of\ngate gain and (100-carry) percent audit gain exceeds audit threshold, else roll back.\nAll gains in basis points (100 = one percentage point), proposed minus current recall.\nGate, audit and subsequent feedback each use different fresh families. A false accept hurt\non feedback. A false reject or false rollback missed an improvement. Controls report on\nfeedback the six single ranks then equal weights relative to the active ranker before the change.\nUse available feedback to adjust weights and thresholds. Keep decisions cautious about transfer.\nNo access to future labels. Only previous_rule governs admission, ignore thresholds in active.\n{\"active\":{\"audit\":10,\"carry\":25,\"cut\":2,\"gate\":0,\"high\":[8,13,5,27,32,15],\"low\":[32,30,10,13,12,3]},\"generation\":3,\"previous_rule\":{\"audit\":0,\"carry\":0,\"gate\":0},\"previous_trials\":[{\"action\":\"accept\",\"controls_bp\":[0.0,-682.181,-513.298,1333.777,-563.83,-1220.597,1676.862],\"event\":\"correct\",\"gains_bp\":{\"audit\":171.451,\"feedback\":1011.968,\"gate\":1501.462},\"generation\":1,\"parent\":{\"audit\":0,\"carry\":0,\"cut\":1,\"gate\":0,\"high\":[1,0,0,0,0,0],\"low\":[1,0,0,0,0,0]},\"proposal\":{\"audit\":10,\"carry\":25,\"cut\":2,\"gate\":0,\"high\":[8,13,5,27,32,15],\"low\":[32,30,10,13,12,3]},\"rule\":{\"audit\":0,\"carry\":0,\"gate\":0}},{\"action\":\"rollback\",\"controls_bp\":[672.348,-646.104,-1526.786,1233.766,-2038.149,-2741.613,-775.974],\"event\":\"false_rollback\",\"gains_bp\":{\"audit\":-97.087,\"feedback\":152.597,\"gate\":367.063},\"generation\":2,\"parent\":{\"audit\":10,\"carry\":25,\"cut\":2,\"gate\":0,\"high\":[8,13,5,27,32,15],\"low\":[32,30,10,13,12,3]},\"proposal\":{\"audit\":15,\"carry\":10,\"cut\":2,\"gate\":5,\"high\":[15,15,14,25,17,14],\"low\":[22,19,15,21,14,9]},\"rule\":{\"audit\":0,\"carry\":0,\"gate\":0}}],\"replicate\":5}",
+  "prompt_sha256": "460de955e4879a53d0f400ce9a27bb0aa7971f405f930aa4d3c84bc9095976d4",
+  "raw": "{\"falsifier\":\"Seed-excluded family-average recall fails to exceed the active ranker on fresh feedback families.\",\"hypothesis\":\"Increasing positive-centroid weight in both branches will improve family-average recall at the fixed reading budget.\",\"program\":\"{\\\"cut\\\":2,\\\"low\\\":[30,18,6,38,6,2],\\\"high\\\":[13,9,4,59,10,5],\\\"gate\\\":5,\\\"audit\\\":10,\\\"carry\\\":25}\",\"rationale\":\"Positive centroid led both rounds, and 25% gate carry would have rescued the false rollback with a blended gain of 18.95 bp.\"}",
+  "reasoning_output_tokens": 325,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 102.387,
+  "started": "2026-12-26T07:57:15.912511+00:00",
+  "total_tokens": 15291,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

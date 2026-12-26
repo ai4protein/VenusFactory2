@@ -1,0 +1,2181 @@
+{
+  "units": "millionths of Brier loss",
+  "design": "post hoc, one-step fixed histories",
+  "journal_overlap": {
+    "primary_to_transfer": {
+      "articles": 600,
+      "journals": 351,
+      "all": {
+        "journals": 275,
+        "articles": 512
+      },
+      "through_2024": {
+        "journals": 272,
+        "articles": 507
+      },
+      "only_2025": {
+        "journals": 111,
+        "articles": 274
+      }
+    },
+    "primary_to_challenge": {
+      "articles": 600,
+      "journals": 368,
+      "all": {
+        "journals": 257,
+        "articles": 475
+      },
+      "through_2024": {
+        "journals": 253,
+        "articles": 471
+      },
+      "only_2025": {
+        "journals": 110,
+        "articles": 273
+      }
+    },
+    "transfer_to_challenge": {
+      "articles": 600,
+      "journals": 368,
+      "all": {
+        "journals": 188,
+        "articles": 351
+      },
+      "through_2024": {
+        "journals": 170,
+        "articles": 329
+      },
+      "only_2025": {
+        "journals": 92,
+        "articles": 214
+      }
+    }
+  },
+  "live": {
+    "learning": {
+      "all": {
+        "opportunities": 48,
+        "valid": 48,
+        "distinct_slots": 48,
+        "non_ties": 38,
+        "observed": {
+          "accept": 17,
+          "correct": 20,
+          "regret": 567.894052
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 26,
+          "regret": 368.065301,
+          "observed_advantage": -199.828751,
+          "se": 154.563352
+        },
+        "replace": {
+          "accept": 48,
+          "correct": 12,
+          "regret": 618.847768,
+          "observed_advantage": 50.953716,
+          "se": 209.753694
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 21,
+          "regret": 561.307454,
+          "observed_advantage": -6.586598,
+          "se": 16.695946
+        }
+      },
+      "omit_A-cited": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 36,
+        "non_ties": 31,
+        "observed": {
+          "accept": 12,
+          "correct": 18,
+          "regret": 621.455551
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 21,
+          "regret": 452.346342,
+          "observed_advantage": -169.109209,
+          "se": 184.763718
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 10,
+          "regret": 630.086149,
+          "observed_advantage": 8.630598,
+          "se": 272.369353
+        },
+        "both_positive": {
+          "accept": 14,
+          "correct": 18,
+          "regret": 624.720835,
+          "observed_advantage": 3.265284,
+          "se": 20.46195
+        }
+      },
+      "omit_A-pdf": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 36,
+        "non_ties": 27,
+        "observed": {
+          "accept": 15,
+          "correct": 15,
+          "regret": 438.392171
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 19,
+          "regret": 225.45445,
+          "observed_advantage": -212.937721,
+          "se": 162.722245
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 8,
+          "regret": 650.430592,
+          "observed_advantage": 212.038421,
+          "se": 126.40882
+        },
+        "both_positive": {
+          "accept": 15,
+          "correct": 17,
+          "regret": 418.801929,
+          "observed_advantage": -19.590242,
+          "se": 19.196507
+        }
+      },
+      "omit_B-cited": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 36,
+        "non_ties": 27,
+        "observed": {
+          "accept": 11,
+          "correct": 14,
+          "regret": 499.678169
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 18,
+          "regret": 357.545817,
+          "observed_advantage": -142.132352,
+          "se": 170.864358
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 9,
+          "regret": 429.020713,
+          "observed_advantage": -70.657456,
+          "se": 273.746019
+        },
+        "both_positive": {
+          "accept": 11,
+          "correct": 14,
+          "regret": 498.438865,
+          "observed_advantage": -1.239303,
+          "se": 14.21983
+        }
+      },
+      "omit_B-pdf": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 36,
+        "non_ties": 29,
+        "observed": {
+          "accept": 13,
+          "correct": 13,
+          "regret": 712.050318
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 20,
+          "regret": 436.914597,
+          "observed_advantage": -275.135721,
+          "se": 193.371029
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 9,
+          "regret": 765.853619,
+          "observed_advantage": 53.803301,
+          "se": 268.62453
+        },
+        "both_positive": {
+          "accept": 14,
+          "correct": 14,
+          "regret": 703.268187,
+          "observed_advantage": -8.782131,
+          "se": 22.263541
+        }
+      }
+    },
+    "frozen": {
+      "all": {
+        "opportunities": 48,
+        "valid": 48,
+        "distinct_slots": 48,
+        "non_ties": 42,
+        "observed": {
+          "accept": 19,
+          "correct": 22,
+          "regret": 488.438003
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 29,
+          "regret": 413.404477,
+          "observed_advantage": -75.033526,
+          "se": 167.384838
+        },
+        "replace": {
+          "accept": 48,
+          "correct": 13,
+          "regret": 550.12777,
+          "observed_advantage": 61.689767,
+          "se": 225.444858
+        },
+        "both_positive": {
+          "accept": 20,
+          "correct": 21,
+          "regret": 511.801905,
+          "observed_advantage": 23.363902,
+          "se": 77.644073
+        }
+      },
+      "omit_A-cited": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 36,
+        "non_ties": 33,
+        "observed": {
+          "accept": 15,
+          "correct": 19,
+          "regret": 520.47208
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 24,
+          "regret": 525.689551,
+          "observed_advantage": 5.217471,
+          "se": 204.628845
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 9,
+          "regret": 538.459485,
+          "observed_advantage": 17.987405,
+          "se": 295.180152
+        },
+        "both_positive": {
+          "accept": 16,
+          "correct": 18,
+          "regret": 551.623949,
+          "observed_advantage": 31.151869,
+          "se": 103.515539
+        }
+      },
+      "omit_A-pdf": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 36,
+        "non_ties": 30,
+        "observed": {
+          "accept": 15,
+          "correct": 13,
+          "regret": 599.011737
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 18,
+          "regret": 341.387181,
+          "observed_advantage": -257.624556,
+          "se": 168.088057
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 12,
+          "regret": 543.493639,
+          "observed_advantage": -55.518097,
+          "se": 151.113279
+        },
+        "both_positive": {
+          "accept": 16,
+          "correct": 12,
+          "regret": 630.163606,
+          "observed_advantage": 31.151869,
+          "se": 103.515539
+        }
+      },
+      "omit_B-cited": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 36,
+        "non_ties": 31,
+        "observed": {
+          "accept": 11,
+          "correct": 18,
+          "regret": 218.672543
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 23,
+          "regret": 269.23194,
+          "observed_advantage": 50.559396,
+          "se": 178.25564
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 8,
+          "regret": 460.308565,
+          "observed_advantage": 241.636021,
+          "se": 270.302413
+        },
+        "both_positive": {
+          "accept": 11,
+          "correct": 18,
+          "regret": 218.672543,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_B-pdf": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 36,
+        "non_ties": 32,
+        "observed": {
+          "accept": 16,
+          "correct": 16,
+          "regret": 615.595652
+        },
+        "articles": 2400,
+        "journals": 1062,
+        "keep": {
+          "accept": 0,
+          "correct": 22,
+          "regret": 517.309238,
+          "observed_advantage": -98.286414,
+          "se": 222.384353
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 10,
+          "regret": 658.249392,
+          "observed_advantage": 42.653741,
+          "se": 302.498581
+        },
+        "both_positive": {
+          "accept": 17,
+          "correct": 15,
+          "regret": 646.747521,
+          "observed_advantage": 31.151869,
+          "se": 103.536451
+        }
+      }
+    }
+  },
+  "challenge_G2_to_G3": {
+    "switches": [
+      [
+        "F",
+        "cited",
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        "F",
+        "cited",
+        2,
+        0,
+        3,
+        1
+      ],
+      [
+        "F",
+        "cited",
+        3,
+        2,
+        1,
+        1
+      ]
+    ],
+    "affected_articles": 300,
+    "exact_sum": "2 * (F-cited loss 1 - F-cited loss 0)",
+    "comparisons": {
+      "all": {
+        "n": 144,
+        "reduction": -47.964007,
+        "se": 20.867573
+      },
+      "omit_E-cited": {
+        "n": 108,
+        "reduction": -63.952009,
+        "se": 27.618618
+      },
+      "omit_E-pdf": {
+        "n": 108,
+        "reduction": -63.952009,
+        "se": 27.618618
+      },
+      "omit_F-cited": {
+        "n": 108,
+        "reduction": 0.0,
+        "se": 0.0
+      },
+      "omit_F-pdf": {
+        "n": 108,
+        "reduction": -63.952009,
+        "se": 28.074397
+      }
+    }
+  },
+  "transfer": {
+    "G0": {
+      "all": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 12,
+        "non_ties": 36,
+        "observed": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 0,
+          "regret": 1356.349676,
+          "observed_advantage": 1356.349676,
+          "se": 475.594515
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1313.50845,
+          "observed_advantage": 1313.50845,
+          "se": 633.203554
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1316.788213,
+          "observed_advantage": 1316.788213,
+          "se": 596.913565
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 989.363142,
+          "observed_advantage": 989.363142,
+          "se": 259.914149
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1805.738898,
+          "observed_advantage": 1805.738898,
+          "se": 634.651353
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "G1": {
+      "all": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 12,
+        "non_ties": 36,
+        "observed": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 0,
+          "regret": 1356.349676,
+          "observed_advantage": 1356.349676,
+          "se": 475.594515
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1313.50845,
+          "observed_advantage": 1313.50845,
+          "se": 633.203554
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1316.788213,
+          "observed_advantage": 1316.788213,
+          "se": 596.913565
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 989.363142,
+          "observed_advantage": 989.363142,
+          "se": 259.914149
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1805.738898,
+          "observed_advantage": 1805.738898,
+          "se": 634.651353
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "G2": {
+      "all": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 12,
+        "non_ties": 36,
+        "observed": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 0,
+          "regret": 1356.349676,
+          "observed_advantage": 1356.349676,
+          "se": 475.594515
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1313.50845,
+          "observed_advantage": 1313.50845,
+          "se": 633.203554
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1316.788213,
+          "observed_advantage": 1316.788213,
+          "se": 596.913565
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 989.363142,
+          "observed_advantage": 989.363142,
+          "se": 259.914149
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1805.738898,
+          "observed_advantage": 1805.738898,
+          "se": 634.651353
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "G3": {
+      "all": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 12,
+        "non_ties": 36,
+        "observed": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 0,
+          "regret": 1356.349676,
+          "observed_advantage": 1356.349676,
+          "se": 475.594515
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1313.50845,
+          "observed_advantage": 1313.50845,
+          "se": 633.203554
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1316.788213,
+          "observed_advantage": 1316.788213,
+          "se": 596.913565
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 989.363142,
+          "observed_advantage": 989.363142,
+          "se": 259.914149
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1805.738898,
+          "observed_advantage": 1805.738898,
+          "se": 634.651353
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      }
+    },
+    "G4": {
+      "all": {
+        "opportunities": 36,
+        "valid": 36,
+        "distinct_slots": 12,
+        "non_ties": 36,
+        "observed": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 36,
+          "correct": 0,
+          "regret": 1356.349676,
+          "observed_advantage": 1356.349676,
+          "se": 475.594515
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 36,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1313.50845,
+          "observed_advantage": 1313.50845,
+          "se": 633.203554
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_C-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1316.788213,
+          "observed_advantage": 1316.788213,
+          "se": 596.913565
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-cited": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 989.363142,
+          "observed_advantage": 989.363142,
+          "se": 259.914149
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      },
+      "omit_D-pdf": {
+        "opportunities": 27,
+        "valid": 27,
+        "distinct_slots": 9,
+        "non_ties": 27,
+        "observed": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0
+        },
+        "articles": 600,
+        "journals": 351,
+        "keep": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        },
+        "replace": {
+          "accept": 27,
+          "correct": 0,
+          "regret": 1805.738898,
+          "observed_advantage": 1805.738898,
+          "se": 634.651353
+        },
+        "both_positive": {
+          "accept": 0,
+          "correct": 27,
+          "regret": 0.0,
+          "observed_advantage": 0.0,
+          "se": 0.0
+        }
+      }
+    }
+  },
+  "challenge": {
+    "G0": {
+      "all": {
+        "opportunities": 144,
+        "valid": 144,
+        "distinct_slots": 48,
+        "non_ties": 126,
+        "observed": {
+          "accept": 18,
+          "correct": 51,
+          "regret": 901.749958
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -272.938666,
+          "se": 112.631173
+        },
+        "replace": {
+          "accept": 144,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -272.938666,
+          "se": 112.631173
+        },
+        "both_positive": {
+          "accept": 24,
+          "correct": 51,
+          "regret": 967.556648,
+          "observed_advantage": 65.80669,
+          "se": 41.943271
+        }
+      },
+      "omit_E-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 18,
+          "correct": 33,
+          "regret": 1149.654732
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -363.918221,
+          "se": 149.427821
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -363.918221,
+          "se": 149.427821
+        },
+        "both_positive": {
+          "accept": 21,
+          "correct": 30,
+          "regret": 1245.582746,
+          "observed_advantage": 95.928013,
+          "se": 41.427927
+        }
+      },
+      "omit_E-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 12,
+          "correct": 33,
+          "regret": 1060.020215
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -367.358701,
+          "se": 148.042853
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -367.358701,
+          "se": 148.042853
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 33,
+          "regret": 1147.762468,
+          "observed_advantage": 87.742253,
+          "se": 55.542237
+        }
+      },
+      "omit_F-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 96,
+        "observed": {
+          "accept": 12,
+          "correct": 42,
+          "regret": 717.918895
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -170.868615,
+          "se": 123.366227
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -170.868615,
+          "se": 123.366227
+        },
+        "both_positive": {
+          "accept": 15,
+          "correct": 45,
+          "regret": 709.733135,
+          "observed_advantage": -8.18576,
+          "se": 34.698539
+        }
+      },
+      "omit_F-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 102,
+        "observed": {
+          "accept": 12,
+          "correct": 45,
+          "regret": 679.405991
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -189.609126,
+          "se": 89.381879
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -189.609126,
+          "se": 89.381879
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 45,
+          "regret": 767.148244,
+          "observed_advantage": 87.742253,
+          "se": 56.348562
+        }
+      }
+    },
+    "G1": {
+      "all": {
+        "opportunities": 144,
+        "valid": 144,
+        "distinct_slots": 48,
+        "non_ties": 126,
+        "observed": {
+          "accept": 16,
+          "correct": 53,
+          "regret": 853.189162
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -224.37787,
+          "se": 102.042811
+        },
+        "replace": {
+          "accept": 144,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -224.37787,
+          "se": 102.042811
+        },
+        "both_positive": {
+          "accept": 24,
+          "correct": 51,
+          "regret": 967.556648,
+          "observed_advantage": 114.367486,
+          "se": 59.871147
+        }
+      },
+      "omit_E-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 16,
+          "correct": 35,
+          "regret": 1084.907004
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -299.170493,
+          "se": 135.567771
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -299.170493,
+          "se": 135.567771
+        },
+        "both_positive": {
+          "accept": 21,
+          "correct": 30,
+          "regret": 1245.582746,
+          "observed_advantage": 160.675742,
+          "se": 69.294195
+        }
+      },
+      "omit_E-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 10,
+          "correct": 35,
+          "regret": 995.272486
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -302.610973,
+          "se": 133.506888
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -302.610973,
+          "se": 133.506888
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 33,
+          "regret": 1147.762468,
+          "observed_advantage": 152.489981,
+          "se": 79.198939
+        }
+      },
+      "omit_F-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 96,
+        "observed": {
+          "accept": 12,
+          "correct": 42,
+          "regret": 717.918895
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -170.868615,
+          "se": 123.366227
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -170.868615,
+          "se": 123.366227
+        },
+        "both_positive": {
+          "accept": 15,
+          "correct": 45,
+          "regret": 709.733135,
+          "observed_advantage": -8.18576,
+          "se": 34.698539
+        }
+      },
+      "omit_F-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 102,
+        "observed": {
+          "accept": 10,
+          "correct": 47,
+          "regret": 614.658263
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -124.861397,
+          "se": 64.579715
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -124.861397,
+          "se": 64.579715
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 45,
+          "regret": 767.148244,
+          "observed_advantage": 152.489981,
+          "se": 80.546935
+        }
+      }
+    },
+    "G2": {
+      "all": {
+        "opportunities": 144,
+        "valid": 144,
+        "distinct_slots": 48,
+        "non_ties": 126,
+        "observed": {
+          "accept": 19,
+          "correct": 55,
+          "regret": 841.403808
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -212.592516,
+          "se": 104.132029
+        },
+        "replace": {
+          "accept": 144,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -212.592516,
+          "se": 104.132029
+        },
+        "both_positive": {
+          "accept": 24,
+          "correct": 51,
+          "regret": 967.556648,
+          "observed_advantage": 126.15284,
+          "se": 60.298124
+        }
+      },
+      "omit_E-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 19,
+          "correct": 37,
+          "regret": 1069.193199
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -283.456688,
+          "se": 138.400797
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -283.456688,
+          "se": 138.400797
+        },
+        "both_positive": {
+          "accept": 21,
+          "correct": 30,
+          "regret": 1245.582746,
+          "observed_advantage": 176.389546,
+          "se": 70.633912
+        }
+      },
+      "omit_E-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 11,
+          "correct": 35,
+          "regret": 995.272486
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -302.610973,
+          "se": 133.506888
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -302.610973,
+          "se": 133.506888
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 33,
+          "regret": 1147.762468,
+          "observed_advantage": 152.489981,
+          "se": 79.198939
+        }
+      },
+      "omit_F-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 96,
+        "observed": {
+          "accept": 15,
+          "correct": 44,
+          "regret": 702.20509
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -155.15481,
+          "se": 126.52698
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -155.15481,
+          "se": 126.52698
+        },
+        "both_positive": {
+          "accept": 15,
+          "correct": 45,
+          "regret": 709.733135,
+          "observed_advantage": 7.528045,
+          "se": 35.496934
+        }
+      },
+      "omit_F-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 102,
+        "observed": {
+          "accept": 12,
+          "correct": 49,
+          "regret": 598.944458
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -109.147592,
+          "se": 70.684929
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -109.147592,
+          "se": 70.684929
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 45,
+          "regret": 767.148244,
+          "observed_advantage": 168.203786,
+          "se": 81.207487
+        }
+      }
+    },
+    "G3": {
+      "all": {
+        "opportunities": 144,
+        "valid": 144,
+        "distinct_slots": 48,
+        "non_ties": 126,
+        "observed": {
+          "accept": 22,
+          "correct": 54,
+          "regret": 889.367815
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -260.556523,
+          "se": 114.343597
+        },
+        "replace": {
+          "accept": 144,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -260.556523,
+          "se": 114.343597
+        },
+        "both_positive": {
+          "accept": 24,
+          "correct": 51,
+          "regret": 967.556648,
+          "observed_advantage": 78.188833,
+          "se": 42.556443
+        }
+      },
+      "omit_E-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 22,
+          "correct": 36,
+          "regret": 1133.145208
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -347.408697,
+          "se": 151.761781
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -347.408697,
+          "se": 151.761781
+        },
+        "both_positive": {
+          "accept": 21,
+          "correct": 30,
+          "regret": 1245.582746,
+          "observed_advantage": 112.437538,
+          "se": 43.745959
+        }
+      },
+      "omit_E-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 14,
+          "correct": 34,
+          "regret": 1059.224495
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -366.562982,
+          "se": 147.833136
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -366.562982,
+          "se": 147.833136
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 33,
+          "regret": 1147.762468,
+          "observed_advantage": 88.537972,
+          "se": 55.688891
+        }
+      },
+      "omit_F-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 96,
+        "observed": {
+          "accept": 15,
+          "correct": 44,
+          "regret": 702.20509
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -155.15481,
+          "se": 126.52698
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -155.15481,
+          "se": 126.52698
+        },
+        "both_positive": {
+          "accept": 15,
+          "correct": 45,
+          "regret": 709.733135,
+          "observed_advantage": 7.528045,
+          "se": 35.496934
+        }
+      },
+      "omit_F-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 102,
+        "observed": {
+          "accept": 15,
+          "correct": 48,
+          "regret": 662.896467
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -173.099601,
+          "se": 93.56269
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -173.099601,
+          "se": 93.56269
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 45,
+          "regret": 767.148244,
+          "observed_advantage": 104.251777,
+          "se": 57.253011
+        }
+      }
+    },
+    "G4": {
+      "all": {
+        "opportunities": 144,
+        "valid": 144,
+        "distinct_slots": 48,
+        "non_ties": 126,
+        "observed": {
+          "accept": 18,
+          "correct": 51,
+          "regret": 901.451564
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -272.640271,
+          "se": 112.555106
+        },
+        "replace": {
+          "accept": 144,
+          "correct": 63,
+          "regret": 628.811293,
+          "observed_advantage": -272.640271,
+          "se": 112.555106
+        },
+        "both_positive": {
+          "accept": 24,
+          "correct": 51,
+          "regret": 967.556648,
+          "observed_advantage": 66.105084,
+          "se": 41.992784
+        }
+      },
+      "omit_E-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 18,
+          "correct": 33,
+          "regret": 1149.256873
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -363.520361,
+          "se": 149.322589
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 785.736511,
+          "observed_advantage": -363.520361,
+          "se": 149.322589
+        },
+        "both_positive": {
+          "accept": 21,
+          "correct": 30,
+          "regret": 1245.582746,
+          "observed_advantage": 96.325873,
+          "se": 41.550194
+        }
+      },
+      "omit_E-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 90,
+        "observed": {
+          "accept": 12,
+          "correct": 33,
+          "regret": 1059.622355
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -366.960841,
+          "se": 147.935792
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 45,
+          "regret": 692.661514,
+          "observed_advantage": -366.960841,
+          "se": 147.935792
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 33,
+          "regret": 1147.762468,
+          "observed_advantage": 88.140113,
+          "se": 55.609655
+        }
+      },
+      "omit_F-cited": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 96,
+        "observed": {
+          "accept": 12,
+          "correct": 42,
+          "regret": 717.918895
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -170.868615,
+          "se": 123.366227
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 48,
+          "regret": 547.05028,
+          "observed_advantage": -170.868615,
+          "se": 123.366227
+        },
+        "both_positive": {
+          "accept": 15,
+          "correct": 45,
+          "regret": 709.733135,
+          "observed_advantage": -8.18576,
+          "se": 34.698539
+        }
+      },
+      "omit_F-pdf": {
+        "opportunities": 108,
+        "valid": 108,
+        "distinct_slots": 36,
+        "non_ties": 102,
+        "observed": {
+          "accept": 12,
+          "correct": 45,
+          "regret": 679.008132
+        },
+        "articles": 600,
+        "journals": 368,
+        "keep": {
+          "accept": 0,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -189.211266,
+          "se": 89.263754
+        },
+        "replace": {
+          "accept": 108,
+          "correct": 51,
+          "regret": 489.796866,
+          "observed_advantage": -189.211266,
+          "se": 89.263754
+        },
+        "both_positive": {
+          "accept": 18,
+          "correct": 45,
+          "regret": 767.148244,
+          "observed_advantage": 88.140113,
+          "se": 56.413555
+        }
+      }
+    }
+  }
+}

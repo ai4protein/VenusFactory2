@@ -1,0 +1,2283 @@
+{
+  "conventions": {
+    "counts": "parent and proposal are positive judgments within floor(n / 5).",
+    "duplicates": "Collapse identical judgments and use the lowest submitted rank of each work.",
+    "exclusion": "Remove the union of prior IDs and every ID in multiple topics. Reasons can overlap.",
+    "families": "Minimum topic key of each component before exclusions, using both years together.",
+    "identity": "PMIDs compared as positive decimal integers, with any leading zeros removed.",
+    "links": "At least one fifth of the smaller unfiltered topic, including links within a year.",
+    "selection": "After exclusions, order each run by ascending rank then numeric PMID. No seed."
+  },
+  "exclusion_file": "synergy_excluded_pmid.txt",
+  "flow": [
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD007431",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 13,
+      "prior_only": 147,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1892,
+      "removed": 182,
+      "shared_only": 35,
+      "topic": "CD007431",
+      "unfiltered": 2074,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD008081",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 10,
+      "prior_only": 2,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 828,
+      "removed": 142,
+      "shared_only": 140,
+      "topic": "CD008081",
+      "unfiltered": 970,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [
+        "under_100"
+      ],
+      "family": "CD008760",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 9,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 52,
+      "removed": 12,
+      "shared_only": 12,
+      "topic": "CD008760",
+      "unfiltered": 64,
+      "year": 2017
+    },
+    {
+      "both": 90,
+      "exclusions": [],
+      "family": "CD008782",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 23,
+      "prior_only": 353,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 8881,
+      "removed": 1626,
+      "shared_only": 1183,
+      "topic": "CD008782",
+      "unfiltered": 10507,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD008803",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 97,
+      "prior_only": 38,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 5032,
+      "removed": 188,
+      "shared_only": 150,
+      "topic": "CD008803",
+      "unfiltered": 5220,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD009135",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 17,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 716,
+      "removed": 75,
+      "shared_only": 75,
+      "topic": "CD009135",
+      "unfiltered": 791,
+      "year": 2017
+    },
+    {
+      "both": 1,
+      "exclusions": [],
+      "family": "CD009185",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 12,
+      "prior_only": 12,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1047,
+      "removed": 568,
+      "shared_only": 555,
+      "topic": "CD009185",
+      "unfiltered": 1615,
+      "year": 2017
+    },
+    {
+      "both": 4,
+      "exclusions": [],
+      "family": "CD009372",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 10,
+      "prior_only": 28,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 2131,
+      "removed": 117,
+      "shared_only": 85,
+      "topic": "CD009372",
+      "unfiltered": 2248,
+      "year": 2017
+    },
+    {
+      "both": 52,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD008782",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 3,
+      "prior_only": 32,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 2349,
+      "removed": 3622,
+      "shared_only": 3538,
+      "topic": "CD009519",
+      "unfiltered": 5971,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD009551",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 15,
+      "prior_only": 4,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1890,
+      "removed": 21,
+      "shared_only": 17,
+      "topic": "CD009551",
+      "unfiltered": 1911,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD009579",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 74,
+      "prior_only": 21,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 6204,
+      "removed": 251,
+      "shared_only": 230,
+      "topic": "CD009579",
+      "unfiltered": 6455,
+      "year": 2017
+    },
+    {
+      "both": 2,
+      "exclusions": [],
+      "family": "CD009647",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 15,
+      "prior_only": 38,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 2712,
+      "removed": 73,
+      "shared_only": 33,
+      "topic": "CD009647",
+      "unfiltered": 2785,
+      "year": 2017
+    },
+    {
+      "both": 12,
+      "exclusions": [],
+      "family": "CD009786",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 6,
+      "prior_only": 29,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1801,
+      "removed": 264,
+      "shared_only": 223,
+      "topic": "CD009786",
+      "unfiltered": 2065,
+      "year": 2017
+    },
+    {
+      "both": 51,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD009925",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1,
+      "removed": 6530,
+      "shared_only": 6479,
+      "topic": "CD009925",
+      "unfiltered": 6531,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD010023",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 14,
+      "prior_only": 6,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 972,
+      "removed": 9,
+      "shared_only": 3,
+      "topic": "CD010023",
+      "unfiltered": 981,
+      "year": 2017
+    },
+    {
+      "both": 55,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD010173",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 0,
+      "removed": 5495,
+      "shared_only": 5440,
+      "topic": "CD010173",
+      "unfiltered": 5495,
+      "year": 2017
+    },
+    {
+      "both": 55,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD010173",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 0,
+      "removed": 5495,
+      "shared_only": 5440,
+      "topic": "CD010276",
+      "unfiltered": 5495,
+      "year": 2017
+    },
+    {
+      "both": 3,
+      "exclusions": [],
+      "family": "CD010339",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 9,
+      "prior_only": 33,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 11566,
+      "removed": 1241,
+      "shared_only": 1205,
+      "topic": "CD010339",
+      "unfiltered": 12807,
+      "year": 2017
+    },
+    {
+      "both": 21,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD008782",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 7,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 142,
+      "removed": 484,
+      "shared_only": 456,
+      "topic": "CD010386",
+      "unfiltered": 626,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD010542",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 2,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 54,
+      "removed": 294,
+      "shared_only": 294,
+      "topic": "CD010542",
+      "unfiltered": 348,
+      "year": 2017
+    },
+    {
+      "both": 93,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD008782",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 33,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 359,
+      "removed": 1214,
+      "shared_only": 1088,
+      "topic": "CD010633",
+      "unfiltered": 1573,
+      "year": 2017
+    },
+    {
+      "both": 4,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD010653",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 404,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 7448,
+      "removed": 554,
+      "shared_only": 146,
+      "topic": "CD010653",
+      "unfiltered": 8002,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD010705",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 18,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 114,
+      "removed": 0,
+      "shared_only": 0,
+      "topic": "CD010705",
+      "unfiltered": 114,
+      "year": 2017
+    },
+    {
+      "both": 6,
+      "exclusions": [],
+      "family": "CD010772",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 4,
+      "prior_only": 14,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 143,
+      "removed": 173,
+      "shared_only": 153,
+      "topic": "CD010772",
+      "unfiltered": 316,
+      "year": 2017
+    },
+    {
+      "both": 6,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD010772",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 1,
+      "prior_only": 2,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 161,
+      "removed": 80,
+      "shared_only": 72,
+      "topic": "CD010775",
+      "unfiltered": 241,
+      "year": 2017
+    },
+    {
+      "both": 686,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD010772",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 2,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 30,
+      "removed": 10875,
+      "shared_only": 10187,
+      "topic": "CD010783",
+      "unfiltered": 10905,
+      "year": 2017
+    },
+    {
+      "both": 0,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD010772",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 1,
+      "prior_only": 1,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 66,
+      "removed": 28,
+      "shared_only": 27,
+      "topic": "CD010860",
+      "unfiltered": 94,
+      "year": 2017
+    },
+    {
+      "both": 10,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD008782",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 2,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 34,
+      "removed": 135,
+      "shared_only": 123,
+      "topic": "CD010896",
+      "unfiltered": 169,
+      "year": 2017
+    },
+    {
+      "both": 686,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD010772",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 0,
+      "removed": 10872,
+      "shared_only": 10186,
+      "topic": "CD011145",
+      "unfiltered": 10872,
+      "year": 2017
+    },
+    {
+      "both": 1244,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD012019",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 18,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 116,
+      "removed": 10201,
+      "shared_only": 8939,
+      "topic": "CD012019",
+      "unfiltered": 10317,
+      "year": 2017
+    },
+    {
+      "both": 2,
+      "exclusions": [],
+      "family": "CD008122",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 7,
+      "prior_only": 4,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1188,
+      "removed": 723,
+      "shared_only": 717,
+      "topic": "CD008122",
+      "unfiltered": 1911,
+      "year": 2018
+    },
+    {
+      "both": 1,
+      "exclusions": [],
+      "family": "CD008587",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 34,
+      "prior_only": 68,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 9047,
+      "removed": 111,
+      "shared_only": 42,
+      "topic": "CD008587",
+      "unfiltered": 9158,
+      "year": 2018
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD008759",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 22,
+      "prior_only": 2,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 743,
+      "removed": 189,
+      "shared_only": 187,
+      "topic": "CD008759",
+      "unfiltered": 932,
+      "year": 2018
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD008892",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 28,
+      "prior_only": 26,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1439,
+      "removed": 60,
+      "shared_only": 34,
+      "topic": "CD008892",
+      "unfiltered": 1499,
+      "year": 2018
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD009175",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 7,
+      "prior_only": 66,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 5478,
+      "removed": 166,
+      "shared_only": 100,
+      "topic": "CD009175",
+      "unfiltered": 5644,
+      "year": 2018
+    },
+    {
+      "both": 186,
+      "exclusions": [],
+      "family": "CD008782",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 10,
+      "prior_only": 731,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 72191,
+      "removed": 7595,
+      "shared_only": 6678,
+      "topic": "CD009263",
+      "unfiltered": 79786,
+      "year": 2018
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD009694",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 9,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 142,
+      "removed": 19,
+      "shared_only": 19,
+      "topic": "CD009694",
+      "unfiltered": 161,
+      "year": 2018
+    },
+    {
+      "both": 20,
+      "exclusions": [],
+      "family": "CD010213",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 8,
+      "prior_only": 30,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 9270,
+      "removed": 5928,
+      "shared_only": 5878,
+      "topic": "CD010213",
+      "unfiltered": 15198,
+      "year": 2018
+    },
+    {
+      "both": 4,
+      "exclusions": [],
+      "family": "CD010296",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 36,
+      "prior_only": 33,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 4318,
+      "removed": 284,
+      "shared_only": 247,
+      "topic": "CD010296",
+      "unfiltered": 4602,
+      "year": 2018
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD010502",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 69,
+      "prior_only": 12,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 2904,
+      "removed": 81,
+      "shared_only": 69,
+      "topic": "CD010502",
+      "unfiltered": 2985,
+      "year": 2018
+    },
+    {
+      "both": 1,
+      "exclusions": [],
+      "family": "CD009185",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 7,
+      "prior_only": 9,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1337,
+      "removed": 522,
+      "shared_only": 512,
+      "topic": "CD010657",
+      "unfiltered": 1859,
+      "year": 2018
+    },
+    {
+      "both": 4,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD010680",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 66,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 8078,
+      "removed": 327,
+      "shared_only": 257,
+      "topic": "CD010680",
+      "unfiltered": 8405,
+      "year": 2018
+    },
+    {
+      "both": 1,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD010864",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 3,
+      "prior_only": 50,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 2327,
+      "removed": 178,
+      "shared_only": 127,
+      "topic": "CD010864",
+      "unfiltered": 2505,
+      "year": 2018
+    },
+    {
+      "both": 4,
+      "exclusions": [],
+      "family": "CD011053",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 7,
+      "prior_only": 41,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 2023,
+      "removed": 212,
+      "shared_only": 167,
+      "topic": "CD011053",
+      "unfiltered": 2235,
+      "year": 2018
+    },
+    {
+      "both": 30,
+      "exclusions": [],
+      "family": "CD011126",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 9,
+      "prior_only": 95,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 5486,
+      "removed": 514,
+      "shared_only": 389,
+      "topic": "CD011126",
+      "unfiltered": 6000,
+      "year": 2018
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD011420",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 5,
+      "prior_only": 1,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 250,
+      "removed": 1,
+      "shared_only": 0,
+      "topic": "CD011420",
+      "unfiltered": 251,
+      "year": 2018
+    },
+    {
+      "both": 2,
+      "exclusions": [],
+      "family": "CD008122",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 12,
+      "prior_only": 3,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 502,
+      "removed": 680,
+      "shared_only": 675,
+      "topic": "CD011431",
+      "unfiltered": 1182,
+      "year": 2018
+    },
+    {
+      "both": 14,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD010213",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 5,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 2028,
+      "removed": 5216,
+      "shared_only": 5197,
+      "topic": "CD011515",
+      "unfiltered": 7244,
+      "year": 2018
+    },
+    {
+      "both": 4,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD010542",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 1,
+      "prior_only": 36,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 5196,
+      "removed": 961,
+      "shared_only": 921,
+      "topic": "CD011602",
+      "unfiltered": 6157,
+      "year": 2018
+    },
+    {
+      "both": 1,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD011686",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 2,
+      "prior_only": 169,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 9203,
+      "removed": 240,
+      "shared_only": 70,
+      "topic": "CD011686",
+      "unfiltered": 9443,
+      "year": 2018
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD011912",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 18,
+      "prior_only": 4,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1397,
+      "removed": 9,
+      "shared_only": 5,
+      "topic": "CD011912",
+      "unfiltered": 1406,
+      "year": 2018
+    },
+    {
+      "both": 1,
+      "exclusions": [],
+      "family": "CD011926",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 29,
+      "prior_only": 30,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 3913,
+      "removed": 137,
+      "shared_only": 106,
+      "topic": "CD011926",
+      "unfiltered": 4050,
+      "year": 2018
+    },
+    {
+      "both": 1,
+      "exclusions": [],
+      "family": "CD010213",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 4,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 301,
+      "removed": 235,
+      "shared_only": 234,
+      "topic": "CD012009",
+      "unfiltered": 536,
+      "year": 2018
+    },
+    {
+      "both": 4,
+      "exclusions": [],
+      "family": "CD010213",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 7,
+      "prior_only": 7,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 6122,
+      "removed": 708,
+      "shared_only": 697,
+      "topic": "CD012010",
+      "unfiltered": 6830,
+      "year": 2018
+    },
+    {
+      "both": 0,
+      "exclusions": [],
+      "family": "CD012083",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 5,
+      "prior_only": 2,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 292,
+      "removed": 30,
+      "shared_only": 28,
+      "topic": "CD012083",
+      "unfiltered": 322,
+      "year": 2018
+    },
+    {
+      "both": 1244,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD012019",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 8,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 28,
+      "removed": 10194,
+      "shared_only": 8942,
+      "topic": "CD012165",
+      "unfiltered": 10222,
+      "year": 2018
+    },
+    {
+      "both": 1177,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD012019",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 0,
+      "removed": 9832,
+      "shared_only": 8655,
+      "topic": "CD012179",
+      "unfiltered": 9832,
+      "year": 2018
+    },
+    {
+      "both": 3,
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD012216",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 1,
+      "prior_only": 20,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 146,
+      "removed": 71,
+      "shared_only": 48,
+      "topic": "CD012216",
+      "unfiltered": 217,
+      "year": 2018
+    },
+    {
+      "both": 1186,
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD012019",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 0,
+      "prior_only": 0,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 0,
+      "removed": 9876,
+      "shared_only": 8690,
+      "topic": "CD012281",
+      "unfiltered": 9876,
+      "year": 2018
+    },
+    {
+      "both": 51,
+      "exclusions": [],
+      "family": "CD009925",
+      "parent": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "positives": 10,
+      "prior_only": 25,
+      "proposal": {
+        "missing_after_exclusion": 0,
+        "nonconsecutive": false,
+        "tied_positions": 0,
+        "unjudged": 0,
+        "unranked_before_exclusion": 0
+      },
+      "remaining": 1481,
+      "removed": 6567,
+      "shared_only": 6491,
+      "topic": "CD012599",
+      "unfiltered": 8048,
+      "year": 2018
+    }
+  ],
+  "inputs": {
+    "Test_Data_Sheffield-run-1": {
+      "blank": 0,
+      "bytes": 8320368,
+      "distinct_pairs": 117562,
+      "leading_zero": 0,
+      "lines": 117562,
+      "repeats": 0,
+      "sha256": "b5f850d660bd925364c988da165ec2167b322020f7734cea055d333bf474dd77",
+      "topics": 30
+    },
+    "Test_Data_Sheffield-run-2": {
+      "blank": 0,
+      "bytes": 8554082,
+      "distinct_pairs": 117562,
+      "leading_zero": 0,
+      "lines": 117562,
+      "repeats": 0,
+      "sha256": "e7c1e50a2e249758b3bfd679a1680a773291e2f0cb108079c6ffb87b45fc18f8",
+      "topics": 30
+    },
+    "full.test.content.2018.qrels": {
+      "blank": 0,
+      "bytes": 4741923,
+      "distinct_pairs": 218496,
+      "leading_zero": 0,
+      "lines": 218496,
+      "repeats": 0,
+      "sha256": "62bd82244d368673dfb150408639393f28ffbc378ada1be7811b7c3b386fe1e6",
+      "topics": 30
+    },
+    "qrel_content_test.txt": {
+      "blank": 0,
+      "bytes": 3879546,
+      "distinct_pairs": 117562,
+      "leading_zero": 0,
+      "lines": 117562,
+      "repeats": 0,
+      "sha256": "cfe6a968968e3199a43b7974a29ad887a891c00113146414bdfb572fb5ba59f9",
+      "topics": 30
+    },
+    "sheffield-general_terms.task2": {
+      "blank": 0,
+      "bytes": 15139220,
+      "distinct_pairs": 218496,
+      "leading_zero": 0,
+      "lines": 218496,
+      "repeats": 0,
+      "sha256": "bf2beccd081ae263e595d1a38a2dcc537994c11fceb742a7e4e29f901f2b3ab6",
+      "topics": 30
+    },
+    "sheffield-query_terms.task2": {
+      "blank": 0,
+      "bytes": 14498007,
+      "distinct_pairs": 218496,
+      "leading_zero": 0,
+      "lines": 218496,
+      "repeats": 0,
+      "sha256": "4d0fe321ddf2de1e9b6540a166f0ce578a24ffbb2db411b857ea4b5dce4beb2d",
+      "topics": 30
+    },
+    "synergy_excluded_pmid.txt": {
+      "blank": 0,
+      "bytes": 2818602,
+      "distinct_ids": 317878,
+      "leading_zero": 9,
+      "lines": 317878,
+      "repeats": 0,
+      "sha256": "8e089b8db1459020d9b603ee1b8bfa49b10a8d59cd3c5707d504bb393949a558"
+    }
+  },
+  "links": [
+    {
+      "left": "CD008122",
+      "overlap": 653,
+      "right": "CD011431"
+    },
+    {
+      "left": "CD008782",
+      "overlap": 151,
+      "right": "CD010386"
+    },
+    {
+      "left": "CD009185",
+      "overlap": 492,
+      "right": "CD010657"
+    },
+    {
+      "left": "CD009263",
+      "overlap": 3547,
+      "right": "CD009519"
+    },
+    {
+      "left": "CD009263",
+      "overlap": 422,
+      "right": "CD010386"
+    },
+    {
+      "left": "CD009263",
+      "overlap": 1094,
+      "right": "CD010633"
+    },
+    {
+      "left": "CD009263",
+      "overlap": 94,
+      "right": "CD010896"
+    },
+    {
+      "left": "CD009925",
+      "overlap": 6530,
+      "right": "CD012599"
+    },
+    {
+      "left": "CD010173",
+      "overlap": 5495,
+      "right": "CD010276"
+    },
+    {
+      "left": "CD010213",
+      "overlap": 4636,
+      "right": "CD011515"
+    },
+    {
+      "left": "CD010213",
+      "overlap": 111,
+      "right": "CD012009"
+    },
+    {
+      "left": "CD010386",
+      "overlap": 49,
+      "right": "CD010896"
+    },
+    {
+      "left": "CD010542",
+      "overlap": 294,
+      "right": "CD011602"
+    },
+    {
+      "left": "CD010633",
+      "overlap": 91,
+      "right": "CD010896"
+    },
+    {
+      "left": "CD010772",
+      "overlap": 151,
+      "right": "CD010783"
+    },
+    {
+      "left": "CD010772",
+      "overlap": 151,
+      "right": "CD011145"
+    },
+    {
+      "left": "CD010775",
+      "overlap": 77,
+      "right": "CD010783"
+    },
+    {
+      "left": "CD010775",
+      "overlap": 77,
+      "right": "CD011145"
+    },
+    {
+      "left": "CD010783",
+      "overlap": 25,
+      "right": "CD010860"
+    },
+    {
+      "left": "CD010783",
+      "overlap": 10872,
+      "right": "CD011145"
+    },
+    {
+      "left": "CD010860",
+      "overlap": 25,
+      "right": "CD011145"
+    },
+    {
+      "left": "CD012009",
+      "overlap": 160,
+      "right": "CD012010"
+    },
+    {
+      "left": "CD012019",
+      "overlap": 10180,
+      "right": "CD012165"
+    },
+    {
+      "left": "CD012019",
+      "overlap": 9826,
+      "right": "CD012179"
+    },
+    {
+      "left": "CD012019",
+      "overlap": 9870,
+      "right": "CD012281"
+    },
+    {
+      "left": "CD012165",
+      "overlap": 9832,
+      "right": "CD012179"
+    },
+    {
+      "left": "CD012165",
+      "overlap": 9876,
+      "right": "CD012281"
+    },
+    {
+      "left": "CD012179",
+      "overlap": 9832,
+      "right": "CD012281"
+    }
+  ],
+  "lock_sha256": "3cf21d979c1d5a2b46abe9e9ca66f6a46d4b509f539b474eb2473913e90fcf15",
+  "mapping": {
+    "2017": {
+      "labels": "qrel_content_test.txt",
+      "parent": "Test_Data_Sheffield-run-1",
+      "proposal": "Test_Data_Sheffield-run-2"
+    },
+    "2018": {
+      "labels": "full.test.content.2018.qrels",
+      "parent": "sheffield-general_terms.task2",
+      "proposal": "sheffield-query_terms.task2"
+    }
+  },
+  "protocol_sha256_lf": "effa19236b2f9a4baf8e224a822a535ec1bb48a5dcf471e605abdcbf16dd6aa6",
+  "rows": [
+    {
+      "budget": 378,
+      "family": "CD007431",
+      "n": 1892,
+      "parent": 8,
+      "positives": 13,
+      "proposal": 11,
+      "topic": "CD007431",
+      "year": 2017
+    },
+    {
+      "budget": 165,
+      "family": "CD008081",
+      "n": 828,
+      "parent": 6,
+      "positives": 10,
+      "proposal": 6,
+      "topic": "CD008081",
+      "year": 2017
+    },
+    {
+      "budget": 1776,
+      "family": "CD008782",
+      "n": 8881,
+      "parent": 21,
+      "positives": 23,
+      "proposal": 20,
+      "topic": "CD008782",
+      "year": 2017
+    },
+    {
+      "budget": 1006,
+      "family": "CD008803",
+      "n": 5032,
+      "parent": 33,
+      "positives": 97,
+      "proposal": 46,
+      "topic": "CD008803",
+      "year": 2017
+    },
+    {
+      "budget": 143,
+      "family": "CD009135",
+      "n": 716,
+      "parent": 10,
+      "positives": 17,
+      "proposal": 15,
+      "topic": "CD009135",
+      "year": 2017
+    },
+    {
+      "budget": 209,
+      "family": "CD009185",
+      "n": 1047,
+      "parent": 8,
+      "positives": 12,
+      "proposal": 8,
+      "topic": "CD009185",
+      "year": 2017
+    },
+    {
+      "budget": 426,
+      "family": "CD009372",
+      "n": 2131,
+      "parent": 7,
+      "positives": 10,
+      "proposal": 8,
+      "topic": "CD009372",
+      "year": 2017
+    },
+    {
+      "budget": 378,
+      "family": "CD009551",
+      "n": 1890,
+      "parent": 14,
+      "positives": 15,
+      "proposal": 12,
+      "topic": "CD009551",
+      "year": 2017
+    },
+    {
+      "budget": 1240,
+      "family": "CD009579",
+      "n": 6204,
+      "parent": 62,
+      "positives": 74,
+      "proposal": 65,
+      "topic": "CD009579",
+      "year": 2017
+    },
+    {
+      "budget": 542,
+      "family": "CD009647",
+      "n": 2712,
+      "parent": 10,
+      "positives": 15,
+      "proposal": 13,
+      "topic": "CD009647",
+      "year": 2017
+    },
+    {
+      "budget": 360,
+      "family": "CD009786",
+      "n": 1801,
+      "parent": 3,
+      "positives": 6,
+      "proposal": 2,
+      "topic": "CD009786",
+      "year": 2017
+    },
+    {
+      "budget": 194,
+      "family": "CD010023",
+      "n": 972,
+      "parent": 13,
+      "positives": 14,
+      "proposal": 12,
+      "topic": "CD010023",
+      "year": 2017
+    },
+    {
+      "budget": 2313,
+      "family": "CD010339",
+      "n": 11566,
+      "parent": 7,
+      "positives": 9,
+      "proposal": 6,
+      "topic": "CD010339",
+      "year": 2017
+    },
+    {
+      "budget": 22,
+      "family": "CD010705",
+      "n": 114,
+      "parent": 14,
+      "positives": 18,
+      "proposal": 8,
+      "topic": "CD010705",
+      "year": 2017
+    },
+    {
+      "budget": 28,
+      "family": "CD010772",
+      "n": 143,
+      "parent": 4,
+      "positives": 4,
+      "proposal": 4,
+      "topic": "CD010772",
+      "year": 2017
+    },
+    {
+      "budget": 237,
+      "family": "CD008122",
+      "n": 1188,
+      "parent": 7,
+      "positives": 7,
+      "proposal": 7,
+      "topic": "CD008122",
+      "year": 2018
+    },
+    {
+      "budget": 1809,
+      "family": "CD008587",
+      "n": 9047,
+      "parent": 32,
+      "positives": 34,
+      "proposal": 27,
+      "topic": "CD008587",
+      "year": 2018
+    },
+    {
+      "budget": 148,
+      "family": "CD008759",
+      "n": 743,
+      "parent": 22,
+      "positives": 22,
+      "proposal": 21,
+      "topic": "CD008759",
+      "year": 2018
+    },
+    {
+      "budget": 287,
+      "family": "CD008892",
+      "n": 1439,
+      "parent": 25,
+      "positives": 28,
+      "proposal": 25,
+      "topic": "CD008892",
+      "year": 2018
+    },
+    {
+      "budget": 1095,
+      "family": "CD009175",
+      "n": 5478,
+      "parent": 7,
+      "positives": 7,
+      "proposal": 7,
+      "topic": "CD009175",
+      "year": 2018
+    },
+    {
+      "budget": 14438,
+      "family": "CD008782",
+      "n": 72191,
+      "parent": 3,
+      "positives": 10,
+      "proposal": 5,
+      "topic": "CD009263",
+      "year": 2018
+    },
+    {
+      "budget": 28,
+      "family": "CD009694",
+      "n": 142,
+      "parent": 8,
+      "positives": 9,
+      "proposal": 8,
+      "topic": "CD009694",
+      "year": 2018
+    },
+    {
+      "budget": 1854,
+      "family": "CD010213",
+      "n": 9270,
+      "parent": 3,
+      "positives": 8,
+      "proposal": 1,
+      "topic": "CD010213",
+      "year": 2018
+    },
+    {
+      "budget": 863,
+      "family": "CD010296",
+      "n": 4318,
+      "parent": 36,
+      "positives": 36,
+      "proposal": 35,
+      "topic": "CD010296",
+      "year": 2018
+    },
+    {
+      "budget": 580,
+      "family": "CD010502",
+      "n": 2904,
+      "parent": 68,
+      "positives": 69,
+      "proposal": 67,
+      "topic": "CD010502",
+      "year": 2018
+    },
+    {
+      "budget": 267,
+      "family": "CD009185",
+      "n": 1337,
+      "parent": 6,
+      "positives": 7,
+      "proposal": 6,
+      "topic": "CD010657",
+      "year": 2018
+    },
+    {
+      "budget": 404,
+      "family": "CD011053",
+      "n": 2023,
+      "parent": 7,
+      "positives": 7,
+      "proposal": 7,
+      "topic": "CD011053",
+      "year": 2018
+    },
+    {
+      "budget": 1097,
+      "family": "CD011126",
+      "n": 5486,
+      "parent": 8,
+      "positives": 9,
+      "proposal": 7,
+      "topic": "CD011126",
+      "year": 2018
+    },
+    {
+      "budget": 50,
+      "family": "CD011420",
+      "n": 250,
+      "parent": 4,
+      "positives": 5,
+      "proposal": 4,
+      "topic": "CD011420",
+      "year": 2018
+    },
+    {
+      "budget": 100,
+      "family": "CD008122",
+      "n": 502,
+      "parent": 8,
+      "positives": 12,
+      "proposal": 8,
+      "topic": "CD011431",
+      "year": 2018
+    },
+    {
+      "budget": 279,
+      "family": "CD011912",
+      "n": 1397,
+      "parent": 17,
+      "positives": 18,
+      "proposal": 17,
+      "topic": "CD011912",
+      "year": 2018
+    },
+    {
+      "budget": 782,
+      "family": "CD011926",
+      "n": 3913,
+      "parent": 28,
+      "positives": 29,
+      "proposal": 28,
+      "topic": "CD011926",
+      "year": 2018
+    },
+    {
+      "budget": 60,
+      "family": "CD010213",
+      "n": 301,
+      "parent": 2,
+      "positives": 4,
+      "proposal": 0,
+      "topic": "CD012009",
+      "year": 2018
+    },
+    {
+      "budget": 1224,
+      "family": "CD010213",
+      "n": 6122,
+      "parent": 5,
+      "positives": 7,
+      "proposal": 5,
+      "topic": "CD012010",
+      "year": 2018
+    },
+    {
+      "budget": 58,
+      "family": "CD012083",
+      "n": 292,
+      "parent": 5,
+      "positives": 5,
+      "proposal": 5,
+      "topic": "CD012083",
+      "year": 2018
+    },
+    {
+      "budget": 296,
+      "family": "CD009925",
+      "n": 1481,
+      "parent": 9,
+      "positives": 10,
+      "proposal": 9,
+      "topic": "CD012599",
+      "year": 2018
+    }
+  ],
+  "shared_distinct_pmids": 48410
+}

@@ -1,0 +1,13 @@
+{
+  "completed_slots": 18,
+  "created": "2026-12-26T07:54:12.889922+00:00",
+  "lf_hashes": {
+    "docs/rsi/screening-study/dispatch.json": "8aafddfae98f3a0bb5ea8aab352a588b42afa72b8be247477bc1ce19e5e345c5",
+    "docs/rsi/screening-study/methods_review.md": "7f2b7cacd8ae786ebc8aa4df33dd2c9e51693542abfd7c08031597091f5a90b1",
+    "scripts/evidence_lab/score_screening.py": "0f12bbbb94624c4a522a6809531f10ba7b2df4664fb4e67cf1ebe77ec9db6ba7",
+    "scripts/evidence_lab/screen_release.py": "5b285666fb0a01c4ee339e9352f7ce756e128ef15b1fbad7b66b33e30efce685",
+    "tests/rsi/test_score_screening.py": "82384f8d71a6c26cc9893c58660ac08e22f31a197842bda75e47c9df59777f51"
+  },
+  "python": "3.14.3",
+  "reserved_slots": 6
+}

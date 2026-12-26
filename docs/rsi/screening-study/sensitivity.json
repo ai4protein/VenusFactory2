@@ -1,0 +1,976 @@
+{
+  "chains": 6,
+  "design": "post hoc, fixed proposals, exhaustive splits of unseen families",
+  "files": {
+    "analysis_lock.json": "5f9c016bf91ee5275cd85266e2f8137f0071cc1366320d43853daa5afead4ecf",
+    "diagnostic.json": "6bfa6e67dfcc3785b9b6afba989a36d7a6308254f23231f2d655fdaa24ec26fe",
+    "locked.json": "3cf21d979c1d5a2b46abe9e9ca66f6a46d4b509f539b474eb2473913e90fcf15"
+  },
+  "generations": {
+    "G1": {
+      "development_families": 4,
+      "development_reviews": 4,
+      "matched_size": {
+        "average": {
+          "half_tie_regret": 0.009614315504805071,
+          "opposite": 0.2754150197628458,
+          "opposite_cost": 0.009526119099747165,
+          "regret": 0.009702511909862975,
+          "same": 0.7199604743083003,
+          "tie": 0.004624505928853755
+        },
+        "joint_opposite_counts": [
+          6861,
+          722,
+          1296,
+          534,
+          840,
+          1754,
+          643
+        ],
+        "k": 4,
+        "per_proposal": {
+          "g1-c1-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 730,
+              "remainder_tie": 0,
+              "same": 11835,
+              "subset_tie": 85
+            },
+            "half_tie_regret": 0.004531727527687069,
+            "opposite": 0.057707509881422925,
+            "opposite_cost": 0.004292446196184672,
+            "regret": 0.0047710088591894646,
+            "same": 0.9355731225296443,
+            "tie": 0.0067193675889328066
+          },
+          "g1-c2-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 4055,
+              "remainder_tie": 0,
+              "same": 8516,
+              "subset_tie": 79
+            },
+            "half_tie_regret": 0.010615877383850471,
+            "opposite": 0.32055335968379445,
+            "opposite_cost": 0.010534080892703442,
+            "regret": 0.010697673874997503,
+            "same": 0.673201581027668,
+            "tie": 0.00624505928853755
+          },
+          "g1-c3-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 4650,
+              "remainder_tie": 0,
+              "same": 7942,
+              "subset_tie": 58
+            },
+            "half_tie_regret": 0.01023440404405133,
+            "opposite": 0.3675889328063241,
+            "opposite_cost": 0.010184615072713458,
+            "regret": 0.010284193015389203,
+            "same": 0.6278260869565218,
+            "tie": 0.00458498023715415
+          },
+          "g1-c4-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 3522,
+              "remainder_tie": 0,
+              "same": 9057,
+              "subset_tie": 71
+            },
+            "half_tie_regret": 0.011324773604382263,
+            "opposite": 0.2784189723320158,
+            "opposite_cost": 0.011230735002243272,
+            "regret": 0.011418812206521254,
+            "same": 0.7159683794466403,
+            "tie": 0.005612648221343873
+          },
+          "g1-c5-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 3767,
+              "remainder_tie": 0,
+              "same": 8840,
+              "subset_tie": 43
+            },
+            "half_tie_regret": 0.010717978361999787,
+            "opposite": 0.2977865612648221,
+            "opposite_cost": 0.010668748872538703,
+            "regret": 0.01076720785146087,
+            "same": 0.6988142292490118,
+            "tie": 0.003399209486166008
+          },
+          "g1-c6-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 4180,
+              "remainder_tie": 0,
+              "same": 8455,
+              "subset_tie": 15
+            },
+            "half_tie_regret": 0.010261132106859501,
+            "opposite": 0.33043478260869563,
+            "opposite_cost": 0.010246088562099446,
+            "regret": 0.010276175651619555,
+            "same": 0.6683794466403162,
+            "tie": 0.0011857707509881424
+          }
+        },
+        "remainder": 21,
+        "subsets": 12650
+      },
+      "observed_development_vs_test": {
+        "same": 6
+      },
+      "six": {
+        "average": {
+          "half_tie_regret": 0.009117784703979592,
+          "opposite": 0.26042913608130996,
+          "opposite_cost": 0.009107961165813378,
+          "regret": 0.009127608242145807,
+          "same": 0.739112554112554,
+          "tie": 0.00045830980613589307
+        },
+        "joint_opposite_counts": [
+          91563,
+          16784,
+          18361,
+          9667,
+          12439,
+          25247,
+          3039
+        ],
+        "k": 6,
+        "per_proposal": {
+          "g1-c1-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 3255,
+              "remainder_tie": 0,
+              "same": 173712,
+              "subset_tie": 133
+            },
+            "half_tie_regret": 0.0015211331833638571,
+            "opposite": 0.018379446640316207,
+            "opposite_cost": 0.0014915749012370907,
+            "regret": 0.0015506914654906238,
+            "same": 0.9808695652173913,
+            "tie": 0.0007509881422924901
+          },
+          "g1-c2-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 57027,
+              "remainder_tie": 0,
+              "same": 119961,
+              "subset_tie": 112
+            },
+            "half_tie_regret": 0.01092579757683757,
+            "opposite": 0.32200451722190854,
+            "opposite_cost": 0.010916642473231507,
+            "regret": 0.010934952680443633,
+            "same": 0.6773630717108978,
+            "tie": 0.0006324110671936759
+          },
+          "g1-c3-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 68628,
+              "remainder_tie": 0,
+              "same": 108379,
+              "subset_tie": 93
+            },
+            "half_tie_regret": 0.010769272764913218,
+            "opposite": 0.3875098814229249,
+            "opposite_cost": 0.010762970077525167,
+            "regret": 0.01077557545230127,
+            "same": 0.6119649915302089,
+            "tie": 0.0005251270468661773
+          },
+          "g1-c4-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 43547,
+              "remainder_tie": 0,
+              "same": 133497,
+              "subset_tie": 56
+            },
+            "half_tie_regret": 0.010809219656045026,
+            "opposite": 0.2458893280632411,
+            "opposite_cost": 0.010803364027742821,
+            "regret": 0.010815075284347232,
+            "same": 0.7537944664031621,
+            "tie": 0.00031620553359683795
+          },
+          "g1-c5-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 49556,
+              "remainder_tie": 0,
+              "same": 127481,
+              "subset_tie": 63
+            },
+            "half_tie_regret": 0.010675816405889936,
+            "opposite": 0.27981931112365893,
+            "opposite_cost": 0.0106701221748568,
+            "regret": 0.010681510636923073,
+            "same": 0.7198249576510446,
+            "tie": 0.00035573122529644266
+          },
+          "g1-c6-shared": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 54719,
+              "remainder_tie": 0,
+              "same": 122351,
+              "subset_tie": 30
+            },
+            "half_tie_regret": 0.01000546863682795,
+            "opposite": 0.30897233201581026,
+            "opposite_cost": 0.010003093340286888,
+            "regret": 0.010007843933369011,
+            "same": 0.69085827216262,
+            "tie": 0.0001693958215697346
+          }
+        },
+        "remainder": 19,
+        "subsets": 177100
+      }
+    },
+    "G2": {
+      "development_families": 3,
+      "development_reviews": 4,
+      "matched_size": {
+        "average": {
+          "half_tie_regret": 0.005305536155761552,
+          "opposite": 0.4235507246376812,
+          "opposite_cost": 0.00425525024258724,
+          "regret": 0.005629972316382355,
+          "same": 0.39492753623188404,
+          "tie": 0.1815217391304348
+        },
+        "joint_opposite_counts": [
+          78,
+          204,
+          893,
+          763,
+          253,
+          100,
+          9
+        ],
+        "k": 3,
+        "per_proposal": {
+          "g2-c1-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 447,
+              "remainder_tie": 0,
+              "same": 1633,
+              "subset_tie": 220
+            },
+            "half_tie_regret": 0.00862560357594363,
+            "opposite": 0.19434782608695653,
+            "opposite_cost": 0.007000407248936118,
+            "regret": 0.007000407248936118,
+            "same": 0.71,
+            "tie": 0.09565217391304348
+          },
+          "g2-c2-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 1889,
+              "remainder_tie": 0,
+              "same": 47,
+              "subset_tie": 364
+            },
+            "half_tie_regret": 0.003041769344446728,
+            "opposite": 0.821304347826087,
+            "opposite_cost": 0.0029982622711105223,
+            "regret": 0.0029982622711105223,
+            "same": 0.02043478260869565,
+            "tie": 0.1582608695652174
+          },
+          "g2-c3-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 656,
+              "remainder_tie": 0,
+              "same": 1084,
+              "subset_tie": 560
+            },
+            "half_tie_regret": 0.005465098125603691,
+            "opposite": 0.2852173913043478,
+            "opposite_cost": 0.0039307102958103446,
+            "regret": 0.006999485955397037,
+            "same": 0.47130434782608693,
+            "tie": 0.24347826086956523
+          },
+          "g2-c4-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 743,
+              "remainder_tie": 0,
+              "same": 877,
+              "subset_tie": 680
+            },
+            "half_tie_regret": 0.008726236911515481,
+            "opposite": 0.32304347826086954,
+            "opposite_cost": 0.006136458519923482,
+            "regret": 0.011316015303107479,
+            "same": 0.38130434782608696,
+            "tie": 0.2956521739130435
+          },
+          "g2-c5-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 1205,
+              "remainder_tie": 0,
+              "same": 974,
+              "subset_tie": 121
+            },
+            "half_tie_regret": 0.00400165801084307,
+            "opposite": 0.5239130434782608,
+            "opposite_cost": 0.0038659300709628706,
+            "regret": 0.0038659300709628706,
+            "same": 0.4234782608695652,
+            "tie": 0.052608695652173916
+          },
+          "g2-c6-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 905,
+              "remainder_tie": 0,
+              "same": 835,
+              "subset_tie": 560
+            },
+            "half_tie_regret": 0.0019728509662167073,
+            "opposite": 0.3934782608695652,
+            "opposite_cost": 0.0015997330487801018,
+            "regret": 0.0015997330487801018,
+            "same": 0.3630434782608696,
+            "tie": 0.24347826086956523
+          }
+        },
+        "remainder": 22,
+        "subsets": 2300
+      },
+      "observed_development_vs_test": {
+        "opposite": 3,
+        "same": 3
+      },
+      "six": {
+        "average": {
+          "half_tie_regret": 0.005266146222522616,
+          "opposite": 0.4904187841144363,
+          "opposite_cost": 0.005060717089816896,
+          "regret": 0.005406961263716742,
+          "same": 0.4788556371165067,
+          "tie": 0.03072557876905703
+        },
+        "joint_opposite_counts": [
+          455,
+          9946,
+          49771,
+          69542,
+          35640,
+          10031,
+          1715
+        ],
+        "k": 6,
+        "per_proposal": {
+          "g2-c1-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 23242,
+              "remainder_tie": 0,
+              "same": 152934,
+              "subset_tie": 924
+            },
+            "half_tie_regret": 0.005576629541983029,
+            "opposite": 0.13123658949745906,
+            "opposite_cost": 0.005473985563435186,
+            "regret": 0.005473985563435186,
+            "same": 0.8635460191981931,
+            "tie": 0.0052173913043478265
+          },
+          "g2-c2-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 168291,
+              "remainder_tie": 0,
+              "same": 5806,
+              "subset_tie": 3003
+            },
+            "half_tie_regret": 0.005108245241613577,
+            "opposite": 0.9502597402597402,
+            "opposite_cost": 0.005102847747553071,
+            "regret": 0.005102847747553071,
+            "same": 0.032783738001129305,
+            "tie": 0.016956521739130436
+          },
+          "g2-c3-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 47640,
+              "remainder_tie": 0,
+              "same": 121452,
+              "subset_tie": 8008
+            },
+            "half_tie_regret": 0.004519570350272361,
+            "opposite": 0.2690005646527386,
+            "opposite_cost": 0.004189619283113791,
+            "regret": 0.00484952141743093,
+            "same": 0.6857820440429137,
+            "tie": 0.04521739130434783
+          },
+          "g2-c4-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 60667,
+              "remainder_tie": 0,
+              "same": 104057,
+              "subset_tie": 12376
+            },
+            "half_tie_regret": 0.00808449256849417,
+            "opposite": 0.342557876905703,
+            "opposite_cost": 0.007375711113953203,
+            "regret": 0.008793274023035138,
+            "same": 0.5875607001693958,
+            "tie": 0.06988142292490118
+          },
+          "g2-c5-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 118410,
+              "remainder_tie": 0,
+              "same": 58360,
+              "subset_tie": 330
+            },
+            "half_tie_regret": 0.005595618255818383,
+            "opposite": 0.6686053077357426,
+            "opposite_cost": 0.0055900518331302,
+            "regret": 0.0055900518331302,
+            "same": 0.3295313382269904,
+            "tie": 0.0018633540372670807
+          },
+          "g2-c6-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 102869,
+              "remainder_tie": 0,
+              "same": 66223,
+              "subset_tie": 8008
+            },
+            "half_tie_regret": 0.0027123213769541725,
+            "opposite": 0.5808526256352343,
+            "opposite_cost": 0.0026320869977159247,
+            "regret": 0.0026320869977159247,
+            "same": 0.37392998306041786,
+            "tie": 0.04521739130434783
+          }
+        },
+        "remainder": 19,
+        "subsets": 177100
+      }
+    },
+    "G3": {
+      "development_families": 2,
+      "development_reviews": 2,
+      "matched_size": {
+        "average": {
+          "half_tie_regret": 0.01026783102879526,
+          "opposite": 0.26,
+          "opposite_cost": 0.007537868611983572,
+          "regret": 0.012689621727482732,
+          "same": 0.5216666666666667,
+          "tie": 0.21833333333333332
+        },
+        "joint_opposite_counts": [
+          86,
+          93,
+          52,
+          25,
+          24,
+          20,
+          0
+        ],
+        "k": 2,
+        "per_proposal": {
+          "g3-c1-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 72,
+              "remainder_tie": 0,
+              "same": 162,
+              "subset_tie": 66
+            },
+            "half_tie_regret": 0.0037378807016581785,
+            "opposite": 0.24,
+            "opposite_cost": 0.002813365547285534,
+            "regret": 0.002813365547285534,
+            "same": 0.54,
+            "tie": 0.22
+          },
+          "g3-c2-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 54,
+              "remainder_tie": 0,
+              "same": 155,
+              "subset_tie": 91
+            },
+            "half_tie_regret": 0.007970748979828801,
+            "opposite": 0.18,
+            "opposite_cost": 0.0044455092374759845,
+            "regret": 0.011495988722181617,
+            "same": 0.5166666666666667,
+            "tie": 0.30333333333333334
+          },
+          "g3-c3-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 86,
+              "remainder_tie": 0,
+              "same": 177,
+              "subset_tie": 37
+            },
+            "half_tie_regret": 0.014334117155296967,
+            "opposite": 0.2866666666666667,
+            "opposite_cost": 0.011954103364926385,
+            "regret": 0.01671413094566755,
+            "same": 0.59,
+            "tie": 0.12333333333333334
+          },
+          "g3-c4-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 109,
+              "remainder_tie": 0,
+              "same": 125,
+              "subset_tie": 66
+            },
+            "half_tie_regret": 0.013225957272710167,
+            "opposite": 0.36333333333333334,
+            "opposite_cost": 0.010308115326310225,
+            "regret": 0.01614379921911011,
+            "same": 0.4166666666666667,
+            "tie": 0.22
+          },
+          "g3-c5-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 84,
+              "remainder_tie": 0,
+              "same": 149,
+              "subset_tie": 67
+            },
+            "half_tie_regret": 0.011524732298803382,
+            "opposite": 0.28,
+            "opposite_cost": 0.008460112926416945,
+            "regret": 0.01458935167118982,
+            "same": 0.49666666666666665,
+            "tie": 0.22333333333333333
+          },
+          "g3-c6-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 63,
+              "remainder_tie": 0,
+              "same": 171,
+              "subset_tie": 66
+            },
+            "half_tie_regret": 0.01081354976447406,
+            "opposite": 0.21,
+            "opposite_cost": 0.007246005269486357,
+            "regret": 0.014381094259461762,
+            "same": 0.57,
+            "tie": 0.22
+          }
+        },
+        "remainder": 23,
+        "subsets": 300
+      },
+      "observed_development_vs_test": {
+        "opposite": 5,
+        "tie": 1
+      },
+      "six": {
+        "average": {
+          "half_tie_regret": 0.00703510459384361,
+          "opposite": 0.22511481272350836,
+          "opposite_cost": 0.0069330931057752735,
+          "regret": 0.007128269046941873,
+          "same": 0.7679173724825898,
+          "tie": 0.006967814793901751
+        },
+        "joint_opposite_counts": [
+          54822,
+          63708,
+          26784,
+          15455,
+          7278,
+          7864,
+          1189
+        ],
+        "k": 6,
+        "per_proposal": {
+          "g3-c1-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 68723,
+              "remainder_tie": 0,
+              "same": 107453,
+              "subset_tie": 924
+            },
+            "half_tie_regret": 0.004753198960145964,
+            "opposite": 0.3880463015245624,
+            "opposite_cost": 0.004726657855235744,
+            "regret": 0.004726657855235744,
+            "same": 0.6067363071710897,
+            "tie": 0.0052173913043478265
+          },
+          "g3-c2-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 25736,
+              "remainder_tie": 0,
+              "same": 148361,
+              "subset_tie": 3003
+            },
+            "half_tie_regret": 0.004587824330271785,
+            "opposite": 0.14531902879728967,
+            "opposite_cost": 0.004349274272518586,
+            "regret": 0.004826374388024982,
+            "same": 0.8377244494635799,
+            "tie": 0.016956521739130436
+          },
+          "g3-c3-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 32299,
+              "remainder_tie": 0,
+              "same": 144591,
+              "subset_tie": 210
+            },
+            "half_tie_regret": 0.009298973064273242,
+            "opposite": 0.18237718802936195,
+            "opposite_cost": 0.009271273433970209,
+            "regret": 0.009326672694576274,
+            "same": 0.8164370412196499,
+            "tie": 0.0011857707509881424
+          },
+          "g3-c4-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 46536,
+              "remainder_tie": 0,
+              "same": 129640,
+              "subset_tie": 924
+            },
+            "half_tie_regret": 0.009137592896449763,
+            "opposite": 0.2627667984189723,
+            "opposite_cost": 0.009053827098945458,
+            "regret": 0.009221358693954069,
+            "same": 0.7320158102766798,
+            "tie": 0.0052173913043478265
+          },
+          "g3-c5-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 42724,
+              "remainder_tie": 0,
+              "same": 132957,
+              "subset_tie": 1419
+            },
+            "half_tie_regret": 0.008834269198112395,
+            "opposite": 0.2412422360248447,
+            "opposite_cost": 0.008701174405483784,
+            "regret": 0.008967363990741006,
+            "same": 0.7507453416149068,
+            "tie": 0.008012422360248447
+          },
+          "g3-c6-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 23189,
+              "remainder_tie": 0,
+              "same": 152987,
+              "subset_tie": 924
+            },
+            "half_tie_regret": 0.005598769113808511,
+            "opposite": 0.1309373235460192,
+            "opposite_cost": 0.00549635156849786,
+            "regret": 0.005701186659119163,
+            "same": 0.863845285149633,
+            "tie": 0.0052173913043478265
+          }
+        },
+        "remainder": 19,
+        "subsets": 177100
+      }
+    },
+    "G4": {
+      "development_families": 3,
+      "development_reviews": 3,
+      "matched_size": {
+        "average": {
+          "half_tie_regret": 0.0021000845984675796,
+          "opposite": 0.2526086956521739,
+          "opposite_cost": 0.001524985875081384,
+          "regret": 0.0017813088580923312,
+          "same": 0.31673913043478263,
+          "tie": 0.4306521739130435
+        },
+        "joint_opposite_counts": [
+          393,
+          789,
+          734,
+          310,
+          71,
+          3,
+          0
+        ],
+        "k": 3,
+        "per_proposal": {
+          "g4-c1-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 253,
+              "remainder_tie": 1,
+              "same": 506,
+              "subset_tie": 1540
+            },
+            "half_tie_regret": 0.0015112456588185566,
+            "opposite": 0.11,
+            "opposite_cost": 0.00036160954383632833,
+            "regret": 0.00036160954383632833,
+            "same": 0.22,
+            "tie": 0.67
+          },
+          "g4-c2-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 422,
+              "remainder_tie": 0,
+              "same": 909,
+              "subset_tie": 969
+            },
+            "half_tie_regret": 0.002023439351974206,
+            "opposite": 0.18347826086956523,
+            "opposite_cost": 0.0009982360108858463,
+            "regret": 0.0009982360108858463,
+            "same": 0.39521739130434785,
+            "tie": 0.42130434782608694
+          },
+          "g4-c3-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 253,
+              "remainder_tie": 0,
+              "same": 907,
+              "subset_tie": 1140
+            },
+            "half_tie_regret": 0.0010121510347376917,
+            "opposite": 0.11,
+            "opposite_cost": 0.0003798961970091554,
+            "regret": 0.0016444058724662278,
+            "same": 0.3943478260869565,
+            "tie": 0.4956521739130435
+          },
+          "g4-c4-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 1158,
+              "remainder_tie": 0,
+              "same": 566,
+              "subset_tie": 576
+            },
+            "half_tie_regret": 0.003163648173337777,
+            "opposite": 0.5034782608695653,
+            "opposite_cost": 0.00299027164463806,
+            "regret": 0.00299027164463806,
+            "same": 0.24608695652173912,
+            "tie": 0.25043478260869567
+          },
+          "g4-c5-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 894,
+              "remainder_tie": 0,
+              "same": 1230,
+              "subset_tie": 176
+            },
+            "half_tie_regret": 0.00465647201827331,
+            "opposite": 0.38869565217391305,
+            "opposite_cost": 0.0043230646117592844,
+            "regret": 0.0043230646117592844,
+            "same": 0.5347826086956522,
+            "tie": 0.07652173913043478
+          },
+          "g4-c6-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 506,
+              "remainder_tie": 1,
+              "same": 253,
+              "subset_tie": 1540
+            },
+            "half_tie_regret": 0.00023355135366393557,
+            "opposite": 0.22,
+            "opposite_cost": 9.683724235963031e-05,
+            "regret": 0.0003702654649682408,
+            "same": 0.11,
+            "tie": 0.67
+          }
+        },
+        "remainder": 22,
+        "subsets": 2300
+      },
+      "observed_development_vs_test": {
+        "opposite": 2,
+        "same": 4
+      },
+      "six": {
+        "average": {
+          "half_tie_regret": 0.0026641298445414033,
+          "opposite": 0.383828345567476,
+          "opposite_cost": 0.0023709353662279224,
+          "regret": 0.002511890068861826,
+          "same": 0.4008140410314323,
+          "tie": 0.21535761340109166
+        },
+        "joint_opposite_counts": [
+          5865,
+          33492,
+          61738,
+          55388,
+          18361,
+          2256,
+          0
+        ],
+        "k": 6,
+        "per_proposal": {
+          "g4-c1-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 33649,
+              "remainder_tie": 1540,
+              "same": 67298,
+              "subset_tie": 74613
+            },
+            "half_tie_regret": 0.0014622708758755176,
+            "opposite": 0.19,
+            "opposite_cost": 0.0006246788492456086,
+            "regret": 0.0006246788492456086,
+            "same": 0.38,
+            "tie": 0.43
+          },
+          "g4-c2-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 43358,
+              "remainder_tie": 1,
+              "same": 106609,
+              "subset_tie": 27132
+            },
+            "half_tie_regret": 0.0018338682418164115,
+            "opposite": 0.2448221343873518,
+            "opposite_cost": 0.0014022036771476284,
+            "regret": 0.0014022036771476284,
+            "same": 0.6019706380575945,
+            "tie": 0.15320722755505364
+          },
+          "g4-c3-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 33649,
+              "remainder_tie": 20,
+              "same": 104671,
+              "subset_tie": 38760
+            },
+            "half_tie_regret": 0.0009750482596192609,
+            "opposite": 0.19,
+            "opposite_cost": 0.0006517901470964003,
+            "regret": 0.0012983063721421215,
+            "same": 0.5910276679841897,
+            "tie": 0.2189723320158103
+          },
+          "g4-c4-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 136654,
+              "remainder_tie": 0,
+              "same": 30618,
+              "subset_tie": 9828
+            },
+            "half_tie_regret": 0.005299287890715849,
+            "opposite": 0.7716205533596838,
+            "opposite_cost": 0.005254803123483685,
+            "regret": 0.005254803123483685,
+            "same": 0.17288537549407115,
+            "tie": 0.05549407114624506
+          },
+          "g4-c5-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 93248,
+              "remainder_tie": 0,
+              "same": 83060,
+              "subset_tie": 792
+            },
+            "half_tie_regret": 0.006121023319123269,
+            "opposite": 0.5265273856578204,
+            "opposite_cost": 0.006098461915674952,
+            "regret": 0.006098461915674952,
+            "same": 0.46900056465273854,
+            "tie": 0.0044720496894409935
+          },
+          "g4-c6-feedback": {
+            "counts": {
+              "both_tie": 0,
+              "opposite": 67298,
+              "remainder_tie": 1540,
+              "same": 33649,
+              "subset_tie": 74613
+            },
+            "half_tie_regret": 0.0002932804800981116,
+            "opposite": 0.38,
+            "opposite_cost": 0.00019367448471926062,
+            "regret": 0.00039288647547696255,
+            "same": 0.19,
+            "tie": 0.43
+          }
+        },
+        "remainder": 19,
+        "subsets": 177100
+      }
+    }
+  },
+  "overall": {
+    "matched_size": {
+      "half_tie_regret": 0.006821941821957366,
+      "opposite": 0.3028936100131752,
+      "opposite_cost": 0.0057110559573498405,
+      "regret": 0.007450853702955098,
+      "same": 0.48832345191040843,
+      "tie": 0.20878293807641635
+    },
+    "six": {
+      "half_tie_regret": 0.006020791341221805,
+      "opposite": 0.33994776962168266,
+      "opposite_cost": 0.005868176681908368,
+      "regret": 0.006043682155416562,
+      "same": 0.5966749011857707,
+      "tie": 0.06337732919254659
+    }
+  },
+  "proposals": 24,
+  "test_families": 25,
+  "test_reviews": 54,
+  "units": "fractions of splits and fractions of recall"
+}

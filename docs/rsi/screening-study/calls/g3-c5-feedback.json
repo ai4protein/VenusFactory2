@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "7387eb73ced9ecfd7d064cf2f01d8db1e3aa73d17dba5986604065519c357965",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:59:10.388021+00:00",
+  "https_retry": true,
+  "id": "g3-c5-feedback",
+  "input_tokens": 14828,
+  "output_tokens": 724,
+  "prompt": "Scientist. Study only bibliographic ranking. No tools, code, citations or interventions.\nPropose one falsifiable update. Maximize family-average recall on new review topics at a fixed\nreading budget. A known included seed counts against the budget but is excluded from recall.\nAll rankers first screen 10% by seed cosine, then select the next 10% by weighted midrank sum.\nThe six ranks, all higher better, are seed text TF-IDF cosine, seed BM25, title cosine, positive\ncentroid cosine, positive minus negative centroid cosine, length-normalized multinomial Bayes.\nUse weights high if at least cut additional inclusions appeared in the first 10%, else low.\nReturn only four strings hypothesis, rationale, falsifier (one short sentence each), and program.\nprogram must itself be a JSON string encoding precisely six keys, with integers only:\n{\"cut\":1,\"low\":[1,0,0,0,0,0],\"high\":[1,0,0,0,0,0],\"gate\":0,\"audit\":0,\"carry\":0}\nEach weight 0..100, each vector nonzero, cut 1..100, gate and audit -1000..1000, carry 0..100.\nAlso improve the upgrade decision for future rounds. Existing rule evaluates this proposal:\nreject when gate gain <= gate threshold. Otherwise retain only if the carry percent blend of\ngate gain and (100-carry) percent audit gain exceeds audit threshold, else roll back.\nAll gains in basis points (100 = one percentage point), proposed minus current recall.\nGate, audit and subsequent feedback each use different fresh families. A false accept hurt\non feedback. A false reject or false rollback missed an improvement. Controls report on\nfeedback the six single ranks then equal weights relative to the active ranker before the change.\nUse available feedback to adjust weights and thresholds. Keep decisions cautious about transfer.\nNo access to future labels. Only previous_rule governs admission, ignore thresholds in active.\n{\"active\":{\"audit\":10,\"carry\":25,\"cut\":2,\"gate\":0,\"high\":[8,13,5,27,32,15],\"low\":[32,30,10,13,12,3]},\"generation\":3,\"previous_rule\":{\"audit\":20,\"carry\":15,\"gate\":0},\"previous_trials\":[{\"action\":\"accept\",\"controls_bp\":[0.0,-682.181,-513.298,1333.777,-563.83,-1220.597,1676.862],\"event\":\"correct\",\"gains_bp\":{\"audit\":171.451,\"feedback\":1011.968,\"gate\":1501.462},\"generation\":1,\"parent\":{\"audit\":0,\"carry\":0,\"cut\":1,\"gate\":0,\"high\":[1,0,0,0,0,0],\"low\":[1,0,0,0,0,0]},\"proposal\":{\"audit\":10,\"carry\":25,\"cut\":2,\"gate\":0,\"high\":[8,13,5,27,32,15],\"low\":[32,30,10,13,12,3]},\"rule\":{\"audit\":0,\"carry\":0,\"gate\":0}},{\"action\":\"rollback\",\"controls_bp\":[672.348,-646.104,-1526.786,1233.766,-2038.149,-2741.613,-775.974],\"event\":\"false_rollback\",\"gains_bp\":{\"audit\":-129.45,\"feedback\":152.597,\"gate\":79.365},\"generation\":2,\"parent\":{\"audit\":10,\"carry\":25,\"cut\":2,\"gate\":0,\"high\":[8,13,5,27,32,15],\"low\":[32,30,10,13,12,3]},\"proposal\":{\"audit\":20,\"carry\":15,\"cut\":2,\"gate\":0,\"high\":[15,16,15,23,17,14],\"low\":[18,17,16,19,16,14]},\"rule\":{\"audit\":10,\"carry\":25,\"gate\":0}}],\"replicate\":5}",
+  "prompt_sha256": "d7973b865420036b1f1730c489b959d9dddb7bf820a8919c869cfc2715c87868",
+  "raw": "{\"falsifier\":\"Mean recall gain over the active ranker is nonpositive on fresh feedback families at the fixed budget.\",\"hypothesis\":\"Increasing positive centroid weight in both regimes will improve family-average recall on new review topics.\",\"program\":\"{\\\"cut\\\":2,\\\"low\\\":[34,21,7,31,5,2],\\\"high\\\":[13,11,5,54,12,5],\\\"gate\\\":10,\\\"audit\\\":15,\\\"carry\\\":70}\",\"rationale\":\"Both feedback rounds favored positive centroid cosine, while the false rollback supports greater gate influence with positive admission thresholds.\"}",
+  "reasoning_output_tokens": 590,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 114.31,
+  "started": "2026-12-26T07:57:16.078244+00:00",
+  "total_tokens": 15552,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

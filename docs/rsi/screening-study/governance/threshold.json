@@ -1,0 +1,124 @@
+{
+  "gate_values": {
+    "-10000": 42
+  },
+  "years": {
+    "2017": {
+      "signs": {
+        "negative": 6,
+        "positive": 6,
+        "zero": 3
+      },
+      "summary": {
+        "change_first_only": {
+          "actions": {
+            "accept": 6552,
+            "rollback": 9828
+          },
+          "cost_pp": {
+            "accept": 2.455289362121659,
+            "reject": 0.0,
+            "rollback": 4.283348729679861
+          },
+          "pp": 6.73863809180152
+        },
+        "initial": {
+          "actions": {
+            "accept": 2340,
+            "reject": 9828,
+            "rollback": 4212
+          },
+          "cost_pp": {
+            "accept": 0.9443420623544849,
+            "reject": 4.2833487296798625,
+            "rollback": 1.6474418191076348
+          },
+          "pp": 6.875132611141982
+        },
+        "observed": {
+          "actions": {
+            "accept": 8398,
+            "rollback": 7982
+          },
+          "cost_pp": {
+            "accept": 3.2516012474604636,
+            "reject": 0.0,
+            "rollback": 3.603871506236595
+          },
+          "pp": 6.855472753697059
+        },
+        "restore_first": {
+          "actions": {
+            "accept": 5252,
+            "reject": 9828,
+            "rollback": 1300
+          },
+          "cost_pp": {
+            "accept": 2.050754551789747,
+            "reject": 4.2833487296798625,
+            "rollback": 0.5388970251357709
+          },
+          "pp": 6.873000306605381
+        }
+      }
+    },
+    "2018": {
+      "signs": {
+        "negative": 6,
+        "positive": 1,
+        "zero": 11
+      },
+      "summary": {
+        "change_first_only": {
+          "actions": {
+            "accept": 1632,
+            "rollback": 27744
+          },
+          "cost_pp": {
+            "accept": 0.19473693186144916,
+            "reject": 0.0,
+            "rollback": 1.1111111111111158
+          },
+          "pp": 1.305848042972565
+        },
+        "initial": {
+          "actions": {
+            "reject": 27744,
+            "rollback": 1632
+          },
+          "cost_pp": {
+            "accept": 0.0,
+            "reject": 1.1111111111111158,
+            "rollback": 0.0
+          },
+          "pp": 1.1111111111111158
+        },
+        "observed": {
+          "actions": {
+            "accept": 8288,
+            "rollback": 21088
+          },
+          "cost_pp": {
+            "accept": 1.0379399127116355,
+            "reject": 0.0,
+            "rollback": 0.8864379084967335
+          },
+          "pp": 1.924377821208369
+        },
+        "restore_first": {
+          "actions": {
+            "accept": 1504,
+            "reject": 27744,
+            "rollback": 128
+          },
+          "cost_pp": {
+            "accept": 0.18426585471895177,
+            "reject": 1.1111111111111158,
+            "rollback": 0.0
+          },
+          "pp": 1.2953769658300676
+        }
+      }
+    }
+  }
+}

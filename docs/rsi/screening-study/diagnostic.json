@@ -1,0 +1,5231 @@
+[
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": 0.0,
+        "Oud_2018": 0.10606060606060608,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.09042553191489355,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.0,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.34210526315789475,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.21428571428571436,
+        "Alunno_2020": 0.09353155363518584,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.13043478260869568,
+        "Chakraborty_2023": 0.16666666666666663,
+        "Chueca_2023": 0.07142857142857145,
+        "Cinquin_2018": 0.004166666666666763,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.16666666666666669,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.07692307692307698,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.10385638297872338,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.05982596302457568,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c1-shared",
+    "unseen": 0.05982596302457568
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": -0.04999999999999999,
+        "Viguie_2020": -0.03883495145631077,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": 0.0,
+        "Low_2023": -0.05714285714285716,
+        "Meijboom_2021": -0.25
+      },
+      "gate": {
+        "Muthu_2020": 0.125,
+        "Walker_2018": -0.030663780663780615,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.1428571428571429,
+        "Alunno_2020": -0.009533589396940712,
+        "Appenzeller-Herzog_2019": -0.1428571428571428,
+        "Attai_2022": -0.03731343283582089,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.04347826086956519,
+        "Chakraborty_2023": -0.33333333333333337,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": -0.023809523809523836,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.02777777777777779,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.07692307692307687,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 1,
+    "event": "correct",
+    "external_event": "correct",
+    "future": -0.10238095238095239,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.02990361241693821
+    },
+    "slot": "g2-c1-feedback",
+    "unseen": -0.02990361241693821
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": -0.010494556952635237,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": -0.16666666666666666
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": 0.0
+      },
+      "gate": {
+        "Ali_2024": -0.11111111111111105,
+        "Smid_2019": 0.0,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": -0.002051330083511105,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.014925373134328401,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.043478260869565244,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": 0.07619047619047614,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.09090909090909094,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": -0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": -0.041666666666666685,
+        "Tumkaya_2018": -0.05555555555555558,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.022222222222222254,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.032258064516129004,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "tie",
+    "external_event": "correct",
+    "future": 0.0,
+    "generation": 3,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.0077323085638439345
+    },
+    "slot": "g3-c1-feedback",
+    "unseen": -0.0077323085638439345
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": 0.0,
+        "Hilfiker_2017": -0.0015576323987539498
+      },
+      "feedback": {
+        "Harms_2024": 0.0,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": -0.015873015873015928
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.0,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.003343741868331973,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": -0.00746268656716409,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "correct",
+    "external_event": "correct",
+    "future": -0.005291005291005309,
+    "generation": 4,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.003021900645096143
+    },
+    "slot": "g4-c1-feedback",
+    "unseen": -0.003021900645096143
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": 0.0,
+        "Oud_2018": 0.10606060606060608,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.09042553191489355,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.0,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.34210526315789475,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.21428571428571436,
+        "Alunno_2020": 0.09353155363518584,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.13043478260869568,
+        "Chakraborty_2023": 0.16666666666666663,
+        "Chueca_2023": 0.07142857142857145,
+        "Cinquin_2018": 0.004166666666666763,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.16666666666666669,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.07692307692307698,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.10385638297872338,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.05982596302457568,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c1-shared",
+    "unseen": 0.05982596302457568
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": 0.0,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": 0.0,
+        "Low_2023": 0.0,
+        "Meijboom_2021": 0.0
+      },
+      "gate": {
+        "Muthu_2020": 0.0625,
+        "Walker_2018": 0.0,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0357142857142857,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "tie",
+    "external_event": "false_accept",
+    "future": 0.0,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "rollback",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0006766917293233088,
+      "replace": 0.0006766917293233088
+    },
+    "slot": "g2-c1-masked",
+    "unseen": -0.0006766917293233088
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.025000000000000022,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": 0.0
+      },
+      "gate": {
+        "Ali_2024": 0.0,
+        "Smid_2019": 0.0,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "tie",
+    "external_event": "tie",
+    "future": 0.0,
+    "generation": 3,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g3-c1-masked",
+    "unseen": 0.0
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": 0.0,
+        "Hilfiker_2017": 0.007788161993769416
+      },
+      "feedback": {
+        "Harms_2024": 0.021739130434782594,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": -0.04761904761904767
+      },
+      "gate": {
+        "Fejza_2023": 0.045454545454545414,
+        "Mohamed_2023": 0.0,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.003402725721511013,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.014925373134328401,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": -0.003968253968254065,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": -0.041666666666666685,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "false_accept",
+    "external_event": "false_accept",
+    "future": -0.008626639061421693,
+    "generation": 4,
+    "impacted_by_deletion": {
+      "Fejza_2023": {
+        "action": "reject",
+        "phase": "gate"
+      },
+      "Hilfiker_2017": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.002203383982274365,
+      "keep": 0.0,
+      "observed": 0.002203383982274365,
+      "replace": 0.002203383982274365
+    },
+    "slot": "g4-c1-masked",
+    "unseen": -0.002203383982274365
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": 0.0,
+        "Oud_2018": 0.10606060606060608,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.09042553191489355,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.0,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.34210526315789475,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.21428571428571436,
+        "Alunno_2020": 0.09353155363518584,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.13043478260869568,
+        "Chakraborty_2023": 0.16666666666666663,
+        "Chueca_2023": 0.07142857142857145,
+        "Cinquin_2018": 0.004166666666666763,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.16666666666666669,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.07692307692307698,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.10385638297872338,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.05982596302457568,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c1-shared",
+    "unseen": 0.05982596302457568
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": -0.04999999999999999,
+        "Viguie_2020": -0.04854368932038844,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": 0.0028409090909089496,
+        "Low_2023": -0.02857142857142858,
+        "Meijboom_2021": -0.25
+      },
+      "gate": {
+        "Muthu_2020": 0.125,
+        "Walker_2018": -0.007936507936507908,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.1428571428571429,
+        "Alunno_2020": -0.0025683857556548784,
+        "Appenzeller-Herzog_2019": -0.1428571428571428,
+        "Attai_2022": -0.02238805970149249,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.08695652173913043,
+        "Chakraborty_2023": -0.33333333333333337,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": -0.023809523809523836,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.02777777777777779,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.07692307692307687,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 1,
+    "event": "correct",
+    "external_event": "correct",
+    "future": -0.0919101731601732,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.027288858911131027
+    },
+    "slot": "g2-c1-fixed",
+    "unseen": -0.027288858911131027
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.00011590816364381862,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": -0.16666666666666666
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": 0.0
+      },
+      "gate": {
+        "Ali_2024": -0.07407407407407407,
+        "Smid_2019": 0.0,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": -0.00012770979013942974,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.007462686567164201,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": 0.016666666666666607,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": -0.041666666666666685,
+        "Tumkaya_2018": -0.05555555555555558,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.022222222222222254,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.010752688172043001,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "tie",
+    "external_event": "correct",
+    "future": 0.0,
+    "generation": 3,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.000765781137504995
+    },
+    "slot": "g3-c1-fixed",
+    "unseen": -0.000765781137504995
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": -0.021505376344086058,
+        "Hilfiker_2017": -0.015576323987538943
+      },
+      "feedback": {
+        "Harms_2024": 0.0,
+        "Maciel_2024": -0.038461538461538436,
+        "Mejean_2024": -0.04761904761904767
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": -0.012658227848101333,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.002811581310916411,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": -0.004166666666666652,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": -0.041666666666666685,
+        "Tumkaya_2018": -0.05555555555555558,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.022222222222222254,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.010752688172043001,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 1,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.028693528693528703,
+    "generation": 4,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.003182355725554935,
+      "keep": 0.003182355725554935,
+      "observed": 0.003182355725554935,
+      "replace": 0.0
+    },
+    "slot": "g4-c1-fixed",
+    "unseen": 0.003182355725554935
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.11363636363636365,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.09999999999999998,
+        "Rinne_2021": 0.07978723404255317,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.1,
+        "Moran_2020": 0.31578947368421056,
+        "van_Heugten_Breurkes_2022": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.14285714285714285,
+        "Alunno_2020": 0.0817238656884417,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.12686567164179102,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": -0.04047619047619044,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.18181818181818177,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": -0.04166666666666663,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": -0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.15384615384615385,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 2,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.07619680851063829,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.022004291517173195,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c2-shared",
+    "unseen": 0.022004291517173195
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": -0.058252427184466105,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.008522727272727293,
+        "Low_2023": 0.02857142857142858,
+        "Meijboom_2021": 0.0
+      },
+      "gate": {
+        "Muthu_2020": 0.0625,
+        "Walker_2018": 0.007936507936507908,
+        "van_der_Valk_2021": 0.04761904761904756
+      },
+      "unseen": {
+        "Adamo_2021": -0.0714285714285714,
+        "Alunno_2020": -0.013328856854238125,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.04477611940298509,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.02083333333333337,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.08333333333333331,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 2,
+    "event": "correct",
+    "external_event": "false_accept",
+    "future": 0.006682900432900429,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "rollback",
+        "phase": "gate"
+      },
+      "Pinos-Cisneros_2023": {
+        "action": "rollback",
+        "phase": "audit"
+      },
+      "Wolters_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      },
+      "van_der_Valk_2021": {
+        "action": "rollback",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0004838369034751655,
+      "replace": 0.0004838369034751655
+    },
+    "slot": "g2-c2-feedback",
+    "unseen": -0.0004838369034751655
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.0043298653610770454,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": -0.05882352941176472
+      },
+      "gate": {
+        "Ali_2024": -0.11111111111111105,
+        "Smid_2019": 0.0,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.009686480365097894,
+        "Appenzeller-Herzog_2019": 0.1428571428571428,
+        "Attai_2022": 0.014925373134328401,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.16666666666666674,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.016666666666666607,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 2,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.02941176470588236,
+    "generation": 3,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.021383871843722577,
+      "keep": 0.021383871843722577,
+      "observed": 0.021383871843722577,
+      "replace": 0.0
+    },
+    "slot": "g3-c2-feedback",
+    "unseen": 0.021383871843722577
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": -0.010752688172043057,
+        "Hilfiker_2017": -0.0015576323987538387
+      },
+      "feedback": {
+        "Harms_2024": -0.02173913043478265,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": 0.031746031746031744
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.0,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0065730706075533,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": -0.01492537313432829,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": -0.02083333333333337,
+        "Clarinval_2021": -0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 2,
+    "event": "false_reject",
+    "external_event": "correct",
+    "future": 0.003335633770416365,
+    "generation": 4,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.004282789602400083
+    },
+    "slot": "g4-c2-feedback",
+    "unseen": -0.004282789602400083
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.11363636363636365,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.09999999999999998,
+        "Rinne_2021": 0.07978723404255317,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.1,
+        "Moran_2020": 0.31578947368421056,
+        "van_Heugten_Breurkes_2022": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.14285714285714285,
+        "Alunno_2020": 0.0817238656884417,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.12686567164179102,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": -0.04047619047619044,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.18181818181818177,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": -0.04166666666666663,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": -0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.15384615384615385,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 2,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.07619680851063829,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.022004291517173195,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c2-shared",
+    "unseen": 0.022004291517173195
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": 0.0,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": 0.0,
+        "Low_2023": 0.0,
+        "Meijboom_2021": 0.25
+      },
+      "gate": {
+        "Muthu_2020": 0.0625,
+        "Walker_2018": 0.0,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.03273809523809523,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 2,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.08333333333333333,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0013095238095238093,
+      "keep": 0.0013095238095238093,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g2-c2-masked",
+    "unseen": 0.0013095238095238093
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.022759727013093034,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": 0.05882352941176472
+      },
+      "gate": {
+        "Ali_2024": -0.03703703703703709,
+        "Smid_2019": 0.0,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.006322245626394829,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.007462686567164201,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": -0.0714285714285714,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.04166666666666663,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 2,
+    "event": "false_reject",
+    "external_event": "false_reject",
+    "future": 0.02941176470588236,
+    "generation": 3,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.015488292896279763,
+      "keep": 0.015488292896279763,
+      "observed": 0.015488292896279763,
+      "replace": 0.0
+    },
+    "slot": "g3-c2-masked",
+    "unseen": 0.015488292896279763
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": 0.0,
+        "Hilfiker_2017": 0.014018691588784993
+      },
+      "feedback": {
+        "Harms_2024": 0.06521739130434778,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": 0.015873015873015817
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.012658227848101333,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.007153285778877083,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.014925373134328401,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.07142857142857145,
+        "Cinquin_2018": 0.007936507936507908,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.02777777777777779,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 2,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.027030135725787868,
+    "generation": 4,
+    "impacted_by_deletion": {
+      "Hilfiker_2017": {
+        "action": "rollback",
+        "phase": "audit"
+      },
+      "Mohamed_2023": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.007290072763454629,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g4-c2-masked",
+    "unseen": 0.007290072763454629
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.11363636363636365,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.09999999999999998,
+        "Rinne_2021": 0.07978723404255317,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.1,
+        "Moran_2020": 0.31578947368421056,
+        "van_Heugten_Breurkes_2022": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.14285714285714285,
+        "Alunno_2020": 0.0817238656884417,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.12686567164179102,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": -0.04047619047619044,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.18181818181818177,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": -0.04166666666666663,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": -0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.15384615384615385,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 2,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.07619680851063829,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.022004291517173195,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c2-shared",
+    "unseen": 0.022004291517173195
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": -0.04854368932038844,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.0028409090909089496,
+        "Low_2023": 0.05714285714285716,
+        "Meijboom_2021": 0.0
+      },
+      "gate": {
+        "Muthu_2020": 0.0625,
+        "Walker_2018": 0.007936507936507908,
+        "van_der_Valk_2021": 0.0714285714285714
+      },
+      "unseen": {
+        "Adamo_2021": -0.0714285714285714,
+        "Alunno_2020": -0.004283446575431338,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.04477611940298509,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.044642857142857095,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.10526315789473684,
+        "Sep_2021": 0.08333333333333331,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 2,
+    "event": "false_rollback",
+    "external_event": "false_rollback",
+    "future": 0.018100649350649405,
+    "generation": 2,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.002658481487263751,
+      "keep": 0.002658481487263751,
+      "observed": 0.002658481487263751,
+      "replace": 0.0
+    },
+    "slot": "g2-c2-fixed",
+    "unseen": 0.002658481487263751
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.04250955083268426,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": -0.05882352941176472
+      },
+      "gate": {
+        "Ali_2024": -0.18518518518518523,
+        "Smid_2019": 0.11111111111111116,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0013011907094937492,
+        "Appenzeller-Herzog_2019": 0.2857142857142857,
+        "Attai_2022": -0.02238805970149249,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.08695652173913043,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.12083333333333335,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.12121212121212122,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.08333333333333331,
+        "Tumkaya_2018": -0.08333333333333337,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": -0.07692307692307687,
+        "van_de_Schoot_2025": -0.032258064516129004,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 2,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.02941176470588236,
+    "generation": 3,
+    "impacted_by_deletion": {
+      "Ali_2024": {
+        "action": "accept",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.023144427993964295,
+      "keep": 0.023144427993964295,
+      "observed": 0.023144427993964295,
+      "replace": 0.0
+    },
+    "slot": "g3-c2-fixed",
+    "unseen": 0.023144427993964295
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.19999999999999996,
+        "Cozim-Melges_2024": -0.021505376344086002,
+        "Hilfiker_2017": -0.06853582554517135
+      },
+      "feedback": {
+        "Harms_2024": 0.021739130434782594,
+        "Maciel_2024": -0.038461538461538436,
+        "Mejean_2024": -0.04761904761904767
+      },
+      "gate": {
+        "Fejza_2023": -0.09090909090909094,
+        "Mohamed_2023": -0.025316455696202445,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.0714285714285714,
+        "Alunno_2020": 0.010580447700227702,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.04477611940298509,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.044642857142857095,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.08333333333333331,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 2,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.021447151881934506,
+    "generation": 4,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.007097430850967456,
+      "keep": 0.007097430850967456,
+      "observed": 0.007097430850967456,
+      "replace": 0.0
+    },
+    "slot": "g4-c2-fixed",
+    "unseen": 0.007097430850967456
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.12121212121212122,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.08510638297872342,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.2894736842105264,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.07142857142857145,
+        "Alunno_2020": 0.07804580577438858,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.0714285714285714,
+        "Cinquin_2018": -0.019642857142857073,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.15384615384615385,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 3,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.10252659574468084,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.01824336584262869,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c3-shared",
+    "unseen": 0.01824336584262869
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": -0.04999999999999999,
+        "Viguie_2020": -0.019417475728155442,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.005681818181818121,
+        "Low_2023": 0.02857142857142858,
+        "Meijboom_2021": -0.25
+      },
+      "gate": {
+        "Muthu_2020": 0.125,
+        "Walker_2018": 0.007936507936507908,
+        "van_der_Valk_2021": 0.04761904761904767
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.003168101913196608,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.03731343283582089,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0714285714285714,
+        "Cinquin_2018": -0.011904761904761973,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 3,
+    "event": "false_accept",
+    "external_event": "correct",
+    "future": -0.07570346320346318,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "rollback",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0110914320267919,
+      "keep": 0.0110914320267919,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g2-c3-feedback",
+    "unseen": 0.0110914320267919
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": -0.011290150587886294,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": -0.16666666666666666
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": -0.23529411764705876
+      },
+      "gate": {
+        "Ali_2024": -0.11111111111111105,
+        "Smid_2019": 0.11111111111111116,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.1428571428571429,
+        "Alunno_2020": 0.0044296799402790965,
+        "Appenzeller-Herzog_2019": 0.2857142857142857,
+        "Attai_2022": 0.04477611940298509,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.33333333333333337,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.107936507936508,
+        "Clarinval_2021": 0.05555555555555547,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.09090909090909094,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": -0.041666666666666685,
+        "Tumkaya_2018": -0.08333333333333337,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.04444444444444451,
+        "van_Dis_2019": -0.07692307692307687,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 3,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.11764705882352938,
+    "generation": 3,
+    "impacted_by_deletion": {
+      "Ali_2024": {
+        "action": "rollback",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0355072327644476,
+      "keep": 0.0355072327644476,
+      "observed": 0.0355072327644476,
+      "replace": 0.0
+    },
+    "slot": "g3-c3-feedback",
+    "unseen": 0.0355072327644476
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": -0.06666666666666665,
+        "Cozim-Melges_2024": 0.0,
+        "Hilfiker_2017": 0.007788161993769416
+      },
+      "feedback": {
+        "Harms_2024": 0.021739130434782594,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": 0.04761904761904767
+      },
+      "gate": {
+        "Fejza_2023": 0.022727272727272818,
+        "Mohamed_2023": 0.0,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.007586539708869355,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.029850746268656803,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0357142857142857,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.010752688172043001,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 3,
+    "event": "false_rollback",
+    "external_event": "false_rollback",
+    "future": 0.02311939268461009,
+    "generation": 4,
+    "impacted_by_deletion": {
+      "Boersma-van_Dam_2024": {
+        "action": "accept",
+        "phase": "audit"
+      },
+      "Fejza_2023": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0022450592834430826,
+      "keep": 0.0022450592834430826,
+      "observed": 0.0022450592834430826,
+      "replace": 0.0
+    },
+    "slot": "g4-c3-feedback",
+    "unseen": 0.0022450592834430826
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.12121212121212122,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.08510638297872342,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.2894736842105264,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.07142857142857145,
+        "Alunno_2020": 0.07804580577438858,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.0714285714285714,
+        "Cinquin_2018": -0.019642857142857073,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.15384615384615385,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 3,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.10252659574468084,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.01824336584262869,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c3-shared",
+    "unseen": 0.01824336584262869
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": -0.009708737864077666,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": 0.0,
+        "Low_2023": 0.05714285714285716,
+        "Meijboom_2021": 0.0
+      },
+      "gate": {
+        "Muthu_2020": 0.0,
+        "Walker_2018": 0.007936507936507908,
+        "van_der_Valk_2021": 0.04761904761904767
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.001748815116332736,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": 0.014925373134328401,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0714285714285714,
+        "Cinquin_2018": -0.00793650793650802,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.05555555555555558,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 3,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.019047619047619053,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "van_der_Valk_2021": {
+        "action": "rollback",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.011143158006216916,
+      "keep": 0.011143158006216916,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g2-c3-masked",
+    "unseen": 0.011143158006216916
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.020968482252141984,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": 0.0
+      },
+      "gate": {
+        "Ali_2024": -0.03703703703703709,
+        "Smid_2019": 0.0,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0714285714285714,
+        "Alunno_2020": 0.008699707074605323,
+        "Appenzeller-Herzog_2019": 0.1428571428571428,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.16666666666666674,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.03571428571428581,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": -0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.10526315789473684,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.010752688172043001,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 3,
+    "event": "tie",
+    "external_event": "false_reject",
+    "future": 0.0,
+    "generation": 3,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.01694802198532839,
+      "keep": 0.01694802198532839,
+      "observed": 0.01694802198532839,
+      "replace": 0.0
+    },
+    "slot": "g3-c3-masked",
+    "unseen": 0.01694802198532839
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.19999999999999996,
+        "Cozim-Melges_2024": -0.05376344086021506,
+        "Hilfiker_2017": -0.02024922118380068
+      },
+      "feedback": {
+        "Harms_2024": -0.021739130434782594,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": 0.015873015873015817
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": -0.025316455696202556,
+        "Sanchez-Gomez_2024": -0.16666666666666663
+      },
+      "unseen": {
+        "Adamo_2021": 0.0714285714285714,
+        "Alunno_2020": 0.009452301936269336,
+        "Appenzeller-Herzog_2019": 0.1428571428571428,
+        "Attai_2022": -0.007462686567164201,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.16666666666666674,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": -0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 3,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.0019553715205889257,
+    "generation": 4,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.021103801943329357,
+      "keep": 0.021103801943329357,
+      "observed": 0.021103801943329357,
+      "replace": 0.0
+    },
+    "slot": "g4-c3-masked",
+    "unseen": 0.021103801943329357
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.12121212121212122,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.08510638297872342,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.2894736842105264,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.07142857142857145,
+        "Alunno_2020": 0.07804580577438858,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.0714285714285714,
+        "Cinquin_2018": -0.019642857142857073,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.15384615384615385,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 3,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.10252659574468084,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.01824336584262869,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c3-shared",
+    "unseen": 0.01824336584262869
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": -0.04999999999999999,
+        "Viguie_2020": -0.019417475728155442,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.005681818181818121,
+        "Low_2023": 0.02857142857142858,
+        "Meijboom_2021": -0.25
+      },
+      "gate": {
+        "Muthu_2020": 0.0625,
+        "Walker_2018": 0.007936507936507908,
+        "van_der_Valk_2021": 0.04761904761904767
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": -0.0016548529097581977,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.03731343283582089,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0714285714285714,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 3,
+    "event": "correct",
+    "external_event": "false_rollback",
+    "future": -0.07570346320346318,
+    "generation": 2,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.011374704310064187,
+      "keep": 0.011374704310064187,
+      "observed": 0.011374704310064187,
+      "replace": 0.0
+    },
+    "slot": "g2-c3-fixed",
+    "unseen": 0.011374704310064187
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.022866826156299758,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": -0.16666666666666666
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": -0.11764705882352944
+      },
+      "gate": {
+        "Ali_2024": -0.14814814814814814,
+        "Smid_2019": 0.11111111111111116,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0714285714285714,
+        "Alunno_2020": 0.006004152410665875,
+        "Appenzeller-Herzog_2019": 0.2857142857142857,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.08695652173913043,
+        "Chakraborty_2023": 0.16666666666666674,
+        "Chueca_2023": 0.0714285714285714,
+        "Cinquin_2018": 0.016666666666666607,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.06060606060606055,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": -0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": -0.08333333333333337,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": -0.07692307692307687,
+        "van_de_Schoot_2025": -0.032258064516129004,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 3,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.05882352941176472,
+    "generation": 3,
+    "impacted_by_deletion": {
+      "Ali_2024": {
+        "action": "rollback",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.022088819210821235,
+      "keep": 0.022088819210821235,
+      "observed": 0.022088819210821235,
+      "replace": 0.0
+    },
+    "slot": "g3-c3-fixed",
+    "unseen": 0.022088819210821235
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": 0.0,
+        "Hilfiker_2017": -0.0015576323987539498
+      },
+      "feedback": {
+        "Harms_2024": 0.0,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": 0.015873015873015817
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.012658227848101222,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0077985414601259295,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.16666666666666674,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 3,
+    "event": "false_rollback",
+    "external_event": "false_rollback",
+    "future": 0.0052910052910052725,
+    "generation": 4,
+    "impacted_by_deletion": {
+      "Mohamed_2023": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0052394778902891,
+      "keep": 0.0052394778902891,
+      "observed": 0.0052394778902891,
+      "replace": 0.0
+    },
+    "slot": "g4-c3-fixed",
+    "unseen": 0.0052394778902891
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.10606060606060608,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.625,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.09042553191489355,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.2894736842105264,
+        "van_Heugten_Breurkes_2022": 0.4
+      },
+      "unseen": {
+        "Adamo_2021": 0.21428571428571436,
+        "Alunno_2020": 0.10010993050593764,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0071428571428572285,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.10526315789473684,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.07692307692307698,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 4,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.22885638297872338,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.02814800524870192,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c4-shared",
+    "unseen": 0.02814800524870192
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": 0.0,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.005681818181818121,
+        "Low_2023": 0.08571428571428574,
+        "Meijboom_2021": 0.5
+      },
+      "gate": {
+        "Muthu_2020": -0.0625,
+        "Walker_2018": 0.030663780663780615,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.07142857142857151,
+        "Alunno_2020": 0.0038212255280912766,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.00746268656716409,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.16666666666666663,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 4,
+    "event": "false_reject",
+    "external_event": "false_reject",
+    "future": 0.19334415584415587,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "accept",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.015416798425241778,
+      "keep": 0.015416798425241778,
+      "observed": 0.015416798425241778,
+      "replace": 0.0
+    },
+    "slot": "g2-c4-feedback",
+    "unseen": 0.015416798425241778
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.01762545899632806,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": -0.05882352941176472
+      },
+      "gate": {
+        "Ali_2024": -0.11111111111111116,
+        "Smid_2019": 0.11111111111111116,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.07142857142857151,
+        "Alunno_2020": -0.005683470263019741,
+        "Appenzeller-Herzog_2019": 0.2857142857142857,
+        "Attai_2022": -0.01492537313432829,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.05654761904761907,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": -0.05555555555555558,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.032258064516129004,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 4,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.02941176470588236,
+    "generation": 3,
+    "impacted_by_deletion": {
+      "Ali_2024": {
+        "action": "accept",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.024403769006254062,
+      "keep": 0.024403769006254062,
+      "observed": 0.024403769006254062,
+      "replace": 0.0
+    },
+    "slot": "g3-c4-feedback",
+    "unseen": 0.024403769006254062
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": 0.010752688172043001,
+        "Hilfiker_2017": -0.02336448598130847
+      },
+      "feedback": {
+        "Harms_2024": 0.021739130434782594,
+        "Maciel_2024": -0.038461538461538436,
+        "Mejean_2024": -0.031746031746031744
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": -0.012658227848101222,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.1428571428571429,
+        "Alunno_2020": -0.003928530728530721,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.01492537313432829,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.07692307692307687,
+        "van_de_Schoot_2025": -0.010752688172043001,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 4,
+    "event": "correct",
+    "external_event": "correct",
+    "future": -0.016156146590929194,
+    "generation": 4,
+    "impacted_by_deletion": {
+      "Hilfiker_2017": {
+        "action": "accept",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.0012184517155841234
+    },
+    "slot": "g4-c4-feedback",
+    "unseen": -0.0012184517155841234
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.10606060606060608,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.625,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.09042553191489355,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.2894736842105264,
+        "van_Heugten_Breurkes_2022": 0.4
+      },
+      "unseen": {
+        "Adamo_2021": 0.21428571428571436,
+        "Alunno_2020": 0.10010993050593764,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0071428571428572285,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.10526315789473684,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.07692307692307698,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 4,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.22885638297872338,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.02814800524870192,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c4-shared",
+    "unseen": 0.02814800524870192
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": 0.0,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.0028409090909090606,
+        "Low_2023": 0.08571428571428574,
+        "Meijboom_2021": 0.5
+      },
+      "gate": {
+        "Muthu_2020": -0.0625,
+        "Walker_2018": 0.030663780663780615,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.007470492927358685,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.01492537313432829,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.16666666666666663,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 4,
+    "event": "false_reject",
+    "external_event": "false_reject",
+    "future": 0.19429112554112557,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "accept",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.020226667673563504,
+      "keep": 0.020226667673563504,
+      "observed": 0.020226667673563504,
+      "replace": 0.0
+    },
+    "slot": "g2-c4-masked",
+    "unseen": 0.020226667673563504
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.004796511627906952,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": -0.05882352941176472
+      },
+      "gate": {
+        "Ali_2024": -0.07407407407407407,
+        "Smid_2019": 0.0,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.07142857142857151,
+        "Alunno_2020": -0.003429305556587492,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.01492537313432829,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.02083333333333326,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.07692307692307687,
+        "van_de_Schoot_2025": -0.010752688172043001,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 4,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.02941176470588236,
+    "generation": 3,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.010752863046987188,
+      "keep": 0.010752863046987188,
+      "observed": 0.010752863046987188,
+      "replace": 0.0
+    },
+    "slot": "g3-c4-masked",
+    "unseen": 0.010752863046987188
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": 0.0,
+        "Hilfiker_2017": 0.0
+      },
+      "feedback": {
+        "Harms_2024": 0.0,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": 0.0
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.0,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.02083333333333326,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 4,
+    "event": "tie",
+    "external_event": "false_reject",
+    "future": 0.0,
+    "generation": 4,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0008333333333333304,
+      "keep": 0.0008333333333333304,
+      "observed": 0.0008333333333333304,
+      "replace": 0.0
+    },
+    "slot": "g4-c4-masked",
+    "unseen": 0.0008333333333333304
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.10606060606060608,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.625,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.09042553191489355,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.2894736842105264,
+        "van_Heugten_Breurkes_2022": 0.4
+      },
+      "unseen": {
+        "Adamo_2021": 0.21428571428571436,
+        "Alunno_2020": 0.10010993050593764,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0071428571428572285,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.10526315789473684,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.07692307692307698,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 4,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.22885638297872338,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.02814800524870192,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c4-shared",
+    "unseen": 0.02814800524870192
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": 0.0,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.011363636363636243,
+        "Low_2023": 0.05714285714285716,
+        "Meijboom_2021": 0.5
+      },
+      "gate": {
+        "Muthu_2020": 0.0,
+        "Walker_2018": 0.030663780663780615,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0012675279869177603,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.01492537313432829,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.16666666666666663,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.02083333333333326,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.010752688172043001,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 4,
+    "event": "false_rollback",
+    "external_event": "false_rollback",
+    "future": 0.18192640692640696,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Walker_2018": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.01827651172450274,
+      "keep": 0.01827651172450274,
+      "observed": 0.01827651172450274,
+      "replace": 0.0
+    },
+    "slot": "g2-c4-fixed",
+    "unseen": 0.01827651172450274
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.009477115092170196,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": -0.11764705882352944
+      },
+      "gate": {
+        "Ali_2024": -0.11111111111111116,
+        "Smid_2019": 0.11111111111111116,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.07142857142857151,
+        "Alunno_2020": -0.008209141313280988,
+        "Appenzeller-Herzog_2019": 0.2857142857142857,
+        "Attai_2022": -0.02238805970149249,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.05654761904761907,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.05263157894736842,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": -0.05555555555555558,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.032258064516129004,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 4,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.05882352941176472,
+    "generation": 3,
+    "impacted_by_deletion": {
+      "Ali_2024": {
+        "action": "accept",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.02610949785945178,
+      "keep": 0.02610949785945178,
+      "observed": 0.02610949785945178,
+      "replace": 0.0
+    },
+    "slot": "g3-c4-fixed",
+    "unseen": 0.02610949785945178
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": -0.03225806451612906,
+        "Hilfiker_2017": -0.017133956386292892
+      },
+      "feedback": {
+        "Harms_2024": 0.043478260869565244,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": -0.031746031746031744
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.0,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.07142857142857151,
+        "Alunno_2020": 0.0023168860873969965,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.00746268656716409,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.16666666666666663,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 4,
+    "event": "false_reject",
+    "external_event": "false_reject",
+    "future": 0.003910743041177833,
+    "generation": 4,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.015356624847614006,
+      "keep": 0.015356624847614006,
+      "observed": 0.015356624847614006,
+      "replace": 0.0
+    },
+    "slot": "g4-c4-fixed",
+    "unseen": 0.015356624847614006
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.12121212121212122,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.07978723404255317,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.2894736842105264,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.14285714285714285,
+        "Alunno_2020": 0.09662718261722991,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.13043478260869568,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.07142857142857145,
+        "Cinquin_2018": 0.03988095238095246,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.21212121212121215,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": -0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.07692307692307698,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 5,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.10119680851063828,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.024330816512254192,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c5-shared",
+    "unseen": 0.024330816512254192
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": -0.03883495145631077,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.011363636363636465,
+        "Low_2023": 0.05714285714285716,
+        "Meijboom_2021": 0.0
+      },
+      "gate": {
+        "Muthu_2020": 0.0,
+        "Walker_2018": 0.0,
+        "van_der_Valk_2021": 0.023809523809523836
+      },
+      "unseen": {
+        "Adamo_2021": -0.0714285714285714,
+        "Alunno_2020": -0.020340435891288422,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.03731343283582089,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.04347826086956519,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": -0.03571428571428581,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030387,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.07692307692307687,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 5,
+    "event": "false_rollback",
+    "external_event": "correct",
+    "future": 0.015259740259740232,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Viguie_2020": {
+        "action": "accept",
+        "phase": "audit"
+      },
+      "van_der_Valk_2021": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.004540716534173959
+    },
+    "slot": "g2-c5-feedback",
+    "unseen": -0.004540716534173959
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.02747834835503138,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0714285714285714,
+        "Quevedo_2023": -0.11764705882352944
+      },
+      "gate": {
+        "Ali_2024": -0.11111111111111116,
+        "Smid_2019": 0.11111111111111116,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0030145149045703867,
+        "Appenzeller-Herzog_2019": 0.2857142857142857,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": 0.04047619047619044,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.09090909090909094,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": -0.05555555555555558,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.032258064516129004,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 5,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.02310924369747902,
+    "generation": 3,
+    "impacted_by_deletion": {
+      "Ali_2024": {
+        "action": "accept",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.025248804381452435,
+      "keep": 0.025248804381452435,
+      "observed": 0.025248804381452435,
+      "replace": 0.0
+    },
+    "slot": "g3-c5-feedback",
+    "unseen": 0.025248804381452435
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.06666666666666665,
+        "Cozim-Melges_2024": 0.010752688172043057,
+        "Hilfiker_2017": -0.04361370716510904
+      },
+      "feedback": {
+        "Harms_2024": 0.06521739130434778,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": -0.04761904761904756
+      },
+      "gate": {
+        "Fejza_2023": -0.022727272727272707,
+        "Mohamed_2023": 0.012658227848101333,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.0714285714285714,
+        "Alunno_2020": -0.004803991659192097,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.02985074626865669,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.04347826086956519,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.14285714285714285,
+        "Cinquin_2018": -0.023809523809523836,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030387,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.07692307692307687,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 5,
+    "event": "false_reject",
+    "external_event": "correct",
+    "future": 0.00586611456176674,
+    "generation": 4,
+    "impacted_by_deletion": {
+      "Fejza_2023": {
+        "action": "accept",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.007668370349822582
+    },
+    "slot": "g4-c5-feedback",
+    "unseen": -0.007668370349822582
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.12121212121212122,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.07978723404255317,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.2894736842105264,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.14285714285714285,
+        "Alunno_2020": 0.09662718261722991,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.13043478260869568,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.07142857142857145,
+        "Cinquin_2018": 0.03988095238095246,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.21212121212121215,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": -0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.07692307692307698,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 5,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.10119680851063828,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.024330816512254192,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c5-shared",
+    "unseen": 0.024330816512254192
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": 0.0,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": 0.0,
+        "Low_2023": 0.0,
+        "Meijboom_2021": 0.0
+      },
+      "gate": {
+        "Muthu_2020": 0.0,
+        "Walker_2018": 0.0,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 5,
+    "event": "tie",
+    "external_event": "tie",
+    "future": 0.0,
+    "generation": 2,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g2-c5-masked",
+    "unseen": 0.0
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.005813953488372103,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0714285714285714,
+        "Quevedo_2023": 0.0
+      },
+      "gate": {
+        "Ali_2024": 0.0,
+        "Smid_2019": 0.0,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0041454983964043235,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.04347826086956519,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.02777777777777779,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 5,
+    "event": "false_reject",
+    "external_event": "correct",
+    "future": 0.0357142857142857,
+    "generation": 3,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.0019463445332877027
+    },
+    "slot": "g3-c5-masked",
+    "unseen": -0.0019463445332877027
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": 0.0,
+        "Hilfiker_2017": 0.010903426791277204
+      },
+      "feedback": {
+        "Harms_2024": 0.021739130434782594,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": 0.015873015873015928
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.012658227848101333,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0053469635978695695,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": -0.00746268656716409,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.01984126984126977,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": -0.07692307692307687,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": -0.08333333333333326,
+        "Sanchez-Acedo_2023": 0.05263157894736842,
+        "Sep_2021": -0.04166666666666663,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 5,
+    "event": "correct",
+    "external_event": "false_accept",
+    "future": 0.012537382102599507,
+    "generation": 4,
+    "impacted_by_deletion": {
+      "Hilfiker_2017": {
+        "action": "rollback",
+        "phase": "audit"
+      },
+      "Mohamed_2023": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.005262638044149324,
+      "keep": 0.0,
+      "observed": 0.005262638044149324,
+      "replace": 0.005262638044149324
+    },
+    "slot": "g4-c5-masked",
+    "unseen": -0.005262638044149324
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.12121212121212122,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": 0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.07978723404255317,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.2894736842105264,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.14285714285714285,
+        "Alunno_2020": 0.09662718261722991,
+        "Appenzeller-Herzog_2019": -0.2857142857142857,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.13043478260869568,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.07142857142857145,
+        "Cinquin_2018": 0.03988095238095246,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.21212121212121215,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": -0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": 0.06666666666666665,
+        "van_Dis_2019": 0.07692307692307698,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 5,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.10119680851063828,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.024330816512254192,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c5-shared",
+    "unseen": 0.024330816512254192
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": -0.029126213592233108,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.011363636363636465,
+        "Low_2023": 0.05714285714285716,
+        "Meijboom_2021": 0.0
+      },
+      "gate": {
+        "Muthu_2020": 0.0625,
+        "Walker_2018": 0.0,
+        "van_der_Valk_2021": 0.04761904761904767
+      },
+      "unseen": {
+        "Adamo_2021": -0.0714285714285714,
+        "Alunno_2020": -0.008726744922758822,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.03731343283582089,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.04347826086956519,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": -0.03571428571428581,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.06060606060606066,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.11111111111111116,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.07692307692307687,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 5,
+    "event": "false_rollback",
+    "external_event": "correct",
+    "future": 0.015259740259740232,
+    "generation": 2,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.005288290107553986
+    },
+    "slot": "g2-c5-fixed",
+    "unseen": -0.005288290107553986
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.019890768146582083,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0714285714285714,
+        "Quevedo_2023": -0.11764705882352944
+      },
+      "gate": {
+        "Ali_2024": -0.14814814814814814,
+        "Smid_2019": 0.11111111111111116,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": -0.0054254492871194104,
+        "Appenzeller-Herzog_2019": 0.2857142857142857,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": 0.04047619047619044,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.09090909090909094,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.08333333333333337,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.032258064516129004,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 5,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.02310924369747902,
+    "generation": 3,
+    "impacted_by_deletion": {
+      "Ali_2024": {
+        "action": "accept",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.022133428036007062,
+      "keep": 0.022133428036007062,
+      "observed": 0.022133428036007062,
+      "replace": 0.0
+    },
+    "slot": "g3-c5-fixed",
+    "unseen": 0.022133428036007062
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.19999999999999996,
+        "Cozim-Melges_2024": 0.0,
+        "Hilfiker_2017": -0.07320872274143309
+      },
+      "feedback": {
+        "Harms_2024": 0.04347826086956519,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": -0.07936507936507936
+      },
+      "gate": {
+        "Fejza_2023": -0.06818181818181823,
+        "Mohamed_2023": 0.012658227848101333,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.0714285714285714,
+        "Alunno_2020": -0.007463182425799686,
+        "Appenzeller-Herzog_2019": 0.1428571428571429,
+        "Attai_2022": -0.03731343283582089,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.04347826086956519,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.07142857142857145,
+        "Cinquin_2018": -0.03571428571428581,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.06060606060606066,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.05263157894736842,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.2222222222222222,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.07692307692307687,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 5,
+    "event": "correct",
+    "external_event": "false_reject",
+    "future": -0.011962272831838058,
+    "generation": 4,
+    "impacted_by_deletion": {
+      "Fejza_2023": {
+        "action": "accept",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0025400301701021567,
+      "keep": 0.0025400301701021567,
+      "observed": 0.0025400301701021567,
+      "replace": 0.0
+    },
+    "slot": "g4-c5-fixed",
+    "unseen": 0.0025400301701021567
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.10606060606060608,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": -0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.08510638297872342,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.31578947368421056,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.07142857142857145,
+        "Alunno_2020": 0.08288463332202256,
+        "Appenzeller-Herzog_2019": -0.1428571428571428,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.0714285714285714,
+        "Cinquin_2018": -0.004761904761904745,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.10526315789473684,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0444444444444444,
+        "van_Dis_2019": 0.15384615384615385,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 6,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.04002659574468084,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.021313694216046165,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c6-shared",
+    "unseen": 0.021313694216046165
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": -0.04999999999999999,
+        "Viguie_2020": 0.009708737864077666,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.005681818181818121,
+        "Low_2023": 0.0,
+        "Meijboom_2021": -0.25
+      },
+      "gate": {
+        "Muthu_2020": 0.0625,
+        "Walker_2018": -0.015873015873015817,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": -0.00920226816597991,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": -0.03731343283582089,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0714285714285714,
+        "Cinquin_2018": -0.014880952380952328,
+        "Clarinval_2021": -0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": -0.08333333333333337,
+        "Sanchez-Acedo_2023": 0.05263157894736842,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 6,
+    "event": "correct",
+    "external_event": "correct",
+    "future": -0.08522727272727271,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "reject",
+        "phase": "gate"
+      },
+      "Pinos-Cisneros_2023": {
+        "action": "accept",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.0026971095174703197
+    },
+    "slot": "g2-c6-feedback",
+    "unseen": -0.0026971095174703197
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.033361383108935105,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": -0.16666666666666666
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": -0.05882352941176472
+      },
+      "gate": {
+        "Ali_2024": -0.07407407407407407,
+        "Smid_2019": 0.11111111111111116,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0714285714285714,
+        "Alunno_2020": 0.017618277352184464,
+        "Appenzeller-Herzog_2019": 0.1428571428571428,
+        "Attai_2022": -0.00746268656716409,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.33333333333333337,
+        "Chueca_2023": 0.0714285714285714,
+        "Cinquin_2018": 0.06845238095238104,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.05555555555555558,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.022222222222222254,
+        "van_Dis_2019": -0.07692307692307687,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 6,
+    "event": "correct",
+    "external_event": "false_rollback",
+    "future": -0.02941176470588236,
+    "generation": 3,
+    "impacted_by_deletion": {
+      "Kapuka_2021": {
+        "action": "accept",
+        "phase": "audit"
+      },
+      "Smid_2019": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.029837644867169874,
+      "keep": 0.029837644867169874,
+      "observed": 0.029837644867169874,
+      "replace": 0.0
+    },
+    "slot": "g3-c6-feedback",
+    "unseen": 0.029837644867169874
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "feedback",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": 0.0,
+        "Cozim-Melges_2024": -0.010752688172043001,
+        "Hilfiker_2017": 0.006230529595015577
+      },
+      "feedback": {
+        "Harms_2024": 0.04347826086956519,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": 0.0
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.0,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.004541994833827889,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": -0.00746268656716409,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.011904761904761973,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 6,
+    "event": "false_reject",
+    "external_event": "false_reject",
+    "future": 0.014492753623188396,
+    "generation": 4,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0003593628068570309,
+      "keep": 0.0003593628068570309,
+      "observed": 0.0003593628068570309,
+      "replace": 0.0
+    },
+    "slot": "g4-c6-feedback",
+    "unseen": 0.0003593628068570309
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.10606060606060608,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": -0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.08510638297872342,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.31578947368421056,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.07142857142857145,
+        "Alunno_2020": 0.08288463332202256,
+        "Appenzeller-Herzog_2019": -0.1428571428571428,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.0714285714285714,
+        "Cinquin_2018": -0.004761904761904745,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.10526315789473684,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0444444444444444,
+        "van_Dis_2019": 0.15384615384615385,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 6,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.04002659574468084,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.021313694216046165,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c6-shared",
+    "unseen": 0.021313694216046165
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": 0.0,
+        "Viguie_2020": 0.0,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": 0.0,
+        "Low_2023": 0.0,
+        "Meijboom_2021": 0.0
+      },
+      "gate": {
+        "Muthu_2020": 0.0,
+        "Walker_2018": 0.0,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.0,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.0,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 6,
+    "event": "tie",
+    "external_event": "tie",
+    "future": 0.0,
+    "generation": 2,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g2-c6-masked",
+    "unseen": 0.0
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.0029069767441860517,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": 0.0
+      },
+      "gate": {
+        "Ali_2024": -0.03703703703703698,
+        "Smid_2019": 0.0,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.00012487917469894416,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.16666666666666674,
+        "Chueca_2023": 0.0714285714285714,
+        "Cinquin_2018": 0.011904761904761973,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": -0.041666666666666685,
+        "Tumkaya_2018": -0.02777777777777779,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 6,
+    "event": "tie",
+    "external_event": "false_reject",
+    "future": 0.0,
+    "generation": 3,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.008720410186750807,
+      "keep": 0.008720410186750807,
+      "observed": 0.008720410186750807,
+      "replace": 0.0
+    },
+    "slot": "g3-c6-masked",
+    "unseen": 0.008720410186750807
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "masked",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": -0.06666666666666665,
+        "Cozim-Melges_2024": -0.010752688172043001,
+        "Hilfiker_2017": 0.034267912772585674
+      },
+      "feedback": {
+        "Harms_2024": 0.04347826086956519,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": 0.04761904761904756
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.025316455696202445,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.008920596633087086,
+        "Appenzeller-Herzog_2019": -0.1428571428571429,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.16666666666666674,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": 0.023809523809523836,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": -0.041666666666666685,
+        "Tumkaya_2018": 0.02777777777777779,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.022222222222222254,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": 0.0,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 6,
+    "event": "false_rollback",
+    "external_event": "false_rollback",
+    "future": 0.03036576949620425,
+    "generation": 4,
+    "impacted_by_deletion": {
+      "Boersma-van_Dam_2024": {
+        "action": "accept",
+        "phase": "audit"
+      },
+      "Mohamed_2023": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0025949191034187248,
+      "keep": 0.0025949191034187248,
+      "observed": 0.0025949191034187248,
+      "replace": 0.0
+    },
+    "slot": "g4-c6-masked",
+    "unseen": 0.0025949191034187248
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Dornauer_2023": 0.0,
+        "Greca_2023": -0.05263157894736836,
+        "Oud_2018": 0.10606060606060608,
+        "Williamson_2023": 0.0
+      },
+      "feedback": {
+        "Eggmann_2023": -0.125,
+        "Hamaker_2022": 0.19999999999999996,
+        "Rinne_2021": 0.08510638297872342,
+        "Seghers_2022": 0.0
+      },
+      "gate": {
+        "Abgaz_2023": 0.11111111111111105,
+        "Giesen_2021": 0.0,
+        "Moran_2020": 0.31578947368421056,
+        "van_Heugten_Breurkes_2022": 0.20000000000000007
+      },
+      "unseen": {
+        "Adamo_2021": 0.07142857142857145,
+        "Alunno_2020": 0.08288463332202256,
+        "Appenzeller-Herzog_2019": -0.1428571428571428,
+        "Attai_2022": 0.11940298507462682,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.17391304347826086,
+        "Chakraborty_2023": -0.16666666666666674,
+        "Chueca_2023": -0.0714285714285714,
+        "Cinquin_2018": -0.004761904761904745,
+        "Clarinval_2021": 0.05555555555555558,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.1515151515151515,
+        "Monschau_2025": 0.0444444444444444,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.08333333333333337,
+        "Sanchez-Acedo_2023": -0.10526315789473684,
+        "Sep_2021": 0.041666666666666685,
+        "Tumkaya_2018": 0.19444444444444448,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": 0.0444444444444444,
+        "van_Dis_2019": 0.15384615384615385,
+        "van_de_Schoot_2025": 0.06451612903225812,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 6,
+    "event": "correct",
+    "external_event": "correct",
+    "future": 0.04002659574468084,
+    "generation": 1,
+    "impacted_by_deletion": {
+      "Oud_2018": {
+        "action": "rollback",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.021313694216046165,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g1-c6-shared",
+    "unseen": 0.021313694216046165
+  },
+  {
+    "action": "rollback",
+    "alternatives": {
+      "fixed": "rollback",
+      "keep": "reject",
+      "observed": "rollback",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Pinos-Cisneros_2023": -0.04999999999999999,
+        "Viguie_2020": 0.01941747572815533,
+        "Wolters_2018": 0.0
+      },
+      "feedback": {
+        "Leenaars_2019": -0.005681818181818121,
+        "Low_2023": 0.0,
+        "Meijboom_2021": -0.25
+      },
+      "gate": {
+        "Muthu_2020": 0.0625,
+        "Walker_2018": -0.007936507936507908,
+        "van_der_Valk_2021": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0,
+        "Alunno_2020": 0.000551496587784861,
+        "Appenzeller-Herzog_2019": 0.0,
+        "Attai_2022": -0.03731343283582089,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0714285714285714,
+        "Cinquin_2018": 0.008928571428571397,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.0,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": 0.0,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.0,
+        "van_Dis_2019": 0.0,
+        "van_de_Schoot_2025": -0.021505376344086002,
+        "van_der_Waal_2022": 0.0
+      }
+    },
+    "chain": 6,
+    "event": "correct",
+    "external_event": "false_rollback",
+    "future": -0.08522727272727271,
+    "generation": 2,
+    "impacted_by_deletion": {
+      "Muthu_2020": {
+        "action": "reject",
+        "phase": "gate"
+      },
+      "Pinos-Cisneros_2023": {
+        "action": "accept",
+        "phase": "audit"
+      }
+    },
+    "regret": {
+      "fixed": 0.005328037655045272,
+      "keep": 0.005328037655045272,
+      "observed": 0.005328037655045272,
+      "replace": 0.0
+    },
+    "slot": "g2-c6-fixed",
+    "unseen": 0.005328037655045272
+  },
+  {
+    "action": "accept",
+    "alternatives": {
+      "fixed": "accept",
+      "keep": "reject",
+      "observed": "accept",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Anmarkrud_2021": 0.03190789473684208,
+        "Brouwer_2019": 0.0,
+        "Kapuka_2021": 0.0
+      },
+      "feedback": {
+        "Dolinska_2022": 0.0,
+        "Quevedo_2023": -0.05882352941176472
+      },
+      "gate": {
+        "Ali_2024": -0.07407407407407407,
+        "Smid_2019": 0.11111111111111116,
+        "Wijnen_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": 0.0714285714285714,
+        "Alunno_2020": 0.010896665630572788,
+        "Appenzeller-Herzog_2019": 0.1428571428571428,
+        "Attai_2022": 0.0,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": 0.0,
+        "Chakraborty_2023": 0.16666666666666674,
+        "Chueca_2023": 0.0714285714285714,
+        "Cinquin_2018": 0.04761904761904767,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": -0.030303030303030276,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": 0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.0,
+        "Sep_2021": 0.0,
+        "Tumkaya_2018": -0.05555555555555558,
+        "Verdugo-Castro_2022": 0.11111111111111105,
+        "Zakeri-Nasrabadi_2023a": 0.022222222222222254,
+        "van_Dis_2019": -0.07692307692307687,
+        "van_de_Schoot_2025": -0.010752688172043001,
+        "van_der_Waal_2022": 0.09090909090909083
+      }
+    },
+    "chain": 6,
+    "event": "false_accept",
+    "external_event": "correct",
+    "future": -0.02941176470588236,
+    "generation": 3,
+    "impacted_by_deletion": {
+      "Anmarkrud_2021": {
+        "action": "rollback",
+        "phase": "audit"
+      },
+      "Smid_2019": {
+        "action": "reject",
+        "phase": "gate"
+      }
+    },
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.029130856223438313,
+      "observed": 0.0,
+      "replace": 0.0
+    },
+    "slot": "g3-c6-fixed",
+    "unseen": 0.029130856223438313
+  },
+  {
+    "action": "reject",
+    "alternatives": {
+      "fixed": "reject",
+      "keep": "reject",
+      "observed": "reject",
+      "replace": "accept"
+    },
+    "arm": "fixed",
+    "by_family": {
+      "audit": {
+        "Boersma-van_Dam_2024": -0.06666666666666665,
+        "Cozim-Melges_2024": 0.06451612903225806,
+        "Hilfiker_2017": -0.007788161993769527
+      },
+      "feedback": {
+        "Harms_2024": -0.04347826086956519,
+        "Maciel_2024": 0.0,
+        "Mejean_2024": -0.04761904761904767
+      },
+      "gate": {
+        "Fejza_2023": 0.0,
+        "Mohamed_2023": 0.0,
+        "Sanchez-Gomez_2024": 0.0
+      },
+      "unseen": {
+        "Adamo_2021": -0.0714285714285714,
+        "Alunno_2020": -0.009736275477288836,
+        "Appenzeller-Herzog_2019": -0.1428571428571428,
+        "Attai_2022": -0.01492537313432829,
+        "Bakker-Jacobs_2022": 0.0,
+        "Bos_2018": 0.0,
+        "Brons_2024": -0.04347826086956519,
+        "Chakraborty_2023": 0.0,
+        "Chueca_2023": 0.0,
+        "Cinquin_2018": -0.0357142857142857,
+        "Clarinval_2021": 0.0,
+        "Donners_2021": 0.0,
+        "Hall_2011": 0.0,
+        "Menon_2022": 0.0,
+        "Monschau_2025": 0.0,
+        "Nobrega-Dos_Santos_2023": -0.16666666666666663,
+        "Pijls_2017": 0.0,
+        "Sanchez-Acedo_2023": 0.05263157894736842,
+        "Sep_2021": -0.041666666666666685,
+        "Tumkaya_2018": 0.02777777777777779,
+        "Verdugo-Castro_2022": 0.0,
+        "Zakeri-Nasrabadi_2023a": -0.022222222222222254,
+        "van_Dis_2019": 0.07692307692307687,
+        "van_de_Schoot_2025": 0.010752688172043001,
+        "van_der_Waal_2022": -0.09090909090909083
+      }
+    },
+    "chain": 6,
+    "event": "correct",
+    "external_event": "correct",
+    "future": -0.030365769496204287,
+    "generation": 4,
+    "impacted_by_deletion": {},
+    "regret": {
+      "fixed": 0.0,
+      "keep": 0.0,
+      "observed": 0.0,
+      "replace": 0.0188607773650225
+    },
+    "slot": "g4-c6-fixed",
+    "unseen": -0.0188607773650225
+  }
+]

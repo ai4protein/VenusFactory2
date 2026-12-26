@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "1897d9fb32a67454f12c2dc12ad3ee32fc71a5ec327ddcaf634c6e0836ed685b",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:53:48.493610+00:00",
+  "https_retry": true,
+  "id": "g2-c2-masked",
+  "input_tokens": 14462,
+  "output_tokens": 662,
+  "prompt": "Scientist. Study only bibliographic ranking. No tools, code, citations or interventions.\nPropose one falsifiable update. Maximize family-average recall on new review topics at a fixed\nreading budget. A known included seed counts against the budget but is excluded from recall.\nAll rankers first screen 10% by seed cosine, then select the next 10% by weighted midrank sum.\nThe six ranks, all higher better, are seed text TF-IDF cosine, seed BM25, title cosine, positive\ncentroid cosine, positive minus negative centroid cosine, length-normalized multinomial Bayes.\nUse weights high if at least cut additional inclusions appeared in the first 10%, else low.\nReturn only four strings hypothesis, rationale, falsifier (one short sentence each), and program.\nprogram must itself be a JSON string encoding precisely six keys, with integers only:\n{\"cut\":1,\"low\":[1,0,0,0,0,0],\"high\":[1,0,0,0,0,0],\"gate\":0,\"audit\":0,\"carry\":0}\nEach weight 0..100, each vector nonzero, cut 1..100, gate and audit -1000..1000, carry 0..100.\nAlso improve the upgrade decision for future rounds. Existing rule evaluates this proposal:\nreject when gate gain <= gate threshold. Otherwise retain only if the carry percent blend of\ngate gain and (100-carry) percent audit gain exceeds audit threshold, else roll back.\nAll gains in basis points (100 = one percentage point), proposed minus current recall.\nGate, audit and subsequent feedback each use different fresh families. A false accept hurt\non feedback. A false reject or false rollback missed an improvement. Controls report on\nfeedback the six single ranks then equal weights relative to the active ranker before the change.\nUse available feedback to adjust weights and thresholds. Keep decisions cautious about transfer.\nNo access to future labels. Only previous_rule governs admission, ignore thresholds in active.\n{\"active\":{\"audit\":10,\"carry\":35,\"cut\":3,\"gate\":0,\"high\":[8,12,4,34,15,27],\"low\":[40,32,8,8,6,6]},\"generation\":2,\"previous_rule\":{\"audit\":10,\"carry\":35,\"gate\":0},\"previous_trials\":[],\"replicate\":2}",
+  "prompt_sha256": "609cdf6e7b7d443f6cb831c9dd20b6adc41fdd39c1487db10aef09fb5d1e32ff",
+  "raw": "{\"falsifier\":\"Reject the hypothesis if fresh feedback families show nonpositive mean recall gain.\",\"hypothesis\":\"Shifting 20 weight points from seed to positive centroid cosine below three additional inclusions will improve fixed-budget family-average recall.\",\"program\":\"{\\\"cut\\\":3,\\\"low\\\":[20,32,8,28,6,6],\\\"high\\\":[8,12,4,34,15,27],\\\"gate\\\":0,\\\"audit\\\":10,\\\"carry\\\":20}\",\"rationale\":\"Pooling sparse positives may reduce seed bias, while the absence of trial feedback favors giving the independent audit 80% weight.\"}",
+  "reasoning_output_tokens": 523,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 112.563,
+  "started": "2026-12-26T07:51:55.930217+00:00",
+  "total_tokens": 15124,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

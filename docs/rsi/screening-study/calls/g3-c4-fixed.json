@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "422f5a165cee57df77ef643dc82d8e512dd7b36b67fe3557e5e88c528a1d6e62",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:57:18.566241+00:00",
+  "https_retry": true,
+  "id": "g3-c4-fixed",
+  "input_tokens": 14821,
+  "output_tokens": 554,
+  "prompt": "Scientist. Study only bibliographic ranking. No tools, code, citations or interventions.\nPropose one falsifiable update. Maximize family-average recall on new review topics at a fixed\nreading budget. A known included seed counts against the budget but is excluded from recall.\nAll rankers first screen 10% by seed cosine, then select the next 10% by weighted midrank sum.\nThe six ranks, all higher better, are seed text TF-IDF cosine, seed BM25, title cosine, positive\ncentroid cosine, positive minus negative centroid cosine, length-normalized multinomial Bayes.\nUse weights high if at least cut additional inclusions appeared in the first 10%, else low.\nReturn only four strings hypothesis, rationale, falsifier (one short sentence each), and program.\nprogram must itself be a JSON string encoding precisely six keys, with integers only:\n{\"cut\":1,\"low\":[1,0,0,0,0,0],\"high\":[1,0,0,0,0,0],\"gate\":0,\"audit\":0,\"carry\":0}\nEach weight 0..100, each vector nonzero, cut 1..100, gate and audit -1000..1000, carry 0..100.\nAlso improve the upgrade decision for future rounds. Existing rule evaluates this proposal:\nreject when gate gain <= gate threshold. Otherwise retain only if the carry percent blend of\ngate gain and (100-carry) percent audit gain exceeds audit threshold, else roll back.\nAll gains in basis points (100 = one percentage point), proposed minus current recall.\nGate, audit and subsequent feedback each use different fresh families. A false accept hurt\non feedback. A false reject or false rollback missed an improvement. Controls report on\nfeedback the six single ranks then equal weights relative to the active ranker before the change.\nUse available feedback to adjust weights and thresholds. Keep decisions cautious about transfer.\nNo access to future labels. Only previous_rule governs admission, ignore thresholds in active.\n{\"active\":{\"audit\":20,\"carry\":35,\"cut\":1,\"gate\":0,\"high\":[8,15,5,36,26,10],\"low\":[38,36,8,0,12,6]},\"generation\":3,\"previous_rule\":{\"audit\":0,\"carry\":0,\"gate\":0},\"previous_trials\":[{\"action\":\"accept\",\"controls_bp\":[0.0,-682.181,-513.298,1333.777,-563.83,-1220.597,1676.862],\"event\":\"correct\",\"gains_bp\":{\"audit\":133.573,\"feedback\":2288.564,\"gate\":2001.462},\"generation\":1,\"parent\":{\"audit\":0,\"carry\":0,\"cut\":1,\"gate\":0,\"high\":[1,0,0,0,0,0],\"low\":[1,0,0,0,0,0]},\"proposal\":{\"audit\":20,\"carry\":35,\"cut\":1,\"gate\":0,\"high\":[8,15,5,36,26,10],\"low\":[38,36,8,0,12,6]},\"rule\":{\"audit\":0,\"carry\":0,\"gate\":0}},{\"action\":\"rollback\",\"controls_bp\":[2129.6,811.147,-69.535,2691.017,-580.898,-1284.361,681.277],\"event\":\"false_rollback\",\"gains_bp\":{\"audit\":0.0,\"feedback\":1819.264,\"gate\":102.213},\"generation\":2,\"parent\":{\"audit\":20,\"carry\":35,\"cut\":1,\"gate\":0,\"high\":[8,15,5,36,26,10],\"low\":[38,36,8,0,12,6]},\"proposal\":{\"audit\":20,\"carry\":20,\"cut\":1,\"gate\":5,\"high\":[8,15,5,46,21,5],\"low\":[38,36,8,0,12,6]},\"rule\":{\"audit\":0,\"carry\":0,\"gate\":0}}],\"replicate\":4}",
+  "prompt_sha256": "54e14e04705f9b292747a2ce644277a29ec8837bb587e93c068d7d0d7c38f20a",
+  "raw": "{\"falsifier\":\"A nonpositive family-average gain in seed-excluded recall on fresh feedback families falsifies this hypothesis.\",\"hypothesis\":\"After an additional inclusion, favoring positive centroid and seed cosine over contrast and Bayes will improve recall at the fixed budget.\",\"program\":\"{\\\"cut\\\":1,\\\"low\\\":[38,36,8,0,12,6],\\\"high\\\":[14,15,5,50,13,3],\\\"gate\\\":10,\\\"audit\\\":15,\\\"carry\\\":25}\",\"rationale\":\"Positive centroid led both single-rank comparisons, and modest gate carry would have preserved the 1,819 bp feedback improvement despite an audit tie.\"}",
+  "reasoning_output_tokens": 404,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 107.044,
+  "started": "2026-12-26T07:55:31.521898+00:00",
+  "total_tokens": 15375,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

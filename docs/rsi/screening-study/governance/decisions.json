@@ -1,0 +1,4562 @@
+[
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 1,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c1-shared"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": -50,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 5
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 1,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.00306822612085772,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.025167641325536148,
+            "false_rollback": 0.023984405458089778,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1240,
+            "false_accept": 388,
+            "false_rollback": 328,
+            "tie": 744
+          },
+          "regret": 0.049152046783625926
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.00021388600438446148,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01467002368040792,
+            "false_rollback": 0.013802927909366113,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1390,
+            "false_accept": 446,
+            "false_rollback": 336,
+            "tie": 528
+          },
+          "regret": 0.02847295158977403
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": -50,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 5
+    },
+    "slot": "g2-c1-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": -10,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "history",
+    "before": {
+      "audit": -50,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 5
+    },
+    "chain": 1,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.00023544887344169665,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01313079592649487,
+            "false_rollback": 0.009091210793719747,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 932,
+            "false_accept": 350,
+            "false_rollback": 242,
+            "tie": 1176
+          },
+          "regret": 0.022222006720214616
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01291958671886988,
+            "false_rollback": 0.009537868874786434,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 920,
+            "false_accept": 350,
+            "false_rollback": 254,
+            "tie": 1176
+          },
+          "regret": 0.022457455593656313
+        }
+      },
+      {
+        "gain": -2.6904588996096157e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.02067727173173807,
+            "false_rollback": 0.021908427568558354,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 868,
+            "false_accept": 460,
+            "false_rollback": 364,
+            "tie": 1008
+          },
+          "regret": 0.042585699300296424
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.020492674436029663,
+            "false_rollback": 0.022066120275270672,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 866,
+            "false_accept": 454,
+            "false_rollback": 372,
+            "tie": 1008
+          },
+          "regret": 0.04255879471130033
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": -10,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g3-c1-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": -2,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": -1
+    },
+    "arm": "history",
+    "before": {
+      "audit": -10,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "chain": 1,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.00021927570493712918,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0077448085542442535,
+            "false_rollback": 0.006105808314411452,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 510,
+            "false_accept": 138,
+            "false_rollback": 108,
+            "tie": 324
+          },
+          "regret": 0.013850616868655706
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.007865581501104158,
+            "false_rollback": 0.006204311072488676,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 502,
+            "false_accept": 140,
+            "false_rollback": 114,
+            "tie": 324
+          },
+          "regret": 0.014069892573592835
+        }
+      },
+      {
+        "gain": 0.0,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008042328042328042,
+            "false_rollback": 0.003692680776014109,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 512,
+            "false_accept": 70,
+            "false_rollback": 42,
+            "tie": 456
+          },
+          "regret": 0.011735008818342151
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008042328042328042,
+            "false_rollback": 0.003692680776014109,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 512,
+            "false_accept": 70,
+            "false_rollback": 42,
+            "tie": 456
+          },
+          "regret": 0.011735008818342151
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": -2,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": -1
+    },
+    "slot": "g4-c1-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 1,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c1-shared"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 1,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0006959064327485415,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.023994152046783714,
+            "false_rollback": 0.028922027290448467,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1226,
+            "false_accept": 346,
+            "false_rollback": 384,
+            "tie": 744
+          },
+          "regret": 0.05291617933723219
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.00016423956221465336,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0128034347580038,
+            "false_rollback": 0.015619870389600424,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1386,
+            "false_accept": 400,
+            "false_rollback": 386,
+            "tie": 528
+          },
+          "regret": 0.028423305147604223
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g2-c1-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 1,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0003281578371184084,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.010173194653481403,
+            "false_rollback": 0.012859211676415953,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 896,
+            "false_accept": 224,
+            "false_rollback": 404,
+            "tie": 1176
+          },
+          "regret": 0.023032406329897358
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.009542368556705485,
+            "false_rollback": 0.013161879936073465,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 898,
+            "false_accept": 214,
+            "false_rollback": 412,
+            "tie": 1176
+          },
+          "regret": 0.02270424849277895
+        }
+      },
+      {
+        "gain": 0.0006009844266924927,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.017138522898871543,
+            "false_rollback": 0.02569519659715753,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 860,
+            "false_accept": 386,
+            "false_rollback": 446,
+            "tie": 1008
+          },
+          "regret": 0.04283371949602907
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016791276181254453,
+            "false_rollback": 0.026643427741467114,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 374,
+            "false_rollback": 470,
+            "tie": 1008
+          },
+          "regret": 0.043434703922721564
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g3-c1-state"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "chain": 1,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0005963504922801878,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006471786941259646,
+            "false_rollback": 0.008061691537639722,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 498,
+            "false_accept": 110,
+            "false_rollback": 148,
+            "tie": 324
+          },
+          "regret": 0.014533478478899369
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0069713477669074275,
+            "false_rollback": 0.006965780219711753,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 502,
+            "false_accept": 114,
+            "false_rollback": 140,
+            "tie": 324
+          },
+          "regret": 0.013937127986619181
+        }
+      },
+      {
+        "gain": -0.00024691358024691266,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008847001763668422,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.01111552028218694
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.00860008818342151,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 510,
+            "false_accept": 22,
+            "false_rollback": 92,
+            "tie": 456
+          },
+          "regret": 0.010868606701940028
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g4-c1-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 2,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c2-shared"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": -50,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 2,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.002695906432748571,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.026713450292397734,
+            "false_rollback": 0.02281091617933734,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1234,
+            "false_accept": 408,
+            "false_rollback": 314,
+            "tie": 744
+          },
+          "regret": 0.049524366471735075
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -9.16146082293838e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.015170883537446398,
+            "false_rollback": 0.013179796656172556,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1390,
+            "false_accept": 460,
+            "false_rollback": 322,
+            "tie": 528
+          },
+          "regret": 0.028350680193618954
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": -50,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g2-c2-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": -75,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 1
+    },
+    "arm": "history",
+    "before": {
+      "audit": -50,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "chain": 2,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.00022500133611244935,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01354269784377313,
+            "false_rollback": 0.008928205075158473,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 918,
+            "false_accept": 368,
+            "false_rollback": 238,
+            "tie": 1176
+          },
+          "regret": 0.022470902918931605
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01315469078909941,
+            "false_rollback": 0.009091210793719747,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 926,
+            "false_accept": 356,
+            "false_rollback": 242,
+            "tie": 1176
+          },
+          "regret": 0.022245901582819156
+        }
+      },
+      {
+        "gain": 0.00023743818515060272,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.020712545100344773,
+            "false_rollback": 0.02118981913753161,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 878,
+            "false_accept": 462,
+            "false_rollback": 352,
+            "tie": 1008
+          },
+          "regret": 0.04190236423787638
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.020730181784648125,
+            "false_rollback": 0.02140962063837886,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 874,
+            "false_accept": 464,
+            "false_rollback": 354,
+            "tie": 1008
+          },
+          "regret": 0.042139802423026985
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": -75,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 1
+    },
+    "slot": "g3-c2-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": -50,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 1
+    },
+    "arm": "history",
+    "before": {
+      "audit": -75,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 1
+    },
+    "chain": 2,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -8.234519104084216e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008612177899874476,
+            "false_rollback": 0.005985035367551549,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 500,
+            "false_accept": 150,
+            "false_rollback": 106,
+            "tie": 324
+          },
+          "regret": 0.014597213267426024
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008612177899874476,
+            "false_rollback": 0.005902690176510707,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 504,
+            "false_accept": 150,
+            "false_rollback": 102,
+            "tie": 324
+          },
+          "regret": 0.014514868076385181
+        }
+      },
+      {
+        "gain": 0.0,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008042328042328042,
+            "false_rollback": 0.003692680776014109,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 512,
+            "false_accept": 70,
+            "false_rollback": 42,
+            "tie": 456
+          },
+          "regret": 0.011735008818342151
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008042328042328042,
+            "false_rollback": 0.003692680776014109,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 512,
+            "false_accept": 70,
+            "false_rollback": 42,
+            "tie": 456
+          },
+          "regret": 0.011735008818342151
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": -50,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 1
+    },
+    "slot": "g4-c2-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 2,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c2-shared"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 2,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 7.602339181286139e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.02046198830409365,
+            "false_rollback": 0.03168226120857713,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1228,
+            "false_accept": 304,
+            "false_rollback": 424,
+            "tie": 744
+          },
+          "regret": 0.052144249512670784
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.0019520554154510844,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.010239472932359718,
+            "false_rollback": 0.01997164806848094,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1384,
+            "false_accept": 322,
+            "false_rollback": 466,
+            "tie": 528
+          },
+          "regret": 0.030211121000840654
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 20
+    },
+    "slot": "g2-c2-state"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 2,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 5.6616687441068264e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0088013605934753,
+            "false_rollback": 0.013846271211862583,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 890,
+            "false_accept": 206,
+            "false_rollback": 428,
+            "tie": 1176
+          },
+          "regret": 0.02264763180533788
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.009542368556705485,
+            "false_rollback": 0.013161879936073465,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 898,
+            "false_accept": 214,
+            "false_rollback": 412,
+            "tie": 1176
+          },
+          "regret": 0.02270424849277895
+        }
+      },
+      {
+        "gain": -0.0003434657813742581,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01570340399534304,
+            "false_rollback": 0.028074765708752787,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 846,
+            "false_accept": 350,
+            "false_rollback": 496,
+            "tie": 1008
+          },
+          "regret": 0.04377816970409582
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016791276181254453,
+            "false_rollback": 0.026643427741467114,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 374,
+            "false_rollback": 470,
+            "tie": 1008
+          },
+          "regret": 0.043434703922721564
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 20
+    },
+    "slot": "g3-c2-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 40,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 2,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.00014911682349240743,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006706791940371952,
+            "false_rollback": 0.00767756971503501,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 496,
+            "false_accept": 111,
+            "false_rollback": 149,
+            "tie": 324
+          },
+          "regret": 0.014384361655406961
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006471786941259646,
+            "false_rollback": 0.008061691537639722,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 498,
+            "false_accept": 110,
+            "false_rollback": 148,
+            "tie": 324
+          },
+          "regret": 0.014533478478899369
+        }
+      },
+      {
+        "gain": 7.716049382716292e-06,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008839285714285708,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 507,
+            "false_accept": 22,
+            "false_rollback": 95,
+            "tie": 456
+          },
+          "regret": 0.011107804232804224
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008847001763668422,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.01111552028218694
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": 0,
+      "carry": 40,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g4-c2-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 3,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c3-shared"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": -25,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": -10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 3,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.003528265107212533,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.027547758284600463,
+            "false_rollback": 0.02114424951267065,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1236,
+            "false_accept": 428,
+            "false_rollback": 292,
+            "tie": 744
+          },
+          "regret": 0.04869200779727111
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.00030419846489427096,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016121884048415788,
+            "false_rollback": 0.01244138000186805,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1380,
+            "false_accept": 488,
+            "false_rollback": 304,
+            "tie": 528
+          },
+          "regret": 0.02856326405028384
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": -25,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": -10
+    },
+    "slot": "g2-c3-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": -12,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "history",
+    "before": {
+      "audit": -25,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": -10
+    },
+    "chain": 3,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0009608113909189281,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01313079592649487,
+            "false_rollback": 0.009091210793719747,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 932,
+            "false_accept": 350,
+            "false_rollback": 242,
+            "tie": 1176
+          },
+          "regret": 0.022222006720214616
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.013894104037473225,
+            "false_rollback": 0.007367091291822463,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 946,
+            "false_accept": 362,
+            "false_rollback": 216,
+            "tie": 1176
+          },
+          "regret": 0.021261195329295688
+        }
+      },
+      {
+        "gain": -0.0022367465504720477,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.02067727173173807,
+            "false_rollback": 0.021908427568558354,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 868,
+            "false_accept": 460,
+            "false_rollback": 364,
+            "tie": 1008
+          },
+          "regret": 0.042585699300296424
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.02081483786930421,
+            "false_rollback": 0.019534114880520162,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 894,
+            "false_accept": 468,
+            "false_rollback": 330,
+            "tie": 1008
+          },
+          "regret": 0.04034895274982438
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": -12,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g3-c3-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": -25,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": -10
+    },
+    "arm": "history",
+    "before": {
+      "audit": -12,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "chain": 3,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0005273206938331883,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008612177899874476,
+            "false_rollback": 0.005985035367551549,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 500,
+            "false_accept": 150,
+            "false_rollback": 106,
+            "tie": 324
+          },
+          "regret": 0.014597213267426024
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.007865581501104158,
+            "false_rollback": 0.006204311072488676,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 502,
+            "false_accept": 140,
+            "false_rollback": 114,
+            "tie": 324
+          },
+          "regret": 0.014069892573592835
+        }
+      },
+      {
+        "gain": 0.0003571428571428562,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008042328042328042,
+            "false_rollback": 0.0033355379188712525,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 516,
+            "false_accept": 70,
+            "false_rollback": 38,
+            "tie": 456
+          },
+          "regret": 0.011377865961199295
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008042328042328042,
+            "false_rollback": 0.003692680776014109,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 512,
+            "false_accept": 70,
+            "false_rollback": 42,
+            "tie": 456
+          },
+          "regret": 0.011735008818342151
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": -25,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": -10
+    },
+    "slot": "g4-c3-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 3,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c3-shared"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 3,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0008313840155945509,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.020481481481481566,
+            "false_rollback": 0.03257017543859663,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1220,
+            "false_accept": 308,
+            "false_rollback": 428,
+            "tie": 744
+          },
+          "regret": 0.0530516569200782
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.0016768578955754752,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01099766423818861,
+            "false_rollback": 0.018938259242776437,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1385,
+            "false_accept": 343,
+            "false_rollback": 444,
+            "tie": 528
+          },
+          "regret": 0.029935923480965045
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": 0,
+      "carry": 35,
+      "gate": -10000,
+      "penalty": 15
+    },
+    "slot": "g2-c3-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 3,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0003281578371184084,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.010173194653481403,
+            "false_rollback": 0.012859211676415953,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 896,
+            "false_accept": 224,
+            "false_rollback": 404,
+            "tie": 1176
+          },
+          "regret": 0.023032406329897358
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.009542368556705485,
+            "false_rollback": 0.013161879936073465,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 898,
+            "false_accept": 214,
+            "false_rollback": 412,
+            "tie": 1176
+          },
+          "regret": 0.02270424849277895
+        }
+      },
+      {
+        "gain": 0.0006009844266924927,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.017138522898871543,
+            "false_rollback": 0.02569519659715753,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 860,
+            "false_accept": 386,
+            "false_rollback": 446,
+            "tie": 1008
+          },
+          "regret": 0.04283371949602907
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016791276181254453,
+            "false_rollback": 0.026643427741467114,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 374,
+            "false_rollback": 470,
+            "tie": 1008
+          },
+          "regret": 0.043434703922721564
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g3-c3-state"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "chain": 3,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0005963504922801878,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006471786941259646,
+            "false_rollback": 0.008061691537639722,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 498,
+            "false_accept": 110,
+            "false_rollback": 148,
+            "tie": 324
+          },
+          "regret": 0.014533478478899369
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0069713477669074275,
+            "false_rollback": 0.006965780219711753,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 502,
+            "false_accept": 114,
+            "false_rollback": 140,
+            "tie": 324
+          },
+          "regret": 0.013937127986619181
+        }
+      },
+      {
+        "gain": -0.00024691358024691266,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008847001763668422,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.01111552028218694
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.00860008818342151,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 510,
+            "false_accept": 22,
+            "false_rollback": 92,
+            "tie": 456
+          },
+          "regret": 0.010868606701940028
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g4-c3-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 4,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c4-shared"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 4,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0006959064327485415,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.023994152046783714,
+            "false_rollback": 0.028922027290448467,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1226,
+            "false_accept": 346,
+            "false_rollback": 384,
+            "tie": 744
+          },
+          "regret": 0.05291617933723219
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.00016423956221465336,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0128034347580038,
+            "false_rollback": 0.015619870389600424,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1386,
+            "false_accept": 400,
+            "false_rollback": 386,
+            "tie": 528
+          },
+          "regret": 0.028423305147604223
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g2-c4-history"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 4,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -3.053232443913159e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.00929545497645857,
+            "false_rollback": 0.01343932584075951,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 892,
+            "false_accept": 212,
+            "false_rollback": 420,
+            "tie": 1176
+          },
+          "regret": 0.02273478081721808
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.009542368556705485,
+            "false_rollback": 0.013161879936073465,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 898,
+            "false_accept": 214,
+            "false_rollback": 412,
+            "tie": 1176
+          },
+          "regret": 0.02270424849277895
+        }
+      },
+      {
+        "gain": -0.00017401528512638736,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016284377125335786,
+            "false_rollback": 0.027324342082512165,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 356,
+            "false_rollback": 488,
+            "tie": 1008
+          },
+          "regret": 0.04360871920784795
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016791276181254453,
+            "false_rollback": 0.026643427741467114,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 374,
+            "false_rollback": 470,
+            "tie": 1008
+          },
+          "regret": 0.043434703922721564
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 15
+    },
+    "slot": "g3-c4-history"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 4,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -1.1991640113749591e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.007245247728596471,
+            "false_rollback": 0.007300222390416648,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 500,
+            "false_accept": 134,
+            "false_rollback": 122,
+            "tie": 324
+          },
+          "regret": 0.014545470119013118
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006471786941259646,
+            "false_rollback": 0.008061691537639722,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 498,
+            "false_accept": 110,
+            "false_rollback": 148,
+            "tie": 324
+          },
+          "regret": 0.014533478478899369
+        }
+      },
+      {
+        "gain": -0.0008664021164021245,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.008042328042328042,
+            "false_rollback": 0.003939594356261023,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 508,
+            "false_accept": 70,
+            "false_rollback": 46,
+            "tie": 456
+          },
+          "regret": 0.011981922398589065
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008847001763668422,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.01111552028218694
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": -20,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 11
+    },
+    "slot": "g4-c4-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 4,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c4-shared"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 4,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 7.602339181286139e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.02046198830409365,
+            "false_rollback": 0.03168226120857713,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1228,
+            "false_accept": 304,
+            "false_rollback": 424,
+            "tie": 744
+          },
+          "regret": 0.052144249512670784
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.0019520554154510844,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.010239472932359718,
+            "false_rollback": 0.01997164806848094,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1384,
+            "false_accept": 322,
+            "false_rollback": 466,
+            "tie": 528
+          },
+          "regret": 0.030211121000840654
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 20
+    },
+    "slot": "g2-c4-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 4,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0003281578371184084,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.010173194653481403,
+            "false_rollback": 0.012859211676415953,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 896,
+            "false_accept": 224,
+            "false_rollback": 404,
+            "tie": 1176
+          },
+          "regret": 0.023032406329897358
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.009542368556705485,
+            "false_rollback": 0.013161879936073465,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 898,
+            "false_accept": 214,
+            "false_rollback": 412,
+            "tie": 1176
+          },
+          "regret": 0.02270424849277895
+        }
+      },
+      {
+        "gain": 0.0006009844266924927,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.017138522898871543,
+            "false_rollback": 0.02569519659715753,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 860,
+            "false_accept": 386,
+            "false_rollback": 446,
+            "tie": 1008
+          },
+          "regret": 0.04283371949602907
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016791276181254453,
+            "false_rollback": 0.026643427741467114,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 374,
+            "false_rollback": 470,
+            "tie": 1008
+          },
+          "regret": 0.043434703922721564
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g3-c4-state"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "chain": 4,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0005963504922801878,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006471786941259646,
+            "false_rollback": 0.008061691537639722,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 498,
+            "false_accept": 110,
+            "false_rollback": 148,
+            "tie": 324
+          },
+          "regret": 0.014533478478899369
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0069713477669074275,
+            "false_rollback": 0.006965780219711753,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 502,
+            "false_accept": 114,
+            "false_rollback": 140,
+            "tie": 324
+          },
+          "regret": 0.013937127986619181
+        }
+      },
+      {
+        "gain": -0.00024691358024691266,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008847001763668422,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.01111552028218694
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.00860008818342151,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 510,
+            "false_accept": 22,
+            "false_rollback": 92,
+            "tie": 456
+          },
+          "regret": 0.010868606701940028
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g4-c4-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 5,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c5-shared"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 5,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0006959064327485415,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.023994152046783714,
+            "false_rollback": 0.028922027290448467,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1226,
+            "false_accept": 346,
+            "false_rollback": 384,
+            "tie": 744
+          },
+          "regret": 0.05291617933723219
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.00016423956221465336,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0128034347580038,
+            "false_rollback": 0.015619870389600424,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1386,
+            "false_accept": 400,
+            "false_rollback": 386,
+            "tie": 528
+          },
+          "regret": 0.028423305147604223
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g2-c5-history"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 5,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -3.053232443913159e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.00929545497645857,
+            "false_rollback": 0.01343932584075951,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 892,
+            "false_accept": 212,
+            "false_rollback": 420,
+            "tie": 1176
+          },
+          "regret": 0.02273478081721808
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.009542368556705485,
+            "false_rollback": 0.013161879936073465,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 898,
+            "false_accept": 214,
+            "false_rollback": 412,
+            "tie": 1176
+          },
+          "regret": 0.02270424849277895
+        }
+      },
+      {
+        "gain": -0.00017401528512638736,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016284377125335786,
+            "false_rollback": 0.027324342082512165,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 356,
+            "false_rollback": 488,
+            "tie": 1008
+          },
+          "regret": 0.04360871920784795
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016791276181254453,
+            "false_rollback": 0.026643427741467114,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 374,
+            "false_rollback": 470,
+            "tie": 1008
+          },
+          "regret": 0.043434703922721564
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 15
+    },
+    "slot": "g3-c5-history"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 5,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.00014724799646169233,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006661180880653585,
+            "false_rollback": 0.0077250496017840925,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 497,
+            "false_accept": 111,
+            "false_rollback": 148,
+            "tie": 324
+          },
+          "regret": 0.014386230482437676
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006471786941259646,
+            "false_rollback": 0.008061691537639722,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 498,
+            "false_accept": 110,
+            "false_rollback": 148,
+            "tie": 324
+          },
+          "regret": 0.014533478478899369
+        }
+      },
+      {
+        "gain": -0.00011574074074074091,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008962742504409163,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 505,
+            "false_accept": 22,
+            "false_rollback": 97,
+            "tie": 456
+          },
+          "regret": 0.011231261022927682
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008847001763668422,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.01111552028218694
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": 0,
+      "carry": 45,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g4-c5-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 5,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c5-shared"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 5,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0006959064327485415,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.023994152046783714,
+            "false_rollback": 0.028922027290448467,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1226,
+            "false_accept": 346,
+            "false_rollback": 384,
+            "tie": 744
+          },
+          "regret": 0.05291617933723219
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.00016423956221465336,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0128034347580038,
+            "false_rollback": 0.015619870389600424,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1386,
+            "false_accept": 400,
+            "false_rollback": 386,
+            "tie": 528
+          },
+          "regret": 0.028423305147604223
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g2-c5-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 5,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0003281578371184084,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.010173194653481403,
+            "false_rollback": 0.012859211676415953,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 896,
+            "false_accept": 224,
+            "false_rollback": 404,
+            "tie": 1176
+          },
+          "regret": 0.023032406329897358
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.009542368556705485,
+            "false_rollback": 0.013161879936073465,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 898,
+            "false_accept": 214,
+            "false_rollback": 412,
+            "tie": 1176
+          },
+          "regret": 0.02270424849277895
+        }
+      },
+      {
+        "gain": 0.0006009844266924927,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.017138522898871543,
+            "false_rollback": 0.02569519659715753,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 860,
+            "false_accept": 386,
+            "false_rollback": 446,
+            "tie": 1008
+          },
+          "regret": 0.04283371949602907
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016791276181254453,
+            "false_rollback": 0.026643427741467114,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 374,
+            "false_rollback": 470,
+            "tie": 1008
+          },
+          "regret": 0.043434703922721564
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g3-c5-state"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "chain": 5,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0006379124267653375,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006931946663676538,
+            "false_rollback": 0.007643093749707981,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 499,
+            "false_accept": 110,
+            "false_rollback": 147,
+            "tie": 324
+          },
+          "regret": 0.014575040413384519
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0069713477669074275,
+            "false_rollback": 0.006965780219711753,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 502,
+            "false_accept": 114,
+            "false_rollback": 140,
+            "tie": 324
+          },
+          "regret": 0.013937127986619181
+        }
+      },
+      {
+        "gain": -0.0003163580246913558,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008916446208112867,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.011184964726631384
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.00860008818342151,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 510,
+            "false_accept": 22,
+            "false_rollback": 92,
+            "tie": 456
+          },
+          "regret": 0.010868606701940028
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": 0,
+      "carry": 35,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g4-c5-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 6,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c6-shared"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 6,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0006959064327485415,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.023994152046783714,
+            "false_rollback": 0.028922027290448467,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1226,
+            "false_accept": 346,
+            "false_rollback": 384,
+            "tie": 744
+          },
+          "regret": 0.05291617933723219
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.00016423956221465336,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0128034347580038,
+            "false_rollback": 0.015619870389600424,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1386,
+            "false_accept": 400,
+            "false_rollback": 386,
+            "tie": 528
+          },
+          "regret": 0.028423305147604223
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 0
+    },
+    "slot": "g2-c6-history"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 6,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -3.053232443913159e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.00929545497645857,
+            "false_rollback": 0.01343932584075951,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 892,
+            "false_accept": 212,
+            "false_rollback": 420,
+            "tie": 1176
+          },
+          "regret": 0.02273478081721808
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.009542368556705485,
+            "false_rollback": 0.013161879936073465,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 898,
+            "false_accept": 214,
+            "false_rollback": 412,
+            "tie": 1176
+          },
+          "regret": 0.02270424849277895
+        }
+      },
+      {
+        "gain": -0.00017401528512638736,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016284377125335786,
+            "false_rollback": 0.027324342082512165,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 356,
+            "false_rollback": 488,
+            "tie": 1008
+          },
+          "regret": 0.04360871920784795
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016791276181254453,
+            "false_rollback": 0.026643427741467114,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 374,
+            "false_rollback": 470,
+            "tie": 1008
+          },
+          "regret": 0.043434703922721564
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 15
+    },
+    "slot": "g3-c6-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 9
+    },
+    "arm": "history",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 6,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 8.417508417508761e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006850574820047525,
+            "false_rollback": 0.0075987285746767575,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 498,
+            "false_accept": 112,
+            "false_rollback": 146,
+            "tie": 324
+          },
+          "regret": 0.014449303394724281
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006471786941259646,
+            "false_rollback": 0.008061691537639722,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 498,
+            "false_accept": 110,
+            "false_rollback": 148,
+            "tie": 324
+          },
+          "regret": 0.014533478478899369
+        }
+      },
+      {
+        "gain": 0.0,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008847001763668422,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.01111552028218694
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008847001763668422,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.01111552028218694
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 9
+    },
+    "slot": "g4-c6-history"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 0,
+      "gate": 0,
+      "penalty": 0
+    },
+    "chain": 6,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.010864691566021014,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0047192654522995835,
+            "false_rollback": 0.014983978378885232,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 844,
+            "false_accept": 158,
+            "false_rollback": 462,
+            "tie": 1236
+          },
+          "regret": 0.019703243831184818
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.001686464934594949,
+            "false_reject": 0.02064253320666527,
+            "false_rollback": 0.008238937255945614,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 604,
+            "false_accept": 38,
+            "false_reject": 612,
+            "false_rollback": 210,
+            "tie": 1236
+          },
+          "regret": 0.03056793539720583
+        }
+      },
+      {
+        "gain": 0.009532911282061232,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0023631368682523936,
+            "false_rollback": 0.0034172073340839517,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1552,
+            "false_accept": 220,
+            "false_rollback": 268,
+            "tie": 660
+          },
+          "regret": 0.005780344202336345
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0006386063397758936,
+            "false_reject": 0.008645459164377367,
+            "false_rollback": 0.006029189980244315,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1394,
+            "false_accept": 46,
+            "false_reject": 420,
+            "false_rollback": 180,
+            "tie": 660
+          },
+          "regret": 0.015313255484397577
+        }
+      }
+    ],
+    "gen": 1,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g1-c6-shared"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 6,
+    "error": null,
+    "evidence": [
+      {
+        "gain": -0.0008313840155945509,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.020481481481481566,
+            "false_rollback": 0.03257017543859663,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1220,
+            "false_accept": 308,
+            "false_rollback": 428,
+            "tie": 744
+          },
+          "regret": 0.0530516569200782
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.021684210526315875,
+            "false_rollback": 0.03053606237816777,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1230,
+            "false_accept": 316,
+            "false_rollback": 410,
+            "tie": 744
+          },
+          "regret": 0.052220272904483646
+        }
+      },
+      {
+        "gain": -0.0016768578955754752,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01099766423818861,
+            "false_rollback": 0.018938259242776437,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1385,
+            "false_accept": 343,
+            "false_rollback": 444,
+            "tie": 528
+          },
+          "regret": 0.029935923480965045
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01205498002824065,
+            "false_rollback": 0.016204085557148924,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 1406,
+            "false_accept": 364,
+            "false_rollback": 402,
+            "tie": 528
+          },
+          "regret": 0.02825906558538957
+        }
+      }
+    ],
+    "gen": 2,
+    "proposal": {
+      "audit": 0,
+      "carry": 35,
+      "gate": -10000,
+      "penalty": 15
+    },
+    "slot": "g2-c6-state"
+  },
+  {
+    "action": "rollback",
+    "after": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 6,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 5.6616687441068264e-05,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.0088013605934753,
+            "false_rollback": 0.013846271211862583,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 890,
+            "false_accept": 206,
+            "false_rollback": 428,
+            "tie": 1176
+          },
+          "regret": 0.02264763180533788
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.009542368556705485,
+            "false_rollback": 0.013161879936073465,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 898,
+            "false_accept": 214,
+            "false_rollback": 412,
+            "tie": 1176
+          },
+          "regret": 0.02270424849277895
+        }
+      },
+      {
+        "gain": -0.0003434657813742581,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.01570340399534304,
+            "false_rollback": 0.028074765708752787,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 846,
+            "false_accept": 350,
+            "false_rollback": 496,
+            "tie": 1008
+          },
+          "regret": 0.04377816970409582
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.016791276181254453,
+            "false_rollback": 0.026643427741467114,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 848,
+            "false_accept": 374,
+            "false_rollback": 470,
+            "tie": 1008
+          },
+          "regret": 0.043434703922721564
+        }
+      }
+    ],
+    "gen": 3,
+    "proposal": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 20
+    },
+    "slot": "g3-c6-state"
+  },
+  {
+    "action": "accept",
+    "after": {
+      "audit": 0,
+      "carry": 40,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "arm": "state",
+    "before": {
+      "audit": 0,
+      "carry": 50,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "chain": 6,
+    "error": null,
+    "evidence": [
+      {
+        "gain": 0.00014911682349240743,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006706791940371952,
+            "false_rollback": 0.00767756971503501,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 496,
+            "false_accept": 111,
+            "false_rollback": 149,
+            "tie": 324
+          },
+          "regret": 0.014384361655406961
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.006471786941259646,
+            "false_rollback": 0.008061691537639722,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 498,
+            "false_accept": 110,
+            "false_rollback": 148,
+            "tie": 324
+          },
+          "regret": 0.014533478478899369
+        }
+      },
+      {
+        "gain": 7.716049382716292e-06,
+        "new": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008839285714285708,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 507,
+            "false_accept": 22,
+            "false_rollback": 95,
+            "tie": 456
+          },
+          "regret": 0.011107804232804224
+        },
+        "old": {
+          "contributions": {
+            "correct": 0.0,
+            "false_accept": 0.002268518518518518,
+            "false_rollback": 0.008847001763668422,
+            "tie": 0.0
+          },
+          "counts": {
+            "correct": 506,
+            "false_accept": 22,
+            "false_rollback": 96,
+            "tie": 456
+          },
+          "regret": 0.01111552028218694
+        }
+      }
+    ],
+    "gen": 4,
+    "proposal": {
+      "audit": 0,
+      "carry": 40,
+      "gate": -10000,
+      "penalty": 10
+    },
+    "slot": "g4-c6-state"
+  }
+]

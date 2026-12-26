@@ -1,0 +1,118 @@
+{
+  "effort": "ultra",
+  "families": [
+    [
+      "Maciel_2024",
+      "Anmarkrud_2021",
+      "Wolters_2018",
+      "Giesen_2021",
+      "Smid_2019"
+    ],
+    [
+      "Oud_2018",
+      "Viguie_2020",
+      "Leenaars_2019",
+      "Wijnen_2024",
+      "Mohamed_2023"
+    ],
+    [
+      "van_Heugten_Breurkes_2022",
+      "Moran_2020",
+      "Meijboom_2021",
+      "Hamaker_2022",
+      "Greca_2023"
+    ],
+    [
+      "Mejean_2024",
+      "Hilfiker_2017",
+      "Low_2023",
+      "Abgaz_2023",
+      "Muthu_2020"
+    ],
+    [
+      "Seghers_2022",
+      "Cozim-Melges_2024",
+      "Kapuka_2021",
+      "Sanchez-Gomez_2024",
+      "Walker_2018"
+    ],
+    [
+      "Ali_2024",
+      "van_der_Valk_2021",
+      "Dornauer_2023",
+      "Quevedo_2023",
+      "Boersma-van_Dam_2024"
+    ],
+    [
+      "Williamson_2023",
+      "Harms_2024",
+      "Fejza_2023",
+      "Rinne_2021"
+    ],
+    [
+      "Pinos-Cisneros_2023",
+      "Brouwer_2019",
+      "Eggmann_2023",
+      "Dolinska_2022"
+    ]
+  ],
+  "requested": "gpt-6.3-astra",
+  "sha": {
+    "docs/rsi/screening-study/external/PROTOCOL.md": "effa19236b2f9a4baf8e224a822a535ec1bb48a5dcf471e605abdcbf16dd6aa6",
+    "docs/rsi/screening-study/external/cohorts.json": "a49d234a17d070922a0553b00fb450da854b00a46b125fc21ecd47e600ea4859",
+    "docs/rsi/screening-study/governance/PROTOCOL.md": "a4938cb71bc8e3abac02beb9f1b5246484883df855e312b1ddc7026df574d917",
+    "docs/rsi/screening-study/locked.json": "3cf21d979c1d5a2b46abe9e9ca66f6a46d4b509f539b474eb2473913e90fcf15",
+    "scripts/evidence_lab/govern_screening.py": "864764c0f31e43fe2dc1baa21aef920f1849c1a7467696a6f338180e73e0d472",
+    "scripts/evidence_lab/score_governance.py": "186a62e1d45e63088b8a8b17bf1e27f8ef89258a26ab1060b3a0c54b494da75c",
+    "scripts/evidence_lab/score_screening.py": "0f12bbbb94624c4a522a6809531f10ba7b2df4664fb4e67cf1ebe77ec9db6ba7",
+    "scripts/evidence_lab/screen_directed.py": "91708e30ab54e9f4cf039a55d141770b64052ee2cfd93cad1b4c4507e8d8a733",
+    "src/agent/scientist/evidence_lab/governance_transfer.py": "4f19b769d5d2ad92c0721ea20026fd5a80fcbb2eab03f932ed80a8d474abb8e5",
+    "src/agent/scientist/evidence_lab/screening.py": "0979e2ab191ee2a75d0d0e34c9b4cdff54e13ceeee578660735726e44114e7b6",
+    "src/agent/scientist/literature_fallback/desktop.py": "5d05ee833f9a7b8b38976a586571713aaa8bbcf9ba0624a010bbf53ecce4291f"
+  },
+  "slots": [
+    "g1-c1-shared",
+    "g1-c2-shared",
+    "g1-c3-shared",
+    "g1-c4-shared",
+    "g1-c5-shared",
+    "g1-c6-shared",
+    "g2-c1-history",
+    "g2-c1-state",
+    "g2-c2-state",
+    "g2-c2-history",
+    "g2-c3-history",
+    "g2-c3-state",
+    "g2-c4-state",
+    "g2-c4-history",
+    "g2-c5-history",
+    "g2-c5-state",
+    "g2-c6-state",
+    "g2-c6-history",
+    "g3-c1-state",
+    "g3-c1-history",
+    "g3-c2-history",
+    "g3-c2-state",
+    "g3-c3-state",
+    "g3-c3-history",
+    "g3-c4-history",
+    "g3-c4-state",
+    "g3-c5-state",
+    "g3-c5-history",
+    "g3-c6-history",
+    "g3-c6-state",
+    "g4-c1-history",
+    "g4-c1-state",
+    "g4-c2-state",
+    "g4-c2-history",
+    "g4-c3-history",
+    "g4-c3-state",
+    "g4-c4-state",
+    "g4-c4-history",
+    "g4-c5-history",
+    "g4-c5-state",
+    "g4-c6-state",
+    "g4-c6-history"
+  ],
+  "timeout": 360
+}
