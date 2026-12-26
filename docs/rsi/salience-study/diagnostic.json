@@ -1,0 +1,252 @@
+{
+  "adjusted": {
+    "both_future": 91.478182,
+    "flexible_future": 107.13174,
+    "grid_deploy": {
+      "always": -0.216527,
+      "costs": {
+        "A": {
+          "actions": 61,
+          "mistakes": 25,
+          "regret": 4.079308,
+          "terminal": 7.435035,
+          "ties": 0
+        },
+        "R": {
+          "actions": 65,
+          "mistakes": 34,
+          "regret": 5.23449,
+          "terminal": 10.634238,
+          "ties": 0
+        },
+        "W": {
+          "actions": 16,
+          "mistakes": 4,
+          "regret": 3.69716,
+          "terminal": 0.724617,
+          "ties": 0
+        }
+      },
+      "deployed": 5.560985,
+      "hindsight_gate": 18.571943,
+      "never_withdraw": 3.313602,
+      "proposed": 1.530315
+    },
+    "grid_offer": {
+      "always": 3.617488,
+      "costs": {
+        "A": {
+          "actions": 67,
+          "mistakes": 23,
+          "regret": 2.040496,
+          "terminal": 3.8685,
+          "ties": 0
+        },
+        "R": {
+          "actions": 62,
+          "mistakes": 32,
+          "regret": 2.934457,
+          "terminal": 5.323389,
+          "ties": 0
+        },
+        "W": {
+          "actions": 13,
+          "mistakes": 5,
+          "regret": 1.876259,
+          "terminal": 0.519234,
+          "ties": 0
+        }
+      },
+      "deployed": 6.161484,
+      "hindsight_gate": 13.012696,
+      "never_withdraw": 5.267191,
+      "proposed": 4.227238
+    },
+    "linear": {
+      "always": 3.090322,
+      "costs": {
+        "A": {
+          "actions": 61,
+          "mistakes": 25,
+          "regret": 2.907863,
+          "terminal": 5.092806,
+          "ties": 0
+        },
+        "R": {
+          "actions": 63,
+          "mistakes": 31,
+          "regret": 3.169613,
+          "terminal": 6.307105,
+          "ties": 0
+        },
+        "W": {
+          "actions": 18,
+          "mistakes": 5,
+          "regret": 2.616803,
+          "terminal": 0.782943,
+          "ties": 0
+        }
+      },
+      "deployed": 6.597204,
+      "hindsight_gate": 15.291483,
+      "never_withdraw": 5.296997,
+      "proposed": 2.960191
+    },
+    "quarter": {
+      "always": 4.749347,
+      "costs": {
+        "A": {
+          "actions": 70,
+          "mistakes": 24,
+          "regret": 1.744767,
+          "terminal": 3.143692,
+          "ties": 0
+        },
+        "R": {
+          "actions": 58,
+          "mistakes": 34,
+          "regret": 2.428549,
+          "terminal": 4.496553,
+          "ties": 0
+        },
+        "W": {
+          "actions": 14,
+          "mistakes": 7,
+          "regret": 1.401307,
+          "terminal": 0.484555,
+          "ties": 0
+        }
+      },
+      "deployed": 5.619059,
+      "hindsight_gate": 11.193682,
+      "never_withdraw": 5.104071,
+      "proposed": 5.230521
+    },
+    "terminal_future": 141.390471
+  },
+  "title": {
+    "both_future": 112.666247,
+    "flexible_future": 124.549747,
+    "grid_deploy": {
+      "always": 16.599229,
+      "costs": {
+        "A": {
+          "actions": 61,
+          "mistakes": 22,
+          "regret": 5.30691,
+          "terminal": 8.029811,
+          "ties": 0
+        },
+        "R": {
+          "actions": 65,
+          "mistakes": 31,
+          "regret": 6.246334,
+          "terminal": 8.336009,
+          "ties": 0
+        },
+        "W": {
+          "actions": 16,
+          "mistakes": 10,
+          "regret": 3.240836,
+          "terminal": 1.509415,
+          "ties": 0
+        }
+      },
+      "deployed": 17.113906,
+      "hindsight_gate": 31.907987,
+      "never_withdraw": 17.737092,
+      "proposed": 22.849968
+    },
+    "grid_offer": {
+      "always": 15.941214,
+      "costs": {
+        "A": {
+          "actions": 61,
+          "mistakes": 22,
+          "regret": 5.30691,
+          "terminal": 8.029811,
+          "ties": 0
+        },
+        "R": {
+          "actions": 65,
+          "mistakes": 31,
+          "regret": 6.210889,
+          "terminal": 8.276724,
+          "ties": 0
+        },
+        "W": {
+          "actions": 16,
+          "mistakes": 10,
+          "regret": 3.240836,
+          "terminal": 1.509415,
+          "ties": 0
+        }
+      },
+      "deployed": 16.491336,
+      "hindsight_gate": 31.249972,
+      "never_withdraw": 17.114522,
+      "proposed": 21.895677
+    },
+    "linear": {
+      "always": 16.604599,
+      "costs": {
+        "A": {
+          "actions": 63,
+          "mistakes": 27,
+          "regret": 4.606946,
+          "terminal": 7.00706,
+          "ties": 0
+        },
+        "R": {
+          "actions": 67,
+          "mistakes": 32,
+          "regret": 7.689241,
+          "terminal": 11.427657,
+          "ties": 0
+        },
+        "W": {
+          "actions": 12,
+          "mistakes": 7,
+          "regret": 2.312523,
+          "terminal": 2.329316,
+          "ties": 0
+        }
+      },
+      "deployed": 16.188123,
+      "hindsight_gate": 30.796834,
+      "never_withdraw": 16.793786,
+      "proposed": 23.897893
+    },
+    "quarter": {
+      "always": 12.669301,
+      "costs": {
+        "A": {
+          "actions": 70,
+          "mistakes": 23,
+          "regret": 1.972014,
+          "terminal": 2.837025,
+          "ties": 0
+        },
+        "R": {
+          "actions": 58,
+          "mistakes": 32,
+          "regret": 2.605181,
+          "terminal": 3.899713,
+          "ties": 0
+        },
+        "W": {
+          "actions": 14,
+          "mistakes": 9,
+          "regret": 1.335881,
+          "terminal": 1.230894,
+          "ties": 0
+        }
+      },
+      "deployed": 11.730625,
+      "hindsight_gate": 17.643701,
+      "never_withdraw": 11.892681,
+      "proposed": 15.691446
+    },
+    "terminal_future": 171.567137
+  }
+}

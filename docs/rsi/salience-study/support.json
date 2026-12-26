@@ -1,0 +1,776 @@
+{
+  "by_parent": {
+    "adjusted": {
+      "adequate": true,
+      "brier": 0.13003889189842757,
+      "models": {
+        "grid": {
+          "deploy": {
+            "program": {
+              "edit": [
+                "add",
+                [
+                  "mul",
+                  0.5,
+                  "d"
+                ],
+                [
+                  "mul",
+                  0.125,
+                  "m"
+                ]
+              ],
+              "keep": [
+                "add",
+                "a",
+                "b"
+              ],
+              "trial": "a"
+            },
+            "score": 700580.6932605819
+          },
+          "offer": {
+            "program": {
+              "edit": [
+                "add",
+                [
+                  "mul",
+                  0.25,
+                  "d"
+                ],
+                [
+                  "mul",
+                  0.125,
+                  "m"
+                ]
+              ],
+              "keep": [
+                "add",
+                "a",
+                "b"
+              ],
+              "trial": "a"
+            },
+            "score": 564460.7381018518
+          }
+        },
+        "regression": [
+          -0.0370475424,
+          0.6323856854,
+          0.1215075255,
+          0.1506110664,
+          -0.3620995941,
+          -0.2515935697,
+          0.0149261963,
+          -0.3125653226,
+          -0.1993032058
+        ]
+      },
+      "reports": {
+        "agree": {
+          "A": {
+            "count": 48,
+            "negative": 14,
+            "positive": 17
+          },
+          "R": {
+            "count": 77,
+            "negative": 22,
+            "positive": 16
+          },
+          "W": {
+            "count": 17,
+            "negative": 8,
+            "positive": 5
+          },
+          "deployed": {
+            "bp": 2.543476,
+            "negative": 16,
+            "positive": 20,
+            "sd": 22.840489
+          },
+          "proposed": {
+            "bp": 1.129933,
+            "negative": 29,
+            "positive": 24,
+            "sd": 47.963324
+          },
+          "regret": {
+            "bp": 12.171983,
+            "negative": 0,
+            "positive": 39,
+            "sd": 17.014173
+          }
+        },
+        "grid_deploy": {
+          "A": {
+            "count": 61,
+            "negative": 19,
+            "positive": 23
+          },
+          "R": {
+            "count": 66,
+            "negative": 21,
+            "positive": 18
+          },
+          "W": {
+            "count": 15,
+            "negative": 8,
+            "positive": 4
+          },
+          "deployed": {
+            "bp": 7.005807,
+            "negative": 20,
+            "positive": 26,
+            "sd": 28.37948
+          },
+          "proposed": {
+            "bp": 2.732676,
+            "negative": 33,
+            "positive": 27,
+            "sd": 55.951969
+          },
+          "regret": {
+            "bp": 12.955187,
+            "negative": 0,
+            "positive": 41,
+            "sd": 17.863919
+          }
+        },
+        "grid_offer": {
+          "A": {
+            "count": 68,
+            "negative": 18,
+            "positive": 27
+          },
+          "R": {
+            "count": 62,
+            "negative": 20,
+            "positive": 16
+          },
+          "W": {
+            "count": 12,
+            "negative": 6,
+            "positive": 5
+          },
+          "deployed": {
+            "bp": 6.323489,
+            "negative": 18,
+            "positive": 31,
+            "sd": 16.86699
+          },
+          "proposed": {
+            "bp": 5.644607,
+            "negative": 27,
+            "positive": 33,
+            "sd": 31.436545
+          },
+          "regret": {
+            "bp": 6.833092,
+            "negative": 0,
+            "positive": 41,
+            "sd": 9.967992
+          }
+        },
+        "partial": {
+          "A": {
+            "count": 70,
+            "negative": 17,
+            "positive": 30
+          },
+          "R": {
+            "count": 60,
+            "negative": 22,
+            "positive": 15
+          },
+          "W": {
+            "count": 12,
+            "negative": 6,
+            "positive": 4
+          },
+          "deployed": {
+            "bp": 4.447112,
+            "negative": 14,
+            "positive": 34,
+            "sd": 10.065882
+          },
+          "proposed": {
+            "bp": 4.518094,
+            "negative": 27,
+            "positive": 33,
+            "sd": 19.112125
+          },
+          "regret": {
+            "bp": 4.101819,
+            "negative": 0,
+            "positive": 41,
+            "sd": 6.526302
+          }
+        },
+        "pooled": {
+          "A": {
+            "count": 57,
+            "negative": 15,
+            "positive": 22
+          },
+          "R": {
+            "count": 70,
+            "negative": 22,
+            "positive": 21
+          },
+          "W": {
+            "count": 15,
+            "negative": 9,
+            "positive": 4
+          },
+          "deployed": {
+            "bp": 2.659407,
+            "negative": 18,
+            "positive": 20,
+            "sd": 24.517278
+          },
+          "proposed": {
+            "bp": -3.570288,
+            "negative": 30,
+            "positive": 30,
+            "sd": 59.178488
+          },
+          "regret": {
+            "bp": 12.581734,
+            "negative": 0,
+            "positive": 38,
+            "sd": 17.361507
+          }
+        },
+        "quarter": {
+          "A": {
+            "count": 70,
+            "negative": 17,
+            "positive": 28
+          },
+          "R": {
+            "count": 58,
+            "negative": 17,
+            "positive": 18
+          },
+          "W": {
+            "count": 14,
+            "negative": 6,
+            "positive": 6
+          },
+          "deployed": {
+            "bp": 5.619059,
+            "negative": 14,
+            "positive": 36,
+            "sd": 14.885537
+          },
+          "proposed": {
+            "bp": 5.230521,
+            "negative": 25,
+            "positive": 35,
+            "sd": 26.421011
+          },
+          "regret": {
+            "bp": 5.574623,
+            "negative": 0,
+            "positive": 40,
+            "sd": 8.16832
+          }
+        },
+        "regression": {
+          "A": {
+            "count": 65,
+            "negative": 19,
+            "positive": 27
+          },
+          "R": {
+            "count": 62,
+            "negative": 19,
+            "positive": 20
+          },
+          "W": {
+            "count": 15,
+            "negative": 6,
+            "positive": 3
+          },
+          "deployed": {
+            "bp": 9.060443,
+            "negative": 18,
+            "positive": 29,
+            "sd": 27.278703
+          },
+          "proposed": {
+            "bp": 7.086216,
+            "negative": 30,
+            "positive": 30,
+            "sd": 40.349185
+          },
+          "regret": {
+            "bp": 8.4572,
+            "negative": 0,
+            "positive": 43,
+            "sd": 9.832405
+          }
+        },
+        "stratified": {
+          "A": {
+            "count": 40,
+            "negative": 17,
+            "positive": 13
+          },
+          "R": {
+            "count": 84,
+            "negative": 30,
+            "positive": 19
+          },
+          "W": {
+            "count": 18,
+            "negative": 7,
+            "positive": 7
+          },
+          "deployed": {
+            "bp": -3.496506,
+            "negative": 24,
+            "positive": 11,
+            "sd": 48.656716
+          },
+          "proposed": {
+            "bp": -18.420149,
+            "negative": 37,
+            "positive": 23,
+            "sd": 99.426566
+          },
+          "regret": {
+            "bp": 30.341163,
+            "negative": 0,
+            "positive": 46,
+            "sd": 36.960309
+          }
+        },
+        "unchanged": {
+          "A": {
+            "count": 0,
+            "negative": 0,
+            "positive": 0
+          },
+          "R": {
+            "count": 142,
+            "negative": 0,
+            "positive": 0
+          },
+          "W": {
+            "count": 0,
+            "negative": 0,
+            "positive": 0
+          },
+          "deployed": {
+            "bp": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0
+          },
+          "proposed": {
+            "bp": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0
+          },
+          "regret": {
+            "bp": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0
+          }
+        }
+      },
+      "support": 6
+    },
+    "title": {
+      "adequate": false,
+      "brier": 0.17228160452118055,
+      "models": {
+        "grid": {
+          "deploy": {
+            "program": {
+              "edit": [
+                "add",
+                [
+                  "mul",
+                  0.5,
+                  "d"
+                ],
+                [
+                  "mul",
+                  0.125,
+                  "m"
+                ]
+              ],
+              "keep": [
+                "add",
+                "a",
+                "b"
+              ],
+              "trial": "a"
+            },
+            "score": 1711390.6495089284
+          },
+          "offer": {
+            "program": {
+              "edit": [
+                "add",
+                [
+                  "mul",
+                  0.5,
+                  "d"
+                ],
+                [
+                  "mul",
+                  0.125,
+                  "m"
+                ]
+              ],
+              "keep": [
+                "add",
+                "a",
+                "b"
+              ],
+              "trial": "a"
+            },
+            "score": 2284996.7522982806
+          }
+        },
+        "regression": [
+          -0.0602205421,
+          0.2334324944,
+          0.1552809969,
+          0.0094727066,
+          0.0457635241,
+          0.2324489409,
+          -0.0438250265,
+          0.1178933021,
+          -0.171834887
+        ]
+      },
+      "reports": {
+        "agree": {
+          "A": {
+            "count": 60,
+            "negative": 17,
+            "positive": 27
+          },
+          "R": {
+            "count": 69,
+            "negative": 18,
+            "positive": 16
+          },
+          "W": {
+            "count": 13,
+            "negative": 6,
+            "positive": 5
+          },
+          "deployed": {
+            "bp": 17.294144,
+            "negative": 16,
+            "positive": 30,
+            "sd": 45.780215
+          },
+          "proposed": {
+            "bp": 21.34571,
+            "negative": 24,
+            "positive": 33,
+            "sd": 62.668559
+          },
+          "regret": {
+            "bp": 10.555981,
+            "negative": 0,
+            "positive": 34,
+            "sd": 16.656174
+          }
+        },
+        "grid_deploy": {
+          "A": {
+            "count": 61,
+            "negative": 18,
+            "positive": 26
+          },
+          "R": {
+            "count": 65,
+            "negative": 16,
+            "positive": 20
+          },
+          "W": {
+            "count": 16,
+            "negative": 4,
+            "positive": 6
+          },
+          "deployed": {
+            "bp": 17.113906,
+            "negative": 20,
+            "positive": 24,
+            "sd": 52.484052
+          },
+          "proposed": {
+            "bp": 22.849968,
+            "negative": 23,
+            "positive": 37,
+            "sd": 71.991814
+          },
+          "regret": {
+            "bp": 14.79408,
+            "negative": 0,
+            "positive": 40,
+            "sd": 19.675573
+          }
+        },
+        "grid_offer": {
+          "A": {
+            "count": 61,
+            "negative": 18,
+            "positive": 26
+          },
+          "R": {
+            "count": 65,
+            "negative": 16,
+            "positive": 20
+          },
+          "W": {
+            "count": 16,
+            "negative": 4,
+            "positive": 6
+          },
+          "deployed": {
+            "bp": 17.113906,
+            "negative": 20,
+            "positive": 24,
+            "sd": 52.484052
+          },
+          "proposed": {
+            "bp": 22.849968,
+            "negative": 23,
+            "positive": 37,
+            "sd": 71.991814
+          },
+          "regret": {
+            "bp": 14.79408,
+            "negative": 0,
+            "positive": 40,
+            "sd": 19.675573
+          }
+        },
+        "partial": {
+          "A": {
+            "count": 69,
+            "negative": 17,
+            "positive": 32
+          },
+          "R": {
+            "count": 57,
+            "negative": 15,
+            "positive": 18
+          },
+          "W": {
+            "count": 16,
+            "negative": 4,
+            "positive": 6
+          },
+          "deployed": {
+            "bp": 9.883405,
+            "negative": 14,
+            "positive": 33,
+            "sd": 23.747665
+          },
+          "proposed": {
+            "bp": 12.250002,
+            "negative": 21,
+            "positive": 39,
+            "sd": 28.392834
+          },
+          "regret": {
+            "bp": 4.301404,
+            "negative": 0,
+            "positive": 39,
+            "sd": 6.003674
+          }
+        },
+        "pooled": {
+          "A": {
+            "count": 52,
+            "negative": 15,
+            "positive": 25
+          },
+          "R": {
+            "count": 73,
+            "negative": 21,
+            "positive": 19
+          },
+          "W": {
+            "count": 17,
+            "negative": 8,
+            "positive": 6
+          },
+          "deployed": {
+            "bp": 10.946528,
+            "negative": 21,
+            "positive": 19,
+            "sd": 51.24195
+          },
+          "proposed": {
+            "bp": 7.511919,
+            "negative": 30,
+            "positive": 30,
+            "sd": 69.537055
+          },
+          "regret": {
+            "bp": 15.039247,
+            "negative": 0,
+            "positive": 41,
+            "sd": 20.564429
+          }
+        },
+        "quarter": {
+          "A": {
+            "count": 70,
+            "negative": 19,
+            "positive": 31
+          },
+          "R": {
+            "count": 58,
+            "negative": 13,
+            "positive": 19
+          },
+          "W": {
+            "count": 14,
+            "negative": 3,
+            "positive": 7
+          },
+          "deployed": {
+            "bp": 11.730625,
+            "negative": 14,
+            "positive": 33,
+            "sd": 26.922299
+          },
+          "proposed": {
+            "bp": 15.691446,
+            "negative": 20,
+            "positive": 40,
+            "sd": 35.933748
+          },
+          "regret": {
+            "bp": 5.913076,
+            "negative": 0,
+            "positive": 39,
+            "sd": 8.251862
+          }
+        },
+        "regression": {
+          "A": {
+            "count": 65,
+            "negative": 20,
+            "positive": 28
+          },
+          "R": {
+            "count": 66,
+            "negative": 15,
+            "positive": 21
+          },
+          "W": {
+            "count": 11,
+            "negative": 2,
+            "positive": 4
+          },
+          "deployed": {
+            "bp": 18.912861,
+            "negative": 12,
+            "positive": 30,
+            "sd": 51.939291
+          },
+          "proposed": {
+            "bp": 27.873225,
+            "negative": 23,
+            "positive": 37,
+            "sd": 76.082267
+          },
+          "regret": {
+            "bp": 14.27651,
+            "negative": 0,
+            "positive": 37,
+            "sd": 24.889936
+          }
+        },
+        "stratified": {
+          "A": {
+            "count": 47,
+            "negative": 16,
+            "positive": 18
+          },
+          "R": {
+            "count": 82,
+            "negative": 22,
+            "positive": 22
+          },
+          "W": {
+            "count": 13,
+            "negative": 7,
+            "positive": 4
+          },
+          "deployed": {
+            "bp": 9.517629,
+            "negative": 19,
+            "positive": 18,
+            "sd": 68.775297
+          },
+          "proposed": {
+            "bp": 10.087925,
+            "negative": 31,
+            "positive": 29,
+            "sd": 114.373011
+          },
+          "regret": {
+            "bp": 30.202732,
+            "negative": 0,
+            "positive": 41,
+            "sd": 41.386074
+          }
+        },
+        "unchanged": {
+          "A": {
+            "count": 0,
+            "negative": 0,
+            "positive": 0
+          },
+          "R": {
+            "count": 142,
+            "negative": 0,
+            "positive": 0
+          },
+          "W": {
+            "count": 0,
+            "negative": 0,
+            "positive": 0
+          },
+          "deployed": {
+            "bp": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0
+          },
+          "proposed": {
+            "bp": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0
+          },
+          "regret": {
+            "bp": 0.0,
+            "negative": 0,
+            "positive": 0,
+            "sd": 0.0
+          }
+        }
+      },
+      "support": 3
+    }
+  },
+  "n_blocks": 142,
+  "n_journals": 60
+}
