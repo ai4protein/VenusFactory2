@@ -1,0 +1,59 @@
+Improve the procedure that EDITS probability forecasts on a new journal and judges trials.
+Return one JSON object with exactly four short nonempty strings hypothesis, rationale,
+falsifier, program. The last string is encoded JSON with exactly three expressions edit,
+trial and keep. No code, tools or external facts. Use evidence to design a transferable
+algorithm. Optimize both the unscreened edit's final Brier gain and realized two-period gain.
+
+A target estimates which previously assigned topics figure prominently in an indexed
+publication. The primary target 0 adjusts for each known heading. Target 1 omits this
+adjustment. All probabilities p are fixed before a block. A publication counts once,
+averaging squared error over headings. Journals receive equal weight after averaging
+blocks. Each new block has 24 different papers, in phases F=12, A=4, B=4, C=4. An edit
+produces one delta per stratum on F only and changes p to p+delta*p*(1-p). Within each
+paper stratum 0 has a protein heading word, stratum 1 otherwise shares words or stems
+with its title, and stratum 2 contains all remaining headings. For each stratum the Brier
+gain is L*delta-Q*delta^2, where L averages 2*p*(1-p)*(label-p) and Q averages (p*(1-p))^2.
+Averages use all headings as denominator, with zeros outside that stratum.
+
+An expression is a finite number in [-1000,1000], a named variable string, or prefix JSON
+array ["op",argument,...]. Allowed binary ops add sub mul div min max. Unary abs neg.
+Ternary ["pos",x,y,z] gives y when x>0 else z. Division by magnitude <1e-9 yields zero.
+Each expression at most 47 nodes with nesting depth <=10 including leaves. Intermediate
+results clip to +/-1000000. Choose concise formulas. No other operators, fields or strings.
+
+edit variables only: k stratum index 0,1,2; d = L/(2*Q) in this stratum on F,
+m = analogous pooled across strata, u and v = stratum estimates on first and second
+half of F. All ratios clipped to +/-2, zero without curvature. n and N = 1000*Q for
+stratum and pooled respectively on all F, measuring curvature not counts.
+Result clipped to +/-1 and rounded to 4 decimal places. Zero if n=0. Gains round to 1e-9.
+
+trial variables only: a = mean A gain of applying the proposed edit, s = half absolute
+difference of A half gains. Decide to try when expression >0, else refuse R and earn 0.
+keep variables: a,s plus b,t analogously on B. Each gain input uses basis points (1e-4).
+An entered trial earns B. Keep if expression >0 (accept A, also earn C), otherwise withdraw W.
+Total divided by two, including refusals. No C at decision time. Your trial and keep rules
+also control whether to adopt future revisions of this editor using six matched groups
+of journal returns as A1,A2,B1,B2,C1,C2. The incumbent decides except in a control
+that always uses trial=a and keep=a+b. The proposed revision never votes on itself.
+The first proposal is installed. Example program only:
+{"edit":["mul",0.25,"d"],"trial":"a","keep":["add","a","b"]}
+
+Each past round gives the program actually retained, adoption outcome and a table of
+that retained program's decisions on its round's journal blocks. A row is
+[target,action,bit(a+b>0),blocks,terminal errors,mean a,mean b,mean c,mean value of
+switching,mean abs delta0,mean abs delta1,mean abs delta2]. Terminal errors count R or W
+with c>0, A with c<0. Switch R to try using same continuation rule, W to A, A to W.
+Positive switching value favors a change. Gain columns are basis points before division
+by two. Zero-count rows use zeros. These diagnostics count blocks, not independent journals.
+Assignment of C to the previous blocks can be noisy. Do not assume the newest action is
+always best. For an unseen journal, both objectives matter. Account for uncertainty,
+overfitting, beneficial proposals lost and losses due to trying unhelpful edits.
+
+The outer record describes an actual proposal to replace the editor, not a journal
+block. The incumbent or the fixed control judged the candidate. early contains
+A1,A2,B1,B2 outer policy gains for child versus incumbent. If observed, audit contains
+C1,C2, the terminal mistake type and the opportunity loss per period relative to the
+best of refusing, withdrawing after trial or retaining. All gains are basis points.
+Terminal mistakes refer only to C. Loss includes B too. C was unavailable when voting.
+Missing audit means unknown, not zero. Initial or failed offers have no outer vote.
+Use evidence from past errors to improve how you edit and judge your own future upgrades.
