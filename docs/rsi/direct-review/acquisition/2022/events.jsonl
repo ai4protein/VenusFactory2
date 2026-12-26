@@ -1,0 +1,16 @@
+{"action": "locked", "at": "2026-12-26T12:57:27.596454+00:00", "direct_ids": 68544, "direct_titles": 68483, "ids": 1802253, "rules_sha256": "e907021722d8bc370f3bf51b93ac96d136e9d231771182a6a59db3592c3d0a64", "titles": 270704}
+{"action": "start", "at": "2026-12-26T12:57:51.162795+00:00", "online": true, "rules_sha256": "e907021722d8bc370f3bf51b93ac96d136e9d231771182a6a59db3592c3d0a64"}
+{"action": "selection", "at": "2026-12-26T12:58:09.895921+00:00", "cutoff": 600, "eligible": 1186, "hits": 1770, "selected": 600, "unique": 1186}
+{"action": "bibliographies", "at": "2026-12-26T12:58:48.920100+00:00", "count": 50}
+{"action": "bibliographies", "at": "2026-12-26T12:59:26.437036+00:00", "count": 100}
+{"action": "bibliographies", "at": "2026-12-26T13:00:03.955975+00:00", "count": 150}
+{"action": "bibliographies", "at": "2026-12-26T13:00:41.476710+00:00", "count": 200}
+{"action": "bibliographies", "at": "2026-12-26T13:01:18.996299+00:00", "count": 250}
+{"action": "bibliographies", "at": "2026-12-26T13:01:57.265544+00:00", "count": 300}
+{"action": "bibliographies", "at": "2026-12-26T13:02:34.785612+00:00", "count": 350}
+{"action": "bibliographies", "at": "2026-12-26T13:03:11.556619+00:00", "count": 400}
+{"action": "bibliographies", "at": "2026-12-26T13:03:48.327469+00:00", "count": 450}
+{"action": "bibliographies", "at": "2026-12-26T13:04:26.601366+00:00", "count": 500}
+{"action": "bibliographies", "at": "2026-12-26T13:05:03.369871+00:00", "count": 550}
+{"action": "bibliographies", "at": "2026-12-26T13:05:41.217958+00:00", "count": 600}
+{"action": "inventory", "at": "2026-12-26T13:05:43.325981+00:00", "below_minimum": 78, "candidates": 44495, "failures": 0, "groups": 87, "inventory_sha256": "4a020c1142416fd92d022ef403e4af2a07af34184397c89394c7d87d9486cd82", "overlap_full2023_id": 0, "overlap_full2023_title": 0, "overlap_history_id": 0, "overlap_history_title": 0, "overlap_used2023_id": 0, "overlap_used2023_title": 0, "queries": 522, "references": 73029, "remainder": 0, "requests": 602}

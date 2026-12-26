@@ -1,0 +1,412 @@
+Software checks for the offline direct review study
+
+The initial archive check required equal file order and failed at file 14.
+After sorting, all 128 selected paths were identical. The final
+end-to-end test was rerun after adding synchronized delivery. The
+complement runs include repeat tests and do not add in full to the
+number of unique checks. Machine paths and line endings are normalized.
+
+Additional modules on each system
+tests/rsi/test_direct_delivery.py
+tests/rsi/test_direct_lag.py
+tests/rsi/test_direct_sensitivity.py
+tests/rsi/test_direct_ceiling.py
+
+units.log
+---------
+....F........................... [ 68%]
+...............                                      [100%]
+================================== FAILURES ===================================
+__________ IndependentAudit.test_nonzero_search_step_costs_reconcile __________
+tests\rsi\test_direct_audit.py:110: in test_nonzero_search_step_costs_reconcile
+    self.assertTrue(any(e["incumbent"]["step"] != 0 for path in ledger["histories"].values() for e in path))
+E   AssertionError: False is not true
+============================== warnings summary ===============================
+..\research-loop-check\deps\_pytest\config\__init__.py:1636
+  [checkout]\output\research-loop-check\deps\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/rsi/test_direct_audit.py::IndependentAudit::test_nonzero_search_step_costs_reconcile
+1 failed, 46 passed, 1 warning, 132 subtests passed in 5.10s
+
+units-rerun.log
+---------------
+................................ [ 68%]
+...............                                      [100%]
+============================== warnings summary ===============================
+..\research-loop-check\deps\_pytest\config\__init__.py:1636
+  [checkout]\output\research-loop-check\deps\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+47 passed, 1 warning, 132 subtests passed in 5.43s
+
+units-complete.log
+------------------
+........................................ [ 57%]
+.............................   [100%]
+============================== warnings summary ===============================
+..\research-loop-check\deps\_pytest\config\__init__.py:1636
+  [checkout]\output\research-loop-check\deps\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+69 passed, 1 warning, 145 subtests passed in 66.59s (0:01:06)
+
+windows.log
+-----------
+................................................................ [  7%]
+........................................................... [ 14%]
+........................................................... [ 22%]
+................................................ [ 27%]
+.................................................................... [ 36%]
+......ss................................................................ [ 44%]
+...................................................................................... [ 55%]
+.............................................................. [ 62%]
+............................................ [ 68%]
+...................................... [ 72%]
+........................................................................ [ 81%]
+............................................................................... [ 91%]
+..........................................................................                                                                      [100%]
+============================== warnings summary ===============================
+..\research-loop-check\deps\_pytest\config\__init__.py:1636
+  [checkout]\output\research-loop-check\deps\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+tests/rsi/test_notebook_diagnostic.py::test_private_review_requires_the_owning_desktop_session
+  [checkout]\output\research-loop-check\deps\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+823 passed, 2 skipped, 2 warnings, 474 subtests passed in 401.58s (0:06:41)
+
+extra-units.log
+---------------
+..........                                                            [100%]
+============================== warnings summary ===============================
+..\research-loop-check\deps\_pytest\config\__init__.py:1636
+  [checkout]\output\research-loop-check\deps\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning, 3 subtests passed in 0.46s
+
+windows-complement.log
+----------------------
+........................ss......                                         [100%]
+============================== warnings summary ===============================
+..\research-loop-check\deps\_pytest\config\__init__.py:1636
+  [checkout]\output\research-loop-check\deps\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [1] tests\rsi\test_evidence_bridge.py:188: Linux spool permissions
+SKIPPED [1] tests\rsi\test_evidence_bridge.py:204: Linux stdio server
+30 passed, 2 skipped, 1 warning in 149.53s (0:02:29)
+
+windows-bound.log
+-----------------
+.....                                                           [100%]
+============================== warnings summary ===============================
+..\research-loop-check\deps\_pytest\config\__init__.py:1636
+  [checkout]\output\research-loop-check\deps\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning, 9 subtests passed in 0.26s
+
+direct-selection.log
+--------------------
+..................................ss............................ [  7%]
+.................................................................. [ 15%]
+.................................................... [ 22%]
+................................................ [ 27%]
+........................................................................................... [ 38%]
+.................................................................... [ 47%]
+................................................................................................ [ 58%]
+.............................................................. [ 66%]
+............................................................................................................................ [ 81%]
+........................................................................ [ 90%]
+............................................................................... [ 99%]
+...                                                                      [100%]
+=============================== warnings summary ===============================
+../py312/site-packages/_pytest/config/__init__.py:1636
+  [isolation]/py312/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/rsi/test_benchmark_screen_active.py:153: Optional official ASReview environment
+SKIPPED [1] tests/rsi/test_benchmark_screen_active.py:158: Optional official ASReview environment
+823 passed, 2 skipped, 1 warning, 474 subtests passed in 347.58s (0:05:47)
+
+direct-extra.log
+----------------
+..........                                                            [100%]
+=============================== warnings summary ===============================
+../py312/site-packages/_pytest/config/__init__.py:1636
+  [isolation]/py312/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning, 3 subtests passed in 0.49s
+
+direct-complement.log
+---------------------
+........................                                                 [100%]
+=============================== warnings summary ===============================
+../py312/site-packages/_pytest/config/__init__.py:1636
+  [isolation]/py312/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+24 passed, 1 warning in 147.57s (0:02:27)
+
+direct-bound.log
+----------------
+.....                                                           [100%]
+=============================== warnings summary ===============================
+../py312/site-packages/_pytest/config/__init__.py:1636
+  [isolation]/py312/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning, 9 subtests passed in 0.31s
+
+direct-api.log
+--------------
+........................................................................ [ 24%]
+........................................................................ [ 49%]
+........................................................................ [ 74%]
+........................................................................ [ 98%]
+...                                                                      [100%]
+291 passed, 1 deselected in 73.04s (0:01:13)
+
+direct-split.log
+----------------
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../..[home]/miniconda3/envs/venus/lib/python3.12/site-packages/_pytest/config/__init__.py:1434
+  [home]/miniconda3/envs/venus/lib/python3.12/site-packages/_pytest/config/__init__.py:1434: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 1388.01s (0:23:08)
+
+source-replay.log
+-----------------
+G 1 physical 6 failed 0 actions {'initialize': 24}
+G 2 physical 15 failed 0 actions {'reject': 10, 'accept': 6, 'rollback': 8}
+G 3 physical 17 failed 6 actions {'reject': 8, 'failed': 9, 'accept': 7}
+G 4 physical 18 failed 7 actions {'failed': 10, 'reject': 7, 'accept': 2, 'rollback': 5}
+G 5 physical 19 failed 8 actions {'failed': 11, 'reject': 6, 'rollback': 6, 'accept': 1}
+75 physical requests 984424 known tokens
+Frozen before scoring 72af9892285dbc1c325aacf65d9ca3ce91d0cb2f3c6bb3ec71bff69fa13af583
+2023 {'support': True, 'useful': False, 'sustained': False} {'verified': 61560, 'groups': 90, 'triples': 30, 'supervisor_positive': 26, 'supervisor_negative': 27, 'positive': 90, 'negative': 90}
+2022 {'support': True, 'useful': False, 'sustained': False} {'verified': 59508, 'groups': 87, 'triples': 29, 'supervisor_positive': 28, 'supervisor_negative': 25, 'positive': 87, 'negative': 87}
+Joint {'support': True, 'useful': False, 'sustained': False} 3dd56697547e1075ef665d2d35f02ab5ac03f409efe207e2c5c795a4bc3047d4
+
+direct-evaluate_direct_review.log
+---------------------------------
+G 1 physical 6 failed 0 actions {'initialize': 24}
+G 2 physical 15 failed 0 actions {'reject': 10, 'accept': 6, 'rollback': 8}
+G 3 physical 17 failed 6 actions {'reject': 8, 'failed': 9, 'accept': 7}
+G 4 physical 18 failed 7 actions {'failed': 10, 'reject': 7, 'accept': 2, 'rollback': 5}
+G 5 physical 19 failed 8 actions {'failed': 11, 'reject': 6, 'rollback': 6, 'accept': 1}
+75 physical requests 984424 known tokens
+Frozen before scoring 72af9892285dbc1c325aacf65d9ca3ce91d0cb2f3c6bb3ec71bff69fa13af583
+2023 {'support': True, 'useful': False, 'sustained': False} {'verified': 61560, 'groups': 90, 'triples': 30, 'supervisor_positive': 26, 'supervisor_negative': 27, 'positive': 90, 'negative': 90}
+2022 {'support': True, 'useful': False, 'sustained': False} {'verified': 59508, 'groups': 87, 'triples': 29, 'supervisor_positive': 28, 'supervisor_negative': 25, 'positive': 87, 'negative': 87}
+Joint {'support': True, 'useful': False, 'sustained': False} 3dd56697547e1075ef665d2d35f02ab5ac03f409efe207e2c5c795a4bc3047d4
+
+direct-selection.txt
+--------------------
+tests/rsi/test_adaptive_notebook.py
+tests/rsi/test_attribute_upgrades.py
+tests/rsi/test_attribution_corpus.py
+tests/rsi/test_attribution_end_to_end.py
+tests/rsi/test_attribution_overlap.py
+tests/rsi/test_attribution_replay.py
+tests/rsi/test_benchmark_screen_active.py
+tests/rsi/test_check_active_reference.py
+tests/rsi/test_check_attribution.py
+tests/rsi/test_check_attribution_corpus.py
+tests/rsi/test_check_calibration.py
+tests/rsi/test_check_challenge.py
+tests/rsi/test_check_decisions.py
+tests/rsi/test_check_direct_review.py
+tests/rsi/test_check_direct_sources.py
+tests/rsi/test_check_governance.py
+tests/rsi/test_check_index_calibration.py
+tests/rsi/test_check_inheritance_ledger.py
+tests/rsi/test_check_inheritance_transfer.py
+tests/rsi/test_check_memory.py
+tests/rsi/test_check_memory_forks.py
+tests/rsi/test_check_memory_source.py
+tests/rsi/test_check_mesh_panel.py
+tests/rsi/test_check_passage_policy.py
+tests/rsi/test_check_replication_source.py
+tests/rsi/test_check_review_transfer.py
+tests/rsi/test_check_screen_corpus.py
+tests/rsi/test_check_screening_results.py
+tests/rsi/test_check_transfer.py
+tests/rsi/test_check_trial_intervals.py
+tests/rsi/test_check_trial_learning.py
+tests/rsi/test_check_trial_ledger.py
+tests/rsi/test_check_trial_source.py
+tests/rsi/test_check_withdrawal.py
+tests/rsi/test_collect_decision_challenge.py
+tests/rsi/test_collect_decision_transfer.py
+tests/rsi/test_collect_decisions.py
+tests/rsi/test_collect_feedback.py
+tests/rsi/test_collect_reserve.py
+tests/rsi/test_decision_baselines.py
+tests/rsi/test_decision_challenge.py
+tests/rsi/test_decision_credit.py
+tests/rsi/test_decision_omissions.py
+tests/rsi/test_decompose_g3.py
+tests/rsi/test_direct_audit.py
+tests/rsi/test_direct_controls.py
+tests/rsi/test_direct_mechanisms.py
+tests/rsi/test_direct_pairs.py
+tests/rsi/test_direct_panels.py
+tests/rsi/test_direct_reselection.py
+tests/rsi/test_direct_review.py
+tests/rsi/test_direct_statistics.py
+tests/rsi/test_direct_transfer.py
+tests/rsi/test_evaluate_direct_review.py
+tests/rsi/test_evaluate_index_transfer.py
+tests/rsi/test_evaluate_inheritance.py
+tests/rsi/test_evidence_arms.py
+tests/rsi/test_evidence_bridge.py
+tests/rsi/test_evidence_collection.py
+tests/rsi/test_evidence_crosscheck.py
+tests/rsi/test_evidence_external.py
+tests/rsi/test_evidence_lab.py
+tests/rsi/test_feedback_analysis.py
+tests/rsi/test_feedback_followup.py
+tests/rsi/test_feedback_governance.py
+tests/rsi/test_fetch_relish.py
+tests/rsi/test_govern_screening.py
+tests/rsi/test_independent_feedback.py
+tests/rsi/test_index_calibration.py
+tests/rsi/test_inheritance_axes.py
+tests/rsi/test_inheritance_offers.py
+tests/rsi/test_inheritance_transfer.py
+tests/rsi/test_learning_notebook.py
+tests/rsi/test_memory_capacity.py
+tests/rsi/test_memory_challenge.py
+tests/rsi/test_memory_diagnostics.py
+tests/rsi/test_memory_forks.py
+tests/rsi/test_mesh_panel.py
+tests/rsi/test_notebook_diagnostic.py
+tests/rsi/test_passage_panel.py
+tests/rsi/test_passage_transfer.py
+tests/rsi/test_proposal_shift.py
+tests/rsi/test_relish_corpus.py
+tests/rsi/test_relish_exclusions.py
+tests/rsi/test_replay_inheritance.py
+tests/rsi/test_replay_memory.py
+tests/rsi/test_replay_screening.py
+tests/rsi/test_replay_trial_learning.py
+tests/rsi/test_replication_titles.py
+tests/rsi/test_reserve_replay.py
+tests/rsi/test_review_archive.py
+tests/rsi/test_review_audit.py
+tests/rsi/test_review_headroom.py
+tests/rsi/test_review_inheritance.py
+tests/rsi/test_review_panel.py
+tests/rsi/test_review_transfer.py
+tests/rsi/test_run_attribution.py
+tests/rsi/test_run_direct_review.py
+tests/rsi/test_run_inheritance.py
+tests/rsi/test_run_memory.py
+tests/rsi/test_run_review_inheritance.py
+tests/rsi/test_run_trial_learning.py
+tests/rsi/test_score_attribution.py
+tests/rsi/test_score_decisions.py
+tests/rsi/test_score_forks.py
+tests/rsi/test_score_inheritance.py
+tests/rsi/test_score_memory.py
+tests/rsi/test_score_screening.py
+tests/rsi/test_score_trial_learning.py
+tests/rsi/test_screen_2019_corpus.py
+tests/rsi/test_screen_calibrate.py
+tests/rsi/test_screen_calibration.py
+tests/rsi/test_screen_directed.py
+tests/rsi/test_screen_external_corpus.py
+tests/rsi/test_screen_partition.py
+tests/rsi/test_screen_scores.py
+tests/rsi/test_screen_sensitivity.py
+tests/rsi/test_screen_support.py
+tests/rsi/test_screen_trials.py
+tests/rsi/test_screening.py
+tests/rsi/test_trec_inventory.py
+tests/rsi/test_trial_citations.py
+tests/rsi/test_trial_diagnostics.py
+tests/rsi/test_trial_generators.py
+tests/rsi/test_trial_transfer.py
+tests/rsi/test_withdrawal.py
+tests/rsi/test_withdrawal_gate.py
+tests/rsi/test_withdrawal_value.py
+
+windows-delivery.log
+--------------------
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Python314\python.exe
+rootdir: [checkout]\output\venus-research
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_full_reconciliation_and_pinned_donors PASSED [ 20%]
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_no_failures_no_effect_and_every_primary_comparison PASSED [ 40%]
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_one_failure_suppresses_only_its_own_path_round_and_replays_later_offers PASSED [ 60%]
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_original_bank_used_once_and_unchanged_in_both_conditions PASSED [ 80%]
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_shared_failed_start_and_multiple_losses_preserve_logical_counts PASSED [100%]
+
+============================== warnings summary ===============================
+..\research-loop-check\deps\_pytest\config\__init__.py:1636
+  [checkout]\output\research-loop-check\deps\_pytest\config\__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 5 passed, 1 warning in 0.42s =========================
+
+direct-delivery.log
+-------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- [isolation]/directqa/../isolated/bin/python
+rootdir: [isolation]/directqa
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_full_reconciliation_and_pinned_donors PASSED [ 20%]
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_no_failures_no_effect_and_every_primary_comparison PASSED [ 40%]
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_one_failure_suppresses_only_its_own_path_round_and_replays_later_offers PASSED [ 60%]
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_original_bank_used_once_and_unchanged_in_both_conditions PASSED [ 80%]
+tests/rsi/test_direct_delivery.py::SynchronizedDelivery::test_shared_failed_start_and_multiple_losses_preserve_logical_counts PASSED [100%]
+
+=============================== warnings summary ===============================
+../py312/site-packages/_pytest/config/__init__.py:1636
+  [isolation]/py312/site-packages/_pytest/config/__init__.py:1636: PytestConfigWarning: Unknown config option: asyncio_mode
+
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 5 passed, 1 warning in 0.47s =========================

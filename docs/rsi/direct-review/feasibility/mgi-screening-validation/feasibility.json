@@ -1,0 +1,121 @@
+{
+  "code": {
+    "acquire.py": "784ed2484d00cdfd40f7aaa5fc942abc8996cedf1abbe6c2182421feb9570705",
+    "audit.py": "78ffcda3f8d6ddd0d08c9533754e44f332fa5a1e7ee410b6b2a61cb0a0d8f84c",
+    "historical_ids.py": "7bba03110cf2a726750bc8f7a2ebc7e083d14ea1c7dbfdc44a86e5497146f7be"
+  },
+  "cohorts": {
+    "test": {
+      "all": {
+        "n": 6043,
+        "negative": 5525,
+        "positive": 518
+      },
+      "journals": {
+        "JBC": 4282,
+        "JCB": 359,
+        "PNAS": 1402
+      },
+      "omitted_gold": 0,
+      "prior": {
+        "n": 1784,
+        "negative": 1618,
+        "positive": 166
+      },
+      "retained": {
+        "n": 4259,
+        "negative": 3907,
+        "positive": 352
+      },
+      "retained_sha256": "38b7525df1d9d67ae8a59872a886e08bbbd203aaad2f062118ca4ef85151ea92",
+      "year": "2003"
+    },
+    "train": {
+      "all": {
+        "n": 5837,
+        "negative": 5375,
+        "positive": 462
+      },
+      "journals": {
+        "JBC": 4199,
+        "JCB": 256,
+        "PNAS": 1382
+      },
+      "omitted_gold": 0,
+      "prior": {
+        "n": 1970,
+        "negative": 1796,
+        "positive": 174
+      },
+      "retained": {
+        "n": 3867,
+        "negative": 3579,
+        "positive": 288
+      },
+      "retained_sha256": "d52cbd6d9c130fcaaf40ebd93f853b22928d027cdf21a0d6c677964e4c4bf6d5",
+      "year": "2002"
+    }
+  },
+  "exclusion": "PMID only",
+  "history": {
+    "acquisitions": {
+      "2022": {
+        "bibliographies": 600,
+        "earlier": 21743,
+        "ids": 70473,
+        "ids_sha256": "9ec38ea2a184b60d5e0ea60cb4e6ca9e4060e533114ae7524ded40716ff7c817",
+        "references": 73029,
+        "search": 1770
+      },
+      "2023": {
+        "bibliographies": 600,
+        "earlier": 18052,
+        "ids": 68544,
+        "ids_sha256": "5690cb6166e7b1e3b9b42ecb4257524e0b72731aed2fb7ae09186261b2d59b1c",
+        "references": 70684,
+        "search": 1455
+      }
+    },
+    "ids_sha256": "ee9144c7904bbe6bbf289b2dfed754fde01e4139a13cab64cc299e3c3a4f8c5a",
+    "stages": {
+      "after_full_2008": 1696792,
+      "after_full_2009": 1751761,
+      "after_full_2022": 1850983,
+      "after_full_2023": 1802253,
+      "after_full_greek": 1732989,
+      "after_full_passage": 1721175,
+      "history_pre2008": 1675807
+    },
+    "unique": 1850983
+  },
+  "pmid_intersection": 0,
+  "requests": {
+    "attempts": {
+      "Gtest.txt": 1,
+      "Gtrain.txt": 1,
+      "test.crosswalk.txt": 1,
+      "train.crosswalk.txt": 2
+    },
+    "failure": 1,
+    "ledger_sha256": "db9af8939e6a0b6d8c85794c1f80ae58985f2ed9471c8010e36bbdffe8bc1a71",
+    "success": 4
+  },
+  "sources": {
+    "Gtest.txt": [
+      4662,
+      "cebeb8483d794a96e74bce138992d651ff47dfea176ba685f92eee63797445d8"
+    ],
+    "Gtrain.txt": [
+      4158,
+      "074e34110b7709f841d0a5f03b89ab0a9b5978bfe9bdef66501c4443c6cd1e4c"
+    ],
+    "test.crosswalk.txt": [
+      197166,
+      "b04cb7184fc893a4d0d4f4b5837bcc2c45ed7bbabf1f75adbec21f8145c557ff"
+    ],
+    "train.crosswalk.txt": [
+      204728,
+      "17b5e8bb86468e03faeaa8a0f3ce140308261ea19aea912f3570ada7d6ed9766"
+    ]
+  }
+}

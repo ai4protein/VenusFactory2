@@ -1,0 +1,22 @@
+{
+  "2022": {
+    "candidates": 44495,
+    "query_pools": 4698,
+    "reviews": 522,
+    "rows_sha256": "e5b7bd5ac068709e028f01231a914fba492811ca517779d35e0a38b6e5b53892",
+    "scores": 75168,
+    "top_ten_entries": 751680,
+    "top_ten_sha256": "0e6bff71bf2a1e0166d5dbdcc23ce7f32cf9d4f8c8902909d6da18521e405bb7",
+    "topics": 87
+  },
+  "2023": {
+    "candidates": 46466,
+    "query_pools": 4860,
+    "reviews": 540,
+    "rows_sha256": "4a084eee4ccb1f5b03c9e8b113af5499c952cbaf459f17a73ebdeac9ed442dd6",
+    "scores": 77760,
+    "top_ten_entries": 777600,
+    "top_ten_sha256": "0942170041bfdf0ddbeed3b2587bc9015a53b226fde1e138cf9a437b1fc28be2",
+    "topics": 90
+  }
+}

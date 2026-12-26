@@ -1,0 +1,70 @@
+{
+  "README.md": {
+    "sha256": "ed59801098b472e9712bbe245d31f8e8779a301fda484120556f1896e63c070e",
+    "size": 5185
+  },
+  "acquire.py": {
+    "sha256": "784ed2484d00cdfd40f7aaa5fc942abc8996cedf1abbe6c2182421feb9570705",
+    "size": 4260
+  },
+  "audit.py": {
+    "sha256": "78ffcda3f8d6ddd0d08c9533754e44f332fa5a1e7ee410b6b2a61cb0a0d8f84c",
+    "size": 5702
+  },
+  "feasibility.json": {
+    "sha256": "c027246a124a940cbb574a7a08c79fbcfd05adc8b9abd543d7d811e159ec37d1",
+    "size": 3106
+  },
+  "historical_ids.py": {
+    "sha256": "7bba03110cf2a726750bc8f7a2ebc7e083d14ea1c7dbfdc44a86e5497146f7be",
+    "size": 3343
+  },
+  "requests.jsonl": {
+    "sha256": "db9af8939e6a0b6d8c85794c1f80ae58985f2ed9471c8010e36bbdffe8bc1a71",
+    "size": 2430
+  },
+  "test_titles.py": {
+    "sha256": "cffa7efd7f952576a2fdf3084805ab02bdc4f052e29594c0bcac95e26e1c8a85",
+    "size": 1678
+  },
+  "title_audit.py": {
+    "sha256": "dc4852db4ad01deed032031235b08c1010cd4bd4fb023cb09359ac4c642dc776",
+    "size": 6044
+  },
+  "title_feasibility.json": {
+    "sha256": "153b3eb2c927f335ae081b03dd442d8ccd090c7778c5867c49c6a2d25380b9eb",
+    "size": 7178
+  },
+  "title_guide.md": {
+    "sha256": "571bf276222ea5a642a59379ee3e5878b34906de8ecc89f52e9f99dcb5accbe3",
+    "size": 5168
+  },
+  "title_history.json": {
+    "sha256": "72d1744f4b9cec9e796785d7c1cdc2c29dd481d2d2eb20563e6364fc293a374a",
+    "size": 2211
+  },
+  "title_history.py": {
+    "sha256": "e42933bbc07545532fadfdf312a1238c4b09806f69bf83c0c362e9c4cf7418d6",
+    "size": 6217
+  },
+  "title_lock.json": {
+    "sha256": "196aa84abaf86fd695e76fe205aac1bd42b93236845c8818c6673b2dbb88cfb6",
+    "size": 118
+  },
+  "title_plan.json": {
+    "sha256": "66941cd68076c9ac384e1837d741a9ee3531b0eed5606bdf605d396a10e86196",
+    "size": 2038
+  },
+  "title_requests.jsonl": {
+    "sha256": "0c67515d3e9b3481633cc1a693c4c05a0fb15b1c3b97628458dc44ad1a393569",
+    "size": 41336
+  },
+  "title_source.py": {
+    "sha256": "644102415648b71606ae42c9fd9bdf4f4c055d73ec95b113f9a37a94aea40402",
+    "size": 9322
+  },
+  "verify_title_counts.py": {
+    "sha256": "3ac38a6cf8ac7feff7566331f96c5c8c16292bfe46a519d97ea3a918c0aa2e72",
+    "size": 3048
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "README.md": {
+    "sha256": "58a266e19107e89010b105d5b39235bc121ade9fc30d8e8adc2b8e95ffb9dc37",
+    "size": 8122
+  },
+  "checks.jsonl": {
+    "sha256": "0abfae82e17b6eb4000feffefc54b45bbfe35928c66bffe9e4f8b84fde102a44",
+    "size": 138
+  },
+  "citation.json": {
+    "sha256": "6a60e17a4c2cfa0d16fa0e08cc4abe171dfb5d207eb11c4ad8d44d56fa04b83f",
+    "size": 206
+  },
+  "citation_requests.jsonl": {
+    "sha256": "11b96d3fd1106ebf66c6474bd6fa051ac161c183f8a3cef807260cbbbafed685",
+    "size": 495
+  },
+  "code_requests.jsonl": {
+    "sha256": "68693c97600ae8f036113c25460b8486f7afc9002d637e806f4629189b1a0c79",
+    "size": 7482
+  },
+  "fold_counts.json": {
+    "sha256": "7894f210d84b916d1a5a99da01c10ae156d2a53d860d730e3e71d353f5ebb66b",
+    "size": 3542
+  },
+  "fold_counts.py": {
+    "sha256": "85b8204dacb1af70e3ed434a7e302ee32f65d6cc16f1ed46d88cc8db47a968d8",
+    "size": 6424
+  },
+  "fold_events.jsonl": {
+    "sha256": "313b1994a1c21607984fa3d86d715afe7c15cd850674eea1a082a90a911c5de4",
+    "size": 212
+  },
+  "inventory.json": {
+    "sha256": "18d74d6cfd6f7487630cf20ae56511049e5fecec0deb970c0e506cb90ea9e574",
+    "size": 3004
+  },
+  "inventory.py": {
+    "sha256": "9c099a9f59e991decbbcda6f4bfdffb6eccfdfc8af4cdb2a7a520dead02ec293",
+    "size": 6012
+  },
+  "metadata.json": {
+    "sha256": "09dceed7c0454a2707eae18e9e5f732e84d27c837d6892194c1c8be2cd0700ee",
+    "size": 413
+  },
+  "requests.jsonl": {
+    "sha256": "e743282cc8b539ca024e594cf79712c383be2e4cf122d27c599c5a3e8096c345",
+    "size": 1090
+  },
+  "schema.json": {
+    "sha256": "f9aa48495174b053f2abcde0e125cda9202c882abb3e8cd7c0b8566fd94e2d11",
+    "size": 386
+  },
+  "schema_requests.jsonl": {
+    "sha256": "902315f775572a2e50071b5f62565ddd1d2a9631968c3cd6d8e4d70abbcb64d7",
+    "size": 502
+  },
+  "source.py": {
+    "sha256": "1863502c174b09eabcee9ac512657f9b9efe072735af49357b16a18d7e5429c7",
+    "size": 5055
+  },
+  "split_note.json": {
+    "sha256": "96ded78300a729864c0923863858340dc67e42be1b010ad223a10e60041ef5d8",
+    "size": 513
+  },
+  "structure.py": {
+    "sha256": "bdf095c79ff693eb8e9b3153ca2aab81452605a0469462e68bcce0ba175a637b",
+    "size": 2771
+  },
+  "taxonomy.json": {
+    "sha256": "9876c570ac44368a3905db8643ab159e4bd337b28d3ecaf3849c6abe6b2ac133",
+    "size": 386
+  }
+}

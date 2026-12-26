@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "3c6dda521047676980356b436e01c86a6947ef222d4439cac9381ae9bc4c66c8",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T13:24:10.623473+00:00",
+  "https_retry": true,
+  "id": "g4-c1-state",
+  "input_tokens": 14670,
+  "output_tokens": 2446,
+  "prompt": "Scientist. Propose a reusable rule for bibliographic ranking and for judging upgrades to\nthat rule. Use ONLY numerical evidence. No tools, code, article text or biomedical advice.\nOne comparison is a possible switch from ranking method A to B. h is B minus A's average\ntop-ten credit on independent historical references. x,y,z are observed credit differences\nin three consecutive pools. Units are signed basis points. x,y,z are multiples of 1000.\nBefore seeing y decide on a trial, which earns y. After observing y decide on continuation,\nwhich earns z. A refusal earns zero twice. Maximize total earnings against unfamiliar groups.\nA program has integer lists seed, axis (7 entries each), judge (3 entries).\nAt step j the rule equals seed+j*axis clipped coordinatewise to seed limits.\nSeed [px,gate,gx,carry,pr,cut,gy] takes px and pr in [0,1200], carry in [0,100],\nother four in [-3000,3000]. Each axis entry in [-1200,1200], at least one nonzero.\nTry if 100*x+px*h > 100*(gate+gx*I(h*x<0)). Only if tried, continue if\ncarry*x+(100-carry)*y+pr*h > 100*(cut+gy*I(h*y<0)). I is 1 if true, else 0.\nChoose first best step among 0,-1,1,-2,2 on the last complete round, else 0.\nYour proposal is compared to the current parent on new batches A,B,C. Gains are rounded\nmean basis points saved per period versus the parent. The PARENT judge [t,w,u] tries a\nchange in B if A>t then retains it for C if w*A+(100-w)*B>100*u. t,u integers in\n[-100,100], w in [0,100]. First proposal initializes. Propose your own judge to use on\nfuture changes if retained. Some comparisons hold the judge fixed or restart the parent.\nIf provided, each past record gives action, [A,B,C] gains including rejected alternatives,\nand four rows of costs for the ranking rules actually used across the three batches:\nx=0 and h<0, x=0 and h>=0, x!=0 and h*x<0, remaining cases. Columns sum [opportunities,\ntried,continued,lost positive y after refusal,lost positive z after refusal,harm from y,\nharm continuing into negative z,positive z lost by withdrawing,negative z avoided by withdrawing].\nLook for recurring errors at both levels. C cannot affect its own decision.\nReturn four nonempty strings hypothesis, rationale, falsifier (one short sentence each)\nand program (a serialized JSON object). Format example:\n{\"seed\":[100,0,0,50,50,0,0],\"axis\":[25,0,0,0,25,0,0],\"judge\":[0,50,0]}\nNo markdown.\n{\"feedback\":[],\"generation\":4,\"last_fit\":[400,-200,200,50,200,0,0],\"parent\":{\"axis\":[0,-200,200,0,0,0,0],\"judge\":[0,40,0],\"seed\":[400,-200,200,50,200,0,0]},\"path\":1}",
+  "prompt_sha256": "a8d8f0b15821012402fc7f230ad2936e7384a9429d3458cc6c8baeaa96663624",
+  "raw": "{\"falsifier\":\"Reject ranking if mean(A+B+C)≤0 or tie trials if mean(B+I(B>0)C | A=0)≤0.\",\"hypothesis\":\"Tuning historical weight and testing rounded A=0 ties will each improve earnings on unfamiliar groups.\",\"program\":\"{\\\"seed\\\":[600,-300,300,50,300,0,0],\\\"axis\\\":[200,-100,100,0,100,0,0],\\\"judge\\\":[-1,50,0]}\",\"rationale\":\"With zero feedback records, weights 2,4,6,8,10 include the fitted 4, preserve the x=0 cutoff of −50, and the judge requires A+B>0 for retention.\"}",
+  "reasoning_output_tokens": 2279,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 161.22,
+  "started": "2026-12-26T13:21:29.403091+00:00",
+  "total_tokens": 17116,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

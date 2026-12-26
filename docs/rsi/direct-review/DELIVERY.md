@@ -1,0 +1,7 @@
+# What if every arm had to receive a proposal?
+
+This descriptive analysis was added during G4 after six physical timeouts at G3, before opening either citation panel. It does not replace the analysis of all assigned opportunities. A timed-out request counts wherever its prompt was shared. Usage unavailable at timeout remains unknown.
+
+Keep the recorded stream of proposed programs. For each of the six paths and each generation, allow all four arms to consider their proposals only if all four received a valid program in that round. Otherwise let all four follow their own no-proposal transition. Replay the remaining proposals in their original order using each arm's recomputed state. Refit on the same reserved historical groups and save the resulting checkpoints before evaluating the external samples. Compare them with the original checkpoints on the same document groups and the original supervisor banks. First require exact recovery without masking. Report the number and location of masked slots and the retained proposal budget.
+
+Changes in later prompts would have changed some later proposals. Those alternatives were never generated. The comparison asks how much selected versions depend on uneven delivery of a fixed stream of proposals. It cannot fill missing responses or estimate how interactive arms would have performed under perfect delivery. The primary record retains every slot, including every failure.

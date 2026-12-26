@@ -1,0 +1,2 @@
+{"at": "2026-12-26T13:46:43.261996+00:00", "method": "GET", "phase": "request", "url": "https://zenodo.org/api/records/3672781"}
+{"at": "2026-12-26T13:46:43.261996+00:00", "finished": "2026-12-26T13:46:48.675169+00:00", "method": "GET", "phase": "success", "projection": "6a60e17a4c2cfa0d16fa0e08cc4abe171dfb5d207eb11c4ad8d44d56fa04b83f", "sha256": "551ed362778ca0612807cba3daf8e14c83f598ad6c3e4ac93aba7ddd9de6f19f", "size": 5224, "status": 200, "url": "https://zenodo.org/api/records/3672781"}

@@ -1,0 +1,16 @@
+{"action": "locked", "archive_pages_sha256": "72066bfd46a76205619e3bc5747988d82961dadba95cb48ee87a4fc7e2fff6df", "archive_titles_sha256": "7ad4f55c3ed21e37227727b7aedfcdaced32d20023a422d97f1f2abce96b5078", "at": "2026-12-26T12:46:15.628457+00:00", "ids": 1751761, "ids_sha256": "0fcf56cfa8431d26f327df36a9091ddbd763aab2d74119e4147fe99b9de06d7c", "index09_manifest_sha256": "ecb4f301a85cb47204451fff3b85fe50423b505804b5c9035cfb5742ab4b76a4", "rules_sha256": "345e3ba8f73b8ade9546dc0e819f4ba77c536130a730ba74eb158721c9dfecb8", "titles": 210918, "titles_sha256": "c88e6b8d51cfa5a63b6892a7f5897393b6606a0ffe9e9b29e210cb84ac9d0c46"}
+{"action": "start", "at": "2026-12-26T12:46:44.756345+00:00", "online": true, "rules_sha256": "345e3ba8f73b8ade9546dc0e819f4ba77c536130a730ba74eb158721c9dfecb8"}
+{"action": "selection", "at": "2026-12-26T12:47:00.095813+00:00", "cutoff": 600, "eligible": 1083, "hits": 1455, "selected": 600, "unique": 1083}
+{"action": "bibliographies", "at": "2026-12-26T12:47:38.373989+00:00", "count": 50}
+{"action": "bibliographies", "at": "2026-12-26T12:48:16.643536+00:00", "count": 100}
+{"action": "bibliographies", "at": "2026-12-26T12:48:53.430628+00:00", "count": 150}
+{"action": "bibliographies", "at": "2026-12-26T12:49:30.949832+00:00", "count": 200}
+{"action": "bibliographies", "at": "2026-12-26T12:50:09.216327+00:00", "count": 250}
+{"action": "bibliographies", "at": "2026-12-26T12:50:46.733704+00:00", "count": 300}
+{"action": "bibliographies", "at": "2026-12-26T12:51:24.254566+00:00", "count": 350}
+{"action": "bibliographies", "at": "2026-12-26T12:52:01.773968+00:00", "count": 400}
+{"action": "bibliographies", "at": "2026-12-26T12:52:39.294928+00:00", "count": 450}
+{"action": "bibliographies", "at": "2026-12-26T12:53:16.816884+00:00", "count": 500}
+{"action": "bibliographies", "at": "2026-12-26T12:53:53.585776+00:00", "count": 550}
+{"action": "bibliographies", "at": "2026-12-26T12:54:30.865513+00:00", "count": 600}
+{"action": "inventory", "at": "2026-12-26T12:54:32.386003+00:00", "below_minimum": 56, "candidates": 46466, "groups": 90, "inventory_sha256": "a482acc03b50f9bd856ede27d1754b71bae69b3134b4b9bb76e69ff3b83f971d", "queries": 540, "references": 70684, "remainder": 4}

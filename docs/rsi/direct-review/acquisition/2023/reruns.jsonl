@@ -1,0 +1,30 @@
+{"action": "start", "at": "2026-12-26T12:55:04.951129+00:00", "online": false, "rules_sha256": "345e3ba8f73b8ade9546dc0e819f4ba77c536130a730ba74eb158721c9dfecb8"}
+{"action": "selection", "at": "2026-12-26T12:55:04.969148+00:00", "cutoff": 600, "eligible": 1083, "hits": 1455, "selected": 600, "unique": 1083}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.034449+00:00", "count": 50}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.046741+00:00", "count": 100}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.058306+00:00", "count": 150}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.069538+00:00", "count": 200}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.080532+00:00", "count": 250}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.091410+00:00", "count": 300}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.103092+00:00", "count": 350}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.115052+00:00", "count": 400}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.184086+00:00", "count": 450}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.199838+00:00", "count": 500}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.212095+00:00", "count": 550}
+{"action": "bibliographies", "at": "2026-12-26T12:55:05.223893+00:00", "count": 600}
+{"action": "inventory", "at": "2026-12-26T12:55:06.691910+00:00", "below_minimum": 56, "candidates": 46466, "groups": 90, "inventory_sha256": "a482acc03b50f9bd856ede27d1754b71bae69b3134b4b9bb76e69ff3b83f971d", "queries": 540, "references": 70684, "remainder": 4}
+{"action": "start", "at": "2026-12-26T12:55:17.805071+00:00", "online": false, "rules_sha256": "345e3ba8f73b8ade9546dc0e819f4ba77c536130a730ba74eb158721c9dfecb8"}
+{"action": "selection", "at": "2026-12-26T12:55:17.821044+00:00", "cutoff": 600, "eligible": 1083, "hits": 1455, "selected": 600, "unique": 1083}
+{"action": "bibliographies", "at": "2026-12-26T12:55:17.890381+00:00", "count": 50}
+{"action": "bibliographies", "at": "2026-12-26T12:55:17.903659+00:00", "count": 100}
+{"action": "bibliographies", "at": "2026-12-26T12:55:17.916527+00:00", "count": 150}
+{"action": "bibliographies", "at": "2026-12-26T12:55:17.928543+00:00", "count": 200}
+{"action": "bibliographies", "at": "2026-12-26T12:55:17.940973+00:00", "count": 250}
+{"action": "bibliographies", "at": "2026-12-26T12:55:17.953140+00:00", "count": 300}
+{"action": "bibliographies", "at": "2026-12-26T12:55:17.966280+00:00", "count": 350}
+{"action": "bibliographies", "at": "2026-12-26T12:55:17.978811+00:00", "count": 400}
+{"action": "bibliographies", "at": "2026-12-26T12:55:18.045518+00:00", "count": 450}
+{"action": "bibliographies", "at": "2026-12-26T12:55:18.062201+00:00", "count": 500}
+{"action": "bibliographies", "at": "2026-12-26T12:55:18.074581+00:00", "count": 550}
+{"action": "bibliographies", "at": "2026-12-26T12:55:18.086239+00:00", "count": 600}
+{"action": "inventory", "at": "2026-12-26T12:55:19.643705+00:00", "below_minimum": 56, "candidates": 46466, "groups": 90, "inventory_sha256": "a482acc03b50f9bd856ede27d1754b71bae69b3134b4b9bb76e69ff3b83f971d", "queries": 540, "references": 70684, "remainder": 4}

@@ -1,0 +1,400 @@
+{
+  "cohorts": {
+    "2022": {
+      "by_path": {
+        "1": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 6281,
+          "failed_offers_per_triple": 24,
+          "floor_pp": 0.01045905172413793,
+          "future_pp": 0.0016314655172413794,
+          "loss_pp": 0.013536637931034483,
+          "max_gain_pp": {
+            "all": 0.000375,
+            "g0": 0.0015969827586206898,
+            "g1": 0.0015969827586206898,
+            "reset": 0.0015969827586206898,
+            "state": 0.001497844827586207
+          },
+          "opportunities": 2320
+        },
+        "2": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 5675,
+          "failed_offers_per_triple": 25,
+          "floor_pp": 0.009719827586206896,
+          "future_pp": 0.0014698275862068965,
+          "loss_pp": 0.012230603448275862,
+          "max_gain_pp": {
+            "all": 0.0006810344827586207,
+            "g0": 0.003165948275862069,
+            "g1": 0.0011400862068965518,
+            "reset": 0.0011400862068965518,
+            "state": 0.0018383620689655172
+          },
+          "opportunities": 2320
+        },
+        "3": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 6375,
+          "failed_offers_per_triple": 24,
+          "floor_pp": 0.01106896551724138,
+          "future_pp": 0.0017004310344827585,
+          "loss_pp": 0.013739224137931034,
+          "max_gain_pp": {
+            "all": 0.00034267241379310343,
+            "g0": 0.00225,
+            "g1": 0.00225,
+            "reset": 0.00225,
+            "state": 0.0011357758620689656
+          },
+          "opportunities": 2320
+        },
+        "4": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 5443,
+          "failed_offers_per_triple": 27,
+          "floor_pp": 0.009556034482758621,
+          "future_pp": 0.001603448275862069,
+          "loss_pp": 0.011730603448275862,
+          "max_gain_pp": {
+            "all": 0.00024353448275862068,
+            "g0": 0.002961206896551724,
+            "g1": 0.002961206896551724,
+            "reset": 0.002961206896551724,
+            "state": 0.002961206896551724
+          },
+          "opportunities": 2320
+        },
+        "5": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 5524,
+          "failed_offers_per_triple": 26,
+          "floor_pp": 0.00940301724137931,
+          "future_pp": 0.0015344827586206897,
+          "loss_pp": 0.011905172413793104,
+          "max_gain_pp": {
+            "all": 0.00022413793103448276,
+            "g0": 0.002310344827586207,
+            "g1": 0.001206896551724138,
+            "reset": 0.001206896551724138,
+            "state": 0.001206896551724138
+          },
+          "opportunities": 2320
+        },
+        "6": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 6531,
+          "failed_offers_per_triple": 24,
+          "floor_pp": 0.011066810344827586,
+          "future_pp": 0.001834051724137931,
+          "loss_pp": 0.014075431034482758,
+          "max_gain_pp": {
+            "all": 0.0002586206896551724,
+            "g0": 0.0030732758620689656,
+            "g1": 0.001773706896551724,
+            "reset": 0.001773706896551724,
+            "state": 0.001773706896551724
+          },
+          "opportunities": 2320
+        }
+      },
+      "failed_donor_slots": 30,
+      "floor_pp": 0.01021228448275862,
+      "future_pp": 0.0016289511494252873,
+      "grid_size": 4080501,
+      "independent": {
+        "can_clear_all": false,
+        "can_exceed_0_01_pp": {
+          "all": false,
+          "g0": false,
+          "g1": false,
+          "reset": false,
+          "state": false
+        },
+        "cost": 35829,
+        "loss_pp": 0.012869612068965518,
+        "max_gain_pp": {
+          "all": 0.0003541666666666667,
+          "g0": 0.0025596264367816093,
+          "g1": 0.0018214798850574713,
+          "reset": 0.0018214798850574713,
+          "state": 0.0017356321839080459
+        }
+      },
+      "offers_per_triple": 80,
+      "opportunities": 13920,
+      "reference_pp": {
+        "all": 0.013223778735632184,
+        "g0": 0.015429238505747126,
+        "g1": 0.014691091954022989,
+        "learn": 0.014997126436781609,
+        "reset": 0.014691091954022989,
+        "state": 0.014605244252873564
+      },
+      "remainder": 0,
+      "scope": "Post-hoc loss bounds on these fixed paths, offers and outcomes. Future sees C before admission. Floor allows unrestricted decisions using A and then A,B. Independent permits one bounded supervisor per target path. Shared requires one bounded supervisor across paths. The point margin uses strict improvement above 0.01 pp. Clearing it does not imply statistical support, prospective selection or transfer. Failed and repeated donor slots retain their full weight.",
+      "shared": {
+        "can_clear_all": false,
+        "can_exceed_0_01_pp": {
+          "all": false,
+          "g0": false,
+          "g1": false,
+          "reset": false,
+          "state": false
+        },
+        "cost": 36215,
+        "loss_pp": 0.013008261494252873,
+        "max_gain_pp": {
+          "all": 0.00021551724137931034,
+          "g0": 0.002420977011494253,
+          "g1": 0.001682830459770115,
+          "reset": 0.001682830459770115,
+          "state": 0.0015969827586206898
+        }
+      },
+      "triples": 29
+    },
+    "2023": {
+      "by_path": {
+        "1": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 7058,
+          "failed_offers_per_triple": 24,
+          "floor_pp": 0.012502083333333334,
+          "future_pp": 0.0022854166666666665,
+          "loss_pp": 0.014704166666666667,
+          "max_gain_pp": {
+            "all": 0.0030958333333333332,
+            "g0": 0.0014979166666666667,
+            "g1": 0.0014979166666666667,
+            "reset": 0.0014979166666666667,
+            "state": 0.0014270833333333334
+          },
+          "opportunities": 2400
+        },
+        "2": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 7008,
+          "failed_offers_per_triple": 25,
+          "floor_pp": 0.012177083333333333,
+          "future_pp": 0.0021583333333333333,
+          "loss_pp": 0.0146,
+          "max_gain_pp": {
+            "all": 0.0025479166666666666,
+            "g0": 0.00175625,
+            "g1": 0.0024125,
+            "reset": 0.0024125,
+            "state": 0.00183125
+          },
+          "opportunities": 2400
+        },
+        "3": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 7509,
+          "failed_offers_per_triple": 24,
+          "floor_pp": 0.013160416666666667,
+          "future_pp": 0.0021458333333333334,
+          "loss_pp": 0.01564375,
+          "max_gain_pp": {
+            "all": 0.00241875,
+            "g0": 0.0011041666666666667,
+            "g1": 0.0011041666666666667,
+            "reset": 0.0011041666666666667,
+            "state": 0.00091875
+          },
+          "opportunities": 2400
+        },
+        "4": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 6740,
+          "failed_offers_per_triple": 27,
+          "floor_pp": 0.011152083333333333,
+          "future_pp": 0.0017020833333333332,
+          "loss_pp": 0.014041666666666666,
+          "max_gain_pp": {
+            "all": 0.0009708333333333333,
+            "g0": 0.00190625,
+            "g1": 0.00190625,
+            "reset": 0.00190625,
+            "state": 0.00190625
+          },
+          "opportunities": 2400
+        },
+        "5": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 6649,
+          "failed_offers_per_triple": 26,
+          "floor_pp": 0.011179166666666667,
+          "future_pp": 0.0019270833333333334,
+          "loss_pp": 0.013852083333333333,
+          "max_gain_pp": {
+            "all": 0.0006479166666666666,
+            "g0": 0.0017604166666666666,
+            "g1": 0.0011458333333333333,
+            "reset": 0.0011458333333333333,
+            "state": 0.0011458333333333333
+          },
+          "opportunities": 2400
+        },
+        "6": {
+          "can_clear_all": false,
+          "can_exceed_0_01_pp": {
+            "all": false,
+            "g0": false,
+            "g1": false,
+            "reset": false,
+            "state": false
+          },
+          "cost": 8201,
+          "failed_offers_per_triple": 24,
+          "floor_pp": 0.014327083333333334,
+          "future_pp": 0.0024375,
+          "loss_pp": 0.017085416666666665,
+          "max_gain_pp": {
+            "all": 0.001975,
+            "g0": 0.0012458333333333334,
+            "g1": 0.0011,
+            "reset": 0.0011,
+            "state": 0.0011
+          },
+          "opportunities": 2400
+        }
+      },
+      "failed_donor_slots": 30,
+      "floor_pp": 0.012416319444444445,
+      "future_pp": 0.002109375,
+      "grid_size": 4080501,
+      "independent": {
+        "can_clear_all": false,
+        "can_exceed_0_01_pp": {
+          "all": false,
+          "g0": false,
+          "g1": false,
+          "reset": false,
+          "state": false
+        },
+        "cost": 43165,
+        "loss_pp": 0.014987847222222222,
+        "max_gain_pp": {
+          "all": 0.0019427083333333334,
+          "g0": 0.0015451388888888889,
+          "g1": 0.0015277777777777779,
+          "reset": 0.0015277777777777779,
+          "state": 0.0013881944444444445
+        }
+      },
+      "offers_per_triple": 80,
+      "opportunities": 14400,
+      "reference_pp": {
+        "all": 0.016930555555555556,
+        "g0": 0.01653298611111111,
+        "g1": 0.016515625,
+        "learn": 0.016580208333333332,
+        "reset": 0.016515625,
+        "state": 0.016376041666666667
+      },
+      "remainder": 0,
+      "scope": "Post-hoc loss bounds on these fixed paths, offers and outcomes. Future sees C before admission. Floor allows unrestricted decisions using A and then A,B. Independent permits one bounded supervisor per target path. Shared requires one bounded supervisor across paths. The point margin uses strict improvement above 0.01 pp. Clearing it does not imply statistical support, prospective selection or transfer. Failed and repeated donor slots retain their full weight.",
+      "shared": {
+        "can_clear_all": false,
+        "can_exceed_0_01_pp": {
+          "all": false,
+          "g0": false,
+          "g1": false,
+          "reset": false,
+          "state": false
+        },
+        "cost": 44305,
+        "loss_pp": 0.015383680555555555,
+        "max_gain_pp": {
+          "all": 0.001546875,
+          "g0": 0.0011493055555555555,
+          "g1": 0.0011319444444444445,
+          "reset": 0.0011319444444444445,
+          "state": 0.0009923611111111112
+        }
+      },
+      "triples": 30
+    }
+  },
+  "evaluation": "3dd56697547e1075ef665d2d35f02ab5ac03f409efe207e2c5c795a4bc3047d4",
+  "implementation": "582a2d6f104b7eaf4426741d6f121bcf089a04428a9882c7f9665b8440d3eca1"
+}
