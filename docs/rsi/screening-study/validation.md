@@ -33,3 +33,9 @@ The original external scorer tested all floats for exact equality. During Linux 
 Both Python 3.12.16 on Linux and 3.14.3 on Windows passed all ten [offline replay checks](../../../scripts/evidence_lab/replay_screening.py), including the separate [first-threshold analysis](governance/threshold.json). No replay inferred model identity, independently authenticated provider accounting or established prospective clinical utility. The original open data and numerical aggregates are separate from the local paper snapshot referenced in the [claims audit](claims_audit.md).
 
 The acquisition history appears in [sources](sources.md). In software verification, an early test discovery attempt preceded creation of a new test file, and a later Linux invocation contained an unexpanded path. No tests ran in either invocation. Both were rerun with the intended test list. These harness errors consumed no model slots.
+
+## Additional 2019 transfer
+
+The [calibration analysis](calibration/results.md) adds no model calls. The analysis and a separate reconstruction from the archived fits and counts agreed on all choices. The 88,128 G4 evaluations reuse 18 families. Both systems made identical final decisions on every evaluation.
+
+After adding the 2019 cohort, both platforms passed all twelve offline checks. The expanded Windows suite passed 159 tests and 126 subtests. The Linux suite passed 609 tests and 126 subtests. Both optional ASReview tests skipped on Linux passed on Windows. The totals for the expanded suites include previous checks and should not be added to the earlier totals.

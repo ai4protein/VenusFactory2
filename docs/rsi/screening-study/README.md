@@ -1,8 +1,8 @@
 # Evidence screening and recursive decision updates
 
-[Main findings](results.md) · [Rule changes and transfer](governance/results.md) · [Methods review](methods_review.md) · [Manuscript audit](claims_audit.md) · [Verification](validation.md)
+[Main findings](results.md) · [Rule changes and transfer](governance/results.md) · [2019 calibration](calibration/results.md) · [Readiness](readiness.md) · [Methods review](methods_review.md) · [Manuscript audit](claims_audit.md) · [Verification](validation.md)
 
-This directory records two offline Scientist studies of bibliographic decisions. The first asks whether feedback improves ranking and admission. The second asks whether the current admission rule can judge a proposed change to itself. Neither script replaces the deployed policy. No prompt contains review text. Only the protocol, numeric results and short proposed rules enter the experiment.
+This directory records two offline Scientist studies of bibliographic decisions. The first asks whether feedback improves ranking and admission. The second asks whether the current admission rule can judge a proposed change to itself. A later threshold calibration replay uses an additional year and no new calls. Neither script replaces the deployed policy. No prompt contains review text. Only the protocol, numeric results and short proposed rules enter the experiment.
 
 ## Reproduce the archived results
 
@@ -31,7 +31,7 @@ python -B -m scripts.evidence_lab.plot_screening ../screening-figures
 | What changed on a different source? | [External protocol](external/PROTOCOL.md), [sources](external/sources.md), [topic counts](external/cohorts.json) and [rule assessments](external/directed.json) |
 | Can a rule evaluate its own replacement? | [Follow-up protocol](governance/PROTOCOL.md), [dispatch](governance/dispatch.json), [proposals](governance/calls/), [usage](governance/usage.csv), [decisions](governance/decisions.json), [transfer](governance/results.json) and [lock](governance/locked.json) |
 
-All ranks and recall counts exclude or charge the seed according to the relevant protocol. The two CLEF comparisons start without a seed. The original G1 proposal and the first governance proposal are each shared within paired paths. Physical requests are counted once in their respective usage tables. Reasoning and cached tokens are subsets of reported output and input tokens. Blank fields are unknown.
+The two earlier CLEF comparisons and the 2019 transfer start without a seed. The original SYNERGY+ experiment charges the seed against the budget and excludes it from recall. The original G1 proposal and the first governance proposal are each shared within paired paths. Physical requests are counted once in their respective usage tables. Reasoning and cached tokens are subsets of reported output and input tokens. Blank fields are unknown.
 
 ## Rebuild from upstream data
 

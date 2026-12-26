@@ -14,7 +14,7 @@ BASE = ROOT / "docs/rsi/screening-study"
 CHECKS = (
     "check_screen_corpus", "score_screening", "check_screening_results", "screen_diagnostic",
     "screen_sensitivity", "check_active_reference", "check_directed", "score_governance", "check_governance",
-    "screen_threshold",
+    "screen_threshold", "screen_calibrate", "check_calibration",
 )
 
 
@@ -63,7 +63,7 @@ def main():
         for name in pool.map(verify, CHECKS):
             print("PASS", name, flush=True)
     preflight()
-    print("Verified both studies without API calls.")
+    print("Verified both studies and the 2019 calibration without API calls.")
 
 
 if __name__ == "__main__":

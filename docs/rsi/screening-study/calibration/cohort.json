@@ -1,0 +1,1363 @@
+{
+  "conventions": {
+    "attrition": "Disjoint pair counts in order old component, old PMID, SYNERGY, multiple 2019 pools, ineligible topic. Topic exclusion reasons can overlap.",
+    "family": "Minimum 2019 topic in the full connected component before any filtering.",
+    "link": "Same topic ID or shared PMIDs covering at least 20% of the smaller original pool.",
+    "pmid": "Positive decimal integer, ignoring leading zeros. Collapse identical judgments.",
+    "ranks": "All target-domain pools must match each run exactly before filtering with unique consecutive ranks from 0 or 1. Reorder retained candidates by submitted rank and read floor(n/5)."
+  },
+  "excluded_topics_by_reason": {
+    "old_component": 2,
+    "out_of_scope_domain": 3,
+    "under_100": 1,
+    "under_four_inclusions": 9
+  },
+  "flow": [
+    {
+      "domain": "DTA",
+      "exclusions": [],
+      "family": "CD008874",
+      "positives": 109,
+      "remaining": 2338,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 18,
+        "shared_2019": 5,
+        "synergy": 21
+      },
+      "topic": "CD008874",
+      "unfiltered": 2382
+    },
+    {
+      "domain": "DTA",
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD009044",
+      "positives": 1,
+      "remaining": 2824,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 51,
+        "shared_2019": 12,
+        "synergy": 282
+      },
+      "topic": "CD009044",
+      "unfiltered": 3169
+    },
+    {
+      "domain": "DTA",
+      "exclusions": [
+        "old_component"
+      ],
+      "family": "CD011686",
+      "positives": 0,
+      "remaining": 0,
+      "removed": {
+        "old_component": 9729,
+        "old_pmid": 0,
+        "shared_2019": 0,
+        "synergy": 0
+      },
+      "topic": "CD011686",
+      "unfiltered": 9729
+    },
+    {
+      "domain": "DTA",
+      "exclusions": [],
+      "family": "CD012080",
+      "positives": 76,
+      "remaining": 6537,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 62,
+        "shared_2019": 14,
+        "synergy": 30
+      },
+      "topic": "CD012080",
+      "unfiltered": 6643
+    },
+    {
+      "domain": "DTA",
+      "exclusions": [
+        "old_component"
+      ],
+      "family": "CD012233",
+      "positives": 0,
+      "remaining": 0,
+      "removed": {
+        "old_component": 472,
+        "old_pmid": 0,
+        "shared_2019": 0,
+        "synergy": 0
+      },
+      "topic": "CD012233",
+      "unfiltered": 472
+    },
+    {
+      "domain": "DTA",
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD012567",
+      "positives": 3,
+      "remaining": 5456,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 1231,
+        "shared_2019": 15,
+        "synergy": 33
+      },
+      "topic": "CD012567",
+      "unfiltered": 6735
+    },
+    {
+      "domain": "DTA",
+      "exclusions": [],
+      "family": "CD012669",
+      "positives": 24,
+      "remaining": 1182,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 64,
+        "shared_2019": 6,
+        "synergy": 8
+      },
+      "topic": "CD012669",
+      "unfiltered": 1260
+    },
+    {
+      "domain": "DTA",
+      "exclusions": [],
+      "family": "CD012768",
+      "positives": 22,
+      "remaining": 128,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 2,
+        "shared_2019": 0,
+        "synergy": 1
+      },
+      "topic": "CD012768",
+      "unfiltered": 131
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD000996",
+      "positives": 6,
+      "remaining": 268,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 2,
+        "shared_2019": 2,
+        "synergy": 9
+      },
+      "topic": "CD000996",
+      "unfiltered": 281
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD001261",
+      "positives": 15,
+      "remaining": 460,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 42,
+        "shared_2019": 57,
+        "synergy": 12
+      },
+      "topic": "CD001261",
+      "unfiltered": 571
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD004414",
+      "positives": 6,
+      "remaining": 326,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 0,
+        "shared_2019": 3,
+        "synergy": 7
+      },
+      "topic": "CD004414",
+      "unfiltered": 336
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD006468",
+      "positives": 12,
+      "remaining": 3703,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 70,
+        "shared_2019": 25,
+        "synergy": 76
+      },
+      "topic": "CD006468",
+      "unfiltered": 3874
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD007867",
+      "positives": 9,
+      "remaining": 903,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 9,
+        "shared_2019": 20,
+        "synergy": 11
+      },
+      "topic": "CD007867",
+      "unfiltered": 943
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD009069",
+      "positives": 2,
+      "remaining": 1095,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 329,
+        "shared_2019": 306,
+        "synergy": 27
+      },
+      "topic": "CD009069",
+      "unfiltered": 1757
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD009642",
+      "positives": 42,
+      "remaining": 1774,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 9,
+        "shared_2019": 11,
+        "synergy": 128
+      },
+      "topic": "CD009642",
+      "unfiltered": 1922
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD010038",
+      "positives": 2,
+      "remaining": 7274,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 233,
+        "shared_2019": 1178,
+        "synergy": 182
+      },
+      "topic": "CD010038",
+      "unfiltered": 8867
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD010239",
+      "positives": 10,
+      "remaining": 211,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 2,
+        "shared_2019": 11,
+        "synergy": 0
+      },
+      "topic": "CD010239",
+      "unfiltered": 224
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD010558",
+      "positives": 3,
+      "remaining": 1984,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 56,
+        "shared_2019": 60,
+        "synergy": 715
+      },
+      "topic": "CD010558",
+      "unfiltered": 2815
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD010753",
+      "positives": 18,
+      "remaining": 2155,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 41,
+        "shared_2019": 123,
+        "synergy": 220
+      },
+      "topic": "CD010753",
+      "unfiltered": 2539
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD011140",
+      "positives": 0,
+      "remaining": 260,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 8,
+        "shared_2019": 18,
+        "synergy": 3
+      },
+      "topic": "CD011140",
+      "unfiltered": 289
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD011571",
+      "positives": 5,
+      "remaining": 112,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 2,
+        "shared_2019": 2,
+        "synergy": 30
+      },
+      "topic": "CD011571",
+      "unfiltered": 146
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD011768",
+      "positives": 23,
+      "remaining": 8711,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 55,
+        "shared_2019": 201,
+        "synergy": 193
+      },
+      "topic": "CD011768",
+      "unfiltered": 9160
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD011977",
+      "positives": 31,
+      "remaining": 170,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 1,
+        "shared_2019": 18,
+        "synergy": 6
+      },
+      "topic": "CD011977",
+      "unfiltered": 195
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD012069",
+      "positives": 223,
+      "remaining": 3266,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 58,
+        "shared_2019": 75,
+        "synergy": 80
+      },
+      "topic": "CD012069",
+      "unfiltered": 3479
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [
+        "under_100",
+        "under_four_inclusions"
+      ],
+      "family": "CD012164",
+      "positives": 3,
+      "remaining": 58,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 0,
+        "shared_2019": 0,
+        "synergy": 3
+      },
+      "topic": "CD012164",
+      "unfiltered": 61
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [
+        "under_four_inclusions"
+      ],
+      "family": "CD012342",
+      "positives": 0,
+      "remaining": 2265,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 17,
+        "shared_2019": 22,
+        "synergy": 49
+      },
+      "topic": "CD012342",
+      "unfiltered": 2353
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD012455",
+      "positives": 4,
+      "remaining": 1420,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 17,
+        "shared_2019": 80,
+        "synergy": 76
+      },
+      "topic": "CD012455",
+      "unfiltered": 1593
+    },
+    {
+      "domain": "Intervention",
+      "exclusions": [],
+      "family": "CD012551",
+      "positives": 29,
+      "remaining": 584,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 2,
+        "shared_2019": 1,
+        "synergy": 4
+      },
+      "topic": "CD012551",
+      "unfiltered": 591
+    },
+    {
+      "domain": "Prognosis",
+      "exclusions": [
+        "out_of_scope_domain"
+      ],
+      "family": "CD012661",
+      "positives": 93,
+      "remaining": 3312,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 28,
+        "shared_2019": 3,
+        "synergy": 24
+      },
+      "topic": "CD012661",
+      "unfiltered": 3367
+    },
+    {
+      "domain": "Qualitative",
+      "exclusions": [
+        "out_of_scope_domain",
+        "under_four_inclusions"
+      ],
+      "family": "CD011558",
+      "positives": 0,
+      "remaining": 2081,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 11,
+        "shared_2019": 37,
+        "synergy": 39
+      },
+      "topic": "CD011558",
+      "unfiltered": 2168
+    },
+    {
+      "domain": "Qualitative",
+      "exclusions": [
+        "out_of_scope_domain"
+      ],
+      "family": "CD011787",
+      "positives": 15,
+      "remaining": 3400,
+      "removed": {
+        "old_component": 0,
+        "old_pmid": 98,
+        "shared_2019": 827,
+        "synergy": 44
+      },
+      "topic": "CD011787",
+      "unfiltered": 4369
+    }
+  ],
+  "inputs": {
+    "DTA_sheffield-Chi-Squared": {
+      "blank": 0,
+      "bytes": 1703268,
+      "duplicate_pmids": 0,
+      "duplicate_ranks": 0,
+      "leading_zero_pmids": 0,
+      "missing": 0,
+      "records": 30521,
+      "sha256": "3fab4548ffdaaaaea5b38d65cd9573bfba130a3c67cbfeb37787ca48968b41eb",
+      "topics": 8,
+      "zero_based_topics": 0
+    },
+    "DTA_sheffield-Log_Likelihood": {
+      "blank": 0,
+      "bytes": 1796771,
+      "duplicate_pmids": 0,
+      "duplicate_ranks": 0,
+      "leading_zero_pmids": 0,
+      "missing": 0,
+      "records": 30521,
+      "sha256": "f1ab08c1aa8899a00304f8b6577a49d5ca391586414bd85a4c5e3c4a753ad378",
+      "topics": 8,
+      "zero_based_topics": 0
+    },
+    "DTA_sheffield-Odds_Ratio": {
+      "blank": 0,
+      "bytes": 1675550,
+      "duplicate_pmids": 0,
+      "duplicate_ranks": 0,
+      "leading_zero_pmids": 0,
+      "missing": 0,
+      "records": 30521,
+      "sha256": "e27fe1c9f61db0c2202ff70fe064a049e5b23de71e9e97695b2ed9e87bc6dfba",
+      "topics": 8,
+      "zero_based_topics": 0
+    },
+    "DTA_sheffield-baseline": {
+      "blank": 0,
+      "bytes": 1610920,
+      "duplicate_pmids": 0,
+      "duplicate_ranks": 0,
+      "leading_zero_pmids": 0,
+      "missing": 0,
+      "records": 30521,
+      "sha256": "efbbeecfc1db880d347c73838d21891c40fa337768c664cf978971deb3d0bd70",
+      "topics": 8,
+      "zero_based_topics": 0
+    },
+    "Intervention_sheffield-Chi_Squared": {
+      "blank": 0,
+      "bytes": 2336402,
+      "duplicate_pmids": 0,
+      "duplicate_ranks": 0,
+      "leading_zero_pmids": 0,
+      "missing": 0,
+      "records": 41996,
+      "sha256": "db00c0903144895727d846955da6e3db6661ea809bdf05d313a7308e23813895",
+      "topics": 20,
+      "zero_based_topics": 0
+    },
+    "Intervention_sheffield-Log_likelihood": {
+      "blank": 0,
+      "bytes": 2469357,
+      "duplicate_pmids": 0,
+      "duplicate_ranks": 0,
+      "leading_zero_pmids": 0,
+      "missing": 0,
+      "records": 41996,
+      "sha256": "6ae4f0eed3eb768fdc6a4712982396ae5250ccbbdd5c23c92bbfc58c5ae74987",
+      "topics": 20,
+      "zero_based_topics": 0
+    },
+    "Intervention_sheffield-Odds_Ratio": {
+      "blank": 0,
+      "bytes": 2301543,
+      "duplicate_pmids": 0,
+      "duplicate_ranks": 0,
+      "leading_zero_pmids": 0,
+      "missing": 0,
+      "records": 41996,
+      "sha256": "b69862bbadfb26c267e6f455578efc9c32975e298ecad7b6f3eddbb5cb865e84",
+      "topics": 20,
+      "zero_based_topics": 0
+    },
+    "Intervention_sheffield-baseline": {
+      "blank": 0,
+      "bytes": 2207070,
+      "duplicate_pmids": 0,
+      "duplicate_ranks": 0,
+      "leading_zero_pmids": 0,
+      "missing": 0,
+      "records": 41996,
+      "sha256": "ee968c64c33aca59478d1bd1b36fbb82314ed57952d43339c181dc17a58b9c70",
+      "topics": 20,
+      "zero_based_topics": 0
+    },
+    "full.test.content.2018.qrels": {
+      "blank": 0,
+      "bytes": 4741923,
+      "leading_zero_pmids": 0,
+      "records": 218496,
+      "repeated_identical_judgments": 0,
+      "sha256": "62bd82244d368673dfb150408639393f28ffbc378ada1be7811b7c3b386fe1e6",
+      "topics": 30
+    },
+    "full.test.dta.content.2019.qrels": {
+      "blank": 0,
+      "bytes": 1007193,
+      "leading_zero_pmids": 0,
+      "records": 30521,
+      "repeated_identical_judgments": 0,
+      "sha256": "14dbf58e74e554c3a4e3f132c07abc83bb0efe7e24ca654cde4d270ad49194b3",
+      "topics": 8
+    },
+    "full.test.intervention.content.2019.qrels": {
+      "blank": 0,
+      "bytes": 1427864,
+      "leading_zero_pmids": 0,
+      "records": 41996,
+      "repeated_identical_judgments": 0,
+      "sha256": "c38bfe760c25196f48b34fd23819e78263fd9cabd559ee0f706ce06de134ee81",
+      "topics": 20
+    },
+    "full.test.prognosis.content.2019.qrels": {
+      "blank": 0,
+      "bytes": 111111,
+      "leading_zero_pmids": 0,
+      "records": 3367,
+      "repeated_identical_judgments": 0,
+      "sha256": "1cf78afaf208f57090ed753462d8c3a0e1e3786d13fb83ec0e39aba5384ad866",
+      "topics": 1
+    },
+    "full.test.qualitative.content.2019.qrels": {
+      "blank": 0,
+      "bytes": 215721,
+      "leading_zero_pmids": 0,
+      "records": 6537,
+      "repeated_identical_judgments": 0,
+      "sha256": "6b6155deb7965b89c8be37175fe253fdea66baf35eed1d57c79101f38fa17dbb",
+      "topics": 2
+    },
+    "qrel_content_test.txt": {
+      "blank": 0,
+      "bytes": 3879546,
+      "leading_zero_pmids": 0,
+      "records": 117562,
+      "repeated_identical_judgments": 0,
+      "sha256": "cfe6a968968e3199a43b7974a29ad887a891c00113146414bdfb572fb5ba59f9",
+      "topics": 30
+    },
+    "synergy_excluded_pmid.txt": {
+      "blank": 0,
+      "bytes": 2818602,
+      "duplicates": 0,
+      "leading_zero_pmids": 9,
+      "records": 317878,
+      "sha256": "8e089b8db1459020d9b603ee1b8bfa49b10a8d59cd3c5707d504bb393949a558"
+    }
+  },
+  "links": [
+    {
+      "left": [
+        2017,
+        "test",
+        "CD008782"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD010386"
+      ],
+      "same_topic": false,
+      "shared": 151,
+      "smaller": 626
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD009185"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD010657"
+      ],
+      "same_topic": false,
+      "shared": 492,
+      "smaller": 1615
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD009519"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD009263"
+      ],
+      "same_topic": false,
+      "shared": 3547,
+      "smaller": 5971
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD009925"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD012599"
+      ],
+      "same_topic": false,
+      "shared": 6530,
+      "smaller": 6531
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010173"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD010276"
+      ],
+      "same_topic": false,
+      "shared": 5495,
+      "smaller": 5495
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010339"
+      ],
+      "right": [
+        2019,
+        "DTA",
+        "CD012233"
+      ],
+      "same_topic": false,
+      "shared": 123,
+      "smaller": 472
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010386"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD010896"
+      ],
+      "same_topic": false,
+      "shared": 49,
+      "smaller": 169
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010386"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD009263"
+      ],
+      "same_topic": false,
+      "shared": 422,
+      "smaller": 626
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010542"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD011602"
+      ],
+      "same_topic": false,
+      "shared": 294,
+      "smaller": 348
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010633"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD010896"
+      ],
+      "same_topic": false,
+      "shared": 91,
+      "smaller": 169
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010633"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD009263"
+      ],
+      "same_topic": false,
+      "shared": 1094,
+      "smaller": 1573
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010772"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD010783"
+      ],
+      "same_topic": false,
+      "shared": 151,
+      "smaller": 316
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010772"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD011145"
+      ],
+      "same_topic": false,
+      "shared": 151,
+      "smaller": 316
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010775"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD010783"
+      ],
+      "same_topic": false,
+      "shared": 77,
+      "smaller": 241
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010775"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD011145"
+      ],
+      "same_topic": false,
+      "shared": 77,
+      "smaller": 241
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010783"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD010860"
+      ],
+      "same_topic": false,
+      "shared": 25,
+      "smaller": 94
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010783"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD011145"
+      ],
+      "same_topic": false,
+      "shared": 10872,
+      "smaller": 10872
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010860"
+      ],
+      "right": [
+        2017,
+        "test",
+        "CD011145"
+      ],
+      "same_topic": false,
+      "shared": 25,
+      "smaller": 94
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD010896"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD009263"
+      ],
+      "same_topic": false,
+      "shared": 94,
+      "smaller": 169
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD012019"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD012165"
+      ],
+      "same_topic": false,
+      "shared": 10180,
+      "smaller": 10222
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD012019"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD012179"
+      ],
+      "same_topic": false,
+      "shared": 9826,
+      "smaller": 9832
+    },
+    {
+      "left": [
+        2017,
+        "test",
+        "CD012019"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD012281"
+      ],
+      "same_topic": false,
+      "shared": 9870,
+      "smaller": 9876
+    },
+    {
+      "left": [
+        2018,
+        "test",
+        "CD008122"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD011431"
+      ],
+      "same_topic": false,
+      "shared": 653,
+      "smaller": 1182
+    },
+    {
+      "left": [
+        2018,
+        "test",
+        "CD010213"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD011515"
+      ],
+      "same_topic": false,
+      "shared": 4636,
+      "smaller": 7244
+    },
+    {
+      "left": [
+        2018,
+        "test",
+        "CD010213"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD012009"
+      ],
+      "same_topic": false,
+      "shared": 111,
+      "smaller": 536
+    },
+    {
+      "left": [
+        2018,
+        "test",
+        "CD011686"
+      ],
+      "right": [
+        2019,
+        "DTA",
+        "CD011686"
+      ],
+      "same_topic": true,
+      "shared": 9442,
+      "smaller": 9443
+    },
+    {
+      "left": [
+        2018,
+        "test",
+        "CD012009"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD012010"
+      ],
+      "same_topic": false,
+      "shared": 160,
+      "smaller": 536
+    },
+    {
+      "left": [
+        2018,
+        "test",
+        "CD012165"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD012179"
+      ],
+      "same_topic": false,
+      "shared": 9832,
+      "smaller": 9832
+    },
+    {
+      "left": [
+        2018,
+        "test",
+        "CD012165"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD012281"
+      ],
+      "same_topic": false,
+      "shared": 9876,
+      "smaller": 9876
+    },
+    {
+      "left": [
+        2018,
+        "test",
+        "CD012179"
+      ],
+      "right": [
+        2018,
+        "test",
+        "CD012281"
+      ],
+      "same_topic": false,
+      "shared": 9832,
+      "smaller": 9832
+    }
+  ],
+  "multiple_topic_pmids": 1659,
+  "removed_pairs": {
+    "ineligible_topic": 30009,
+    "old_component": 10201,
+    "old_pmid": 2518,
+    "shared_2019": 3132,
+    "synergy": 2313
+  },
+  "rows": [
+    {
+      "Chi-Squared": 46,
+      "Log_Likelihood": 58,
+      "Odds_Ratio": 70,
+      "budget": 467,
+      "domain": "DTA",
+      "family": "CD008874",
+      "n": 2338,
+      "parent": 23,
+      "positives": 109,
+      "topic": "CD008874"
+    },
+    {
+      "Chi-Squared": 64,
+      "Log_Likelihood": 66,
+      "Odds_Ratio": 67,
+      "budget": 1307,
+      "domain": "DTA",
+      "family": "CD012080",
+      "n": 6537,
+      "parent": 60,
+      "positives": 76,
+      "topic": "CD012080"
+    },
+    {
+      "Chi-Squared": 19,
+      "Log_Likelihood": 19,
+      "Odds_Ratio": 20,
+      "budget": 236,
+      "domain": "DTA",
+      "family": "CD012669",
+      "n": 1182,
+      "parent": 18,
+      "positives": 24,
+      "topic": "CD012669"
+    },
+    {
+      "Chi-Squared": 6,
+      "Log_Likelihood": 6,
+      "Odds_Ratio": 9,
+      "budget": 25,
+      "domain": "DTA",
+      "family": "CD012768",
+      "n": 128,
+      "parent": 5,
+      "positives": 22,
+      "topic": "CD012768"
+    },
+    {
+      "Chi-Squared": 6,
+      "Log_Likelihood": 6,
+      "Odds_Ratio": 5,
+      "budget": 53,
+      "domain": "Intervention",
+      "family": "CD000996",
+      "n": 268,
+      "parent": 4,
+      "positives": 6,
+      "topic": "CD000996"
+    },
+    {
+      "Chi-Squared": 10,
+      "Log_Likelihood": 10,
+      "Odds_Ratio": 11,
+      "budget": 92,
+      "domain": "Intervention",
+      "family": "CD001261",
+      "n": 460,
+      "parent": 8,
+      "positives": 15,
+      "topic": "CD001261"
+    },
+    {
+      "Chi-Squared": 4,
+      "Log_Likelihood": 4,
+      "Odds_Ratio": 4,
+      "budget": 65,
+      "domain": "Intervention",
+      "family": "CD004414",
+      "n": 326,
+      "parent": 4,
+      "positives": 6,
+      "topic": "CD004414"
+    },
+    {
+      "Chi-Squared": 11,
+      "Log_Likelihood": 12,
+      "Odds_Ratio": 10,
+      "budget": 740,
+      "domain": "Intervention",
+      "family": "CD006468",
+      "n": 3703,
+      "parent": 10,
+      "positives": 12,
+      "topic": "CD006468"
+    },
+    {
+      "Chi-Squared": 5,
+      "Log_Likelihood": 6,
+      "Odds_Ratio": 5,
+      "budget": 180,
+      "domain": "Intervention",
+      "family": "CD007867",
+      "n": 903,
+      "parent": 4,
+      "positives": 9,
+      "topic": "CD007867"
+    },
+    {
+      "Chi-Squared": 36,
+      "Log_Likelihood": 35,
+      "Odds_Ratio": 36,
+      "budget": 354,
+      "domain": "Intervention",
+      "family": "CD009642",
+      "n": 1774,
+      "parent": 37,
+      "positives": 42,
+      "topic": "CD009642"
+    },
+    {
+      "Chi-Squared": 10,
+      "Log_Likelihood": 10,
+      "Odds_Ratio": 10,
+      "budget": 42,
+      "domain": "Intervention",
+      "family": "CD010239",
+      "n": 211,
+      "parent": 10,
+      "positives": 10,
+      "topic": "CD010239"
+    },
+    {
+      "Chi-Squared": 13,
+      "Log_Likelihood": 14,
+      "Odds_Ratio": 13,
+      "budget": 431,
+      "domain": "Intervention",
+      "family": "CD010753",
+      "n": 2155,
+      "parent": 11,
+      "positives": 18,
+      "topic": "CD010753"
+    },
+    {
+      "Chi-Squared": 4,
+      "Log_Likelihood": 4,
+      "Odds_Ratio": 5,
+      "budget": 22,
+      "domain": "Intervention",
+      "family": "CD011571",
+      "n": 112,
+      "parent": 4,
+      "positives": 5,
+      "topic": "CD011571"
+    },
+    {
+      "Chi-Squared": 22,
+      "Log_Likelihood": 21,
+      "Odds_Ratio": 22,
+      "budget": 1742,
+      "domain": "Intervention",
+      "family": "CD011768",
+      "n": 8711,
+      "parent": 22,
+      "positives": 23,
+      "topic": "CD011768"
+    },
+    {
+      "Chi-Squared": 15,
+      "Log_Likelihood": 20,
+      "Odds_Ratio": 17,
+      "budget": 34,
+      "domain": "Intervention",
+      "family": "CD011977",
+      "n": 170,
+      "parent": 15,
+      "positives": 31,
+      "topic": "CD011977"
+    },
+    {
+      "Chi-Squared": 90,
+      "Log_Likelihood": 93,
+      "Odds_Ratio": 94,
+      "budget": 653,
+      "domain": "Intervention",
+      "family": "CD012069",
+      "n": 3266,
+      "parent": 86,
+      "positives": 223,
+      "topic": "CD012069"
+    },
+    {
+      "Chi-Squared": 4,
+      "Log_Likelihood": 4,
+      "Odds_Ratio": 4,
+      "budget": 284,
+      "domain": "Intervention",
+      "family": "CD012455",
+      "n": 1420,
+      "parent": 4,
+      "positives": 4,
+      "topic": "CD012455"
+    },
+    {
+      "Chi-Squared": 15,
+      "Log_Likelihood": 19,
+      "Odds_Ratio": 19,
+      "budget": 116,
+      "domain": "Intervention",
+      "family": "CD012551",
+      "n": 584,
+      "parent": 12,
+      "positives": 29,
+      "topic": "CD012551"
+    }
+  ],
+  "runs": {
+    "DTA": {
+      "Chi-Squared": "DTA_sheffield-Chi-Squared",
+      "Log_Likelihood": "DTA_sheffield-Log_Likelihood",
+      "Odds_Ratio": "DTA_sheffield-Odds_Ratio",
+      "parent": "DTA_sheffield-baseline"
+    },
+    "Intervention": {
+      "Chi-Squared": "Intervention_sheffield-Chi_Squared",
+      "Log_Likelihood": "Intervention_sheffield-Log_likelihood",
+      "Odds_Ratio": "Intervention_sheffield-Odds_Ratio",
+      "parent": "Intervention_sheffield-baseline"
+    }
+  },
+  "unfiltered_2019_pairs": 82421
+}
