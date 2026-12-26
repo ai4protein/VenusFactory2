@@ -63,6 +63,24 @@ class FrozenReview(unittest.TestCase):
             files["verification.json"]["support"] = report
             self.assertEqual(run_editor.prerequisites(),report)
 
+    def test_venue_subsets_preserve_the_same_mean(self):
+        import prior_venues
+        import trajectories as t
+        panel,book = fixture()
+        flags = [True,False,False]*20
+        totals = prior_venues.describe(panel,book,flags)
+        self.assertEqual(totals["fresh"]["journals"],20)
+        self.assertEqual(totals["fresh"]["blocks"]+totals["previous"]["blocks"],80)
+        for g in t.ROUNDS:
+            bank = t.programs(book,"real",g,"installed")
+            gains = t.paired_gains(t.source_rows(panel,"adjusted"),bank)
+            means = t.effects(gains,t.d.judge(bank,gains),panel["blocks"])
+            for axis,x in means.items():
+                avg = sum(v["means"][f"real/G{g}"][axis]*v["journals"] for v in totals.values())/60
+                self.assertAlmostEqual(x.mean(),avg)
+        with self.assertRaises(ValueError):
+            prior_venues.describe(panel,book,flags[:-1])
+
     def test_compare_typed(self):
         for a,b in ((1.,1),(True,1),({"m":3},{"n":3}),([0.],[1e-5]),(0.,float("nan"))):
             with self.assertRaises(ValueError):

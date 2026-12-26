@@ -36,7 +36,8 @@ def sources():
     deps += [e.PILOT/n for n in ("support.py","parents.py","check_support.py")]
     deps += [HERE/n for n in ("inventory.json","split-lock.json","verification.json","metadata.jsonl",
                               "check_votes.py","scalar_editor.py","check_ledger.py","decisions.py",
-                              "supervision.py","trajectories.py","uncertainty.py","assess.py")]
+                              "supervision.py","trajectories.py","uncertainty.py","assess.py",
+                              "OVERLAP.md","prior_venues.py","freshness.json")]
     deps += [Path(m.__file__) for m in (runner.notebook, runner.prompts)]
     frozen = read(HERE/"split-lock.json")
     from partition import bindings
