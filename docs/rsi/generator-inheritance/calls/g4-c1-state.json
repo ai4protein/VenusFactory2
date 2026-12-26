@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "b30462e31223c055cf927c84132a59bfb2c2289a2b95cb6f2f4b665638f2a786",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T11:08:57.230004+00:00",
+  "https_retry": true,
+  "id": "g4-c1-state",
+  "input_tokens": 14588,
+  "output_tokens": 2072,
+  "prompt": "Scientist, propose a reusable generator for decisions on ranking scientific literature.\nNo tools, code, biomedical advice or article content. Work on the supplied numerical record only.\nEach comparison observes three successive signals x,y,z in integer basis points of gain. Try the\nchallenger for B if x>gate, otherwise do not use it in B or C. After B, continue for C only when\n(carry*x+(100-carry)*y)/100>cuts[cell]. Else roll back. Signals are signed. Cell order is\n--,-0,-+,0-,00,0+,+-,+0,++ for signs of x and y. Only see z after choosing. Minimize average\nlost gains and harms across B and C. A harmful trial still costs even when rolled back.\nA generator consists of a seed rule, axis and window. Generate five rules seed+j*axis for j=0,-1,1,-2,2.\nClip gate and cutoffs to [-10001,10000], carry to [0,100]. Choose the first with the lowest mean\ntwo-period loss on the last window completed rounds of ranking comparisons. Choose seed if no history.\nEach round recalibrates both the inherited and proposed generator on prior data. For each of three\nnew blocks compare these rules by reductions in ranking loss, rounded to integer basis points.\nThe incumbent makes a trial and continuation decision on those gains using exactly the same logic.\nContinuing a generator retains it for recalibration on later rounds. Otherwise its parent survives.\nDesign a generator whose five choices let it learn useful changes from genuinely new comparisons.\nIf provided, the historical cells sum [count,x,y,z,five costs] over prior ranking comparisons. Ranking\ncosts are assigned under a consistent accounting convention, which may include re-evaluation. Upgrades\ngive recorded proposals, signals, decisions and their costs. The five costs in order are missed gains\nin B and C after declining, harm in B, harm after continuing in C, lost C gains after withdrawal.\nReturn four nonempty strings: hypothesis, rationale, falsifier (short English sentences), program.\nProgram is a serialized JSON object like {\"seed\":{\"gate\":0,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]},\n\"axis\":[10,5,0,0,0,0,0,0,0,0,0],\"window\":2}. Integer seed values in clipping bounds, integer\naxis offsets for gate, carry and nine cutoffs in order. Offsets each from -10000 to 10000 except\ncarry from -100 to 100, not all zero. Integer window from 1 to 4. No markup.\n{\"chain\":1,\"current_search\":null,\"history\":{},\"incumbent\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":0},\"round\":4}",
+  "prompt_sha256": "581686805acd53643353822965def989505521415c29c4d014c29c35a0fd6fe6",
+  "raw": "{\"falsifier\":\"Reject if qualifying comparisons across the next three fresh blocks have a nonnegative mean z.\",\"hypothesis\":\"When x is positive and 2x/3 <= -y < x, mean z will be negative.\",\"program\":\"{\\\"seed\\\":{\\\"gate\\\":0,\\\"carry\\\":40,\\\"cuts\\\":[0,0,0,0,0,0,0,0,0]},\\\"axis\\\":[0,10,0,0,0,0,0,0,0,0,0],\\\"window\\\":3}\",\"rationale\":\"The seed withdraws precisely those additional cases. Five carry weights test different reversal thresholds while preserving trial decisions and including the incumbent. Three rounds reduce sensitivity to a single round.\"}",
+  "reasoning_output_tokens": 1909,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 146.906,
+  "started": "2026-12-26T11:06:30.324250+00:00",
+  "total_tokens": 16660,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

@@ -1,0 +1,9 @@
+{
+  "generator-inheritance/analysis.json": "af80aa1244a712e57d66755c218d2de27972b5dd3f53d68dfe37ceb60bdac6b8",
+  "generator-inheritance/decisions.json": "017ed7155ae8e650beecc91d3457d523c60c54bfeac9082800da7f5851845fb9",
+  "generator-inheritance/locked.json": "0b3502934cb2c8c97f92bc6d59283f3dbfadf0a1fb7345afc2bcc3ff1fa981c7",
+  "generator-inheritance/panel.json": "97f0908f5b47dbc85914e1245aa74a677b8c39bd0cd18d7e5e9562812dc8121c",
+  "generator-inheritance/results.json": "8454fcece8bdb444ba67b1fe4e38c7cbb7e4317ac33079c8a7dece2f6cbed465",
+  "trial-learning/decisions.json": "cffd31e79c36f36da294e2bce77eca1c2c82d5fbe3951f74ed55479aa06779c9",
+  "trial-learning/locked.json": "352aaa387e9d903d9a9a04a70a2eb4e4e959c1fb27013ab8543ff98ed5720618"
+}
