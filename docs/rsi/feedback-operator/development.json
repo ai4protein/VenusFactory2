@@ -1,0 +1,410 @@
+{
+  "actions": {
+    "accept": 15,
+    "initialize": 12,
+    "reject": 30,
+    "rollback": 3
+  },
+  "adaptation": {
+    "accept": 1221,
+    "reject": 4336,
+    "rollback": 203
+  },
+  "assessments": 360,
+  "batches": 180,
+  "branch_rows": 1080,
+  "decisions": 60,
+  "distinct_tables": 70,
+  "failure_types": {},
+  "failures": 0,
+  "paths": 12,
+  "process": {
+    "after_error": {
+      "changed_before_later_delivery": 3,
+      "unchanged": 5
+    },
+    "delivery": {
+      "elapsed_median": 120.78899999999999,
+      "errors": {},
+      "known": {
+        "cached_input_tokens": 500736,
+        "https_retry": 60,
+        "input_tokens": 885654,
+        "output_tokens": 62183,
+        "reasoning_output_tokens": 53339,
+        "reconnections": 240,
+        "total_tokens": 947837
+      },
+      "missing": {
+        "actual_model": 60,
+        "cached_input_tokens": 0,
+        "cost_usd": 60,
+        "https_retry": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reconnections": 0,
+        "total_tokens": 0
+      },
+      "n": 60,
+      "success": 60,
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 60
+      }
+    },
+    "events": [
+      {
+        "action": "reject",
+        "best": 17000,
+        "chosen": 0,
+        "error": "false_reject",
+        "generation": 2,
+        "immediate": "unchanged",
+        "path": 4,
+        "regret_pp": 0.018446180555555556,
+        "savings": [
+          -16000,
+          0,
+          17000
+        ]
+      },
+      {
+        "action": "reject",
+        "best": 37000,
+        "chosen": 0,
+        "error": "false_reject",
+        "generation": 2,
+        "immediate": "changed_before_later_delivery",
+        "path": 5,
+        "regret_pp": 0.04014756944444445,
+        "savings": [
+          -3000,
+          12000,
+          25000
+        ]
+      },
+      {
+        "action": "reject",
+        "best": 0,
+        "chosen": 0,
+        "error": "false_reject",
+        "generation": 2,
+        "immediate": "unchanged",
+        "path": 6,
+        "regret_pp": 0.0,
+        "savings": [
+          -21000,
+          -12000,
+          1000
+        ]
+      },
+      {
+        "action": "reject",
+        "best": 0,
+        "chosen": 0,
+        "error": "false_reject",
+        "generation": 2,
+        "immediate": "unchanged",
+        "path": 9,
+        "regret_pp": 0.0,
+        "savings": [
+          -19000,
+          -11000,
+          1000
+        ]
+      },
+      {
+        "action": "accept",
+        "best": 0,
+        "chosen": -21000,
+        "error": "false_accept",
+        "generation": 2,
+        "immediate": "changed_before_later_delivery",
+        "path": 10,
+        "regret_pp": 0.022786458333333332,
+        "savings": [
+          7000,
+          -4000,
+          -17000
+        ]
+      },
+      {
+        "action": "reject",
+        "best": 3000,
+        "chosen": 0,
+        "error": "false_reject",
+        "generation": 3,
+        "immediate": "changed_before_later_delivery",
+        "path": 11,
+        "regret_pp": 0.0032552083333333335,
+        "savings": [
+          0,
+          2000,
+          1000
+        ]
+      },
+      {
+        "action": "reject",
+        "best": 0,
+        "chosen": 0,
+        "error": "false_reject",
+        "generation": 4,
+        "immediate": "unchanged",
+        "path": 1,
+        "regret_pp": 0.0,
+        "savings": [
+          -4000,
+          -5000,
+          4000
+        ]
+      },
+      {
+        "action": "accept",
+        "best": 2000,
+        "chosen": -10000,
+        "error": "false_accept",
+        "generation": 4,
+        "immediate": "unchanged",
+        "path": 11,
+        "regret_pp": 0.013020833333333334,
+        "savings": [
+          6000,
+          2000,
+          -12000
+        ]
+      }
+    ],
+    "generations": [
+      {
+        "actions": {
+          "initialize": 12
+        },
+        "counts": {
+          "changed": 12
+        },
+        "delivery": {
+          "elapsed_median": 116.185,
+          "errors": {},
+          "known": {
+            "cached_input_tokens": 91392,
+            "https_retry": 12,
+            "input_tokens": 174138,
+            "output_tokens": 12003,
+            "reasoning_output_tokens": 10252,
+            "reconnections": 48,
+            "total_tokens": 186141
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "https_retry": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "reconnections": 0,
+            "total_tokens": 0
+          },
+          "n": 12,
+          "success": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        },
+        "errors": {},
+        "generation": 1
+      },
+      {
+        "actions": {
+          "accept": 5,
+          "reject": 7
+        },
+        "counts": {
+          "changed": 5,
+          "different_c": 10,
+          "distinct": 12,
+          "later_delivery": 5,
+          "new_on_next_batch": 5,
+          "post_initial_parent": 0
+        },
+        "delivery": {
+          "elapsed_median": 124.194,
+          "errors": {},
+          "known": {
+            "cached_input_tokens": 109056,
+            "https_retry": 12,
+            "input_tokens": 175907,
+            "output_tokens": 12691,
+            "reasoning_output_tokens": 10971,
+            "reconnections": 48,
+            "total_tokens": 188598
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "https_retry": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "reconnections": 0,
+            "total_tokens": 0
+          },
+          "n": 12,
+          "success": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        },
+        "errors": {
+          "false_accept": 1,
+          "false_reject": 4
+        },
+        "generation": 2
+      },
+      {
+        "actions": {
+          "accept": 4,
+          "reject": 6,
+          "rollback": 2
+        },
+        "counts": {
+          "changed": 4,
+          "different_c": 10,
+          "distinct": 12,
+          "later_delivery": 4,
+          "new_on_next_batch": 4,
+          "post_initial_parent": 5
+        },
+        "delivery": {
+          "elapsed_median": 121.6825,
+          "errors": {},
+          "known": {
+            "cached_input_tokens": 91392,
+            "https_retry": 12,
+            "input_tokens": 177215,
+            "output_tokens": 12133,
+            "reasoning_output_tokens": 10369,
+            "reconnections": 48,
+            "total_tokens": 189348
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "https_retry": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "reconnections": 0,
+            "total_tokens": 0
+          },
+          "n": 12,
+          "success": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        },
+        "errors": {
+          "false_reject": 1
+        },
+        "generation": 3
+      },
+      {
+        "actions": {
+          "accept": 2,
+          "reject": 9,
+          "rollback": 1
+        },
+        "counts": {
+          "changed": 2,
+          "different_c": 9,
+          "distinct": 12,
+          "later_delivery": 2,
+          "new_on_next_batch": 2,
+          "post_initial_parent": 7
+        },
+        "delivery": {
+          "elapsed_median": 118.62450000000001,
+          "errors": {},
+          "known": {
+            "cached_input_tokens": 104448,
+            "https_retry": 12,
+            "input_tokens": 178527,
+            "output_tokens": 10735,
+            "reasoning_output_tokens": 8896,
+            "reconnections": 48,
+            "total_tokens": 189262
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "https_retry": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "reconnections": 0,
+            "total_tokens": 0
+          },
+          "n": 12,
+          "success": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        },
+        "errors": {
+          "false_accept": 1,
+          "false_reject": 1
+        },
+        "generation": 4
+      },
+      {
+        "actions": {
+          "accept": 4,
+          "reject": 8
+        },
+        "counts": {
+          "changed": 4,
+          "different_c": 9,
+          "distinct": 12,
+          "later_delivery": 0,
+          "new_on_next_batch": 0,
+          "post_initial_parent": 8
+        },
+        "delivery": {
+          "elapsed_median": 124.4855,
+          "errors": {},
+          "known": {
+            "cached_input_tokens": 104448,
+            "https_retry": 12,
+            "input_tokens": 179867,
+            "output_tokens": 14621,
+            "reasoning_output_tokens": 12851,
+            "reconnections": 48,
+            "total_tokens": 194488
+          },
+          "missing": {
+            "actual_model": 12,
+            "cached_input_tokens": 0,
+            "cost_usd": 12,
+            "https_retry": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "reasoning_output_tokens": 0,
+            "reconnections": 0,
+            "total_tokens": 0
+          },
+          "n": 12,
+          "success": 12,
+          "versions": {
+            "codex-cli 0.180.0-alpha.5.1": 12
+          }
+        },
+        "errors": {},
+        "generation": 5
+      }
+    ],
+    "note": "Each A/B/C saving is summed over 2,304 two-period decisions in basis points. Terminal error labels ignore trial cost. Regret is per period of B and C. Updates are evaluated on new ranking decisions, including when a later proposal is missing. A different parameter vector need not induce a different choice."
+  }
+}

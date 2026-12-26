@@ -1,0 +1,994 @@
+{
+  "effort": "ultra",
+  "files": {
+    "docs/rsi/direct-review/panel.json": "0c54d9da0a31c73e00ed3ef937cc8ee2fdbbe3b51dd455bb67fd3f77897ef05a",
+    "docs/rsi/feedback-operator/PROTOCOL.md": "41d98915a963eb1d157c00dd1dece115ecc8d2bb7e5fe7772a9a73638e4f4686",
+    "docs/rsi/feedback-operator/decisions.json": "625cfb725cc46fd79e49df776f3bfa26e9a7c54226f7ff8cc1f4062c14e74e14",
+    "docs/rsi/feedback-operator/forks/DESIGN.md": "17e9a02ab341901f9b550a72db182649a8f97fea4f0364a790373335062b5f59",
+    "docs/rsi/feedback-operator/forks/PROTOCOL.md": "d18e17392b5e927dcd6d9756b4acf42fba95e77be7a3fec1984ca03e04784254",
+    "docs/rsi/feedback-operator/locked.json": "6e49a11e39701575ff21b4ee81448fd802baeb4fba371118fadedcc54d05467f",
+    "docs/rsi/feedback-operator/slots.json": "86a25bfc3a21a550f1ff6bd19a89db5e4c02c1c1a4b0d48783958b11d0c73f95",
+    "docs/rsi/generator-inheritance/panel.json": "97f0908f5b47dbc85914e1245aa74a677b8c39bd0cd18d7e5e9562812dc8121c",
+    "docs/rsi/trial-learning/panel.json": "303a63fe36fe5ce722dd52c36c756e4b3fa19032fe4542d64becd9f06986e678",
+    "scripts/evidence_lab/operator_episodes.py": "2e4c4968435cc0a887ee29bb1ace7499dd915f5741787810e84ca9fe09be9c37",
+    "scripts/evidence_lab/operator_packages.py": "8333d33de4d92d67f3baff3ddb7e2c9d79788f27c4b5bb9176dcf0b66c1c9cfa",
+    "scripts/evidence_lab/run_direct_review.py": "08f2fb2b715039ef3aa0ac2d2d2ff1e9c8d745ad45f75a9dfab59dce3197e81c",
+    "scripts/evidence_lab/run_feedback.py": "5924b0a670680379b68c77456f8c8ff53ac6f3926117de6e969b0b58dcca0386",
+    "scripts/evidence_lab/run_feedback_operator.py": "e0da470ea3d51703a45646d07ac388aef4e0d57196cdf8dddadd8496c1256571",
+    "scripts/evidence_lab/run_operator_forks.py": "2c2558db843ad3cc55659f4b22571835fc889de1083fd538894e417908674574",
+    "src/agent/scientist/evidence_lab/feedback_attribution.py": "afe8fa07a44fbbd7d13cae07b2f89e17ffa5184e137f4807b32d04c69d97619a",
+    "src/agent/scientist/evidence_lab/feedback_operator.py": "5bd0d2d9f408472c018d83c554ed19cf9a206b47ca4c900793c31f0012aeb506",
+    "src/agent/scientist/literature_fallback/accounting.py": "37ee46e8e5f7ca01041ca09e8bc0f9163f74a093468c36b703e8f1af63232ae9",
+    "src/agent/scientist/literature_fallback/desktop.py": "5d05ee833f9a7b8b38976a586571713aaa8bbcf9ba0624a010bbf53ecce4291f"
+  },
+  "model": "gpt-6.3-astra",
+  "prompts": {
+    "p01-mixed": "143b1e4d704201bd9327a60332c060be2c1106a911364cc49d2e4bc087bbea50",
+    "p01-paired": "58d470f5b4a95ec1341f3781f1ca720931962a97ae89653ae5b5781248edd948",
+    "p01-pooled": "f32f8d15a3c28877fed3363f0ee3c111807e801721236beab0c5057b11b84f9b",
+    "p02-mixed": "8630013ef44c658efa42587dfa269cd035bcb7989c03c93c05be9f6bb0ae6d73",
+    "p02-paired": "b3b6c1306ca555b51b9d28b964c3d5f1ba7721edaf7f2429b68f828601f5907d",
+    "p02-pooled": "b6488b16912bc25eddb245938a7aec891830eb9e9b01f8f406b5595f3b7349d2",
+    "p03-mixed": "aacb2ef94bc7fe4293d69c6c2e2ee7bd14dc2454e67f95007b2445997b549555",
+    "p03-paired": "9da3b16d6f9a2d6f78921358169312372a8773e3c024d77169549d32b4e00ed8",
+    "p03-pooled": "e740baebb849383a2a387172f4c51f90af5197d954fa249271e5cbbdccc6c8ed",
+    "p04-mixed": "5edb98fa3f5131270c28bf9e0495c268f6a356073ad785208b1de6ee029e4ae9",
+    "p04-paired": "1a8bd5c08e7ca1ce6982f5cea0e362cabec630453b03076719385fe00aebdfd0",
+    "p04-pooled": "6172de45345dabc665f3660989f57d1c51f7cc4f19a746f2ce0296f070343389",
+    "p05-mixed": "50dae7ed6ad5601bb8c952a962755c21f1fd4bb05cb2b24b3a6d04688e6b614d",
+    "p05-paired": "ae31f1e1560e4dd579d27d9911f307c5cff516032bca97579e1ad6608b8a8367",
+    "p05-pooled": "0d258ae8a52ed2d05139872ea71fcc49427b9e6c2a36a156961b6e164a38b5d1",
+    "p06-mixed": "201aea06a32a41f16d48a07d47bcaf6c0d96197e44bafa9a25815246b8135dd6",
+    "p06-paired": "d125a07f3eb1e1c27326862cbb0adc55e5c917864496d725b90fc346136f0193",
+    "p06-pooled": "42878db4d6debf32b5c74b157f1faec8e9d52ed0779197300a7196f597fb1bc7",
+    "p07-mixed": "e8759033526362d393947b1d7fb156d8670fad8f17e272968f6e38f53b9b204b",
+    "p07-paired": "8b14f30d8089ecc1c974cfb8024244b7dc464bccc7223d0b08685919b6216894",
+    "p07-pooled": "f34baeb0f95950692edccf985d4cfc51ae31c810514738641ca7392e5577af29",
+    "p08-mixed": "dccfdf1a388a67baa42336c2e46d96c010faf4a82d32df57cc49d7b055d92e94",
+    "p08-paired": "4dffe1e4405afcf150bd54224c6836239947de129875180c180d8f9145abf772",
+    "p08-pooled": "9fa5a7fbfdae8fe48f4dade1e75edf5768cc4d86c22790e65897fd711e4f31d1",
+    "p09-mixed": "c4b8c37fc7e1901afd41f899cc86690e7758940c2da88cc6c56281a21b450db6",
+    "p09-paired": "5e5ba175f153431f70cc9da418795aab588a2566f32235deaf2cb6c1dca28eea",
+    "p09-pooled": "a7c6c78364c0009771aadd4116f208080f36b5cd625fafce3f6493d2b8fb0359",
+    "p10-mixed": "1f35ae13e532771b601379b04d67f7b31caf4dff225d22b822998625f3b10cc8",
+    "p10-paired": "e82d090756ef26ad5d24b8b116c629130e98c1fb8e837459bda72c486d461b8b",
+    "p10-pooled": "190260de85ea43144369b93205a7b6977601d5d3983a1f34d5d22e41e3dfe266",
+    "p11-mixed": "2c830a4cb852ac7b4b7470ca80ab29aa5616373719bc83349d8b945faa40aaaa",
+    "p11-paired": "9b07c669eb8b85edcb05e6a434caecd78d26f6b023d1c7b0015f07b09b01443e",
+    "p11-pooled": "b0edc04f2e30b54cc51255cf761e0aa47420ce8da0b5ca556340033157b4e7b0",
+    "p12-mixed": "f763fc4166b821de0f93538ac5d57630b885c7ca062af5684ffc29a5626ca4c1",
+    "p12-paired": "52d70ef15a8a3474099ec5e74de85cbe39685d8dfa978b5c484cbb48352a06d6",
+    "p12-pooled": "71fe26f0cbb0969d5e48bce5019f34395ae0758498a08b4e22b73d4261069dd6",
+    "p13-mixed": "0f3ce66643db6a3786dffa9ad33c13e6bf43ff959c7bde9148d17b9b7902ec2e",
+    "p13-paired": "989de02e132c5ad34d4312aaa5382510372af890c87f9c49270dcd519e178663",
+    "p13-pooled": "9ae090745822202d84bfaa9eb3b0c1c0faefdd525cf55e3ca0fe803db0818891",
+    "p14-mixed": "107cb6e3a4f6e401d1cea31a2ce8b182a57eb2fe0961e74fd4a51afe52142255",
+    "p14-paired": "e7a32c74146d84535a8bf34938acd6e9917eddbbe9fc9662aae1089dbaff05b2",
+    "p14-pooled": "377a9ed8b7e5e9589b284da15d3bdaa359972412a555af210a2add349a17a10b",
+    "p15-mixed": "1b7ce94ae6a3df934a118306d4bd3de8f447f23176d6feb1b766593b082d04f2",
+    "p15-paired": "9fae013dd29882da3a94bb8f593066fb25a99a8401fe5c77c6c04e0c75a72a20",
+    "p15-pooled": "c19b5bb08de9673f021ed7a8792d24c8993f0fd8a6140ac562bbd5ef7bebac42",
+    "p16-mixed": "bc42144d0342faa774f73aeed280c391eaeee61d9e80416a03b2d4af8795ae39",
+    "p16-paired": "069dddea588cc6e99022198353871f9dce44c98b6b6be813e0b1760b47652080",
+    "p16-pooled": "fd56ac8c2cb799a75a67569d5ccc4b4d7399b5b648c78581b82ef4142166ea3b",
+    "p17-mixed": "74edb9e9fd46ca10704e4f3fc7cd51e1210bea19b889454356fd44e9acd1a6b5",
+    "p17-paired": "8866b537fa93ddec6d0e9177384a09dc974adb1ee34255647b18a630efd1c16c",
+    "p17-pooled": "09d65078faf9acf82b76b5b24bbd114f41826bd141aac3c3cf8d075c9e73268a",
+    "p18-mixed": "2b44dc353fd164ffb966960f3afbcf32aa5abd3e7e127f699898aaed78e19de9",
+    "p18-paired": "7c76cb1b2cf66eb351a23a9192ba43890fe637fdc259e88fc740d905ee5d5e26",
+    "p18-pooled": "9ccecc607cfa0217d774bd739c72571c30449a10bc89012c031a62747b293587",
+    "p19-mixed": "49c20cdf4a89afb3fd2d9e42af5acb9d3ef02d8cbaf660e72f4402d446856ee3",
+    "p19-paired": "c186c06967b02e7a7ca1df8fabace55905390f21a51cd979b22dee2fe49da097",
+    "p19-pooled": "7014ea8c160dc20bbd09bb99ea261efbdce594b58f88ca0abd974dd4f01f6e8d",
+    "p20-mixed": "911b9d1038b41671be4415c01fa26e1879217be0c38e49c2df9def569bdcb771",
+    "p20-paired": "75cd6212ad4ade35d310d8c95ab19e9ca1f7defe5285ac1f8d8a026551f41719",
+    "p20-pooled": "dac5a0df0f3adba60cf4cddad0274763f1c390419f982f29d66624173e0b2433",
+    "p21-mixed": "91f9f104e500fc29c6a8e6872ddc5f3cd0ec860aa287e87cdd34fdf1fe671b62",
+    "p21-paired": "79c64b067ee2796b3c762d36ca89fc4e1563d8c8d85405b81f6b6eb756f96fe8",
+    "p21-pooled": "40d11f0c1451c555e4cef0f43052b3b57cd7a7a462f311f96eb5af50c0bcbd2b",
+    "p22-mixed": "29746bd34112c6d8e95ec2079939790bbf12368170ee7537ecc2ec6aa67df5cf",
+    "p22-paired": "218cc2fa30bc701a58216794223f35c52c860d8ed36a2ff9306b22567c28fe0a",
+    "p22-pooled": "aaac690da2ec3ba23ecbb8946c4393dafcd42200289ddaa681ef9763c4cfccfe",
+    "p23-mixed": "6cc98940197413b2865ed3fcbd9ff6da2f6eedbd0da7a3fe275b05fa741c99cb",
+    "p23-paired": "e1a425bf6116dfa833560d6e5fff21e687d95f126842cb4af588568427f6b1d1",
+    "p23-pooled": "a629ca0a0c662701ff975d6645b4b2a5e3f2089d30687d3df366260ec443827c",
+    "p24-mixed": "dc483fc17b3b81f20aad198d938d31038b7779f26725c24d8430349aab4e2965",
+    "p24-paired": "8ea3cb2e8299d4d8f519495734d7c8851d5114ddd3e9c893f305b6be819a716f",
+    "p24-pooled": "b8ff893fb1d4cd0677d6b5913572576c7981d8eb8dfda56651b767a40fbc4451",
+    "p25-mixed": "f41f4cd835875e5aa01f09e6fb67d63ead25936bf5253b75796ccc6b17eafcf4",
+    "p25-paired": "8ec82e36c4bab2b7744f942cdd5d45985e48aabefba1d0a61680c61a7119ffda",
+    "p25-pooled": "8b4487650be04271b31903735d93cb903ccd13cb994c8a4180ae6d31bd9ec3dd",
+    "p26-mixed": "517d8f337f083671fb6fb82eba614557a611eae01f716db2fb8e5eb12a4d8318",
+    "p26-paired": "3a1799c598b4dd6f8f0453bdde8583a9edfa265ee182b76306a6fcc17a3cb073",
+    "p26-pooled": "783ef2691bf1f1cd23613e6bb217bdcfc0c34e986b8fec2b7779084f2588243d",
+    "p27-mixed": "c141bf0bc710e2411bad46fb76934ea0cd0ac4c40cf8c391a9157bd1a97e5986",
+    "p27-paired": "dd56b303326ba33f5bf7f119645a8ea9e6d6d27346cc981079068d9edbec96e9",
+    "p27-pooled": "091b92f22b134696581e41c3bd1ae3d5e4fc309721f18d44bff6fcf195799415",
+    "p28-mixed": "05e5cc62aa5ef894455fbde32e2d0d4443ffa6379be5679312d9c7068feb1bac",
+    "p28-paired": "d6975abcecf6628064f47990731de3d50c845d5026d4b37c0db6739e3dfdae56",
+    "p28-pooled": "31235c9e1dceb485168a76af45ada630b9c90e9167a2e220debbc2773d77e897",
+    "p29-mixed": "faf237c2a886b6bd9d289c82e23d17b1e83127ee9b14646c57e4d490d8dd5e7d",
+    "p29-paired": "fd810566386ee53f2983d0db467ef1983107b5882b47ec0a56506bace9b05b44",
+    "p29-pooled": "2dcdc37f88d5f610fad9848cb168999107a7b805469b79fb988570b1e73ff4b9",
+    "p30-mixed": "6d710c94d2abe591bf116f18911849a16ce0d46983afe69fa10445d04a382997",
+    "p30-paired": "8c477fa95ba8610ddc90d5222246c76c6482f3667f7418d60643635168727061",
+    "p30-pooled": "b5fcfdc20cec8cf4c0e50e953cc6bf2b3ebb19624b9e94c25de654b4ca2ffb8b",
+    "p31-mixed": "e0c703f0508606fc2d56e73b38fca55d6f3a2ce3d0f3a614889c28a421b41560",
+    "p31-paired": "0e11af1a2851147abec0b750473652690b540b55310082f4c6c1d55af9520cdd",
+    "p31-pooled": "54ee7e2c1f811ae09f660577fd0d4c3dd35e464297cc02b72b17b973847902b9",
+    "p32-mixed": "991e8de52feed310303c8559d3d8f206e2166b06421f152b4cf5a269e972cd97",
+    "p32-paired": "91459dc83fbbf32cfcbd7c77c26cad1853d6f40908842a6bda8c6d1217f29456",
+    "p32-pooled": "25d3c8e8390e1322e10af4afac7913cddec7850d8e6818f1061b0ca3563d8bca",
+    "p33-mixed": "2ed6e9c982fc96e7267d390ccae931a10079677ac967ab11763cbb7155f34dfd",
+    "p33-paired": "ce8461028972785daab8a667bb42a76f732643cac31c29d2f36f207043b08524",
+    "p33-pooled": "b27e840f4fdf4a354f10b533fca2ddd3e54f38c8fd65b0eaf8aed975c07bc865",
+    "p34-mixed": "c3925a4a63e0e8b141e07b7ff55a5ee435d62edc4ed1622c011eccea63997faf",
+    "p34-paired": "8a967451357465e1c4316db7e004393cedfa647b7291574bb18f3fed4ec160fe",
+    "p34-pooled": "7680ce8ebc65bb2ae607835011fc9412c03bb9f9d9327bb39cccf99c33a08f30",
+    "p35-mixed": "d541a3dd7467db02b1e490fc16e3c33ea06e63fff5f6f49204c1244ac049d6cd",
+    "p35-paired": "677cf11cd7883a75302d825237bc6dcce90bc9aa2765a1fa2cf28fd4e9a7d430",
+    "p35-pooled": "4312e34de4d28eab80265be0b277c4161d2f22659422342eab01185563100fb6",
+    "p36-mixed": "19338e6f03f9b0c2af421f5ba1870d84d0e2cda1d5877918bbc0b01bbb611117",
+    "p36-paired": "5a8ba93e8dc64154aa8ddfc9c1c3c044b32ed2bdd8381d8d9a681c691418d044",
+    "p36-pooled": "b1fcd2d5717d5bbff5bdef4a654e32d35a8f8d7e9ce90be088aa3e66f66a5f88",
+    "p37-mixed": "0b1183cc850c57dbb0049ebb389ece1a372ae45c92db6a5fafa435ff8fe6455d",
+    "p37-paired": "e5083eee6b8f753dc7fda87fcdc4e37aa85fddf48384e4464e4d2cf3eb9b2d13",
+    "p37-pooled": "f64fdde83f92197d079ec265e9a4cf2adecd693cf6227345e947e7b35c10edd7",
+    "p38-mixed": "0e264f6fde875567d65902ed69dddf236891cbf446ecbd681b5a195b68acbb25",
+    "p38-paired": "11a8a4318098825b3424833830d2f3315a24ff39d98385a411a3990f0311beeb",
+    "p38-pooled": "ae48b69c23cdd54ec166f4303d384efac38aab8ef53a73e2149cfb132129008c",
+    "p39-mixed": "b54ff6f43a2afed31b25a422c44d3a89f8bf1b0fe9fcf73d6675055d8157d1bb",
+    "p39-paired": "d9909a0601e6cb78bb2494c912d64ca4fbc6513c5d5e0d009e9886f3321113e1",
+    "p39-pooled": "38dbc5031602702dfc39988bda54ebfa99348f4c9cb9ee76e2e134a985e0bcc2",
+    "p40-mixed": "8feb67ad46df5aaa213b4433a395944974fb649aa11ec3e7726636a74593298a",
+    "p40-paired": "331372758190811eaa53ba8461c9f2bc2fda4555f7a8ddbf78c787b90183d65a",
+    "p40-pooled": "ce302289ce04cebd212b5c04fdba3b0abe66b63ef7aa7fff8cbe653e49ad785f",
+    "p41-mixed": "30a770a30f7ac2a3c5fe9cde0cb3f5935b67eba1cbb65d0cd49f49ec6258e6db",
+    "p41-paired": "1ba04df060b0e5d11eaad6601f8fa8ef8817a8d04a6efa2e1857a32501caae9e",
+    "p41-pooled": "c721c8b4d9cd78924f63d1097a9cf986cda0ab96d4be1f821ee00f0a1a22b067",
+    "p42-mixed": "39950f28ff2742aac82104263be302e318df9ce70d08379fa501328e9157c8ff",
+    "p42-paired": "f986f4219d689d3593e933bf008859c9fb72daa88b6d0821634812e15cf7d18f",
+    "p42-pooled": "7aea0727c26148c30b3a56a74045b78f1c85fc68abdbaa00794b330ff3766300",
+    "p43-mixed": "31ebf91e2643ddfd694f4dfa451cecbd4e9629621f6dd57825ce1701ab1f2daa",
+    "p43-paired": "d22bf9ce34c0b1a2b60bd74f43f8c88b61d0b77eee33f244e6edef026ea35e11",
+    "p43-pooled": "7a3ca1a72d15b86d4dfd9f4b82f26ed0444f65047218fc340d1e7094a0dc74ca",
+    "p44-mixed": "b838d096055cd814be6e8c11ae7178849b2b75df93cdade4467f133187f18ead",
+    "p44-paired": "dd649040964b171e342e77692f10fb95a3c4327d28b440ff0e4ccaafe4797567",
+    "p44-pooled": "919ed0dd73d98f0c37f1741a358a4a902bc1bef53f281c9d6504ab2755c09e81",
+    "p45-mixed": "92ac32171e9e0892618147344389f9e3b069f901b566423681e90e55e0331dd8",
+    "p45-paired": "13e6cbf301f8a07ae0c20faf7ae2bfd616b9761685bb4a97591448d4c69118a8",
+    "p45-pooled": "e9bc5f295237938e234a36be9463fa93a1b8d8a4d0b069eb69234832e0273796",
+    "p46-mixed": "272601ba4841df4c7ca369e4030cf745eff64bc41176071cf261010de80f9187",
+    "p46-paired": "da430712facbb8ef3aa34fcaaf995a141879ce7f2d3bb25e903d8dd2ccfe97eb",
+    "p46-pooled": "9b8743f49746552cf6faf6de23c5651d9c78ecc2c043e0788542c47105009872",
+    "p47-mixed": "e85177e37f3d6efc1b74c7d52bf6d9eae422f35107cb7e25bf9f03062ec8921c",
+    "p47-paired": "388a32d27cbde3c987501d44716fe37dcb52b9ffcd9f5d27fb9fa2c1557e7520",
+    "p47-pooled": "47edade71fdbbadc4797cb6c1033cf819bd2d0aa56aebd301799d1a341bdd6ce",
+    "p48-mixed": "d41f2c109433890269651d0e86493580eb59beb21a6ff36cce98f8dc828fbc5e",
+    "p48-paired": "66204d3407368411edf2c79f2cc8ef98538361b8bdec245c42c4123243c229d8",
+    "p48-pooled": "602a95ba047714572e5213e9f90afd8ad7dd8e1f0bddd6d18bb65498c18e8bb9",
+    "p49-mixed": "0ef167fe39ce333e0319a567a721302532a438594d727f1b813abe89cda7c63d",
+    "p49-paired": "43886c899c05e82d8cfeb7c743cea6ac2e89770a2597f63cc5a843a169d44b28",
+    "p49-pooled": "2f037078094a99a42110c6fc0f57ce479d1e8975545cb47e55c9fb0a62dd1ac9",
+    "p50-mixed": "30c9a58d55c3be7e99324a8ea531bc5416f15c3f1d039565861096e46ee40a71",
+    "p50-paired": "f19a7aa920d76cd16bb81f68229ceb167b8330b4448691c445ff1a0a876542fc",
+    "p50-pooled": "ceff28c93e55ada19ac9d03c138daf25e2f096005a87e0e775bde8b5fbd7dc69",
+    "p51-mixed": "d175e26e0669a498f8ef79bb5e7f516dae37aea6d96e0e37635ecb6bdf8cdd75",
+    "p51-paired": "1107a6cfe882137e3af0f3fc310d73f5901e55d0f192b8092f3a94b21bc96b84",
+    "p51-pooled": "4dc38edaece223b9f15145514d42838e7d2f3ca20d87ad71516c929bd6b509c7",
+    "p52-mixed": "5b7f299d433c005c3eb5f310ca2295725d7122c0518a85508765893425b3d070",
+    "p52-paired": "9587e5ccf5eeaaa21619bc3e7f82e9fbb9b08cb4c95c791a6ea3bdc7d74178fe",
+    "p52-pooled": "dc0d8b2e2b6a64f113693c6f75c787598167f8c1a2ec266e725b927e08b24c25",
+    "p53-mixed": "897b46710f549ccdda6c54399fd51af898e81177d23852f2740e22df9d5273d7",
+    "p53-paired": "341658dabe5ee51ae880bc5ea6ae46b010cdf86efd011d9350395f55a3c2c608",
+    "p53-pooled": "85c0d29ba4b3d199fc45b8be4a2af1a99f9b68fa95fcfcbfa6c11313cde36d7a",
+    "p54-mixed": "916915b4d1f831a250523559f3503d29eefcb02ff980c3cef59e82a693a99def",
+    "p54-paired": "9515b1f99cbead360da135e92a1c0aab118e0a2d2b9ae37026a5debf743c264d",
+    "p54-pooled": "de52ead65a746a2d3059adb364a7a518e97cb236acee50b65faaf0ee0e8a88e3",
+    "p55-mixed": "40ee406bf73f6b8b3c80c77956de28ecbdd66c85c15af3466eab94deeabc018e",
+    "p55-paired": "00e663e89df34f9d12f3589afa01867c4100a33dfccc8b46474043e61f26e530",
+    "p55-pooled": "cc6f9b23ac45e172b0fd8332bb1ba5e9474fb383d072984d3e8035be8c2a7564",
+    "p56-mixed": "7fdbc340bb759d5716a891f66dd3f5792c6c42d1c8192bdd804737ccd6d3d956",
+    "p56-paired": "250f94f2c152ea6c401ef8fdbde77aad5cee320ebe78c17e530db438a9e8c005",
+    "p56-pooled": "e6c2d483ade9abea8ed8ae94bdaa2e96d5f7d46c94440cf20b04990e518bbd79",
+    "p57-mixed": "e49b8e90c63083514260dd18aeba5afc681b92372cc98d9d6b505d08ba2771a3",
+    "p57-paired": "700653c0ed6796e1b49c28c00c5c36c78669ed6fbe094f1dcfa71b054c45bfb3",
+    "p57-pooled": "3a2f93caed4881528c67601e5f8ab1d4a7b59b8a54c315f780b59e7d75346a31",
+    "p58-mixed": "f17064951c347c88644ac54506f8d80c7f3f63c8aeb590c46ed658b1372d800a",
+    "p58-paired": "c47adce1381afa2aefdfe9eb00c5bf9371aab42ffc4e5b943d2f7766d27f65fc",
+    "p58-pooled": "d007abe17a8bf41b27627c3a56330878eaefd8ace5ab2d7998f76e367e457227",
+    "p59-mixed": "5ead463d6a6bcad55eb1f73e94896674528961dc819094b70a8651b17fb5a3d2",
+    "p59-paired": "e301e646694263ae073b053da4a0b69f90d730338ba5e2a52b1db19c778ab79f",
+    "p59-pooled": "8d639cf75feee4481579be7dce24a8952e345f0ac8993d24d60ac90d7dc78c00",
+    "p60-mixed": "64a5bbd223a64c81924f88c7859da92211bf439aeb0c13511d28b3b76bbcf688",
+    "p60-paired": "535f150c7717cb62170fd6e0a2a5b0aab5dbb9cda0321800f38b7a750e4bc8db",
+    "p60-pooled": "048e577841e9039af94df75786e736fb8bf41e53414ebe02fe65f90e3c05949d"
+  },
+  "reply_chars": 8000,
+  "seed": "c4a34395e6132f599242e02066e8ed624e951eddfd36c1c4375c826b897206fc",
+  "timeout": 360,
+  "utc": "2026-12-26T14:25:48.701042+00:00",
+  "waves": [
+    [
+      [
+        8,
+        "mixed"
+      ],
+      [
+        8,
+        "pooled"
+      ],
+      [
+        8,
+        "paired"
+      ],
+      [
+        43,
+        "mixed"
+      ],
+      [
+        43,
+        "pooled"
+      ],
+      [
+        43,
+        "paired"
+      ]
+    ],
+    [
+      [
+        56,
+        "mixed"
+      ],
+      [
+        56,
+        "pooled"
+      ],
+      [
+        56,
+        "paired"
+      ],
+      [
+        47,
+        "paired"
+      ],
+      [
+        47,
+        "pooled"
+      ],
+      [
+        47,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        34,
+        "pooled"
+      ],
+      [
+        34,
+        "paired"
+      ],
+      [
+        34,
+        "mixed"
+      ],
+      [
+        30,
+        "paired"
+      ],
+      [
+        30,
+        "mixed"
+      ],
+      [
+        30,
+        "pooled"
+      ]
+    ],
+    [
+      [
+        23,
+        "paired"
+      ],
+      [
+        23,
+        "mixed"
+      ],
+      [
+        23,
+        "pooled"
+      ],
+      [
+        46,
+        "pooled"
+      ],
+      [
+        46,
+        "mixed"
+      ],
+      [
+        46,
+        "paired"
+      ]
+    ],
+    [
+      [
+        21,
+        "pooled"
+      ],
+      [
+        21,
+        "mixed"
+      ],
+      [
+        21,
+        "paired"
+      ],
+      [
+        10,
+        "mixed"
+      ],
+      [
+        10,
+        "paired"
+      ],
+      [
+        10,
+        "pooled"
+      ]
+    ],
+    [
+      [
+        48,
+        "mixed"
+      ],
+      [
+        48,
+        "paired"
+      ],
+      [
+        48,
+        "pooled"
+      ],
+      [
+        15,
+        "pooled"
+      ],
+      [
+        15,
+        "paired"
+      ],
+      [
+        15,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        29,
+        "mixed"
+      ],
+      [
+        29,
+        "pooled"
+      ],
+      [
+        29,
+        "paired"
+      ],
+      [
+        22,
+        "paired"
+      ],
+      [
+        22,
+        "pooled"
+      ],
+      [
+        22,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        28,
+        "paired"
+      ],
+      [
+        28,
+        "pooled"
+      ],
+      [
+        28,
+        "mixed"
+      ],
+      [
+        16,
+        "mixed"
+      ],
+      [
+        16,
+        "pooled"
+      ],
+      [
+        16,
+        "paired"
+      ]
+    ],
+    [
+      [
+        60,
+        "mixed"
+      ],
+      [
+        60,
+        "pooled"
+      ],
+      [
+        60,
+        "paired"
+      ],
+      [
+        53,
+        "pooled"
+      ],
+      [
+        53,
+        "paired"
+      ],
+      [
+        53,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        54,
+        "paired"
+      ],
+      [
+        54,
+        "mixed"
+      ],
+      [
+        54,
+        "pooled"
+      ],
+      [
+        45,
+        "pooled"
+      ],
+      [
+        45,
+        "mixed"
+      ],
+      [
+        45,
+        "paired"
+      ]
+    ],
+    [
+      [
+        18,
+        "mixed"
+      ],
+      [
+        18,
+        "paired"
+      ],
+      [
+        18,
+        "pooled"
+      ],
+      [
+        12,
+        "mixed"
+      ],
+      [
+        12,
+        "paired"
+      ],
+      [
+        12,
+        "pooled"
+      ]
+    ],
+    [
+      [
+        11,
+        "pooled"
+      ],
+      [
+        11,
+        "paired"
+      ],
+      [
+        11,
+        "mixed"
+      ],
+      [
+        32,
+        "mixed"
+      ],
+      [
+        32,
+        "pooled"
+      ],
+      [
+        32,
+        "paired"
+      ]
+    ],
+    [
+      [
+        50,
+        "mixed"
+      ],
+      [
+        50,
+        "pooled"
+      ],
+      [
+        50,
+        "paired"
+      ],
+      [
+        13,
+        "pooled"
+      ],
+      [
+        13,
+        "paired"
+      ],
+      [
+        13,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        24,
+        "pooled"
+      ],
+      [
+        24,
+        "mixed"
+      ],
+      [
+        24,
+        "paired"
+      ],
+      [
+        31,
+        "paired"
+      ],
+      [
+        31,
+        "mixed"
+      ],
+      [
+        31,
+        "pooled"
+      ]
+    ],
+    [
+      [
+        35,
+        "pooled"
+      ],
+      [
+        35,
+        "paired"
+      ],
+      [
+        35,
+        "mixed"
+      ],
+      [
+        3,
+        "pooled"
+      ],
+      [
+        3,
+        "paired"
+      ],
+      [
+        3,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        49,
+        "pooled"
+      ],
+      [
+        49,
+        "mixed"
+      ],
+      [
+        49,
+        "paired"
+      ],
+      [
+        57,
+        "pooled"
+      ],
+      [
+        57,
+        "paired"
+      ],
+      [
+        57,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        20,
+        "paired"
+      ],
+      [
+        20,
+        "mixed"
+      ],
+      [
+        20,
+        "pooled"
+      ],
+      [
+        40,
+        "pooled"
+      ],
+      [
+        40,
+        "mixed"
+      ],
+      [
+        40,
+        "paired"
+      ]
+    ],
+    [
+      [
+        17,
+        "pooled"
+      ],
+      [
+        17,
+        "mixed"
+      ],
+      [
+        17,
+        "paired"
+      ],
+      [
+        38,
+        "mixed"
+      ],
+      [
+        38,
+        "paired"
+      ],
+      [
+        38,
+        "pooled"
+      ]
+    ],
+    [
+      [
+        2,
+        "mixed"
+      ],
+      [
+        2,
+        "pooled"
+      ],
+      [
+        2,
+        "paired"
+      ],
+      [
+        41,
+        "mixed"
+      ],
+      [
+        41,
+        "pooled"
+      ],
+      [
+        41,
+        "paired"
+      ]
+    ],
+    [
+      [
+        52,
+        "mixed"
+      ],
+      [
+        52,
+        "paired"
+      ],
+      [
+        52,
+        "pooled"
+      ],
+      [
+        33,
+        "paired"
+      ],
+      [
+        33,
+        "mixed"
+      ],
+      [
+        33,
+        "pooled"
+      ]
+    ],
+    [
+      [
+        44,
+        "paired"
+      ],
+      [
+        44,
+        "mixed"
+      ],
+      [
+        44,
+        "pooled"
+      ],
+      [
+        27,
+        "mixed"
+      ],
+      [
+        27,
+        "paired"
+      ],
+      [
+        27,
+        "pooled"
+      ]
+    ],
+    [
+      [
+        25,
+        "pooled"
+      ],
+      [
+        25,
+        "paired"
+      ],
+      [
+        25,
+        "mixed"
+      ],
+      [
+        14,
+        "mixed"
+      ],
+      [
+        14,
+        "paired"
+      ],
+      [
+        14,
+        "pooled"
+      ]
+    ],
+    [
+      [
+        37,
+        "mixed"
+      ],
+      [
+        37,
+        "paired"
+      ],
+      [
+        37,
+        "pooled"
+      ],
+      [
+        39,
+        "pooled"
+      ],
+      [
+        39,
+        "paired"
+      ],
+      [
+        39,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        9,
+        "paired"
+      ],
+      [
+        9,
+        "mixed"
+      ],
+      [
+        9,
+        "pooled"
+      ],
+      [
+        6,
+        "paired"
+      ],
+      [
+        6,
+        "pooled"
+      ],
+      [
+        6,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        7,
+        "paired"
+      ],
+      [
+        7,
+        "pooled"
+      ],
+      [
+        7,
+        "mixed"
+      ],
+      [
+        59,
+        "paired"
+      ],
+      [
+        59,
+        "pooled"
+      ],
+      [
+        59,
+        "mixed"
+      ]
+    ],
+    [
+      [
+        5,
+        "mixed"
+      ],
+      [
+        5,
+        "pooled"
+      ],
+      [
+        5,
+        "paired"
+      ],
+      [
+        58,
+        "pooled"
+      ],
+      [
+        58,
+        "mixed"
+      ],
+      [
+        58,
+        "paired"
+      ]
+    ],
+    [
+      [
+        19,
+        "mixed"
+      ],
+      [
+        19,
+        "pooled"
+      ],
+      [
+        19,
+        "paired"
+      ],
+      [
+        55,
+        "pooled"
+      ],
+      [
+        55,
+        "mixed"
+      ],
+      [
+        55,
+        "paired"
+      ]
+    ],
+    [
+      [
+        36,
+        "paired"
+      ],
+      [
+        36,
+        "mixed"
+      ],
+      [
+        36,
+        "pooled"
+      ],
+      [
+        51,
+        "mixed"
+      ],
+      [
+        51,
+        "paired"
+      ],
+      [
+        51,
+        "pooled"
+      ]
+    ],
+    [
+      [
+        42,
+        "mixed"
+      ],
+      [
+        42,
+        "pooled"
+      ],
+      [
+        42,
+        "paired"
+      ],
+      [
+        26,
+        "mixed"
+      ],
+      [
+        26,
+        "pooled"
+      ],
+      [
+        26,
+        "paired"
+      ]
+    ],
+    [
+      [
+        1,
+        "pooled"
+      ],
+      [
+        1,
+        "mixed"
+      ],
+      [
+        1,
+        "paired"
+      ],
+      [
+        4,
+        "mixed"
+      ],
+      [
+        4,
+        "pooled"
+      ],
+      [
+        4,
+        "paired"
+      ]
+    ]
+  ],
+  "workers": 6
+}

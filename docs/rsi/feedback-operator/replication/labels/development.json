@@ -1,0 +1,24 @@
+{
+  "before_freeze": [
+    {
+      "phase": "metadata discovery",
+      "url": "https://release.geneontology.org/2026-08-05/annotations/gaf/",
+      "issue": "No search-service document for the directory shorthand.",
+      "resolution": "Used the published GAF index link from the official dated directory."
+    },
+    {
+      "phase": "metadata discovery",
+      "url": "https://current.geneontology.org/metadata/release-date.json",
+      "issue": "No search-service document on direct open. The current DOI alias had a four-month-old cached version.",
+      "resolution": "The official metadata index date link and dated release metadata agreed on 2026-08-05. Used the dated release DOI."
+    },
+    {
+      "phase": "local reconstruction",
+      "issue": "The first offline passage PMID parser failed on non-data lines without tabs.",
+      "resolution": "Confirmed all such lines were comments or blank. Skipped these lines and checked all cumulative counts and the complete historical roster digest before freezing."
+    }
+  ],
+  "archive_attempts": "requests.jsonl",
+  "archive_failures": 0,
+  "notes": "HTTP 403 in the offline unit test is synthetic."
+}

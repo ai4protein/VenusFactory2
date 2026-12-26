@@ -1,0 +1,500 @@
+{
+  "by_code": {
+    "EXP": {
+      "evaluated": 4112,
+      "pools_with_code": 1562,
+      "top_ten_hits": [
+        2075,
+        2152,
+        2194,
+        2199,
+        1843,
+        2255,
+        2064,
+        2223,
+        2110,
+        2190,
+        2164,
+        2265,
+        2282,
+        2364,
+        2314,
+        2346
+      ],
+      "training": 730
+    },
+    "IDA": {
+      "evaluated": 23852,
+      "pools_with_code": 1872,
+      "top_ten_hits": [
+        11069,
+        11151,
+        11763,
+        11777,
+        10158,
+        11510,
+        11022,
+        11758,
+        11114,
+        11768,
+        11258,
+        11558,
+        11675,
+        12003,
+        11787,
+        11889
+      ],
+      "training": 4234
+    },
+    "IGI": {
+      "evaluated": 3569,
+      "pools_with_code": 1347,
+      "top_ten_hits": [
+        1927,
+        1961,
+        1789,
+        1822,
+        1694,
+        2075,
+        1755,
+        1901,
+        1962,
+        1817,
+        1991,
+        1933,
+        2003,
+        2050,
+        2067,
+        2038
+      ],
+      "training": 605
+    },
+    "IMP": {
+      "evaluated": 22368,
+      "pools_with_code": 1872,
+      "top_ten_hits": [
+        11119,
+        11041,
+        11437,
+        11495,
+        9771,
+        11533,
+        11106,
+        11313,
+        11134,
+        11460,
+        11190,
+        11419,
+        11598,
+        11742,
+        11604,
+        11731
+      ],
+      "training": 3995
+    },
+    "IPI": {
+      "evaluated": 8769,
+      "pools_with_code": 1811,
+      "top_ten_hits": [
+        4995,
+        5087,
+        5187,
+        5201,
+        4896,
+        5817,
+        4831,
+        5509,
+        5063,
+        5215,
+        5624,
+        5524,
+        5624,
+        5889,
+        5651,
+        5781
+      ],
+      "training": 1585
+    }
+  },
+  "checked_cells": 149760,
+  "evaluated": 46800,
+  "evaluated_empty": 2700,
+  "groups": 312,
+  "methods": [
+    "coverage",
+    "idf_coverage",
+    "word_lift",
+    "tf_lift",
+    "tfidf_centroid",
+    "bm25_lift",
+    "bigram_lift",
+    "trigram_lift",
+    "rrf_coverage",
+    "rrf_lift",
+    "rrf_centroid_bm25",
+    "rrf_ngrams",
+    "rrf_words",
+    "rrf_multiscale",
+    "rrf_coverage_ngrams",
+    "rrf_all"
+  ],
+  "pool_queries": 9360,
+  "pools": 1872,
+  "rows_sha256": "554df475a088a2afb4a2775eabe47dab5640d95fd0d73c9b774331e46d551c44",
+  "ties": {
+    "bigram_lift": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 1788,
+        "fraction": 0.191025641025641
+      },
+      "cutoff": {
+        "count": 17,
+        "fraction": 0.0018162393162393163
+      },
+      "first": {
+        "count": 37,
+        "fraction": 0.003952991452991453
+      },
+      "top_ten": {
+        "count": 268,
+        "fraction": 0.02863247863247863
+      }
+    },
+    "bm25_lift": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 421,
+        "fraction": 0.04497863247863248
+      },
+      "cutoff": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "first": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "top_ten": {
+        "count": 0,
+        "fraction": 0.0
+      }
+    },
+    "coverage": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 9360,
+        "fraction": 1.0
+      },
+      "cutoff": {
+        "count": 6831,
+        "fraction": 0.7298076923076923
+      },
+      "first": {
+        "count": 2346,
+        "fraction": 0.25064102564102564
+      },
+      "top_ten": {
+        "count": 9360,
+        "fraction": 1.0
+      }
+    },
+    "idf_coverage": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 982,
+        "fraction": 0.10491452991452992
+      },
+      "cutoff": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "first": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "top_ten": {
+        "count": 0,
+        "fraction": 0.0
+      }
+    },
+    "rrf_all": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 4,
+        "fraction": 0.00042735042735042735
+      },
+      "cutoff": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "first": {
+        "count": 1,
+        "fraction": 0.00010683760683760684
+      },
+      "top_ten": {
+        "count": 2,
+        "fraction": 0.00021367521367521368
+      }
+    },
+    "rrf_centroid_bm25": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 3940,
+        "fraction": 0.42094017094017094
+      },
+      "cutoff": {
+        "count": 165,
+        "fraction": 0.017628205128205128
+      },
+      "first": {
+        "count": 301,
+        "fraction": 0.032158119658119655
+      },
+      "top_ten": {
+        "count": 1790,
+        "fraction": 0.19123931623931623
+      }
+    },
+    "rrf_coverage": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 7534,
+        "fraction": 0.8049145299145299
+      },
+      "cutoff": {
+        "count": 401,
+        "fraction": 0.04284188034188034
+      },
+      "first": {
+        "count": 1371,
+        "fraction": 0.14647435897435898
+      },
+      "top_ten": {
+        "count": 4839,
+        "fraction": 0.5169871794871795
+      }
+    },
+    "rrf_coverage_ngrams": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 453,
+        "fraction": 0.0483974358974359
+      },
+      "cutoff": {
+        "count": 11,
+        "fraction": 0.0011752136752136752
+      },
+      "first": {
+        "count": 52,
+        "fraction": 0.005555555555555556
+      },
+      "top_ten": {
+        "count": 193,
+        "fraction": 0.02061965811965812
+      }
+    },
+    "rrf_lift": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 8143,
+        "fraction": 0.8699786324786325
+      },
+      "cutoff": {
+        "count": 743,
+        "fraction": 0.07938034188034188
+      },
+      "first": {
+        "count": 1364,
+        "fraction": 0.14572649572649574
+      },
+      "top_ten": {
+        "count": 5810,
+        "fraction": 0.6207264957264957
+      }
+    },
+    "rrf_multiscale": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 137,
+        "fraction": 0.014636752136752137
+      },
+      "cutoff": {
+        "count": 4,
+        "fraction": 0.00042735042735042735
+      },
+      "first": {
+        "count": 27,
+        "fraction": 0.0028846153846153848
+      },
+      "top_ten": {
+        "count": 67,
+        "fraction": 0.007158119658119658
+      }
+    },
+    "rrf_ngrams": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 3929,
+        "fraction": 0.4197649572649573
+      },
+      "cutoff": {
+        "count": 155,
+        "fraction": 0.01655982905982906
+      },
+      "first": {
+        "count": 403,
+        "fraction": 0.043055555555555555
+      },
+      "top_ten": {
+        "count": 1841,
+        "fraction": 0.19668803418803418
+      }
+    },
+    "rrf_words": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 20,
+        "fraction": 0.002136752136752137
+      },
+      "cutoff": {
+        "count": 1,
+        "fraction": 0.00010683760683760684
+      },
+      "first": {
+        "count": 7,
+        "fraction": 0.0007478632478632479
+      },
+      "top_ten": {
+        "count": 9,
+        "fraction": 0.0009615384615384616
+      }
+    },
+    "tf_lift": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 7,
+        "fraction": 0.0007478632478632479
+      },
+      "cutoff": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "first": {
+        "count": 1,
+        "fraction": 0.00010683760683760684
+      },
+      "top_ten": {
+        "count": 4,
+        "fraction": 0.00042735042735042735
+      }
+    },
+    "tfidf_centroid": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "cutoff": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "first": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "top_ten": {
+        "count": 0,
+        "fraction": 0.0
+      }
+    },
+    "trigram_lift": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 14,
+        "fraction": 0.0014957264957264958
+      },
+      "cutoff": {
+        "count": 1,
+        "fraction": 0.00010683760683760684
+      },
+      "first": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "top_ten": {
+        "count": 5,
+        "fraction": 0.0005341880341880342
+      }
+    },
+    "word_lift": {
+      "all": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "any": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "cutoff": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "first": {
+        "count": 0,
+        "fraction": 0.0
+      },
+      "top_ten": {
+        "count": 0,
+        "fraction": 0.0
+      }
+    }
+  },
+  "training": 8322,
+  "training_empty": 470
+}

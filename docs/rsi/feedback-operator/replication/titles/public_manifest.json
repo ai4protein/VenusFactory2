@@ -1,0 +1,46 @@
+{
+  "encoding": "UTF-8",
+  "files": {
+    "PROTOCOL.md": {
+      "bytes": 4364,
+      "sha256": "a07186cc6946d521d10f0bdbf25369365e43296a962938373af1fdff55a072b6"
+    },
+    "cache.py": {
+      "bytes": 12781,
+      "sha256": "b97033ce4262482cbc94a651b2284ba41620d8328108ab9a5bad5d919f9bc190"
+    },
+    "history.py": {
+      "bytes": 4851,
+      "sha256": "bb41ff54e4d5423141f66df436799ed4bb7db38e20cb47641c8c468d93dcb4f1"
+    },
+    "identity.py": {
+      "bytes": 8437,
+      "sha256": "fbbc28bf7d52091dc17e5232750355223496afbbf218e80d4158663a5914077b"
+    },
+    "post/first.json": {
+      "bytes": 504,
+      "sha256": "33aa24491acfd3d0d052adced8dfd2c7aa7eebcf8ec06bac43d2a120c80138fa"
+    },
+    "post/lock.json": {
+      "bytes": 116,
+      "sha256": "02a305b4b6f4b0a8accd708795e30aeaef93d27179605605f894abcb656bbb24"
+    },
+    "post/plan.json": {
+      "bytes": 5526,
+      "sha256": "d85de3e549a7bce199a4596bf44ba2ee2a4d7df28416601db3f7107c7f4b03bc"
+    },
+    "post/requests.jsonl": {
+      "bytes": 42249,
+      "sha256": "0811fc017026bb2f2b154430cc595c80371eff07ba35f145946856362749180a"
+    },
+    "post/summary.json": {
+      "bytes": 3171,
+      "sha256": "9da3ac4133e06be990769866a067d2c11e6645202368a5616281bfc2ccb72fc8"
+    },
+    "test_cache.py": {
+      "bytes": 5337,
+      "sha256": "a82f70196b4487302811cb6ccd5b5b1c71dafc6fed45c608ae0a94d1a51a112f"
+    }
+  },
+  "line_endings": "LF"
+}

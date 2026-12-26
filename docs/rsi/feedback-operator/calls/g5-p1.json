@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "df16abff94fb47df59114b7969dbe5d296640c4f522fce4ca554cf2f20b5ee9c",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T14:22:44.343022+00:00",
+  "https_retry": true,
+  "id": "g5-p1",
+  "input_tokens": 14993,
+  "output_tokens": 746,
+  "prompt": "Scientist. Design a compact learning algorithm for bibliographic ranking changes.\nNumerical evidence only. No tools, code, article text or biomedical claims.\nIn each case h is historical mean credit advantage of the challenger. x,y,z are credit\ndifferences on successive pools, signed basis points in multiples of 1000. Initially\nreject at x<=0, else try and accept if x+y>0, else roll back. Trial earns y, keeping\nearns z. A new corpus supplies independent examples of the initial rule's mistakes.\nLearn from them by grouping similar past cases. For each initial action estimate the\nmean net benefit of changing that action. For reject, switch to a trial with usual\nreview (benefit y+z*I[x+y>0]). For accept switch to rollback (-z), for rollback to\naccept (z). Each new case can change only its initial branch.\nChoose [mask,H,X,n,t,backoff] for EACH action. Mask sums bits defining cell matches:\n1 sign(h), 2 min(5,abs(h)//H), 4 sign(x), 8 min(5,abs(x)//X),\n16 sign(y), 32 min(5,abs(y)//X), 64 sign(x+y). Zero mask pools the entire action.\nMask 0..15 for reject (no y), 0..127 otherwise. H 25..2000, X 1000..6000.\nAt least n=1..256 examples and mean benefit strictly above t=0..1000 trigger change.\nIf n is unmet, backoff 1 removes highest bit repeatedly until supported, 0 keeps\ninitial action. All parameters integers. Aim for robust net savings on new material.\nG1 initializes. Later keep a proposal if savings against the retained learner are\npositive on A and A+B combined. C is later feedback. Previous rows are proposal,\nstatus, three raw savings, then per-action [cases,flips,beneficial,harmful,sum saved,\nsum lost] of that proposal against the initial rule. Failed delivery uses parent.\nGive brief hypothesis, rationale and falsifier (one sentence each), and program as\na JSON string encoding just these keys, e.g.\n{\"reject\":[1,100,1000,10,0,0],\"accept\":[17,150,1000,20,50,1],\"rollback\":[1,100,1000,10,0,0]}\nDo not output extra text.\n{\"generation\":5,\"parent\":{\"accept\":[59,250,1000,32,100,1],\"reject\":[11,250,1000,32,0,1],\"rollback\":[107,250,1000,32,100,1]},\"path\":1,\"previous\":[[{\"accept\":[59,250,1000,32,100,1],\"reject\":[11,250,1000,32,100,1],\"rollback\":[107,250,1000,32,100,1]},\"initialize\",[137000,129000,150000],{\"accept\":[1507,94,31,18,44000,21000],\"reject\":[5155,894,289,140,542000,162000],\"rollback\":[250,59,22,13,28000,15000]}],[{\"accept\":[59,250,1000,32,100,1],\"reject\":[11,250,1000,32,0,1],\"rollback\":[107,250,1000,32,100,1]},\"accept\",[26000,41000,24000],{\"accept\":[1439,88,26,19,34000,25000],\"reject\":[5227,2297,596,412,1047000,540000],\"rollback\":[246,67,27,16,36000,23000]}],[{\"accept\":[59,250,1000,32,0,1],\"reject\":[11,250,1000,32,0,1],\"rollback\":[107,250,1000,32,100,1]},\"reject\",[-10000,-3000,-2000],{\"accept\":[1418,124,37,35,46000,52000],\"reject\":[5229,2308,565,412,1007000,509000],\"rollback\":[265,47,15,9,24000,10000]}],[{\"accept\":[59,250,1000,32,100,1],\"reject\":[11,250,1000,32,0,1],\"rollback\":[107,250,1000,32,0,1]},\"reject\",[-4000,-5000,4000],{\"accept\":[1453,98,30,17,36000,26000],\"reject\":[5214,2299,598,426,1078000,525000],\"rollback\":[245,112,38,26,43000,36000]}]]}",
+  "prompt_sha256": "7e879e4b496d88c77faab9d37140b3cb9b9aab3dc9d5140fa6a41dbb40c82976",
+  "raw": "{\"falsifier\":\"Savings against the parent are nonpositive on A or A+B.\",\"hypothesis\":\"Halving reject H to 125 will improve savings through finer grouping near h=0.\",\"program\":\"{\\\"reject\\\":[11,125,1000,32,0,1],\\\"accept\\\":[59,250,1000,32,100,1],\\\"rollback\\\":[107,250,1000,32,100,1]}\",\"rationale\":\"Reject contributed net savings of 507000, 498000 and 553000 in G2–G4, while lowering the other thresholds lost 13000 and 9000 on A+B.\"}",
+  "reasoning_output_tokens": 597,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 119.651,
+  "started": "2026-12-26T14:20:44.691857+00:00",
+  "total_tokens": 15739,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

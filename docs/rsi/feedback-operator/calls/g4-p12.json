@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "415bcd1f7a00255478f54d492999da7a0fc0ec2eefcd7216679dbd42d0e5a95d",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T14:19:34.998382+00:00",
+  "https_retry": true,
+  "id": "g4-p12",
+  "input_tokens": 14877,
+  "output_tokens": 526,
+  "prompt": "Scientist. Design a compact learning algorithm for bibliographic ranking changes.\nNumerical evidence only. No tools, code, article text or biomedical claims.\nIn each case h is historical mean credit advantage of the challenger. x,y,z are credit\ndifferences on successive pools, signed basis points in multiples of 1000. Initially\nreject at x<=0, else try and accept if x+y>0, else roll back. Trial earns y, keeping\nearns z. A new corpus supplies independent examples of the initial rule's mistakes.\nLearn from them by grouping similar past cases. For each initial action estimate the\nmean net benefit of changing that action. For reject, switch to a trial with usual\nreview (benefit y+z*I[x+y>0]). For accept switch to rollback (-z), for rollback to\naccept (z). Each new case can change only its initial branch.\nChoose [mask,H,X,n,t,backoff] for EACH action. Mask sums bits defining cell matches:\n1 sign(h), 2 min(5,abs(h)//H), 4 sign(x), 8 min(5,abs(x)//X),\n16 sign(y), 32 min(5,abs(y)//X), 64 sign(x+y). Zero mask pools the entire action.\nMask 0..15 for reject (no y), 0..127 otherwise. H 25..2000, X 1000..6000.\nAt least n=1..256 examples and mean benefit strictly above t=0..1000 trigger change.\nIf n is unmet, backoff 1 removes highest bit repeatedly until supported, 0 keeps\ninitial action. All parameters integers. Aim for robust net savings on new material.\nG1 initializes. Later keep a proposal if savings against the retained learner are\npositive on A and A+B combined. C is later feedback. Previous rows are proposal,\nstatus, three raw savings, then per-action [cases,flips,beneficial,harmful,sum saved,\nsum lost] of that proposal against the initial rule. Failed delivery uses parent.\nGive brief hypothesis, rationale and falsifier (one sentence each), and program as\na JSON string encoding just these keys, e.g.\n{\"reject\":[1,100,1000,10,0,0],\"accept\":[17,150,1000,20,50,1],\"rollback\":[1,100,1000,10,0,0]}\nDo not output extra text.\n{\"generation\":4,\"parent\":{\"accept\":[59,250,2000,32,75,1],\"reject\":[15,100,1000,32,25,1],\"rollback\":[107,250,2000,32,75,1]},\"path\":12,\"previous\":[[{\"accept\":[59,250,2000,32,75,1],\"reject\":[15,250,2000,32,100,1],\"rollback\":[107,250,2000,32,75,1]},\"initialize\",[138000,154000,129000],{\"accept\":[1432,96,32,21,41000,28000],\"reject\":[5228,886,284,117,550000,143000],\"rollback\":[252,60,18,17,23000,22000]}],[{\"accept\":[59,250,2000,32,75,1],\"reject\":[15,125,1000,32,50,1],\"rollback\":[107,250,2000,32,75,1]},\"accept\",[14000,24000,28000],{\"accept\":[1429,88,24,23,27000,32000],\"reject\":[5246,1280,392,184,732000,223000],\"rollback\":[237,53,23,8,31000,9000]}],[{\"accept\":[59,250,2000,32,75,1],\"reject\":[15,100,1000,32,25,1],\"rollback\":[107,250,2000,32,75,1]},\"accept\",[14000,18000,8000],{\"accept\":[1536,101,34,18,43000,22000],\"reject\":[5109,1620,477,271,871000,338000],\"rollback\":[267,49,14,12,18000,13000]}]]}",
+  "prompt_sha256": "40e30dd56e6c894e19c3c65444afc2d00525e37da2f13d8161916fe76dde8d3f",
+  "raw": "{\"falsifier\":\"Incremental savings are nonpositive on A or A+B combined.\",\"hypothesis\":\"Reducing reject H to 75 and t to 0 will improve net savings on A and A+B combined.\",\"program\":\"{\\\"reject\\\":[15,75,1000,32,0,1],\\\"accept\\\":[59,250,2000,32,75,1],\\\"rollback\\\":[107,250,2000,32,75,1]}\",\"rationale\":\"The previous reject-only adjustment gained 14000 on A, 18000 on B and 8000 on C, with 477 beneficial versus 271 harmful reject flips.\"}",
+  "reasoning_output_tokens": 377,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 99.149,
+  "started": "2026-12-26T14:17:55.849690+00:00",
+  "total_tokens": 15403,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

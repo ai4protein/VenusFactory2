@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "157c640738e9796ca1a8ea0dfba75f42df5931824fb2d7980ccecc4564ad95eb",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T14:20:43.374173+00:00",
+  "https_retry": true,
+  "id": "g4-p3",
+  "input_tokens": 14877,
+  "output_tokens": 1247,
+  "prompt": "Scientist. Design a compact learning algorithm for bibliographic ranking changes.\nNumerical evidence only. No tools, code, article text or biomedical claims.\nIn each case h is historical mean credit advantage of the challenger. x,y,z are credit\ndifferences on successive pools, signed basis points in multiples of 1000. Initially\nreject at x<=0, else try and accept if x+y>0, else roll back. Trial earns y, keeping\nearns z. A new corpus supplies independent examples of the initial rule's mistakes.\nLearn from them by grouping similar past cases. For each initial action estimate the\nmean net benefit of changing that action. For reject, switch to a trial with usual\nreview (benefit y+z*I[x+y>0]). For accept switch to rollback (-z), for rollback to\naccept (z). Each new case can change only its initial branch.\nChoose [mask,H,X,n,t,backoff] for EACH action. Mask sums bits defining cell matches:\n1 sign(h), 2 min(5,abs(h)//H), 4 sign(x), 8 min(5,abs(x)//X),\n16 sign(y), 32 min(5,abs(y)//X), 64 sign(x+y). Zero mask pools the entire action.\nMask 0..15 for reject (no y), 0..127 otherwise. H 25..2000, X 1000..6000.\nAt least n=1..256 examples and mean benefit strictly above t=0..1000 trigger change.\nIf n is unmet, backoff 1 removes highest bit repeatedly until supported, 0 keeps\ninitial action. All parameters integers. Aim for robust net savings on new material.\nG1 initializes. Later keep a proposal if savings against the retained learner are\npositive on A and A+B combined. C is later feedback. Previous rows are proposal,\nstatus, three raw savings, then per-action [cases,flips,beneficial,harmful,sum saved,\nsum lost] of that proposal against the initial rule. Failed delivery uses parent.\nGive brief hypothesis, rationale and falsifier (one sentence each), and program as\na JSON string encoding just these keys, e.g.\n{\"reject\":[1,100,1000,10,0,0],\"accept\":[17,150,1000,20,50,1],\"rollback\":[1,100,1000,10,0,0]}\nDo not output extra text.\n{\"generation\":4,\"parent\":{\"accept\":[59,150,1000,32,75,1],\"reject\":[15,150,1000,24,100,1],\"rollback\":[75,150,1000,16,75,1]},\"path\":3,\"previous\":[[{\"accept\":[59,150,1000,32,75,1],\"reject\":[15,150,1000,24,100,1],\"rollback\":[75,150,1000,16,75,1]},\"initialize\",[169000,154000,208000],{\"accept\":[1418,161,55,25,74000,28000],\"reject\":[5257,1136,338,163,666000,193000],\"rollback\":[237,104,33,21,43000,31000]}],[{\"accept\":[59,150,1000,32,75,1],\"reject\":[15,150,2000,24,100,1],\"rollback\":[75,150,1000,16,75,1]},\"reject\",[0,0,0],{\"accept\":[1483,147,47,37,61000,55000],\"reject\":[5180,1152,337,138,668000,169000],\"rollback\":[249,119,44,26,57000,33000]}],[{\"accept\":[59,150,1000,32,150,1],\"reject\":[15,150,1000,24,100,1],\"rollback\":[75,150,1000,16,75,1]},\"rollback\",[8000,-9000,-7000],{\"accept\":[1491,41,15,6,19000,7000],\"reject\":[5163,1086,365,175,693000,214000],\"rollback\":[258,129,35,43,51000,50000]}]]}",
+  "prompt_sha256": "5a85dd380b6a12ccb7e82b81ba1ce6d873527af9d1250c16e003268f09c01f88",
+  "raw": "{\"falsifier\":\"The proposal fails if savings against the parent are nonpositive on A or A+B.\",\"hypothesis\":\"Accept cells with estimated rollback benefits in (50,75] will provide additional net savings.\",\"program\":\"{\\\"reject\\\":[15,150,1000,24,100,1],\\\"accept\\\":[59,150,1000,32,50,1],\\\"rollback\\\":[75,150,1000,16,75,1]}\",\"rationale\":\"Raising the accept threshold from 75 to 150 produced combined savings of −8,000 across A, B and C, supporting a modest decrease with all other parameters fixed.\"}",
+  "reasoning_output_tokens": 1098,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 140.122,
+  "started": "2026-12-26T14:18:23.251730+00:00",
+  "total_tokens": 16124,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

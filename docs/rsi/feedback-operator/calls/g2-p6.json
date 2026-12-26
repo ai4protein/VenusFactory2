@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "0b7e9500364d53a15c07fa689855f9325fa21446e45fbfd1f3826e358a55b766",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T14:08:37.421807+00:00",
+  "https_retry": true,
+  "id": "g2-p6",
+  "input_tokens": 14658,
+  "output_tokens": 1583,
+  "prompt": "Scientist. Design a compact learning algorithm for bibliographic ranking changes.\nNumerical evidence only. No tools, code, article text or biomedical claims.\nIn each case h is historical mean credit advantage of the challenger. x,y,z are credit\ndifferences on successive pools, signed basis points in multiples of 1000. Initially\nreject at x<=0, else try and accept if x+y>0, else roll back. Trial earns y, keeping\nearns z. A new corpus supplies independent examples of the initial rule's mistakes.\nLearn from them by grouping similar past cases. For each initial action estimate the\nmean net benefit of changing that action. For reject, switch to a trial with usual\nreview (benefit y+z*I[x+y>0]). For accept switch to rollback (-z), for rollback to\naccept (z). Each new case can change only its initial branch.\nChoose [mask,H,X,n,t,backoff] for EACH action. Mask sums bits defining cell matches:\n1 sign(h), 2 min(5,abs(h)//H), 4 sign(x), 8 min(5,abs(x)//X),\n16 sign(y), 32 min(5,abs(y)//X), 64 sign(x+y). Zero mask pools the entire action.\nMask 0..15 for reject (no y), 0..127 otherwise. H 25..2000, X 1000..6000.\nAt least n=1..256 examples and mean benefit strictly above t=0..1000 trigger change.\nIf n is unmet, backoff 1 removes highest bit repeatedly until supported, 0 keeps\ninitial action. All parameters integers. Aim for robust net savings on new material.\nG1 initializes. Later keep a proposal if savings against the retained learner are\npositive on A and A+B combined. C is later feedback. Previous rows are proposal,\nstatus, three raw savings, then per-action [cases,flips,beneficial,harmful,sum saved,\nsum lost] of that proposal against the initial rule. Failed delivery uses parent.\nGive brief hypothesis, rationale and falsifier (one sentence each), and program as\na JSON string encoding just these keys, e.g.\n{\"reject\":[1,100,1000,10,0,0],\"accept\":[17,150,1000,20,50,1],\"rollback\":[1,100,1000,10,0,0]}\nDo not output extra text.\n{\"generation\":2,\"parent\":{\"accept\":[59,100,1000,24,100,1],\"reject\":[15,100,1000,24,100,1],\"rollback\":[107,100,1000,24,100,1]},\"path\":6,\"previous\":[[{\"accept\":[59,100,1000,24,100,1],\"reject\":[15,100,1000,24,100,1],\"rollback\":[107,100,1000,24,100,1]},\"initialize\",[152000,158000,154000],{\"accept\":[1425,105,21,26,27000,29000],\"reject\":[5265,1020,324,127,617000,151000],\"rollback\":[222,98,31,29,40000,40000]}]]}",
+  "prompt_sha256": "840209f9073a7752aff2de86ee63eed9e7ae40856291281c5bc52e6f53b606d7",
+  "raw": "{\"falsifier\":\"The proposal fails if savings are at most 152000 on A or 310000 on A+B.\",\"hypothesis\":\"Lowering the reject threshold while requiring stronger evidence for accept and rollback changes will improve net savings.\",\"program\":\"{\\\"reject\\\":[15,150,1000,32,25,1],\\\"accept\\\":[19,200,1000,64,200,1],\\\"rollback\\\":[67,200,1000,40,150,1]}\",\"rationale\":\"The 1020 reject flips earned 466000 net, whereas 105 accept flips lost 2000 and 98 rollback flips broke even.\"}",
+  "reasoning_output_tokens": 1436,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 153.85,
+  "started": "2026-12-26T14:06:03.571866+00:00",
+  "total_tokens": 16241,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "ab8041028121e22d581e2602ee402b21950873b4d9b86c32755ec31f798ed588",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T14:19:40.986934+00:00",
+  "https_retry": true,
+  "id": "g4-p1",
+  "input_tokens": 14880,
+  "output_tokens": 708,
+  "prompt": "Scientist. Design a compact learning algorithm for bibliographic ranking changes.\nNumerical evidence only. No tools, code, article text or biomedical claims.\nIn each case h is historical mean credit advantage of the challenger. x,y,z are credit\ndifferences on successive pools, signed basis points in multiples of 1000. Initially\nreject at x<=0, else try and accept if x+y>0, else roll back. Trial earns y, keeping\nearns z. A new corpus supplies independent examples of the initial rule's mistakes.\nLearn from them by grouping similar past cases. For each initial action estimate the\nmean net benefit of changing that action. For reject, switch to a trial with usual\nreview (benefit y+z*I[x+y>0]). For accept switch to rollback (-z), for rollback to\naccept (z). Each new case can change only its initial branch.\nChoose [mask,H,X,n,t,backoff] for EACH action. Mask sums bits defining cell matches:\n1 sign(h), 2 min(5,abs(h)//H), 4 sign(x), 8 min(5,abs(x)//X),\n16 sign(y), 32 min(5,abs(y)//X), 64 sign(x+y). Zero mask pools the entire action.\nMask 0..15 for reject (no y), 0..127 otherwise. H 25..2000, X 1000..6000.\nAt least n=1..256 examples and mean benefit strictly above t=0..1000 trigger change.\nIf n is unmet, backoff 1 removes highest bit repeatedly until supported, 0 keeps\ninitial action. All parameters integers. Aim for robust net savings on new material.\nG1 initializes. Later keep a proposal if savings against the retained learner are\npositive on A and A+B combined. C is later feedback. Previous rows are proposal,\nstatus, three raw savings, then per-action [cases,flips,beneficial,harmful,sum saved,\nsum lost] of that proposal against the initial rule. Failed delivery uses parent.\nGive brief hypothesis, rationale and falsifier (one sentence each), and program as\na JSON string encoding just these keys, e.g.\n{\"reject\":[1,100,1000,10,0,0],\"accept\":[17,150,1000,20,50,1],\"rollback\":[1,100,1000,10,0,0]}\nDo not output extra text.\n{\"generation\":4,\"parent\":{\"accept\":[59,250,1000,32,100,1],\"reject\":[11,250,1000,32,0,1],\"rollback\":[107,250,1000,32,100,1]},\"path\":1,\"previous\":[[{\"accept\":[59,250,1000,32,100,1],\"reject\":[11,250,1000,32,100,1],\"rollback\":[107,250,1000,32,100,1]},\"initialize\",[137000,129000,150000],{\"accept\":[1507,94,31,18,44000,21000],\"reject\":[5155,894,289,140,542000,162000],\"rollback\":[250,59,22,13,28000,15000]}],[{\"accept\":[59,250,1000,32,100,1],\"reject\":[11,250,1000,32,0,1],\"rollback\":[107,250,1000,32,100,1]},\"accept\",[26000,41000,24000],{\"accept\":[1439,88,26,19,34000,25000],\"reject\":[5227,2297,596,412,1047000,540000],\"rollback\":[246,67,27,16,36000,23000]}],[{\"accept\":[59,250,1000,32,0,1],\"reject\":[11,250,1000,32,0,1],\"rollback\":[107,250,1000,32,100,1]},\"reject\",[-10000,-3000,-2000],{\"accept\":[1418,124,37,35,46000,52000],\"reject\":[5229,2308,565,412,1007000,509000],\"rollback\":[265,47,15,9,24000,10000]}]]}",
+  "prompt_sha256": "889ef2df621d952b8d0ee6225a89e53342fe8000a8007eb016cec6f1ec0ba7f9",
+  "raw": "{\"falsifier\":\"The hypothesis fails if incremental savings are nonpositive on A or A+B.\",\"hypothesis\":\"Lowering the rollback threshold from 100 to 0 will capture additional positive net benefits.\",\"program\":\"{\\\"reject\\\":[11,250,1000,32,0,1],\\\"accept\\\":[59,250,1000,32,100,1],\\\"rollback\\\":[107,250,1000,32,0,1]}\",\"rationale\":\"Rollback earned 40,000 net across 173 flips, with 64 beneficial and 38 harmful, supporting a controlled threshold reduction.\"}",
+  "reasoning_output_tokens": 570,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 101.524,
+  "started": "2026-12-26T14:17:59.462658+00:00",
+  "total_tokens": 15588,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

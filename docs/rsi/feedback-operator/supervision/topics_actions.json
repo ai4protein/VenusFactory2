@@ -1,0 +1,3082 @@
+{
+  "accept": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 962,
+          "offers": 2297,
+          "positive_regret": 1116,
+          "regret_bp": 19181.25
+        },
+        "reject": {
+          "c_error": 1859,
+          "offers": 6111,
+          "positive_regret": 2617,
+          "regret_bp": 50262.5
+        },
+        "rollback": {
+          "c_error": 418,
+          "offers": 1096,
+          "positive_regret": 1093,
+          "regret_bp": 30043.75
+        }
+      },
+      "mean_regret_pp": 0.052339804292929296,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 52,
+          "harmed": 21,
+          "improved": 27,
+          "net_bp": 293.75,
+          "offers": 6163,
+          "tied": 4
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99487.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 962,
+          "offers": 2297,
+          "positive_regret": 1116,
+          "regret_bp": 19181.25
+        },
+        "reject": {
+          "c_error": 1859,
+          "offers": 6111,
+          "positive_regret": 2617,
+          "regret_bp": 50262.5
+        },
+        "rollback": {
+          "c_error": 418,
+          "offers": 1096,
+          "positive_regret": 1093,
+          "regret_bp": 30043.75
+        }
+      },
+      "mean_regret_pp": 0.052339804292929296,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 52,
+          "harmed": 21,
+          "improved": 27,
+          "net_bp": 293.75,
+          "offers": 6163,
+          "tied": 4
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99487.5
+    }
+  ],
+  "aligned": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 962,
+          "offers": 2297,
+          "positive_regret": 1116,
+          "regret_bp": 19181.25
+        },
+        "reject": {
+          "c_error": 1859,
+          "offers": 6111,
+          "positive_regret": 2617,
+          "regret_bp": 50262.5
+        },
+        "rollback": {
+          "c_error": 418,
+          "offers": 1096,
+          "positive_regret": 1093,
+          "regret_bp": 30043.75
+        }
+      },
+      "mean_regret_pp": 0.052339804292929296,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 52,
+          "harmed": 21,
+          "improved": 27,
+          "net_bp": 293.75,
+          "offers": 6163,
+          "tied": 4
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99487.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 962,
+          "offers": 2297,
+          "positive_regret": 1116,
+          "regret_bp": 19181.25
+        },
+        "reject": {
+          "c_error": 1859,
+          "offers": 6111,
+          "positive_regret": 2617,
+          "regret_bp": 50262.5
+        },
+        "rollback": {
+          "c_error": 418,
+          "offers": 1096,
+          "positive_regret": 1093,
+          "regret_bp": 30043.75
+        }
+      },
+      "mean_regret_pp": 0.052339804292929296,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 52,
+          "harmed": 21,
+          "improved": 27,
+          "net_bp": 293.75,
+          "offers": 6163,
+          "tied": 4
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99487.5
+    }
+  ],
+  "all": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 4037,
+          "offers": 9504,
+          "positive_regret": 5537,
+          "regret_bp": 136400.0
+        },
+        "reject": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.07175925925925926,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 6163,
+          "harmed": 3058,
+          "improved": 2085,
+          "net_bp": -35462.5,
+          "offers": 6163,
+          "tied": 1020
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 458,
+          "improved": 398,
+          "net_bp": -1156.25,
+          "offers": 1063,
+          "tied": 207
+        }
+      },
+      "regret_bp": 136400.0
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 4037,
+          "offers": 9504,
+          "positive_regret": 5537,
+          "regret_bp": 136400.0
+        },
+        "reject": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.07175925925925926,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 6163,
+          "harmed": 3058,
+          "improved": 2085,
+          "net_bp": -35462.5,
+          "offers": 6163,
+          "tied": 1020
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 458,
+          "improved": 398,
+          "net_bp": -1156.25,
+          "offers": 1063,
+          "tied": 207
+        }
+      },
+      "regret_bp": 136400.0
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 4037,
+          "offers": 9504,
+          "positive_regret": 5537,
+          "regret_bp": 136400.0
+        },
+        "reject": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.07175925925925926,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 6163,
+          "harmed": 3058,
+          "improved": 2085,
+          "net_bp": -35462.5,
+          "offers": 6163,
+          "tied": 1020
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 458,
+          "improved": 398,
+          "net_bp": -1156.25,
+          "offers": 1063,
+          "tied": 207
+        }
+      },
+      "regret_bp": 136400.0
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 4037,
+          "offers": 9504,
+          "positive_regret": 5537,
+          "regret_bp": 136400.0
+        },
+        "reject": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.07175925925925926,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 6163,
+          "harmed": 3058,
+          "improved": 2085,
+          "net_bp": -35462.5,
+          "offers": 6163,
+          "tied": 1020
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 458,
+          "improved": 398,
+          "net_bp": -1156.25,
+          "offers": 1063,
+          "tied": 207
+        }
+      },
+      "regret_bp": 136400.0
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 4037,
+          "offers": 9504,
+          "positive_regret": 5537,
+          "regret_bp": 136400.0
+        },
+        "reject": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.07175925925925926,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 6163,
+          "harmed": 3058,
+          "improved": 2085,
+          "net_bp": -35462.5,
+          "offers": 6163,
+          "tied": 1020
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 458,
+          "improved": 398,
+          "net_bp": -1156.25,
+          "offers": 1063,
+          "tied": 207
+        }
+      },
+      "regret_bp": 136400.0
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 4037,
+          "offers": 9504,
+          "positive_regret": 5537,
+          "regret_bp": 136400.0
+        },
+        "reject": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.07175925925925926,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 6163,
+          "harmed": 3058,
+          "improved": 2085,
+          "net_bp": -35462.5,
+          "offers": 6163,
+          "tied": 1020
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 458,
+          "improved": 398,
+          "net_bp": -1156.25,
+          "offers": 1063,
+          "tied": 207
+        }
+      },
+      "regret_bp": 136400.0
+    }
+  ],
+  "empirical": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 707,
+          "offers": 1665,
+          "positive_regret": 1100,
+          "regret_bp": 32387.5
+        },
+        "reject": {
+          "c_error": 1530,
+          "offers": 5348,
+          "positive_regret": 2166,
+          "regret_bp": 39375.0
+        },
+        "rollback": {
+          "c_error": 973,
+          "offers": 2491,
+          "positive_regret": 1406,
+          "regret_bp": 26375.0
+        }
+      },
+      "mean_regret_pp": 0.051629577020202023,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1694,
+          "harmed": 596,
+          "improved": 737,
+          "net_bp": 2275.0,
+          "offers": 2278,
+          "tied": 361
+        },
+        "reject": {
+          "changed": 815,
+          "harmed": 315,
+          "improved": 324,
+          "net_bp": 1831.25,
+          "offers": 6163,
+          "tied": 176
+        },
+        "rollback": {
+          "changed": 878,
+          "harmed": 404,
+          "improved": 294,
+          "net_bp": -2462.5,
+          "offers": 1063,
+          "tied": 180
+        }
+      },
+      "regret_bp": 98137.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 707,
+          "offers": 1665,
+          "positive_regret": 1100,
+          "regret_bp": 32387.5
+        },
+        "reject": {
+          "c_error": 1530,
+          "offers": 5348,
+          "positive_regret": 2166,
+          "regret_bp": 39375.0
+        },
+        "rollback": {
+          "c_error": 973,
+          "offers": 2491,
+          "positive_regret": 1406,
+          "regret_bp": 26375.0
+        }
+      },
+      "mean_regret_pp": 0.051629577020202023,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1694,
+          "harmed": 596,
+          "improved": 737,
+          "net_bp": 2275.0,
+          "offers": 2278,
+          "tied": 361
+        },
+        "reject": {
+          "changed": 815,
+          "harmed": 315,
+          "improved": 324,
+          "net_bp": 1831.25,
+          "offers": 6163,
+          "tied": 176
+        },
+        "rollback": {
+          "changed": 878,
+          "harmed": 404,
+          "improved": 294,
+          "net_bp": -2462.5,
+          "offers": 1063,
+          "tied": 180
+        }
+      },
+      "regret_bp": 98137.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 707,
+          "offers": 1665,
+          "positive_regret": 1100,
+          "regret_bp": 32387.5
+        },
+        "reject": {
+          "c_error": 1530,
+          "offers": 5348,
+          "positive_regret": 2166,
+          "regret_bp": 39375.0
+        },
+        "rollback": {
+          "c_error": 973,
+          "offers": 2491,
+          "positive_regret": 1406,
+          "regret_bp": 26375.0
+        }
+      },
+      "mean_regret_pp": 0.051629577020202023,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1694,
+          "harmed": 596,
+          "improved": 737,
+          "net_bp": 2275.0,
+          "offers": 2278,
+          "tied": 361
+        },
+        "reject": {
+          "changed": 815,
+          "harmed": 315,
+          "improved": 324,
+          "net_bp": 1831.25,
+          "offers": 6163,
+          "tied": 176
+        },
+        "rollback": {
+          "changed": 878,
+          "harmed": 404,
+          "improved": 294,
+          "net_bp": -2462.5,
+          "offers": 1063,
+          "tied": 180
+        }
+      },
+      "regret_bp": 98137.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 707,
+          "offers": 1665,
+          "positive_regret": 1100,
+          "regret_bp": 32387.5
+        },
+        "reject": {
+          "c_error": 1530,
+          "offers": 5348,
+          "positive_regret": 2166,
+          "regret_bp": 39375.0
+        },
+        "rollback": {
+          "c_error": 973,
+          "offers": 2491,
+          "positive_regret": 1406,
+          "regret_bp": 26375.0
+        }
+      },
+      "mean_regret_pp": 0.051629577020202023,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1694,
+          "harmed": 596,
+          "improved": 737,
+          "net_bp": 2275.0,
+          "offers": 2278,
+          "tied": 361
+        },
+        "reject": {
+          "changed": 815,
+          "harmed": 315,
+          "improved": 324,
+          "net_bp": 1831.25,
+          "offers": 6163,
+          "tied": 176
+        },
+        "rollback": {
+          "changed": 878,
+          "harmed": 404,
+          "improved": 294,
+          "net_bp": -2462.5,
+          "offers": 1063,
+          "tied": 180
+        }
+      },
+      "regret_bp": 98137.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 707,
+          "offers": 1665,
+          "positive_regret": 1100,
+          "regret_bp": 32387.5
+        },
+        "reject": {
+          "c_error": 1530,
+          "offers": 5348,
+          "positive_regret": 2166,
+          "regret_bp": 39375.0
+        },
+        "rollback": {
+          "c_error": 973,
+          "offers": 2491,
+          "positive_regret": 1406,
+          "regret_bp": 26375.0
+        }
+      },
+      "mean_regret_pp": 0.051629577020202023,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1694,
+          "harmed": 596,
+          "improved": 737,
+          "net_bp": 2275.0,
+          "offers": 2278,
+          "tied": 361
+        },
+        "reject": {
+          "changed": 815,
+          "harmed": 315,
+          "improved": 324,
+          "net_bp": 1831.25,
+          "offers": 6163,
+          "tied": 176
+        },
+        "rollback": {
+          "changed": 878,
+          "harmed": 404,
+          "improved": 294,
+          "net_bp": -2462.5,
+          "offers": 1063,
+          "tied": 180
+        }
+      },
+      "regret_bp": 98137.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 707,
+          "offers": 1665,
+          "positive_regret": 1100,
+          "regret_bp": 32387.5
+        },
+        "reject": {
+          "c_error": 1530,
+          "offers": 5348,
+          "positive_regret": 2166,
+          "regret_bp": 39375.0
+        },
+        "rollback": {
+          "c_error": 973,
+          "offers": 2491,
+          "positive_regret": 1406,
+          "regret_bp": 26375.0
+        }
+      },
+      "mean_regret_pp": 0.051629577020202023,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1694,
+          "harmed": 596,
+          "improved": 737,
+          "net_bp": 2275.0,
+          "offers": 2278,
+          "tied": 361
+        },
+        "reject": {
+          "changed": 815,
+          "harmed": 315,
+          "improved": 324,
+          "net_bp": 1831.25,
+          "offers": 6163,
+          "tied": 176
+        },
+        "rollback": {
+          "changed": 878,
+          "harmed": 404,
+          "improved": 294,
+          "net_bp": -2462.5,
+          "offers": 1063,
+          "tied": 180
+        }
+      },
+      "regret_bp": 98137.5
+    }
+  ],
+  "empty": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    }
+  ],
+  "none": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "reject": {
+          "c_error": 3153,
+          "offers": 9504,
+          "positive_regret": 4228,
+          "regret_bp": 87106.25
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.045826099537037035,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 2278,
+          "harmed": 1154,
+          "improved": 811,
+          "net_bp": -14906.25,
+          "offers": 2278,
+          "tied": 313
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 0,
+          "improved": 1063,
+          "net_bp": 27581.25,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 87106.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "reject": {
+          "c_error": 3153,
+          "offers": 9504,
+          "positive_regret": 4228,
+          "regret_bp": 87106.25
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.045826099537037035,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 2278,
+          "harmed": 1154,
+          "improved": 811,
+          "net_bp": -14906.25,
+          "offers": 2278,
+          "tied": 313
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 0,
+          "improved": 1063,
+          "net_bp": 27581.25,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 87106.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "reject": {
+          "c_error": 3153,
+          "offers": 9504,
+          "positive_regret": 4228,
+          "regret_bp": 87106.25
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.045826099537037035,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 2278,
+          "harmed": 1154,
+          "improved": 811,
+          "net_bp": -14906.25,
+          "offers": 2278,
+          "tied": 313
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 0,
+          "improved": 1063,
+          "net_bp": 27581.25,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 87106.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "reject": {
+          "c_error": 3153,
+          "offers": 9504,
+          "positive_regret": 4228,
+          "regret_bp": 87106.25
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.045826099537037035,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 2278,
+          "harmed": 1154,
+          "improved": 811,
+          "net_bp": -14906.25,
+          "offers": 2278,
+          "tied": 313
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 0,
+          "improved": 1063,
+          "net_bp": 27581.25,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 87106.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "reject": {
+          "c_error": 3153,
+          "offers": 9504,
+          "positive_regret": 4228,
+          "regret_bp": 87106.25
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.045826099537037035,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 2278,
+          "harmed": 1154,
+          "improved": 811,
+          "net_bp": -14906.25,
+          "offers": 2278,
+          "tied": 313
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 0,
+          "improved": 1063,
+          "net_bp": 27581.25,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 87106.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        },
+        "reject": {
+          "c_error": 3153,
+          "offers": 9504,
+          "positive_regret": 4228,
+          "regret_bp": 87106.25
+        },
+        "rollback": {
+          "c_error": 0,
+          "offers": 0,
+          "positive_regret": 0,
+          "regret_bp": 0.0
+        }
+      },
+      "mean_regret_pp": 0.045826099537037035,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 2278,
+          "harmed": 1154,
+          "improved": 811,
+          "net_bp": -14906.25,
+          "offers": 2278,
+          "tied": 313
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 1063,
+          "harmed": 0,
+          "improved": 1063,
+          "net_bp": 27581.25,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 87106.25
+    }
+  ],
+  "prior20": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 566,
+          "offers": 1585,
+          "positive_regret": 776,
+          "regret_bp": 15587.5
+        },
+        "reject": {
+          "c_error": 2391,
+          "offers": 7873,
+          "positive_regret": 3274,
+          "regret_bp": 61912.5
+        },
+        "rollback": {
+          "c_error": 23,
+          "offers": 46,
+          "positive_regret": 46,
+          "regret_bp": 1412.5
+        }
+      },
+      "mean_regret_pp": 0.04151541456228956,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1655,
+          "harmed": 792,
+          "improved": 615,
+          "net_bp": -7337.5,
+          "offers": 2278,
+          "tied": 248
+        },
+        "reject": {
+          "changed": 801,
+          "harmed": 289,
+          "improved": 404,
+          "net_bp": 3831.25,
+          "offers": 6163,
+          "tied": 108
+        },
+        "rollback": {
+          "changed": 1053,
+          "harmed": 52,
+          "improved": 975,
+          "net_bp": 24375.0,
+          "offers": 1063,
+          "tied": 26
+        }
+      },
+      "regret_bp": 78912.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 566,
+          "offers": 1585,
+          "positive_regret": 776,
+          "regret_bp": 15587.5
+        },
+        "reject": {
+          "c_error": 2391,
+          "offers": 7873,
+          "positive_regret": 3274,
+          "regret_bp": 61912.5
+        },
+        "rollback": {
+          "c_error": 23,
+          "offers": 46,
+          "positive_regret": 46,
+          "regret_bp": 1412.5
+        }
+      },
+      "mean_regret_pp": 0.04151541456228956,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1655,
+          "harmed": 792,
+          "improved": 615,
+          "net_bp": -7337.5,
+          "offers": 2278,
+          "tied": 248
+        },
+        "reject": {
+          "changed": 801,
+          "harmed": 289,
+          "improved": 404,
+          "net_bp": 3831.25,
+          "offers": 6163,
+          "tied": 108
+        },
+        "rollback": {
+          "changed": 1053,
+          "harmed": 52,
+          "improved": 975,
+          "net_bp": 24375.0,
+          "offers": 1063,
+          "tied": 26
+        }
+      },
+      "regret_bp": 78912.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 566,
+          "offers": 1585,
+          "positive_regret": 776,
+          "regret_bp": 15587.5
+        },
+        "reject": {
+          "c_error": 2391,
+          "offers": 7873,
+          "positive_regret": 3274,
+          "regret_bp": 61912.5
+        },
+        "rollback": {
+          "c_error": 23,
+          "offers": 46,
+          "positive_regret": 46,
+          "regret_bp": 1412.5
+        }
+      },
+      "mean_regret_pp": 0.04151541456228956,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1655,
+          "harmed": 792,
+          "improved": 615,
+          "net_bp": -7337.5,
+          "offers": 2278,
+          "tied": 248
+        },
+        "reject": {
+          "changed": 801,
+          "harmed": 289,
+          "improved": 404,
+          "net_bp": 3831.25,
+          "offers": 6163,
+          "tied": 108
+        },
+        "rollback": {
+          "changed": 1053,
+          "harmed": 52,
+          "improved": 975,
+          "net_bp": 24375.0,
+          "offers": 1063,
+          "tied": 26
+        }
+      },
+      "regret_bp": 78912.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 566,
+          "offers": 1585,
+          "positive_regret": 776,
+          "regret_bp": 15587.5
+        },
+        "reject": {
+          "c_error": 2391,
+          "offers": 7873,
+          "positive_regret": 3274,
+          "regret_bp": 61912.5
+        },
+        "rollback": {
+          "c_error": 23,
+          "offers": 46,
+          "positive_regret": 46,
+          "regret_bp": 1412.5
+        }
+      },
+      "mean_regret_pp": 0.04151541456228956,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1655,
+          "harmed": 792,
+          "improved": 615,
+          "net_bp": -7337.5,
+          "offers": 2278,
+          "tied": 248
+        },
+        "reject": {
+          "changed": 801,
+          "harmed": 289,
+          "improved": 404,
+          "net_bp": 3831.25,
+          "offers": 6163,
+          "tied": 108
+        },
+        "rollback": {
+          "changed": 1053,
+          "harmed": 52,
+          "improved": 975,
+          "net_bp": 24375.0,
+          "offers": 1063,
+          "tied": 26
+        }
+      },
+      "regret_bp": 78912.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 566,
+          "offers": 1585,
+          "positive_regret": 776,
+          "regret_bp": 15587.5
+        },
+        "reject": {
+          "c_error": 2391,
+          "offers": 7873,
+          "positive_regret": 3274,
+          "regret_bp": 61912.5
+        },
+        "rollback": {
+          "c_error": 23,
+          "offers": 46,
+          "positive_regret": 46,
+          "regret_bp": 1412.5
+        }
+      },
+      "mean_regret_pp": 0.04151541456228956,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1655,
+          "harmed": 792,
+          "improved": 615,
+          "net_bp": -7337.5,
+          "offers": 2278,
+          "tied": 248
+        },
+        "reject": {
+          "changed": 801,
+          "harmed": 289,
+          "improved": 404,
+          "net_bp": 3831.25,
+          "offers": 6163,
+          "tied": 108
+        },
+        "rollback": {
+          "changed": 1053,
+          "harmed": 52,
+          "improved": 975,
+          "net_bp": 24375.0,
+          "offers": 1063,
+          "tied": 26
+        }
+      },
+      "regret_bp": 78912.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 566,
+          "offers": 1585,
+          "positive_regret": 776,
+          "regret_bp": 15587.5
+        },
+        "reject": {
+          "c_error": 2391,
+          "offers": 7873,
+          "positive_regret": 3274,
+          "regret_bp": 61912.5
+        },
+        "rollback": {
+          "c_error": 23,
+          "offers": 46,
+          "positive_regret": 46,
+          "regret_bp": 1412.5
+        }
+      },
+      "mean_regret_pp": 0.04151541456228956,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 1655,
+          "harmed": 792,
+          "improved": 615,
+          "net_bp": -7337.5,
+          "offers": 2278,
+          "tied": 248
+        },
+        "reject": {
+          "changed": 801,
+          "harmed": 289,
+          "improved": 404,
+          "net_bp": 3831.25,
+          "offers": 6163,
+          "tied": 108
+        },
+        "rollback": {
+          "changed": 1053,
+          "harmed": 52,
+          "improved": 975,
+          "net_bp": 24375.0,
+          "offers": 1063,
+          "tied": 26
+        }
+      },
+      "regret_bp": 78912.5
+    }
+  ],
+  "reject": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    }
+  ],
+  "rollback": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 962,
+          "offers": 2297,
+          "positive_regret": 1116,
+          "regret_bp": 19181.25
+        },
+        "reject": {
+          "c_error": 1859,
+          "offers": 6111,
+          "positive_regret": 2617,
+          "regret_bp": 50262.5
+        },
+        "rollback": {
+          "c_error": 418,
+          "offers": 1096,
+          "positive_regret": 1093,
+          "regret_bp": 30043.75
+        }
+      },
+      "mean_regret_pp": 0.052339804292929296,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 52,
+          "harmed": 21,
+          "improved": 27,
+          "net_bp": 293.75,
+          "offers": 6163,
+          "tied": 4
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99487.5
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 962,
+          "offers": 2297,
+          "positive_regret": 1116,
+          "regret_bp": 19181.25
+        },
+        "reject": {
+          "c_error": 1859,
+          "offers": 6111,
+          "positive_regret": 2617,
+          "regret_bp": 50262.5
+        },
+        "rollback": {
+          "c_error": 418,
+          "offers": 1096,
+          "positive_regret": 1093,
+          "regret_bp": 30043.75
+        }
+      },
+      "mean_regret_pp": 0.052339804292929296,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 52,
+          "harmed": 21,
+          "improved": 27,
+          "net_bp": 293.75,
+          "offers": 6163,
+          "tied": 4
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99487.5
+    }
+  ],
+  "shuffled": [
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    },
+    {
+      "actual": {
+        "accept": {
+          "c_error": 956,
+          "offers": 2278,
+          "positive_regret": 1110,
+          "regret_bp": 19075.0
+        },
+        "reject": {
+          "c_error": 1888,
+          "offers": 6163,
+          "positive_regret": 2654,
+          "regret_bp": 51375.0
+        },
+        "rollback": {
+          "c_error": 398,
+          "offers": 1063,
+          "positive_regret": 1063,
+          "regret_bp": 29331.25
+        }
+      },
+      "mean_regret_pp": 0.05249434448653199,
+      "offers": 9504,
+      "original": {
+        "accept": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 2278,
+          "tied": 0
+        },
+        "reject": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 6163,
+          "tied": 0
+        },
+        "rollback": {
+          "changed": 0,
+          "harmed": 0,
+          "improved": 0,
+          "net_bp": 0.0,
+          "offers": 1063,
+          "tied": 0
+        }
+      },
+      "regret_bp": 99781.25
+    }
+  ]
+}
