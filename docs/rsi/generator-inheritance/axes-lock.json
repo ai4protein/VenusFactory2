@@ -1,0 +1,10 @@
+{
+  "frozen": "2026-12-26T10:46:48.315181+00:00",
+  "inputs": {
+    "analysis.json": "af80aa1244a712e57d66755c218d2de27972b5dd3f53d68dfe37ceb60bdac6b8",
+    "axes.md": "77cddda3324ac0a4ce6edbc1c4b59e269b5b73a4a4d8a6cc8dc880206270baf1",
+    "inheritance_axes.py": "cc94292588328a7bd64b0b53547face44de3badd204164b054a0502cbcd4b4e2",
+    "inheritance_offers.py": "7db42c8b082705a45ad33e144055470888d46bcc1be0d76050bc1d7b196cde09",
+    "replay_inheritance.py": "dadd7cbffd36d089669fc87c77c56c3d692cd447b3b1b32f1c886e8800e671b3"
+  }
+}
