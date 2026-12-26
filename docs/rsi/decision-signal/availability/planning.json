@@ -1,0 +1,143 @@
+{
+  "10": {
+    "180": {
+      "assumptions": {
+        "0": {
+          "effective_topics": 55.0,
+          "standardized_difference": 0.377765673746163
+        },
+        "0.5": {
+          "effective_topics": 6.813063063063063,
+          "standardized_difference": 1.0733284297144963
+        },
+        "1": {
+          "effective_topics": 3.6314525810324128,
+          "standardized_difference": 1.4701567711662185
+        }
+      },
+      "eligible": 55,
+      "represented": 20,
+      "sizes": {
+        "1": 13,
+        "2": 5,
+        "4": 1,
+        "28": 1
+      }
+    },
+    "300": {
+      "assumptions": {
+        "0": {
+          "effective_topics": 27.0,
+          "standardized_difference": 0.5391653266117328
+        },
+        "0.5": {
+          "effective_topics": 7.75531914893617,
+          "standardized_difference": 1.0060139430134494
+        },
+        "1": {
+          "effective_topics": 4.527950310559007,
+          "standardized_difference": 1.3165974546742065
+        }
+      },
+      "eligible": 27,
+      "represented": 15,
+      "sizes": {
+        "1": 13,
+        "2": 1,
+        "12": 1
+      }
+    }
+  },
+  "20": {
+    "180": {
+      "assumptions": {
+        "0": {
+          "effective_topics": 55.0,
+          "standardized_difference": 0.377765673746163
+        },
+        "0.5": {
+          "effective_topics": 43.84057971014493,
+          "standardized_difference": 0.4231220841231949
+        },
+        "1": {
+          "effective_topics": 36.44578313253012,
+          "standardized_difference": 0.4640664735623762
+        }
+      },
+      "eligible": 55,
+      "represented": 44,
+      "sizes": {
+        "1": 35,
+        "2": 8,
+        "4": 1
+      }
+    },
+    "300": {
+      "assumptions": {
+        "0": {
+          "effective_topics": 27.0,
+          "standardized_difference": 0.5391653266117328
+        },
+        "0.5": {
+          "effective_topics": 26.035714285714285,
+          "standardized_difference": 0.5490590936208565
+        },
+        "1": {
+          "effective_topics": 25.137931034482758,
+          "standardized_difference": 0.5587777081766739
+        }
+      },
+      "eligible": 27,
+      "represented": 26,
+      "sizes": {
+        "1": 25,
+        "2": 1
+      }
+    }
+  },
+  "50": {
+    "180": {
+      "assumptions": {
+        "0": {
+          "effective_topics": 55.0,
+          "standardized_difference": 0.377765673746163
+        },
+        "0.5": {
+          "effective_topics": 54.017857142857146,
+          "standardized_difference": 0.381184437310148
+        },
+        "1": {
+          "effective_topics": 53.07017543859649,
+          "standardized_difference": 0.3845728100555418
+        }
+      },
+      "eligible": 55,
+      "represented": 54,
+      "sizes": {
+        "1": 53,
+        "2": 1
+      }
+    },
+    "300": {
+      "assumptions": {
+        "0": {
+          "effective_topics": 27.0,
+          "standardized_difference": 0.5391653266117328
+        },
+        "0.5": {
+          "effective_topics": 27.0,
+          "standardized_difference": 0.5391653266117328
+        },
+        "1": {
+          "effective_topics": 27.0,
+          "standardized_difference": 0.5391653266117328
+        }
+      },
+      "eligible": 27,
+      "represented": 27,
+      "sizes": {
+        "1": 27
+      }
+    }
+  }
+}

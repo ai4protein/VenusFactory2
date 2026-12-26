@@ -1,0 +1,184 @@
+{
+  "metadata": {
+    "attempts": 31,
+    "failures": 0,
+    "hashes": 30569,
+    "pages": 31
+  },
+  "overlap": {
+    "0": {
+      "2": {
+        "clusters_by_size": {
+          "1": 75,
+          "2": 1,
+          "3": 1
+        },
+        "components": 77,
+        "cross_year": 0,
+        "largest": 3,
+        "links": 4,
+        "topics": 80
+      },
+      "5": {
+        "clusters_by_size": {
+          "1": 39,
+          "2": 7,
+          "3": 1,
+          "6": 1,
+          "18": 1
+        },
+        "components": 49,
+        "cross_year": 12,
+        "largest": 18,
+        "links": 64,
+        "topics": 80
+      },
+      "10": {
+        "clusters_by_size": {
+          "1": 13,
+          "2": 3,
+          "3": 2,
+          "4": 1,
+          "51": 1
+        },
+        "components": 20,
+        "cross_year": 27,
+        "largest": 51,
+        "links": 252,
+        "topics": 80
+      }
+    },
+    "60": {
+      "2": {
+        "clusters_by_size": {
+          "1": 53,
+          "2": 1
+        },
+        "components": 54,
+        "cross_year": 0,
+        "largest": 2,
+        "links": 1,
+        "topics": 55
+      },
+      "5": {
+        "clusters_by_size": {
+          "1": 37,
+          "2": 7,
+          "4": 1
+        },
+        "components": 45,
+        "cross_year": 2,
+        "largest": 4,
+        "links": 12,
+        "topics": 55
+      },
+      "10": {
+        "clusters_by_size": {
+          "1": 17,
+          "2": 4,
+          "3": 1,
+          "4": 1,
+          "6": 2,
+          "11": 1
+        },
+        "components": 26,
+        "cross_year": 6,
+        "largest": 11,
+        "links": 40,
+        "topics": 55
+      }
+    },
+    "100": {
+      "2": {
+        "clusters_by_size": {
+          "1": 27
+        },
+        "components": 27,
+        "cross_year": 0,
+        "largest": 1,
+        "links": 0,
+        "topics": 27
+      },
+      "5": {
+        "clusters_by_size": {
+          "1": 25,
+          "2": 1
+        },
+        "components": 26,
+        "cross_year": 0,
+        "largest": 2,
+        "links": 1,
+        "topics": 27
+      },
+      "10": {
+        "clusters_by_size": {
+          "1": 16,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        },
+        "components": 20,
+        "cross_year": 1,
+        "largest": 4,
+        "links": 9,
+        "topics": 27
+      }
+    }
+  },
+  "years": {
+    "2017": {
+      "blocks": {
+        "60": {
+          "eligible": 28,
+          "papers": 9863,
+          "used": 5040
+        },
+        "100": {
+          "eligible": 18,
+          "papers": 7605,
+          "used": 5400
+        }
+      },
+      "empty": 0,
+      "filter_counts": {
+        "historical_id": 4910,
+        "historical_title": 104,
+        "kept": 10210,
+        "shared_id": 5903,
+        "shared_title": 80,
+        "unavailable": 13
+      },
+      "max": 563,
+      "median": 337.5,
+      "min": 173,
+      "topics": 30
+    },
+    "2018": {
+      "blocks": {
+        "60": {
+          "eligible": 27,
+          "papers": 7004,
+          "used": 4860
+        },
+        "100": {
+          "eligible": 9,
+          "papers": 3008,
+          "used": 2700
+        }
+      },
+      "empty": 0,
+      "filter_counts": {
+        "historical_id": 4289,
+        "historical_title": 186,
+        "kept": 8903,
+        "shared_id": 6512,
+        "shared_title": 270,
+        "unavailable": 6
+      },
+      "max": 375,
+      "median": 185.5,
+      "min": 25,
+      "topics": 50
+    }
+  }
+}

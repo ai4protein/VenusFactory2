@@ -1,0 +1,1277 @@
+{
+  "hash_coverage": {
+    "alias_sets": 239,
+    "aliased_ids": 911,
+    "pages": 31,
+    "returned": 30569,
+    "shared_without_shared_pmid": 21,
+    "total": 30596
+  },
+  "raw_pmids": {
+    "best_cross_max": 0.3595505617977528,
+    "best_cross_median": [
+      0.08994297719087635,
+      0.061553030303030304
+    ],
+    "distinct": [
+      17546,
+      14946
+    ],
+    "graph": {
+      "10%": {
+        "all_components": {
+          "cross_year": {
+            "3": 2,
+            "4": 1,
+            "51": 1
+          },
+          "mixed_compositions": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              17,
+              34
+            ]
+          ],
+          "n": 20,
+          "size_histogram": {
+            "1": 13,
+            "2": 3,
+            "3": 2,
+            "4": 1,
+            "51": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 6,
+              "topics": 7
+            },
+            "2018": {
+              "components": 10,
+              "topics": 12
+            }
+          }
+        },
+        "cross_edges": 27,
+        "cross_topics": [
+          15,
+          20
+        ],
+        "maximum_matching": 13,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 12,
+              "size_histogram": {
+                "1": 6,
+                "2": 4,
+                "8": 2
+              }
+            },
+            "edges": 23
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 20,
+              "size_histogram": {
+                "1": 16,
+                "2": 2,
+                "26": 1,
+                "4": 1
+              }
+            },
+            "edges": 202
+          }
+        }
+      },
+      "20%": {
+        "all_components": {
+          "cross_year": {
+            "18": 1,
+            "2": 2,
+            "3": 1
+          },
+          "mixed_compositions": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              16
+            ]
+          ],
+          "n": 49,
+          "size_histogram": {
+            "1": 39,
+            "18": 1,
+            "2": 7,
+            "3": 1,
+            "6": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 19,
+              "topics": 24
+            },
+            "2018": {
+              "components": 26,
+              "topics": 31
+            }
+          }
+        },
+        "cross_edges": 12,
+        "cross_topics": [
+          5,
+          12
+        ],
+        "maximum_matching": 5,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 24,
+              "size_histogram": {
+                "1": 18,
+                "2": 6
+              }
+            },
+            "edges": 6
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 30,
+              "size_histogram": {
+                "1": 28,
+                "16": 1,
+                "6": 1
+              }
+            },
+            "edges": 46
+          }
+        }
+      },
+      "30%": {
+        "all_components": {
+          "cross_year": {
+            "2": 1,
+            "8": 1
+          },
+          "mixed_compositions": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "n": 62,
+          "size_histogram": {
+            "1": 53,
+            "2": 7,
+            "5": 1,
+            "8": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 25,
+              "topics": 28
+            },
+            "2018": {
+              "components": 35,
+              "topics": 42
+            }
+          }
+        },
+        "cross_edges": 3,
+        "cross_topics": [
+          2,
+          3
+        ],
+        "maximum_matching": 2,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 27,
+              "size_histogram": {
+                "1": 24,
+                "2": 3
+              }
+            },
+            "edges": 3
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 37,
+              "size_histogram": {
+                "1": 32,
+                "2": 3,
+                "5": 1,
+                "7": 1
+              }
+            },
+            "edges": 28
+          }
+        }
+      },
+      "5%": {
+        "all_components": {
+          "cross_year": {
+            "3": 1,
+            "5": 1,
+            "61": 1
+          },
+          "mixed_compositions": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              23,
+              38
+            ]
+          ],
+          "n": 12,
+          "size_histogram": {
+            "1": 7,
+            "2": 2,
+            "3": 1,
+            "5": 1,
+            "61": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 3,
+              "topics": 3
+            },
+            "2018": {
+              "components": 6,
+              "topics": 8
+            }
+          }
+        },
+        "cross_edges": 59,
+        "cross_topics": [
+          22,
+          30
+        ],
+        "maximum_matching": 19,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 7,
+              "size_histogram": {
+                "1": 4,
+                "2": 2,
+                "22": 1
+              }
+            },
+            "edges": 35
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 14,
+              "size_histogram": {
+                "1": 9,
+                "2": 2,
+                "28": 1,
+                "3": 1,
+                "6": 1
+              }
+            },
+            "edges": 315
+          }
+        }
+      },
+      "50%": {
+        "all_components": {
+          "cross_year": {},
+          "mixed_compositions": [],
+          "n": 77,
+          "size_histogram": {
+            "1": 75,
+            "2": 1,
+            "3": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 29,
+              "topics": 30
+            },
+            "2018": {
+              "components": 48,
+              "topics": 50
+            }
+          }
+        },
+        "cross_edges": 0,
+        "cross_topics": [
+          0,
+          0
+        ],
+        "maximum_matching": 0,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 29,
+              "size_histogram": {
+                "1": 28,
+                "2": 1
+              }
+            },
+            "edges": 1
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 48,
+              "size_histogram": {
+                "1": 47,
+                "3": 1
+              }
+            },
+            "edges": 3
+          }
+        }
+      },
+      "any": {
+        "all_components": {
+          "cross_year": {
+            "80": 1
+          },
+          "mixed_compositions": [
+            [
+              30,
+              50
+            ]
+          ],
+          "n": 1,
+          "size_histogram": {
+            "80": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 0,
+              "topics": 0
+            },
+            "2018": {
+              "components": 0,
+              "topics": 0
+            }
+          }
+        },
+        "cross_edges": 445,
+        "cross_topics": [
+          30,
+          50
+        ],
+        "maximum_matching": 30,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 1,
+              "size_histogram": {
+                "30": 1
+              }
+            },
+            "edges": 282
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 1,
+              "size_histogram": {
+                "50": 1
+              }
+            },
+            "edges": 709
+          }
+        }
+      }
+    },
+    "shared": 1896,
+    "union": 30596
+  },
+  "title_hashes": {
+    "best_cross_max": 0.3710144927536232,
+    "best_cross_median": [
+      0.09555555555555556,
+      0.06784434713375796
+    ],
+    "distinct": [
+      17338,
+      14463
+    ],
+    "graph": {
+      "10%": {
+        "all_components": {
+          "cross_year": {
+            "3": 2,
+            "4": 1,
+            "51": 1
+          },
+          "mixed_compositions": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              17,
+              34
+            ]
+          ],
+          "n": 20,
+          "size_histogram": {
+            "1": 13,
+            "2": 3,
+            "3": 2,
+            "4": 1,
+            "51": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 6,
+              "topics": 7
+            },
+            "2018": {
+              "components": 10,
+              "topics": 12
+            }
+          }
+        },
+        "cross_edges": 27,
+        "cross_topics": [
+          15,
+          20
+        ],
+        "maximum_matching": 13,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 12,
+              "size_histogram": {
+                "1": 6,
+                "2": 4,
+                "8": 2
+              }
+            },
+            "edges": 22
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 20,
+              "size_histogram": {
+                "1": 16,
+                "2": 2,
+                "26": 1,
+                "4": 1
+              }
+            },
+            "edges": 210
+          }
+        }
+      },
+      "20%": {
+        "all_components": {
+          "cross_year": {
+            "18": 1,
+            "2": 2,
+            "3": 1
+          },
+          "mixed_compositions": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              16
+            ]
+          ],
+          "n": 49,
+          "size_histogram": {
+            "1": 39,
+            "18": 1,
+            "2": 7,
+            "3": 1,
+            "6": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 19,
+              "topics": 24
+            },
+            "2018": {
+              "components": 26,
+              "topics": 31
+            }
+          }
+        },
+        "cross_edges": 12,
+        "cross_topics": [
+          5,
+          12
+        ],
+        "maximum_matching": 5,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 24,
+              "size_histogram": {
+                "1": 18,
+                "2": 6
+              }
+            },
+            "edges": 6
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 30,
+              "size_histogram": {
+                "1": 28,
+                "16": 1,
+                "6": 1
+              }
+            },
+            "edges": 46
+          }
+        }
+      },
+      "30%": {
+        "all_components": {
+          "cross_year": {
+            "2": 2,
+            "8": 1
+          },
+          "mixed_compositions": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "n": 61,
+          "size_histogram": {
+            "1": 51,
+            "2": 8,
+            "5": 1,
+            "8": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 24,
+              "topics": 27
+            },
+            "2018": {
+              "components": 34,
+              "topics": 41
+            }
+          }
+        },
+        "cross_edges": 4,
+        "cross_topics": [
+          3,
+          4
+        ],
+        "maximum_matching": 3,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 27,
+              "size_histogram": {
+                "1": 24,
+                "2": 3
+              }
+            },
+            "edges": 3
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 37,
+              "size_histogram": {
+                "1": 32,
+                "2": 3,
+                "5": 1,
+                "7": 1
+              }
+            },
+            "edges": 28
+          }
+        }
+      },
+      "5%": {
+        "all_components": {
+          "cross_year": {
+            "3": 1,
+            "5": 1,
+            "62": 1
+          },
+          "mixed_compositions": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              23,
+              39
+            ]
+          ],
+          "n": 11,
+          "size_histogram": {
+            "1": 6,
+            "2": 2,
+            "3": 1,
+            "5": 1,
+            "62": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 3,
+              "topics": 3
+            },
+            "2018": {
+              "components": 5,
+              "topics": 7
+            }
+          }
+        },
+        "cross_edges": 64,
+        "cross_topics": [
+          22,
+          32
+        ],
+        "maximum_matching": 19,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 7,
+              "size_histogram": {
+                "1": 4,
+                "2": 2,
+                "22": 1
+              }
+            },
+            "edges": 35
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 12,
+              "size_histogram": {
+                "1": 7,
+                "2": 2,
+                "3": 1,
+                "30": 1,
+                "6": 1
+              }
+            },
+            "edges": 317
+          }
+        }
+      },
+      "50%": {
+        "all_components": {
+          "cross_year": {},
+          "mixed_compositions": [],
+          "n": 76,
+          "size_histogram": {
+            "1": 74,
+            "2": 1,
+            "4": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 29,
+              "topics": 30
+            },
+            "2018": {
+              "components": 47,
+              "topics": 50
+            }
+          }
+        },
+        "cross_edges": 0,
+        "cross_topics": [
+          0,
+          0
+        ],
+        "maximum_matching": 0,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 29,
+              "size_histogram": {
+                "1": 28,
+                "2": 1
+              }
+            },
+            "edges": 1
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 47,
+              "size_histogram": {
+                "1": 46,
+                "4": 1
+              }
+            },
+            "edges": 4
+          }
+        }
+      },
+      "any": {
+        "all_components": {
+          "cross_year": {
+            "80": 1
+          },
+          "mixed_compositions": [
+            [
+              30,
+              50
+            ]
+          ],
+          "n": 1,
+          "size_histogram": {
+            "80": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 0,
+              "topics": 0
+            },
+            "2018": {
+              "components": 0,
+              "topics": 0
+            }
+          }
+        },
+        "cross_edges": 472,
+        "cross_topics": [
+          30,
+          50
+        ],
+        "maximum_matching": 30,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 1,
+              "size_histogram": {
+                "30": 1
+              }
+            },
+            "edges": 284
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 1,
+              "size_histogram": {
+                "50": 1
+              }
+            },
+            "edges": 795
+          }
+        }
+      }
+    },
+    "shared": 1904,
+    "union": 29897
+  },
+  "unique_title_only": {
+    "best_cross_max": 0.37091988130563797,
+    "best_cross_median": [
+      0.09645016513956957,
+      0.06470081260773208
+    ],
+    "distinct": [
+      17229,
+      14290
+    ],
+    "graph": {
+      "10%": {
+        "all_components": {
+          "cross_year": {
+            "3": 2,
+            "4": 1,
+            "51": 1
+          },
+          "mixed_compositions": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              17,
+              34
+            ]
+          ],
+          "n": 20,
+          "size_histogram": {
+            "1": 13,
+            "2": 3,
+            "3": 2,
+            "4": 1,
+            "51": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 6,
+              "topics": 7
+            },
+            "2018": {
+              "components": 10,
+              "topics": 12
+            }
+          }
+        },
+        "cross_edges": 28,
+        "cross_topics": [
+          15,
+          20
+        ],
+        "maximum_matching": 13,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 12,
+              "size_histogram": {
+                "1": 6,
+                "2": 4,
+                "8": 2
+              }
+            },
+            "edges": 22
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 20,
+              "size_histogram": {
+                "1": 16,
+                "2": 2,
+                "26": 1,
+                "4": 1
+              }
+            },
+            "edges": 190
+          }
+        }
+      },
+      "20%": {
+        "all_components": {
+          "cross_year": {
+            "16": 1,
+            "2": 2,
+            "3": 1
+          },
+          "mixed_compositions": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              14
+            ]
+          ],
+          "n": 51,
+          "size_histogram": {
+            "1": 39,
+            "16": 1,
+            "2": 9,
+            "3": 1,
+            "4": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 19,
+              "topics": 24
+            },
+            "2018": {
+              "components": 28,
+              "topics": 33
+            }
+          }
+        },
+        "cross_edges": 12,
+        "cross_topics": [
+          5,
+          12
+        ],
+        "maximum_matching": 5,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 24,
+              "size_histogram": {
+                "1": 18,
+                "2": 6
+              }
+            },
+            "edges": 6
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 32,
+              "size_histogram": {
+                "1": 28,
+                "14": 1,
+                "2": 2,
+                "4": 1
+              }
+            },
+            "edges": 42
+          }
+        }
+      },
+      "30%": {
+        "all_components": {
+          "cross_year": {
+            "2": 2,
+            "8": 1
+          },
+          "mixed_compositions": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              7
+            ]
+          ],
+          "n": 61,
+          "size_histogram": {
+            "1": 51,
+            "2": 8,
+            "5": 1,
+            "8": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 24,
+              "topics": 27
+            },
+            "2018": {
+              "components": 34,
+              "topics": 41
+            }
+          }
+        },
+        "cross_edges": 4,
+        "cross_topics": [
+          3,
+          4
+        ],
+        "maximum_matching": 3,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 27,
+              "size_histogram": {
+                "1": 24,
+                "2": 3
+              }
+            },
+            "edges": 3
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 37,
+              "size_histogram": {
+                "1": 32,
+                "2": 3,
+                "5": 1,
+                "7": 1
+              }
+            },
+            "edges": 28
+          }
+        }
+      },
+      "5%": {
+        "all_components": {
+          "cross_year": {
+            "3": 1,
+            "5": 1,
+            "61": 1
+          },
+          "mixed_compositions": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              23,
+              38
+            ]
+          ],
+          "n": 12,
+          "size_histogram": {
+            "1": 7,
+            "2": 2,
+            "3": 1,
+            "5": 1,
+            "61": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 3,
+              "topics": 3
+            },
+            "2018": {
+              "components": 6,
+              "topics": 8
+            }
+          }
+        },
+        "cross_edges": 62,
+        "cross_topics": [
+          22,
+          29
+        ],
+        "maximum_matching": 19,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 7,
+              "size_histogram": {
+                "1": 4,
+                "2": 2,
+                "22": 1
+              }
+            },
+            "edges": 35
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 14,
+              "size_histogram": {
+                "1": 9,
+                "2": 2,
+                "28": 1,
+                "3": 1,
+                "6": 1
+              }
+            },
+            "edges": 313
+          }
+        }
+      },
+      "50%": {
+        "all_components": {
+          "cross_year": {},
+          "mixed_compositions": [],
+          "n": 75,
+          "size_histogram": {
+            "1": 73,
+            "2": 1,
+            "5": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 29,
+              "topics": 30
+            },
+            "2018": {
+              "components": 46,
+              "topics": 50
+            }
+          }
+        },
+        "cross_edges": 0,
+        "cross_topics": [
+          0,
+          0
+        ],
+        "maximum_matching": 0,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 29,
+              "size_histogram": {
+                "1": 28,
+                "2": 1
+              }
+            },
+            "edges": 1
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 46,
+              "size_histogram": {
+                "1": 45,
+                "5": 1
+              }
+            },
+            "edges": 5
+          }
+        }
+      },
+      "any": {
+        "all_components": {
+          "cross_year": {
+            "80": 1
+          },
+          "mixed_compositions": [
+            [
+              30,
+              50
+            ]
+          ],
+          "n": 1,
+          "size_histogram": {
+            "80": 1
+          },
+          "year_only": {
+            "2017": {
+              "components": 0,
+              "topics": 0
+            },
+            "2018": {
+              "components": 0,
+              "topics": 0
+            }
+          }
+        },
+        "cross_edges": 444,
+        "cross_topics": [
+          30,
+          50
+        ],
+        "maximum_matching": 30,
+        "within": {
+          "2017": {
+            "components": {
+              "cross_year": {},
+              "n": 1,
+              "size_histogram": {
+                "30": 1
+              }
+            },
+            "edges": 282
+          },
+          "2018": {
+            "components": {
+              "cross_year": {},
+              "n": 1,
+              "size_histogram": {
+                "50": 1
+              }
+            },
+            "edges": 645
+          }
+        }
+      }
+    },
+    "shared": 1861,
+    "union": 29658
+  },
+  "years": [
+    2017,
+    2018
+  ]
+}

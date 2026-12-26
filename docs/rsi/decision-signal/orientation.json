@@ -1,0 +1,174 @@
+{
+  "2020": {
+    "H": {
+      "balanced": 0.07480227623456791,
+      "both_accept": 0,
+      "material": 436,
+      "natural": 0.07885320216049382,
+      "natural_loss": 261616000,
+      "opposite_end": 414,
+      "pairs": 576,
+      "reversed": 0.07075135030864198,
+      "reversed_loss": 234736000,
+      "same_action": 22
+    },
+    "gate": {
+      "balanced": 0.07759090470679013,
+      "both_accept": 0,
+      "material": 436,
+      "natural": 0.0869188850308642,
+      "natural_loss": 288376000,
+      "opposite_end": 230,
+      "pairs": 576,
+      "reversed": 0.06826292438271606,
+      "reversed_loss": 226480000,
+      "same_action": 110
+    },
+    "historical": {
+      "balanced": 0.08308195891203704,
+      "both_accept": 388,
+      "material": 436,
+      "natural": 0.05997902199074074,
+      "natural_loss": 198996000,
+      "opposite_end": 48,
+      "pairs": 576,
+      "reversed": 0.10618489583333333,
+      "reversed_loss": 352296000,
+      "same_action": 388
+    },
+    "learned": {
+      "balanced": 0.08210780767746914,
+      "both_accept": 395,
+      "material": 436,
+      "natural": 0.05925564236111111,
+      "natural_loss": 196596000,
+      "opposite_end": 41,
+      "pairs": 576,
+      "reversed": 0.10495997299382716,
+      "reversed_loss": 348232000,
+      "same_action": 395
+    },
+    "pooled": {
+      "balanced": 0.07480227623456791,
+      "both_accept": 0,
+      "material": 436,
+      "natural": 0.07993827160493827,
+      "natural_loss": 265216000,
+      "opposite_end": 390,
+      "pairs": 576,
+      "reversed": 0.06966628086419753,
+      "reversed_loss": 231136000,
+      "same_action": 27
+    },
+    "retain": {
+      "balanced": 0.08779296875,
+      "both_accept": 436,
+      "material": 436,
+      "natural": 0.05997902199074074,
+      "natural_loss": 198996000,
+      "opposite_end": 0,
+      "pairs": 576,
+      "reversed": 0.11560691550925926,
+      "reversed_loss": 383556000,
+      "same_action": 436
+    },
+    "rotated": {
+      "balanced": 0.08728178047839506,
+      "both_accept": 427,
+      "material": 436,
+      "natural": 0.05997902199074074,
+      "natural_loss": 198996000,
+      "opposite_end": 9,
+      "pairs": 576,
+      "reversed": 0.11458453896604938,
+      "reversed_loss": 380164000,
+      "same_action": 427
+    }
+  },
+  "2021": {
+    "H": {
+      "balanced": 0.08719005965099715,
+      "both_accept": 0,
+      "material": 484,
+      "natural": 0.08235732727920228,
+      "natural_loss": 296012000,
+      "opposite_end": 462,
+      "pairs": 624,
+      "reversed": 0.09202279202279202,
+      "reversed_loss": 330752000,
+      "same_action": 22
+    },
+    "gate": {
+      "balanced": 0.08596699163105413,
+      "both_accept": 0,
+      "material": 484,
+      "natural": 0.09270722044159545,
+      "natural_loss": 333212000,
+      "opposite_end": 265,
+      "pairs": 624,
+      "reversed": 0.07922676282051282,
+      "reversed_loss": 284760000,
+      "same_action": 117
+    },
+    "historical": {
+      "balanced": 0.08822504896723647,
+      "both_accept": 344,
+      "material": 484,
+      "natural": 0.07474514779202279,
+      "natural_loss": 268652000,
+      "opposite_end": 140,
+      "pairs": 624,
+      "reversed": 0.10170495014245014,
+      "reversed_loss": 365552000,
+      "same_action": 344
+    },
+    "learned": {
+      "balanced": 0.0855613425925926,
+      "both_accept": 291,
+      "material": 484,
+      "natural": 0.0738548344017094,
+      "natural_loss": 265452000,
+      "opposite_end": 193,
+      "pairs": 624,
+      "reversed": 0.09726785078347579,
+      "reversed_loss": 349604000,
+      "same_action": 291
+    },
+    "pooled": {
+      "balanced": 0.08525919248575499,
+      "both_accept": 0,
+      "material": 484,
+      "natural": 0.0818008814102564,
+      "natural_loss": 294012000,
+      "opposite_end": 427,
+      "pairs": 624,
+      "reversed": 0.08871750356125356,
+      "reversed_loss": 318872000,
+      "same_action": 21
+    },
+    "retain": {
+      "balanced": 0.09376836271367521,
+      "both_accept": 484,
+      "material": 484,
+      "natural": 0.07307581018518519,
+      "natural_loss": 262652000,
+      "opposite_end": 0,
+      "pairs": 624,
+      "reversed": 0.11446091524216524,
+      "reversed_loss": 411400000,
+      "same_action": 484
+    },
+    "rotated": {
+      "balanced": 0.0922019675925926,
+      "both_accept": 467,
+      "material": 484,
+      "natural": 0.07229678596866097,
+      "natural_loss": 259852000,
+      "opposite_end": 17,
+      "pairs": 624,
+      "reversed": 0.11210714921652422,
+      "reversed_loss": 402940000,
+      "same_action": 467
+    }
+  }
+}

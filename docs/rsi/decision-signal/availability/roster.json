@@ -1,0 +1,54 @@
+{
+  "prior_count": 2166786,
+  "distinct_raw": 30596,
+  "recurring_raw": 6091,
+  "years": {
+    "2017": {
+      "n_topics": 30,
+      "pmid_pairs": 21220,
+      "distinct": 17546,
+      "remaining_pairs": 16310,
+      "removed_history_pairs": 4910,
+      "removed_shared_pairs": 5903,
+      "unique_only": 10407,
+      "min": 176,
+      "median": 344.5,
+      "max": 568,
+      "blocks": {
+        "60": {
+          "eligible": 29,
+          "papers": 10231
+        },
+        "100": {
+          "eligible": 18,
+          "papers": 7760
+        }
+      }
+    },
+    "2018": {
+      "n_topics": 50,
+      "pmid_pairs": 20166,
+      "distinct": 14946,
+      "remaining_pairs": 15877,
+      "removed_history_pairs": 4289,
+      "removed_shared_pairs": 6512,
+      "unique_only": 9365,
+      "min": 32,
+      "median": 194.0,
+      "max": 378,
+      "blocks": {
+        "60": {
+          "eligible": 27,
+          "papers": 7300
+        },
+        "100": {
+          "eligible": 11,
+          "papers": 3730
+        }
+      }
+    }
+  },
+  "prior_sha256": "3113a29030fd25a953cf34505701ba1e97dc9875fad935ec049693e5f6819a3c",
+  "title_count": 1913869,
+  "titles_sha256": "2b8316b6cb1e9eaeb654667bb7165e3c48f27c2613e6a5f00e218ebf33697190"
+}

@@ -1,0 +1,20 @@
+{"request": "https://api.github.com/repos/ir-datasets/ir-datasets-mirror/commits?per_page=1", "utc": "2026-12-26T19:35:59.068072+00:00"}
+{"error": "HTTPError", "status": 403, "utc": "2026-12-26T19:35:59.444237+00:00"}
+{"request": "https://raw.githubusercontent.com/ir-datasets/ir-datasets-mirror/a75ad34834bfd8dae2a2d320e380689face76042/README.md", "utc": "2026-12-26T19:36:21.661575+00:00"}
+{"sha256": "a1efa79ac950755159fed2c7ea995fba07d97be2555d71028efe3852b102108b", "size": 27599, "utc": "2026-12-26T19:36:22.467700+00:00"}
+{"request": "https://raw.githubusercontent.com/ir-datasets/ir-datasets-mirror/a75ad34834bfd8dae2a2d320e380689face76042/README.md", "utc": "2026-12-26T19:36:38.731879+00:00"}
+{"sha256": "a1efa79ac950755159fed2c7ea995fba07d97be2555d71028efe3852b102108b", "size": 27599, "utc": "2026-12-26T19:36:39.208143+00:00"}
+{"request": "https://raw.githubusercontent.com/ir-datasets/ir-datasets-mirror/a75ad34834bfd8dae2a2d320e380689face76042/0a302cb9cd580709d9e3db9881a25d47", "utc": "2026-12-26T19:36:39.208768+00:00"}
+{"sha256": "113ff0a2a17c69b11cc4f1abb4b50354f9e9f4cc978523018e1912adb3ff850b", "size": 362092, "utc": "2026-12-26T19:36:40.168618+00:00"}
+{"pairs": 21220, "projection": "db8cf51016e6f51c313480d241abaf7173a4795578cb1d4589c80c4a2a8379ec", "rows": 22642, "topics": 30, "utc": "2026-12-26T19:36:40.217337+00:00", "year": 2017}
+{"request": "https://raw.githubusercontent.com/ir-datasets/ir-datasets-mirror/a75ad34834bfd8dae2a2d320e380689face76042/a09754dec58ee90458ff8e0e7f2cb934", "utc": "2026-12-26T19:36:40.217712+00:00"}
+{"sha256": "e5db00c0f1d9f973a8933b2c841ee740dd437d66e38592631e00931ec8da8a8e", "size": 364910, "utc": "2026-12-26T19:36:40.881804+00:00"}
+{"pairs": 20166, "projection": "d5864df8c8727bdd3d7ce34c4e50d6d7015cb14f33808456177c00e81689de9e", "rows": 22429, "topics": 50, "utc": "2026-12-26T19:36:40.925008+00:00", "year": 2018}
+{"request": "https://raw.githubusercontent.com/ir-datasets/ir-datasets-mirror/a75ad34834bfd8dae2a2d320e380689face76042/README.md", "utc": "2026-12-26T19:38:32.815166+00:00"}
+{"sha256": "a1efa79ac950755159fed2c7ea995fba07d97be2555d71028efe3852b102108b", "size": 27599, "utc": "2026-12-26T19:38:33.152468+00:00"}
+{"request": "https://raw.githubusercontent.com/ir-datasets/ir-datasets-mirror/a75ad34834bfd8dae2a2d320e380689face76042/0a302cb9cd580709d9e3db9881a25d47", "utc": "2026-12-26T19:38:33.152968+00:00"}
+{"sha256": "113ff0a2a17c69b11cc4f1abb4b50354f9e9f4cc978523018e1912adb3ff850b", "size": 362092, "utc": "2026-12-26T19:38:33.522241+00:00"}
+{"pairs": 21220, "projection": "db8cf51016e6f51c313480d241abaf7173a4795578cb1d4589c80c4a2a8379ec", "rows": 22642, "topics": 30, "utc": "2026-12-26T19:38:33.582778+00:00", "year": 2017}
+{"request": "https://raw.githubusercontent.com/ir-datasets/ir-datasets-mirror/a75ad34834bfd8dae2a2d320e380689face76042/a09754dec58ee90458ff8e0e7f2cb934", "utc": "2026-12-26T19:38:33.583516+00:00"}
+{"sha256": "e5db00c0f1d9f973a8933b2c841ee740dd437d66e38592631e00931ec8da8a8e", "size": 364910, "utc": "2026-12-26T19:38:33.928535+00:00"}
+{"pairs": 20166, "projection": "d5864df8c8727bdd3d7ce34c4e50d6d7015cb14f33808456177c00e81689de9e", "rows": 22429, "topics": 50, "utc": "2026-12-26T19:38:33.980161+00:00", "year": 2018}

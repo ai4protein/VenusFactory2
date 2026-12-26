@@ -1,0 +1,5 @@
+# Nested split clarification before implementation
+
+A rotation gives recipient p the outcomes of the next numeric path q in cyclic order over the 11 paths that exclude the external target. An inner model excluding just p would still have access to q's results. Block both p and q in addition to the target path when fitting the inner continuation predictor, in every variant. That gives nine training paths for each inner fit. Recompute the rotation within those nine for the negative control. Apply the resulting predictor to p with its assigned trial B, using the corresponding C solely to construct the training payoff. The outer continuation fit and each admission fit use all 11 eligible paths. Score originals in each condition, including delivery failures. Treat failed original development dispositions as refusals. This resolves an ambiguity in the design before running the analysis.
+
+All offers from a single originating path in a document set share one fold across conditions. Different paths can still cite the same documents. Conditioning on these shared training sets does not imply independence of fitted policies.
