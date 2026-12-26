@@ -1,0 +1,4 @@
+{"url": "https://dmice.ohsu.edu/trec-gen/2004data.html", "at": "2026-12-26T11:35:22.616983+00:00", "status": 200, "sha256": "9b349f31655e2eb0c29ebc3c4fac745acc32e86fbd253121b25eddf596c97912", "length": 10085}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2004/rest.zip", "at": "2026-12-26T11:35:23.721345+00:00", "status": 200, "sha256": "406014df09291d3dfb27e1552fb098ec8cb6bc2ca91ac2e73fe35c3aa703e374", "length": 227203}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2004/", "at": "2026-12-26T11:35:41.660127+00:00", "status": 200, "sha256": "1e3a548d7c9a209b8bb10dd0be04636f1e644ffe55a911ed395db35393d61dde", "length": 3645}
+{"url": "https://trec.nist.gov/data/genomics/04.qrels.txt", "at": "2026-12-26T11:42:36.632010+00:00", "error": "HTTPError", "status": 403}

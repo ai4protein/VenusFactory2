@@ -1,0 +1,7 @@
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2006/", "at": "2026-12-26T11:51:29.067835+00:00", "status": 200, "sha256": "9005ada99b0498ec2e14dc5b5a60a6bb1c36b21348a412e6b9cd083b7b27bbd6", "length": 2014}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2007/", "at": "2026-12-26T11:51:30.003274+00:00", "status": 200, "sha256": "2af92dc88abf3299a4a5c704870f0417b9bda9c1bd166036d40f4551a467e40f", "length": 1838}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2006/trec2006.raw.relevance.tsv.txt", "at": "2026-12-26T11:51:41.960513+00:00", "status": 200, "sha256": "0b12dfbfc7d5c5bc2ab6fd8299ad51b76a65bddbd032c5f9e6cd796574bd025a", "length": 1323494}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2007/trecgen2007.all.judgments.tsv.txt", "at": "2026-12-26T11:51:44.164025+00:00", "status": 200, "sha256": "4a97c55e86a4d85b1692a3584c53a6f264c89c5f0568afb92c8bc887f88269d5", "length": 1288196}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2006/topics/", "at": "2026-12-26T11:52:47.723084+00:00", "status": 200, "sha256": "d7821a9e5255ae4bf6d57c29124de4c84c6cfbb2526e2252951b903485f10eb4", "length": 1382}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2007/2007topics.txt", "at": "2026-12-26T11:52:48.607984+00:00", "status": 200, "sha256": "b428fe51d9a7d3015c52d38a8b6f13df217c244fab9c6827da85a6b71fc5315e", "length": 2576}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2006/topics/2006topics.txt", "at": "2026-12-26T11:53:09.008370+00:00", "status": 200, "sha256": "a124a6fcdc0ece430b6a5e5d72ab2a732fa2fde6950a6168102b114db1256c79", "length": 2056}

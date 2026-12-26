@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "docs/rsi/generator-inheritance/evaluation.json": "93186fc2a10c9e450455f4b5c3e0eebda2d06b39958be6cc4177e7853eafac63",
+    "docs/rsi/index-transfer/plan.json": "36b52bbc8f1a62b0f0d125c400b314bf35f40b709e427c35ad3fd622cd8f4b35",
+    "docs/rsi/passage-transfer/PROTOCOL.md": "7a8f27687632b404445a6563ee9eb2ecdd472b8492e8e09ceec51953d193a935",
+    "docs/rsi/trial-learning/evaluation.json": "59c5f3f1776d501f29e9b70b131fcadda644a648d205d51fbda26bfa61bd1782",
+    "docs/rsi/withdrawal-value/results.json": "571d49afea833818620a87ffecdb2c8bf904c283c9b5ed41c6ea723cef7d6d4c",
+    "scripts/evidence_lab/check_passage_policy.py": "8af69e7f62843b5c3d07300a6d8d531d8eef6974af506c2b66762849badd53ad",
+    "scripts/evidence_lab/evaluate_passage_transfer.py": "7caf196d7b9bef0388e25463fb136c290531aaf4aad16f28d661e41f33a07166",
+    "scripts/evidence_lab/fetch_passage_titles.py": "b6f5decead839991489a704f4974ff43b01d4a7fa03571759bc3a0cdec5c417e",
+    "scripts/evidence_lab/passage_panel.py": "a0501563462ca8901f23aee78ab022ec84f147321a7f49b0472e93742ae6d300",
+    "scripts/evidence_lab/passage_transfer.py": "e69a38a2ace3a056684dfa105a8e9c3aab10b188d900ba49e724ac1e5bd2343b",
+    "scripts/evidence_lab/withdrawal_value.py": "1b153a89b24b13d1165ff522c016b9f2e7afb6612191702d57d5c9053a67a0d5"
+  },
+  "utc": "2026-12-26T11:58:33.424506+00:00"
+}
