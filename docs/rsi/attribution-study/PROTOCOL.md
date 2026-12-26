@@ -1,0 +1,40 @@
+# Does the correspondence between a decision and its outcome matter?
+
+## Pre-analysis choices
+
+We use a new retrospective benchmark after the SYNERGY+ and CLEF studies. Its published aggregate performance and question inventory are public. The source is [Elicit's BioASQ retrieval archive](https://github.com/elicit/elicit-paper-search-eval/tree/010b6abc530d9e37d9e1fc3bd115f841395dc494). The procedure was written after inspecting schema, candidate field validity, question counts and family membership. Freeze these choices and the primary scorer in Git before constructing the nine-method outcome table. The model will see only development aggregates. The authors can access the underlying public data. A local lock is not an external registration.
+
+The task is to recover previously cited articles for protein-related literature questions. The [cohort code](../../../scripts/evidence_lab/attribution_corpus.py) defines the English term screen, document matching, grouping and all rankings. No proposal receives any title, author, identifier, biological sequence, question or publication content. No biological intervention or health decision is evaluated. Reference lists can be incomplete.
+
+Group all 5,486 queries by connected components of normalized question, reference PMID, DOI or normalized title before filtering. Retain all 673 matching queries. Reserve the 316 families entirely in 2014–2018 for development, the 241 entirely in 2019–2025 for later evaluation and exclude the 13 mixed families from both. The dates describe question years, not when the retrieval system was trained. Report overlap between candidate pools separately. Shared candidates can induce residual dependence.
+
+## Experimental units and budget
+
+Every method orders the same 200 positions. Read the first 20 positions including duplicates, count a reference at most once and divide by the entire reference count. Include zero-hit questions. Average questions within family. Number the nine methods 0 through 8 in source order. The first five are the provider order, BM25, unique term coverage, character trigram similarity and year. The last four combine the provider with each of the other rankings through reciprocal rank fusion with constant 60.
+
+In development compare all ten pairs among methods 0–4. In evaluation compare each fusion with both its constituent rankings and with every other fusion, for 14 changes absent from development. Fix one direction per unordered pair i < j, reversing the pair when the first byte of SHA-256 of `vf-rank|i|j` is odd. Each gain is the difference in family recall between proposed and current ranking, rounded to the nearest integer basis point with ties to even.
+
+Within each of six development partitions, sort families by SHA-256 of `vf-trio|chain|family`, for chain 1 to 6. Read disjoint triples in order and set aside the last unpaired family. Deal 105 triples in rotation into eight blocks. Each generation gets two new blocks. The six partitions reuse families. Use label `test` instead of chain for the one common later panel. Set aside the one remainder. The independent resampling units for the later panel are the 80 disjoint triples, conditional on the candidate rankings. For each triple, the first two families supply signals x and y, and the third supplies outcome z. No family changes role within the panel.
+
+## Rule and learning mechanism
+
+A rule rejects if x is at most its gate. Otherwise it accepts if the weighted average of x and y exceeds a threshold specific to the combination of their signs. It rolls back in all other cases. Carry is the percentage weight on x. The gate and nine thresholds are integers from −10,001 to 10,000. At G0 every parameter is zero. A false acceptance costs the magnitude of a negative z. A false rejection or a false rollback costs the positive z that was missed. The costs add to regret, expressed in percentage points of recall. A tie costs zero.
+
+For a proposed **rule** replacement, the incumbent uses exactly the same logic on the reductions in mean regret in the two new blocks. Each signal is rounded once to integer basis points after averaging. Only an accepted rule becomes the incumbent. Rejections, reversals, invalid outputs and failed calls remain recorded. Every arm gets the same candidate comparisons, blocks and checks. All outcomes, including those for rejected actions, are available after the round.
+
+At each subsequent round, reconstruct cumulative evidence using the current rule. For each sign combination, give counts, sums of the two signals, sums of the delayed gains and the three error costs. Compare the following conditions.
+
+* Truth links each delayed gain to its own ranking change.
+* Sham assigns the same gains to different changes in the same triple. Sort slots by SHA-256 of `vf-null|chain|block|triple|slot` using zero-based block, within-block triple and slot. Each takes the next slot's outcome, wrapping at the end. The marginal distribution of observed gains is identical, including every zero. Identical values can coincide. Changes share constituent rankings, so sham can retain information.
+* State gets just the current rule, generation and chain. This can carry indirect evidence through admission.
+* Empirical uses no model. It accepts a sign cell with positive cumulative gain and retains the incumbent for negative cumulative gain. On a tie it averages the two signals and accepts if the mean is positive. It proposes one rule per generation with identical evidence and admission checks.
+
+Truth, sham and state have identical instructions and do not receive an arm label. For each chain share the first call, then rotate submission order and request one proposal per arm per generation through G4. There are 60 desktop slots. Request gpt-6.3-astra with ultra effort, model tools disabled, 360 seconds and 8,000 response characters per slot. No replacement after failure. Stop collection on an entire failed generation. Report realized usage separately. The experiment matches opportunities and assessment budgets. It does not equate tokens, model compute or an agent's effort with the empirical learner.
+
+## Endpoints and decision standard
+
+Only score the transfer panel after sealing all attempts. At G4 compare truth with sham, state, empirical, G0 and the shared G1. Also compare gains in the second half with gains in the first half using 2R2 − R0 − R4 for truth, with R denoting regret. Positive differences always favour learning. For each paired contrast sum estimated variances of the chain and triple marginal means. Use approximate two-sided intervals with t on five degrees of freedom and Bonferroni correction for six contrasts. This estimate can double-count an interaction. It cannot account for every source of dependence. Report leave-one-chain and leave-one-triple ranges and omit one ranking change at a time for truth versus sham.
+
+Require at least ten distinct later triples with a beneficial change and ten with a harmful change to interpret discrimination. An advantage from aligned feedback requires positive adjusted lower limits against sham and state. Define a practically interesting effect here as at least one additional reference recovered per 100 reference opportunities on the family-average scale, a one-point reduction in regret. This is a study target without prospective validation. A sustained improvement claim additionally requires an advantage over G0, G1 and empirical, positive adjacent gains and independent replication. A claim about increasing speed requires the acceleration contrast to clear zero as well. Report all six even if none succeeds.
+
+Report decisions separately from changes in the chosen ranking and in measured loss. Also compare unconditional retention, unconditional acceptance and positive average gain. As a secondary check, evaluate each proposed rule on the same later panel irrespective of admission and classify missed and harmful upgrades relative to its own parent. This is conditional on the recorded path. It cannot reconstruct the history that would have followed an alternative choice.
