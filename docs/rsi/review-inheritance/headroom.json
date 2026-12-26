@@ -1,0 +1,1338 @@
+{
+  "code": "f4093f964a26f87ec211af251cecbbe1ff0c2c1ea63ea600012ad0f9b694c07a",
+  "panels": {
+    "expert": {
+      "admitted_by_fold": [
+        {
+          "ambiguous": 0,
+          "continue_cost": 6206,
+          "floor": 0,
+          "keys": 21,
+          "withdraw_cost": 4342
+        },
+        {
+          "ambiguous": 0,
+          "continue_cost": 4336,
+          "floor": 0,
+          "keys": 21,
+          "withdraw_cost": 2171
+        }
+      ],
+      "disagreement": {
+        "direction": [
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 1,
+            "changed": 25,
+            "lost": 0,
+            "material_paths": 1,
+            "nonzero": 5,
+            "saved": 399
+          },
+          {
+            "affected_paths": 1,
+            "changed": 281,
+            "lost": 0,
+            "material_paths": 1,
+            "nonzero": 29,
+            "saved": 6899
+          },
+          {
+            "affected_paths": 1,
+            "changed": 281,
+            "lost": 0,
+            "material_paths": 1,
+            "nonzero": 29,
+            "saved": 6899
+          }
+        ],
+        "feedback": [
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          }
+        ],
+        "inherit_reset": [
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          }
+        ],
+        "state_reset": [
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          }
+        ]
+      },
+      "fixed_pp": 0.053626834381551365,
+      "remaining_pp": {
+        "common_inherit": [
+          0.002125060474117077,
+          0.002125060474117077,
+          0.0018932766220502092,
+          0.0018932766220502092,
+          0.0018932766220502092,
+          0.0018932766220502092
+        ],
+        "common_inherit_state": [
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077
+        ],
+        "common_reset": [
+          0.002125060474117077,
+          0.002125060474117077,
+          0.0018932766220502092,
+          0.0019066817180024634,
+          0.002125060474117077,
+          0.002125060474117077
+        ],
+        "common_reset_state": [
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077
+        ],
+        "continue": [
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077
+        ],
+        "inherit": [
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077
+        ],
+        "inherit_state": [
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077
+        ],
+        "reset": [
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077
+        ],
+        "reset_state": [
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077,
+          0.002125060474117077
+        ],
+        "x": [
+          0.0007283099500080617,
+          0.0007283099500080617,
+          0.0007283099500080617,
+          0.0007283099500080617,
+          0.0007283099500080617,
+          0.0007283099500080617
+        ],
+        "xy": [
+          0.0009298903402676986,
+          0.0009298903402676986,
+          0.0009298903402676986,
+          0.0009298903402676986,
+          0.0009298903402676986,
+          0.0009298903402676986
+        ]
+      },
+      "selection_pp": {
+        "common_inherit": [
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.0018932766220502069,
+            "attainable": 0.001884339891415363,
+            "calibration_regret": 8.936730634843842e-06,
+            "realized_gain": 0.00023178385206687094,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.0018932766220502069,
+            "attainable": 0.001884339891415363,
+            "calibration_regret": 8.936730634843842e-06,
+            "realized_gain": 0.00023178385206687094,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.0018932766220502069,
+            "attainable": 0.001884339891415363,
+            "calibration_regret": 8.936730634843842e-06,
+            "realized_gain": 0.00023178385206687094,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.0018932766220502069,
+            "attainable": 0.001884339891415363,
+            "calibration_regret": 8.936730634843842e-06,
+            "realized_gain": 0.00023178385206687094,
+            "start": 0.002125060474117078
+          }
+        ],
+        "common_inherit_state": [
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          }
+        ],
+        "common_reset": [
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.0018932766220502069,
+            "attainable": 0.001884339891415363,
+            "calibration_regret": 8.936730634843842e-06,
+            "realized_gain": 0.00023178385206687094,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.0019066817180024727,
+            "attainable": 0.0019066817180024727,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.00021837875611460517,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          }
+        ],
+        "common_reset_state": [
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          }
+        ],
+        "inherit": [
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.001968499704348761,
+            "calibration_regret": 0.00015656076976831694,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0020870289738214266,
+            "calibration_regret": 3.8031500295651236e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          }
+        ],
+        "inherit_state": [
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.001968499704348761,
+            "calibration_regret": 0.00015656076976831694,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0020467800892329194,
+            "calibration_regret": 7.828038488415847e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0021049360318228243,
+            "calibration_regret": 2.0124442294253616e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0021049360318228243,
+            "calibration_regret": 2.0124442294253616e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0021049360318228243,
+            "calibration_regret": 2.0124442294253616e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          }
+        ],
+        "reset": [
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.001968499704348761,
+            "calibration_regret": 0.00015656076976831694,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0020870289738214266,
+            "calibration_regret": 3.8031500295651236e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0021049360318228243,
+            "calibration_regret": 2.0124442294253616e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002026655646938666,
+            "calibration_regret": 9.840482717841209e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0020848115895285707,
+            "calibration_regret": 4.024888458850723e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          }
+        ],
+        "reset_state": [
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002125060474117078,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.001968499704348761,
+            "calibration_regret": 0.00015656076976831694,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0020467800892329194,
+            "calibration_regret": 7.828038488415847e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0020848115895285707,
+            "calibration_regret": 4.024888458850723e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.002066904531527173,
+            "calibration_regret": 5.815594258990485e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          },
+          {
+            "actual": 0.002125060474117078,
+            "attainable": 0.0021049360318228243,
+            "calibration_regret": 2.0124442294253616e-05,
+            "realized_gain": 0.0,
+            "start": 0.002125060474117078
+          }
+        ]
+      },
+      "terminal_floor_pp": 0.0
+    },
+    "index09": {
+      "admitted_by_fold": [
+        {
+          "ambiguous": 19,
+          "continue_cost": 32887,
+          "floor": 14997,
+          "keys": 167,
+          "withdraw_cost": 137959
+        },
+        {
+          "ambiguous": 10,
+          "continue_cost": 14694,
+          "floor": 7398,
+          "keys": 131,
+          "withdraw_cost": 73190
+        }
+      ],
+      "disagreement": {
+        "direction": [
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 2,
+            "changed": 259,
+            "lost": 22797,
+            "material_paths": 2,
+            "nonzero": 64,
+            "saved": 935
+          },
+          {
+            "affected_paths": 3,
+            "changed": 704,
+            "lost": 70259,
+            "material_paths": 3,
+            "nonzero": 256,
+            "saved": 9284
+          },
+          {
+            "affected_paths": 4,
+            "changed": 705,
+            "lost": 68425,
+            "material_paths": 4,
+            "nonzero": 257,
+            "saved": 11451
+          }
+        ],
+        "feedback": [
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 4,
+            "changed": 300,
+            "lost": 1296,
+            "material_paths": 4,
+            "nonzero": 136,
+            "saved": 34405
+          },
+          {
+            "affected_paths": 5,
+            "changed": 216,
+            "lost": 1164,
+            "material_paths": 5,
+            "nonzero": 85,
+            "saved": 18536
+          },
+          {
+            "affected_paths": 5,
+            "changed": 216,
+            "lost": 1164,
+            "material_paths": 5,
+            "nonzero": 85,
+            "saved": 18536
+          },
+          {
+            "affected_paths": 5,
+            "changed": 202,
+            "lost": 864,
+            "material_paths": 5,
+            "nonzero": 88,
+            "saved": 20004
+          }
+        ],
+        "inherit_reset": [
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 3,
+            "changed": 71,
+            "lost": 165,
+            "material_paths": 3,
+            "nonzero": 40,
+            "saved": 13203
+          },
+          {
+            "affected_paths": 6,
+            "changed": 499,
+            "lost": 5625,
+            "material_paths": 6,
+            "nonzero": 255,
+            "saved": 75642
+          },
+          {
+            "affected_paths": 6,
+            "changed": 300,
+            "lost": 1395,
+            "material_paths": 6,
+            "nonzero": 130,
+            "saved": 31938
+          }
+        ],
+        "state_reset": [
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 0,
+            "changed": 0,
+            "lost": 0,
+            "material_paths": 0,
+            "nonzero": 0,
+            "saved": 0
+          },
+          {
+            "affected_paths": 3,
+            "changed": 65,
+            "lost": 498,
+            "material_paths": 3,
+            "nonzero": 36,
+            "saved": 11568
+          },
+          {
+            "affected_paths": 5,
+            "changed": 183,
+            "lost": 2929,
+            "material_paths": 5,
+            "nonzero": 110,
+            "saved": 35404
+          },
+          {
+            "affected_paths": 4,
+            "changed": 137,
+            "lost": 399,
+            "material_paths": 4,
+            "nonzero": 72,
+            "saved": 11668
+          }
+        ]
+      },
+      "fixed_pp": 0.10389311543157698,
+      "remaining_pp": {
+        "common_inherit": [
+          0.003751291443599121,
+          0.0032229736075889844,
+          0.004458493785416852,
+          0.004500896183588484,
+          0.004500896183588484,
+          0.0045074121035659515
+        ],
+        "common_inherit_state": [
+          0.003751291443599121,
+          0.0032229736075889844,
+          0.003356696722081319,
+          0.003441501518424582,
+          0.003441501518424582,
+          0.003441501518424582
+        ],
+        "common_reset": [
+          0.003751291443599121,
+          0.0032229736075889844,
+          0.004458493785416852,
+          0.004073115275038343,
+          0.0033077784039322474,
+          0.0033925832002755104
+        ],
+        "common_reset_state": [
+          0.003751291443599121,
+          0.0032229736075889844,
+          0.003356696722081319,
+          0.0033077784039322474,
+          0.0033077784039322474,
+          0.0033925832002755104
+        ],
+        "continue": [
+          0.0029569362261669826,
+          0.0029569362261669826,
+          0.0029569362261669826,
+          0.0029569362261669826,
+          0.0029569362261669826,
+          0.0029569362261669826
+        ],
+        "inherit": [
+          0.003751291443599121,
+          0.005318399549168769,
+          0.00371415265646033,
+          0.0031035150746689124,
+          0.0031035150746689124,
+          0.0030310768291537406
+        ],
+        "inherit_state": [
+          0.003751291443599121,
+          0.005318399549168769,
+          0.004362007294699587,
+          0.003443438683823298,
+          0.003443438683823298,
+          0.0034055954729031598
+        ],
+        "reset": [
+          0.003751291443599121,
+          0.005318399549168769,
+          0.00371415265646033,
+          0.003358633887480035,
+          0.0044735606274067825,
+          0.0036287217056447676
+        ],
+        "reset_state": [
+          0.003751291443599121,
+          0.005318399549168769,
+          0.004362007294699587,
+          0.003660048996587452,
+          0.004078887636579933,
+          0.0036260996837919903
+        ],
+        "x": [
+          0.01980146989762374,
+          0.01980146989762374,
+          0.01980146989762374,
+          0.01980146989762374,
+          0.01980146989762374,
+          0.01980146989762374
+        ],
+        "xy": [
+          0.020307833192448582,
+          0.020307833192448582,
+          0.020307833192448582,
+          0.020307833192448582,
+          0.020307833192448582,
+          0.020307833192448582
+        ]
+      },
+      "selection_pp": {
+        "common_inherit": [
+          {
+            "actual": 0.006380553207476284,
+            "attainable": 0.006380553207476284,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.005852235371466141,
+            "attainable": 0.00567589461820231,
+            "calibration_regret": 0.0001763407532638302,
+            "realized_gain": 0.0005283178360101438,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.007087755549294011,
+            "attainable": 0.005803845371153063,
+            "calibration_regret": 0.0012839101781409474,
+            "realized_gain": -0.0007072023418177264,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.00713015794746564,
+            "attainable": 0.005875637894868664,
+            "calibration_regret": 0.0012545200525969757,
+            "realized_gain": -0.0007496047399893553,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.00713015794746564,
+            "attainable": 0.005875637894868664,
+            "calibration_regret": 0.0012545200525969757,
+            "realized_gain": -0.0007496047399893553,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.007136673867443098,
+            "attainable": 0.005882153814846122,
+            "calibration_regret": 0.0012545200525969757,
+            "realized_gain": -0.0007561206599668138,
+            "start": 0.006380553207476284
+          }
+        ],
+        "common_inherit_state": [
+          {
+            "actual": 0.006380553207476284,
+            "attainable": 0.006380553207476284,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.005852235371466141,
+            "attainable": 0.00567589461820231,
+            "calibration_regret": 0.0001763407532638302,
+            "realized_gain": 0.0005283178360101438,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.005985958485958486,
+            "attainable": 0.005891272189349112,
+            "calibration_regret": 9.468629660937353e-05,
+            "realized_gain": 0.0003945947215177984,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.0060707632823017435,
+            "attainable": 0.0060348572367803135,
+            "calibration_regret": 3.5906045521430136e-05,
+            "realized_gain": 0.00030978992517454053,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.0060707632823017435,
+            "attainable": 0.0060348572367803135,
+            "calibration_regret": 3.5906045521430136e-05,
+            "realized_gain": 0.00030978992517454053,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.0060707632823017435,
+            "attainable": 0.0060348572367803135,
+            "calibration_regret": 3.5906045521430136e-05,
+            "realized_gain": 0.00030978992517454053,
+            "start": 0.006380553207476284
+          }
+        ],
+        "common_reset": [
+          {
+            "actual": 0.006380553207476284,
+            "attainable": 0.006380553207476284,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.005852235371466141,
+            "attainable": 0.00567589461820231,
+            "calibration_regret": 0.0001763407532638302,
+            "realized_gain": 0.0005283178360101438,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.007087755549294011,
+            "attainable": 0.005803845371153063,
+            "calibration_regret": 0.0012839101781409474,
+            "realized_gain": -0.0007072023418177264,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.006702377038915501,
+            "attainable": 0.0058514331110484956,
+            "calibration_regret": 0.0008509439278670047,
+            "realized_gain": -0.00032182383143921603,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.0059370401678093985,
+            "attainable": 0.005819479665633512,
+            "calibration_regret": 0.00011756050217588679,
+            "realized_gain": 0.0004435130396668858,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.006021844964152656,
+            "attainable": 0.005963064713064713,
+            "calibration_regret": 5.8780251087943395e-05,
+            "realized_gain": 0.00035870824332362797,
+            "start": 0.006380553207476284
+          }
+        ],
+        "common_reset_state": [
+          {
+            "actual": 0.006380553207476284,
+            "attainable": 0.006380553207476284,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.005852235371466141,
+            "attainable": 0.00567589461820231,
+            "calibration_regret": 0.0001763407532638302,
+            "realized_gain": 0.0005283178360101438,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.005985958485958486,
+            "attainable": 0.005891272189349112,
+            "calibration_regret": 9.468629660937353e-05,
+            "realized_gain": 0.0003945947215177984,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.0059370401678093985,
+            "attainable": 0.005819479665633512,
+            "calibration_regret": 0.00011756050217588679,
+            "realized_gain": 0.0004435130396668858,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.0059370401678093985,
+            "attainable": 0.005819479665633512,
+            "calibration_regret": 0.00011756050217588679,
+            "realized_gain": 0.0004435130396668858,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.006021844964152656,
+            "attainable": 0.005963064713064713,
+            "calibration_regret": 5.8780251087943395e-05,
+            "realized_gain": 0.00035870824332362797,
+            "start": 0.006380553207476284
+          }
+        ],
+        "inherit": [
+          {
+            "actual": 0.006380553207476284,
+            "attainable": 0.006380553207476284,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.007947661313045928,
+            "attainable": 0.006197950909489371,
+            "calibration_regret": 0.0017497104035565573,
+            "realized_gain": 0.0013412228796844182,
+            "start": 0.009288884192730346
+          },
+          {
+            "actual": 0.006343414420337497,
+            "attainable": 0.005751189693497386,
+            "calibration_regret": 0.0005922247268401115,
+            "realized_gain": 1.6299583607275913e-05,
+            "start": 0.006359714003944773
+          },
+          {
+            "actual": 0.00573277683854607,
+            "attainable": 0.005631809429886353,
+            "calibration_regret": 0.00010096740865971635,
+            "realized_gain": 9.002927272158041e-05,
+            "start": 0.005822806111267649
+          },
+          {
+            "actual": 0.00573277683854607,
+            "attainable": 0.005631809429886353,
+            "calibration_regret": 0.00010096740865971635,
+            "realized_gain": 9.002927272158041e-05,
+            "start": 0.005822806111267649
+          },
+          {
+            "actual": 0.0056603385930309,
+            "attainable": 0.005558079740772048,
+            "calibration_regret": 0.00010225885225885226,
+            "realized_gain": 4.895745280360665e-05,
+            "start": 0.005709296045834507
+          }
+        ],
+        "inherit_state": [
+          {
+            "actual": 0.006380553207476284,
+            "attainable": 0.006380553207476284,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.007947661313045928,
+            "attainable": 0.006197950909489371,
+            "calibration_regret": 0.0017497104035565573,
+            "realized_gain": 0.0013412228796844182,
+            "start": 0.009288884192730346
+          },
+          {
+            "actual": 0.006991269058576751,
+            "attainable": 0.006080507811277042,
+            "calibration_regret": 0.0009107612472997089,
+            "realized_gain": 0.0007977990670298363,
+            "start": 0.007789068125606587
+          },
+          {
+            "actual": 0.006072700447700447,
+            "attainable": 0.005788250211327135,
+            "calibration_regret": 0.0002844502363733133,
+            "realized_gain": 0.0005264589399204784,
+            "start": 0.006599159387620926
+          },
+          {
+            "actual": 0.006072700447700447,
+            "attainable": 0.005788250211327135,
+            "calibration_regret": 0.0002844502363733133,
+            "realized_gain": 0.0005264589399204784,
+            "start": 0.006599159387620926
+          },
+          {
+            "actual": 0.0060348572367803135,
+            "attainable": 0.005773281205973513,
+            "calibration_regret": 0.00026157603080680005,
+            "realized_gain": 0.0004729618671926364,
+            "start": 0.00650781910397295
+          }
+        ],
+        "reset": [
+          {
+            "actual": 0.006380553207476284,
+            "attainable": 0.006380553207476284,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.007947661313045928,
+            "attainable": 0.006197950909489371,
+            "calibration_regret": 0.0017497104035565573,
+            "realized_gain": 0.0013412228796844182,
+            "start": 0.009288884192730346
+          },
+          {
+            "actual": 0.006343414420337497,
+            "attainable": 0.005751189693497386,
+            "calibration_regret": 0.0005922247268401115,
+            "realized_gain": 1.6299583607275913e-05,
+            "start": 0.006359714003944773
+          },
+          {
+            "actual": 0.0059878956513571896,
+            "attainable": 0.005714031339031339,
+            "calibration_regret": 0.0002738643123258508,
+            "realized_gain": 0.00041817335086565856,
+            "start": 0.006406069002222848
+          },
+          {
+            "actual": 0.00710282239128393,
+            "attainable": 0.005993746282207821,
+            "calibration_regret": 0.0011090761090761091,
+            "realized_gain": 0.0010502567233336465,
+            "start": 0.008153079114617576
+          },
+          {
+            "actual": 0.006257983469521931,
+            "attainable": 0.005791498387652234,
+            "calibration_regret": 0.00046648508186969726,
+            "realized_gain": 0.0007592905669828746,
+            "start": 0.007017274036504806
+          }
+        ],
+        "reset_state": [
+          {
+            "actual": 0.006380553207476284,
+            "attainable": 0.006380553207476284,
+            "calibration_regret": 0.0,
+            "realized_gain": 0.0,
+            "start": 0.006380553207476284
+          },
+          {
+            "actual": 0.007947661313045928,
+            "attainable": 0.006197950909489371,
+            "calibration_regret": 0.0017497104035565573,
+            "realized_gain": 0.0013412228796844182,
+            "start": 0.009288884192730346
+          },
+          {
+            "actual": 0.006991269058576751,
+            "attainable": 0.006080507811277042,
+            "calibration_regret": 0.0009107612472997089,
+            "realized_gain": 0.0007977990670298363,
+            "start": 0.007789068125606587
+          },
+          {
+            "actual": 0.006289310760464606,
+            "attainable": 0.005787604489527566,
+            "calibration_regret": 0.0005017062709370401,
+            "realized_gain": 0.0008715483234714004,
+            "start": 0.007160859083936007
+          },
+          {
+            "actual": 0.006708149400457093,
+            "attainable": 0.005936922763845841,
+            "calibration_regret": 0.000771226636611252,
+            "realized_gain": 0.0005994646379261764,
+            "start": 0.007307614038383269
+          },
+          {
+            "actual": 0.00625536144766914,
+            "attainable": 0.005989167527629066,
+            "calibration_regret": 0.0002661939200400739,
+            "realized_gain": 0.0005316247143170221,
+            "start": 0.006786986161986162
+          }
+        ]
+      },
+      "terminal_floor_pp": 0.0026292617638771485
+    }
+  },
+  "receipt": "a891ae4291a8ec32e86d9c0c06b56486e96d4dd9f8fc83ec821fa390d225c847"
+}

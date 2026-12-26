@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "45d8dc1c603132bb73974dc773fedfda93408e564e2d351322f1dd111bc49a30",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T12:34:09.684691+00:00",
+  "https_retry": true,
+  "id": "g5-c3-reset_state",
+  "input_tokens": 14477,
+  "output_tokens": 641,
+  "prompt": "Scientist. Design a reusable terminal review mechanism for bibliographic choices.\nWork only on the numerical summaries. No tools, code, article content or biomedical advice.\nSignals x,y,z in [-10000,10000] are signed gains of a new rule on three separate blocks.\nTrial admission is fixed: try only if x>0. After y choose whether to continue for z. Never\nsee z until after deciding. Minimize lost positive z when withdrawing and harm from negative\nz when continuing. First-period cost is sunk. Seek transfer across unfamiliar topics.\nA program has seed [carry,cut] and direction [dc,dt]. For integer step j, carry = clip(seed\ncarry+j*dc,0,100), threshold = cut+j*dt. Up to four regions [xmin,xmax,ymin,ymax,m,d] add\nm+j*d to threshold whenever x and y are in their inclusive ranges. Overlapping additions sum.\nContinue if carry*x+(100-carry)*y > 100*threshold. The program selects the first step minimizing\nprior loss in order 0,-1,1,-2,2 over the most recent window rounds, or step zero without data.\nThe first proposal initializes the path. Later proposals compete against the current parent\non new batches A,B,C of review decisions. Try if saved cost on A>0, keep only if A+B>0.\nC is observed later. If present, feedback lists round actions, three total savings and rows for\ny<0, y=0, y>0. Each row sums [trials,x,y,z,continued,harm from continuing,missed positive z\nafter withdrawal] under the mechanisms actually used. An empty history is possible.\nReturn four nonempty strings: hypothesis, rationale, falsifier (each one short sentence),\nprogram (a serialized JSON object). Format example:\n{\"seed\":[50,0],\"direction\":[5,10],\"regions\":[[1,300,-10000,-1,20,10]],\"window\":2}\nUse integers only, absolute value <=10000. Seed carry 0..100, dc -100..100, window 1..4.\nAt least one dc, dt or d must be nonzero. No markup. Be concise.\n{\"current_step\":2,\"feedback\":[],\"parent\":{\"direction\":[10,0],\"regions\":[],\"seed\":[40,0],\"window\":4},\"path\":3,\"round\":5}",
+  "prompt_sha256": "f4b96eea43cd0653fa85d3c95eb1254f8c63cded302ff65e4395d5a9775d9d2e",
+  "raw": "{\"falsifier\":\"Combined savings against the parent are nonpositive across fresh A, B and C batches.\",\"hypothesis\":\"Finer carry adjustment around 60 percent will reduce loss on unfamiliar topics.\",\"program\":\"{\\\"seed\\\":[60,0],\\\"direction\\\":[5,0],\\\"regions\\\":[],\\\"window\\\":4}\",\"rationale\":\"The parent reached its maximum carry, so testing 50 to 70 percent brackets its selected weight.\"}",
+  "reasoning_output_tokens": 537,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 114.692,
+  "started": "2026-12-26T12:32:14.992401+00:00",
+  "total_tokens": 15118,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

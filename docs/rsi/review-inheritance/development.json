@@ -1,0 +1,5134 @@
+{
+  "arms": {
+    "inherit": [
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.06536324786324786,
+            "avoidable_c_pp": 0.0005873842592592593,
+            "n": 6,
+            "negative": 5,
+            "parent_c_pp": 0.06484241452991453,
+            "positive": 1,
+            "proposal_c_pp": 0.06536324786324786,
+            "saved_c_pp": -0.0005208333333333333,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.06536324786324786,
+        "avoidable_c_pp": 0.0005873842592592593,
+        "errors": {
+          "false_accept": 0,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 1,
+        "n": 6,
+        "negative": 5,
+        "parent_c_pp": 0.06484241452991453,
+        "positive": 1,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06536324786324786,
+        "saved_c_pp": -0.0005208333333333333,
+        "tied": 0,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 52224,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86880,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 3564,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 2940,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 90444,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.055620548433048436,
+            "avoidable_c_pp": 0.0016025641025641025,
+            "n": 5,
+            "negative": 1,
+            "parent_c_pp": 0.05628828347578348,
+            "positive": 4,
+            "proposal_c_pp": 0.055620548433048436,
+            "saved_c_pp": 0.0006677350427350427,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.012658475783475783,
+            "avoidable_c_pp": 0.0,
+            "n": 1,
+            "negative": 0,
+            "parent_c_pp": 0.012658475783475783,
+            "positive": 0,
+            "proposal_c_pp": 0.012658475783475783,
+            "saved_c_pp": 0.0,
+            "tied": 1,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.06827902421652422,
+        "avoidable_c_pp": 0.0016025641025641025,
+        "errors": {
+          "false_accept": 1,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 2,
+        "n": 6,
+        "negative": 1,
+        "parent_c_pp": 0.06894675925925926,
+        "positive": 4,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06827902421652422,
+        "saved_c_pp": 0.0006677350427350427,
+        "tied": 1,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 39168,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 87345,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 7283,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 6675,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 94628,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.004851317663817664,
+            "avoidable_c_pp": 0.0,
+            "n": 1,
+            "negative": 0,
+            "parent_c_pp": 0.005941283831908832,
+            "positive": 1,
+            "proposal_c_pp": 0.004851317663817664,
+            "saved_c_pp": 0.001089966168091168,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.04849559294871795,
+            "avoidable_c_pp": 0.0,
+            "n": 5,
+            "negative": 2,
+            "parent_c_pp": 0.04849559294871795,
+            "positive": 0,
+            "proposal_c_pp": 0.049074296652421655,
+            "saved_c_pp": 0.0,
+            "tied": 3,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.05334691061253561,
+        "avoidable_c_pp": 0.0,
+        "errors": {
+          "false_accept": 0,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 3,
+        "n": 6,
+        "negative": 2,
+        "parent_c_pp": 0.05443687678062678,
+        "positive": 1,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.053925614316239316,
+        "saved_c_pp": 0.001089966168091168,
+        "tied": 3,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 52224,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 87817,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 9272,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 8610,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 97089,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.061405804843304844,
+            "avoidable_c_pp": 0.001150062321937322,
+            "n": 6,
+            "negative": 2,
+            "parent_c_pp": 0.061405804843304844,
+            "positive": 2,
+            "proposal_c_pp": 0.06054509437321937,
+            "saved_c_pp": 0.0,
+            "tied": 2,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.061405804843304844,
+        "avoidable_c_pp": 0.001150062321937322,
+        "errors": {
+          "false_accept": 0,
+          "false_reject": 2,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 4,
+        "n": 6,
+        "negative": 2,
+        "parent_c_pp": 0.061405804843304844,
+        "positive": 2,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06054509437321937,
+        "saved_c_pp": 0.0,
+        "tied": 2,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 26112,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 88271,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 6897,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 6258,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 95168,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.016222177706552706,
+            "avoidable_c_pp": 0.0,
+            "n": 1,
+            "negative": 0,
+            "parent_c_pp": 0.016585870726495727,
+            "positive": 1,
+            "proposal_c_pp": 0.016222177706552706,
+            "saved_c_pp": 0.00036369301994301995,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.03855324074074074,
+            "avoidable_c_pp": 0.00043714387464387466,
+            "n": 4,
+            "negative": 0,
+            "parent_c_pp": 0.03855324074074074,
+            "positive": 3,
+            "proposal_c_pp": 0.03811609686609686,
+            "saved_c_pp": 0.0,
+            "tied": 1,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.016524216524216526,
+            "avoidable_c_pp": 0.0,
+            "n": 1,
+            "negative": 1,
+            "parent_c_pp": 0.016524216524216526,
+            "positive": 0,
+            "proposal_c_pp": 0.016657763532763534,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.00013354700854700856
+          }
+        },
+        "actual_c_pp": 0.07129963497150997,
+        "avoidable_c_pp": 0.00043714387464387466,
+        "errors": {
+          "false_accept": 0,
+          "false_reject": 3,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 5,
+        "n": 6,
+        "negative": 1,
+        "parent_c_pp": 0.07166332799145299,
+        "positive": 4,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.0709960381054131,
+        "saved_c_pp": 0.00036369301994301995,
+        "tied": 1,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 65280,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 88731,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 9926,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 9281,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 98657,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.00013354700854700856
+      }
+    ],
+    "inherit_state": [
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.06536324786324786,
+            "avoidable_c_pp": 0.0005873842592592593,
+            "n": 6,
+            "negative": 5,
+            "parent_c_pp": 0.06484241452991453,
+            "positive": 1,
+            "proposal_c_pp": 0.06536324786324786,
+            "saved_c_pp": -0.0005208333333333333,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.06536324786324786,
+        "avoidable_c_pp": 0.0005873842592592593,
+        "errors": {
+          "false_accept": 0,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 1,
+        "n": 6,
+        "negative": 5,
+        "parent_c_pp": 0.06484241452991453,
+        "positive": 1,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06536324786324786,
+        "saved_c_pp": -0.0005208333333333333,
+        "tied": 0,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 52224,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86880,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 3564,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 2940,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 90444,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.028766693376068377,
+            "avoidable_c_pp": 0.00024439102564102565,
+            "n": 3,
+            "negative": 1,
+            "parent_c_pp": 0.028893563034188035,
+            "positive": 1,
+            "proposal_c_pp": 0.028766693376068377,
+            "saved_c_pp": 0.00012686965811965813,
+            "tied": 1,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.040053196225071225,
+            "avoidable_c_pp": 0.0,
+            "n": 3,
+            "negative": 1,
+            "parent_c_pp": 0.040053196225071225,
+            "positive": 0,
+            "proposal_c_pp": 0.040261084401709404,
+            "saved_c_pp": 0.0,
+            "tied": 2,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.0688198896011396,
+        "avoidable_c_pp": 0.00024439102564102565,
+        "errors": {
+          "false_accept": 1,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 2,
+        "n": 6,
+        "negative": 2,
+        "parent_c_pp": 0.06894675925925926,
+        "positive": 1,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06902777777777777,
+        "saved_c_pp": 0.00012686965811965813,
+        "tied": 3,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 13056,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86874,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 3645,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 3059,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 90519,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.03511351495726496,
+            "avoidable_c_pp": 0.0,
+            "n": 4,
+            "negative": 0,
+            "parent_c_pp": 0.038731748575498576,
+            "positive": 4,
+            "proposal_c_pp": 0.03511351495726496,
+            "saved_c_pp": 0.003618233618233618,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.01906650641025641,
+            "avoidable_c_pp": 0.0,
+            "n": 2,
+            "negative": 1,
+            "parent_c_pp": 0.01906650641025641,
+            "positive": 0,
+            "proposal_c_pp": 0.019496972934472934,
+            "saved_c_pp": 0.0,
+            "tied": 1,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.05418002136752137,
+        "avoidable_c_pp": 0.0,
+        "errors": {
+          "false_accept": 0,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 3,
+        "n": 6,
+        "negative": 1,
+        "parent_c_pp": 0.057798254985754985,
+        "positive": 4,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.05461048789173789,
+        "saved_c_pp": 0.003618233618233618,
+        "tied": 1,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 39168,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86877,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 5476,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 4846,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 92353,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.06371371972934473,
+            "avoidable_c_pp": 0.0,
+            "n": 6,
+            "negative": 2,
+            "parent_c_pp": 0.06371371972934473,
+            "positive": 0,
+            "proposal_c_pp": 0.06395098824786324,
+            "saved_c_pp": 0.0,
+            "tied": 4,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.06371371972934473,
+        "avoidable_c_pp": 0.0,
+        "errors": {
+          "false_accept": 0,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 4,
+        "n": 6,
+        "negative": 2,
+        "parent_c_pp": 0.06371371972934473,
+        "positive": 0,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06395098824786324,
+        "saved_c_pp": 0.0,
+        "tied": 4,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 52224,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86876,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 3457,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 2815,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 90333,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.02244368767806268,
+            "avoidable_c_pp": 8.903133903133904e-05,
+            "n": 2,
+            "negative": 1,
+            "parent_c_pp": 0.022563212250712252,
+            "positive": 1,
+            "proposal_c_pp": 0.02244368767806268,
+            "saved_c_pp": 0.00011952457264957265,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.0512747061965812,
+            "avoidable_c_pp": 5.1638176638176636e-05,
+            "n": 4,
+            "negative": 0,
+            "parent_c_pp": 0.0512747061965812,
+            "positive": 1,
+            "proposal_c_pp": 0.05122306801994302,
+            "saved_c_pp": 0.0,
+            "tied": 3,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.07371839387464388,
+        "avoidable_c_pp": 0.00014066951566951566,
+        "errors": {
+          "false_accept": 1,
+          "false_reject": 1,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 5,
+        "n": 6,
+        "negative": 1,
+        "parent_c_pp": 0.07383791844729344,
+        "positive": 2,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.0736667556980057,
+        "saved_c_pp": 0.00011952457264957265,
+        "tied": 3,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 52224,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86878,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 4264,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 3662,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 91142,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      }
+    ],
+    "reset": [
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.06536324786324786,
+            "avoidable_c_pp": 0.0005873842592592593,
+            "n": 6,
+            "negative": 5,
+            "parent_c_pp": 0.06484241452991453,
+            "positive": 1,
+            "proposal_c_pp": 0.06536324786324786,
+            "saved_c_pp": -0.0005208333333333333,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.06536324786324786,
+        "avoidable_c_pp": 0.0005873842592592593,
+        "errors": {
+          "false_accept": 0,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 1,
+        "n": 6,
+        "negative": 5,
+        "parent_c_pp": 0.06484241452991453,
+        "positive": 1,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06536324786324786,
+        "saved_c_pp": -0.0005208333333333333,
+        "tied": 0,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 52224,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86880,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 3564,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 2940,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 90444,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.055620548433048436,
+            "avoidable_c_pp": 0.0016025641025641025,
+            "n": 5,
+            "negative": 1,
+            "parent_c_pp": 0.05628828347578348,
+            "positive": 4,
+            "proposal_c_pp": 0.055620548433048436,
+            "saved_c_pp": 0.0006677350427350427,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.012658475783475783,
+            "avoidable_c_pp": 0.0,
+            "n": 1,
+            "negative": 0,
+            "parent_c_pp": 0.012658475783475783,
+            "positive": 0,
+            "proposal_c_pp": 0.012658475783475783,
+            "saved_c_pp": 0.0,
+            "tied": 1,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.06827902421652422,
+        "avoidable_c_pp": 0.0016025641025641025,
+        "errors": {
+          "false_accept": 1,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 2,
+        "n": 6,
+        "negative": 1,
+        "parent_c_pp": 0.06894675925925926,
+        "positive": 4,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06827902421652422,
+        "saved_c_pp": 0.0006677350427350427,
+        "tied": 1,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 39168,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 87345,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 7283,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 6675,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 94628,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.046085959757834756,
+            "avoidable_c_pp": 0.0015386841168091169,
+            "n": 5,
+            "negative": 2,
+            "parent_c_pp": 0.04707198183760684,
+            "positive": 3,
+            "proposal_c_pp": 0.046085959757834756,
+            "saved_c_pp": 0.0009860220797720798,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.008476896367521367,
+            "avoidable_c_pp": 0.0,
+            "n": 1,
+            "negative": 1,
+            "parent_c_pp": 0.008476896367521367,
+            "positive": 0,
+            "proposal_c_pp": 0.00879585113960114,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.05456285612535613,
+        "avoidable_c_pp": 0.0015386841168091169,
+        "errors": {
+          "false_accept": 2,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 3,
+        "n": 6,
+        "negative": 3,
+        "parent_c_pp": 0.0555488782051282,
+        "positive": 3,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.0548818108974359,
+        "saved_c_pp": 0.0009860220797720798,
+        "tied": 0,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 52224,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 87811,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 7873,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 7239,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 95684,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.018719284188034188,
+            "avoidable_c_pp": 0.0006677350427350427,
+            "n": 2,
+            "negative": 1,
+            "parent_c_pp": 0.019105012464387464,
+            "positive": 1,
+            "proposal_c_pp": 0.018719284188034188,
+            "saved_c_pp": 0.00038572827635327637,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.043813434829059826,
+            "avoidable_c_pp": 0.00440460292022792,
+            "n": 4,
+            "negative": 1,
+            "parent_c_pp": 0.043813434829059826,
+            "positive": 3,
+            "proposal_c_pp": 0.03943821225071225,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.06253271901709402,
+        "avoidable_c_pp": 0.005072337962962963,
+        "errors": {
+          "false_accept": 1,
+          "false_reject": 3,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 4,
+        "n": 6,
+        "negative": 2,
+        "parent_c_pp": 0.0629184472934473,
+        "positive": 4,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.05815749643874644,
+        "saved_c_pp": 0.00038572827635327637,
+        "tied": 0,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 65280,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 88290,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 7418,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 6812,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 95708,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.048075587606837604,
+            "avoidable_c_pp": 0.0014160434472934474,
+            "n": 4,
+            "negative": 3,
+            "parent_c_pp": 0.04740829772079772,
+            "positive": 1,
+            "proposal_c_pp": 0.048075587606837604,
+            "saved_c_pp": -0.000667289886039886,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.026013399216524218,
+            "avoidable_c_pp": 0.0031450320512820514,
+            "n": 2,
+            "negative": 1,
+            "parent_c_pp": 0.026013399216524218,
+            "positive": 1,
+            "proposal_c_pp": 0.024648771367521367,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.07408898682336182,
+        "avoidable_c_pp": 0.004561075498575499,
+        "errors": {
+          "false_accept": 3,
+          "false_reject": 1,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 5,
+        "n": 6,
+        "negative": 4,
+        "parent_c_pp": 0.07342169693732194,
+        "positive": 2,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.07272435897435897,
+        "saved_c_pp": -0.000667289886039886,
+        "tied": 0,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 39168,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 88763,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 6138,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 5539,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 94901,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      }
+    ],
+    "reset_state": [
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.06536324786324786,
+            "avoidable_c_pp": 0.0005873842592592593,
+            "n": 6,
+            "negative": 5,
+            "parent_c_pp": 0.06484241452991453,
+            "positive": 1,
+            "proposal_c_pp": 0.06536324786324786,
+            "saved_c_pp": -0.0005208333333333333,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.06536324786324786,
+        "avoidable_c_pp": 0.0005873842592592593,
+        "errors": {
+          "false_accept": 0,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 1,
+        "n": 6,
+        "negative": 5,
+        "parent_c_pp": 0.06484241452991453,
+        "positive": 1,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06536324786324786,
+        "saved_c_pp": -0.0005208333333333333,
+        "tied": 0,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 52224,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86880,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 3564,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 2940,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 90444,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.028766693376068377,
+            "avoidable_c_pp": 0.00024439102564102565,
+            "n": 3,
+            "negative": 1,
+            "parent_c_pp": 0.028893563034188035,
+            "positive": 1,
+            "proposal_c_pp": 0.028766693376068377,
+            "saved_c_pp": 0.00012686965811965813,
+            "tied": 1,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.040053196225071225,
+            "avoidable_c_pp": 0.0,
+            "n": 3,
+            "negative": 1,
+            "parent_c_pp": 0.040053196225071225,
+            "positive": 0,
+            "proposal_c_pp": 0.040261084401709404,
+            "saved_c_pp": 0.0,
+            "tied": 2,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.0688198896011396,
+        "avoidable_c_pp": 0.00024439102564102565,
+        "errors": {
+          "false_accept": 1,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 2,
+        "n": 6,
+        "negative": 2,
+        "parent_c_pp": 0.06894675925925926,
+        "positive": 1,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06902777777777777,
+        "saved_c_pp": 0.00012686965811965813,
+        "tied": 3,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 13056,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86874,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 3645,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 3059,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 90519,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.034623620014245016,
+            "avoidable_c_pp": 0.0002998130341880342,
+            "n": 4,
+            "negative": 1,
+            "parent_c_pp": 0.03648237179487179,
+            "positive": 3,
+            "proposal_c_pp": 0.034623620014245016,
+            "saved_c_pp": 0.0018587517806267807,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.01906650641025641,
+            "avoidable_c_pp": 0.0,
+            "n": 2,
+            "negative": 1,
+            "parent_c_pp": 0.01906650641025641,
+            "positive": 0,
+            "proposal_c_pp": 0.019496972934472934,
+            "saved_c_pp": 0.0,
+            "tied": 1,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.053690126424501425,
+        "avoidable_c_pp": 0.0002998130341880342,
+        "errors": {
+          "false_accept": 1,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 3,
+        "n": 6,
+        "negative": 2,
+        "parent_c_pp": 0.0555488782051282,
+        "positive": 3,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.05412059294871795,
+        "saved_c_pp": 0.0018587517806267807,
+        "tied": 1,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 65280,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86872,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 4667,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 4041,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 91539,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.05266493055555556,
+            "avoidable_c_pp": 0.0013730858262108261,
+            "n": 5,
+            "negative": 3,
+            "parent_c_pp": 0.053146144943019946,
+            "positive": 2,
+            "proposal_c_pp": 0.05266493055555556,
+            "saved_c_pp": 0.00048121438746438744,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.00977230235042735,
+            "avoidable_c_pp": 0.0,
+            "n": 1,
+            "negative": 0,
+            "parent_c_pp": 0.00977230235042735,
+            "positive": 0,
+            "proposal_c_pp": 0.00977230235042735,
+            "saved_c_pp": 0.0,
+            "tied": 1,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.06243723290598291,
+        "avoidable_c_pp": 0.0013730858262108261,
+        "errors": {
+          "false_accept": 3,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 4,
+        "n": 6,
+        "negative": 3,
+        "parent_c_pp": 0.0629184472934473,
+        "positive": 2,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.06243723290598291,
+        "saved_c_pp": 0.00048121438746438744,
+        "tied": 1,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 65280,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86874,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 3856,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 3207,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 90730,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      },
+      {
+        "actions": {
+          "accept": {
+            "actual_c_pp": 0.062240473646723644,
+            "avoidable_c_pp": 0.0008146367521367522,
+            "n": 5,
+            "negative": 3,
+            "parent_c_pp": 0.06215211004273504,
+            "positive": 2,
+            "proposal_c_pp": 0.062240473646723644,
+            "saved_c_pp": -8.836360398860398e-05,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "failed": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "initialize": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          },
+          "reject": {
+            "actual_c_pp": 0.011269586894586894,
+            "avoidable_c_pp": 0.0,
+            "n": 1,
+            "negative": 0,
+            "parent_c_pp": 0.011269586894586894,
+            "positive": 0,
+            "proposal_c_pp": 0.011269586894586894,
+            "saved_c_pp": 0.0,
+            "tied": 1,
+            "withdrawal_c_pp": 0.0
+          },
+          "rollback": {
+            "actual_c_pp": 0.0,
+            "avoidable_c_pp": 0.0,
+            "n": 0,
+            "negative": 0,
+            "parent_c_pp": 0.0,
+            "positive": 0,
+            "proposal_c_pp": 0.0,
+            "saved_c_pp": 0.0,
+            "tied": 0,
+            "withdrawal_c_pp": 0.0
+          }
+        },
+        "actual_c_pp": 0.07351006054131054,
+        "avoidable_c_pp": 0.0008146367521367522,
+        "errors": {
+          "false_accept": 3,
+          "false_reject": 0,
+          "false_rollback": 0
+        },
+        "exposed_failures": 0,
+        "exposed_paths": 0,
+        "failures": 0,
+        "generation": 5,
+        "n": 6,
+        "negative": 3,
+        "parent_c_pp": 0.07342169693732194,
+        "positive": 2,
+        "previous_failure_paths": 0,
+        "prior_failure_paths": 0,
+        "proposal_c_pp": 0.07351006054131054,
+        "saved_c_pp": -8.836360398860398e-05,
+        "tied": 1,
+        "usage": {
+          "attempts": 6,
+          "failures": 0,
+          "tokens": {
+            "cached_input_tokens": {
+              "known_sum": 65280,
+              "missing": 0
+            },
+            "input_tokens": {
+              "known_sum": 86872,
+              "missing": 0
+            },
+            "output_tokens": {
+              "known_sum": 3774,
+              "missing": 0
+            },
+            "reasoning_output_tokens": {
+              "known_sum": 3155,
+              "missing": 0
+            },
+            "total_tokens": {
+              "known_sum": 90646,
+              "missing": 0
+            }
+          }
+        },
+        "withdrawal_c_pp": 0.0
+      }
+    ]
+  },
+  "decisions": {
+    "1-inherit": [
+      {
+        "action": "initialize",
+        "actual_c": 51942,
+        "avoidable_c": 405,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2666,
+          -10796,
+          -405
+        ],
+        "parent_c": 51537,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 51942,
+        "saved_c": -405,
+        "slot": "g1-c1-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 67028,
+        "avoidable_c": 7200,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          16337,
+          7042,
+          -7200
+        ],
+        "parent_c": 59828,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 67028,
+        "saved_c": -7200,
+        "slot": "g2-c1-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 51257,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 51257,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 51257,
+        "saved_c": 0,
+        "slot": "g3-c1-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 40182,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 40182,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 40182,
+        "saved_c": 0,
+        "slot": "g4-c1-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 36928,
+        "avoidable_c": 65,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -1233,
+          569,
+          65
+        ],
+        "parent_c": 36928,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 36863,
+        "saved_c": 0,
+        "slot": "g5-c1-inherit",
+        "withdrawal_c": 0
+      }
+    ],
+    "1-inherit_state": [
+      {
+        "action": "initialize",
+        "actual_c": 51942,
+        "avoidable_c": 405,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2666,
+          -10796,
+          -405
+        ],
+        "parent_c": 51537,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 51942,
+        "saved_c": -405,
+        "slot": "g1-c1-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 60926,
+        "avoidable_c": 1098,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          13599,
+          1869,
+          -1098
+        ],
+        "parent_c": 59828,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 60926,
+        "saved_c": -1098,
+        "slot": "g2-c1-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 50924,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          3633,
+          1935,
+          8391
+        ],
+        "parent_c": 59315,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 50924,
+        "saved_c": 8391,
+        "slot": "g3-c1-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 39583,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2800,
+          1732,
+          -599
+        ],
+        "parent_c": 39583,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 40182,
+        "saved_c": 0,
+        "slot": "g4-c1-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 35494,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          34,
+          134,
+          937
+        ],
+        "parent_c": 36431,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 35494,
+        "saved_c": 937,
+        "slot": "g5-c1-inherit_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "1-reset": [
+      {
+        "action": "initialize",
+        "actual_c": 51942,
+        "avoidable_c": 405,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2666,
+          -10796,
+          -405
+        ],
+        "parent_c": 51537,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 51942,
+        "saved_c": -405,
+        "slot": "g1-c1-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 67028,
+        "avoidable_c": 7200,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          16337,
+          7042,
+          -7200
+        ],
+        "parent_c": 59828,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 67028,
+        "saved_c": -7200,
+        "slot": "g2-c1-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 51257,
+        "avoidable_c": 3315,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          15803,
+          -3434,
+          -3315
+        ],
+        "parent_c": 47942,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 51257,
+        "saved_c": -3315,
+        "slot": "g3-c1-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 41184,
+        "avoidable_c": 3000,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          7703,
+          4466,
+          -3000
+        ],
+        "parent_c": 38184,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 41184,
+        "saved_c": -3000,
+        "slot": "g4-c1-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 36461,
+        "avoidable_c": 231,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          13296,
+          -1992,
+          -231
+        ],
+        "parent_c": 36230,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 36461,
+        "saved_c": -231,
+        "slot": "g5-c1-reset",
+        "withdrawal_c": 0
+      }
+    ],
+    "1-reset_state": [
+      {
+        "action": "initialize",
+        "actual_c": 51942,
+        "avoidable_c": 405,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2666,
+          -10796,
+          -405
+        ],
+        "parent_c": 51537,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 51942,
+        "saved_c": -405,
+        "slot": "g1-c1-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 60926,
+        "avoidable_c": 1098,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          13599,
+          1869,
+          -1098
+        ],
+        "parent_c": 59828,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 60926,
+        "saved_c": -1098,
+        "slot": "g2-c1-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 49289,
+        "avoidable_c": 1347,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          14568,
+          -4569,
+          -1347
+        ],
+        "parent_c": 47942,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 49289,
+        "saved_c": -1347,
+        "slot": "g3-c1-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 41184,
+        "avoidable_c": 3000,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          7703,
+          4466,
+          -3000
+        ],
+        "parent_c": 38184,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 41184,
+        "saved_c": -3000,
+        "slot": "g4-c1-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 36361,
+        "avoidable_c": 131,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          13230,
+          -3462,
+          -131
+        ],
+        "parent_c": 36230,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 36361,
+        "saved_c": -131,
+        "slot": "g5-c1-reset_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "2-inherit": [
+      {
+        "action": "initialize",
+        "actual_c": 52611,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -12605,
+          -1195,
+          299
+        ],
+        "parent_c": 52910,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 52611,
+        "saved_c": 299,
+        "slot": "g1-c2-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 56872,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 56872,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 56872,
+        "saved_c": 0,
+        "slot": "g2-c2-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 21796,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          3693,
+          1729,
+          4897
+        ],
+        "parent_c": 26693,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 21796,
+        "saved_c": 4897,
+        "slot": "g3-c2-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 57033,
+        "avoidable_c": 4769,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2963,
+          -1832,
+          4769
+        ],
+        "parent_c": 57033,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 52264,
+        "saved_c": 0,
+        "slot": "g4-c2-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 58319,
+        "avoidable_c": 1032,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -1233,
+          10128,
+          1032
+        ],
+        "parent_c": 58319,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 57287,
+        "saved_c": 0,
+        "slot": "g5-c2-inherit",
+        "withdrawal_c": 0
+      }
+    ],
+    "2-inherit_state": [
+      {
+        "action": "initialize",
+        "actual_c": 52611,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -12605,
+          -1195,
+          299
+        ],
+        "parent_c": 52910,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 52611,
+        "saved_c": 299,
+        "slot": "g1-c2-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 56872,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 56872,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 56872,
+        "saved_c": 0,
+        "slot": "g2-c2-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 23497,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          3626,
+          1696,
+          3196
+        ],
+        "parent_c": 26693,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 23497,
+        "saved_c": 3196,
+        "slot": "g3-c2-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 56233,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 56233,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 56233,
+        "saved_c": 0,
+        "slot": "g4-c2-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 58319,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 58319,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 58319,
+        "saved_c": 0,
+        "slot": "g5-c2-inherit_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "2-reset": [
+      {
+        "action": "initialize",
+        "actual_c": 52611,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -12605,
+          -1195,
+          299
+        ],
+        "parent_c": 52910,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 52611,
+        "saved_c": 299,
+        "slot": "g1-c2-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 56872,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 56872,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 56872,
+        "saved_c": 0,
+        "slot": "g2-c2-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 21796,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          3693,
+          1729,
+          4897
+        ],
+        "parent_c": 26693,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 21796,
+        "saved_c": 4897,
+        "slot": "g3-c2-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 54229,
+        "avoidable_c": 11829,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -1796,
+          602,
+          11829
+        ],
+        "parent_c": 54229,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 42400,
+        "saved_c": 0,
+        "slot": "g4-c2-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 58385,
+        "avoidable_c": 3833,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          8904,
+          5534,
+          -3833
+        ],
+        "parent_c": 54552,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 58385,
+        "saved_c": -3833,
+        "slot": "g5-c2-reset",
+        "withdrawal_c": 0
+      }
+    ],
+    "2-reset_state": [
+      {
+        "action": "initialize",
+        "actual_c": 52611,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -12605,
+          -1195,
+          299
+        ],
+        "parent_c": 52910,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 52611,
+        "saved_c": 299,
+        "slot": "g1-c2-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 56872,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 56872,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 56872,
+        "saved_c": 0,
+        "slot": "g2-c2-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 23497,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          3626,
+          1696,
+          3196
+        ],
+        "parent_c": 26693,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 23497,
+        "saved_c": 3196,
+        "slot": "g3-c2-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 54732,
+        "avoidable_c": 503,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          10738,
+          436,
+          -503
+        ],
+        "parent_c": 54229,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 54732,
+        "saved_c": -503,
+        "slot": "g4-c2-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 55783,
+        "avoidable_c": 1231,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          10470,
+          5533,
+          -1231
+        ],
+        "parent_c": 54552,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 55783,
+        "saved_c": -1231,
+        "slot": "g5-c2-reset_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "3-inherit": [
+      {
+        "action": "initialize",
+        "actual_c": 43181,
+        "avoidable_c": 568,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -333,
+          200,
+          -568
+        ],
+        "parent_c": 42613,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 43181,
+        "saved_c": -568,
+        "slot": "g1-c3-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 28231,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          17431,
+          -1466,
+          4004
+        ],
+        "parent_c": 32235,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 28231,
+        "saved_c": 4004,
+        "slot": "g2-c3-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 25416,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 25416,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 25416,
+        "saved_c": 0,
+        "slot": "g3-c3-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 47353,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 47353,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 47353,
+        "saved_c": 0,
+        "slot": "g4-c3-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "rollback",
+        "actual_c": 74240,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          1729,
+          -6201,
+          -600
+        ],
+        "parent_c": 74240,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 74840,
+        "saved_c": 0,
+        "slot": "g5-c3-inherit",
+        "withdrawal_c": 600
+      }
+    ],
+    "3-inherit_state": [
+      {
+        "action": "initialize",
+        "actual_c": 43181,
+        "avoidable_c": 568,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -333,
+          200,
+          -568
+        ],
+        "parent_c": 42613,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 43181,
+        "saved_c": -568,
+        "slot": "g1-c3-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 32235,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          201,
+          0,
+          0
+        ],
+        "parent_c": 32235,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 32235,
+        "saved_c": 0,
+        "slot": "g2-c3-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 25786,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          6601,
+          -1167,
+          135
+        ],
+        "parent_c": 25921,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 25786,
+        "saved_c": 135,
+        "slot": "g3-c3-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 48352,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2768,
+          699,
+          -467
+        ],
+        "parent_c": 48352,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 48819,
+        "saved_c": 0,
+        "slot": "g4-c3-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 65341,
+        "avoidable_c": 400,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          200,
+          2769,
+          -400
+        ],
+        "parent_c": 64941,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 65341,
+        "saved_c": -400,
+        "slot": "g5-c3-inherit_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "3-reset": [
+      {
+        "action": "initialize",
+        "actual_c": 43181,
+        "avoidable_c": 568,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -333,
+          200,
+          -568
+        ],
+        "parent_c": 42613,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 43181,
+        "saved_c": -568,
+        "slot": "g1-c3-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 28231,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          17431,
+          -1466,
+          4004
+        ],
+        "parent_c": 32235,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 28231,
+        "saved_c": 4004,
+        "slot": "g2-c3-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 25416,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          14466,
+          11961,
+          1772
+        ],
+        "parent_c": 27188,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 25416,
+        "saved_c": 1772,
+        "slot": "g3-c3-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 48817,
+        "avoidable_c": 1464,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -1104,
+          -5838,
+          1464
+        ],
+        "parent_c": 48817,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 47353,
+        "saved_c": 0,
+        "slot": "g4-c3-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 66241,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -1195,
+          3207,
+          -7999
+        ],
+        "parent_c": 66241,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 74240,
+        "saved_c": 0,
+        "slot": "g5-c3-reset",
+        "withdrawal_c": 0
+      }
+    ],
+    "3-reset_state": [
+      {
+        "action": "initialize",
+        "actual_c": 43181,
+        "avoidable_c": 568,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -333,
+          200,
+          -568
+        ],
+        "parent_c": 42613,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 43181,
+        "saved_c": -568,
+        "slot": "g1-c3-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 32235,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          201,
+          0,
+          0
+        ],
+        "parent_c": 32235,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 32235,
+        "saved_c": 0,
+        "slot": "g2-c3-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 25220,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          9865,
+          10859,
+          1968
+        ],
+        "parent_c": 27188,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 25220,
+        "saved_c": 1968,
+        "slot": "g3-c3-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 48486,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2430,
+          -4,
+          331
+        ],
+        "parent_c": 48817,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 48486,
+        "saved_c": 331,
+        "slot": "g4-c3-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 65041,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          267,
+          1169,
+          1200
+        ],
+        "parent_c": 66241,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 65041,
+        "saved_c": 1200,
+        "slot": "g5-c3-reset_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "4-inherit": [
+      {
+        "action": "initialize",
+        "actual_c": 37179,
+        "avoidable_c": 534,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          399,
+          -1366,
+          -534
+        ],
+        "parent_c": 36645,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 37179,
+        "saved_c": -534,
+        "slot": "g1-c4-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 68310,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          868,
+          -464,
+          1361
+        ],
+        "parent_c": 69671,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 68310,
+        "saved_c": 1361,
+        "slot": "g2-c4-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 46311,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          -67
+        ],
+        "parent_c": 46311,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 46378,
+        "saved_c": 0,
+        "slot": "g3-c4-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 43798,
+        "avoidable_c": 398,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -934,
+          -99,
+          398
+        ],
+        "parent_c": 43798,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 43400,
+        "saved_c": 0,
+        "slot": "g4-c4-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 34834,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 34834,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 34834,
+        "saved_c": 0,
+        "slot": "g5-c4-inherit",
+        "withdrawal_c": 0
+      }
+    ],
+    "4-inherit_state": [
+      {
+        "action": "initialize",
+        "actual_c": 37179,
+        "avoidable_c": 534,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          399,
+          -1366,
+          -534
+        ],
+        "parent_c": 36645,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 37179,
+        "saved_c": -534,
+        "slot": "g1-c4-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 69671,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -35,
+          -598,
+          -934
+        ],
+        "parent_c": 69671,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 70605,
+        "saved_c": 0,
+        "slot": "g2-c4-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 47577,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 47577,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 47577,
+        "saved_c": 0,
+        "slot": "g3-c4-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 43905,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 43905,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 43905,
+        "saved_c": 0,
+        "slot": "g4-c4-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 50632,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 50632,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 50632,
+        "saved_c": 0,
+        "slot": "g5-c4-inherit_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "4-reset": [
+      {
+        "action": "initialize",
+        "actual_c": 37179,
+        "avoidable_c": 534,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          399,
+          -1366,
+          -534
+        ],
+        "parent_c": 36645,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 37179,
+        "saved_c": -534,
+        "slot": "g1-c4-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 68310,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          868,
+          -464,
+          1361
+        ],
+        "parent_c": 69671,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 68310,
+        "saved_c": 1361,
+        "slot": "g2-c4-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 51175,
+        "avoidable_c": 3598,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          8369,
+          3967,
+          -3598
+        ],
+        "parent_c": 47577,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 51175,
+        "saved_c": -3598,
+        "slot": "g3-c4-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 43905,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -7198,
+          6034,
+          -132
+        ],
+        "parent_c": 43905,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 44037,
+        "saved_c": 0,
+        "slot": "g4-c4-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 50632,
+        "avoidable_c": 14130,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -35,
+          1166,
+          14130
+        ],
+        "parent_c": 50632,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 36502,
+        "saved_c": 0,
+        "slot": "g5-c4-reset",
+        "withdrawal_c": 0
+      }
+    ],
+    "4-reset_state": [
+      {
+        "action": "initialize",
+        "actual_c": 37179,
+        "avoidable_c": 534,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          399,
+          -1366,
+          -534
+        ],
+        "parent_c": 36645,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 37179,
+        "saved_c": -534,
+        "slot": "g1-c4-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 69671,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -35,
+          -598,
+          -934
+        ],
+        "parent_c": 69671,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 70605,
+        "saved_c": 0,
+        "slot": "g2-c4-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 47577,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 47577,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 47577,
+        "saved_c": 0,
+        "slot": "g3-c4-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 43905,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 43905,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 43905,
+        "saved_c": 0,
+        "slot": "g4-c4-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 50632,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 50632,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 50632,
+        "saved_c": 0,
+        "slot": "g5-c4-inherit_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "5-inherit": [
+      {
+        "action": "initialize",
+        "actual_c": 76081,
+        "avoidable_c": 799,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -467,
+          398,
+          -799
+        ],
+        "parent_c": 75282,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 76081,
+        "saved_c": -799,
+        "slot": "g1-c5-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 36082,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2201,
+          466,
+          1668
+        ],
+        "parent_c": 37750,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 36082,
+        "saved_c": 1668,
+        "slot": "g2-c5-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 37486,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -867,
+          233,
+          -2533
+        ],
+        "parent_c": 37486,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 40019,
+        "saved_c": 0,
+        "slot": "g3-c5-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 48219,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          466,
+          -66
+        ],
+        "parent_c": 48219,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 48285,
+        "saved_c": 0,
+        "slot": "g4-c5-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 72883,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2667,
+          1563,
+          1634
+        ],
+        "parent_c": 74517,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 72883,
+        "saved_c": 1634,
+        "slot": "g5-c5-inherit",
+        "withdrawal_c": 0
+      }
+    ],
+    "5-inherit_state": [
+      {
+        "action": "initialize",
+        "actual_c": 76081,
+        "avoidable_c": 799,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -467,
+          398,
+          -799
+        ],
+        "parent_c": 75282,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 76081,
+        "saved_c": -799,
+        "slot": "g1-c5-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 36082,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2201,
+          466,
+          1668
+        ],
+        "parent_c": 37750,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 36082,
+        "saved_c": 1668,
+        "slot": "g2-c5-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 38085,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          267,
+          -1934
+        ],
+        "parent_c": 38085,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 40019,
+        "saved_c": 0,
+        "slot": "g3-c5-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 48219,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 48219,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 48219,
+        "saved_c": 0,
+        "slot": "g4-c5-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 74184,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 74184,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 74184,
+        "saved_c": 0,
+        "slot": "g5-c5-inherit_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "5-reset": [
+      {
+        "action": "initialize",
+        "actual_c": 76081,
+        "avoidable_c": 799,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -467,
+          398,
+          -799
+        ],
+        "parent_c": 75282,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 76081,
+        "saved_c": -799,
+        "slot": "g1-c5-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 36082,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2201,
+          466,
+          1668
+        ],
+        "parent_c": 37750,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 36082,
+        "saved_c": 1668,
+        "slot": "g2-c5-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 38085,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -333,
+          134,
+          -1433
+        ],
+        "parent_c": 38085,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 39518,
+        "saved_c": 0,
+        "slot": "g3-c5-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 42918,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          467,
+          99,
+          4733
+        ],
+        "parent_c": 47651,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 42918,
+        "saved_c": 4733,
+        "slot": "g4-c5-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 72883,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          901,
+          1730,
+          3364
+        ],
+        "parent_c": 76247,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 72883,
+        "saved_c": 3364,
+        "slot": "g5-c5-reset",
+        "withdrawal_c": 0
+      }
+    ],
+    "5-reset_state": [
+      {
+        "action": "initialize",
+        "actual_c": 76081,
+        "avoidable_c": 799,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -467,
+          398,
+          -799
+        ],
+        "parent_c": 75282,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 76081,
+        "saved_c": -799,
+        "slot": "g1-c5-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 36082,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2201,
+          466,
+          1668
+        ],
+        "parent_c": 37750,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 36082,
+        "saved_c": 1668,
+        "slot": "g2-c5-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 38085,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          267,
+          -1934
+        ],
+        "parent_c": 38085,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 40019,
+        "saved_c": 0,
+        "slot": "g3-c5-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 39651,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          1000,
+          865,
+          8000
+        ],
+        "parent_c": 47651,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 39651,
+        "saved_c": 8000,
+        "slot": "g4-c5-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 74184,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          633,
+          534,
+          2063
+        ],
+        "parent_c": 76247,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 74184,
+        "saved_c": 2063,
+        "slot": "g5-c5-reset_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "6-inherit": [
+      {
+        "action": "initialize",
+        "actual_c": 32670,
+        "avoidable_c": 333,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2367,
+          -866,
+          -333
+        ],
+        "parent_c": 32337,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 32670,
+        "saved_c": -333,
+        "slot": "g1-c6-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 50241,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          1730,
+          3540,
+          3167
+        ],
+        "parent_c": 53408,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 50241,
+        "saved_c": 3167,
+        "slot": "g2-c6-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 57411,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 57411,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 57411,
+        "saved_c": 0,
+        "slot": "g3-c6-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 39299,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -400,
+          167,
+          -1234
+        ],
+        "parent_c": 39299,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 40533,
+        "saved_c": 0,
+        "slot": "g4-c6-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 43131,
+        "avoidable_c": 867,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -833,
+          -501,
+          867
+        ],
+        "parent_c": 43131,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 42264,
+        "saved_c": 0,
+        "slot": "g5-c6-inherit",
+        "withdrawal_c": 0
+      }
+    ],
+    "6-inherit_state": [
+      {
+        "action": "initialize",
+        "actual_c": 32670,
+        "avoidable_c": 333,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2367,
+          -866,
+          -333
+        ],
+        "parent_c": 32337,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 32670,
+        "saved_c": -333,
+        "slot": "g1-c6-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 53408,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 53408,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 53408,
+        "saved_c": 0,
+        "slot": "g2-c6-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 57551,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2532,
+          133,
+          4534
+        ],
+        "parent_c": 62085,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 57551,
+        "saved_c": 4534,
+        "slot": "g3-c6-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 49961,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 49961,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 49961,
+        "saved_c": 0,
+        "slot": "g4-c6-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 47232,
+        "avoidable_c": 232,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -1631,
+          -2595,
+          232
+        ],
+        "parent_c": 47232,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 47000,
+        "saved_c": 0,
+        "slot": "g5-c6-inherit_state",
+        "withdrawal_c": 0
+      }
+    ],
+    "6-reset": [
+      {
+        "action": "initialize",
+        "actual_c": 32670,
+        "avoidable_c": 333,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2367,
+          -866,
+          -333
+        ],
+        "parent_c": 32337,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 32670,
+        "saved_c": -333,
+        "slot": "g1-c6-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 50241,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          1730,
+          3540,
+          3167
+        ],
+        "parent_c": 53408,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 50241,
+        "saved_c": 3167,
+        "slot": "g2-c6-inherit",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 57411,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          7627,
+          3334,
+          4674
+        ],
+        "parent_c": 62085,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 57411,
+        "saved_c": 4674,
+        "slot": "g3-c6-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 49894,
+        "avoidable_c": 6496,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -768,
+          1735,
+          6496
+        ],
+        "parent_c": 49894,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 43398,
+        "saved_c": 0,
+        "slot": "g4-c6-reset",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 48265,
+        "avoidable_c": 2298,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2200,
+          3528,
+          -2298
+        ],
+        "parent_c": 45967,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 48265,
+        "saved_c": -2298,
+        "slot": "g5-c6-reset",
+        "withdrawal_c": 0
+      }
+    ],
+    "6-reset_state": [
+      {
+        "action": "initialize",
+        "actual_c": 32670,
+        "avoidable_c": 333,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          -2367,
+          -866,
+          -333
+        ],
+        "parent_c": 32337,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 32670,
+        "saved_c": -333,
+        "slot": "g1-c6-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "reject",
+        "actual_c": 53408,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          0,
+          0,
+          0
+        ],
+        "parent_c": 53408,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 53408,
+        "saved_c": 0,
+        "slot": "g2-c6-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 57551,
+        "avoidable_c": 0,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2532,
+          133,
+          4534
+        ],
+        "parent_c": 62085,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 57551,
+        "saved_c": 4534,
+        "slot": "g3-c6-inherit_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 52560,
+        "avoidable_c": 2666,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2764,
+          3237,
+          -2666
+        ],
+        "parent_c": 49894,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 52560,
+        "saved_c": -2666,
+        "slot": "g4-c6-reset_state",
+        "withdrawal_c": 0
+      },
+      {
+        "action": "accept",
+        "actual_c": 48265,
+        "avoidable_c": 2298,
+        "error": null,
+        "failures_in_prompt": 0,
+        "gains": [
+          2200,
+          3528,
+          -2298
+        ],
+        "parent_c": 45967,
+        "previous_failure": false,
+        "prior_failures": 0,
+        "proposal_c": 48265,
+        "saved_c": -2298,
+        "slot": "g5-c6-reset_state",
+        "withdrawal_c": 0
+      }
+    ]
+  },
+  "pairs": {
+    "inherit_state_vs_reset_state": [
+      {
+        "all_gain_pp": 0.0,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 1,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 6,
+        "valid_gain_pp": 0.0
+      },
+      {
+        "all_gain_pp": 0.0,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 2,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 6,
+        "valid_gain_pp": 0.0
+      },
+      {
+        "all_gain_pp": -0.000489894943019943,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 3,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 4,
+        "same_parent": 3,
+        "same_request": 3,
+        "valid_gain_pp": -0.000489894943019943
+      },
+      {
+        "all_gain_pp": -0.0012764868233618235,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 4,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 1,
+        "same_parent": 1,
+        "same_request": 1,
+        "valid_gain_pp": -0.0012764868233618235
+      },
+      {
+        "all_gain_pp": -0.00020833333333333335,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 5,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 1,
+        "same_parent": 1,
+        "same_request": 1,
+        "valid_gain_pp": -0.00020833333333333335
+      }
+    ],
+    "inherit_vs_inherit_state": [
+      {
+        "all_gain_pp": 0.0,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 1,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 6,
+        "valid_gain_pp": 0.0
+      },
+      {
+        "all_gain_pp": 0.0005408653846153846,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 2,
+        "matched_distinct": 6,
+        "matched_gain_pp": 0.0005408653846153846,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 0,
+        "valid_gain_pp": 0.0005408653846153846
+      },
+      {
+        "all_gain_pp": 0.000833110754985755,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 3,
+        "matched_distinct": 1,
+        "matched_gain_pp": 0.0022716346153846155,
+        "one_failed": 0,
+        "same_fitted_rule": 1,
+        "same_parent": 1,
+        "same_request": 0,
+        "valid_gain_pp": 0.000833110754985755
+      },
+      {
+        "all_gain_pp": 0.002307914886039886,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 4,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 1,
+        "same_parent": 0,
+        "same_request": 0,
+        "valid_gain_pp": 0.002307914886039886
+      },
+      {
+        "all_gain_pp": 0.002418758903133903,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 5,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 1,
+        "same_parent": 0,
+        "same_request": 0,
+        "valid_gain_pp": 0.002418758903133903
+      }
+    ],
+    "inherit_vs_reset": [
+      {
+        "all_gain_pp": 0.0,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 1,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 6,
+        "valid_gain_pp": 0.0
+      },
+      {
+        "all_gain_pp": 0.0,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 2,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 6,
+        "valid_gain_pp": 0.0
+      },
+      {
+        "all_gain_pp": 0.0012159455128205128,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 3,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 1,
+        "same_parent": 1,
+        "same_request": 1,
+        "valid_gain_pp": 0.0012159455128205128
+      },
+      {
+        "all_gain_pp": 0.0011269141737891737,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 4,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 0,
+        "same_parent": 0,
+        "same_request": 0,
+        "valid_gain_pp": 0.0011269141737891737
+      },
+      {
+        "all_gain_pp": 0.002789351851851852,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 5,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 0,
+        "same_parent": 0,
+        "same_request": 0,
+        "valid_gain_pp": 0.002789351851851852
+      }
+    ],
+    "inherit_vs_reset_state": [
+      {
+        "all_gain_pp": 0.0,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 1,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 6,
+        "valid_gain_pp": 0.0
+      },
+      {
+        "all_gain_pp": 0.0005408653846153846,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 2,
+        "matched_distinct": 6,
+        "matched_gain_pp": 0.0005408653846153846,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 0,
+        "valid_gain_pp": 0.0005408653846153846
+      },
+      {
+        "all_gain_pp": 0.000343215811965812,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 3,
+        "matched_distinct": 1,
+        "matched_gain_pp": 0.0022716346153846155,
+        "one_failed": 0,
+        "same_fitted_rule": 1,
+        "same_parent": 1,
+        "same_request": 0,
+        "valid_gain_pp": 0.000343215811965812
+      },
+      {
+        "all_gain_pp": 0.0010314280626780626,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 4,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 0,
+        "same_parent": 0,
+        "same_request": 0,
+        "valid_gain_pp": 0.0010314280626780626
+      },
+      {
+        "all_gain_pp": 0.00221042556980057,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 5,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 0,
+        "same_parent": 0,
+        "same_request": 0,
+        "valid_gain_pp": 0.00221042556980057
+      }
+    ],
+    "reset_vs_inherit_state": [
+      {
+        "all_gain_pp": 0.0,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 1,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 6,
+        "valid_gain_pp": 0.0
+      },
+      {
+        "all_gain_pp": 0.0005408653846153846,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 2,
+        "matched_distinct": 6,
+        "matched_gain_pp": 0.0005408653846153846,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 0,
+        "valid_gain_pp": 0.0005408653846153846
+      },
+      {
+        "all_gain_pp": -0.0003828347578347578,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 3,
+        "matched_distinct": 3,
+        "matched_gain_pp": -0.0007821403133903133,
+        "one_failed": 0,
+        "same_fitted_rule": 4,
+        "same_parent": 3,
+        "same_request": 0,
+        "valid_gain_pp": -0.0003828347578347578
+      },
+      {
+        "all_gain_pp": 0.0011810007122507122,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 4,
+        "matched_distinct": 1,
+        "matched_gain_pp": 0.0,
+        "one_failed": 0,
+        "same_fitted_rule": 1,
+        "same_parent": 1,
+        "same_request": 0,
+        "valid_gain_pp": 0.0011810007122507122
+      },
+      {
+        "all_gain_pp": -0.0003705929487179487,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 5,
+        "matched_distinct": 1,
+        "matched_gain_pp": 0.0,
+        "one_failed": 0,
+        "same_fitted_rule": 1,
+        "same_parent": 1,
+        "same_request": 0,
+        "valid_gain_pp": -0.0003705929487179487
+      }
+    ],
+    "reset_vs_reset_state": [
+      {
+        "all_gain_pp": 0.0,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 1,
+        "matched_distinct": 0,
+        "matched_gain_pp": null,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 6,
+        "valid_gain_pp": 0.0
+      },
+      {
+        "all_gain_pp": 0.0005408653846153846,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 2,
+        "matched_distinct": 6,
+        "matched_gain_pp": 0.0005408653846153846,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 0,
+        "valid_gain_pp": 0.0005408653846153846
+      },
+      {
+        "all_gain_pp": -0.0008727297008547008,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 3,
+        "matched_distinct": 6,
+        "matched_gain_pp": -0.0008727297008547008,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 0,
+        "valid_gain_pp": -0.0008727297008547008
+      },
+      {
+        "all_gain_pp": -9.548611111111112e-05,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 4,
+        "matched_distinct": 6,
+        "matched_gain_pp": -9.548611111111112e-05,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 0,
+        "valid_gain_pp": -9.548611111111112e-05
+      },
+      {
+        "all_gain_pp": -0.0005789262820512821,
+        "both_failed": 0,
+        "both_valid": 6,
+        "generation": 5,
+        "matched_distinct": 6,
+        "matched_gain_pp": -0.0005789262820512821,
+        "one_failed": 0,
+        "same_fitted_rule": 6,
+        "same_parent": 6,
+        "same_request": 0,
+        "valid_gain_pp": -0.0005789262820512821
+      }
+    ]
+  },
+  "panel": {
+    "block": 7488,
+    "chains": 6,
+    "generations": 5,
+    "logical": 120,
+    "physical": 84
+  },
+  "scope": "Development only. C is observed after selection. Terminal loss on trials is divided by all batch opportunities. Avoidable loss compares the chosen rule with the better C alternative on the same batch. Failures substitute the incumbent. Initialization is separate from later selection errors. Arm usage can share requests. Only physical totals deduplicate them.",
+  "usage": {
+    "by_generation": [
+      {
+        "attempts": 6,
+        "failures": 0,
+        "tokens": {
+          "cached_input_tokens": {
+            "known_sum": 52224,
+            "missing": 0
+          },
+          "input_tokens": {
+            "known_sum": 86880,
+            "missing": 0
+          },
+          "output_tokens": {
+            "known_sum": 3564,
+            "missing": 0
+          },
+          "reasoning_output_tokens": {
+            "known_sum": 2940,
+            "missing": 0
+          },
+          "total_tokens": {
+            "known_sum": 90444,
+            "missing": 0
+          }
+        }
+      },
+      {
+        "attempts": 12,
+        "failures": 0,
+        "tokens": {
+          "cached_input_tokens": {
+            "known_sum": 52224,
+            "missing": 0
+          },
+          "input_tokens": {
+            "known_sum": 174219,
+            "missing": 0
+          },
+          "output_tokens": {
+            "known_sum": 10928,
+            "missing": 0
+          },
+          "reasoning_output_tokens": {
+            "known_sum": 9734,
+            "missing": 0
+          },
+          "total_tokens": {
+            "known_sum": 185147,
+            "missing": 0
+          }
+        }
+      },
+      {
+        "attempts": 20,
+        "failures": 0,
+        "tokens": {
+          "cached_input_tokens": {
+            "known_sum": 169728,
+            "missing": 0
+          },
+          "input_tokens": {
+            "known_sum": 291310,
+            "missing": 0
+          },
+          "output_tokens": {
+            "known_sum": 23723,
+            "missing": 0
+          },
+          "reasoning_output_tokens": {
+            "known_sum": 21594,
+            "missing": 0
+          },
+          "total_tokens": {
+            "known_sum": 315033,
+            "missing": 0
+          }
+        }
+      },
+      {
+        "attempts": 23,
+        "failures": 0,
+        "tokens": {
+          "cached_input_tokens": {
+            "known_sum": 195840,
+            "missing": 0
+          },
+          "input_tokens": {
+            "known_sum": 335830,
+            "missing": 0
+          },
+          "output_tokens": {
+            "known_sum": 20967,
+            "missing": 0
+          },
+          "reasoning_output_tokens": {
+            "known_sum": 18535,
+            "missing": 0
+          },
+          "total_tokens": {
+            "known_sum": 356797,
+            "missing": 0
+          }
+        }
+      },
+      {
+        "attempts": 23,
+        "failures": 0,
+        "tokens": {
+          "cached_input_tokens": {
+            "known_sum": 208896,
+            "missing": 0
+          },
+          "input_tokens": {
+            "known_sum": 336763,
+            "missing": 0
+          },
+          "output_tokens": {
+            "known_sum": 23627,
+            "missing": 0
+          },
+          "reasoning_output_tokens": {
+            "known_sum": 21255,
+            "missing": 0
+          },
+          "total_tokens": {
+            "known_sum": 360390,
+            "missing": 0
+          }
+        }
+      }
+    ],
+    "physical": {
+      "attempts": 84,
+      "failures": 0,
+      "tokens": {
+        "cached_input_tokens": {
+          "known_sum": 678912,
+          "missing": 0
+        },
+        "input_tokens": {
+          "known_sum": 1225002,
+          "missing": 0
+        },
+        "output_tokens": {
+          "known_sum": 82809,
+          "missing": 0
+        },
+        "reasoning_output_tokens": {
+          "known_sum": 74058,
+          "missing": 0
+        },
+        "total_tokens": {
+          "known_sum": 1307811,
+          "missing": 0
+        }
+      }
+    }
+  }
+}

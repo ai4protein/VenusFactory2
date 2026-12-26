@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "edf72f0e7d59cc92f78a123df6c157fb4ddac1f2ee0588d42aa5d504153da873",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T12:24:53.656690+00:00",
+  "https_retry": true,
+  "id": "g3-c3-reset",
+  "input_tokens": 14637,
+  "output_tokens": 703,
+  "prompt": "Scientist. Design a reusable terminal review mechanism for bibliographic choices.\nWork only on the numerical summaries. No tools, code, article content or biomedical advice.\nSignals x,y,z in [-10000,10000] are signed gains of a new rule on three separate blocks.\nTrial admission is fixed: try only if x>0. After y choose whether to continue for z. Never\nsee z until after deciding. Minimize lost positive z when withdrawing and harm from negative\nz when continuing. First-period cost is sunk. Seek transfer across unfamiliar topics.\nA program has seed [carry,cut] and direction [dc,dt]. For integer step j, carry = clip(seed\ncarry+j*dc,0,100), threshold = cut+j*dt. Up to four regions [xmin,xmax,ymin,ymax,m,d] add\nm+j*d to threshold whenever x and y are in their inclusive ranges. Overlapping additions sum.\nContinue if carry*x+(100-carry)*y > 100*threshold. The program selects the first step minimizing\nprior loss in order 0,-1,1,-2,2 over the most recent window rounds, or step zero without data.\nThe first proposal initializes the path. Later proposals compete against the current parent\non new batches A,B,C of review decisions. Try if saved cost on A>0, keep only if A+B>0.\nC is observed later. If present, feedback lists round actions, three total savings and rows for\ny<0, y=0, y>0. Each row sums [trials,x,y,z,continued,harm from continuing,missed positive z\nafter withdrawal] under the mechanisms actually used. An empty history is possible.\nReturn four nonempty strings: hypothesis, rationale, falsifier (each one short sentence),\nprogram (a serialized JSON object). Format example:\n{\"seed\":[50,0],\"direction\":[5,10],\"regions\":[[1,300,-10000,-1,20,10]],\"window\":2}\nUse integers only, absolute value <=10000. Seed carry 0..100, dc -100..100, window 1..4.\nAt least one dc, dt or d must be nonzero. No markup. Be concise.\n{\"current_step\":2,\"feedback\":[{\"action\":\"initialize\",\"cells\":[[837,208928,-123415,95120,501,15231,32668],[1359,333138,0,112718,1359,25105,0],[1671,523060,408557,257983,1671,59161,0]],\"gains\":[-333,200,-568]},{\"action\":\"accept\",\"cells\":[[828,253133,-153330,61526,727,39085,19765],[1317,243561,0,88657,1317,14708,0],[1829,674215,581819,331998,1829,48449,0]],\"gains\":[17431,-1466,4004]}],\"parent\":{\"direction\":[10,0],\"regions\":[],\"seed\":[40,0],\"window\":4},\"path\":3,\"round\":3}",
+  "prompt_sha256": "f1c8fa2ce4c7dbccbfa3fd58fd0a5ebe5758fffe64faf3c68acaf531d4c9494f",
+  "raw": "{\"falsifier\":\"On unfamiliar topics, extra continuations incur at least as much harm as the positive z they recover.\",\"hypothesis\":\"Weighting x above 60 percent will reduce loss when y is negative.\",\"program\":\"{\\\"seed\\\":[80,0],\\\"direction\\\":[10,0],\\\"regions\\\":[],\\\"window\\\":4}\",\"rationale\":\"The parent selected its maximum carry of 60, and the latest 101 withdrawals missed 19765 in positive z.\"}",
+  "reasoning_output_tokens": 592,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 116.392,
+  "started": "2026-12-26T12:22:57.264325+00:00",
+  "total_tokens": 15340,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

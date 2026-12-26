@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-26T12:22:55.412623+00:00",
+  "received": 17,
+  "sha": {
+    "docs/rsi/generator-inheritance/decisions.json": "017ed7155ae8e650beecc91d3457d523c60c54bfeac9082800da7f5851845fb9",
+    "docs/rsi/passage-transfer/panel.json": "2aa22a7111f93a3cba1262630ed4b93827e2cdbb1d2efc659aa41fc47a15aae3",
+    "docs/rsi/review-inheritance/TRANSFER.md": "6872d333669abc6aace1a2c7874d009f3b0b9f10e250735f039fd56ca92144ae",
+    "docs/rsi/review-inheritance/dispatch.json": "465838737b58e89226f00354ff9c7ca7d3d48c326235ed9e68eee6fe40a82515"
+  }
+}

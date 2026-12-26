@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "d9698f1305fd2cfcc1861098e6e5aa976f8e65299b950a753696157860fd87fb",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T12:36:07.242125+00:00",
+  "https_retry": true,
+  "id": "g5-c5-reset_state",
+  "input_tokens": 14481,
+  "output_tokens": 585,
+  "prompt": "Scientist. Design a reusable terminal review mechanism for bibliographic choices.\nWork only on the numerical summaries. No tools, code, article content or biomedical advice.\nSignals x,y,z in [-10000,10000] are signed gains of a new rule on three separate blocks.\nTrial admission is fixed: try only if x>0. After y choose whether to continue for z. Never\nsee z until after deciding. Minimize lost positive z when withdrawing and harm from negative\nz when continuing. First-period cost is sunk. Seek transfer across unfamiliar topics.\nA program has seed [carry,cut] and direction [dc,dt]. For integer step j, carry = clip(seed\ncarry+j*dc,0,100), threshold = cut+j*dt. Up to four regions [xmin,xmax,ymin,ymax,m,d] add\nm+j*d to threshold whenever x and y are in their inclusive ranges. Overlapping additions sum.\nContinue if carry*x+(100-carry)*y > 100*threshold. The program selects the first step minimizing\nprior loss in order 0,-1,1,-2,2 over the most recent window rounds, or step zero without data.\nThe first proposal initializes the path. Later proposals compete against the current parent\non new batches A,B,C of review decisions. Try if saved cost on A>0, keep only if A+B>0.\nC is observed later. If present, feedback lists round actions, three total savings and rows for\ny<0, y=0, y>0. Each row sums [trials,x,y,z,continued,harm from continuing,missed positive z\nafter withdrawal] under the mechanisms actually used. An empty history is possible.\nReturn four nonempty strings: hypothesis, rationale, falsifier (each one short sentence),\nprogram (a serialized JSON object). Format example:\n{\"seed\":[50,0],\"direction\":[5,10],\"regions\":[[1,300,-10000,-1,20,10]],\"window\":2}\nUse integers only, absolute value <=10000. Seed carry 0..100, dc -100..100, window 1..4.\nAt least one dc, dt or d must be nonzero. No markup. Be concise.\n{\"current_step\":2,\"feedback\":[],\"parent\":{\"direction\":[10,0],\"regions\":[],\"seed\":[40,0],\"window\":4},\"path\":5,\"round\":5}",
+  "prompt_sha256": "e5a162363bd422c3cb2284f92cb340b40fc6026086be8dbce4f47d40ec1b2bbd",
+  "raw": "{\"falsifier\":\"Positive total z on fresh trials with -3x < 2y <= -2x contradicts this prediction.\",\"hypothesis\":\"Complete reversal of the admission gain predicts negative terminal gain among trials the parent continues.\",\"program\":\"{\\\"seed\\\":[50,0],\\\"direction\\\":[5,0],\\\"regions\\\":[],\\\"window\\\":4}\",\"rationale\":\"Equal weighting discounts admission bias while retaining the parent's current weight as an adaptive option.\"}",
+  "reasoning_output_tokens": 478,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 110.861,
+  "started": "2026-12-26T12:34:16.380691+00:00",
+  "total_tokens": 15066,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

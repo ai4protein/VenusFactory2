@@ -1,0 +1,28 @@
+{
+  "logs": {
+    "archive.jsonl": "3a6416002f055216dcb8b43e249bffd358f11066bbc768eb35cab2f7a74fbad4",
+    "index09.jsonl": "f0b1a8894d2ff178cd7ab0fe5e45a8d647a3a9016785bdb0f5f30d9300fdccd6",
+    "titles.jsonl": "4f25f7a4a326c945a8d721050e2d993699b976988f260cfe5e5890e83b9028df"
+  },
+  "methods": {
+    "docs/rsi/review-inheritance/plan.json": "9b683e244366954a7f2249219a6d40e7d7f17bc24e953f9ab32855fa10cfc760",
+    "scripts/evidence_lab/attribution_corpus.py": "884fc877fd5feb452e233c16d6e6904d6c484e3775181d4c3dd397ed02e3bfb7",
+    "scripts/evidence_lab/check_review_transfer.py": "3d9868a65c24b19e5f5e4927d1ad900d3d26e19d6bbafb3db86d8b77994777a9",
+    "scripts/evidence_lab/evaluate_review_inheritance.py": "292ddfb1968a7a303b8c31c68cd25d57cbe7fd3088d3db52a9102227d55acfbb",
+    "scripts/evidence_lab/fetch_mesh_records.py": "8940fa76e43919a38aa2575a4544e8e138168c06d16624b6286d643728febbaf",
+    "scripts/evidence_lab/fetch_passage_titles.py": "b6f5decead839991489a704f4974ff43b01d4a7fa03571759bc3a0cdec5c417e",
+    "scripts/evidence_lab/fetch_review_index.py": "4f049d92d0d2fc48532a4f6094cb7a58c082ba7af164717bdd9919370a710643",
+    "scripts/evidence_lab/mesh_panel.py": "41751ece1711edbec1e1eae59d0b8a63f19a4c666c9d66aa23332f7bc9d193e7",
+    "scripts/evidence_lab/passage_panel.py": "a0501563462ca8901f23aee78ab022ec84f147321a7f49b0472e93742ae6d300",
+    "scripts/evidence_lab/relish_corpus.py": "73c748b30969d8280d6162741539888edd9d2f6a71a88a8024913c75a4a81279",
+    "scripts/evidence_lab/review_archive.py": "b5dfd227c2c460b1b05685892ae398e5450f33082ec5ec07a47426b82480fa62",
+    "scripts/evidence_lab/review_audit.py": "8d97bd9eee90d490c4ef797064338d38778d404af2ad4baac9bbf2c0653cfb55",
+    "scripts/evidence_lab/review_headroom.py": "f4093f964a26f87ec211af251cecbbe1ff0c2c1ea63ea600012ad0f9b694c07a",
+    "scripts/evidence_lab/review_panel.py": "7dd39a365cfd8c70f93e6c281822c151b9bef8a4884bf0ae08f514ea485a9b3d",
+    "scripts/evidence_lab/review_transfer.py": "f9e106dea0c823772d9e15ac2b1f34b04273d2047b4aaf306cba1f67a4f8b07c",
+    "scripts/evidence_lab/score_trial_learning.py": "c4b9d792a4b6f19081e9edc90c6f906f4b1ac28398208907943c6e35a87f322e",
+    "scripts/evidence_lab/trial_citations.py": "8a248c1bb75f1177ed1e5cbf0bfcb46a09681e431fd95f721cc752ef9369816a",
+    "scripts/evidence_lab/withdrawal_value.py": "1b153a89b24b13d1165ff522c016b9f2e7afb6612191702d57d5c9053a67a0d5"
+  },
+  "utc": "2026-12-26T12:33:44.076221+00:00"
+}

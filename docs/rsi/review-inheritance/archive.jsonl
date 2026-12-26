@@ -1,0 +1,4 @@
+{"at": "2026-12-26T12:20:42.076658+00:00", "attempt": 1, "error": "URLError", "status": null, "url": "https://zenodo.org/api/records/2562939/files/greekc_triage_training_v02.tsv/content"}
+{"at": "2026-12-26T12:20:44.266121+00:00", "attempt": 2, "error": "URLError", "status": null, "url": "https://zenodo.org/api/records/2562939/files/greekc_triage_training_v02.tsv/content"}
+{"at": "2026-12-26T12:20:48.269433+00:00", "attempt": 3, "error": "URLError", "status": null, "url": "https://zenodo.org/api/records/2562939/files/greekc_triage_training_v02.tsv/content"}
+{"at": "2026-12-26T12:20:58.932576+00:00", "attempt": 1, "sha256": "c0a50da70064a851a4068a3bbecd633266c3de7040462e80212f281a5a02bd6a", "size": 14250756, "status": 200, "url": "https://zenodo.org/api/records/2562939/files/greekc_triage_training_v02.tsv/content"}
