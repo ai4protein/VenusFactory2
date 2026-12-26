@@ -1,0 +1,38 @@
+{
+  "full": {
+    "actions": {
+      "accept": 718,
+      "different": 5,
+      "reject": 720,
+      "rollback": 2
+    },
+    "n": 1440,
+    "orders": {
+      "knn2 prior knn1 knn4 knn3 nb2 nb1 nb3 nb4": 16,
+      "prior knn2 knn1 knn4 knn3 nb2 nb1 nb3 nb4": 4
+    },
+    "refit_deletion": [
+      0.4809149582192434,
+      0.9010177771931507
+    ],
+    "vs_initial": 0.8353848220793959,
+    "vs_sign": 0.0008089422536458333
+  },
+  "restricted": {
+    "actions": {
+      "accept": 560,
+      "different": 0,
+      "reject": 560
+    },
+    "n": 1120,
+    "orders": {
+      "knn2 knn1 knn4 knn3 nb2 nb1 nb3 nb4": 20
+    },
+    "refit_deletion": [
+      0.5421026143351175,
+      0.9597858203655028
+    ],
+    "vs_initial": 0.8949305057797767,
+    "vs_sign": 0.0
+  }
+}

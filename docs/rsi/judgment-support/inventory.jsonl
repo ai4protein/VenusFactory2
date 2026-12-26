@@ -1,0 +1,8 @@
+{"reason": "rate limit exceeded", "retrospective": true, "status": 403, "url": "https://api.github.com/repos/ncbi-nlp/BC6PM/contents/PMtask_json.zip"}
+{"head": [["PMtask_Relations_TestSet.json", 2323265], ["PMtask_Relations_TrainingSet.json", 4431583], ["PMtask_Triage_TestSet.json", 3271187], ["PMtask_Triage_TrainingSet.json", 8270211]], "items": 4, "length": 3718183, "sha256": "a5e23a65882c44dc422cb62ac6afd0bba0f9fa1144ea6f828233d72c5f0d31bc", "status": 200, "url": "https://raw.githubusercontent.com/ncbi-nlp/BC6PM/master/PMtask_json.zip"}
+{"count": 1427, "file": "PMtask_Triage_TestSet.json", "has_relevance": 1427, "status": 200, "unique": 1427}
+{"count": 4082, "file": "PMtask_Triage_TrainingSet.json", "has_relevance": 4082, "status": 200, "unique": 4082}
+{"phase": "reading", "url": "https://raw.githubusercontent.com/ncbi-nlp/BC6PM/master/PMtask_json.zip", "utc": "2026-12-26T16:19:59.057094+00:00"}
+{"archive": "a5e23a65882c44dc422cb62ac6afd0bba0f9fa1144ea6f828233d72c5f0d31bc", "phase": "read", "rows": 5509, "utc": "2026-12-26T16:19:59.942870+00:00"}
+{"ids": 2076451, "phase": "prior", "roster": "b080334e2ce9a0143d8162be362485423be74aa1fdc2fb200f2f7b20f3c387a6", "title_keys": 1821332, "utc": "2026-12-26T16:20:11.672348+00:00"}
+{"counts": {"Test": {"eligible": 804, "prior_id": 623}, "Training": {"eligible": 1014, "prior_id": 3067, "prior_title": 1}}, "eligible": 1818, "ordered_projection_sha256": "2b2c190eb83e0248cc20f51681b9ef106fe0d519a2fe1d8e22bff768b800dafb", "phase": "screen", "utc": "2026-12-26T16:20:11.792164+00:00"}

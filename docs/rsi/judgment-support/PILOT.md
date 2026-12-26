@@ -1,0 +1,26 @@
+# Expert judgments and the value of a strategy change
+
+## Scope
+
+This is a local development study of document triage. It follows the negative [upgrade evaluation](https://github.com/ai4protein/VenusFactory2/blob/f1535e50fb253dd4e946b0e0f47eda5b9d2b65e4/docs/rsi/feedback-operator/results.md). Its purpose is to determine whether the available information can distinguish beneficial and harmful decisions before committing the independent test partition. Any quantities from this pilot must stay separate from confirmatory evidence.
+
+Use only the training partition of the [NCBI BioCreative VI triage files](https://github.com/ncbi-nlp/BC6PM). Use each document's original binary relevance judgment and normalized title. Discard relation annotations and all other passages. The underlying task is selection of articles for further review. Nothing in this design assesses molecular activity or recommends an experiment. No text from individual papers is included in a model prompt or the public outputs.
+
+## Sequence and information
+
+Protect the original test partition. The inventory audit checked field presence, identifiers and title overlap. An early schema probe used a frequency counter to verify the number of yes or no entries in each partition. It emitted their combined count only. The class balance of the remaining test partition is not a design input. Do not compute any prediction on a test paper. Write a training-only projection and use it in a separate directory. Results from a single curation topic cannot establish generality.
+
+Assign training papers by increasing SHA-256 of `vf-training-feasibility-1|PMID`. Use the first 414 as the shared reference and the remaining 600 as 20 blocks. Each block contains three successive sets of ten titles. Each title represents a real document with an explicit positive or negative judgment. A block, not a document and method pair, is the unit for deletion and transfer checks.
+
+Fit eight simple title classifiers for this feasibility check. Use binary word unigrams, word bigrams, character trigrams or character four-grams. For each representation use multinomial naive Bayes with Laplace smoothing or a nearest-neighbor vote from the 15 highest cosine similarities. Use binary presence, an intercept from smoothed class odds and a Laplace-smoothed vote, breaking ties by reference order. Restrict features to the reference vocabulary. Include a ninth, uniform reference equal to the smoothed fraction of positive labels in the 414 papers. Clip predicted probabilities to [0.01,0.99]. No classifier selection or threshold tuning is allowed. Report Brier loss pooled over the 600 observations. These deliberately simple classifiers measure the range of choices and cannot establish that a deployed system beats competitive baselines.
+
+## Diagnostic questions
+
+For each ordered pair of distinct classifiers, compute the mean saving in Brier loss (incumbent minus alternative) on each set of ten. Name these observations x, y and z. Each pair in the held-out block has a historical mean h from the other 19 blocks. This is a cross-fitted diagnostic, not a forward-time test. Never use a held-out record to fit the reference classifiers or its own h.
+
+1. What fraction of changes would be rejected before trial (x ≤ 0), accepted after trial (x > 0 and x+y > 0), or withdrawn (the remaining cases)? Use payoff 0, y+z, or y respectively. Report positive and negative opportunities to improve each branch, including the number of blocks and unordered classifier pairs supplying them.
+2. How well does the historical mean predict the last-period gain? Compare x, (x+y)/2, h, the zero forecast and the full mean over the 57 earlier observations and the two observed sets. Report prediction error and signed agreement. Do not turn correlated pair counts into independent replicates.
+3. For a simple history-based policy, admit on 57h+x > 0 and retain on 57h+x+y > 0. Compare single-observation screening, no changes, universal adoption, no withdrawal after admission and a negative control with the negative of h. Report the average regret (max(0,y,y+z) minus realized payoff)/2, converted to percentage points, and the range after omitting each block from the reported mean. Report each intervention separately. Also show the matched savings from history with and without the option to withdraw. This last comparison requires identical trial decisions.
+4. Repeat the diagnostics after excluding all choices involving the uniform reference. This is a declared analysis of sensitivity to an easy alternative. The full comparison remains primary. Distinguish the ability to choose between article classifiers from the ability to improve the procedure for judging proposals.
+
+The study requires both signs on every branch in at least ten blocks in the restricted comparison before a three-branch challenge on this sample can be considered. A decision comparison also needs evidence that history predicts future consequences better than the zero forecast when the reference is excluded. Passing these checks alone does not justify opening the independent papers. Candidate procedures must transfer to changes in a decision policy itself, face strong predeclared references, and be assessed on independent topics. No further calls or claims of improvement are implied by this pilot.
