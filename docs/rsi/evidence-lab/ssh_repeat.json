@@ -1,0 +1,208 @@
+[
+  {
+    "id": "e6803e2b0cb54a3fbf174762be2ecdcd",
+    "parent_id": null,
+    "response": {
+      "caution": "Equal sample sizes across fields may misrepresent their relative prevalence in Europe PMC, limiting generalizability.",
+      "observation": "Across the pooled samples, 85 of 200 protein structure records were indexed as reviews, compared with 45 of 200 in proteomics and 28 of 200 in bioinformatics.",
+      "question": "Do field-specific review rates estimated from 2017 yield lower Brier loss on the 2018 sample than the overall 2017 review rate?"
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "agent",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "2ed99b90db537bb586d0ca74f175d689b61dba0264844cd2bd66f9fc127cb516",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "finished": "2026-12-26T04:43:32.572610+00:00",
+      "https_retry": true,
+      "input_tokens": 14288,
+      "output_tokens": 247,
+      "prompt_sha256": "35f44dbac5a11e0e28e9a9bebc6a56bd16349dfba645b9b335d1c28edcab3e96",
+      "reasoning_output_tokens": 137,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 120.931,
+      "stage": "agent",
+      "started": "2026-12-26T04:41:31.641497+00:00",
+      "total_tokens": 14535,
+      "transport": "ssh-stdio",
+      "valid_response": true
+    }
+  },
+  {
+    "id": "23a4c51b9cd1406681f567b1246a62e3",
+    "parent_id": "e6803e2b0cb54a3fbf174762be2ecdcd",
+    "response": {
+      "falsifier": "The hypothesis fails if paired gain over the current search is nonpositive at the unchanged gate or if the independent later-year audit shows nonpositive gain.",
+      "hypothesis": "Replacing standalone punctuation probes with field-by-length and field-by-colon probes and penalizing uncertain calibration gains will lower later-year Brier loss relative to the current search.",
+      "program": {
+        "partitions": [
+          "field",
+          "words",
+          "field+words",
+          "colon+field"
+        ],
+        "prior": 24,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "rationale": "Indexed review shares varied across fields (28/200 to 85/200), with 32/242 among longer titles and 64/178 among colon titles versus 158/600 overall. Only nine titles contained question marks, and no prior trials were reported."
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "scientist",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "9d5db798de032a166ff3990d0cc4430e9f02686201c52f1a5d22848a9643c544",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "finished": "2026-12-26T04:45:50.575675+00:00",
+      "https_retry": true,
+      "input_tokens": 14569,
+      "output_tokens": 630,
+      "prompt_sha256": "eec83e95f65cdbb24469e70bc56d980fdfbfe166b03d761551c651379dd24126",
+      "reasoning_output_tokens": 445,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 95.075,
+      "stage": "scientist",
+      "started": "2026-12-26T04:44:15.500249+00:00",
+      "total_tokens": 15199,
+      "transport": "ssh-stdio",
+      "valid_response": true
+    }
+  },
+  {
+    "id": "feb5dc31cc9c45fd9059a74f85c7b57f",
+    "parent_id": "23a4c51b9cd1406681f567b1246a62e3",
+    "response": {
+      "falsifier": "A nonpositive paired gain at the unchanged gate or a nonpositive gain on the independent later-year audit refutes the improvement for this round.",
+      "hypothesis": "Replacing the length-only probe with a joint field, length and colon probe and halving the smoothing prior will lower later-year Brier loss for review indexing relative to the accepted search.",
+      "program": {
+        "partitions": [
+          "field",
+          "field+words",
+          "colon+field",
+          "colon+field+words"
+        ],
+        "prior": 12,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "rationale": "Training samples showed substantial review-rate differences by field and title length, supporting lighter smoothing and testing whether the smaller colon association persists within those strata. The previous search gained at both stages, with no rejected or reversed trials reported."
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "scientist",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "5be54f54e5909039066c96dbd4156b1790c1e54f13b2e4adff1c9d80f04822a3",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "finished": "2026-12-26T04:47:46.986812+00:00",
+      "https_retry": true,
+      "input_tokens": 14761,
+      "output_tokens": 661,
+      "prompt_sha256": "88bd91944d57d9765d79efc41cd4230efd2b32148705703484e41dc3a7a0a29a",
+      "reasoning_output_tokens": 479,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 116.315,
+      "stage": "scientist",
+      "started": "2026-12-26T04:45:50.671577+00:00",
+      "total_tokens": 15422,
+      "transport": "ssh-stdio",
+      "valid_response": true
+    }
+  },
+  {
+    "id": "24202d273be24bbd9e5278feeaa15ea8",
+    "parent_id": "feb5dc31cc9c45fd9059a74f85c7b57f",
+    "response": {
+      "falsifier": "A nonpositive paired Brier gain against the active search in either the next gate year or the independent later audit refutes the hypothesis.",
+      "hypothesis": "Replacing the field-by-colon probe with a joint field, length and question-mark probe and increasing smoothing will lower later-year Brier loss for Review indexing.",
+      "program": {
+        "partitions": [
+          "field",
+          "field+words",
+          "colon+field+words",
+          "field+question+words"
+        ],
+        "prior": 18,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "rationale": "Review indexing occurred in 14 of 31 question-mark titles versus 450 of 1769 others, suggesting a potentially useful but sparse signal that warrants stronger smoothing. Both previous searches passed both stages, supporting retention of their shared field and field-by-length probes."
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "scientist",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "f88f6b0dd973d7427273353f51edda89bbe3544f5cafe65d3eb46430c7296700",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "finished": "2026-12-26T04:49:39.810378+00:00",
+      "https_retry": true,
+      "input_tokens": 14998,
+      "output_tokens": 573,
+      "prompt_sha256": "6f6a1f73d0ff821046bf5f09961493e0718c75b933e52b6050e373a910fd450b",
+      "reasoning_output_tokens": 387,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 112.705,
+      "stage": "scientist",
+      "started": "2026-12-26T04:47:47.105334+00:00",
+      "total_tokens": 15571,
+      "transport": "ssh-stdio",
+      "valid_response": true
+    }
+  },
+  {
+    "id": "a9ca67d5e2904ae1aa324c34ea9f9c4e",
+    "parent_id": "24202d273be24bbd9e5278feeaa15ea8",
+    "response": {
+      "finding": "All three policies were accepted locally. On the 300-record 2025 holdout, Brier gains for Review indexing versus generation 0 were 0.01780, 0.01797 and 0.01773 for generations 1–3, respectively.",
+      "limitation": "The baseline advantage persisted, but successive generations showed no sustained improvement. Reported standard errors quantify uncertainty only against generation 0.",
+      "next_question": "How did the difference in Brier loss between generations 2 and 3 vary by field in the 2025 sample?"
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "researcher",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "25f84ef1f3a51adea725d2a6f7fb45d4291fcac74343f1471d25d402bfaa8493",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "finished": "2026-12-26T04:51:29.956582+00:00",
+      "https_retry": true,
+      "input_tokens": 15229,
+      "output_tokens": 402,
+      "prompt_sha256": "dce5b585d9414f0bb0594f3f347fbd33b9934cc7f3efc114d7faea9ef3cfb853",
+      "reasoning_output_tokens": 275,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 109.909,
+      "stage": "researcher",
+      "started": "2026-12-26T04:49:40.048045+00:00",
+      "total_tokens": 15631,
+      "transport": "ssh-stdio",
+      "valid_response": true
+    }
+  }
+]

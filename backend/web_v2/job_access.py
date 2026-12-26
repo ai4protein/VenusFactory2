@@ -5,7 +5,6 @@ import os
 import re
 import secrets
 from fastapi import HTTPException, Request, Response
-from backend.web_v2.job_records import JobRecords
 from backend.web_v2.http_security import require_same_origin, secure_request
 
 COOKIES = {'platform': 'vf_model_workspace', 'custom': 'vf_custom_jobs', 'report': 'vf_research_jobs', 'mcp': 'vf_tool_jobs'}
@@ -61,6 +60,7 @@ def guard_artifact(path, request=None):
     try:
         from backend.web_v2.online_visibility import guard_generic_file
         guard_generic_file(path)
+        from backend.web_v2.job_records import JobRecords
         JobRecords().check_artifact(path, request_owners(request))
     except FileNotFoundError:
         raise HTTPException(404, 'File not found') from None

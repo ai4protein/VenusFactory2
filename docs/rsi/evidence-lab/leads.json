@@ -1,0 +1,185 @@
+{
+  "automatic_promotion": false,
+  "topics": {
+    "open_access": {
+      "actions": [
+        "reject",
+        "accept",
+        "reject"
+      ],
+      "field_diagnostics": [
+        {
+          "cohort": "original",
+          "field": "bioinformatics",
+          "n": 100,
+          "se_vs_founder": 0.00014620205355791608,
+          "se_vs_g2": 0.0,
+          "vs_founder": -0.00013257390250100005,
+          "vs_g2": 0.0
+        },
+        {
+          "cohort": "original",
+          "field": "protein_structure",
+          "n": 100,
+          "se_vs_founder": 0.00013868898154139003,
+          "se_vs_g2": 0.0,
+          "vs_founder": 3.0215270851516872e-05,
+          "vs_g2": 0.0
+        },
+        {
+          "cohort": "original",
+          "field": "proteomics",
+          "n": 100,
+          "se_vs_founder": 0.00013806618664195837,
+          "se_vs_g2": 0.0,
+          "vs_founder": 0.0001997594438413336,
+          "vs_g2": 0.0
+        },
+        {
+          "cohort": "external",
+          "field": "cell_biology",
+          "n": 100,
+          "se_vs_founder": 5.866949422787802e-05,
+          "se_vs_g2": 0.0,
+          "vs_founder": -7.383278946395205e-05,
+          "vs_g2": 0.0
+        },
+        {
+          "cohort": "external",
+          "field": "computational_biology",
+          "n": 100,
+          "se_vs_founder": 6.754526464131471e-05,
+          "se_vs_g2": 0.0,
+          "vs_founder": -2.7508152071455405e-05,
+          "vs_g2": 0.0
+        },
+        {
+          "cohort": "external",
+          "field": "mass_spectrometry",
+          "n": 100,
+          "se_vs_founder": 5.983002417931289e-05,
+          "se_vs_g2": 0.0,
+          "vs_founder": 1.0061256245847694e-05,
+          "vs_g2": 0.0
+        }
+      ],
+      "final_gain": {
+        "external": -3.0426561763186587e-05,
+        "original": 3.246693739728348e-05
+      },
+      "history_minus_control_gain": {
+        "external": 0.00021373880003524212,
+        "original": -0.0031976626173311692
+      },
+      "policy": {
+        "partitions": [
+          "field",
+          "words",
+          "colon",
+          "colon+field"
+        ],
+        "prior": 48,
+        "quantile": 0.5,
+        "risk": 0.0,
+        "threshold": 0.0
+      },
+      "researcher_question": "How did the 2025 Brier gain vary across the three sampled fields?",
+      "scientist_id": "7be7deacbeb74ea1a29a62c3a76e0160",
+      "strictly_increasing_point_estimates": {
+        "external": false,
+        "original": false
+      },
+      "triage": "archive"
+    },
+    "review_indexing": {
+      "actions": [
+        "accept",
+        "accept",
+        "accept"
+      ],
+      "field_diagnostics": [
+        {
+          "cohort": "original",
+          "field": "bioinformatics",
+          "n": 100,
+          "se_vs_founder": 0.009015198952780882,
+          "se_vs_g2": 0.0005363826525464341,
+          "vs_founder": 0.008514601394333188,
+          "vs_g2": -0.0005459052591086797
+        },
+        {
+          "cohort": "original",
+          "field": "protein_structure",
+          "n": 100,
+          "se_vs_founder": 0.014000040293807692,
+          "se_vs_g2": 0.0004400485021853444,
+          "vs_founder": 0.044433111665163644,
+          "vs_g2": -0.000387897863179249
+        },
+        {
+          "cohort": "original",
+          "field": "proteomics",
+          "n": 100,
+          "se_vs_founder": 0.0007841924252810732,
+          "se_vs_g2": 0.0002631617848298405,
+          "vs_founder": 0.000701334186981767,
+          "vs_g2": 0.0004990270157900017
+        },
+        {
+          "cohort": "external",
+          "field": "cell_biology",
+          "n": 100,
+          "se_vs_founder": 0.007989213132329847,
+          "se_vs_g2": 0.0005401062065860932,
+          "vs_founder": 0.018229291243852138,
+          "vs_g2": -0.0011681824967953419
+        },
+        {
+          "cohort": "external",
+          "field": "computational_biology",
+          "n": 100,
+          "se_vs_founder": 0.00809480791005977,
+          "se_vs_g2": 0.0002794335075295017,
+          "vs_founder": 0.010031785718789288,
+          "vs_g2": -8.631831796383057e-05
+        },
+        {
+          "cohort": "external",
+          "field": "mass_spectrometry",
+          "n": 100,
+          "se_vs_founder": 0.005231961862487913,
+          "se_vs_g2": 0.0003548425946900401,
+          "vs_founder": 0.002113424207608979,
+          "vs_g2": 0.0005308880607254928
+        }
+      ],
+      "final_gain": {
+        "external": 0.010124833723416802,
+        "original": 0.0178830157488262
+      },
+      "history_minus_control_gain": {
+        "external": -0.00012389143672665833,
+        "original": -0.00011852498365148273
+      },
+      "policy": {
+        "partitions": [
+          "field",
+          "field+words",
+          "colon+field+words",
+          "field+question+words"
+        ],
+        "prior": 12,
+        "quantile": 0.5,
+        "risk": 0.75,
+        "threshold": 0.0
+      },
+      "researcher_question": "Did generation 3 outperform generation 2 in any field despite its slightly higher overall Brier loss?",
+      "scientist_id": "7bbbfdd1763e4b98969972739f0a7e05",
+      "strictly_increasing_point_estimates": {
+        "external": false,
+        "original": false
+      },
+      "triage": "follow_up"
+    }
+  }
+}

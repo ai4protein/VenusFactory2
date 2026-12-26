@@ -1,0 +1,383 @@
+{
+  "source": "Europe PMC",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "started_utc": "2026-12-26T04:37:26+00:00",
+  "purpose": "Frozen-policy descriptive transfer check on previously unselected records",
+  "fields": {
+    "mass_spectrometry": "mass spectrometry",
+    "cell_biology": "cell biology",
+    "computational_biology": "computational biology"
+  },
+  "years": [
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "target_per_stratum": 100,
+  "page_size": 500,
+  "previous_samples": [
+    {
+      "path": "scientist-review-v4/dataset/records.jsonl",
+      "sha256": "485c501801c0491f49a67adae0670c82a59309b1350f5343f40d3671462cdb2b",
+      "rows": 26563
+    },
+    {
+      "path": "scientist-protein-evidence-v5/input/records.jsonl",
+      "sha256": "e49837019971b5e127c140989ddb55493ca80b25939d1b2f5e47377e9a7c1095",
+      "rows": 2932
+    },
+    {
+      "path": "scientist-codex-pilot/input/records.jsonl",
+      "sha256": "76fef2f61231f6d2a284a09752fdf10399462740598fc171a27b06166dda1300",
+      "rows": 3722
+    }
+  ],
+  "first_wave": {
+    "path": "src/agent/scientist/evidence_lab/data/records.csv",
+    "sha256": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "rows": 2700,
+    "lookup": "SRC:MED AND EXT_ID:(PMIDs joined by OR), lite, sequential batches in first-wave file order",
+    "batch_size": 120,
+    "queries": [
+      {
+        "utc": "2026-12-26T04:37:32+00:00",
+        "response_sha256": "3d3f2fbc681469eaa0f8716f11599861eba3730129bd10e910a6632356265228",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:32+00:00",
+        "response_sha256": "425e0f41bc22fc57a6d241a20f4c96cd391868d2256b937b49edd1f28e5c7257",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:32+00:00",
+        "response_sha256": "2dc2b92f309bef9f11ad3cf35bb508ee4aedbe4b03bc1543114ee289e062177c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:36+00:00",
+        "response_sha256": "514e0056c78d9806e870248d038cc4177e58d0e9eb217a701e77d763fb12a3de",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:36+00:00",
+        "response_sha256": "313d657b9fc27e9f665b85ce5314c70d8b202cb52a9c22c824d82537aa3449cc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:36+00:00",
+        "response_sha256": "e98f384fa36a9b371762cd30567fd8fcb8ea87ef62d41de4c13a7535f62ceb8e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:41+00:00",
+        "response_sha256": "ddd322598331c017003be826a12e2082638f6ed27c345e19e07b7db383819155",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:41+00:00",
+        "response_sha256": "f6d26c59a21169a2b3a0ef30ccc6894bae784453c854bb23618d8cb52c2584e1",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:41+00:00",
+        "response_sha256": "89f8b0bcef3fe2dd6f5e64da693317be09a0d1168fea5e3dde23b7dd268db005",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:44+00:00",
+        "response_sha256": "2eedebec05b438cac04b1bdeb887b7d8279bd82d142b2c351864b0af091bf690",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:44+00:00",
+        "response_sha256": "cd032e1bc764352a2d3a95f2f5b140f271a4c3178661cb2d423c9ac462c56f23",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:44+00:00",
+        "response_sha256": "b3237e22ae22da85c7d546bab9cd1cbfcd3ecefd8b574c9ca4494fe3ab83562c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:47+00:00",
+        "response_sha256": "e79f93c4d431c3c5a83f10a818ffd38622f3fc41e1a24ab5b09cab29ca34cfb3",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:47+00:00",
+        "response_sha256": "5d560a8447cb7d392ae1c6d170ea098983441991d45804b92bce03d17a3d358b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:47+00:00",
+        "response_sha256": "bd2285a0a56d97c7f369348668b97f882e5c620860aae688bae53c4f893d6049",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:52+00:00",
+        "response_sha256": "62de5858b213861dba3d2c004d80551abd5bcc66ffa12fd0255a01ab3b4c4efc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:53+00:00",
+        "response_sha256": "7731a0c2f77cb8ffab4b72c9384803a0da49728aae300f86816bf63f2660f9c6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:52+00:00",
+        "response_sha256": "ac2b13aa71c8b64c367734c44a3d837e9655da54b5c2ace78ce28175e3e43997",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:56+00:00",
+        "response_sha256": "8c98cca78311d8383771e6ee9b99348bb0a3a14437ae8ff157ddd0613ed8fc9b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:56+00:00",
+        "response_sha256": "39697da2b3703f832a87abe318d5dc510d7233b70392b85d4720e51453d54476",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:57+00:00",
+        "response_sha256": "8b5d9ca058e834b99782857fdde3f7f9b9e6796336001ec128d173c182f5efb7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:38:01+00:00",
+        "response_sha256": "0549f1850905d83348164966a945bc100758a8b41a656af2602e6b94549925a7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "utc": "2026-12-26T04:37:59+00:00",
+        "response_sha256": "4621b83a46fc2684ab9b94a2e34a1377adb9d7a2da4c8b2ed1f8436124fcb3cb",
+        "hits": 60,
+        "received": 60
+      }
+    ]
+  },
+  "sampling": "First lite search page per query in default Europe PMC order. Sort by SHA-256 of decimal PMID. Deduplicate in ascending year and then mass_spectrometry, cell_biology, computational_biology order. Exclude shared PMID, nonempty lowercased DOI and normalised title hash against all three prior corpora, the first wave and earlier retained rows before applying the quota. No ranking by outcome.",
+  "definitions": {
+    "id": "MED/PMID. Resolve at https://europepmc.org/article/MED/{PMID}",
+    "journal": "First 20 SHA-256 hex digits of whitespace-normalised casefolded journalTitle",
+    "words": "Number of runs of Unicode letters or digits in the indexed title",
+    "question": "Presence of ASCII question mark in the title",
+    "colon": "Presence of ASCII colon in the title",
+    "review": "Exact token review in semicolon-separated casefolded pubType",
+    "open_access": "Europe PMC isOpenAccess=Y at collection",
+    "year": "Europe PMC pubYear",
+    "field": "Membership in a title or abstract phrase search, assigned before analysis"
+  },
+  "limitations": [
+    "Retrospective metadata sample. Indexing, review labels and open-access status may change over time.",
+    "Fixed quotas, first-page ranking, missing metadata and deduplication affect representativeness.",
+    "The same journal can appear in several years and fields. Search topics can overlap.",
+    "Metadata indicators describe publishing and indexing. They do not measure experimental efficacy.",
+    "Independent article identities do not imply independent years, journals, authors or biological topics.",
+    "First-wave DOIs and title hashes were recovered by PMID from the current index and may have changed.",
+    "This is a retrospective evaluation on new search terms. Publication years overlap the first wave."
+  ],
+  "pages": [
+    {
+      "utc": "2026-12-26T04:38:08+00:00",
+      "response_sha256": "f02c0687db98ec2294822f373320290cbfca38203456e9f3d271739752ee933a",
+      "hits": 19914,
+      "received": 500,
+      "year": 2022,
+      "field": "mass_spectrometry",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"mass spectrometry\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 397,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:08+00:00",
+      "response_sha256": "4085ca86987cba56c2c15ce927bb69cf3bc600a403ce84813848731ac015daf2",
+      "hits": 1056,
+      "received": 500,
+      "year": 2022,
+      "field": "cell_biology",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"cell biology\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 395,
+        "invalid_or_missing": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:06+00:00",
+      "response_sha256": "d874ceeb01582e02175d5d018e437dfee2a23055ce04cb9c16a399edbd8fedb0",
+      "hits": 223,
+      "received": 223,
+      "year": 2022,
+      "field": "computational_biology",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"computational biology\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 117
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:14+00:00",
+      "response_sha256": "79566b600057dc273578a4725a90102a50cd3e5266013025740365e713b7383b",
+      "hits": 19097,
+      "received": 500,
+      "year": 2023,
+      "field": "mass_spectrometry",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"mass spectrometry\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 7,
+        "over_quota": 393
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:15+00:00",
+      "response_sha256": "9ee709d0f73243a32f0259eff83c75b582318516ac836b6500b0010db0806c56",
+      "hits": 998,
+      "received": 500,
+      "year": 2023,
+      "field": "cell_biology",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"cell biology\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 398
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:12+00:00",
+      "response_sha256": "f22e0aa78ff36a20b60e4cb262be58017f9e20e9859ced055f9ad020716c8d1b",
+      "hits": 174,
+      "received": 174,
+      "year": 2023,
+      "field": "computational_biology",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"computational biology\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 1,
+        "over_quota": 72
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:20+00:00",
+      "response_sha256": "ef2b32c9fe23d758717fae31e981559de0ef65e8c788241dc20c6e1c1ea2cd30",
+      "hits": 19568,
+      "received": 500,
+      "year": 2024,
+      "field": "mass_spectrometry",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"mass spectrometry\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "over_quota": 394,
+        "invalid_or_missing": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:20+00:00",
+      "response_sha256": "7d671654388454e37ada849bb6216508eadb8c212fac8b306590e99a18100b37",
+      "hits": 986,
+      "received": 500,
+      "year": 2024,
+      "field": "cell_biology",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"cell biology\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 396
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:19+00:00",
+      "response_sha256": "97f2c4131c507351f9bf99ea22c44c3e181977837bbf513a27daf45f2a7fb9bc",
+      "hits": 230,
+      "received": 230,
+      "year": 2024,
+      "field": "computational_biology",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"computational biology\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 7,
+        "over_quota": 123
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:27+00:00",
+      "response_sha256": "53a431735130707bf9a7029858c16760591cb04bbcff2d44b9cc91cbc42531ae",
+      "hits": 21905,
+      "received": 500,
+      "year": 2025,
+      "field": "mass_spectrometry",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"mass spectrometry\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 22,
+        "over_quota": 378
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:27+00:00",
+      "response_sha256": "359be6637356228b416697de346108597fc3511ffe04400a9834f7c28fae8dc5",
+      "hits": 1131,
+      "received": 500,
+      "year": 2025,
+      "field": "cell_biology",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"cell biology\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 10,
+        "duplicate": 1,
+        "over_quota": 389
+      }
+    },
+    {
+      "utc": "2026-12-26T04:38:25+00:00",
+      "response_sha256": "8ec411e32a1fd05ff99cbd59ecaa1321212dc0641d08c8c6b0e26e07c2db340f",
+      "hits": 287,
+      "received": 287,
+      "year": 2025,
+      "field": "computational_biology",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"computational biology\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 33,
+        "over_quota": 154
+      }
+    }
+  ],
+  "request_failures": [],
+  "sha256": "26c27ec156c3e4b82558e7a15d1b5fb6b561552deee656a330ca08952d24223a",
+  "rows": 1200,
+  "snapshot_utc": "2026-12-26T04:38:27+00:00"
+}

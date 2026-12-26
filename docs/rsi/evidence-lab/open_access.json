@@ -1,0 +1,213 @@
+[
+  {
+    "id": "425c5e636b6a4efc94044e8d1b7dc9fc",
+    "parent_id": null,
+    "response": {
+      "caution": "Equal sampling across fields may misrepresent their prevalence in Europe PMC and affect the estimated Brier gain.",
+      "observation": "Open access at retrieval was most common in bioinformatics (105 of 200), followed by proteomics (70 of 200) and protein structure (44 of 200).",
+      "question": "Do field-specific open access rates estimated from 2017 produce lower Brier loss on the 2018 sample than the overall 2017 rate?"
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "agent",
+    "topic": "open_access",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "2369ed490693e485cdf38e5402a620581c5702df4c083d2cfd3e754226589cfa",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:30:19.805972+00:00",
+      "https_retry": true,
+      "input_tokens": 14281,
+      "output_tokens": 268,
+      "prompt_sha256": "18cbc29b043bae85708c3698c6a5eae85030bd53a2eeaff34863e777902dbaea",
+      "reasoning_output_tokens": 160,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 93.854,
+      "stage": "agent",
+      "started": "2026-12-26T04:28:45.951814+00:00",
+      "total_tokens": 14549,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  },
+  {
+    "id": "fb06ace77e7e45e5a2d07ea8e03b330b",
+    "parent_id": "425c5e636b6a4efc94044e8d1b7dc9fc",
+    "response": {
+      "falsifier": "The hypothesis is refuted this round if paired gain against the active search is nonpositive under the current gate or if gain is nonpositive in the independent later-year audit.",
+      "hypothesis": "Replacing the question-mark probe with field+words and subtracting half a journal-clustered standard error from each probe’s calibration gain will lower later-year Brier loss for open access at retrieval relative to the active search.",
+      "program": {
+        "partitions": [
+          "field",
+          "words",
+          "colon",
+          "field+words"
+        ],
+        "prior": 24,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "rationale": "Training open access rates varied across fields (44/200 to 105/200), and longer titles had a higher rate (113/242) than the overall sample (219/600), suggesting possible within-field predictive value. Only nine titles contained question marks, and no prior rejected or reversed trials were reported."
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "scientist",
+    "topic": "open_access",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "9e8122a4bda8c87c04059f9786125776fd62a544da33fb3dee3c2c05835537df",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:32:02.744944+00:00",
+      "https_retry": true,
+      "input_tokens": 14568,
+      "output_tokens": 607,
+      "prompt_sha256": "4f4431ea58076a11d2d48deb27bc7e2bec5deab435dd9c9c1dbd7bf3fd8eac78",
+      "reasoning_output_tokens": 399,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 102.905,
+      "stage": "scientist",
+      "started": "2026-12-26T04:30:19.839916+00:00",
+      "total_tokens": 15175,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  },
+  {
+    "id": "30ee1a7eb4a64274a4e24738f17dca6a",
+    "parent_id": "fb06ace77e7e45e5a2d07ea8e03b330b",
+    "response": {
+      "falsifier": "Nonpositive paired gain at the unchanged zero-threshold gate or nonpositive gain in the independent later-year audit refutes the improvement this round.",
+      "hypothesis": "Replacing question with field+colon and doubling the smoothing prior will lower later-year Brier loss for open access at retrieval relative to the active search.",
+      "program": {
+        "partitions": [
+          "field",
+          "words",
+          "colon",
+          "colon+field"
+        ],
+        "prior": 48,
+        "quantile": 0.5,
+        "risk": 0.0,
+        "threshold": 0.0
+      },
+      "rationale": "Training availability ranged from 117/400 to 229/400 across query groups, and 327 titles contained colons versus 19 with question marks. The rejected field+words trial with risk 0.5 increased loss in 2019 and tied in 2020, motivating a different interaction with stronger smoothing and zero risk penalty."
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "scientist",
+    "topic": "open_access",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "0709be5035a73331b31bfc57f4b4446f074154ceffbd5a9b9887c6f5c10d3327",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:33:48.000555+00:00",
+      "https_retry": true,
+      "input_tokens": 14761,
+      "output_tokens": 656,
+      "prompt_sha256": "42ffb7b2b278f14ff1e555218b25cecfdf2c104a9d754c068aea1e8727d88a1d",
+      "reasoning_output_tokens": 463,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 105.204,
+      "stage": "scientist",
+      "started": "2026-12-26T04:32:02.796149+00:00",
+      "total_tokens": 15417,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  },
+  {
+    "id": "7be7deacbeb74ea1a29a62c3a76e0160",
+    "parent_id": "30ee1a7eb4a64274a4e24738f17dca6a",
+    "response": {
+      "falsifier": "Nonpositive paired gain at the current gate or on the independent later-year audit refutes the proposed improvement.",
+      "hypothesis": "Replacing the colon-only probe with colon+words and subtracting half a journal-clustered standard error from calibration gain when ranking probes will lower later-year Brier loss for open access at retrieval relative to the active search.",
+      "program": {
+        "partitions": [
+          "field",
+          "words",
+          "colon+field",
+          "colon+words"
+        ],
+        "prior": 48,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "rationale": "Training availability was higher for longer titles (424/778) and lower for titles containing colons (215/504) than overall (848/1800), motivating joint stratification. The field+words search with prior 24 and risk 0.5 failed its gate and tied on audit, so this proposal retests the penalty while retaining the accepted colon+field probe and prior 48."
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "scientist",
+    "topic": "open_access",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "fdbb2ebe93f16f1901c287d5294d9d36070c8dd6aa91814ed495dcc7b44669aa",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:35:30.941806+00:00",
+      "https_retry": true,
+      "input_tokens": 14981,
+      "output_tokens": 566,
+      "prompt_sha256": "61ce0e51638c6424a87bbedef90f492531a2c67e1b8a086a9622dba09d8347ff",
+      "reasoning_output_tokens": 351,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 102.867,
+      "stage": "scientist",
+      "started": "2026-12-26T04:33:48.074729+00:00",
+      "total_tokens": 15547,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  },
+  {
+    "id": "20b6d97161de48b299ce0994dfce5cf3",
+    "parent_id": "7be7deacbeb74ea1a29a62c3a76e0160",
+    "response": {
+      "finding": "The only accepted policy lowered Brier loss for predicting open access at retrieval in the 2021 gate and 2022 audit. On the 2025 holdout sample, generations 0 and 1 matched the reference, while generations 2 and 3 both gained 0.0000325.",
+      "limitation": "The holdout gain was smaller than its standard error of 0.0000881, so local acceptance does not establish sustained improvement.",
+      "next_question": "How did the 2025 Brier gain vary across the three sampled fields?"
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "researcher",
+    "topic": "open_access",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "6ebfc3840f2bcbe23160cea5cde86075f3800c51680888089242108a9081ae27",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:37:10.471495+00:00",
+      "https_retry": true,
+      "input_tokens": 15205,
+      "output_tokens": 457,
+      "prompt_sha256": "9bafd85c858980d98525dc1e0c10d450279c89a7a46c6aa47385a803b1a483d8",
+      "reasoning_output_tokens": 331,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 99.353,
+      "stage": "researcher",
+      "started": "2026-12-26T04:35:31.118038+00:00",
+      "total_tokens": 15662,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  }
+]

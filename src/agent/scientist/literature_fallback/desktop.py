@@ -44,7 +44,7 @@ def _events(row, lines):
     return answer
 
 
-def request(row, prompt, fields):
+def request(row, prompt, fields, *, evidence=False):
     exe = os.environ.get("CODEX_APP_RUNTIME_CLI_PATH")
     if not exe:
         row["error"] = "desktop_unavailable"
@@ -100,11 +100,48 @@ def request(row, prompt, fields):
             "schema.json",
             "-",
         ]
+        if evidence:
+            # This profile can only propose a data structure. Do not offer a shell.
+            command[2:2] = [
+                "--model", "gpt-6.3-astra", "-c", 'model_reasoning_effort="ultra"',
+                "--disable", "shell_tool", "--disable", "multi_agent",
+            ]
+            row.update(requested="gpt-6.3-astra", effort="ultra")
         try:
-            proc = subprocess.run(command, input=prompt.encode(), cwd=tmp, env=env, capture_output=True, timeout=170)
+            proc = subprocess.run(command, input=prompt.encode(), cwd=tmp, env=env, capture_output=True,
+                                  timeout=360 if evidence else 170)
         except subprocess.TimeoutExpired as exc:
             _events(row, (exc.stdout or b"").splitlines())
             row["error"] = "timeout"
             return None
         row["exit"] = proc.returncode
-        return _events(row, proc.stdout.splitlines())
+        lines = proc.stdout.splitlines()
+        if evidence:
+            lines = _transport_notices(row, lines)
+        return _events(row, lines)
+
+
+def _transport_notices(row, lines):
+    """A completed turn can include reconnect notices and an HTTPS transport switch."""
+    messages = []
+    for line in lines:
+        try:
+            event = json.loads(line)
+        except (ValueError, UnicodeError):
+            messages.append(line)
+            continue
+        if isinstance(event, dict):
+            item = event.get("item")
+            if (event.get("type") == "error" and isinstance(event.get("message"), str)
+                    and event["message"].startswith("Reconnecting... ")):
+                row["reconnections"] = row.get("reconnections", 0) + 1
+                continue
+            if (event.get("type") == "item.completed" and isinstance(item, dict)
+                    and item.get("type") == "error" and item.get("severity") == "warning"
+                    and str(item.get("message")).startswith("Falling back from WebSockets to HTTPS")):
+                row["https_retry"] = True
+                continue
+            if event.get("type") == "turn.failed" and "model_not_found" in line.decode(errors="replace"):
+                row["model_unavailable"] = True
+        messages.append(line)
+    return messages

@@ -1,0 +1,43 @@
+{
+  "stage": "collection",
+  "status": "aborted_before_freeze",
+  "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein structure\"",
+  "endpoint": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "result_type": "lite",
+  "page_size": 500,
+  "message": "Insufficient eligible records for protein_structure/2025: 0 of 100",
+  "completed_strata_prior_to_abort": 24,
+  "rows_published": 0,
+  "outcome_analysis": "None",
+  "resolution": "Replaced the phrase protein structure with structural biology for the same field ID in all years. Recollected all strata and retained the original reference-corpus exclusions. The diagnostic below checked availability after metadata validation and prior exclusions, before deduplication within the new sample. No label proportions were used.",
+  "eligibility_check_2025": [
+    {
+      "phrase": "protein structure",
+      "utc": "2026-12-26T04:26:48+00:00",
+      "received": 500,
+      "eligible": 0,
+      "response_sha256": "019a83bb212d544c934d244752630bf6f63ff59bec30f2cf5023b6a4898c9e5a"
+    },
+    {
+      "phrase": "structural biology",
+      "utc": "2026-12-26T04:26:35+00:00",
+      "received": 500,
+      "eligible": 407,
+      "response_sha256": "8ca5ef985ea691d5bdf6281313bebacfe16f54e61e7c0abf6987b151dcf5880f"
+    },
+    {
+      "phrase": "proteomics",
+      "utc": "2026-12-26T04:26:35+00:00",
+      "received": 500,
+      "eligible": 474,
+      "response_sha256": "a028fae1cbce5c45d756c235c1b1d107f5c0a825ae4d22167b31df5e32ce19b8"
+    },
+    {
+      "phrase": "bioinformatics",
+      "utc": "2026-12-26T04:26:35+00:00",
+      "received": 500,
+      "eligible": 488,
+      "response_sha256": "e9d71a1e6bf06784553bf9d96f27be9ce882e66d23981983c40b4638940d9e2b"
+    }
+  ]
+}

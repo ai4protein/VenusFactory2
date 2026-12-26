@@ -1,0 +1,17 @@
+{
+  "falsifier": "The hypothesis is refuted if paired gain on later years is nonpositive under the unchanged gate or if the independent later audit yields nonpositive gain.",
+  "hypothesis": "Replacing the three-way probe with a length-only probe and penalizing uncertain calibration gains will lower later-year Brier loss relative to the active search.",
+  "program": {
+    "partitions": [
+      "field",
+      "field+words",
+      "colon+field",
+      "words"
+    ],
+    "prior": 10,
+    "quantile": 0.5,
+    "risk": 0.5,
+    "threshold": 0.0
+  },
+  "rationale": "Training samples show a larger review indexing gap by title length than by colon use, alongside substantial variation across fields, supporting simpler probes with uncertainty penalties. No prior trials were reported."
+}

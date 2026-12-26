@@ -1,0 +1,213 @@
+[
+  {
+    "id": "0184410f91014d2d9b36d4662585c9a7",
+    "parent_id": null,
+    "response": {
+      "caution": "Equal sampling across fields may misrepresent their relative prevalence in Europe PMC, limiting generalizability.",
+      "observation": "In the pooled 2017–2018 sample, review indexing was highest in protein structure (85/200), followed by proteomics (45/200) and bioinformatics (28/200).",
+      "question": "Do field-specific review rates estimated from 2017–2018 yield lower Brier loss than the pooled review rate in each subsequent year?"
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "agent",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "36fd750155f10f64dac3b3bc91954351272f26cdab81274bbe490552b2024b8d",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:30:19.441958+00:00",
+      "https_retry": true,
+      "input_tokens": 14284,
+      "output_tokens": 267,
+      "prompt_sha256": "35f44dbac5a11e0e28e9a9bebc6a56bd16349dfba645b9b335d1c28edcab3e96",
+      "reasoning_output_tokens": 157,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 97.286,
+      "stage": "agent",
+      "started": "2026-12-26T04:28:42.156424+00:00",
+      "total_tokens": 14551,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  },
+  {
+    "id": "df2c7075feeb4e198efdbf740ac1c469",
+    "parent_id": "0184410f91014d2d9b36d4662585c9a7",
+    "response": {
+      "falsifier": "Nonpositive paired gain at the current gate or nonpositive gain in the independent later audit refutes the proposed improvement for this round.",
+      "hypothesis": "Replacing standalone punctuation probes with field-by-length and field-by-colon probes and reducing smoothing should increase Brier gain over the pooled rate in each later year.",
+      "program": {
+        "partitions": [
+          "field",
+          "words",
+          "field+words",
+          "colon+field"
+        ],
+        "prior": 16,
+        "quantile": 0.5,
+        "risk": 0.0,
+        "threshold": 0.0
+      },
+      "rationale": "Training review rates ranged from 28/200 to 85/200 across fields, and longer titles had fewer indexed reviews proportionally (32/242) than the sample overall (158/600). No prior trials were reported."
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "scientist",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "60c7a01e9d6f823919d89cb45ef7c39c833df2d5e8e9c8274722aec6611943d1",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:32:02.884676+00:00",
+      "https_retry": true,
+      "input_tokens": 14566,
+      "output_tokens": 516,
+      "prompt_sha256": "94638801098c1356605960e3c6e1b8b4063a263d5bc2d043846011824f6f105f",
+      "reasoning_output_tokens": 343,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 103.402,
+      "stage": "scientist",
+      "started": "2026-12-26T04:30:19.482451+00:00",
+      "total_tokens": 15082,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  },
+  {
+    "id": "c3637e3bb959416e9f5e5d39984f0eab",
+    "parent_id": "df2c7075feeb4e198efdbf740ac1c469",
+    "response": {
+      "falsifier": "The hypothesis is refuted if paired gain over the active search is nonpositive at the current gate or in the independent later-year audit.",
+      "hypothesis": "Adding title length to the field-by-colon probe, reducing smoothing and penalizing uncertain gains should lower Brier loss relative to the active search in later samples.",
+      "program": {
+        "partitions": [
+          "field",
+          "words",
+          "field+words",
+          "colon+field+words"
+        ],
+        "prior": 8,
+        "quantile": 0.5,
+        "risk": 0.5,
+        "threshold": 0.0
+      },
+      "rationale": "Training review indexing varied by field (51/400 to 160/400) and was less frequent for longer titles (66/498 versus 303/1200 overall), supporting a joint probe. The only prior trial gained in both 2019 and 2020, with no rejection or reversal reported."
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "scientist",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "a9af07b3afac4ace4cda231e5e6c6f914db54dfb45dd4d45ad31e4a7b4bbc549",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:33:50.557538+00:00",
+      "https_retry": true,
+      "input_tokens": 14761,
+      "output_tokens": 793,
+      "prompt_sha256": "7db1e6b894072ba8997f9a5b0c52c5e08dbe02ee1d3fdfab332a4156640bffd2",
+      "reasoning_output_tokens": 600,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 107.62,
+      "stage": "scientist",
+      "started": "2026-12-26T04:32:02.937382+00:00",
+      "total_tokens": 15554,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  },
+  {
+    "id": "7bbbfdd1763e4b98969972739f0a7e05",
+    "parent_id": "c3637e3bb959416e9f5e5d39984f0eab",
+    "response": {
+      "falsifier": "A nonpositive paired gain against the active search at the current gate or a nonpositive gain in the independent later audit refutes the hypothesis this round.",
+      "hypothesis": "Replacing the length-only probe with a joint field, length and question-mark probe while increasing smoothing and the uncertainty penalty will lower Brier loss for review indexing in later samples.",
+      "program": {
+        "partitions": [
+          "field",
+          "field+words",
+          "colon+field+words",
+          "field+question+words"
+        ],
+        "prior": 12,
+        "quantile": 0.5,
+        "risk": 0.75,
+        "threshold": 0.0
+      },
+      "rationale": "Training review rates varied by field, and question-mark titles had a higher review proportion (14/31) than the overall sample (464/1800). Both prior trials passed without reversal, but smaller gains in the second trial and sparse question-mark titles motivate greater caution."
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "scientist",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "826bd5be7756dbc77ee6be957742715981b1f565c6132cc3fed062cd043b3549",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:35:37.367029+00:00",
+      "https_retry": true,
+      "input_tokens": 14985,
+      "output_tokens": 740,
+      "prompt_sha256": "cfb6e009539992e06f265022cdf67b34fb7ce8c1a247ab0efb2cb55cfc2e46c4",
+      "reasoning_output_tokens": 546,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 106.716,
+      "stage": "scientist",
+      "started": "2026-12-26T04:33:50.651282+00:00",
+      "total_tokens": 15725,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  },
+  {
+    "id": "3735af70872f44fa9693876bae2536c9",
+    "parent_id": "7bbbfdd1763e4b98969972739f0a7e05",
+    "response": {
+      "finding": "All three updates were accepted locally. On the 300-record 2025 holdout, Brier gains for predicting Review indexing were 0.01792, 0.01803 and 0.01788 for generations 1–3 relative to generation 0, showing no sustained improvement after generation 1.",
+      "limitation": "The reported standard errors cover comparisons with generation 0, leaving uncertainty about differences between successive generations.",
+      "next_question": "Did generation 3 outperform generation 2 in any field despite its slightly higher overall Brier loss?"
+    },
+    "snapshot": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+    "step": "researcher",
+    "topic": "review_indexing",
+    "usage": {
+      "actual_model": null,
+      "answer_sha256": "c61bc1f18095fd4d93230aa0be69dbda0bf9a0bd87069f56f0d7c9c2f4acdcbf",
+      "cached_input_tokens": 0,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit": 0,
+      "finished": "2026-12-26T04:37:10.585233+00:00",
+      "https_retry": true,
+      "input_tokens": 15223,
+      "output_tokens": 424,
+      "prompt_sha256": "322a901306de331005e76bd0d0fce96a677b6aaa1bc886a1d2e8808be1d48c83",
+      "reasoning_output_tokens": 299,
+      "reconnections": 4,
+      "requested": "gpt-6.3-astra",
+      "route": "desktop",
+      "seconds": 92.975,
+      "stage": "researcher",
+      "started": "2026-12-26T04:35:37.609767+00:00",
+      "total_tokens": 15647,
+      "valid_response": true,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  }
+]

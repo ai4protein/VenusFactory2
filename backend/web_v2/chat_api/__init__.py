@@ -33,12 +33,14 @@ from backend.web_v2.chat_api.quota import router as quota_router
 from backend.web_v2.chat_api.session_files import router as session_files_router
 from backend.web_v2.chat_api.sessions import router as sessions_router
 from backend.web_v2.chat_api.science_goals import router as science_goals_router
+from backend.web_v2.evidence_api import router as evidence_router
 
 router = APIRouter(prefix="/api/chat", tags=["chat-v2"])
 for _sub in (
     sessions_router,
     session_files_router,
     science_goals_router,
+    evidence_router,
     attachments_router,
     messages_router,
     interactive_router,

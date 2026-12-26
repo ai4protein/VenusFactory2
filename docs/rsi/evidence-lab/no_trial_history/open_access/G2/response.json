@@ -1,0 +1,17 @@
+{
+  "falsifier": "The change is refuted if paired Brier gain over the active search is nonpositive on later years or if the independent subsequent audit fails to retain positive gain.",
+  "hypothesis": "Retaining field in every probe, testing joint title strata, reducing smoothing and penalizing uncertain gains will lower later-year Brier loss for open access at retrieval relative to the active search.",
+  "program": {
+    "partitions": [
+      "field",
+      "field+words",
+      "colon+field",
+      "colon+field+words"
+    ],
+    "prior": 12,
+    "quantile": 0.5,
+    "risk": 1.0,
+    "threshold": 0.0
+  },
+  "rationale": "Training open access rates ranged from 117/400 to 229/400 across fields, and longer titles had a higher rate (238/498) than the overall sample (494/1200). Only 19 titles contained question marks, and no prior trials were reported to assess rejection or reversal."
+}

@@ -1,0 +1,17 @@
+{
+  "falsifier": "Nonpositive paired Brier gain over the active search at either the current gate or the independent later-year audit refutes the hypothesis this round.",
+  "hypothesis": "Searching field-specific title length and colon strata with stronger smoothing and a journal-clustered uncertainty penalty will lower later-year Brier loss relative to the active search.",
+  "program": {
+    "partitions": [
+      "field",
+      "field+words",
+      "colon+field",
+      "colon+field+words"
+    ],
+    "prior": 32,
+    "quantile": 0.5,
+    "risk": 0.25,
+    "threshold": 0.0
+  },
+  "rationale": "Training sample open access at retrieval varied across query groups from 216/600 to 374/600 and was more frequent among longer titles (424/778) than overall (848/1800). Only 31 titles contained question marks, and no prior trials were reported."
+}

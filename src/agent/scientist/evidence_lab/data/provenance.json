@@ -1,0 +1,477 @@
+{
+  "source": "Europe PMC",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "started_utc": "2026-12-26T04:26:56+00:00",
+  "fields": {
+    "protein_structure": "structural biology",
+    "proteomics": "proteomics",
+    "bioinformatics": "bioinformatics"
+  },
+  "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "target_per_stratum": 100,
+  "previous_samples": [
+    {
+      "path": "scientist-review-v4/dataset/records.jsonl",
+      "sha256": "485c501801c0491f49a67adae0670c82a59309b1350f5343f40d3671462cdb2b",
+      "rows": 26563
+    },
+    {
+      "path": "scientist-protein-evidence-v5/input/records.jsonl",
+      "sha256": "e49837019971b5e127c140989ddb55493ca80b25939d1b2f5e47377e9a7c1095",
+      "rows": 2932
+    },
+    {
+      "path": "scientist-codex-pilot/input/records.jsonl",
+      "sha256": "76fef2f61231f6d2a284a09752fdf10399462740598fc171a27b06166dda1300",
+      "rows": 3722
+    }
+  ],
+  "sampling": "First lite search page per query in default Europe PMC order. Select by increasing SHA-256 of decimal PMID within each page. Prioritise earlier publication years and then protein_structure, proteomics, bioinformatics. Exclude shared PMIDs, nonempty lowercased DOIs and normalised title hashes across the three prior corpora and previously selected rows.",
+  "definitions": {
+    "id": "MED/PMID. Resolve at https://europepmc.org/article/MED/{PMID}",
+    "journal": "First 20 SHA-256 hex digits of whitespace-normalised casefolded journalTitle",
+    "words": "Number of runs of Unicode letters or digits in the indexed title",
+    "question": "Presence of ASCII question mark in the title",
+    "colon": "Presence of ASCII colon in the title",
+    "review": "Exact token review in semicolon-separated casefolded pubType",
+    "open_access": "Europe PMC isOpenAccess=Y at collection",
+    "year": "Europe PMC pubYear",
+    "field": "Membership in a title or abstract phrase search, assigned before analysis"
+  },
+  "limitations": [
+    "Retrospective metadata sample. Indexing, review labels and open-access status may change over time.",
+    "Fixed quotas, first-page ranking, missing metadata and deduplication affect representativeness.",
+    "The same journal can appear in several years and fields. Search topics can overlap.",
+    "Metadata indicators describe publishing and indexing. They do not measure experimental efficacy."
+  ],
+  "pages": [
+    {
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"structural biology\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2017+AND+TITLE_ABS%3A%22structural+biology%22&format=json&resultType=lite&pageSize=500",
+      "year": 2017,
+      "field": "protein_structure",
+      "utc": "2026-12-26T04:27:00+00:00",
+      "response_sha256": "625edbd9ae7e28fceb06f0a37168b7fd9b9c5f18cfeefce427bb29b3ede5077c",
+      "hits": 332,
+      "received": 332,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 227,
+        "prior_corpus": 5
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"proteomics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2017+AND+TITLE_ABS%3A%22proteomics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2017,
+      "field": "proteomics",
+      "utc": "2026-12-26T04:27:01+00:00",
+      "response_sha256": "c9921005925563269629916b7f8f93adaf027f7e2bbf2f5ae900b04594124561",
+      "hits": 2876,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 399,
+        "duplicate": 1
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"bioinformatics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2017+AND+TITLE_ABS%3A%22bioinformatics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2017,
+      "field": "bioinformatics",
+      "utc": "2026-12-26T04:27:01+00:00",
+      "response_sha256": "edd24256b1fba30feca307615e6e555c06cd902e1428ccc997f3bf27e2a969f2",
+      "hits": 4220,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "prior_corpus": 2,
+        "over_quota": 395
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"structural biology\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE_ABS%3A%22structural+biology%22&format=json&resultType=lite&pageSize=500",
+      "year": 2018,
+      "field": "protein_structure",
+      "utc": "2026-12-26T04:27:05+00:00",
+      "response_sha256": "7bf510f79334f6e27fb41ad4cbd69df51c111789416d60954d893da079fb49fc",
+      "hits": 324,
+      "received": 324,
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "over_quota": 221
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"proteomics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE_ABS%3A%22proteomics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2018,
+      "field": "proteomics",
+      "utc": "2026-12-26T04:27:06+00:00",
+      "response_sha256": "1e6c49d43987588525b714795ddcd9c3952b3c8d933693fba508e166af611c6d",
+      "hits": 3009,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 399
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"bioinformatics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2018+AND+TITLE_ABS%3A%22bioinformatics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2018,
+      "field": "bioinformatics",
+      "utc": "2026-12-26T04:27:06+00:00",
+      "response_sha256": "2bb0fe99bba28575b4a42aeb194345983cba40ad8ebff0fbef25d697520fcde0",
+      "hits": 5033,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "over_quota": 397,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"structural biology\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE_ABS%3A%22structural+biology%22&format=json&resultType=lite&pageSize=500",
+      "year": 2019,
+      "field": "protein_structure",
+      "utc": "2026-12-26T04:27:10+00:00",
+      "response_sha256": "8ac21dfdea1fff08ca5082ba0aa8dea7298c40d9534fd091e34073a874b36028",
+      "hits": 417,
+      "received": 417,
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 311
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"proteomics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE_ABS%3A%22proteomics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2019,
+      "field": "proteomics",
+      "utc": "2026-12-26T04:27:13+00:00",
+      "response_sha256": "2877a557ed70771016e4f88976ffe2b34248c6b2ae3a12594e9422704c9f3d9d",
+      "hits": 3443,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 397,
+        "duplicate": 1,
+        "invalid_or_missing": 2
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"bioinformatics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2019+AND+TITLE_ABS%3A%22bioinformatics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2019,
+      "field": "bioinformatics",
+      "utc": "2026-12-26T04:27:12+00:00",
+      "response_sha256": "83a03477848f3361b41db2337d2bbd602ac0f8c4e1110ea9379a9eb94fadcc88",
+      "hits": 6393,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "over_quota": 396,
+        "invalid_or_missing": 1
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"structural biology\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2020+AND+TITLE_ABS%3A%22structural+biology%22&format=json&resultType=lite&pageSize=500",
+      "year": 2020,
+      "field": "protein_structure",
+      "utc": "2026-12-26T04:27:15+00:00",
+      "response_sha256": "03ad8a5e5d5cce47a6bb833c4a19e4ff7b081855e1f3de53d2c7411a19c2d872",
+      "hits": 436,
+      "received": 436,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 336
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"proteomics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2020+AND+TITLE_ABS%3A%22proteomics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2020,
+      "field": "proteomics",
+      "utc": "2026-12-26T04:27:17+00:00",
+      "response_sha256": "3a7b954458280206c7364a58a8ef61454860b7f33e87dfdf4828024db7d2caba",
+      "hits": 3814,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 399,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"bioinformatics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2020+AND+TITLE_ABS%3A%22bioinformatics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2020,
+      "field": "bioinformatics",
+      "utc": "2026-12-26T04:27:18+00:00",
+      "response_sha256": "62d90a52d420eeab3318e2395f88cc4f6ce6558795b3034f3f81ac15b74582f2",
+      "hits": 7532,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 4,
+        "prior_corpus": 3,
+        "over_quota": 393
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"structural biology\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE_ABS%3A%22structural+biology%22&format=json&resultType=lite&pageSize=500",
+      "year": 2021,
+      "field": "protein_structure",
+      "utc": "2026-12-26T04:27:20+00:00",
+      "response_sha256": "dadbeee67d0e2a016d778950aab7eb72086e82e078d9f2b6119ba1dde41628f6",
+      "hits": 487,
+      "received": 487,
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 383
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"proteomics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE_ABS%3A%22proteomics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2021,
+      "field": "proteomics",
+      "utc": "2026-12-26T04:27:22+00:00",
+      "response_sha256": "80544d6589737a85e3037aecccf9172454ff73fd6f9d25830c352548186f03f0",
+      "hits": 4621,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 398,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"bioinformatics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2021+AND+TITLE_ABS%3A%22bioinformatics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2021,
+      "field": "bioinformatics",
+      "utc": "2026-12-26T04:27:24+00:00",
+      "response_sha256": "5588c850b13a4153b5d9f535bf2d84bdcfdaf148a75d5a5d297086429194e565",
+      "hits": 8912,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 4,
+        "over_quota": 395,
+        "invalid_or_missing": 1
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"structural biology\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE_ABS%3A%22structural+biology%22&format=json&resultType=lite&pageSize=500",
+      "year": 2022,
+      "field": "protein_structure",
+      "utc": "2026-12-26T04:27:26+00:00",
+      "response_sha256": "2adb5bf4055258212063a37f9444ffc1c283c9481ddee52875aa9f59f5af1161",
+      "hits": 477,
+      "received": 477,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 371,
+        "prior_corpus": 4,
+        "invalid_or_missing": 1,
+        "duplicate": 1
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"proteomics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE_ABS%3A%22proteomics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2022,
+      "field": "proteomics",
+      "utc": "2026-12-26T04:27:28+00:00",
+      "response_sha256": "097ca1fb70099b1781e2835b6b801249c1ceb9d01bbe4a7159f79c8c7fd3fbee",
+      "hits": 4788,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 400
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"bioinformatics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2022+AND+TITLE_ABS%3A%22bioinformatics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2022,
+      "field": "bioinformatics",
+      "utc": "2026-12-26T04:27:29+00:00",
+      "response_sha256": "10c352dc2248ece8def41ad27eba6546b4c17ded4488ed8bbe1e6ca3c1afcb4f",
+      "hits": 9713,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 399,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"structural biology\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE_ABS%3A%22structural+biology%22&format=json&resultType=lite&pageSize=500",
+      "year": 2023,
+      "field": "protein_structure",
+      "utc": "2026-12-26T04:27:32+00:00",
+      "response_sha256": "561fb3cff129553c06f615203b09184e0b36829a6093037e845e350132b8d452",
+      "hits": 467,
+      "received": 467,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 359,
+        "prior_corpus": 4,
+        "duplicate": 4
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"proteomics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE_ABS%3A%22proteomics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2023,
+      "field": "proteomics",
+      "utc": "2026-12-26T04:27:34+00:00",
+      "response_sha256": "ba3797b89e39555e72893e54f309f83b5f17048ba6976f52c7f63084cd7cd888",
+      "hits": 4778,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 400
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"bioinformatics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2023+AND+TITLE_ABS%3A%22bioinformatics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2023,
+      "field": "bioinformatics",
+      "utc": "2026-12-26T04:27:34+00:00",
+      "response_sha256": "4319fa5c30162910afa5aa9ce13ed5e794aee132609dd7be0a373bd364770ca7",
+      "hits": 8573,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "over_quota": 396,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"structural biology\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2024+AND+TITLE_ABS%3A%22structural+biology%22&format=json&resultType=lite&pageSize=500",
+      "year": 2024,
+      "field": "protein_structure",
+      "utc": "2026-12-26T04:27:39+00:00",
+      "response_sha256": "70035a913fd5e058c5635f996ac45c9ce33fe8b821caf0988426be7bd27eb5d1",
+      "hits": 459,
+      "received": 459,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 353,
+        "prior_corpus": 6
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"proteomics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2024+AND+TITLE_ABS%3A%22proteomics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2024,
+      "field": "proteomics",
+      "utc": "2026-12-26T04:27:39+00:00",
+      "response_sha256": "a667c8ad74ba3fcca32ead5c6eb4935aac1403f01cd8ac0994fd9f1e06c31fa8",
+      "hits": 5395,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 400
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"bioinformatics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2024+AND+TITLE_ABS%3A%22bioinformatics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2024,
+      "field": "bioinformatics",
+      "utc": "2026-12-26T04:27:40+00:00",
+      "response_sha256": "b6c986d21e7a064a45044c79040b6fa441ae7821ff466d85bd44818334f36707",
+      "hits": 9274,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "over_quota": 398
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"structural biology\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2025+AND+TITLE_ABS%3A%22structural+biology%22&format=json&resultType=lite&pageSize=500",
+      "year": 2025,
+      "field": "protein_structure",
+      "utc": "2026-12-26T04:27:43+00:00",
+      "response_sha256": "f3a0502d6632992dc116fdc747f90ff580184a31358e98be0ae2edaf8203445e",
+      "hits": 649,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 93,
+        "over_quota": 307
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"proteomics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2025+AND+TITLE_ABS%3A%22proteomics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2025,
+      "field": "proteomics",
+      "utc": "2026-12-26T04:27:43+00:00",
+      "response_sha256": "04f0d95900b6106d75cb1ca85a0aa7fc9ec40024979b5f6f318ba50dcf66a544",
+      "hits": 6713,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 26,
+        "duplicate": 1,
+        "over_quota": 373
+      }
+    },
+    {
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"bioinformatics\"",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3AMED+AND+PUB_YEAR%3A2025+AND+TITLE_ABS%3A%22bioinformatics%22&format=json&resultType=lite&pageSize=500",
+      "year": 2025,
+      "field": "bioinformatics",
+      "utc": "2026-12-26T04:27:46+00:00",
+      "response_sha256": "259d6df8613c915a372754bc68f426cf585b6fe426efbec0858cf20d830326bb",
+      "hits": 10959,
+      "received": 500,
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "prior_corpus": 12,
+        "over_quota": 385
+      }
+    }
+  ],
+  "request_failures": [],
+  "sha256": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47",
+  "rows": 2700,
+  "snapshot_utc": "2026-12-26T04:27:46+00:00"
+}

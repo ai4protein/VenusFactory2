@@ -61,6 +61,10 @@ class OnlineVisibility:
 
 def guard_generic_file(path):
     """Conversation files must use an authenticated conversation file endpoint."""
+    sessions_db = os.getenv('VENUSFACTORY_SESSION_DB_PATH') or Path(__file__).resolve().parents[2] / 'data/chat_sessions.db'
+    notebooks = Path(sessions_db).resolve().parent / 'evidence-notebooks'
+    if Path(path).resolve().is_relative_to(notebooks):
+        raise FileNotFoundError('Use the conversation evidence endpoint')
     if not is_online():
         return
     from mcp_tools.common.common_utils import get_web_v2_root_dir, get_temp_outputs_base_dir

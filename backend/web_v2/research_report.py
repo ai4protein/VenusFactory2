@@ -400,7 +400,8 @@ def reference_entry(sources, accession):
     return {}
 
 
-async def complete(model_id, messages, output_tokens=3000, *, review_binding=None, on_observation=None):
+async def complete(model_id, messages, output_tokens=3000, *, review_binding=None, on_observation=None,
+                   on_usage=None):
     from agent.harness.free_catalog import free_routes
     from agent.rsi.engine.model_access import authorize_model
     from agent.rsi.engine.openrouter_policy import is_openrouter, enforce_free_request, verify_free_response
@@ -446,6 +447,8 @@ async def complete(model_id, messages, output_tokens=3000, *, review_binding=Non
                             raise ValueError('Model response is too large')
         obj = json.loads(raw)
         observation.usage = obj.get('usage')
+        if on_usage is not None:
+            on_usage(observation.usage)
         if is_openrouter(b.base_url):
             verify_free_response(bytes(raw), False, b.model)
         choice = obj.get('choices', [{}])[0]

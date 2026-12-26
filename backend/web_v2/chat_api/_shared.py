@@ -455,6 +455,11 @@ def _assert_session_access(state: dict[str, Any], request: Request) -> None:
             status_code=403,
             detail={"code": "SESSION_OWNER_MISMATCH", "message": "You do not have access to this session."},
         )
+    _assert_session_token(state, request)
+
+
+def _assert_session_token(state: dict[str, Any], request: Request) -> None:
+    """Verify a session capability, including for opt-in desktop integrations."""
     token = _extract_session_token(request)
     if not token:
         raise HTTPException(

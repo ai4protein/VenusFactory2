@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "ed34dc1908eeddbb02286df03d3e62eb93e9e838df55f3e5138018cab0fa8927",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T04:45:39.472690+00:00",
+  "https_retry": true,
+  "input_tokens": 14562,
+  "output_tokens": 701,
+  "prompt_sha256": "a4f59057d0861c7a51d122b0eae8b08fbbde1083d0fc92ed0f4db54f852eed3b",
+  "reasoning_output_tokens": 498,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "route": "desktop",
+  "seconds": 104.933,
+  "stage": "scientist",
+  "started": "2026-12-26T04:43:54.539720+00:00",
+  "total_tokens": 15263,
+  "valid_response": true,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

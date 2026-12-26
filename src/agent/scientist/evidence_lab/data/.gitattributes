@@ -1,0 +1,3 @@
+# The metadata reader verifies the SHA-256 of exact CSV bytes on every platform.
+*.csv text eol=lf
+*.json text eol=lf

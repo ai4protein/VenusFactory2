@@ -1,0 +1,17 @@
+{
+  "falsifier": "Nonpositive paired gain at the current gate or nonpositive gain in the independent later-year audit refutes the hypothesis.",
+  "hypothesis": "Replacing the words-only probe with field+words+colon and reducing the prior from 16 to 10 will lower Brier loss for review indexing on later samples.",
+  "program": {
+    "partitions": [
+      "field",
+      "field+words",
+      "colon+field",
+      "colon+field+words"
+    ],
+    "prior": 10,
+    "quantile": 0.5,
+    "risk": 0.0,
+    "threshold": 0.0
+  },
+  "rationale": "Training review frequencies differed across fields and title lengths, and the colon difference (97/327 versus 206/873) may persist within their joint strata. Weaker smoothing could preserve these differences, and no prior trials were reported."
+}

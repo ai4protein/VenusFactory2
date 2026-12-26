@@ -1,0 +1,5 @@
+topic,cohort,G,decision,gain_if_accepted,se
+open_access,original,1,reject,0.0,0.0
+open_access,original,3,reject,0.0,0.0
+open_access,external,1,reject,0.0,0.0
+open_access,external,3,reject,-0.00021373880003524212,0.00029994906551326125

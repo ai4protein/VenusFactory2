@@ -1,0 +1,13 @@
+# Analysis plan for the external check
+
+This is a retrospective, exploratory check. The protocol was written after seeing the first series of gate and audit decisions. No independent registration or prospective collection is claimed.
+
+Freeze the first three completed proposals for each original metadata task. The ancestor snapshot SHA-256 is `575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47`. The terminal Scientist records are `7bbbfdd1763e4b98969972739f0a7e05` (review indexing) and `7be7deacbeb74ea1a29a62c3a76e0160` (open access). The latter describes the state at retrieval. Each proposal is a change to a generator of four group-based estimators and its ranking or admission parameters. The hypothesis text describes a joint change. Its individual components are not separately identified.
+
+## Evaluation
+
+- Retain the two original outcomes. Use a separate set of articles from three query groups, mass spectrometry, cell biology and computational biology. Draw up to 100 per query and year for 2022–2025, excluding the prior snapshots before enrolment. Record incomplete sampling. Do not use the later data to edit a generator, a rule or a narrative prompt.
+- Refit each search from the same training observations in 2022–2023, rank four candidates and the constant option on 2024 and evaluate on 2025. Use the same code and parameter bounds as in the development study. Compare G0 with each inherited checkpoint using paired Brier loss. G0 is the fixed founder. Keep the same evaluation budget even for a repeated state. This measures transfer of an archived search procedure to new records, without transfer of the fitted parameters.
+- Show the pooled result and each of the three query groups. Keep the original chronological challenge separate. Also evaluate the proposed policies that were rejected in development as single-step alternatives. Replaying a discarded proposal does not reconstruct the later choices of a different agent.
+- Positive gain equals reference loss minus candidate loss. Report journal-clustered standard errors, conditional on the observed articles and realised policy paths. The same articles are used across outcomes. Adjacent gains are paired against the preceding checkpoint. A nonpositive adjacent gain is sufficient to rule out a strict monotone point trajectory for that endpoint. Three positive differences alone would still not establish a general increase in the capacity to self-improve.
+- Keep all attempts. Mark a strategy as a follow-up lead only when the endpoint has positive final gain over the founder on both original and external challenges. This is a descriptive triage decision, with no automatic changes to the running platform.

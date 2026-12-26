@@ -25,6 +25,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { chatSessionLocation, chatRouteKey } from "../lib/chatSessionRoute";
 import { ResearcherPanel, type ResearcherPanelHandle } from "../components/ResearcherPanel";
+import { ResearchNotebook } from "../components/ResearchNotebook";
 import "../researcher.css";
 import "../chat-layout.css";
 import { ChatNotice, useDismissibleError } from "../components/ChatNotice";
@@ -765,6 +766,14 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     goalRunning || Boolean(agentBlockedReason) || isWaitingForInteraction ||
     (!message.trim() && !files.length && !workspaceFiles.length);
   const composerHint = agentBlockedReason || modelSwitchNotice || undefined;
+  // Report route IDs are job IDs. Link to an existing chat rather than using a
+  // report identifier to read or write a chat notebook.
+  const latestChat = researcherMode && routeSessionId && researchReports.some(r => r.id === routeSessionId)
+    ? sessions.find(s => workspaceEnabled || s.chat_mode !== "science_expert") : undefined;
+  const notebookId = researcherMode ? latestChat?.session_id :
+    routeMode === chatMode && routeSessionId === sessionId && snapshot?.session_id === sessionId ? sessionId : "";
+  const notebook = notebookId && <ResearchNotebook key={notebookId} sessionId={notebookId} local={workspaceEnabled}
+    lang={lang} backToChat={latestChat && chatSessionLocation(lang, latestChat.session_id, latestChat.chat_mode || "science_agent")} />;
 
   return (
     <div className="chat-page" ref={chatLayoutRef} data-new-chat={isNewChat} data-research-mode={researcherMode ? "researcher" : chatMode}>
@@ -885,10 +894,10 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
           {isNewChat && routeMode === "science_agent" && <ChatSuggestions onPick={pickSuggestion} />}
         </section>
 
-        {researcherMode && <div className="chat-file-actions">{quotaPill}</div>}
+        {researcherMode && <div className="chat-file-actions">{quotaPill}{notebook}</div>}
         {!researcherMode && (
           <ConversationFiles sessionId={sessionId} running={running} goalRunning={goalRunning}
-            setRunning={setRunning} setError={setError} quota={quotaPill} />
+            setRunning={setRunning} setError={setError} quota={<>{quotaPill}{notebook}</>} />
         )}
       </section>
     </div>

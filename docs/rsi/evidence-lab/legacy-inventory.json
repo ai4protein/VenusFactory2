@@ -1,0 +1,151 @@
+{
+  "automatic_evidence": false,
+  "repository_hashes": "SHA-256 with LF line endings",
+  "pilot": {
+    "scope": "Europe PMC indexing pilot, exploratory single-decision evidence",
+    "inputs": {
+      "docs/rsi/codex-fallback/tokens.csv": "76c962584584bca0befd2bebf02a91bb9b638252e568ee381a18ad311783544b",
+      "docs/rsi/codex-fallback/decisions.csv": "bb5d16649705173900bf7eb39532ed5477ea18ba1f4a2fb776f5564490936ec5",
+      "docs/rsi/codex-fallback/all-events.csv": "8d9ac0b87600c8f020a81008f28e45f9695401cf0faa23f3c9cdf58a742b19f6",
+      "docs/rsi/codex-fallback/usage.json": "64d6f2a776e753500e18fd481a7e570307c90a31040c7c1b9bbf1044a4c35f17",
+      "docs/rsi/codex-fallback/provenance.json": "6f3df5f5b689e6017f41c93742d42418ddf7737121327680ce2c35fa98b7a7d1",
+      "docs/rsi/codex-fallback/extension.md": "e007405a5fb2ab7c5c16421ebbabef1744b8d76ad7bdfa48f6011dfe6331b3c5",
+      "docs/rsi/codex-fallback/README.md": "572547323effff8a14171b1cc8dadfb9edb8835e4c0fd5e6e16beb2c7b8c09fb"
+    },
+    "routes": {
+      "free": {
+        "attempts": 4,
+        "successful": 2,
+        "total_tokens": {
+          "reported_sum": 3736,
+          "unknown": 1
+        },
+        "failed": 2,
+        "measured_calls": 3,
+        "unknown_cost": 1,
+        "unknown_actual_model": 1
+      },
+      "codex": {
+        "attempts": 4,
+        "successful": 4,
+        "total_tokens": {
+          "reported_sum": 70155,
+          "unknown": 0
+        },
+        "failed": 0,
+        "measured_calls": 4,
+        "unknown_cost": 4,
+        "unknown_actual_model": 4
+      },
+      "all": {
+        "attempts": 8,
+        "successful": 6,
+        "total_tokens": {
+          "reported_sum": 73891,
+          "unknown": 1
+        },
+        "failed": 2,
+        "measured_calls": 7,
+        "unknown_cost": 5,
+        "unknown_actual_model": 5
+      }
+    },
+    "failed_call_rows": [
+      {
+        "csv_line": 2,
+        "route": "configured",
+        "error": "http_404",
+        "finish": "",
+        "total_tokens": null
+      },
+      {
+        "csv_line": 3,
+        "route": "router",
+        "error": "missing_or_oversize",
+        "finish": "length",
+        "total_tokens": 1680
+      }
+    ],
+    "other_incidents_by_stage": {
+      "collection": 2,
+      "offline verification": 1
+    },
+    "client_versions": [
+      "codex-cli 0.179.0"
+    ],
+    "model_checkpoint_verified": false,
+    "decisions": 768,
+    "reasons": {
+      "positive_margin": 75,
+      "insufficient_margin": 146,
+      "unchanged": 547
+    },
+    "eligible": 75,
+    "eligible_seeds": 52,
+    "router_candidate_agrees_with_original": 75,
+    "selected_by_capped_support": 15,
+    "stability_helped": 2,
+    "stability_harmed": 13
+  },
+  "exports": {
+    "byte_identical_groups": {
+      "tokens.csv": {
+        "sha256_bytes": "ab03cc40dd6fdf0aced1413c8916ff900047427a31482aaa2607e7f4246520d5",
+        "copies": [
+          "repo/docs/rsi/codex-fallback/tokens.csv",
+          "exports/scientist-codex-pilot/tokens.csv",
+          "exports/bib-art/evolution/article/supplementary_data/tokens.csv"
+        ]
+      },
+      "decisions.csv": {
+        "sha256_bytes": "19647b3755be7e004393891ea268791b6908bd0607d630ef88c87686461909ed",
+        "copies": [
+          "repo/docs/rsi/codex-fallback/decisions.csv",
+          "exports/scientist-codex-pilot/decisions.csv",
+          "exports/bib-art/evolution/article/supplementary_data/decisions.csv"
+        ]
+      },
+      "all-events.csv": {
+        "sha256_bytes": "22eb2f9ba72009aaeb9fbe7a7fe8a98b1f1c36049ba4e0544d5f5aac8f6f8ff0",
+        "copies": [
+          "repo/docs/rsi/codex-fallback/all-events.csv",
+          "exports/scientist-codex-pilot/all-events.csv",
+          "exports/bib-art/evolution/article/supplementary_data/all-events.csv"
+        ]
+      },
+      "historical-revision-counts.csv": {
+        "sha256_bytes": "eb4aef04ec56ae025bc47df56106d93c5a0dad3a55822450fd5fc26d602b4b94",
+        "copies": [
+          "exports/bib-next/history/historical-revision-counts.csv",
+          "exports/bib-art/evolution/article/supplementary_data/historical-revision-counts.csv"
+        ]
+      },
+      "historical-completion-patterns.csv": {
+        "sha256_bytes": "fa82be60f1833097d6c64ef76f7db04ffc3ef9d2359741f6baf8147e7a0bbdd9",
+        "copies": [
+          "exports/bib-next/history/historical-completion-patterns.csv",
+          "exports/bib-art/evolution/article/supplementary_data/historical-completion-patterns.csv"
+        ]
+      }
+    },
+    "history": {
+      "source": "exports/bib-next/history/audit.json",
+      "sha256_lf": "45485502cf8464262c784072703f79819a1195c85d364480fe8b0e33f34ce464",
+      "study_status": "failed",
+      "counts": {
+        "assigned": 54,
+        "development_complete": 23,
+        "budget_exhausted": 31,
+        "provisional_scores": 12,
+        "no_verified_candidate_at_scoring": 6,
+        "no_terminal_record": 36,
+        "independently_validated_scores": 0
+      },
+      "prediction_digest_matches": false,
+      "individual_predictions_available": false,
+      "cause": "undetermined",
+      "matching_summary_metrics": 4,
+      "paired_score_effect": null
+    }
+  }
+}
