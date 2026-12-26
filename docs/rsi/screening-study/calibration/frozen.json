@@ -1,0 +1,905 @@
+{
+  "files": {
+    "docs/rsi/screening-study/calibration/PROTOCOL.md": "227983c5bd564a495a909c9a213a6503af4f6095fa5b0b474918583bf378cd9a",
+    "docs/rsi/screening-study/governance/locked.json": "7396e36673c5674dd5205ae0f27c4168375078ec9f3dd1d59c337fccb4272d2b",
+    "docs/rsi/screening-study/locked.json": "3cf21d979c1d5a2b46abe9e9ca66f6a46d4b509f539b474eb2473913e90fcf15",
+    "docs/rsi/screening-study/rankings.json": "439452fa766dc928b1edb166c48e0ef1e2343948cd1c815acdf5f88e4f4703c8",
+    "scripts/evidence_lab/fetch_screen_2019.py": "1ff5d3f9d16d3ac78ce402ba496e7b15c1676aa86f833e5dff9b9dde1cbd9561",
+    "scripts/evidence_lab/score_screening.py": "0f12bbbb94624c4a522a6809531f10ba7b2df4664fb4e67cf1ebe77ec9db6ba7",
+    "scripts/evidence_lab/screen_2019_corpus.py": "357bbc6aa80b9d92cb550e298d27e82b54cac0281e4c330c6493146b6a8ff094",
+    "scripts/evidence_lab/screen_calibrate.py": "0c7cac5bcff87a81877ff50c504c8e7b44841d3934655f7333c4e293cb4152d4",
+    "scripts/evidence_lab/screen_directed.py": "91708e30ab54e9f4cf039a55d141770b64052ee2cfd93cad1b4c4507e8d8a733",
+    "src/agent/scientist/evidence_lab/governance_transfer.py": "4f19b769d5d2ad92c0721ea20026fd5a80fcbb2eab03f932ed80a8d474abb8e5",
+    "src/agent/scientist/evidence_lab/screen_calibration.py": "f0a8ff71e0c3fc69a1052946755da1c4951b7bad41f141a47b53384d7d8b3e73"
+  },
+  "fits": [
+    {
+      "blocks": 0,
+      "calibrated": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 10
+        },
+        "trials": 0
+      },
+      "chain": 1,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 1,
+      "simple": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 0
+        },
+        "trials": 0
+      }
+    },
+    {
+      "blocks": 0,
+      "calibrated": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 10
+        },
+        "trials": 0
+      },
+      "chain": 2,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 1,
+      "simple": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 0
+        },
+        "trials": 0
+      }
+    },
+    {
+      "blocks": 0,
+      "calibrated": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 10
+        },
+        "trials": 0
+      },
+      "chain": 3,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 1,
+      "simple": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 0
+        },
+        "trials": 0
+      }
+    },
+    {
+      "blocks": 0,
+      "calibrated": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 10
+        },
+        "trials": 0
+      },
+      "chain": 4,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 1,
+      "simple": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 0
+        },
+        "trials": 0
+      }
+    },
+    {
+      "blocks": 0,
+      "calibrated": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 10
+        },
+        "trials": 0
+      },
+      "chain": 5,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 1,
+      "simple": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 0
+        },
+        "trials": 0
+      }
+    },
+    {
+      "blocks": 0,
+      "calibrated": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 10
+        },
+        "trials": 0
+      },
+      "chain": 6,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 1,
+      "simple": {
+        "avoided": 0.0,
+        "changed": 0.0,
+        "gain": 0.0,
+        "missed": 0.0,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -10000,
+          "penalty": 0
+        },
+        "trials": 0
+      }
+    },
+    {
+      "blocks": 2,
+      "calibrated": {
+        "avoided": 0.0003942280382194685,
+        "changed": 0.005,
+        "gain": 0.00026771015642312895,
+        "missed": 0.00012651788179633951,
+        "rule": {
+          "audit": -50,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 5
+        },
+        "trials": 5400
+      },
+      "chain": 1,
+      "current": {
+        "audit": -50,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 5
+      },
+      "gen": 2,
+      "simple": {
+        "avoided": 0.00043463206431385904,
+        "changed": 0.0061111111111111106,
+        "gain": 0.0002544339199764974,
+        "missed": 0.00018019814433736155,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 0
+        },
+        "trials": 5400
+      }
+    },
+    {
+      "blocks": 2,
+      "calibrated": {
+        "avoided": 0.00043463206431385904,
+        "changed": 0.0061111111111111106,
+        "gain": 0.0002544339199764974,
+        "missed": 0.00018019814433736155,
+        "rule": {
+          "audit": -50,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 0
+        },
+        "trials": 5400
+      },
+      "chain": 2,
+      "current": {
+        "audit": -50,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 0
+      },
+      "gen": 2,
+      "simple": {
+        "avoided": 0.00043463206431385904,
+        "changed": 0.0061111111111111106,
+        "gain": 0.0002544339199764974,
+        "missed": 0.00018019814433736155,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 0
+        },
+        "trials": 5400
+      }
+    },
+    {
+      "blocks": 2,
+      "calibrated": {
+        "avoided": 0.0011066743116485039,
+        "changed": 0.015,
+        "gain": 0.0006638968161200001,
+        "missed": 0.0004427774955285038,
+        "rule": {
+          "audit": -25,
+          "carry": 50,
+          "gate": -786,
+          "penalty": -10
+        },
+        "trials": 5400
+      },
+      "chain": 3,
+      "current": {
+        "audit": -25,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": -10
+      },
+      "gen": 2,
+      "simple": {
+        "avoided": 0.00043463206431385904,
+        "changed": 0.0061111111111111106,
+        "gain": 0.0002544339199764974,
+        "missed": 0.00018019814433736155,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 0
+        },
+        "trials": 5400
+      }
+    },
+    {
+      "blocks": 2,
+      "calibrated": {
+        "avoided": 5.432710293821402e-05,
+        "changed": 0.0011111111111111111,
+        "gain": 1.8973567584678685e-05,
+        "missed": 3.535353535353534e-05,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 10
+        },
+        "trials": 5400
+      },
+      "chain": 4,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 2,
+      "simple": {
+        "avoided": 0.00043463206431385904,
+        "changed": 0.0061111111111111106,
+        "gain": 0.0002544339199764974,
+        "missed": 0.00018019814433736155,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 0
+        },
+        "trials": 5400
+      }
+    },
+    {
+      "blocks": 2,
+      "calibrated": {
+        "avoided": 5.432710293821402e-05,
+        "changed": 0.0011111111111111111,
+        "gain": 1.8973567584678685e-05,
+        "missed": 3.535353535353534e-05,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 10
+        },
+        "trials": 5400
+      },
+      "chain": 5,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 2,
+      "simple": {
+        "avoided": 0.00043463206431385904,
+        "changed": 0.0061111111111111106,
+        "gain": 0.0002544339199764974,
+        "missed": 0.00018019814433736155,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 0
+        },
+        "trials": 5400
+      }
+    },
+    {
+      "blocks": 2,
+      "calibrated": {
+        "avoided": 5.432710293821402e-05,
+        "changed": 0.0011111111111111111,
+        "gain": 1.8973567584678685e-05,
+        "missed": 3.535353535353534e-05,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 10
+        },
+        "trials": 5400
+      },
+      "chain": 6,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 2,
+      "simple": {
+        "avoided": 0.00043463206431385904,
+        "changed": 0.0061111111111111106,
+        "gain": 0.0002544339199764974,
+        "missed": 0.00018019814433736155,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -786,
+          "penalty": 0
+        },
+        "trials": 5400
+      }
+    },
+    {
+      "blocks": 4,
+      "calibrated": {
+        "avoided": 0.0009733572525929278,
+        "changed": 0.013055555555555555,
+        "gain": 0.0002967675798603011,
+        "missed": 0.0006765896727326267,
+        "rule": {
+          "audit": -10,
+          "carry": 50,
+          "gate": -700,
+          "penalty": 0
+        },
+        "trials": 10800
+      },
+      "chain": 1,
+      "current": {
+        "audit": -10,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 0
+      },
+      "gen": 3,
+      "simple": {
+        "avoided": 0.0009733572525929278,
+        "changed": 0.013055555555555555,
+        "gain": 0.0002967675798603011,
+        "missed": 0.0006765896727326267,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -700,
+          "penalty": 0
+        },
+        "trials": 10800
+      }
+    },
+    {
+      "blocks": 4,
+      "calibrated": {
+        "avoided": 0.0009909939368962788,
+        "changed": 0.013333333333333332,
+        "gain": 0.0003117587615181494,
+        "missed": 0.0006792351753781293,
+        "rule": {
+          "audit": -75,
+          "carry": 50,
+          "gate": -669,
+          "penalty": 1
+        },
+        "trials": 10800
+      },
+      "chain": 2,
+      "current": {
+        "audit": -75,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 1
+      },
+      "gen": 3,
+      "simple": {
+        "avoided": 0.0009733572525929278,
+        "changed": 0.013055555555555555,
+        "gain": 0.0002967675798603011,
+        "missed": 0.0006765896727326267,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -700,
+          "penalty": 0
+        },
+        "trials": 10800
+      }
+    },
+    {
+      "blocks": 4,
+      "calibrated": {
+        "avoided": 0.0009733572525929278,
+        "changed": 0.013055555555555555,
+        "gain": 0.0002967675798603011,
+        "missed": 0.0006765896727326267,
+        "rule": {
+          "audit": -12,
+          "carry": 50,
+          "gate": -700,
+          "penalty": 0
+        },
+        "trials": 10800
+      },
+      "chain": 3,
+      "current": {
+        "audit": -12,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 0
+      },
+      "gen": 3,
+      "simple": {
+        "avoided": 0.0009733572525929278,
+        "changed": 0.013055555555555555,
+        "gain": 0.0002967675798603011,
+        "missed": 0.0006765896727326267,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -700,
+          "penalty": 0
+        },
+        "trials": 10800
+      }
+    },
+    {
+      "blocks": 4,
+      "calibrated": {
+        "avoided": 0.0004327034681669321,
+        "changed": 0.005555555555555555,
+        "gain": 8.116129717860877e-05,
+        "missed": 0.0003515421709883233,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 10
+        },
+        "trials": 10800
+      },
+      "chain": 4,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 3,
+      "simple": {
+        "avoided": 0.0009733572525929278,
+        "changed": 0.013055555555555555,
+        "gain": 0.0002967675798603011,
+        "missed": 0.0006765896727326267,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -700,
+          "penalty": 0
+        },
+        "trials": 10800
+      }
+    },
+    {
+      "blocks": 4,
+      "calibrated": {
+        "avoided": 0.0004327034681669321,
+        "changed": 0.005555555555555555,
+        "gain": 8.116129717860877e-05,
+        "missed": 0.0003515421709883233,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 10
+        },
+        "trials": 10800
+      },
+      "chain": 5,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 3,
+      "simple": {
+        "avoided": 0.0009733572525929278,
+        "changed": 0.013055555555555555,
+        "gain": 0.0002967675798603011,
+        "missed": 0.0006765896727326267,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -700,
+          "penalty": 0
+        },
+        "trials": 10800
+      }
+    },
+    {
+      "blocks": 4,
+      "calibrated": {
+        "avoided": 0.0004327034681669321,
+        "changed": 0.005555555555555555,
+        "gain": 8.116129717860877e-05,
+        "missed": 0.0003515421709883233,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 10
+        },
+        "trials": 10800
+      },
+      "chain": 6,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 3,
+      "simple": {
+        "avoided": 0.0009733572525929278,
+        "changed": 0.013055555555555555,
+        "gain": 0.0002967675798603011,
+        "missed": 0.0006765896727326267,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -700,
+          "penalty": 0
+        },
+        "trials": 10800
+      }
+    },
+    {
+      "blocks": 6,
+      "calibrated": {
+        "avoided": 0.0008791245536973474,
+        "changed": 0.014814814814814815,
+        "gain": 0.00022380541948566543,
+        "missed": 0.0006553191342116819,
+        "rule": {
+          "audit": -2,
+          "carry": 50,
+          "gate": -747,
+          "penalty": -1
+        },
+        "trials": 16200
+      },
+      "chain": 1,
+      "current": {
+        "audit": -2,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": -1
+      },
+      "gen": 4,
+      "simple": {
+        "avoided": 0.0008580628241529417,
+        "changed": 0.013518518518518518,
+        "gain": 0.00024722736082172583,
+        "missed": 0.0006108354633312158,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 0
+        },
+        "trials": 16200
+      }
+    },
+    {
+      "blocks": 6,
+      "calibrated": {
+        "avoided": 0.0008776548300054015,
+        "changed": 0.01425925925925926,
+        "gain": 0.0002295978599186287,
+        "missed": 0.0006480569700867728,
+        "rule": {
+          "audit": -50,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 1
+        },
+        "trials": 16200
+      },
+      "chain": 2,
+      "current": {
+        "audit": -50,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 1
+      },
+      "gen": 4,
+      "simple": {
+        "avoided": 0.0008580628241529417,
+        "changed": 0.013518518518518518,
+        "gain": 0.00024722736082172583,
+        "missed": 0.0006108354633312158,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 0
+        },
+        "trials": 16200
+      }
+    },
+    {
+      "blocks": 6,
+      "calibrated": {
+        "avoided": 0.001308527286071298,
+        "changed": 0.022592592592592595,
+        "gain": 0.00019539588911202804,
+        "missed": 0.00111313139695927,
+        "rule": {
+          "audit": -25,
+          "carry": 50,
+          "gate": -747,
+          "penalty": -10
+        },
+        "trials": 16200
+      },
+      "chain": 3,
+      "current": {
+        "audit": -25,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": -10
+      },
+      "gen": 4,
+      "simple": {
+        "avoided": 0.0008580628241529417,
+        "changed": 0.013518518518518518,
+        "gain": 0.00024722736082172583,
+        "missed": 0.0006108354633312158,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 0
+        },
+        "trials": 16200
+      }
+    },
+    {
+      "blocks": 6,
+      "calibrated": {
+        "avoided": 0.0004324511632467042,
+        "changed": 0.006481481481481481,
+        "gain": 9.147843039708602e-05,
+        "missed": 0.0003409727328496182,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 10
+        },
+        "trials": 16200
+      },
+      "chain": 4,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 4,
+      "simple": {
+        "avoided": 0.0008580628241529417,
+        "changed": 0.013518518518518518,
+        "gain": 0.00024722736082172583,
+        "missed": 0.0006108354633312158,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 0
+        },
+        "trials": 16200
+      }
+    },
+    {
+      "blocks": 6,
+      "calibrated": {
+        "avoided": 0.0004324511632467042,
+        "changed": 0.006481481481481481,
+        "gain": 9.147843039708602e-05,
+        "missed": 0.0003409727328496182,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 10
+        },
+        "trials": 16200
+      },
+      "chain": 5,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 10
+      },
+      "gen": 4,
+      "simple": {
+        "avoided": 0.0008580628241529417,
+        "changed": 0.013518518518518518,
+        "gain": 0.00024722736082172583,
+        "missed": 0.0006108354633312158,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 0
+        },
+        "trials": 16200
+      }
+    },
+    {
+      "blocks": 6,
+      "calibrated": {
+        "avoided": 0.000548179088685738,
+        "changed": 0.007592592592592593,
+        "gain": 0.000191002652132416,
+        "missed": 0.00035717643655332193,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 9
+        },
+        "trials": 16200
+      },
+      "chain": 6,
+      "current": {
+        "audit": 0,
+        "carry": 50,
+        "gate": -10000,
+        "penalty": 9
+      },
+      "gen": 4,
+      "simple": {
+        "avoided": 0.0008580628241529417,
+        "changed": 0.013518518518518518,
+        "gain": 0.00024722736082172583,
+        "missed": 0.0006108354633312158,
+        "rule": {
+          "audit": 0,
+          "carry": 50,
+          "gate": -747,
+          "penalty": 0
+        },
+        "trials": 16200
+      }
+    }
+  ]
+}
