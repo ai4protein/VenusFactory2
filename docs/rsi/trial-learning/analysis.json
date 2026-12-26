@@ -1,0 +1,22 @@
+{
+  "docs/rsi/trial-learning/PROTOCOL.md": "0976416c95822c70fc7e8827e813d1f167ff9af5c0e8ee9fef0b331436f0f750",
+  "docs/rsi/trial-learning/dispatch.json": "992c45421ab7b75a7eb53f6e922bc1a543d03f17ce57935fda49286ed70eada3",
+  "docs/rsi/trial-learning/inventory.json": "bc19bc4d670a72e75eba40aded5907a3f69b23fcd58cf5ab814be245951e041e",
+  "docs/rsi/trial-learning/sensitivity.md": "7576d958ffaaf6ccb823686227e962cc4c2d633983ff3260f39169be6096fb2d",
+  "docs/rsi/trial-learning/sources.md": "b651e7e372f92caaf7a66cd392e6ff484e878751133461be1fb8e8917c8fd5d7",
+  "scripts/evidence_lab/attribution_corpus.py": "884fc877fd5feb452e233c16d6e6904d6c484e3775181d4c3dd397ed02e3bfb7",
+  "scripts/evidence_lab/check_trial_learning.py": "9a7e1925629243cb6cd6f90ca5ef1f2ad94f4fd6f7e9838e3af19e4c3ff663aa",
+  "scripts/evidence_lab/collect.py": "f9eb494cfa8cdd265787666d12ca582b068026a195a96d03f02295c4c76cd7d9",
+  "scripts/evidence_lab/evaluate_trial_learning.py": "acef36181bae142030c999a6ca72a9bcd92d31d3a8412cc22af5b04db1d54498",
+  "scripts/evidence_lab/fetch_relish.py": "96824401cf55dba75975d159df32bb86ac1c0ef3f1a8faf1e77eb34567854e11",
+  "scripts/evidence_lab/relish_corpus.py": "73c748b30969d8280d6162741539888edd9d2f6a71a88a8024913c75a4a81279",
+  "scripts/evidence_lab/relish_exclusions.py": "a25129c8fe02ebfc06c629e4b81f39b399c9c99c521ef5ea2e311e0ab716b97a",
+  "scripts/evidence_lab/screen_2019_corpus.py": "357bbc6aa80b9d92cb550e298d27e82b54cac0281e4c330c6493146b6a8ff094",
+  "scripts/evidence_lab/screen_exclusions.py": "e889b604c89f3de61ee671adda48b935c69200268ddba38e12b9207a13069003",
+  "scripts/evidence_lab/trec_inventory.py": "0cf4b7d75d24c772b8d8ee272915846237a1431631b3c8d0f422fe06dc0fceb2",
+  "scripts/evidence_lab/trial_citations.py": "8a248c1bb75f1177ed1e5cbf0bfcb46a09681e431fd95f721cc752ef9369816a",
+  "scripts/evidence_lab/trial_diagnostics.py": "e5e76df17e95e7140866b073110ec49b22a5a07b2b9f89d7ff6b76a0812c51a5",
+  "scripts/evidence_lab/trial_generators.py": "f0d47ecdced3b1d072a1a2065d51a3788b42ba96a26c8e3df26ca3a5fd933d43",
+  "scripts/evidence_lab/trial_transfer.py": "194f0c812fdd9c8ac0b0342b8a2613e6b016dbfe58a8f7db28ec1f92a542467d",
+  "src/agent/scientist/evidence_lab/decision_memory.py": "fd3ab7e8fc61fc4113e3a2a5ab478aa277820a9699ca14924b44ea71ed653cc3"
+}
