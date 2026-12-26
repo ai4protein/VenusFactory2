@@ -16,7 +16,7 @@ Within each review one known inclusion initiated retrieval. We charged it to the
 
 ## Ranking and admission
 
-The table reports macro recall in percent. Each generation is evaluated on the same held-out families after freezing the paths. The candidate row scores proposed rankings even when the admission rule declined them. The three paths share G1.
+The table reports macro recall in percent. Each generation is evaluated on the same held-out families after freezing the paths. The candidate row scores proposed rankings even when the admission rule declined them. Within each of the six chains, the three arms shared the first proposal.
 
 | Ranking | G0 | G1 | G2 | G3 | G4 |
 |---|---:|---:|---:|---:|---:|

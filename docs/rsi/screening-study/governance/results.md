@@ -39,7 +39,7 @@ Brackets give approximate simultaneous intervals for the six contrasts. Positive
 
 ## Which changes mattered?
 
-All 42 physical proposals set the first threshold to −10,000 basis points. The initial six proposals did so before receiving any past errors. The rule could still reject a loss of 100 percentage points, but no observed first-stage loss reached that threshold. Across the 48 linked development decisions, 28 changes were accepted, 20 reversed and none rejected at the first check. A common first proposal contributes once to each of its two paths.
+The 42 calls yielded 18 distinct parameter sets. Before receiving any error history, all six chains proposed the same first rule. It set the first threshold to −10,000 basis points, the audit threshold to zero, equal weights on the two gains and a disagreement penalty of 10%. The six G4 history paths ended with five distinct rules. The rule could still reject a loss of 100 percentage points, but no observed first-stage loss reached that threshold. Across the 48 linked development decisions, 28 changes were accepted, 20 reversed and none rejected at the first check. A common first proposal contributes once to each of its two paths.
 
 In 2017 the change in ranking helped six families, hurt six and tied on three. In 2018 it helped one, hurt six and tied on eleven. The original rule required positive evidence from two distinct families. It could never accept a change with only one improving family. In 2018 the history arm at G4 accepted 8,288 of 29,376 ordered evaluations across six paths. The loss from false acceptance alone was 1.038 points. Missed improvements after reversal accounted for another 0.886.
 

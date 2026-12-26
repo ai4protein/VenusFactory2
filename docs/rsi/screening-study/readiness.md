@@ -10,7 +10,7 @@ The evidence supports a study of the limits of self-evaluation. It does not supp
 | Feedback improves the final ranking | G4 recall was 70.13% with history and 70.15% with history masked | No demonstrated advantage over access to the current state alone |
 | Decisions improve across generations | The lowest mean regret in the history arm occurred at G1 on the common comparisons | No sustained trajectory |
 | Conventional approaches cannot recover the same evidence | A simple positive centroid reached 73.82% and iterative ASReview components reached 71.84% | Both point estimates exceeded the G4 history result. Uncertainty remains substantial. |
-| More feedback families resolve the problem | In [subset replays](sensitivity.md), larger samples often reduced ties but did not consistently improve directional agreement | The number and relevance of tasks should be studied separately. |
+| More feedback families resolve the problem | In [subset replays](sensitivity.md), the tie rate fell from 20.88% to 6.34%. Same-sign decisions rose from 48.83% to 59.67% and opposite signs from 30.29% to 33.99% | The number and relevance of tasks should be studied separately. |
 | Better screening would establish better protein models | The screening labels measure the original review's inclusion decisions | No inference about protein-level outcomes |
 
 ## Priorities for a stronger test
