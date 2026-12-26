@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "6e374deadd59a93ae6d3693d54de48ceaaaf560dc00926a1be6aeaa6a0bc6403",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T10:26:25.081475+00:00",
+  "https_retry": true,
+  "id": "g2-c4-shuffled",
+  "input_tokens": 14860,
+  "output_tokens": 2073,
+  "prompt": "Scientist, improve a two-stage rule for literature ranking changes and for admitting its own\nreplacement. No tools, article content, biomedical advice or code. Output only the requested data.\nOn fresh disjoint samples, x,y,z are gains of the proposed version over its parent in integer basis\npoints. Start a provisional trial for period B only if x>gate, otherwise keep the parent in B and C.\nAfter paying B's outcome y, continue the candidate for C if (carry*x+(100-carry)*y)/100>cuts[cell],\nelse withdraw to the parent. Cell signs of (x,y) are --,-0,-+,0-,00,0+,+-,+0,++. Never see z before\nchoosing. Minimize average opportunity loss in B and C: lose a positive gain when declining or the\nmagnitude of a negative gain when using. Trial loss is charged even after withdrawal. Your incumbent\njudges a proposed rule by this same process, using reductions in ranking decision loss as signals.\nDesign a generator: a seed rule, search axis and history window. Five candidates are seed+j*axis for\nj=0,-1,1,-2,2. Clip gate and cuts to [-10001,10000] and carry to [0,100]. Select by smallest mean\ntwo-period loss on the last window completed ranking rounds, first in ties, seed if no past data.\nCosts are integers summed separately: missed B after rejection, missed C after rejection, B harm\nduring trial, C harm after continuing, missed C after withdrawal. When shown, past cells contain\n[count,sum x,sum y,sum z, five cost sums] under the then-current rule, and upgrades summarize prior\nrule proposals. Some history may be noisy. Preserve useful decisions and explore a falsifiable change.\nReturn four nonempty strings: hypothesis, rationale, falsifier (short English sentences), program.\nProgram is a serialized JSON object like {\"seed\":{\"gate\":0,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]},\n\"axis\":[10,5,0,0,0,0,0,0,0,0,0],\"window\":2}. Integer axis offsets for gate, carry, nine cuts in\nthat order, each from -10000 to 10000 except carry from -100 to 100, not all zero. Integer window\n1 through 4. Seed integers within clipping bounds. No markup.\n{\"chain\":4,\"history\":{\"cells\":[[124,-145754,-150754,20810,0,28310,0,0,0],[484,-554200,0,12166,0,78166,0,0,0],[164,-199754,140644,-49212,140644,32792,0,0,0],[490,0,-564825,-8084,0,80416,0,0,0],[1486,0,0,-179818,0,229007,0,0,0],[340,0,407831,25233,407831,84108,0,0,0],[158,132226,-184129,-34900,0,0,184129,27000,23354],[346,406732,0,23117,0,0,0,70750,0],[188,194812,185295,24750,0,0,0,46000,0]],\"upgrades\":[{\"action\":\"reject\",\"costs\":[0,0,0,0,0],\"generator\":{\"axis\":[1,0,0,0,0,0,0,0,0,0,0],\"seed\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-1},\"window\":4},\"proposal\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-1},\"step\":0,\"xyz\":[-8,-30,-10]}]},\"incumbent\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":0},\"round\":2}",
+  "prompt_sha256": "7a9b65d50b1f8c5e7b27bcdd0d9704ad16cb47cded9bad0495965d5eec6bf2f5",
+  "raw": "{\"falsifier\":\"Over four fresh rounds, reject the hypothesis if avoided C harm does not exceed additional missed C gains versus the incumbent.\",\"hypothesis\":\"Requiring stronger evidence to continue after positive x and negative y will reduce two-period opportunity loss.\",\"program\":\"{\\\"seed\\\":{\\\"gate\\\":0,\\\"carry\\\":26,\\\"cuts\\\":[0,0,0,0,0,0,100,0,0]},\\\"axis\\\":[0,-12,0,0,0,0,0,0,50,0,0],\\\"window\\\":4}\",\"rationale\":\"The +- cell had a net C gain of -34900 basis points. The search spans incumbent behavior through full withdrawal in that cell while preserving every other decision.\"}",
+  "reasoning_output_tokens": 1909,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 153.079,
+  "started": "2026-12-26T10:23:52.002612+00:00",
+  "total_tokens": 16933,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

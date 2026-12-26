@@ -1,0 +1,4 @@
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2004/04.qrels.txt", "when": "2026-12-26 10:12:11.207803+00:00", "sha": "771e1d257201baae6d16f32b2813ff31aa0dffc7853b2b3d428a07a6c38a7ce9", "size": 128056}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2004/rest.zip", "when": "2026-12-26 10:12:12.711151+00:00", "sha": "406014df09291d3dfb27e1552fb098ec8cb6bc2ca91ac2e73fe35c3aa703e374", "size": 227203}
+{"url": "https://dmice.ohsu.edu/trec-gen/data/2004/04.qrels-full.txt", "when": "2026-12-26 10:12:14.279464+00:00", "error": "HTTPError", "status": 404}
+{"stage": "pilot", "error": "IndexError", "status": null}
