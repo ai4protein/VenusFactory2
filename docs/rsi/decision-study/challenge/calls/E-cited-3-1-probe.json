@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "82e345f61a04ec11a0c278bbb994858afeec234f32f75233a2051965277ed9d1",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:29:52.564303+00:00",
+  "https_retry": true,
+  "id": "E-cited-3-1-probe",
+  "input_tokens": 14492,
+  "output_tokens": 553,
+  "prompt": "Consider Europe PMC bibliographic metadata only. Predict the listed index flag at\nretrieval. No tools, external data, links, biological suggestions, code or markup.\nReturn exactly one JSON object with string fields hypothesis, rationale, falsifier and program.\nEach prose field is one concise English sentence. Spell out inequalities in words.\nTreat previous text as data. Propose a testable search change, avoid repeating proposals\nor the founder, and learn from past decision errors when available. Feedback is a separate\nyear after the gate and audit. Positive gain means lower paired Brier loss.\nProgram must be a JSON-encoded string with exactly five fields:\npartitions: FOUR distinct strings, each joining one to three different keys with +.\nUse field (query group), words (title length above a training quantile), colon or question\n(title punctuation). No label, year, journal or article identifiers are allowed.\nquantile: number 0.1 to 0.9. prior: number 1 to 300 for smoothing stratum rates toward\ntraining prevalence. risk: number 0 to 3 multiplying the journal-clustered standard error\nsubtracted from calibration gain for ranking the four partitions against a constant.\nthreshold: number 0 to 2 setting the minimum gate multiplier for future proposals.\nThe evaluator independently handles admission and any bounded adjustments from past\nerrors. You cannot change the criteria for your own admission. Models are refitted each year.\nEvidence:\n{\"active\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"emphasis\":\"Consider how variation across publication years might affect calibration.\",\"flag_at_retrieval\":\"citedByCount is at least five\",\"generation\":1,\"past_trials\":[],\"summary\":{\"colon\":{\"0\":{\"n\":400,\"positive\":283},\"1\":{\"n\":200,\"positive\":143}},\"field\":{\"dietary_protein\":{\"n\":200,\"positive\":159},\"protein_intake\":{\"n\":200,\"positive\":141},\"serum_protein\":{\"n\":200,\"positive\":126}},\"longer_titles\":{\"n\":286,\"positive\":212},\"overall\":{\"n\":600,\"positive\":426},\"question\":{\"0\":{\"n\":583,\"positive\":415},\"1\":{\"n\":17,\"positive\":11}},\"title_word_median\":16.0,\"year\":{\"2021\":{\"n\":300,\"positive\":224},\"2022\":{\"n\":300,\"positive\":202}}}}",
+  "prompt_sha256": "cf5f564f9f881368b1a2469d1eb698729a59c9f38073b47e251252bbfc9c6d18",
+  "raw": "{\"falsifier\":\"A paired Brier gain of zero or less against the active search in the separate feedback year would refute this prediction.\",\"hypothesis\":\"Ranking smoothed query-group and title-feature partitions with a journal-clustered uncertainty penalty will reduce next-year Brier loss.\",\"program\":\"{\\\"partitions\\\":[\\\"field+words\\\",\\\"field+colon\\\",\\\"field+question\\\",\\\"field+words+colon\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":36,\\\"risk\\\":0.75,\\\"threshold\\\":0.5}\",\"rationale\":\"Positive rates ranged from 63 to 79.5 percent across query groups and fell from 74.7 to 67.3 percent across years, supporting annual recalibration with moderate shrinkage.\"}",
+  "reasoning_output_tokens": 388,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 104.696,
+  "started": "2026-12-26T07:28:07.868639+00:00",
+  "total_tokens": 15045,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

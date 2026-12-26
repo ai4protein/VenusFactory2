@@ -287,7 +287,7 @@ def inspect_replay(page, dialog, records, data, output):
             assert download(page, current, "Download report") == data
             expect(current.locator("button")).to_be_enabled()
         elif record["step"] == "scientist":
-            if record.get("governor") == "adaptive-v1":
+            if record.get("governor") in ("adaptive-v1", "learning-v1"):
                 expect(current.get_by_text("Review decision offline", exact=True)).to_have_count(0)
             else:
                 current.get_by_text("Review decision offline", exact=True).click()
@@ -332,6 +332,15 @@ def check(browser, args, archive=None, governor="original"):
                     if governor == "adaptive-v1":
                         expect(dialog.get_by_text("Review decision offline", exact=True)).to_have_count(0)
                         expect(dialog.get_by_text("Adaptive decision", exact=False)).to_have_count(3)
+                    elif governor == "learning-v1":
+                        expect(dialog.get_by_text("Review decision offline", exact=True)).to_have_count(0)
+                        expect(dialog.get_by_text("Delayed feedback rule", exact=False)).to_have_count(3)
+                        expect(dialog.get_by_text("No earlier follow-up was available.", exact=True)).to_have_count(2)
+                        third = dialog.locator("details").nth(1)
+                        third.locator("summary").click()
+                        expect(third).to_contain_text("2021 follow-up")
+                        third.locator("strong").scroll_into_view_if_needed()
+                        screenshot(page, out, "third-round-feedback")
                 assert not errors and events and all(code == 200 for _, code in events), (errors, events)
             finally:
                 fake.resume.set()
@@ -361,6 +370,7 @@ def main():
         try:
             check(browser, args)
             check(browser, args, governor="adaptive-v1")
+            check(browser, args, governor="learning-v1")
             for archive in args.replay:
                 check(browser, args, archive)
         finally:

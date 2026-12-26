@@ -1,0 +1,39 @@
+{
+  "effort": "ultra",
+  "inputs": {
+    "PROTOCOL.md": "7ee277cd13fbd62d683cd97ebfa287a25004b2103fddfa5caa9ed303593350c0",
+    "credit.py": "78091a62a0c85f1570f5526a9f22ff73f58bdf94fb2a9381e1c415506bd774d1",
+    "decisions.py": "80a0c6dd7a1aab65175405708e4eff4c122b9bae8b2219be309d66aef816a855",
+    "desktop.py": "5d05ee833f9a7b8b38976a586571713aaa8bbcf9ba0624a010bbf53ecce4291f",
+    "engine.py": "2d88b8941c5bc57828a7aef13adf17a59da48420f3e8cfc399830b7865d95b2d",
+    "feedback.py": "d45e1ee44da8de52ae325694a33cd7082a6b76f9f84653e1542b2eddee3f5e5c",
+    "prompts.py": "e247245dfc9d78743d16413c76096897dc0f7f27c692565d2f3d5e949ebfab34",
+    "provenance.json": "52e5995ef75fc5d839d4eb8ebab009ab135c440b859e49d0fd8fb24d9a8c39a9",
+    "records.csv": "0c731f8ccb1a108f1846f2f42ca76da559bbea76eb55f76faa55f75a15e1b0da",
+    "run_feedback.py": "5924b0a670680379b68c77456f8c8ff53ac6f3926117de6e969b0b58dcca0386"
+  },
+  "order": [
+    "C-pdf-1-1-probe",
+    "C-pdf-2-1-probe",
+    "C-pdf-3-1-probe",
+    "C-cited-1-1-probe",
+    "C-cited-2-1-probe",
+    "C-cited-3-1-probe",
+    "D-pdf-1-1-probe",
+    "D-pdf-2-1-probe",
+    "D-pdf-3-1-probe",
+    "D-cited-1-1-probe",
+    "D-cited-2-1-probe",
+    "D-cited-3-1-probe"
+  ],
+  "probes": 4,
+  "requested": "gpt-6.3-astra",
+  "schedule": [
+    [
+      2023,
+      2024,
+      2025
+    ]
+  ],
+  "timeout": 360
+}

@@ -1,0 +1,1911 @@
+{
+  "source": "Europe PMC",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "result_type": "lite",
+  "started_utc": "2026-12-26T07:24:40+00:00",
+  "panels": {
+    "E": [
+      "serum_protein",
+      "dietary_protein",
+      "protein_intake"
+    ],
+    "F": [
+      "protein_homeostasis",
+      "protein_turnover",
+      "protein_metabolism"
+    ]
+  },
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "target_per_stratum": 100,
+  "page_size": 250,
+  "previous_samples": [
+    {
+      "path": "scientist-review-v4/dataset/records.jsonl",
+      "sha256": "485c501801c0491f49a67adae0670c82a59309b1350f5343f40d3671462cdb2b",
+      "rows": 26563
+    },
+    {
+      "path": "scientist-protein-evidence-v5/input/records.jsonl",
+      "sha256": "e49837019971b5e127c140989ddb55493ca80b25939d1b2f5e47377e9a7c1095",
+      "rows": 2932
+    },
+    {
+      "path": "scientist-codex-pilot/input/records.jsonl",
+      "sha256": "76fef2f61231f6d2a284a09752fdf10399462740598fc171a27b06166dda1300",
+      "rows": 3722
+    },
+    {
+      "path": "src/agent/scientist/evidence_lab/data/records.csv",
+      "rows": 2700,
+      "sha256": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47"
+    },
+    {
+      "path": "docs/rsi/evidence-lab/external/records.csv",
+      "rows": 1200,
+      "sha256": "26c27ec156c3e4b82558e7a15d1b5fb6b561552deee656a330ca08952d24223a"
+    },
+    {
+      "path": "docs/rsi/feedback-study/records.csv",
+      "sha256": "64579ecd59deb5f285280c1b93f5c877d7dd2e5a7cc58a6c5e131e877e7ae6fd",
+      "rows": 6600
+    },
+    {
+      "path": "docs/rsi/feedback-study/reserve/records.csv",
+      "rows": 300,
+      "sha256": "b71a5aec7d9917e0c9e0bbd790b3128ed07146f04adc1f1dbdaaccf7301860bf"
+    },
+    {
+      "path": "docs/rsi/decision-study/records.csv",
+      "rows": 9000,
+      "sha256": "fdefd3885a7f88ba1e39ab63d37dc5da449f2f73beb1aac6eef22a1cda194303"
+    },
+    {
+      "path": "docs/rsi/decision-study/transfer/records.csv",
+      "rows": 3000,
+      "sha256": "0c731f8ccb1a108f1846f2f42ca76da559bbea76eb55f76faa55f75a15e1b0da"
+    }
+  ],
+  "lookup": {
+    "query": "SRC:MED AND EXT_ID:(PMIDs joined by OR)",
+    "order": "Prior CSVs concatenated in manifest order then file row order. Batches numbered from 1.",
+    "batch_size": 120,
+    "queries": [
+      {
+        "batch": 1,
+        "utc": "2026-12-26T07:24:44+00:00",
+        "response_sha256": "09beffdd88e74aff1b7aee662a4151656e026bcd14aabf32d76a11d161af87dd",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 2,
+        "utc": "2026-12-26T07:24:44+00:00",
+        "response_sha256": "86d61196c3a805daf8e874b58fe8a562ab6bd4e9380c161ba73696db90b8b579",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 3,
+        "utc": "2026-12-26T07:24:44+00:00",
+        "response_sha256": "182fda58382f0234bbd34a9d2f2765532a921f6639161648c927dfbe3dd430ef",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 4,
+        "utc": "2026-12-26T07:24:45+00:00",
+        "response_sha256": "3b08b5167d5febc51c7bc270c0f15cf6be39702e52dc958d2b0b318d36c360cc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 5,
+        "utc": "2026-12-26T07:24:44+00:00",
+        "response_sha256": "e8758b99fb839616f5d57e3d3ee67c1a1286ba8cfabdb2ed4d7cfbd2f1831416",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 6,
+        "utc": "2026-12-26T07:24:47+00:00",
+        "response_sha256": "cde34b239bf561e45512c9a1fdec0287f6e6a8ed82ab6fa330d5cd88338481e6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 7,
+        "utc": "2026-12-26T07:24:47+00:00",
+        "response_sha256": "72ea6f7a0d501eb3fa1d7ac292975f90d6217c9c45ca61a64d4dd476323aceae",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 8,
+        "utc": "2026-12-26T07:24:47+00:00",
+        "response_sha256": "daba8c853bb987ecba2de5b29f9685b48dd56d819da3761e7b05b0461a065a99",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 9,
+        "utc": "2026-12-26T07:24:50+00:00",
+        "response_sha256": "6bdb591e165608d45f31f16ab91b890d04716c8494aa06aa728137122d5c761b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 10,
+        "utc": "2026-12-26T07:24:50+00:00",
+        "response_sha256": "8a88cf576bb0f9ce1a2a3b6c8c29d68e133c32e69d2ceb128788ba19e1545ca5",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 11,
+        "utc": "2026-12-26T07:24:50+00:00",
+        "response_sha256": "42219c767821becd0198dd0f4ee5e3faa32546b9c3fc602d466d533ccf7679aa",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 12,
+        "utc": "2026-12-26T07:24:51+00:00",
+        "response_sha256": "c310266757f67a03b3d8a54ec5a90c9db138b9a3fbac0519533401cb18558494",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 13,
+        "utc": "2026-12-26T07:24:51+00:00",
+        "response_sha256": "28a2de5ec3cb96f53141e8a562ceeb1f368c428475ab092641869f07d05591c7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 14,
+        "utc": "2026-12-26T07:24:53+00:00",
+        "response_sha256": "84ec610aa4a9fc620b424f380f6219062f4ff9f0af9ed3f5b10b7d3cc729c6b7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 15,
+        "utc": "2026-12-26T07:24:54+00:00",
+        "response_sha256": "2c84b77edc19840c9ba4f169f6176cd9cdf217c931c91395624fbc4d738fc81b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 16,
+        "utc": "2026-12-26T07:24:54+00:00",
+        "response_sha256": "4a619a5dd3615c5c8ea012cd3f14bd75decdd15c34159d9766662c926ddd390a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 17,
+        "utc": "2026-12-26T07:24:56+00:00",
+        "response_sha256": "b434c072b1ee6117eb24c9f2382a65a89f4310742e08906d8191f9772b3055e9",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 18,
+        "utc": "2026-12-26T07:24:55+00:00",
+        "response_sha256": "4427ee562e4ecd8a1ac39ea0613f179237afbc2493161774e776692cc547c2cd",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 19,
+        "utc": "2026-12-26T07:24:56+00:00",
+        "response_sha256": "ef2b1b74b451c8a3521fa85c8beafd7c56b4ec9a8803c78e3c4e9a9b99c33738",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 20,
+        "utc": "2026-12-26T07:24:57+00:00",
+        "response_sha256": "5bb19a7d8252186029b309c59f576730dee1b95ebfdae361b3a0d6580c5e3139",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 21,
+        "utc": "2026-12-26T07:24:58+00:00",
+        "response_sha256": "da66f7be4a025039d57090988bfde5ec045947b20813fab91ddf0b8987c8d85f",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 22,
+        "utc": "2026-12-26T07:24:59+00:00",
+        "response_sha256": "9840e14aaa90073f580578fb97058f2c1618d8f75c92c711e94cef3d0fd93c6b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 23,
+        "utc": "2026-12-26T07:25:01+00:00",
+        "response_sha256": "505054769d0ba0a405f7f0241af8297a7ee2a67f1a0823852904bd9583537086",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 24,
+        "utc": "2026-12-26T07:25:00+00:00",
+        "response_sha256": "215e95e84e7b1dc3ae3ae98044d393d76195c3353f8f5a142a00291f58fdbe4c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 25,
+        "utc": "2026-12-26T07:25:01+00:00",
+        "response_sha256": "20039a8a48dac751e0a5b5f993973348f38c24b7b29a37a499b72dd5e78aebb6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 26,
+        "utc": "2026-12-26T07:25:02+00:00",
+        "response_sha256": "068835e2689713348a06c843215a67821d13a4246c785153e138d08645c7af44",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 27,
+        "utc": "2026-12-26T07:25:06+00:00",
+        "response_sha256": "8754f481b8851da602aebfa042f30fc8eb2e50778ce1b3553b951683e78a6d74",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 28,
+        "utc": "2026-12-26T07:25:07+00:00",
+        "response_sha256": "5fc17bb481e38d8e290f142b57f4d5a1efeb32389ef884ecb25c12b348738071",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 29,
+        "utc": "2026-12-26T07:25:07+00:00",
+        "response_sha256": "07c15f1d7adcf904b1ae78cd7c43a0f17057af7e39b4183754a05b2920e7713c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 30,
+        "utc": "2026-12-26T07:25:07+00:00",
+        "response_sha256": "7a1b344761b3f8bc1b66e855ab76ed09553f24cf554a5500fdfc2a20ec22603d",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 31,
+        "utc": "2026-12-26T07:25:08+00:00",
+        "response_sha256": "6ddd3d44748a8151999bf25bd0fe7c9afb88c5c56d4bae50f2e60a9b75994231",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 32,
+        "utc": "2026-12-26T07:25:10+00:00",
+        "response_sha256": "de2af82e3c1fecae490fc92bf68fda96ad690ca5f4aab59b6727c6fd19a69be4",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 33,
+        "utc": "2026-12-26T07:25:11+00:00",
+        "response_sha256": "7e20c351e3e11e023aa3f3f09082c2490f0da28f04de5b88b7469ce4a15b3c27",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 34,
+        "utc": "2026-12-26T07:25:10+00:00",
+        "response_sha256": "176c7b5fd5dd00e618994696f7fa0a2f8c5d09a6680ae2f831090917ee546426",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 35,
+        "utc": "2026-12-26T07:25:11+00:00",
+        "response_sha256": "9a11b29a911fa38724ebb810010ac21fdfc12a2ccd5fca5b90b720bdd35263dc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 36,
+        "utc": "2026-12-26T07:25:12+00:00",
+        "response_sha256": "97a28f001296c961849cad65d69c69d1b480239755e8447cb492471cb8e82a89",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 37,
+        "utc": "2026-12-26T07:25:14+00:00",
+        "response_sha256": "a9ab749692b517cb6c54ddbfc7a629dc7bbe5a7ec22b771f34a1351594345dfd",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 38,
+        "utc": "2026-12-26T07:25:15+00:00",
+        "response_sha256": "f8bf65234a37b01ea765780ec3a411110ebfcaa11d027609b74380520ca4218c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 39,
+        "utc": "2026-12-26T07:25:15+00:00",
+        "response_sha256": "132dbd6c515f935b5357df6a6954d366761ff1b4affefedccf2323094fc4a2da",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 40,
+        "utc": "2026-12-26T07:25:16+00:00",
+        "response_sha256": "cae8b027182f62b2802ce19ee6d3d241f3438972689fa374f1bdd438bc05b0fc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 41,
+        "utc": "2026-12-26T07:25:17+00:00",
+        "response_sha256": "5245db0fe62b1ce9df166abe1b98e94d5cd5b29cc547432c0b1aca08299d67de",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 42,
+        "utc": "2026-12-26T07:25:17+00:00",
+        "response_sha256": "ec3b9ee2d6824aa1d8894aae6eed9264bfb960090f5d656dc4ca1a3f89fb3d14",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 43,
+        "utc": "2026-12-26T07:25:19+00:00",
+        "response_sha256": "c1fce909c303fc96f3d93f1fe5d0c59660eaae6cdfbbdd92ebdae04f3c023866",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 44,
+        "utc": "2026-12-26T07:25:20+00:00",
+        "response_sha256": "f87911dea5e727887084e8dfde9a78f2955f021d5ce3aba77a7b025c48a42b40",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 45,
+        "utc": "2026-12-26T07:25:20+00:00",
+        "response_sha256": "21381df395c1b6c5cfafaffd07b400e9194917a28a674385f2504b38fd60070c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 46,
+        "utc": "2026-12-26T07:25:23+00:00",
+        "response_sha256": "8f6e968d9ab55f39dbedaf38fc8b363df84f53227c437ea95d9eec3da90f7666",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 47,
+        "utc": "2026-12-26T07:25:23+00:00",
+        "response_sha256": "b3145f19db14482e0c21c8274000d656fdeae08feddc7a9409efd6efccd68cf3",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 48,
+        "utc": "2026-12-26T07:25:23+00:00",
+        "response_sha256": "835fcec0838b742323454cc6b62a8e792e6e485d67f6c9dc01006c3e46ce690e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 49,
+        "utc": "2026-12-26T07:25:28+00:00",
+        "response_sha256": "849a0523c60771c0333eb095c2c8de377ea6b61c940368bae69203d86bc7ffff",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 50,
+        "utc": "2026-12-26T07:25:26+00:00",
+        "response_sha256": "18b0aa14d22f62880ce12e8318d5c1f71bc322bb87ec0d94df3dc0fbbdb04935",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 51,
+        "utc": "2026-12-26T07:25:30+00:00",
+        "response_sha256": "a9d4f17e3e4e440c5ca73c7b9e23c4de5f0a575d5f85e3e3eba700b972086935",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 52,
+        "utc": "2026-12-26T07:25:30+00:00",
+        "response_sha256": "d83febe61729f65594e63a40d7a7538f3e9f5d2d89b70fd6e70bf12961aeee46",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 53,
+        "utc": "2026-12-26T07:25:30+00:00",
+        "response_sha256": "6fddb77a52d3c7603ab59132c66c5f06995ddca3411b772ff8b718517fd279ff",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 54,
+        "utc": "2026-12-26T07:25:33+00:00",
+        "response_sha256": "b467110e30e43e3a32b8bece5ca0a243d28fd216fbe9440c2584aecc55c760ff",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 55,
+        "utc": "2026-12-26T07:25:34+00:00",
+        "response_sha256": "f98f9f67ec94f089e62bd08708383e52fcc10e7bdd14574bccd17a3f15e4c1f6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 56,
+        "utc": "2026-12-26T07:25:35+00:00",
+        "response_sha256": "47efdb80573e2e0a648e72e983c94492ae57f8ec4aaeb4ae11dfa1f25e36f98c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 57,
+        "utc": "2026-12-26T07:25:34+00:00",
+        "response_sha256": "06620e8ea9c527cc46ae37b001eed448b2d7cc7f741787e3a3f6028fbe71676c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 58,
+        "utc": "2026-12-26T07:25:34+00:00",
+        "response_sha256": "6ced6c761287d796586a7ff03f9bfa02c3f316a27ea9692f5d9e165a0997e09e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 59,
+        "utc": "2026-12-26T07:25:36+00:00",
+        "response_sha256": "791bc3493e698eb3a8ef7eac69cf9083b824aab454d2f8ed5bd02fc95d8c3871",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 60,
+        "utc": "2026-12-26T07:25:38+00:00",
+        "response_sha256": "1ba88bfae2e5fe9c5688d2ad61ff59cffe28b64cac977daf6ea1fd63e60e9c1a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 61,
+        "utc": "2026-12-26T07:25:38+00:00",
+        "response_sha256": "9be1b92328f4edd07530600dc0f4c7bfb946ebe2c0982b1c747960bf698c5ea0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 62,
+        "utc": "2026-12-26T07:25:38+00:00",
+        "response_sha256": "ad7a3665f04544dc5b9cf51dd27b934ab5a2137d6e6ce501af10cec1524a0b60",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 63,
+        "utc": "2026-12-26T07:25:38+00:00",
+        "response_sha256": "d11c83fe59d6f24535bdc2eac5f49dce7a7b1b945afe05d604fd0a5383f05726",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 64,
+        "utc": "2026-12-26T07:25:41+00:00",
+        "response_sha256": "3b0ad95a7c61a6743cb8d178d55834d8f40670f8327dfe32ddd21cecd0d74330",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 65,
+        "utc": "2026-12-26T07:25:46+00:00",
+        "response_sha256": "2f3a956a562605671590e144fd3d629690efa342e4ab3b99e2069b2a7c741731",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 66,
+        "utc": "2026-12-26T07:25:42+00:00",
+        "response_sha256": "e86db32df86fea05fbfcbd71911a014941ecc08ef2408800bf7d83ce6a878266",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 67,
+        "utc": "2026-12-26T07:25:42+00:00",
+        "response_sha256": "5ac979e55f3bf122aa9b097b05a19968b5f941eeba04550d560247273fd00dfc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 68,
+        "utc": "2026-12-26T07:25:42+00:00",
+        "response_sha256": "4973d5c9dbdc2006704db30998c097beb3f7c69474ca41943e13f3d439961d1e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 69,
+        "utc": "2026-12-26T07:25:46+00:00",
+        "response_sha256": "aa730525af69f7767644d563ddd6d1bf975552702c4a53c00fee0dcb63c84e5a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 70,
+        "utc": "2026-12-26T07:25:46+00:00",
+        "response_sha256": "74b7769389ee1e8e60beb15fd6ee715607ec5fde1b76c865d0dc975e23b522e9",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 71,
+        "utc": "2026-12-26T07:25:47+00:00",
+        "response_sha256": "f68bc6706c2b8565f83f18f882148aec0e4971850fe98863b7e0e305c2a3e7b4",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 72,
+        "utc": "2026-12-26T07:25:47+00:00",
+        "response_sha256": "be0bef2c4098867fba63fa4c98cdcc01d45719d6ec0318cdc714de926d646c54",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 73,
+        "utc": "2026-12-26T07:25:50+00:00",
+        "response_sha256": "4ef9a239407dfdef5cc1706fa46401566a55616055dec5e74e3f9a8d84b07af0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 74,
+        "utc": "2026-12-26T07:25:52+00:00",
+        "response_sha256": "6355be5919a763db07776c52407614b1aa7ee967c05132d17050e0cecd1249e0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 75,
+        "utc": "2026-12-26T07:25:55+00:00",
+        "response_sha256": "0d6feec6b00925671ebf31e9aa09313096604445a5c6416bd956855c4c7a9c96",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 76,
+        "utc": "2026-12-26T07:25:51+00:00",
+        "response_sha256": "23435392198d5c332d8411ce6c7d7db84dbd63ad8a95ad2e2a98d3ff1a19cda0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 77,
+        "utc": "2026-12-26T07:25:51+00:00",
+        "response_sha256": "763456983300fd6347b6bccea4fb300195730220c2e0294227f3a7135b961181",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 78,
+        "utc": "2026-12-26T07:25:55+00:00",
+        "response_sha256": "06829f22aa9bd9bf430950a46e6f2eb0d552c1c35307ce59e8c48ea5633085ad",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 79,
+        "utc": "2026-12-26T07:25:54+00:00",
+        "response_sha256": "34b2a53728a9166fb14d636d67bbc8b68f6ef9d4e248e129c3fcefeb7a4dac0a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 80,
+        "utc": "2026-12-26T07:25:55+00:00",
+        "response_sha256": "78b86814c757e3188655ee81853840e9ca4dea450ef0dca075f7c89027340a76",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 81,
+        "utc": "2026-12-26T07:25:56+00:00",
+        "response_sha256": "e50f8cd87c9662b9e33c7f1e812191c9f8394e8f42bc2c2e1c938645093c4f83",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 82,
+        "utc": "2026-12-26T07:25:58+00:00",
+        "response_sha256": "b604a3119535e7e35957cf47f316eed41d2214efebcda9a49953e4a77a21e8bf",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 83,
+        "utc": "2026-12-26T07:26:01+00:00",
+        "response_sha256": "aef87fc8ea953784c45dbd4d4b0326c9501247a0e1693def9da970646053a8f3",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 84,
+        "utc": "2026-12-26T07:25:59+00:00",
+        "response_sha256": "50dcf6904f266abd1b735cc8d64e8c5e5d57f9f512cc45fb194609940e875753",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 85,
+        "utc": "2026-12-26T07:25:59+00:00",
+        "response_sha256": "8870970b767b59742d7f6daa93a20f8d35f733fb050cb03a07d8f91df832efe0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 86,
+        "utc": "2026-12-26T07:26:03+00:00",
+        "response_sha256": "5e021cbf7e2e508f1a4c1e4d4f77ca0420d4171d8460bf20a2b73bddae28d770",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 87,
+        "utc": "2026-12-26T07:26:04+00:00",
+        "response_sha256": "6c4c9bdefa533ce0e610ea59ddac900d821abd4f84e9976a91bd2a7188eecf78",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 88,
+        "utc": "2026-12-26T07:26:05+00:00",
+        "response_sha256": "9c526a5345e64ab7effc0347626f75863c10218bec0fae6eb51cfb334c9ec32a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 89,
+        "utc": "2026-12-26T07:26:04+00:00",
+        "response_sha256": "6a74a6a4f949bd215a916439add5ba15f7147eb694a8b2a1e4783f2649625ff2",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 90,
+        "utc": "2026-12-26T07:26:07+00:00",
+        "response_sha256": "829477b442a3402f7a2a62a39489d7d197834106580aeeae27189a2d343c1965",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 91,
+        "utc": "2026-12-26T07:26:09+00:00",
+        "response_sha256": "059fe8914f8a374200d97c4ced21401b59fe88e2af2ad84a2b6dbd0bcee2172c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 92,
+        "utc": "2026-12-26T07:26:09+00:00",
+        "response_sha256": "0499f96191cb40566ede3b9fad89c12ac16aba522bc7bcc371ef6d782a55ffa7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 93,
+        "utc": "2026-12-26T07:26:09+00:00",
+        "response_sha256": "7f381be131852478e74dda6e94e2ef647e5ce3da2d1fa47722425d046d02f4e5",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 94,
+        "utc": "2026-12-26T07:26:10+00:00",
+        "response_sha256": "e98c9ba3c76aec464d9c425ffb255d2a6ccf1d8d815ca1465e1df97d1a84f57c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 95,
+        "utc": "2026-12-26T07:26:13+00:00",
+        "response_sha256": "9f40e70157afc68bce0f63f6dbde32bd4213e69537dbcd9af383d358108c16bc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 96,
+        "utc": "2026-12-26T07:26:14+00:00",
+        "response_sha256": "d4cb11ca28ae483ab8aebc5d3a48cf8dbfa6a12fa583fa28cfd1fc7b32b34b4a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 97,
+        "utc": "2026-12-26T07:26:15+00:00",
+        "response_sha256": "29d640fcb3b35a5da7bd76fc770d8368230a1c99844199cf345ed3337ab306d6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 98,
+        "utc": "2026-12-26T07:26:14+00:00",
+        "response_sha256": "21a903f39daf7e8cd9773a7d031e4f546ca8b05daa3100a0abc26801d6f0e3e8",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 99,
+        "utc": "2026-12-26T07:26:15+00:00",
+        "response_sha256": "8a4c527b599a904192a48e87d5013c237d4d2bed2451eb7baf88ee158f3be8f0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 100,
+        "utc": "2026-12-26T07:26:17+00:00",
+        "response_sha256": "da77c84992a8b68198dd9388206ff38607f42a62afacaa38696018abbecb8053",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 101,
+        "utc": "2026-12-26T07:26:19+00:00",
+        "response_sha256": "d949ff7cbc1fd6614f6f242da663f6b49caf899072707b3d2673dc30a5e6aaa7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 102,
+        "utc": "2026-12-26T07:26:19+00:00",
+        "response_sha256": "bb56a1b4a1cb389a5b7af35db0386b6c4b1f2e3d9c1412ecb511676cf8224671",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 103,
+        "utc": "2026-12-26T07:26:20+00:00",
+        "response_sha256": "5c656604b50c9bac72cfd1cae798e281b65302240fc86b65a494252d5b0b1113",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 104,
+        "utc": "2026-12-26T07:26:21+00:00",
+        "response_sha256": "981f11f45b89ca73897c4e778aba717f288fdbb11df1b41275467d671396fbc6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 105,
+        "utc": "2026-12-26T07:26:22+00:00",
+        "response_sha256": "ca4bac1a21129976a8952fde17e20771cdee80bcf918d3d7b0a3f534272cce27",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 106,
+        "utc": "2026-12-26T07:26:24+00:00",
+        "response_sha256": "866a1549b4f6012fb1a8571615e8061bc9776767c5da0efdc4e36e7ef5793979",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 107,
+        "utc": "2026-12-26T07:26:24+00:00",
+        "response_sha256": "8aea51cbb6a8450e730191ee1712bebae7ee867bed5e0efb80815029ed9d7912",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 108,
+        "utc": "2026-12-26T07:26:25+00:00",
+        "response_sha256": "704e907fde7b566799d312a3c6f4a128b2b7d207bdcd2422d234134a873c2b09",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 109,
+        "utc": "2026-12-26T07:26:27+00:00",
+        "response_sha256": "557096c6aa58e6ceb18a1625f49d22a678ef2446df221c4f8747f787fd4e6602",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 110,
+        "utc": "2026-12-26T07:26:28+00:00",
+        "response_sha256": "94cfee25300f8b156ef353a7ce7a717eb98ff5ccfe84138497322d00e4ca1718",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 111,
+        "utc": "2026-12-26T07:26:29+00:00",
+        "response_sha256": "e001cbfd51718840636d904504ec7c61765457e831d9863a4f251f550db4dc8d",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 112,
+        "utc": "2026-12-26T07:26:29+00:00",
+        "response_sha256": "409f3fdb202126c6d4f1c72e2e845e00b74dd31053ace2d6f6d9fea96f43b28f",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 113,
+        "utc": "2026-12-26T07:26:30+00:00",
+        "response_sha256": "77571c97043dd3e8cb955087e16fa3e9c0dacfe88c2a0dc51efb1d5662ce01b7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 114,
+        "utc": "2026-12-26T07:26:32+00:00",
+        "response_sha256": "091fa0aa0c8db15131632325431ca983ff9c25911e3a70cbc29d059799dc62ac",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 115,
+        "utc": "2026-12-26T07:26:33+00:00",
+        "response_sha256": "a70958831e6a7b4008785915ae7569c33058adeff3117f811f0592c8160d27d7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 116,
+        "utc": "2026-12-26T07:26:34+00:00",
+        "response_sha256": "6af7fb29ef7e27d7dd27961fbd3712c92d8b785fd1aa13528523a18935b4bfcc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 117,
+        "utc": "2026-12-26T07:26:34+00:00",
+        "response_sha256": "a40975a8b34de060706581e3717ed27459ade09c796f17ca779665435ecdfff4",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 118,
+        "utc": "2026-12-26T07:26:35+00:00",
+        "response_sha256": "b464124b7d9331dd2a86f91571a33e28ac492ccf60d38722709f9d3b96ac9cf6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 119,
+        "utc": "2026-12-26T07:26:37+00:00",
+        "response_sha256": "14778611ca7b644c99f545363435f373a2a8cda46fedbd308e3e36016c03fe8a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 120,
+        "utc": "2026-12-26T07:26:38+00:00",
+        "response_sha256": "9c3758c752a8c8889b36d0130c2bf149f11a1cedd0af5cb56588b867b6e0b732",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 121,
+        "utc": "2026-12-26T07:26:39+00:00",
+        "response_sha256": "1bbc92e07348b3187df0c0539e93ad04c9e1177d3320e76728bf01a5bb847223",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 122,
+        "utc": "2026-12-26T07:26:39+00:00",
+        "response_sha256": "532dddea383f718aed663016e33abca635628235ef2614e5136a7bb9895e52c3",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 123,
+        "utc": "2026-12-26T07:26:39+00:00",
+        "response_sha256": "0626224f3266f177109edb3eefb4b0145befd37097e7d5e6f421881ce0f7ab02",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 124,
+        "utc": "2026-12-26T07:26:44+00:00",
+        "response_sha256": "4bddf7c6310e41da13dd1215edf9d8bd5155f85c89ae4231365c21ff47e1f72b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 125,
+        "utc": "2026-12-26T07:26:45+00:00",
+        "response_sha256": "7de54002b53c438580153ee00f7356fc2583c8c065e1b5ab209550e6ca35342e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 126,
+        "utc": "2026-12-26T07:26:45+00:00",
+        "response_sha256": "876fa82d6415d5d96be03ec0f0bc42daa4bfd492c519deeafcc0a2299126ce6c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 127,
+        "utc": "2026-12-26T07:26:46+00:00",
+        "response_sha256": "24738ea6a7eaf1114098eee9c43a1ce42f6317b0df7eec4588c01d562df131f3",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 128,
+        "utc": "2026-12-26T07:26:46+00:00",
+        "response_sha256": "8822bdd70917e826f3addfbfbd54ad77813d80c3ae49551d23a593bbb2a1b69a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 129,
+        "utc": "2026-12-26T07:26:49+00:00",
+        "response_sha256": "ced3bfd901ff407314f3202c136453ffff10735ab1fe5124f1793d04087ed97c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 130,
+        "utc": "2026-12-26T07:26:49+00:00",
+        "response_sha256": "5bb8c7a927fff31749be53f53fb0dabb4477ba776bae1336e6b513c1468da132",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 131,
+        "utc": "2026-12-26T07:26:49+00:00",
+        "response_sha256": "7e22c2897f85922bdd0115a4131a57949519d4f088bd85c976d485d454e68d36",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 132,
+        "utc": "2026-12-26T07:26:50+00:00",
+        "response_sha256": "9b98f4e8875e3970922f001e7fe90c13ec293f7b5f97bb34c5d6c31dcaab86da",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 133,
+        "utc": "2026-12-26T07:26:50+00:00",
+        "response_sha256": "2a122ff5a42329307737c1194e62e4ebd9c7fe574e5f55dfaf4ffc72383e6bf2",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 134,
+        "utc": "2026-12-26T07:26:52+00:00",
+        "response_sha256": "1808d91b8074a64780107cef80fe0e602a755343601c7b975e7fdd439161ef9a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 135,
+        "utc": "2026-12-26T07:26:53+00:00",
+        "response_sha256": "80575d4772883cb9c8f979b2f779a5bd3871fad5de775976d36fcda23cffce23",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 136,
+        "utc": "2026-12-26T07:26:53+00:00",
+        "response_sha256": "b10e17d5ae1a01aef7e384655ad41fb21ee64e10c3ce7bf4ec243f0d9a962d66",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 137,
+        "utc": "2026-12-26T07:26:54+00:00",
+        "response_sha256": "12c41de73a2b6c65b7957b3c62ff4510553cd7412ce0b40ee281addd36672e8b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 138,
+        "utc": "2026-12-26T07:26:54+00:00",
+        "response_sha256": "1fd105ea33d4cc95240ae62972a775b1a6144ab999bbc6d4c43761cb113077a1",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 139,
+        "utc": "2026-12-26T07:26:56+00:00",
+        "response_sha256": "c88885656cb5cd87a8716a4ca90091b5c3fb92bc1d41bfdc949a92b73951c97a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 140,
+        "utc": "2026-12-26T07:26:56+00:00",
+        "response_sha256": "eb1e8f0551607c80289c5cbfc3de1791b8dfd175d924712b31069ad37a348c8e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 141,
+        "utc": "2026-12-26T07:26:57+00:00",
+        "response_sha256": "52bd5685b3f597949fb33855267dd81118eb2f054d54630c24d85ac6354a6495",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 142,
+        "utc": "2026-12-26T07:26:57+00:00",
+        "response_sha256": "0f894503d35ac9de2e71f767b3fbe69eef84d3b41d98aa8a82194cee0c4f7a60",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 143,
+        "utc": "2026-12-26T07:26:57+00:00",
+        "response_sha256": "dd1508c57387f5aac3afc61d6b4f4c53f721da1c1bf3691c6a0ec11944e8b236",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 144,
+        "utc": "2026-12-26T07:26:59+00:00",
+        "response_sha256": "e497a979715af40878193aa9a612079bafadb7095155479c29ef803877268a6a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 145,
+        "utc": "2026-12-26T07:27:02+00:00",
+        "response_sha256": "41055c6ddab9eec9c48ec9d3d82372478f862fed5070e4f532480d0937586798",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 146,
+        "utc": "2026-12-26T07:27:02+00:00",
+        "response_sha256": "2849bbf4174f1d5f1526e856d19409ad22454a322535cbb47a813eec5ebefa62",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 147,
+        "utc": "2026-12-26T07:27:02+00:00",
+        "response_sha256": "eef4e969a06cd98c0277ca4b080a27b24899099d8f8caff0ee74d007f8186b47",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 148,
+        "utc": "2026-12-26T07:27:02+00:00",
+        "response_sha256": "49cd920c95aa2a4e5a66ec776a13bd80dde8616022f90548d862f9857b7f7305",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 149,
+        "utc": "2026-12-26T07:27:02+00:00",
+        "response_sha256": "54761b17b59e426e489bc632616c674ce3063ecfc4206e0d75d3bfe6ad104082",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 150,
+        "utc": "2026-12-26T07:27:06+00:00",
+        "response_sha256": "4c380a53a8dd4c7114a9abee2e2771ef40a14e0d1daab00d2f078a51434f52b1",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 151,
+        "utc": "2026-12-26T07:27:06+00:00",
+        "response_sha256": "fc9116be0fb3d291eba76727122a8aa22c7e7456b566cbbec905fbff7c9edc37",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 152,
+        "utc": "2026-12-26T07:27:06+00:00",
+        "response_sha256": "824bed5b263a48a15801d80cd1a7055908db7380aac22ef700be28bf08a84714",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 153,
+        "utc": "2026-12-26T07:27:06+00:00",
+        "response_sha256": "330051cab630bab95373318401a506058dc5d6e66ef10db4425faabcb21bc4de",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 154,
+        "utc": "2026-12-26T07:27:06+00:00",
+        "response_sha256": "48f2453cbbf567d065de257520d091183a690935d91e998dd8497b75e3d20531",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 155,
+        "utc": "2026-12-26T07:27:10+00:00",
+        "response_sha256": "b85e842c2cc181166c24a6fe96d20c8551f0df19f095bb169fbb4a4b2abe8674",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 156,
+        "utc": "2026-12-26T07:27:10+00:00",
+        "response_sha256": "9be290c1ca362c7c9a14d7f1f6a75dd52f4728ff66c1d7758bc79037aa5dd4fb",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 157,
+        "utc": "2026-12-26T07:27:10+00:00",
+        "response_sha256": "7fdb49f750d86f0312b577713d0a39856353f25cd13f44450645afeb97be0ffb",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 158,
+        "utc": "2026-12-26T07:27:10+00:00",
+        "response_sha256": "46a38705bb898df2cd862c2ec9aff162cfe2240d8edaef09fa33060d80a3492e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 159,
+        "utc": "2026-12-26T07:27:10+00:00",
+        "response_sha256": "7993eae29c47eedeb7604290595319c5deb851839160f1920ef5db5a441a5acb",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 160,
+        "utc": "2026-12-26T07:27:13+00:00",
+        "response_sha256": "0489e4d909b521880c3f54af0b6230ede796fd11e6b996d5792f8519bdb6e4a6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 161,
+        "utc": "2026-12-26T07:27:13+00:00",
+        "response_sha256": "fda54e3291a77e2af709da62aae92c83b1c49aa3d73c8e35d890ae1b00c277a5",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 162,
+        "utc": "2026-12-26T07:27:13+00:00",
+        "response_sha256": "4a76b511a3ab9dc9f78619ca03520ebcef1a7bd9a0e26c219e24d38e37209ce1",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 163,
+        "utc": "2026-12-26T07:27:13+00:00",
+        "response_sha256": "01b163c6bbf2339eed9a8f2c4314afa50911d1c0106dd8d5e110a59d8389f158",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 164,
+        "utc": "2026-12-26T07:27:13+00:00",
+        "response_sha256": "75abbcdcc7377de848ee6f421dc24ae19e5f45c1cdf224606ac7190ad189d23c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 165,
+        "utc": "2026-12-26T07:27:16+00:00",
+        "response_sha256": "7f7176aab1145bb575fe716f3289f59318421f3913b8e0aebee46723cc874a2f",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 166,
+        "utc": "2026-12-26T07:27:16+00:00",
+        "response_sha256": "f94c38c3beb54a571defe6c54673d9a23c3d3445618104eae233cfa10a4a76be",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 167,
+        "utc": "2026-12-26T07:27:16+00:00",
+        "response_sha256": "111c09709e4b70854dcc8fa3de3ca308c206355bedf94547c4f67664f8aaf599",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 168,
+        "utc": "2026-12-26T07:27:17+00:00",
+        "response_sha256": "e3030f5458427f9d2bf5bed8d2f2b3219d2fca99d5aba6528120dc333006feb9",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 169,
+        "utc": "2026-12-26T07:27:17+00:00",
+        "response_sha256": "bbe8b8a5efe7745c76fe0b569711dfffde95e6129ec12e8fd4ecc22088b01738",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 170,
+        "utc": "2026-12-26T07:27:19+00:00",
+        "response_sha256": "bb39520e04d23c2a843a9f6dbb86087527f175da96d0ab31006973a93c87fb83",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 171,
+        "utc": "2026-12-26T07:27:20+00:00",
+        "response_sha256": "3c855cf98cd95689b4bdb18f49c78c2208fb9ac20b53d266eb3f41964f73cf97",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 172,
+        "utc": "2026-12-26T07:27:20+00:00",
+        "response_sha256": "2773eb5df705f5aec0201139cb20ba298a74cae08a9d8b0ffdfe9bfe3208e3e9",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 173,
+        "utc": "2026-12-26T07:27:20+00:00",
+        "response_sha256": "eb49beb1b56e1a5890422b3ac5109d55a030ca7361cda77d8dc379751dc35831",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 174,
+        "utc": "2026-12-26T07:27:21+00:00",
+        "response_sha256": "17c5a5f734856adc674c429d8b23d1e13bd76daadb129f6dbb681bb7e852e6ce",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 175,
+        "utc": "2026-12-26T07:27:24+00:00",
+        "response_sha256": "5eb4f8046c29c140eff3fe23d7e352e98efbf8b5619015d7e5457ba6353baadf",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 176,
+        "utc": "2026-12-26T07:27:25+00:00",
+        "response_sha256": "0f9e93508e63ea22fb330e38c2eb8c60cca0f34afde08d8b5099d69ebbe0de35",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 177,
+        "utc": "2026-12-26T07:27:25+00:00",
+        "response_sha256": "f79b247d78fe25a72a344a4dbc68bbd779c41fa4c4cb5e7fc78cbac6e7f4c2f7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 178,
+        "utc": "2026-12-26T07:27:25+00:00",
+        "response_sha256": "fc90595b49a09d49f51d3dcffd4eb2c4ca70c657d705e53a878a8344131ba4bc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 179,
+        "utc": "2026-12-26T07:27:24+00:00",
+        "response_sha256": "6b5f53513c2a084c05a773b95fe0320bce2dd4eb526d4717a39f4f5673217be3",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 180,
+        "utc": "2026-12-26T07:27:28+00:00",
+        "response_sha256": "f72c1c2684d2589daa7e272b155b60377f0638edf1cb050a9e2702092a4b1c22",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 181,
+        "utc": "2026-12-26T07:27:28+00:00",
+        "response_sha256": "21781f14d5f84ae8289b7e4725f4a41630f2cfd9c5ee91db9b9d295b876e34dd",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 182,
+        "utc": "2026-12-26T07:27:28+00:00",
+        "response_sha256": "f5b1474ce46b6e3b064e08b1b2fec353125b9032595b9ab57742553756f68de2",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 183,
+        "utc": "2026-12-26T07:27:28+00:00",
+        "response_sha256": "60c17e148afb3e214965c717823813c586063c3cb0d852bcad6e7f29264ebf63",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 184,
+        "utc": "2026-12-26T07:27:28+00:00",
+        "response_sha256": "214164cb0aba4862506b5da8f5abce1ddedb460596b6d313a9e07f66ab832b17",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 185,
+        "utc": "2026-12-26T07:27:32+00:00",
+        "response_sha256": "47ea7584c3957d01b99e3d448da8f5472fdf46f08cc4ffe77d908d38d877735e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 186,
+        "utc": "2026-12-26T07:27:32+00:00",
+        "response_sha256": "5d9096a85fab4cda8ad95af2eb7daa00b5d7c26ffb11a348753e471b6adc416b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 187,
+        "utc": "2026-12-26T07:27:32+00:00",
+        "response_sha256": "2d35fe49cb559a11b08c5e0c26700a1168c5c19fa11227819e7c880b092069de",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 188,
+        "utc": "2026-12-26T07:27:32+00:00",
+        "response_sha256": "0cf95260f3d89c3178269f4c4e28a68722dea3b4358c9b2718ed9805c57a1eff",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 189,
+        "utc": "2026-12-26T07:27:34+00:00",
+        "response_sha256": "3cb0a5d2ddd1e6460d7c1388e8c828829fe0a1081cf55800c6a96d1d5ef69340",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 190,
+        "utc": "2026-12-26T07:27:35+00:00",
+        "response_sha256": "b4eec179fce03a5d867bc36320d75de59303f6e78aa88aebb1cff876bf9b59ad",
+        "hits": 120,
+        "received": 120
+      }
+    ]
+  },
+  "sampling": "First page of 250 results or all hits if fewer, in default index order per TITLE_ABS phrase. Require matching MED identifier and year, nonempty journal, title words and publication types, valid Y/N isOpenAccess and hasPDF, and nonnegative integer citedByCount. Prioritize ascending year, then listed panel and field order, then increasing SHA-256 of decimal PMID. Exclude shared PMIDs, nonempty lowercased DOIs and normalized title hashes across every prior corpus and earlier selections. No ordering by index flags or citations. Require all quotas before release.",
+  "definitions": {
+    "id": "MED/PMID. Resolve at https://europepmc.org/article/MED/{PMID}",
+    "year": "Europe PMC pubYear",
+    "field": "Membership in a title or abstract phrase search, assigned before analysis",
+    "journal": "First 20 SHA-256 hex digits of whitespace-normalised casefolded journalTitle",
+    "words": "Number of runs of Unicode letters or digits in the indexed title",
+    "question": "Presence of ASCII question mark in the title",
+    "colon": "Presence of ASCII colon in the title",
+    "panel": "Prespecified query group",
+    "pdf": "1 for Europe PMC lite hasPDF=Y and 0 for N at page retrieval",
+    "cited": "1 for Europe PMC lite citedByCount >= 5 and 0 for counts 0 through 4 at page retrieval"
+  },
+  "limitations": [
+    "A retrospective index snapshot. Citation counts depend on article age and can change after retrieval.",
+    "The PDF flag describes index metadata. The search does not inspect full text or availability elsewhere.",
+    "First-page sampling, quotas, deduplication and metadata completeness affect representativeness.",
+    "Journals, authors, fields and years can overlap despite distinct article identities.",
+    "Prior CSV titles and DOIs were rechecked using current MED metadata, which can change."
+  ],
+  "pages": [
+    {
+      "utc": "2026-12-26T07:27:40+00:00",
+      "response_sha256": "f7df41146c59ed61acfd0666f46999df69e11eea69d465074929b7964529ffe8",
+      "hits": 377,
+      "received": 250,
+      "panel": "E",
+      "year": 2021,
+      "field": "serum_protein",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"serum protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 144
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:39+00:00",
+      "response_sha256": "10bddb1f6dc02eb65aa751dfd091069123c1ca41304560ae4bfd084bd1b2b8b5",
+      "hits": 348,
+      "received": 250,
+      "panel": "E",
+      "year": 2021,
+      "field": "dietary_protein",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"dietary protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "over_quota": 145
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:40+00:00",
+      "response_sha256": "d402293853da7d0b0b2e7c96578e9ddb402433396d279ce944c08f7824ece805",
+      "hits": 641,
+      "received": 250,
+      "panel": "E",
+      "year": 2021,
+      "field": "protein_intake",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein intake\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 23,
+        "prior_corpus": 1,
+        "over_quota": 126
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:39+00:00",
+      "response_sha256": "c1a43cd2cc2db14a7c9d142f0a5cbf9bc63143f8c3afb855ecc3052410a86c4f",
+      "hits": 347,
+      "received": 250,
+      "panel": "F",
+      "year": 2021,
+      "field": "protein_homeostasis",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein homeostasis\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 11,
+        "over_quota": 139
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:39+00:00",
+      "response_sha256": "7833e8aa8425b01b7eaba35857a5232ef71cb4af4d5629097e365b6bca568ab9",
+      "hits": 241,
+      "received": 241,
+      "panel": "F",
+      "year": 2021,
+      "field": "protein_turnover",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein turnover\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 10,
+        "duplicate": 4,
+        "over_quota": 127
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:45+00:00",
+      "response_sha256": "e0c6f489f0041db308323d1cfed2fe75982dd6b48eb67219c9985f02c4fd9239",
+      "hits": 225,
+      "received": 225,
+      "panel": "F",
+      "year": 2021,
+      "field": "protein_metabolism",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein metabolism\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 7,
+        "duplicate": 2,
+        "over_quota": 116
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:44+00:00",
+      "response_sha256": "24301a6b30f895871a726e4c010735a84175cdc7c39f1c86bb6b43e3806c3320",
+      "hits": 389,
+      "received": 250,
+      "panel": "E",
+      "year": 2022,
+      "field": "serum_protein",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"serum protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:44+00:00",
+      "response_sha256": "d320778c0143625f9815909dd067b885dc8db38252298ef369a43c5365fda003",
+      "hits": 380,
+      "received": 250,
+      "panel": "E",
+      "year": 2022,
+      "field": "dietary_protein",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"dietary protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "invalid_metadata": 1,
+        "over_quota": 143
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:44+00:00",
+      "response_sha256": "d9e796e7d0b0a3da10a902910f48cff0cdf09d4f80b2e67e3e8adc1512db38b9",
+      "hits": 629,
+      "received": 250,
+      "panel": "E",
+      "year": 2022,
+      "field": "protein_intake",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein intake\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 30,
+        "prior_corpus": 2,
+        "invalid_metadata": 1,
+        "over_quota": 117
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:46+00:00",
+      "response_sha256": "e0a302b4d2ddcf182f5809355f1ae0bcf009655ab260e83be2d1ef6566aaa00c",
+      "hits": 385,
+      "received": 250,
+      "panel": "F",
+      "year": 2022,
+      "field": "protein_homeostasis",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein homeostasis\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 10,
+        "over_quota": 140
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:48+00:00",
+      "response_sha256": "a42f26fea24c057af08287f716359eec865a376db23a792b85ee65c0ae617775",
+      "hits": 185,
+      "received": 185,
+      "panel": "F",
+      "year": 2022,
+      "field": "protein_turnover",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein turnover\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "duplicate": 1,
+        "over_quota": 78,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:48+00:00",
+      "response_sha256": "0ddf416e5adc9a7e721bd04666962c88e6e3a3c57c1019786480ad76f9073f61",
+      "hits": 214,
+      "received": 214,
+      "panel": "F",
+      "year": 2022,
+      "field": "protein_metabolism",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein metabolism\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "duplicate": 7,
+        "over_quota": 104
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:49+00:00",
+      "response_sha256": "0db5ca78c45ca86e6d2c9432db75c559b2c20d8dadb3e207e0d3e05398a46626",
+      "hits": 336,
+      "received": 250,
+      "panel": "E",
+      "year": 2023,
+      "field": "serum_protein",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"serum protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 9,
+        "invalid_metadata": 1,
+        "over_quota": 140
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:49+00:00",
+      "response_sha256": "891adad269b6d369ab62b4a07a806b70b7ef8c82b818416a7613c443478cf1c8",
+      "hits": 340,
+      "received": 250,
+      "panel": "E",
+      "year": 2023,
+      "field": "dietary_protein",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"dietary protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 10,
+        "over_quota": 140
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:50+00:00",
+      "response_sha256": "7934de077de39f5f09f50b7f509eaba8f65b0a936b06f5da2a4a3883bdac712a",
+      "hits": 583,
+      "received": 250,
+      "panel": "E",
+      "year": 2023,
+      "field": "protein_intake",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein intake\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 29,
+        "prior_corpus": 1,
+        "over_quota": 120
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:55+00:00",
+      "response_sha256": "d1b390d70a0f0d83de641624dcc1495a3749dd7502ac47755f60efe8b7adeb21",
+      "hits": 314,
+      "received": 250,
+      "panel": "F",
+      "year": 2023,
+      "field": "protein_homeostasis",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein homeostasis\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 11,
+        "over_quota": 138
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:53+00:00",
+      "response_sha256": "6a7ffc89ba692a3dd2344da45fcaefc985d5130f92a0037f0a3483c8e35c2c8d",
+      "hits": 181,
+      "received": 181,
+      "panel": "F",
+      "year": 2023,
+      "field": "protein_turnover",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein turnover\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 7,
+        "duplicate": 3,
+        "over_quota": 70,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:53+00:00",
+      "response_sha256": "357978e6ff1b7229838f6e6ebd9113617c06066cb11aaca3ce51e8aa2c961b59",
+      "hits": 216,
+      "received": 216,
+      "panel": "F",
+      "year": 2023,
+      "field": "protein_metabolism",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein metabolism\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "prior_corpus": 4,
+        "over_quota": 110
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:53+00:00",
+      "response_sha256": "ddc613f771bf7a10b7fbfa6c2e8fc4dfbc8475531bf412fc07a9c0402cbd0229",
+      "hits": 382,
+      "received": 250,
+      "panel": "E",
+      "year": 2024,
+      "field": "serum_protein",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"serum protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 144
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:55+00:00",
+      "response_sha256": "0a75fb7adb091969a83f8808b96b418c9033a5dc22430bbc8d8a65013d6eb93a",
+      "hits": 307,
+      "received": 250,
+      "panel": "E",
+      "year": 2024,
+      "field": "dietary_protein",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"dietary protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 8,
+        "invalid_metadata": 2,
+        "over_quota": 139,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:57+00:00",
+      "response_sha256": "d667a3b3f4658461e09a02749d12b4b74eff319ee94450b6ed7372d0c6364871",
+      "hits": 597,
+      "received": 250,
+      "panel": "E",
+      "year": 2024,
+      "field": "protein_intake",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein intake\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 23,
+        "invalid_metadata": 1,
+        "over_quota": 126
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:57+00:00",
+      "response_sha256": "33b02c2be9bb0bf26cd2c111416ffe7c0245d932cac776b03ba0bbb26518f640",
+      "hits": 390,
+      "received": 250,
+      "panel": "F",
+      "year": 2024,
+      "field": "protein_homeostasis",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein homeostasis\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 7,
+        "duplicate": 1,
+        "over_quota": 142
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:57+00:00",
+      "response_sha256": "2cee21e1c6a68f5361cf0f0341edc1c4cfe99481c5f35c8df8bec74d43f8348d",
+      "hits": 167,
+      "received": 167,
+      "panel": "F",
+      "year": 2024,
+      "field": "protein_turnover",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein turnover\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 9,
+        "duplicate": 7,
+        "over_quota": 51
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:58+00:00",
+      "response_sha256": "0b0affb81da42e86b8568f53956235d790fb9f3b4ba656111dc5f95426d24754",
+      "hits": 212,
+      "received": 212,
+      "panel": "F",
+      "year": 2024,
+      "field": "protein_metabolism",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein metabolism\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 7,
+        "prior_corpus": 2,
+        "over_quota": 103
+      }
+    },
+    {
+      "utc": "2026-12-26T07:27:59+00:00",
+      "response_sha256": "483f5102b2f8074a48fe45d30d017b0f6603be07d994465bc11dc6fd658cfbe7",
+      "hits": 415,
+      "received": 250,
+      "panel": "E",
+      "year": 2025,
+      "field": "serum_protein",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"serum protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 144
+      }
+    },
+    {
+      "utc": "2026-12-26T07:28:04+00:00",
+      "response_sha256": "628bcf3f7e4308fbd1338285f3509b9d541660776990c9d1cb6e6e28b2ab3417",
+      "hits": 381,
+      "received": 250,
+      "panel": "E",
+      "year": 2025,
+      "field": "dietary_protein",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"dietary protein\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 9,
+        "invalid_metadata": 1,
+        "over_quota": 140
+      }
+    },
+    {
+      "utc": "2026-12-26T07:28:04+00:00",
+      "response_sha256": "e2ecef836b732a33c816501fa57ad2090cdf3468efa14f689f81263406e6cdf4",
+      "hits": 820,
+      "received": 250,
+      "panel": "E",
+      "year": 2025,
+      "field": "protein_intake",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein intake\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 27,
+        "over_quota": 123
+      }
+    },
+    {
+      "utc": "2026-12-26T07:28:03+00:00",
+      "response_sha256": "752399b989a540e3908d0ce85dc60ab62149f917e6e2dffa46f90f8343f4abfd",
+      "hits": 521,
+      "received": 250,
+      "panel": "F",
+      "year": 2025,
+      "field": "protein_homeostasis",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein homeostasis\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 37,
+        "over_quota": 113
+      }
+    },
+    {
+      "utc": "2026-12-26T07:28:05+00:00",
+      "response_sha256": "bebdaedb1bf2d2a09ca2851ff97c84f17fee9c36afc8b4631970a549637cfd4c",
+      "hits": 224,
+      "received": 224,
+      "panel": "F",
+      "year": 2025,
+      "field": "protein_turnover",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein turnover\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 18,
+        "duplicate": 3,
+        "over_quota": 103
+      }
+    },
+    {
+      "utc": "2026-12-26T07:28:04+00:00",
+      "response_sha256": "cdd7a716c30c05ad2d529e95ebc3fd01bdad29e42b5862eaaac802d7b0f9d368",
+      "hits": 241,
+      "received": 241,
+      "panel": "F",
+      "year": 2025,
+      "field": "protein_metabolism",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein metabolism\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 8,
+        "prior_corpus": 5,
+        "over_quota": 128
+      }
+    }
+  ],
+  "request_failures": [],
+  "sha256": "ff70fa245305114178a4711d92fdbd7752d8ee175f53a0837fc8090d56d64e14",
+  "rows": 3000,
+  "snapshot_utc": "2026-12-26T07:28:06+00:00"
+}

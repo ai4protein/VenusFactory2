@@ -44,6 +44,28 @@ test("the final generation can be reported, with earlier branches still availabl
   }
 });
 
+test("delayed feedback stays on private records and never becomes a browser-supplied policy", async () => {
+  const row = { ...scientist, governor: "learning-v1", generation: 3, decision: "rollback",
+    decision_reason: "credit_audit", feedback_year: 2021, feedback_label: "false_accept" };
+  const configured = { ...book, new_governor: "learning-v1", runs: [row] };
+  const current = notebookOptions(configured, true);
+  assert.equal(current.new_governor, "learning-v1");
+  assert.deepEqual(current.runs, [row]);
+  assert.equal(notebookOptions({ ...configured, route: "free", runs: [] }, false).new_governor, undefined);
+  assert.equal(notebookOptions({ ...configured, route: "free", runs: [{ ...agent, route: "free",
+    governor: "learning-v1" }] }, false), null);
+  assert.deepEqual(stepRequest(current, row.topic, "researcher", row.id),
+    { topic: row.topic, step: "researcher", parent_id: row.id });
+  assert.equal(await fetchDiagnostic("sid", row, new AbortController().signal), null);
+  for (const patch of [{ feedback_year: 2025 }, { feedback_label: "other" }, { generation: 2 },
+    { decision: "accept" }, { decision_reason: "audit_uncertain" }, { governor: "adaptive-v1" }]) {
+    assert.equal(notebookOptions({ ...configured, runs: [{ ...row, ...patch }] }, true), null);
+  }
+  const before = { ...scientist, governor: "learning-v1", generation: 1, decision: "reject",
+    decision_reason: "credit_gate" };
+  assert.deepEqual(notebookOptions({ ...configured, runs: [before] }, true).runs, [before]);
+});
+
 test("a historical review is opt-in on desktop and never resubmits a model request", async t => {
   assert.equal(notebookOptions(book, true).diagnostics, false);
   assert.equal(notebookOptions({ ...book, diagnostics: true }, true).diagnostics, true);

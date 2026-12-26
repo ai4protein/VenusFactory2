@@ -1,0 +1,13 @@
+slot,group,status,requested,effort,version,actual_model,started,finished,seconds,exit,error,input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens,total_tokens,cost_usd,reconnections,https_retry
+E-pdf-1-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.861576+00:00,2026-12-26T07:29:48.879721+00:00,101.018,0,,14483,0,385,241,14868,,4,True
+E-pdf-2-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.864038+00:00,2026-12-26T07:29:53.877697+00:00,106.014,0,,14489,0,564,423,15053,,4,True
+E-pdf-3-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.865884+00:00,2026-12-26T07:29:56.988967+00:00,109.123,0,,14488,0,618,462,15106,,4,True
+E-cited-1-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.866930+00:00,2026-12-26T07:29:50.429263+00:00,102.562,0,,14491,0,450,302,14941,,4,True
+E-cited-2-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.867102+00:00,2026-12-26T07:29:53.108548+00:00,105.241,0,,14491,0,417,284,14908,,4,True
+E-cited-3-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.868639+00:00,2026-12-26T07:29:52.564303+00:00,104.696,0,,14492,0,553,388,15045,,4,True
+F-pdf-1-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.872215+00:00,2026-12-26T07:29:48.703338+00:00,100.831,0,,14483,0,336,201,14819,,4,True
+F-pdf-2-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.872806+00:00,2026-12-26T07:29:54.739156+00:00,106.866,0,,14487,0,513,377,15000,,4,True
+F-pdf-3-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.873906+00:00,2026-12-26T07:29:51.434943+00:00,103.561,0,,14488,0,476,334,14964,,4,True
+F-cited-1-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.876176+00:00,2026-12-26T07:29:54.779632+00:00,106.903,0,,14485,0,520,366,15005,,4,True
+F-cited-2-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.878626+00:00,2026-12-26T07:29:50.469604+00:00,102.591,0,,14487,0,410,272,14897,,4,True
+F-cited-3-1-probe,probe,probe,gpt-6.3-astra,ultra,codex-cli 0.180.0-alpha.5.1,,2026-12-26T07:28:07.879944+00:00,2026-12-26T07:29:49.963332+00:00,102.083,0,,14492,0,478,329,14970,,4,True

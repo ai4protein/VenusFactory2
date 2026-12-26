@@ -15,14 +15,15 @@ import uuid
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from ..literature_fallback import desktop
-from . import adaptive, engine, feedback, prompts
+from . import adaptive, credit, engine, feedback, prompts
 
 MODEL = "gpt-6.3-astra"
 ID = re.compile(r"[0-9a-f]{32}")
 ARTIFACTS = ("run.json", "protocol.json", "response.json", "evidence.json", "predictions.json",
              "usage.json", "README.md", "snapshot.json", "sources.csv", "request.txt")
 PUBLIC = ("id", "step", "topic", "route", "model", "created_at", "status", "summary",
-          "total_tokens", "parent_id", "error", "decision", "generation", "governor", "decision_reason")
+          "total_tokens", "parent_id", "error", "decision", "generation", "governor", "decision_reason",
+          "feedback_year", "feedback_label")
 
 
 def utc():
@@ -109,8 +110,8 @@ def diagnostic(directory, run_id):
         raise ValueError("Invalid notebook record") from exc
     if (run.get("route"), run.get("step"), run.get("status")) != ("desktop", "scientist", "complete"):
         raise ValueError("Expected a completed desktop Scientist run")
-    if run.get("governor") == adaptive.VERSION:
-        raise ValueError("This record already uses adaptive admission")
+    if run.get("governor", adaptive.ORIGINAL) != adaptive.ORIGINAL:
+        raise ValueError("Only the original rule supports this review")
     history = run.get("history")
     if not isinstance(history, list) or not 1 <= len(history) <= len(engine.SCHEDULE):
         raise ValueError("Invalid notebook history")
@@ -177,7 +178,7 @@ def _brief(record):
     return {k: record[k] for k in ("gain", "se", "year", "n", "reference_loss", "candidate_loss")}
 
 
-def _prepare(rows, run, parent):
+def _prepare(rows, run, parent, *, learning=None):
     history = parent.get("history", [])
     generation = len(history)
     boundary = engine.SCHEDULE[generation][0] if generation < len(engine.SCHEDULE) else engine.FINAL_YEAR
@@ -191,14 +192,20 @@ def _prepare(rows, run, parent):
         context["final_scores"] = [_brief(x) | {"generation": x["checkpoint"]} for x in results]
     prior = [{"hypothesis": x["hypothesis"], "decision": x["decision"], "policy": x["proposed"],
               "gate": _brief(x["gate"]), "audit": _brief(x["audit"])} for x in history]
-    guarded = run.get("governor") == adaptive.VERSION
-    if guarded:
+    mode = run.get("governor", adaptive.ORIGINAL)
+    if mode == adaptive.VERSION:
         context.update(governor=adaptive.VERSION, margins=feedback.margins(history))
         for record, trial in zip(prior, history, strict=True):
             record.update(reason=trial["reason"], worst_drop=trial["audit"]["worst_drop"])
+    elif mode == credit.VERSION:
+        context["governor"] = credit.VERSION
+        if run["step"] == "scientist":
+            context["learning"] = learning if learning is not None else adaptive.learning_context(rows, history)
+        for record, trial in zip(prior, history, strict=True):
+            record.update(reason=trial["reason"], learning=trial["learning"])
     prompt = prompts.prompt(run["step"], run["topic"], summary, prior, context)
-    if guarded:
-        prompt = adaptive.describe(prompt, run["step"])
+    if mode in (adaptive.VERSION, credit.VERSION):
+        prompt = adaptive.describe(prompt, run["step"], mode)
     return prompt, summary, results, evidence
 
 
@@ -257,7 +264,9 @@ def execute(directory: Path, step: str, topic: str, parent_id: str | None = None
         usage = dict(route=route, requested=model, stage=step)
         failure = "preparation_failed"
         try:
-            prompt, profile, final, predictions = _prepare(rows, run, parent)
+            learning = (adaptive.learning_context(rows, run["history"])
+                        if mode == credit.VERSION and step == "scientist" else None)
+            prompt, profile, final, predictions = _prepare(rows, run, parent, learning=learning)
             _store(folder / "protocol.json", {"schedule": engine.SCHEDULE, "founder": engine.FOUNDER,
                                              "probes": engine.BUDGET, "topic": topic, "step": step,
                                              "snapshot": run["snapshot"], "parent": parent_id, "governor": mode})
@@ -271,15 +280,18 @@ def execute(directory: Path, step: str, topic: str, parent_id: str | None = None
                 spec = answer["program"]
                 if spec in [engine.policy(engine.FOUNDER)] + [r["proposed"] for r in run["history"]]:
                     raise ValueError("Duplicate policy")
-                result, predictions = adaptive.evaluate(rows, run["history"], spec, mode)
+                result, predictions = adaptive.evaluate(rows, run["history"], spec, mode, learning=learning)
                 result.update(hypothesis=answer["hypothesis"], falsifier=answer["falsifier"])
                 run["history"] = [*run["history"], result]
                 run["decision"] = result["decision"]
                 run["summary"] = (f"G{result['generation']} · {result['decision']} · "
                                   f"gate {result['gate']['gain']:+.5f}, audit {result['audit']['gain']:+.5f}. "
                                   + answer["hypothesis"])
-                if mode == adaptive.VERSION:
+                if mode in (adaptive.VERSION, credit.VERSION):
                     run["decision_reason"] = result["reason"]
+                if learning and learning["released"]:
+                    observation = learning["released"][-1]
+                    run.update(feedback_year=observation["year"], feedback_label=observation["label"])
             else:
                 run["summary"] = answer["finding"] if step == "researcher" else answer["observation"]
             _store(folder / "predictions.json", predictions)
@@ -312,6 +324,11 @@ def _markdown(run):
              "", "## Quantitative evidence", ""]
     overall = run["profile"]["overall"]
     lines.append(f"Development records with a positive label: {overall['positive']} of {overall['n']}.")
+    if run.get("governor") == credit.VERSION:
+        lines.extend(["", "This study uses delayed feedback. A later gate can use the comparison of an "
+                      "earlier proposal with its parent in the year after its audit, only once that year "
+                      "has ended. Here only G1 can inform G3 this way. The final held-out year never "
+                      "updates the policy."])
     for h in run["history"]:
         lines += ["", f"### Generation {h['generation']} · {h['decision']}", "", plain(h["hypothesis"])]
         for stage in ("gate", "audit"):
@@ -323,6 +340,25 @@ def _markdown(run):
                          f"Gate margin {h['rule']['gate_z']:.3f} SE, "
                          f"audit margin {h['rule']['audit_z']:.3f} SE. "
                          f"Minimum audit gain after omitting one journal {h['audit']['worst_drop']:+.6f}.")
+        if "learning" in h:
+            learning = h["learning"]
+            for obs in learning["released"]:
+                finding = {
+                    "correct": "This sample supported the earlier decision.",
+                    "tie": "The two strategies tied on this sample.",
+                    "false_accept": "The accepted proposal underperformed its parent on this sample.",
+                    "false_reject": "The rejected proposal outperformed its parent on this sample.",
+                    "false_rollback": "The proposal that was rolled back outperformed its parent on this sample.",
+                }[obs["label"]]
+                lines.append(f"- G{obs['generation']} follow-up in {obs['year']}. Paired gain "
+                             f"{obs['gain']:+.6f}, clustered SE {obs['se']:.6f}. {finding}")
+            lines.append(f"- Gate adjustment {learning['gate_offset']:+.6f}. "
+                         f"Audit adjustment {learning['audit_offset']:+.6f}. "
+                         + {"credit_gate": "The adjusted gate score did not exceed zero.",
+                            "credit_audit": "The adjusted audit score did not exceed zero.",
+                            "credit_gain": "Neither stage showed a positive gain.",
+                            "credit_passed": "Both adjusted scores passed and at least one stage showed a gain."
+                            }[h["reason"]])
         lines.extend(["", "Proposed partitions: " + ", ".join(h["proposed"]["partitions"])])
     if run["final"]:
         lines += ["", "## Common held-out year", "", "|Policy|Brier loss|Gain over founder|Cluster SE|",
@@ -336,10 +372,14 @@ def _markdown(run):
     for k, value in run["answer"].items():
         if k != "program":
             lines += ["### " + k.replace("_", " ").title(), "", plain(value), ""]
+    rule = ("The gate subtracts the inherited threshold divided by one plus that threshold. "
+            "Gate and audit scores use gain divided by absolute gain plus clustered SE and a numerical floor. "
+            "Both adjusted scores must be positive and at least one stage must show positive gain. "
+            if run.get("governor") == credit.VERSION else
+            "The gate respects the parent threshold. A nonpositive audit reverses a provisional change. "
+            "Adaptive decisions also check uncertainty and sensitivity to individual journals. ")
     lines += ["## Scope and sources", "",
-              "Positive paired gain means lower Brier loss. The gate respects the parent threshold. "
-              "A nonpositive audit reverses a provisional change. "
-              "Adaptive decisions also check uncertainty and sensitivity to individual journals. "
+              "Positive paired gain means lower Brier loss. " + rule +
               "This retrospective screen is exploratory. It does not establish causation or sustained improvement.",
               "", "The source list identifies articles from Europe PMC. "
               "Sampling details and the snapshot checksum are in snapshot.json. "

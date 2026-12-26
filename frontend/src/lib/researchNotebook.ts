@@ -13,17 +13,23 @@ export type EvidenceRun = {
   id: string; topic: Topic; step: Step; status: "complete" | "failed" | "running";
   route: string; model: string; summary: string; total_tokens: number | null;
   created_at: string; parent_id?: string | null; decision?: string | null; error?: string | null;
-  generation?: number; governor?: string; decision_reason?: DecisionReview["reason"];
+  generation?: number; governor?: string; decision_reason?: keyof typeof decisionActions;
+  feedback_year?: number; feedback_label?: typeof feedbackLabels[number];
 };
 export type Notebook = {
   route: "desktop" | "free"; model: string; steps: Step[]; runs: EvidenceRun[];
-  diagnostics?: boolean;
+  diagnostics?: boolean; new_governor?: "learning-v1";
 };
 
 const reviewActions = {
   gate_no_gain: "reject", gate_uncertain: "reject", audit_no_gain: "rollback",
   journal_sensitive: "rollback", audit_uncertain: "rollback", replicated: "accept",
 } as const;
+const decisionActions = {
+  ...reviewActions, credit_gate: "reject", credit_audit: "rollback",
+  credit_gain: "rollback", credit_passed: "accept",
+} as const;
+const feedbackLabels = ["false_reject", "false_accept", "false_rollback", "tie", "correct"] as const;
 export type DecisionReview = {
   run_id: string; recorded: string; reason: keyof typeof reviewActions;
   action: "reject" | "rollback" | "accept"; gate_year: number; audit_year: number;
@@ -37,8 +43,14 @@ function isRun(value: unknown): value is EvidenceRun {
     && (r.parent_id == null || (typeof r.parent_id === "string" && runIdPattern.test(r.parent_id)))
     && (r.generation === undefined || (Number.isSafeInteger(r.generation) && r.generation >= 0))
     && (r.governor === undefined || typeof r.governor === "string")
-    && (r.decision_reason === undefined || (Object.prototype.hasOwnProperty.call(reviewActions, r.decision_reason)
-      && reviewActions[r.decision_reason] === r.decision))
+    && (r.governor !== "learning-v1" || r.route === "desktop")
+    && (r.decision_reason === undefined || (typeof r.decision_reason === "string"
+      && Object.prototype.hasOwnProperty.call(decisionActions, r.decision_reason)
+      && r.decision_reason.startsWith("credit_") === (r.governor === "learning-v1")
+      && decisionActions[r.decision_reason] === r.decision))
+    && ((r.feedback_year === undefined && r.feedback_label === undefined)
+      || (r.governor === "learning-v1" && r.step === "scientist" && r.generation === 3
+        && r.feedback_year === 2021 && r.feedback_label !== undefined && feedbackLabels.includes(r.feedback_label)))
     && topics.includes(r.topic) && steps.includes(r.step)
     && ["complete", "failed", "running"].includes(r.status)
     && [r.summary, r.route, r.model, r.created_at].every(v => typeof v === "string")
@@ -56,7 +68,9 @@ export function notebookOptions(value: unknown, local: boolean): Notebook | null
       && !(r.route === "free" && r.step === "scientist"))) return null;
   const allowed = steps.filter(step => data.steps.includes(step) && (step !== "scientist" || data.route === "desktop"));
   const diagnostics = data.diagnostics === true && data.route === "desktop" && allowed.includes("scientist");
-  return allowed.length ? { route: data.route, model: data.model, steps: allowed, runs: data.runs, diagnostics } : null;
+  const learning = data.new_governor === "learning-v1" && data.route === "desktop" && allowed.includes("scientist");
+  return allowed.length ? { route: data.route, model: data.model, steps: allowed, runs: data.runs, diagnostics,
+    new_governor: learning ? "learning-v1" : undefined } : null;
 }
 
 export function parentRuns(runs: EvidenceRun[], topic: Topic) {
@@ -112,7 +126,7 @@ export async function fetchBundle(sessionId: string, runId: string, signal: Abor
 
 export async function fetchDiagnostic(sessionId: string, run: EvidenceRun, signal: AbortSignal) {
   if (!runIdPattern.test(run.id) || run.route !== "desktop" || run.status !== "complete"
-    || run.step !== "scientist" || run.governor === "adaptive-v1" || !run.decision) return null;
+    || run.step !== "scientist" || (run.governor && run.governor !== "original") || !run.decision) return null;
   const response = await fetch(`${endpoint(sessionId)}/${run.id}/diagnostic`, options(sessionId, signal));
   if (!response.ok) return null;
   const d: DecisionReview = await response.json();

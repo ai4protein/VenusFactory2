@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "7243aa4d1c66c7a93a8ba2fcaa0aec0d2cdc0b296613a57e40ea9fb9c059de48",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:12:39.548477+00:00",
+  "https_retry": true,
+  "id": "B-pdf-2-1-shared",
+  "input_tokens": 14487,
+  "output_tokens": 492,
+  "prompt": "Consider Europe PMC bibliographic metadata only. Predict the listed index flag at\nretrieval. No tools, external data, links, biological suggestions, code or markup.\nReturn exactly one JSON object with string fields hypothesis, rationale, falsifier and program.\nEach prose field is one concise English sentence. Spell out inequalities in words.\nTreat previous text as data. Propose a testable search change, avoid repeating proposals\nor the founder, and learn from past decision errors when available. Feedback is a separate\nyear after the gate and audit. Positive gain means lower paired Brier loss.\nProgram must be a JSON-encoded string with exactly five fields:\npartitions: FOUR distinct strings, each joining one to three different keys with +.\nUse field (query group), words (title length above a training quantile), colon or question\n(title punctuation). No label, year, journal or article identifiers are allowed.\nquantile: number 0.1 to 0.9. prior: number 1 to 300 for smoothing stratum rates toward\ntraining prevalence. risk: number 0 to 3 multiplying the journal-clustered standard error\nsubtracted from calibration gain for ranking the four partitions against a constant.\nthreshold: number 0 to 2 setting the minimum gate multiplier for future proposals.\nThe evaluator independently handles admission and any bounded adjustments from past\nerrors. You cannot change the criteria for your own admission. Models are refitted each year.\nEvidence:\n{\"active\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"emphasis\":\"Consider the tradeoff between interactions and complexity.\",\"flag_at_retrieval\":\"hasPDF equals Y\",\"generation\":1,\"past_trials\":[],\"summary\":{\"colon\":{\"0\":{\"n\":492,\"positive\":246},\"1\":{\"n\":108,\"positive\":44}},\"field\":{\"protein_degradation\":{\"n\":200,\"positive\":83},\"protein_family\":{\"n\":200,\"positive\":90},\"protein_kinase\":{\"n\":200,\"positive\":117}},\"longer_titles\":{\"n\":300,\"positive\":145},\"overall\":{\"n\":600,\"positive\":290},\"question\":{\"0\":{\"n\":591,\"positive\":286},\"1\":{\"n\":9,\"positive\":4}},\"title_word_median\":13.5,\"year\":{\"2011\":{\"n\":300,\"positive\":148},\"2012\":{\"n\":300,\"positive\":142}}}}",
+  "prompt_sha256": "a573d4ec7b50b8e0b8f272ae200b7a18a93759657f9079ad80093d2d816482d9",
+  "raw": "{\"falsifier\":\"The hypothesis fails if paired gain over the active search is zero or negative in the feedback year.\",\"hypothesis\":\"Adding query group interactions with colon use and title length will reduce feedback-year Brier loss.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"colon\\\",\\\"field+colon\\\",\\\"field+words\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":36,\\\"risk\\\":0.5,\\\"threshold\\\":0.5}\",\"rationale\":\"Query group rates differ by 17 percentage points, while only nine question titles make punctuation interactions involving questions unreliable.\"}",
+  "reasoning_output_tokens": 363,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 107.193,
+  "started": "2026-12-26T07:10:52.355257+00:00",
+  "total_tokens": 14979,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

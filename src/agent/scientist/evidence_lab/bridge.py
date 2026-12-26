@@ -208,8 +208,10 @@ def _validate(item, receipts):
     rows, _ = engine.load(topic)
     history = []
     parent = {"history": history}
+    if type(data.get("context")) is not dict:
+        raise ValueError("Invalid trial context")
     mode = data["context"].get("governor", adaptive.ORIGINAL)
-    if mode not in (adaptive.ORIGINAL, adaptive.VERSION):
+    if mode not in adaptive.GOVERNORS:
         raise ValueError("Unknown governor")
     scope = topic if mode == adaptive.ORIGINAL else topic + "/" + mode
     for trial in trials:

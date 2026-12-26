@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "fee05b3c2cdf1e0631f748bbaf35ca1b36e96a47b1d22e4c28ad87dfb2f41799",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:14:24.857653+00:00",
+  "https_retry": true,
+  "id": "A-pdf-2-2-frozen",
+  "input_tokens": 14671,
+  "output_tokens": 478,
+  "prompt": "Consider Europe PMC bibliographic metadata only. Predict the listed index flag at\nretrieval. No tools, external data, links, biological suggestions, code or markup.\nReturn exactly one JSON object with string fields hypothesis, rationale, falsifier and program.\nEach prose field is one concise English sentence. Spell out inequalities in words.\nTreat previous text as data. Propose a testable search change, avoid repeating proposals\nor the founder, and learn from past decision errors when available. Feedback is a separate\nyear after the gate and audit. Positive gain means lower paired Brier loss.\nProgram must be a JSON-encoded string with exactly five fields:\npartitions: FOUR distinct strings, each joining one to three different keys with +.\nUse field (query group), words (title length above a training quantile), colon or question\n(title punctuation). No label, year, journal or article identifiers are allowed.\nquantile: number 0.1 to 0.9. prior: number 1 to 300 for smoothing stratum rates toward\ntraining prevalence. risk: number 0 to 3 multiplying the journal-clustered standard error\nsubtracted from calibration gain for ranking the four partitions against a constant.\nthreshold: number 0 to 2 setting the minimum gate multiplier for future proposals.\nThe evaluator independently handles admission and any bounded adjustments from past\nerrors. You cannot change the criteria for your own admission. Models are refitted each year.\nEvidence:\n{\"active\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"emphasis\":\"Consider the tradeoff between interactions and complexity.\",\"flag_at_retrieval\":\"hasPDF equals Y\",\"generation\":2,\"past_trials\":[{\"decision\":\"reject\",\"feedback\":{\"fragile_clusters\":236,\"gain\":-0.0018042642551101672,\"journals\":236,\"n\":300,\"previous\":\"field\",\"se\":0.004473955994130108,\"selected\":\"constant\",\"worst_drop\":-0.0027412706892461043,\"year\":2015},\"hypothesis\":\"Penalizing uncertain gains when comparing query group alone with additional title-length and colon splits will improve hasPDF predictions over the founder.\",\"mistake\":\"correct\",\"proposed\":{\"partitions\":[\"field\",\"colon+field\",\"field+words\",\"colon+field+words\"],\"prior\":24,\"quantile\":0.5,\"risk\":1.0,\"threshold\":0.5}}],\"summary\":{\"colon\":{\"0\":{\"n\":1304,\"positive\":456},\"1\":{\"n\":196,\"positive\":68}},\"field\":{\"protein_concentration\":{\"n\":500,\"positive\":151},\"protein_content\":{\"n\":500,\"positive\":148},\"protein_levels\":{\"n\":500,\"positive\":225}},\"longer_titles\":{\"n\":671,\"positive\":228},\"overall\":{\"n\":1500,\"positive\":524},\"question\":{\"0\":{\"n\":1484,\"positive\":518},\"1\":{\"n\":16,\"positive\":6}},\"title_word_median\":15.0,\"year\":{\"2011\":{\"n\":300,\"positive\":88},\"2012\":{\"n\":300,\"positive\":94},\"2013\":{\"n\":300,\"positive\":105},\"2014\":{\"n\":300,\"positive\":113},\"2015\":{\"n\":300,\"positive\":124}}}}",
+  "prompt_sha256": "6405540dd3fcd50ce4e56ebbb29c0cf7e5abffbc9ba1972c1de4efd27a5ebbba",
+  "raw": "{\"falsifier\":\"The hypothesis fails if paired Brier gain over the active search is zero or negative in the separate feedback year.\",\"hypothesis\":\"Testing one title feature at a time alongside query group with stronger smoothing and a smaller risk penalty will improve hasPDF prediction.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"field+words\\\",\\\"field+colon\\\",\\\"field+question\\\"],\\\"quantile\\\":0.7,\\\"prior\\\":48,\\\"risk\\\":0.1,\\\"threshold\\\":0.5}\",\"rationale\":\"The previous search selected a constant that slightly underperformed query group on feedback, while only 16 question titles support stronger smoothing.\"}",
+  "reasoning_output_tokens": 335,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 104.909,
+  "started": "2026-12-26T07:12:39.948410+00:00",
+  "total_tokens": 15149,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

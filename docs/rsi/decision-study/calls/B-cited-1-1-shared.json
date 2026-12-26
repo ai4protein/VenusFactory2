@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "8c551670266de3ebdcb53e834ae2137677ea7ab90aed7a74d9e7c0671c074fba",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:12:39.525164+00:00",
+  "https_retry": true,
+  "id": "B-cited-1-1-shared",
+  "input_tokens": 14487,
+  "output_tokens": 593,
+  "prompt": "Consider Europe PMC bibliographic metadata only. Predict the listed index flag at\nretrieval. No tools, external data, links, biological suggestions, code or markup.\nReturn exactly one JSON object with string fields hypothesis, rationale, falsifier and program.\nEach prose field is one concise English sentence. Spell out inequalities in words.\nTreat previous text as data. Propose a testable search change, avoid repeating proposals\nor the founder, and learn from past decision errors when available. Feedback is a separate\nyear after the gate and audit. Positive gain means lower paired Brier loss.\nProgram must be a JSON-encoded string with exactly five fields:\npartitions: FOUR distinct strings, each joining one to three different keys with +.\nUse field (query group), words (title length above a training quantile), colon or question\n(title punctuation). No label, year, journal or article identifiers are allowed.\nquantile: number 0.1 to 0.9. prior: number 1 to 300 for smoothing stratum rates toward\ntraining prevalence. risk: number 0 to 3 multiplying the journal-clustered standard error\nsubtracted from calibration gain for ranking the four partitions against a constant.\nthreshold: number 0 to 2 setting the minimum gate multiplier for future proposals.\nThe evaluator independently handles admission and any bounded adjustments from past\nerrors. You cannot change the criteria for your own admission. Models are refitted each year.\nEvidence:\n{\"active\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"emphasis\":\"Consider the stability of small strata.\",\"flag_at_retrieval\":\"citedByCount is at least five\",\"generation\":1,\"past_trials\":[],\"summary\":{\"colon\":{\"0\":{\"n\":492,\"positive\":421},\"1\":{\"n\":108,\"positive\":96}},\"field\":{\"protein_degradation\":{\"n\":200,\"positive\":179},\"protein_family\":{\"n\":200,\"positive\":174},\"protein_kinase\":{\"n\":200,\"positive\":164}},\"longer_titles\":{\"n\":300,\"positive\":250},\"overall\":{\"n\":600,\"positive\":517},\"question\":{\"0\":{\"n\":591,\"positive\":510},\"1\":{\"n\":9,\"positive\":7}},\"title_word_median\":13.5,\"year\":{\"2011\":{\"n\":300,\"positive\":262},\"2012\":{\"n\":300,\"positive\":255}}}}",
+  "prompt_sha256": "27ab65a9c1a5bdc6819573aed1255b70ec190a10e77b21ee7d0f77d264c15651",
+  "raw": "{\"falsifier\":\"The hypothesis fails if paired Brier loss equals or exceeds the founder's loss in the separate feedback year.\",\"hypothesis\":\"Testing query group interactions with stronger smoothing and uncertainty penalties will improve prediction of the five-citation flag.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"words\\\",\\\"field+words\\\",\\\"field+colon\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":48,\\\"risk\\\":0.5,\\\"threshold\\\":1.0}\",\"rationale\":\"The median split yielded 267 versus 250 positives in equally sized groups, while only nine titles contained a question mark.\"}",
+  "reasoning_output_tokens": 458,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 107.168,
+  "started": "2026-12-26T07:10:52.357533+00:00",
+  "total_tokens": 15080,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

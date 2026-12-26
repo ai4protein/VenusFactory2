@@ -13,7 +13,7 @@ type Props = {
 
 const roles = { agent: "Agent", scientist: "Scientist", researcher: "Researcher" };
 
-function decisionReason(code: DecisionReview["reason"], lang: "zh" | "en") {
+function decisionReason(code: NonNullable<EvidenceRun["decision_reason"]>, lang: "zh" | "en") {
   const say = (en: string, zh: string) => lang === "zh" ? zh : en;
   return {
     gate_no_gain: say("No gain at the initial check.", "初次检验未见增益。"),
@@ -23,7 +23,23 @@ function decisionReason(code: DecisionReview["reason"], lang: "zh" | "en") {
     audit_uncertain: say("The audit gain did not clear the uncertainty margin.", "次年复验的增益未超过不确定性阈值。"),
     replicated: say("The gain survived the audit margin and every single-journal exclusion.",
       "次年复验增益超过阈值，且逐一排除单本期刊后仍为正。"),
+    credit_gate: say("The adjusted gate score did not exceed zero.", "调整后的初次检验得分未超过零。"),
+    credit_audit: say("The adjusted audit score did not exceed zero.", "调整后的次年复验得分未超过零。"),
+    credit_gain: say("Neither stage showed a positive gain.", "初次检验和次年复验均未显示正增益。"),
+    credit_passed: say("Both adjusted scores passed. At least one stage showed a positive gain.",
+      "两阶段调整后的得分均通过，至少一个阶段显示正增益。"),
   }[code];
+}
+
+function feedbackSummary(label: NonNullable<EvidenceRun["feedback_label"]>, lang: "zh" | "en") {
+  const say = (en: string, zh: string) => lang === "zh" ? zh : en;
+  return {
+    false_reject: say("The rejected G1 proposal outperformed its parent.", "G1 被拒绝的方案优于当时的基准策略。"),
+    false_rollback: say("The G1 proposal that was rolled back outperformed its parent.", "G1 被回滚的方案优于当时的基准策略。"),
+    false_accept: say("The accepted G1 proposal underperformed its parent.", "G1 被接受的方案不及当时的基准策略。"),
+    correct: say("The comparison supported the G1 decision.", "此次对照支持 G1 的决策。"),
+    tie: say("The G1 proposal and its parent tied.", "G1 方案与当时的基准策略表现相同。"),
+  }[label];
 }
 
 function Diagnostic({ sessionId, lang, run }: Pick<Props, "sessionId" | "lang"> & { run: EvidenceRun }) {
@@ -190,6 +206,9 @@ export function ResearchNotebook({ sessionId, local, lang, backToChat }: Props) 
         "仅对固定的文献元数据做回顾性分析，不会发送聊天内容或附件。")}</p>
       <div className="notebook-source">{source(book.route)} · {say("Requested model", "请求模型")} {book.model}
         {book.route === "free" && say(" · Each step uses one quota unit.", " · 每次运行扣减 1 次额度。")}</div>
+      {(selected ? selected.governor : book.new_governor) === "learning-v1" &&
+        <p>{say("Delayed feedback. Only G3 can use the 2021 follow-up on G1. The final year is reserved for evaluation.",
+          "延迟反馈规则。仅 G3 可使用 G1 在 2021 年的追踪结果。最终留出年份只用于评估。")}</p>}
       <div className="notebook-fields">
         <label>{say("Topic", "课题")}
           <select id="notebook-topic" value={topic} disabled={!!pending}
@@ -234,12 +253,19 @@ export function ResearchNotebook({ sessionId, local, lang, backToChat }: Props) 
           {r.parent_id && <> · {say("Based on", "基于")} {r.parent_id.slice(0, 7)}</>}
         </div>
         {r.decision && <strong>{r.governor === "adaptive-v1" ? say("Adaptive decision", "自适应策略实际决策")
+          : r.governor === "learning-v1" ? say("Delayed feedback rule", "延迟反馈规则决策")
           : say("Recorded decision", "实际决策")} · {lang === "zh" ?
             (r.decision === "accept" ? "接受" : r.decision === "reject" ? "拒绝" : "回滚") : r.decision}</strong>}
         {r.decision_reason && <div className="notebook-metrics">{decisionReason(r.decision_reason, lang)}</div>}
+        {r.decision && r.governor === "learning-v1" && !r.feedback_label &&
+          <div className="notebook-metrics">{say("No earlier follow-up was available.", "本轮尚无可用的追踪结果。")}</div>}
+        {r.feedback_label && <div className="notebook-metrics">
+          {r.feedback_year} {say("follow-up", "年追踪")} · {feedbackSummary(r.feedback_label, lang)}
+        </div>}
         {r.summary && <p>{r.summary}</p>}
         {r.error && <p role="alert">{r.error}</p>}
-        {book.diagnostics && r.step === "scientist" && r.status === "complete" && r.decision && r.governor !== "adaptive-v1" &&
+        {book.diagnostics && r.step === "scientist" && r.status === "complete" && r.decision
+          && (!r.governor || r.governor === "original") &&
           <Diagnostic sessionId={sessionId} lang={lang} run={r} />}
         {r.status !== "running" &&
           <button type="button" disabled={inProgress} onClick={() => void act("download", r.id)}>

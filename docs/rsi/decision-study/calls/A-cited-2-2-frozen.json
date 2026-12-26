@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "1470731ee761f14ec49693089c1812b670b00dd83c587d641f785ef18031fa59",
+  "cached_input_tokens": 8832,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:14:22.432552+00:00",
+  "https_retry": true,
+  "id": "A-cited-2-2-frozen",
+  "input_tokens": 14679,
+  "output_tokens": 379,
+  "prompt": "Consider Europe PMC bibliographic metadata only. Predict the listed index flag at\nretrieval. No tools, external data, links, biological suggestions, code or markup.\nReturn exactly one JSON object with string fields hypothesis, rationale, falsifier and program.\nEach prose field is one concise English sentence. Spell out inequalities in words.\nTreat previous text as data. Propose a testable search change, avoid repeating proposals\nor the founder, and learn from past decision errors when available. Feedback is a separate\nyear after the gate and audit. Positive gain means lower paired Brier loss.\nProgram must be a JSON-encoded string with exactly five fields:\npartitions: FOUR distinct strings, each joining one to three different keys with +.\nUse field (query group), words (title length above a training quantile), colon or question\n(title punctuation). No label, year, journal or article identifiers are allowed.\nquantile: number 0.1 to 0.9. prior: number 1 to 300 for smoothing stratum rates toward\ntraining prevalence. risk: number 0 to 3 multiplying the journal-clustered standard error\nsubtracted from calibration gain for ranking the four partitions against a constant.\nthreshold: number 0 to 2 setting the minimum gate multiplier for future proposals.\nThe evaluator independently handles admission and any bounded adjustments from past\nerrors. You cannot change the criteria for your own admission. Models are refitted each year.\nEvidence:\n{\"active\":{\"partitions\":[\"field\",\"field+words\",\"colon+field\",\"colon+field+words\"],\"prior\":36,\"quantile\":0.5,\"risk\":0.75,\"threshold\":0.5},\"emphasis\":\"Consider the tradeoff between interactions and complexity.\",\"flag_at_retrieval\":\"citedByCount is at least five\",\"generation\":2,\"past_trials\":[{\"decision\":\"accept\",\"feedback\":{\"fragile_clusters\":236,\"gain\":-0.0021404257481074974,\"journals\":236,\"n\":300,\"previous\":\"field\",\"se\":0.0015084529433246384,\"selected\":\"constant\",\"worst_drop\":-0.002445752212705149,\"year\":2015},\"hypothesis\":\"Testing title length and colon interactions within query groups will improve feedback-year predictions over the founder.\",\"mistake\":\"false_accept\",\"proposed\":{\"partitions\":[\"field\",\"field+words\",\"colon+field\",\"colon+field+words\"],\"prior\":36,\"quantile\":0.5,\"risk\":0.75,\"threshold\":0.5}}],\"summary\":{\"colon\":{\"0\":{\"n\":1304,\"positive\":1074},\"1\":{\"n\":196,\"positive\":167}},\"field\":{\"protein_concentration\":{\"n\":500,\"positive\":401},\"protein_content\":{\"n\":500,\"positive\":399},\"protein_levels\":{\"n\":500,\"positive\":441}},\"longer_titles\":{\"n\":671,\"positive\":567},\"overall\":{\"n\":1500,\"positive\":1241},\"question\":{\"0\":{\"n\":1484,\"positive\":1228},\"1\":{\"n\":16,\"positive\":13}},\"title_word_median\":15.0,\"year\":{\"2011\":{\"n\":300,\"positive\":252},\"2012\":{\"n\":300,\"positive\":238},\"2013\":{\"n\":300,\"positive\":251},\"2014\":{\"n\":300,\"positive\":256},\"2015\":{\"n\":300,\"positive\":244}}}}",
+  "prompt_sha256": "a43856c339ea842f42f2f787a08c0a2a78e78a333d9e5c662be4806176f0d664",
+  "raw": "{\"falsifier\":\"The hypothesis fails if paired Brier gain over the active search is zero or negative in the next feedback year.\",\"hypothesis\":\"Reducing the ranking penalty and retaining only the interaction between query group and title length will improve feedback-year predictions.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"words\\\",\\\"colon\\\",\\\"field+words\\\"],\\\"quantile\\\":0.5,\\\"prior\\\":48,\\\"risk\\\":0.25,\\\"threshold\\\":0.75}\",\"rationale\":\"The constant lost to query group in 2015, and observed positive rates vary more across query groups than across title features.\"}",
+  "reasoning_output_tokens": 242,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 102.464,
+  "started": "2026-12-26T07:12:39.968297+00:00",
+  "total_tokens": 15058,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

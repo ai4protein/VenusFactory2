@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "940928510cb4daeb5b5afdd4c4045a7458c7749eb419e620b6b4b58fecfc0672",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:16:01.019419+00:00",
+  "https_retry": true,
+  "id": "B-cited-1-2-learning",
+  "input_tokens": 14676,
+  "output_tokens": 404,
+  "prompt": "Consider Europe PMC bibliographic metadata only. Predict the listed index flag at\nretrieval. No tools, external data, links, biological suggestions, code or markup.\nReturn exactly one JSON object with string fields hypothesis, rationale, falsifier and program.\nEach prose field is one concise English sentence. Spell out inequalities in words.\nTreat previous text as data. Propose a testable search change, avoid repeating proposals\nor the founder, and learn from past decision errors when available. Feedback is a separate\nyear after the gate and audit. Positive gain means lower paired Brier loss.\nProgram must be a JSON-encoded string with exactly five fields:\npartitions: FOUR distinct strings, each joining one to three different keys with +.\nUse field (query group), words (title length above a training quantile), colon or question\n(title punctuation). No label, year, journal or article identifiers are allowed.\nquantile: number 0.1 to 0.9. prior: number 1 to 300 for smoothing stratum rates toward\ntraining prevalence. risk: number 0 to 3 multiplying the journal-clustered standard error\nsubtracted from calibration gain for ranking the four partitions against a constant.\nthreshold: number 0 to 2 setting the minimum gate multiplier for future proposals.\nThe evaluator independently handles admission and any bounded adjustments from past\nerrors. You cannot change the criteria for your own admission. Models are refitted each year.\nEvidence:\n{\"active\":{\"partitions\":[\"field\",\"words\",\"field+words\",\"colon+field\"],\"prior\":48,\"quantile\":0.5,\"risk\":0.5,\"threshold\":1.0},\"emphasis\":\"Consider the stability of small strata.\",\"flag_at_retrieval\":\"citedByCount is at least five\",\"generation\":2,\"past_trials\":[{\"decision\":\"accept\",\"feedback\":{\"fragile_clusters\":200,\"gain\":-0.0028615217869904673,\"journals\":200,\"n\":300,\"previous\":\"field\",\"se\":0.0013995894862083612,\"selected\":\"constant\",\"worst_drop\":-0.0034764456349450864,\"year\":2015},\"hypothesis\":\"Testing query group interactions with stronger smoothing and uncertainty penalties will improve prediction of the five-citation flag.\",\"mistake\":\"false_accept\",\"proposed\":{\"partitions\":[\"field\",\"words\",\"field+words\",\"colon+field\"],\"prior\":48,\"quantile\":0.5,\"risk\":0.5,\"threshold\":1.0}}],\"summary\":{\"colon\":{\"0\":{\"n\":1242,\"positive\":1076},\"1\":{\"n\":258,\"positive\":222}},\"field\":{\"protein_degradation\":{\"n\":500,\"positive\":454},\"protein_family\":{\"n\":500,\"positive\":435},\"protein_kinase\":{\"n\":500,\"positive\":409}},\"longer_titles\":{\"n\":656,\"positive\":559},\"overall\":{\"n\":1500,\"positive\":1298},\"question\":{\"0\":{\"n\":1477,\"positive\":1281},\"1\":{\"n\":23,\"positive\":17}},\"title_word_median\":14.0,\"year\":{\"2011\":{\"n\":300,\"positive\":262},\"2012\":{\"n\":300,\"positive\":255},\"2013\":{\"n\":300,\"positive\":259},\"2014\":{\"n\":300,\"positive\":260},\"2015\":{\"n\":300,\"positive\":262}}}}",
+  "prompt_sha256": "10b962abfce4fd8626800992855884b33d5a50f24b8b23022150e28ba8d2cb47",
+  "raw": "{\"falsifier\":\"The hypothesis fails if paired Brier gain against the active search is zero or negative in the next feedback year.\",\"hypothesis\":\"Reducing the uncertainty penalty and keeping query groups unsplit will improve prediction of whether records have at least five citations at retrieval.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"words\\\",\\\"colon\\\",\\\"colon+words\\\"],\\\"quantile\\\":0.4,\\\"prior\\\":36,\\\"risk\\\":0.1,\\\"threshold\\\":1.25}\",\"rationale\":\"Each query group contained 500 records with distinct positive rates, and the previously selected constant underperformed query group prediction in 2015.\"}",
+  "reasoning_output_tokens": 262,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 94.056,
+  "started": "2026-12-26T07:14:26.963126+00:00",
+  "total_tokens": 15080,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

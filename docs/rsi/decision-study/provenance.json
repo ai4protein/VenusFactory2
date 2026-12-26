@@ -1,0 +1,2107 @@
+{
+  "source": "Europe PMC",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  "result_type": "lite",
+  "started_utc": "2026-12-26T07:06:56+00:00",
+  "panels": {
+    "A": [
+      "protein_content",
+      "protein_concentration",
+      "protein_levels"
+    ],
+    "B": [
+      "protein_kinase",
+      "protein_degradation",
+      "protein_family"
+    ]
+  },
+  "years": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "target_per_stratum": 100,
+  "page_size": 250,
+  "previous_samples": [
+    {
+      "path": "scientist-review-v4/dataset/records.jsonl",
+      "sha256": "485c501801c0491f49a67adae0670c82a59309b1350f5343f40d3671462cdb2b",
+      "rows": 26563
+    },
+    {
+      "path": "scientist-protein-evidence-v5/input/records.jsonl",
+      "sha256": "e49837019971b5e127c140989ddb55493ca80b25939d1b2f5e47377e9a7c1095",
+      "rows": 2932
+    },
+    {
+      "path": "scientist-codex-pilot/input/records.jsonl",
+      "sha256": "76fef2f61231f6d2a284a09752fdf10399462740598fc171a27b06166dda1300",
+      "rows": 3722
+    },
+    {
+      "path": "src/agent/scientist/evidence_lab/data/records.csv",
+      "rows": 2700,
+      "sha256": "575af5e743968cfeb886716ac44d7f7636bd41bd828018f2a77560b679eb4b47"
+    },
+    {
+      "path": "docs/rsi/evidence-lab/external/records.csv",
+      "rows": 1200,
+      "sha256": "26c27ec156c3e4b82558e7a15d1b5fb6b561552deee656a330ca08952d24223a"
+    },
+    {
+      "path": "docs/rsi/feedback-study/records.csv",
+      "sha256": "64579ecd59deb5f285280c1b93f5c877d7dd2e5a7cc58a6c5e131e877e7ae6fd",
+      "rows": 6600
+    },
+    {
+      "path": "docs/rsi/feedback-study/reserve/records.csv",
+      "rows": 300,
+      "sha256": "b71a5aec7d9917e0c9e0bbd790b3128ed07146f04adc1f1dbdaaccf7301860bf"
+    }
+  ],
+  "lookup": {
+    "query": "SRC:MED AND EXT_ID:(PMIDs joined by OR)",
+    "order": "Prior CSVs concatenated in manifest order then file row order. Batches numbered from 1.",
+    "batch_size": 120,
+    "queries": [
+      {
+        "batch": 1,
+        "utc": "2026-12-26T07:07:00+00:00",
+        "response_sha256": "98439d492f55e7a3ccd93b0efcab6829929d37ba8bfb504acaf81a7d95e358dd",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 2,
+        "utc": "2026-12-26T07:07:00+00:00",
+        "response_sha256": "347df71bc9d9a12c70774c5607e16d22502cf328497837aa43e51810302970a0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 3,
+        "utc": "2026-12-26T07:07:00+00:00",
+        "response_sha256": "ed56f6b9af08a0aaf97277bb47978910a7ccefcc3aca1d43f27a3eb15a01b539",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 4,
+        "utc": "2026-12-26T07:06:59+00:00",
+        "response_sha256": "c0156eba293fc0c526ac26447002e76c3d691669792987843169532da5da2737",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 5,
+        "utc": "2026-12-26T07:06:59+00:00",
+        "response_sha256": "313d657b9fc27e9f665b85ce5314c70d8b202cb52a9c22c824d82537aa3449cc",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 6,
+        "utc": "2026-12-26T07:07:03+00:00",
+        "response_sha256": "dbd0424446f74b14937d6421cd942b9fe3443ee53901eee6d724fcfa5ee946f2",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 7,
+        "utc": "2026-12-26T07:07:03+00:00",
+        "response_sha256": "156cae5d71027e11b1e5640018c6c9f23bfc83d205fc3da5ccb03e6ff4a66753",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 8,
+        "utc": "2026-12-26T07:07:03+00:00",
+        "response_sha256": "f6d26c59a21169a2b3a0ef30ccc6894bae784453c854bb23618d8cb52c2584e1",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 9,
+        "utc": "2026-12-26T07:07:03+00:00",
+        "response_sha256": "f8a86a62c6db85ac145b105255f918c5d110208f00128d4c578b99f6f0d01d08",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 10,
+        "utc": "2026-12-26T07:07:05+00:00",
+        "response_sha256": "8208968f02683a0932a8691289530f898cb9ff1207d2d880a4fcf9b19c50166e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 11,
+        "utc": "2026-12-26T07:07:08+00:00",
+        "response_sha256": "89aa2621ca1c72f75f0f1afa2c2eec5967595ef054348663b7c41e0de7355c1c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 12,
+        "utc": "2026-12-26T07:07:09+00:00",
+        "response_sha256": "dc7dcddb5fc15906157ba2afadcefb5686058a174b793ad5ba13d31961dd1923",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 13,
+        "utc": "2026-12-26T07:07:08+00:00",
+        "response_sha256": "9f704d9276fd75e0e1d995524c4f5062779979754ca1116cea918e01466eaaeb",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 14,
+        "utc": "2026-12-26T07:07:08+00:00",
+        "response_sha256": "cf006b3f6ad27f48110f666433e63cacd653cd100c70a044e9e57f5cebee1ed7",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 15,
+        "utc": "2026-12-26T07:07:09+00:00",
+        "response_sha256": "03361acfffd96a805b6e469b57045274419e2470d739835272f9df62c8d6ee16",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 16,
+        "utc": "2026-12-26T07:07:12+00:00",
+        "response_sha256": "4a619a5dd3615c5c8ea012cd3f14bd75decdd15c34159d9766662c926ddd390a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 17,
+        "utc": "2026-12-26T07:07:12+00:00",
+        "response_sha256": "9c4f092133c35e8a9fd0fe52c52a0c0978762c77b210fe198a9700b682e418d0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 18,
+        "utc": "2026-12-26T07:07:12+00:00",
+        "response_sha256": "d3f88506afb4c84d6f830936dcb21b09256bd7421b731d711cb4c609aa9ec9f5",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 19,
+        "utc": "2026-12-26T07:07:13+00:00",
+        "response_sha256": "5cc0835da38bf9fcd0c13a7e6fcb0614b1d02f5cafa05dd61f4f7e85170618f4",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 20,
+        "utc": "2026-12-26T07:07:12+00:00",
+        "response_sha256": "7ae4d9ad104cfc87d356d28841416a8c2718982da60b7d4735d47f4ac64d9778",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 21,
+        "utc": "2026-12-26T07:07:15+00:00",
+        "response_sha256": "f92d6ed344d1ed8544af48a8e8a4733f8a47662583e66a85c814d478af6b66a2",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 22,
+        "utc": "2026-12-26T07:07:15+00:00",
+        "response_sha256": "3cdde007136653132fd2275a4cfbbffe780fabd27d3465e5f3168398b360c2ed",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 23,
+        "utc": "2026-12-26T07:07:19+00:00",
+        "response_sha256": "7f19f6fdbf60f6c21e9f9508a39cc83594088dcade781e7b4fd56e06ea6ad53a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 24,
+        "utc": "2026-12-26T07:07:17+00:00",
+        "response_sha256": "8a7fd4507a1200c9b0b3c2603f6141abc81fb04472d901cc2b437d22f4bc5d45",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 25,
+        "utc": "2026-12-26T07:07:18+00:00",
+        "response_sha256": "20039a8a48dac751e0a5b5f993973348f38c24b7b29a37a499b72dd5e78aebb6",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 26,
+        "utc": "2026-12-26T07:07:19+00:00",
+        "response_sha256": "287c126dbf608b8ad5d21ba4a926dc66384ce26610041af336d4a82e3bf5534d",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 27,
+        "utc": "2026-12-26T07:07:19+00:00",
+        "response_sha256": "d4b1d174937941cd33067883c2b2c3b41706018f1e313e6647e8f35ea2bbf2fb",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 28,
+        "utc": "2026-12-26T07:07:22+00:00",
+        "response_sha256": "2620a35d7e141b9a30899a9eaedf7ff7e6129f9a78991149e5ddc71d730b61ed",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 29,
+        "utc": "2026-12-26T07:07:24+00:00",
+        "response_sha256": "33edf0c9a7b80378cee63dbcfc737dba913b0a084b3f0d57ab557c5e798459e2",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 30,
+        "utc": "2026-12-26T07:07:24+00:00",
+        "response_sha256": "33700d68744bb195b5533502a64e28c33e6cc8eb9c7cd9b709255b9466da6c45",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 31,
+        "utc": "2026-12-26T07:07:24+00:00",
+        "response_sha256": "5ad9593a05ea02a17e6818651bdcf2b4941f18a6ed80bddf73ebe8fc2371c0a3",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 32,
+        "utc": "2026-12-26T07:07:24+00:00",
+        "response_sha256": "dab4a9ae8bcd2eba57897de0bd847a77b068c764580432366f39fa94539a98fa",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 33,
+        "utc": "2026-12-26T07:07:26+00:00",
+        "response_sha256": "f718e5f60d537f23ed3ba04c7fb5465b1b3efa305d4e66f3f7ffb5baaa71189a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 34,
+        "utc": "2026-12-26T07:07:31+00:00",
+        "response_sha256": "64f749a9cdc0324f1f79443ad9bc2faccad716c5eac37ed8ce365434fa54fbfb",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 35,
+        "utc": "2026-12-26T07:07:29+00:00",
+        "response_sha256": "294aef30d57edf3526690b18338f99dff7fd0cd3a9cfdd7601fc6725d532ed18",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 36,
+        "utc": "2026-12-26T07:07:31+00:00",
+        "response_sha256": "b67ec02e70434deb6dc00f8a84d56dec42f06fbcdc6e1fddb44960adc27a6f49",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 37,
+        "utc": "2026-12-26T07:07:31+00:00",
+        "response_sha256": "c3289915f4826a0debb4dff4ee237b97f7b40fc46420f6c1fce94d554040e3c4",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 38,
+        "utc": "2026-12-26T07:07:31+00:00",
+        "response_sha256": "7d960567fbe6162a5cdc24a1de7862d75656f78f481e94f464f7b379d00f0b8d",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 39,
+        "utc": "2026-12-26T07:07:35+00:00",
+        "response_sha256": "ebdb03c184060f3e4526a8950a6860fd826199ca22e115ee4e2ce3d777d4c71a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 40,
+        "utc": "2026-12-26T07:07:37+00:00",
+        "response_sha256": "38e7870b637620ef570c0558f614813df35e37a8d40b873434dda9571ee18b55",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 41,
+        "utc": "2026-12-26T07:07:38+00:00",
+        "response_sha256": "55e67cf07e1be3e6d42aad6fee100411e2153fd53efffaae4a27e1a86535989a",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 42,
+        "utc": "2026-12-26T07:07:36+00:00",
+        "response_sha256": "1968209bc1987ed05b3c78b710ff14d748277a82428abf07e440fc7af7b0b8ac",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 43,
+        "utc": "2026-12-26T07:07:37+00:00",
+        "response_sha256": "ddd654ed179e9c76a23cb17305c271cfd30c3b5ad99162ee57bbe2a25ba52263",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 44,
+        "utc": "2026-12-26T07:07:42+00:00",
+        "response_sha256": "17ee052ff3f4e925c4efd4bcb90cb59c5e49103abcb5b3530d5f1d17ca532423",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 45,
+        "utc": "2026-12-26T07:07:42+00:00",
+        "response_sha256": "656211c2b1f8ed81eaf175d40b9c6520c0a42208cb7b68a4626c31d560ba170b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 46,
+        "utc": "2026-12-26T07:07:43+00:00",
+        "response_sha256": "563d777dca4e1de05f58bc087071c6134147fe0f27b6752ad6cc5f6ef9daf3a2",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 47,
+        "utc": "2026-12-26T07:07:45+00:00",
+        "response_sha256": "e607ec1d2cd678bc341c8b71da14a0745b0e9b8d680dade2fb11534482612b70",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 48,
+        "utc": "2026-12-26T07:07:47+00:00",
+        "response_sha256": "a647e1bab6942dd4356320e29263b663473cc2c614eb9354ef3ac19b1515bf11",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 49,
+        "utc": "2026-12-26T07:07:50+00:00",
+        "response_sha256": "849a0523c60771c0333eb095c2c8de377ea6b61c940368bae69203d86bc7ffff",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 50,
+        "utc": "2026-12-26T07:07:50+00:00",
+        "response_sha256": "41c672e8952de7512e944f3be2976317d363bdbd6ca888bacf73af44bc260a4d",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 51,
+        "utc": "2026-12-26T07:07:50+00:00",
+        "response_sha256": "3d6c00be32245cecd0b81976a86af189abcf2c7868a1eb6d1d4f63721f10f55f",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 52,
+        "utc": "2026-12-26T07:07:51+00:00",
+        "response_sha256": "d83febe61729f65594e63a40d7a7538f3e9f5d2d89b70fd6e70bf12961aeee46",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 53,
+        "utc": "2026-12-26T07:07:52+00:00",
+        "response_sha256": "6fddb77a52d3c7603ab59132c66c5f06995ddca3411b772ff8b718517fd279ff",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 54,
+        "utc": "2026-12-26T07:07:57+00:00",
+        "response_sha256": "025fc094eea42e722df75a38b2a04f4bb358db699bd6715fd596b397ebd9d6af",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 55,
+        "utc": "2026-12-26T07:07:56+00:00",
+        "response_sha256": "d2cd47e0e86360731dc965a0522af5cfe3054324354fcc59bd82cb88a495018c",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 56,
+        "utc": "2026-12-26T07:07:57+00:00",
+        "response_sha256": "5195a5d3939c9166f4a03c037f4c6850cf8e5260d88f053c311060fea9fc6035",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 57,
+        "utc": "2026-12-26T07:07:57+00:00",
+        "response_sha256": "41eedfb8eacb0544d79ce1175a7ad0de98cadf9bb508744545b5d2745ad29d7b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 58,
+        "utc": "2026-12-26T07:07:59+00:00",
+        "response_sha256": "883fea9a07a6f3ab79de608273350d71dc0147596789b8f31cac238856e12296",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 59,
+        "utc": "2026-12-26T07:08:03+00:00",
+        "response_sha256": "ae84ce4801d90aafa5c7f97520d03f2514898e9c816b7844bf7c625f4dacb9c1",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 60,
+        "utc": "2026-12-26T07:08:06+00:00",
+        "response_sha256": "59f5a2d443eb21ac20117e67499aac58f1cfb245a0e934a4358276096d3fe75b",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 61,
+        "utc": "2026-12-26T07:08:06+00:00",
+        "response_sha256": "c4eeacb409615b45c59f811a1b9f0c8293b9458836a9f4b3a6c833e1c77f1662",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 62,
+        "utc": "2026-12-26T07:08:06+00:00",
+        "response_sha256": "1c64e274415a600edf24183ea8394a98cae11a616d8ae40ff650c3417c941022",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 63,
+        "utc": "2026-12-26T07:08:05+00:00",
+        "response_sha256": "9365d72635d84ed1ca1dc79b87e40877d06d6e30f90f11397eb6a47a649ac166",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 64,
+        "utc": "2026-12-26T07:08:08+00:00",
+        "response_sha256": "68f878c543a3334121b2ac26026894cf3ee1633abcbc7c183e37cb2ae9cdc671",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 65,
+        "utc": "2026-12-26T07:08:10+00:00",
+        "response_sha256": "8cdd5fd69c73ce747c68793dedc4765af47b9db6cced79092c894c8da0bf3a49",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 66,
+        "utc": "2026-12-26T07:08:10+00:00",
+        "response_sha256": "917408fc8597689ac9bf591c44f846edaecf597e2b024955e69acef60cdcd842",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 67,
+        "utc": "2026-12-26T07:08:10+00:00",
+        "response_sha256": "dfe7e08de186dc2ffdc75d38c72b4fd8b3c1b54de0bb0cb164adb610786adc53",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 68,
+        "utc": "2026-12-26T07:08:10+00:00",
+        "response_sha256": "993826ee97ac91c858575e0c4925b15e6fe1a87183cda55de90ae55697f374df",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 69,
+        "utc": "2026-12-26T07:08:12+00:00",
+        "response_sha256": "b85f639203ccd6f79f1da060320a8092d776e999b930091d64ee0f44babfd9ca",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 70,
+        "utc": "2026-12-26T07:08:13+00:00",
+        "response_sha256": "d63ccd4186df3b653c1daab20ddaada2c81b47b931e1e7056b4b57a15b74a04e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 71,
+        "utc": "2026-12-26T07:08:13+00:00",
+        "response_sha256": "3c4cf1e0c1a5b888aae71b060e5f95775db39032b12820ff287a753b10a33b95",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 72,
+        "utc": "2026-12-26T07:08:13+00:00",
+        "response_sha256": "f15c99a7814ba11272f398a103124d4d59779667f06e0d1a7ea02ae16d6d9078",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 73,
+        "utc": "2026-12-26T07:08:14+00:00",
+        "response_sha256": "4ef9a239407dfdef5cc1706fa46401566a55616055dec5e74e3f9a8d84b07af0",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 74,
+        "utc": "2026-12-26T07:08:15+00:00",
+        "response_sha256": "87a6f83bae7e0bb67685dee749fa04c79e968a21c62ffd38c764ce8ff41db52d",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 75,
+        "utc": "2026-12-26T07:08:16+00:00",
+        "response_sha256": "edda5b6e14759902acb2e15df8a8c654f2fb29c9cacba860b41d2eb5565a229f",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 76,
+        "utc": "2026-12-26T07:08:18+00:00",
+        "response_sha256": "9d0369f10e023fc22b2d357512b70f95fa1746ab924c2fe09d305714d5cad77e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 77,
+        "utc": "2026-12-26T07:08:17+00:00",
+        "response_sha256": "fc1c573fc0e402485d67b30107bca2a515d74e1d1d042f27999b0b81717720a8",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 78,
+        "utc": "2026-12-26T07:08:17+00:00",
+        "response_sha256": "06829f22aa9bd9bf430950a46e6f2eb0d552c1c35307ce59e8c48ea5633085ad",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 79,
+        "utc": "2026-12-26T07:08:19+00:00",
+        "response_sha256": "22acf85f52734a0033abbfa770b7bcf4d423e8885436a12629d1b433930a8711",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 80,
+        "utc": "2026-12-26T07:08:20+00:00",
+        "response_sha256": "cac2e942c2d022ac57cafa9275f637e348a1013a26c7ec64e53d0e9f64d5385e",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 81,
+        "utc": "2026-12-26T07:08:20+00:00",
+        "response_sha256": "e50f8cd87c9662b9e33c7f1e812191c9f8394e8f42bc2c2e1c938645093c4f83",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 82,
+        "utc": "2026-12-26T07:08:20+00:00",
+        "response_sha256": "c71830dfd44f32ff10035f2fc94807f90e50b436765882a77d1f88166028e5d9",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 83,
+        "utc": "2026-12-26T07:08:21+00:00",
+        "response_sha256": "aef87fc8ea953784c45dbd4d4b0326c9501247a0e1693def9da970646053a8f3",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 84,
+        "utc": "2026-12-26T07:08:22+00:00",
+        "response_sha256": "b2b617970bdda948f821719a4dfca1bca6a777ce785ed6c43c0ce6e0b8021d36",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 85,
+        "utc": "2026-12-26T07:08:23+00:00",
+        "response_sha256": "42eb356f3914a0fcdd25e29cca05565c4dc4e054d16149508017d1c7ea970f55",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 86,
+        "utc": "2026-12-26T07:08:24+00:00",
+        "response_sha256": "4ced6f87b85f6238beadf5e34bf5c2f683053bbe65e11f431e42b6b03d888e96",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 87,
+        "utc": "2026-12-26T07:08:24+00:00",
+        "response_sha256": "791001fadc0f1b13cc1a1d39c9b122254235f3a63c1aa6dd23e6f1d10418da1d",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 88,
+        "utc": "2026-12-26T07:08:24+00:00",
+        "response_sha256": "8a82ec16318e034fddc1e2d963a1c29b6f4aa458e0963bfa5fa7d4c88c801872",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 89,
+        "utc": "2026-12-26T07:08:26+00:00",
+        "response_sha256": "73b135c47637d407420bc1ecd700453068df6bc965684d1ce529be59ac74efa9",
+        "hits": 120,
+        "received": 120
+      },
+      {
+        "batch": 90,
+        "utc": "2026-12-26T07:08:26+00:00",
+        "response_sha256": "955b0613ba109e5f2be06475ad2ce19dd8cc4f686b822cfa6fe3a425068d500c",
+        "hits": 120,
+        "received": 120
+      }
+    ]
+  },
+  "sampling": "First page of 250 results or all hits if fewer, in default index order per TITLE_ABS phrase. Require matching MED identifier and year, nonempty journal, title words and publication types, valid Y/N isOpenAccess and hasPDF, and nonnegative integer citedByCount. Prioritize ascending year, then listed panel and field order, then increasing SHA-256 of decimal PMID. Exclude shared PMIDs, nonempty lowercased DOIs and normalized title hashes across every prior corpus and earlier selections. No ordering by index flags or citations. Require all quotas before release.",
+  "definitions": {
+    "id": "MED/PMID. Resolve at https://europepmc.org/article/MED/{PMID}",
+    "year": "Europe PMC pubYear",
+    "field": "Membership in a title or abstract phrase search, assigned before analysis",
+    "journal": "First 20 SHA-256 hex digits of whitespace-normalised casefolded journalTitle",
+    "words": "Number of runs of Unicode letters or digits in the indexed title",
+    "question": "Presence of ASCII question mark in the title",
+    "colon": "Presence of ASCII colon in the title",
+    "panel": "Prespecified query group",
+    "pdf": "1 for Europe PMC lite hasPDF=Y and 0 for N at page retrieval",
+    "cited": "1 for Europe PMC lite citedByCount >= 5 and 0 for counts 0 through 4 at page retrieval"
+  },
+  "limitations": [
+    "A retrospective index snapshot. Citation counts depend on article age and can change after retrieval.",
+    "The PDF flag describes index metadata. The search does not inspect full text or availability elsewhere.",
+    "First-page sampling, quotas, deduplication and metadata completeness affect representativeness.",
+    "Journals, authors, fields and years can overlap despite distinct article identities.",
+    "Prior CSV titles and DOIs were rechecked using current MED metadata, which can change."
+  ],
+  "pages": [
+    {
+      "utc": "2026-12-26T07:08:33+00:00",
+      "response_sha256": "17e080a2400e0a64e572cf9be0d5d4fe03ff9bddce6400f63ae3137d9d20380a",
+      "hits": 797,
+      "received": 250,
+      "panel": "A",
+      "year": 2011,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2011 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:33+00:00",
+      "response_sha256": "36aeedce445b758acf8e70e55d0653d9b7a54c0e2043078ee67180956be82d7e",
+      "hits": 451,
+      "received": 250,
+      "panel": "A",
+      "year": 2011,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2011 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:33+00:00",
+      "response_sha256": "bfdbd5e8918fba5daabc53873fbfd6031be34dcfedfab3b0dad0504a897a1c72",
+      "hits": 3992,
+      "received": 250,
+      "panel": "A",
+      "year": 2011,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2011 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:33+00:00",
+      "response_sha256": "ed1a14d877e6cb436f1f3fcde0f9c27fbdc7e6670b3e2a2f25031df87fd881d9",
+      "hits": 6013,
+      "received": 250,
+      "panel": "B",
+      "year": 2011,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2011 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:33+00:00",
+      "response_sha256": "1a75aa5148e0b6ca2466a0476631825502ee73ff21031a2a53ed9fb1f419bff2",
+      "hits": 583,
+      "received": 250,
+      "panel": "B",
+      "year": 2011,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2011 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "over_quota": 147
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:38+00:00",
+      "response_sha256": "21bb75203f7da4dcc9140643ad94a9645b6633e4daef83d1bb3e26b79b609bf9",
+      "hits": 701,
+      "received": 250,
+      "panel": "B",
+      "year": 2011,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2011 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 1,
+        "over_quota": 148
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:38+00:00",
+      "response_sha256": "5c6e86f66ffb1b9737dad4121c0c2d404d70fd1206a4349197ffe3ba77029dc3",
+      "hits": 824,
+      "received": 250,
+      "panel": "A",
+      "year": 2012,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2012 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:38+00:00",
+      "response_sha256": "7ba5d667ffd1f08dc11e719ac5d181c50394c8345769bb51a107b2457159b4e8",
+      "hits": 453,
+      "received": 250,
+      "panel": "A",
+      "year": 2012,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2012 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:39+00:00",
+      "response_sha256": "1aa23f417f462d9f339e3491df99d2a5ce675a7105fc7b15d3154d7e8f506f70",
+      "hits": 4390,
+      "received": 250,
+      "panel": "A",
+      "year": 2012,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2012 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:38+00:00",
+      "response_sha256": "6dc622499eb1a1b310888329d5d33f7464bf6454059f40ff3ef81b7e82cb9102",
+      "hits": 6195,
+      "received": 250,
+      "panel": "B",
+      "year": 2012,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2012 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "invalid_metadata": 8,
+        "over_quota": 142
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:45+00:00",
+      "response_sha256": "fa8f7f11edd7dcd84177ee93cfb08836eb4291591d0f706afbad5b1de03392e2",
+      "hits": 652,
+      "received": 250,
+      "panel": "B",
+      "year": 2012,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2012 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 6,
+        "over_quota": 144
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:45+00:00",
+      "response_sha256": "5b14fd34b786622c8217a482bb5f393ee8e75ddb85badd9355abe4b86908b5c5",
+      "hits": 793,
+      "received": 250,
+      "panel": "B",
+      "year": 2012,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2012 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:44+00:00",
+      "response_sha256": "de04a388f9dd90590c7366af7d012bd42f59844c67285ee555ad0c33a1431f81",
+      "hits": 842,
+      "received": 250,
+      "panel": "A",
+      "year": 2013,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:45+00:00",
+      "response_sha256": "8715942125511bf7523b771e9b09a2381782336a8bc2acf1bfe7d677847b65e8",
+      "hits": 503,
+      "received": 250,
+      "panel": "A",
+      "year": 2013,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "over_quota": 147
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:47+00:00",
+      "response_sha256": "620be948cd2be585d5cc78747443bfa9c603c125e04f53d5d707bfd3c0ec219f",
+      "hits": 4890,
+      "received": 250,
+      "panel": "A",
+      "year": 2013,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:56+00:00",
+      "response_sha256": "8073fc244482cf6f8a9ceed2d481790881e61ee1b50881a323cb6c2ec8e174f5",
+      "hits": 6287,
+      "received": 250,
+      "panel": "B",
+      "year": 2013,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 149,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:52+00:00",
+      "response_sha256": "c79e35be651ab6ccde2c4f7a3c000d0ccffe37d6c55646f9e7a8d514cfa7bc7e",
+      "hits": 645,
+      "received": 250,
+      "panel": "B",
+      "year": 2013,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 149,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:52+00:00",
+      "response_sha256": "15ec0cf7634d73f424cd2c2cb71f567194debc416b9ea4152ab325488914a281",
+      "hits": 777,
+      "received": 250,
+      "panel": "B",
+      "year": 2013,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2013 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:52+00:00",
+      "response_sha256": "a4170edd79146f34a2ce181555e95e547b50a9d4a2be8649ad40c577124e93b6",
+      "hits": 892,
+      "received": 250,
+      "panel": "A",
+      "year": 2014,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2014 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:08:55+00:00",
+      "response_sha256": "002f1559982663e45367ba1ac15ed7eb261bd51f21ec323b96860d41e28caa76",
+      "hits": 475,
+      "received": 250,
+      "panel": "A",
+      "year": 2014,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2014 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 4,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:02+00:00",
+      "response_sha256": "8f59388088d2b74e8663f228f484aac81f614a3902c0883d656d2385319eae48",
+      "hits": 5058,
+      "received": 250,
+      "panel": "A",
+      "year": 2014,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2014 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:02+00:00",
+      "response_sha256": "77641b0cb7eaabe1bbe99b754b6bf56bdcfb1f52859846e8d10c48c1f5e529be",
+      "hits": 6403,
+      "received": 250,
+      "panel": "B",
+      "year": 2014,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2014 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:02+00:00",
+      "response_sha256": "9b9cb9b28f992d7a9163f827474e50fa4dfd604d6fc707808080ccfb3700e0e9",
+      "hits": 680,
+      "received": 250,
+      "panel": "B",
+      "year": 2014,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2014 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:02+00:00",
+      "response_sha256": "4b0e38fbb0e50b80c2ff8f711e92cce0daeeb01fff271106bd2c5a466a683c16",
+      "hits": 785,
+      "received": 250,
+      "panel": "B",
+      "year": 2014,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2014 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:02+00:00",
+      "response_sha256": "70276d42a16d142b60e6f1d4a3f4555c6e73a63484f6bf4e3b02db6e07f93793",
+      "hits": 954,
+      "received": 250,
+      "panel": "A",
+      "year": 2015,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 148,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:08+00:00",
+      "response_sha256": "71f838a41b7359941d9bde352d06e796e33736c2e3a582a7fb7a72ec288164be",
+      "hits": 519,
+      "received": 250,
+      "panel": "A",
+      "year": 2015,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "duplicate": 1,
+        "over_quota": 143
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:08+00:00",
+      "response_sha256": "b75cdc7ffd27d44f58e835a47a70b256f8b6811d6ee29c2889747d9f12eb7262",
+      "hits": 5370,
+      "received": 250,
+      "panel": "A",
+      "year": 2015,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "prior_corpus": 1,
+        "over_quota": 147
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:08+00:00",
+      "response_sha256": "0f7dc8a8faac2a80cb50a7fcee724a475106f309bd61471d5fb0538eb1420d27",
+      "hits": 6291,
+      "received": 250,
+      "panel": "B",
+      "year": 2015,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:08+00:00",
+      "response_sha256": "df2d287f48b39ff72fa526b1c3fc15c274e63903e4c71757ba28c83bcf05d464",
+      "hits": 704,
+      "received": 250,
+      "panel": "B",
+      "year": 2015,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "invalid_metadata": 2,
+        "duplicate": 4,
+        "over_quota": 143
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:10+00:00",
+      "response_sha256": "96e59cbeee05f70c3ba7be64d0cbe80b664606f5725aac3cfba7c31366f48f62",
+      "hits": 804,
+      "received": 250,
+      "panel": "B",
+      "year": 2015,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2015 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 149,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:15+00:00",
+      "response_sha256": "f904e7d7dd01878bd44011e12b3b062ac55f5a07a2fcd28ab63ce92219bebbd3",
+      "hits": 998,
+      "received": 250,
+      "panel": "A",
+      "year": 2016,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:17+00:00",
+      "response_sha256": "9a96f3a2d2aa33f7ac308b7ce089f1486c32b7fd9fbc1c1ce2623189847d8832",
+      "hits": 571,
+      "received": 250,
+      "panel": "A",
+      "year": 2016,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "duplicate": 1,
+        "over_quota": 145
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:17+00:00",
+      "response_sha256": "cd256818d38b97d35197f6c438661563ae2cf1ad9757e5c4387d72461231b815",
+      "hits": 5433,
+      "received": 250,
+      "panel": "A",
+      "year": 2016,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:17+00:00",
+      "response_sha256": "cf8173e1c838a9f5b120dd69f5aa5f42b538b838e9edfbba215f9d4332690451",
+      "hits": 6223,
+      "received": 250,
+      "panel": "B",
+      "year": 2016,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:20+00:00",
+      "response_sha256": "2816f30f3edad51fd990a8a39e6dac25a11b7359922c63a46bc242d19c8ada95",
+      "hits": 704,
+      "received": 250,
+      "panel": "B",
+      "year": 2016,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 8,
+        "duplicate": 5,
+        "over_quota": 137
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:23+00:00",
+      "response_sha256": "09bd1ebe99d2a714165dc27bd1e4e6a24611f1cac62e13ee0995db66ebe1d63b",
+      "hits": 786,
+      "received": 250,
+      "panel": "B",
+      "year": 2016,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2016 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 149,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:23+00:00",
+      "response_sha256": "39ba13d55c9eb15391941e11a6d040ca8863efd79bbe927d00cc44994f7b8b78",
+      "hits": 945,
+      "received": 250,
+      "panel": "A",
+      "year": 2017,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 148,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:23+00:00",
+      "response_sha256": "acc4b4855497f1336ac6109c821fdc6e4104b842cfefcf950329d2ee81a0bae0",
+      "hits": 531,
+      "received": 250,
+      "panel": "A",
+      "year": 2017,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 4,
+        "over_quota": 145
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:23+00:00",
+      "response_sha256": "5a1765783e2447a8dbf01e37fd5565640621d054fda875c6639732653fe80213",
+      "hits": 5550,
+      "received": 250,
+      "panel": "A",
+      "year": 2017,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 149,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:30+00:00",
+      "response_sha256": "7fa676a0d5e4111b88e4ba1791eb12a75908e73316506b9b798d7940ff624c35",
+      "hits": 6586,
+      "received": 250,
+      "panel": "B",
+      "year": 2017,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "duplicate": 2,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:31+00:00",
+      "response_sha256": "0a5f4495f43e139d16b970f1503eec00fbdf3de246a757a7c3c72c68e031af84",
+      "hits": 713,
+      "received": 250,
+      "panel": "B",
+      "year": 2017,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "duplicate": 3,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:30+00:00",
+      "response_sha256": "0ae7ca269e88d485fc4a82403ffd83c61d792b64c50bc2054b596483a44d5a20",
+      "hits": 766,
+      "received": 250,
+      "panel": "B",
+      "year": 2017,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2017 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "prior_corpus": 3,
+        "over_quota": 145
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:30+00:00",
+      "response_sha256": "0f7ea261823275a65deba8c87ee0c01e5e2eccd224564a09643d0bfaf5a91584",
+      "hits": 1113,
+      "received": 250,
+      "panel": "A",
+      "year": 2018,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:30+00:00",
+      "response_sha256": "8bf370e07c51d370397e8b4a2191030149b07ff344c6f84035f5036e3daf453b",
+      "hits": 501,
+      "received": 250,
+      "panel": "A",
+      "year": 2018,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "duplicate": 3,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:39+00:00",
+      "response_sha256": "b3e027892fd2e917a11f51d4959c9651f082a129e4ff181ef7617f4ad4e23f93",
+      "hits": 5903,
+      "received": 250,
+      "panel": "A",
+      "year": 2018,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:39+00:00",
+      "response_sha256": "5c9b003d0d05bd98f8749b93575b7ee19b55e8b0d0e6dccbe507f7d9819487e4",
+      "hits": 7067,
+      "received": 250,
+      "panel": "B",
+      "year": 2018,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 148
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:39+00:00",
+      "response_sha256": "a02d725a0424b06d5de828328acb6cb415e5b8c530657c7fd9ce06cf701519d9",
+      "hits": 732,
+      "received": 250,
+      "panel": "B",
+      "year": 2018,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 2,
+        "prior_corpus": 2,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:39+00:00",
+      "response_sha256": "e6039122230e9027a760f8f41bebe227bb43e88692658ddfeecabf1217dc40bb",
+      "hits": 787,
+      "received": 250,
+      "panel": "B",
+      "year": 2018,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2018 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "over_quota": 146,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:44+00:00",
+      "response_sha256": "c526f803ddd0fcf9dd381db352276be405f634955de777e20d45ead496a34d00",
+      "hits": 1213,
+      "received": 250,
+      "panel": "A",
+      "year": 2019,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:49+00:00",
+      "response_sha256": "e0f6efd5753f21ea7e81c530be38452666d8004b5e4c45056cccc18538b7b1fa",
+      "hits": 528,
+      "received": 250,
+      "panel": "A",
+      "year": 2019,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "over_quota": 145
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:51+00:00",
+      "response_sha256": "7c14cc21ad0b9ba23810048cedb1d09a703e831bef7355021a90f6ce33765714",
+      "hits": 5919,
+      "received": 250,
+      "panel": "A",
+      "year": 2019,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "duplicate": 2,
+        "over_quota": 145
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:50+00:00",
+      "response_sha256": "45ae1aa10c8c5d3c0b64b809bc9c630e753d0d4defdc45fbbab55c34a4753acc",
+      "hits": 7140,
+      "received": 250,
+      "panel": "B",
+      "year": 2019,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 147,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:49+00:00",
+      "response_sha256": "cdf89be1a59cfd3088aedb1455132738c320f104d8b5d5ea42517d649259bed7",
+      "hits": 765,
+      "received": 250,
+      "panel": "B",
+      "year": 2019,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 6,
+        "over_quota": 143
+      }
+    },
+    {
+      "utc": "2026-12-26T07:09:53+00:00",
+      "response_sha256": "b295d61fbeae9758fc7708b692173753fbf4fe10cff35f48de0d1cad0a1d7fc0",
+      "hits": 779,
+      "received": 250,
+      "panel": "B",
+      "year": 2019,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2019 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 2,
+        "over_quota": 147
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:01+00:00",
+      "response_sha256": "ddf4464c3bf8b657f561b250ca7249d07633b8947ed86b06c1e8f577b5f93fda",
+      "hits": 1315,
+      "received": 250,
+      "panel": "A",
+      "year": 2020,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:01+00:00",
+      "response_sha256": "a71122ec2f26d8b197fb162984e6adb6632e78a988318d5926aed99a9b47bab5",
+      "hits": 588,
+      "received": 250,
+      "panel": "A",
+      "year": 2020,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "duplicate": 1,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:01+00:00",
+      "response_sha256": "a9f78dcd8ed761bcf50d7db0a241ba20e77552ddb56eaacc11d5eeb655b178a5",
+      "hits": 6317,
+      "received": 250,
+      "panel": "A",
+      "year": 2020,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "over_quota": 147
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:05+00:00",
+      "response_sha256": "947d030e872bb289971e0a867bceafcb49da103f944b8ed33eeb04519e40ffed",
+      "hits": 7016,
+      "received": 250,
+      "panel": "B",
+      "year": 2020,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 1,
+        "prior_corpus": 3,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:06+00:00",
+      "response_sha256": "29c9c56edbf0635c0f80586d6d2e0715b7ce378674e916061f5df33cf7067e81",
+      "hits": 914,
+      "received": 250,
+      "panel": "B",
+      "year": 2020,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "duplicate": 2,
+        "over_quota": 147
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:10+00:00",
+      "response_sha256": "ccdd7eb97d432d96365d9db430fb671217c28ebfd5afc558d9e6cb5e65dca3bc",
+      "hits": 807,
+      "received": 250,
+      "panel": "B",
+      "year": 2020,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2020 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "over_quota": 147
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:07+00:00",
+      "response_sha256": "fbaaac3599fd8cf9bd0238f99fae67c748597e08b621ede5ec155658128a8eba",
+      "hits": 1473,
+      "received": 250,
+      "panel": "A",
+      "year": 2021,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "invalid_metadata": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:08+00:00",
+      "response_sha256": "b543a6044d356c79d5d15a05b693a552606a2c2a98da328d708c22a18c65fb2f",
+      "hits": 638,
+      "received": 250,
+      "panel": "A",
+      "year": 2021,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 148
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:16+00:00",
+      "response_sha256": "d62b607a8b6d04a8c728751349c168820cc68361854ba983fa62dffbf08aa687",
+      "hits": 6598,
+      "received": 250,
+      "panel": "A",
+      "year": 2021,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 148
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:15+00:00",
+      "response_sha256": "6ad729211b3c9ce43a25c7fc97ef0937dcc137594993645c1eec2004a3e72591",
+      "hits": 7239,
+      "received": 250,
+      "panel": "B",
+      "year": 2021,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 148
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:12+00:00",
+      "response_sha256": "54169150d00146a4dfa62050cab0ea032d02c3695737107ee59a148ebdcecbd3",
+      "hits": 1046,
+      "received": 250,
+      "panel": "B",
+      "year": 2021,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "invalid_metadata": 1,
+        "over_quota": 147,
+        "prior_corpus": 2
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:12+00:00",
+      "response_sha256": "2164b496cb6b462adb66fbb0c80465fa6c95d4e204215c4edcbfa3907c0969ed",
+      "hits": 945,
+      "received": 250,
+      "panel": "B",
+      "year": 2021,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2021 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:14+00:00",
+      "response_sha256": "e409a6e24b06364d58b5845c9441fad0d9000b7a3c5fcdbbe3265ab0a82e5d49",
+      "hits": 1667,
+      "received": 250,
+      "panel": "A",
+      "year": 2022,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:20+00:00",
+      "response_sha256": "e3d2280e3724115808e9133a2245bec1a1ed392b571998d256674293396d26c2",
+      "hits": 599,
+      "received": 250,
+      "panel": "A",
+      "year": 2022,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 148
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:21+00:00",
+      "response_sha256": "a0e9c31da4b39d08a2462daf2f035ef5f483e36bb7af37165d84f1392f77e943",
+      "hits": 6330,
+      "received": 250,
+      "panel": "A",
+      "year": 2022,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 148,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:22+00:00",
+      "response_sha256": "ba251a8cf31147ad737ef9bf997326e8d4542ed93d3f8b900ac167783140972f",
+      "hits": 6983,
+      "received": 250,
+      "panel": "B",
+      "year": 2022,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:21+00:00",
+      "response_sha256": "941a8b2c235261ac76bda451ca6f5c1efc1097df422bad5cfd5a47b8468b8c1f",
+      "hits": 1027,
+      "received": 250,
+      "panel": "B",
+      "year": 2022,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "invalid_metadata": 1,
+        "over_quota": 145,
+        "prior_corpus": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:22+00:00",
+      "response_sha256": "6d521b7c8be5c1ff4c60c5b0b1f59ebb85ceee30a787d0786081c06811f460fe",
+      "hits": 944,
+      "received": 250,
+      "panel": "B",
+      "year": 2022,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2022 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:25+00:00",
+      "response_sha256": "405002ede68a26e2a8e5a2214c882e69695d587cf5263e40a6e1b75dcd8723fa",
+      "hits": 1609,
+      "received": 250,
+      "panel": "A",
+      "year": 2023,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "over_quota": 150
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:27+00:00",
+      "response_sha256": "4a38e5dbbbc1bcd13dd7b43a6ef6d310648f7292caa14195203b917f7565a21c",
+      "hits": 532,
+      "received": 250,
+      "panel": "A",
+      "year": 2023,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "duplicate": 1,
+        "over_quota": 145,
+        "invalid_metadata": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:27+00:00",
+      "response_sha256": "cfa49bee9ad5b8c37042fc21c0ef882d0cba03146c03396f4112e4addd438c9e",
+      "hits": 5798,
+      "received": 250,
+      "panel": "A",
+      "year": 2023,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "duplicate": 2,
+        "over_quota": 147
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:31+00:00",
+      "response_sha256": "a5dd199464a06c3b8d11c4f13270cda2833dbe62046bd5121475224be8c26b8b",
+      "hits": 6108,
+      "received": 250,
+      "panel": "B",
+      "year": 2023,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "over_quota": 145
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:27+00:00",
+      "response_sha256": "05ac6536c78dea0a617d8f5751e176d0b8e9dfbf514f0ca347b26b0143e4c587",
+      "hits": 1073,
+      "received": 250,
+      "panel": "B",
+      "year": 2023,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 3,
+        "duplicate": 1,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:31+00:00",
+      "response_sha256": "67f961b962b572ac235728f9989ff002f5183f2a5b13e4a48004c054dfcdfb9b",
+      "hits": 899,
+      "received": 250,
+      "panel": "B",
+      "year": 2023,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2023 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 147,
+        "duplicate": 1
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:34+00:00",
+      "response_sha256": "3b30f12a95d147292b1f9aed0b0544b44f8a9720cdf8d96282644f10e5334829",
+      "hits": 1876,
+      "received": 250,
+      "panel": "A",
+      "year": 2024,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:34+00:00",
+      "response_sha256": "232b02564d9b134f186bf98a913df3124ae3fe1a201a87afde4cd9bf97c58c81",
+      "hits": 599,
+      "received": 250,
+      "panel": "A",
+      "year": 2024,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 5,
+        "duplicate": 2,
+        "over_quota": 143
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:33+00:00",
+      "response_sha256": "5372c54e8414451ca1b211af06e0c7e40c39a50ef837aaf1e663eee38aafc681",
+      "hits": 6345,
+      "received": 250,
+      "panel": "A",
+      "year": 2024,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "duplicate": 2,
+        "over_quota": 144
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:39+00:00",
+      "response_sha256": "f4f59bcedb737b32f55c75de59d73ce1a32ca857413ac7b75502eaa3183f272d",
+      "hits": 6172,
+      "received": 250,
+      "panel": "B",
+      "year": 2024,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 1,
+        "over_quota": 149
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:39+00:00",
+      "response_sha256": "a651f64248dc7509f7d78e95d485fbc6d2e365cbe41f9c39d10cfe084cbda905",
+      "hits": 1218,
+      "received": 250,
+      "panel": "B",
+      "year": 2024,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "duplicate": 3,
+        "prior_corpus": 1,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:41+00:00",
+      "response_sha256": "f2b7097572ddaf48e6c48a1f33ed9f0d8a4f282d24a4aad860bba49600b25f61",
+      "hits": 832,
+      "received": 250,
+      "panel": "B",
+      "year": 2024,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2024 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 2,
+        "over_quota": 148
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:41+00:00",
+      "response_sha256": "4719382152a3b38828745b881d5bc71db667d78363208921fd41490c065783c4",
+      "hits": 2163,
+      "received": 250,
+      "panel": "A",
+      "year": 2025,
+      "field": "protein_content",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein content\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 6,
+        "over_quota": 144
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:41+00:00",
+      "response_sha256": "b2073fc20dc38b051abe977b325cbeb4a1774ed5709012651a16be27b01dd58d",
+      "hits": 541,
+      "received": 250,
+      "panel": "A",
+      "year": 2025,
+      "field": "protein_concentration",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein concentration\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 13,
+        "over_quota": 137
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:43+00:00",
+      "response_sha256": "9780ec35705fde2684940b1dfca88c52b5ee17513b8427fdaffa43c955981871",
+      "hits": 7330,
+      "received": 250,
+      "panel": "A",
+      "year": 2025,
+      "field": "protein_levels",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein levels\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 9,
+        "duplicate": 1,
+        "over_quota": 140
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:44+00:00",
+      "response_sha256": "7ebe696b3450b4b720e0a5edc30761411e14555cbe39c0580a61c1fd613283d1",
+      "hits": 6532,
+      "received": 250,
+      "panel": "B",
+      "year": 2025,
+      "field": "protein_kinase",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein kinase\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 4,
+        "over_quota": 146
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:48+00:00",
+      "response_sha256": "171b3b8afe0adc0094a7b6bc73bb5f2bf5c16d1a562a5a0b9d9c1c1df1d02e48",
+      "hits": 1496,
+      "received": 250,
+      "panel": "B",
+      "year": 2025,
+      "field": "protein_degradation",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein degradation\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 13,
+        "over_quota": 137
+      }
+    },
+    {
+      "utc": "2026-12-26T07:10:48+00:00",
+      "response_sha256": "b67859c9b884a438261aacb340ef977690c09ddb18460bf534c42fa9b5843af5",
+      "hits": 907,
+      "received": 250,
+      "panel": "B",
+      "year": 2025,
+      "field": "protein_family",
+      "query": "SRC:MED AND PUB_YEAR:2025 AND TITLE_ABS:\"protein family\"",
+      "retained": 100,
+      "exclusions": {
+        "prior_corpus": 12,
+        "over_quota": 138
+      }
+    }
+  ],
+  "request_failures": [],
+  "sha256": "fdefd3885a7f88ba1e39ab63d37dc5da449f2f73beb1aac6eef22a1cda194303",
+  "rows": 9000,
+  "snapshot_utc": "2026-12-26T07:10:49+00:00"
+}

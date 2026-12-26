@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "acd87c59077f1a15f97cf5cb2569a174001ab8c57b9b3d6574d008f7714c57b7",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T07:12:36.206605+00:00",
+  "https_retry": true,
+  "id": "A-pdf-3-1-shared",
+  "input_tokens": 14482,
+  "output_tokens": 403,
+  "prompt": "Consider Europe PMC bibliographic metadata only. Predict the listed index flag at\nretrieval. No tools, external data, links, biological suggestions, code or markup.\nReturn exactly one JSON object with string fields hypothesis, rationale, falsifier and program.\nEach prose field is one concise English sentence. Spell out inequalities in words.\nTreat previous text as data. Propose a testable search change, avoid repeating proposals\nor the founder, and learn from past decision errors when available. Feedback is a separate\nyear after the gate and audit. Positive gain means lower paired Brier loss.\nProgram must be a JSON-encoded string with exactly five fields:\npartitions: FOUR distinct strings, each joining one to three different keys with +.\nUse field (query group), words (title length above a training quantile), colon or question\n(title punctuation). No label, year, journal or article identifiers are allowed.\nquantile: number 0.1 to 0.9. prior: number 1 to 300 for smoothing stratum rates toward\ntraining prevalence. risk: number 0 to 3 multiplying the journal-clustered standard error\nsubtracted from calibration gain for ranking the four partitions against a constant.\nthreshold: number 0 to 2 setting the minimum gate multiplier for future proposals.\nThe evaluator independently handles admission and any bounded adjustments from past\nerrors. You cannot change the criteria for your own admission. Models are refitted each year.\nEvidence:\n{\"active\":{\"partitions\":[\"field\",\"words\",\"colon\",\"question\"],\"prior\":24,\"quantile\":0.5,\"risk\":0.0,\"threshold\":0.0},\"emphasis\":\"Consider how variation across publication years might affect calibration.\",\"flag_at_retrieval\":\"hasPDF equals Y\",\"generation\":1,\"past_trials\":[],\"summary\":{\"colon\":{\"0\":{\"n\":514,\"positive\":162},\"1\":{\"n\":86,\"positive\":20}},\"field\":{\"protein_concentration\":{\"n\":200,\"positive\":44},\"protein_content\":{\"n\":200,\"positive\":49},\"protein_levels\":{\"n\":200,\"positive\":89}},\"longer_titles\":{\"n\":286,\"positive\":88},\"overall\":{\"n\":600,\"positive\":182},\"question\":{\"0\":{\"n\":596,\"positive\":181},\"1\":{\"n\":4,\"positive\":1}},\"title_word_median\":15.0,\"year\":{\"2011\":{\"n\":300,\"positive\":88},\"2012\":{\"n\":300,\"positive\":94}}}}",
+  "prompt_sha256": "bc69ab554aa26b95e3ce2b9f371608cd6be60b0239f40bacd9780a3ce2217acc",
+  "raw": "{\"falsifier\":\"The hypothesis fails if paired Brier gain over the founder is zero or negative in the feedback year.\",\"hypothesis\":\"Retaining query group in every partition and penalizing uncertain calibration gains will improve next-year PDF flag prediction.\",\"program\":\"{\\\"partitions\\\":[\\\"field\\\",\\\"field+colon\\\",\\\"field+words\\\",\\\"field+words+colon\\\"],\\\"quantile\\\":0.6,\\\"prior\\\":20,\\\"risk\\\":0.75,\\\"threshold\\\":0.5}\",\"rationale\":\"PDF flag rates differed by 22.5 percentage points across query groups and two percentage points across years, supporting cautious evaluation of additional title features.\"}",
+  "reasoning_output_tokens": 259,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 103.864,
+  "started": "2026-12-26T07:10:52.343082+00:00",
+  "total_tokens": 14885,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

@@ -27,6 +27,7 @@ _PRIVATE = {"Cache-Control": "private, no-store", "X-Content-Type-Options": "nos
 _FIELDS = frozenset({
     "id", "topic", "step", "status", "summary", "route", "model", "total_tokens",
     "decision", "decision_reason", "error", "created_at", "parent_id", "generation", "governor",
+    "feedback_year", "feedback_label",
 })
 
 
@@ -180,6 +181,8 @@ async def history(session_id: str, request: Request, response: Response):
               "steps": access.steps, "runs": [_public(run) for run in runs]}
     if access.route == "desktop" and "scientist" in access.steps:
         result["diagnostics"] = True
+        if os.getenv("VENUS_EVIDENCE_GOVERNOR") == "learning-v1":
+            result["new_governor"] = "learning-v1"
     return result
 
 

@@ -1,0 +1,62 @@
+{
+  "all": {
+    "cached_input_tokens": 379648,
+    "calls": 96,
+    "failed": 0,
+    "input_tokens": 1417198,
+    "missing_usage": 0,
+    "output_tokens": 48664,
+    "reasoning_output_tokens": 35012,
+    "reconnections": 384,
+    "total_tokens": 1465862,
+    "unknown_price": 96
+  },
+  "frozen": {
+    "cached_input_tokens": 217728,
+    "calls": 36,
+    "failed": 0,
+    "input_tokens": 534709,
+    "missing_usage": 0,
+    "output_tokens": 18970,
+    "reasoning_output_tokens": 13865,
+    "reconnections": 144,
+    "total_tokens": 553679,
+    "unknown_price": 36
+  },
+  "learning": {
+    "cached_input_tokens": 70528,
+    "calls": 36,
+    "failed": 0,
+    "input_tokens": 534797,
+    "missing_usage": 0,
+    "output_tokens": 18286,
+    "reasoning_output_tokens": 13132,
+    "reconnections": 144,
+    "total_tokens": 553083,
+    "unknown_price": 36
+  },
+  "probe": {
+    "cached_input_tokens": 26112,
+    "calls": 12,
+    "failed": 0,
+    "input_tokens": 173854,
+    "missing_usage": 0,
+    "output_tokens": 5844,
+    "reasoning_output_tokens": 4117,
+    "reconnections": 48,
+    "total_tokens": 179698,
+    "unknown_price": 12
+  },
+  "shared": {
+    "cached_input_tokens": 65280,
+    "calls": 12,
+    "failed": 0,
+    "input_tokens": 173838,
+    "missing_usage": 0,
+    "output_tokens": 5564,
+    "reasoning_output_tokens": 3898,
+    "reconnections": 48,
+    "total_tokens": 179402,
+    "unknown_price": 12
+  }
+}
