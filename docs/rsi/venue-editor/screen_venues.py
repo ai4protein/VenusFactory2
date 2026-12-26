@@ -58,9 +58,11 @@ def identity(endpoint, params):
 
 
 def verify_receipts(directory):
+    require(directory.resolve()==enroll.PRIVATE.resolve(), "unexpected census directory")
     log = (directory/"metadata.jsonl").read_bytes()
     completed,failed = {}, Counter()
     last = None
+    unresolved = set()
     for line in log.splitlines():
         event = json.loads(line)
         start = datetime.fromisoformat(event["at"])
@@ -69,9 +71,12 @@ def verify_receipts(directory):
         stamp = event["request"]
         require(stamp not in completed,"repeated success")
         if "error" in event:
+            unresolved.add(stamp)
             failed[(event["endpoint"],event["error"])] += 1
         else:
             completed[stamp] = event["projected"]
+            unresolved.discard(stamp)
+    require(not unresolved, "unmatched failed requests")
     rejected = sum(failed.values())
     for y in YEARS:
         ids = enroll.annual(y,False)

@@ -84,6 +84,18 @@ class Coverage(unittest.TestCase):
         self.assertEqual(result["receipts"]["requests"],98)
         self.assertFalse((self.base/"sealed").exists())
 
+    def test_retry_must_match(self):
+        path = self.base/"metadata.jsonl"
+        first = enroll.json.loads(path.read_bytes().splitlines()[0])
+        before = path.read_bytes()
+        first.update(error="HTTPError")
+        path.write_bytes(enroll.source.encoded(first)+before)
+        self.assertEqual(sc.verify_receipts(self.base)["failures"],1)
+        first["request"] = "0"*64
+        path.write_bytes(enroll.source.encoded(first)+before)
+        with self.assertRaisesRegex(ValueError,"unmatched failed requests"):
+            sc.verify_receipts(self.base)
+
     def test_lost_log_entry(self):
         path = self.base/"metadata.jsonl"
         path.write_bytes(b"".join(path.read_bytes().splitlines(keepends=True)[:-1]))
