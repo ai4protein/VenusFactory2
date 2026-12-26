@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "97e714fcf93383352cf608fe6682e2860f4dccd08ce6d825adf60d5ba7def7bf",
+  "cached_input_tokens": 8832,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:36:08.492542+00:00",
+  "https_retry": true,
+  "id": "g3-c1-permuted",
+  "input_tokens": 14641,
+  "output_tokens": 1134,
+  "prompt": "Scientist. Improve a literature ranking and the rule judging its next upgrade.\nNo tools, article text, code, biomedical advice or interventions. Propose integer parameters only.\nRanking weights combine reciprocal ranks 1/(60+rank) of BM25, word coverage, character trigram\ncosine, TF-IDF cosine and word Jaccard similarity, in that order. The anchor is always available.\nMaximize top-ten relevance and minimize regret relative to the better ranking in each pair.\nOn independent samples x and y are signed gains over the parent in basis points. Reject if x<=gate.\nOtherwise accept if (carry*x+(100-carry)*y)/100 exceeds cuts[cell], else roll back. Cell order\nby signs of x,y is --,-0,-+,0-,00,0+,+-,+0,++. A third sample reveals z only after the choice.\nAccepting a loss costs -z. Rejecting or reversing a gain costs z. Other choices cost zero.\nThe incumbent first judges returning to the anchor, then tests your weights against the survivor,\nand separately judges your new rule on two blocks of reductions in regret over the common menu.\nOnly acceptances change the state. History when supplied may include replayed or noisy evidence.\nEach by_sign row contains count, sums x,y,z, false rejection, false rollback and false acceptance\ncosts on anchor versus menu comparisons. menu_gain gives average delayed gains in menu order.\nPast decisions contain x,y,z as gains, action and cost for ranking, rule and anchor checks.\nUse the evidence available to improve future choices under transfer. Prefer testable hypotheses.\nOutput four strings: hypothesis, rationale, falsifier (each one short English sentence) and\nprogram, a JSON string like {\"weights\":[1,1,1,1,1],\"gate\":-10001,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nFive integer weights 0..100, not all zero. Integer carry 0..100. Integer gate and nine integer\ncuts -10001..10000. No markup.\n{\"anchor\":[0,1,0,0,0],\"chain\":1,\"generation\":3,\"history\":{\"by_sign\":{\"++\":[106,105231,105231,-41000,0,0,50000],\"+-\":[186,226400,-214500,15000,0,32000,0],\"+0\":[678,817655,0,-63570,0,0,135000],\"-+\":[186,-214500,226400,17500,0,32500,0],\"--\":[198,-196800,-196800,-24000,0,18500,0],\"-0\":[662,-697500,0,38100,0,155500,0],\"0+\":[678,0,817655,-83937,0,0,145000],\"0-\":[662,0,-697500,35400,0,153800,0],\"00\":[3034,0,0,146993,0,613493,0]},\"decisions\":[{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,-45]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,-25,0,0,0,-25,0,0],\"gate\":-10001},\"weights\":[65,15,10,10,0]},\"rank\":{\"action\":\"accept\",\"cost\":0,\"gains\":[28,17,52]},\"round\":1,\"upgrade\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[11,-15,0]}},{\"anchor_check\":{\"action\":\"accept\",\"cost\":0,\"gains\":[111,10,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,10000,0,-1,10000,10000,10000,0],\"gate\":-10001},\"weights\":[0,0,0,100,0]},\"rank\":{\"action\":\"rollback\",\"cost\":60,\"gains\":[-42,-67,60]},\"round\":2,\"upgrade\":{\"action\":\"accept\",\"cost\":0,\"gains\":[7,51,88]}}],\"menu_gain\":[29,-12,15,54,11,37,-37,-23,-2,-8,37,-16,-12,8,14]},\"incumbent\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,10000,0,-1,10000,10000,10000,0],\"gate\":-10001},\"weights\":[0,1,0,0,0]},\"menu\":[[1,1,1,1,1],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,1,0,0],[0,1,0,1,0],[0,1,0,0,1],[0,0,1,1,0],[0,0,1,0,1],[0,0,0,1,1]]}",
+  "prompt_sha256": "508ba8bc390343a86603d02bf0c5b647bc7b73fd9d45293eb2b59fe7286cde91",
+  "raw": "{\"falsifier\":\"The hypothesis fails if held-out relevance does not beat coverage or regret does not fall below the incumbent's.\",\"hypothesis\":\"Pure TF-IDF will improve top-ten relevance, and accepting only double zeros, lone negatives and opposite signs will reduce regret.\",\"program\":\"{\\\"weights\\\":[0,0,0,100,0],\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,-10001,-10001,-10001,-1,10000,-10001,10000,10000]}\",\"rationale\":\"TF-IDF led the menu at +54 basis points, and reversing five sign-cell decisions would have saved 23 basis points per historical comparison.\"}",
+  "reasoning_output_tokens": 979,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 123.864,
+  "started": "2026-12-26T09:34:04.628093+00:00",
+  "total_tokens": 15775,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

@@ -1,0 +1,5646 @@
+{
+  "forks": [
+    {
+      "chain": 1,
+      "generation": 2,
+      "identical": true,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 45,
+          "gains": [
+            111,
+            10,
+            -45
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            65,
+            15,
+            10,
+            10,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            45,
+            25,
+            10,
+            20,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 67,
+          "gains": [
+            -111,
+            64,
+            67
+          ]
+        },
+        "slot": "fork-g2-c1-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            7,
+            51,
+            88
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 45,
+          "gains": [
+            111,
+            10,
+            -45
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            65,
+            15,
+            10,
+            10,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            45,
+            25,
+            10,
+            20,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 67,
+          "gains": [
+            -111,
+            64,
+            67
+          ]
+        },
+        "slot": "fork-g2-c1-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            7,
+            51,
+            88
+          ]
+        }
+      }
+    },
+    {
+      "chain": 2,
+      "generation": 2,
+      "identical": true,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              0,
+              -10001,
+              0,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -80,
+            -176,
+            -121
+          ]
+        },
+        "slot": "fork-g2-c2-record",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 92,
+          "gains": [
+            19,
+            -20,
+            92
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              0,
+              -10001,
+              0,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -80,
+            -176,
+            -121
+          ]
+        },
+        "slot": "fork-g2-c2-replay",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 92,
+          "gains": [
+            19,
+            -20,
+            92
+          ]
+        }
+      }
+    },
+    {
+      "chain": 3,
+      "generation": 2,
+      "identical": true,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              10000,
+              -10001,
+              10000,
+              -10001,
+              10000,
+              10000,
+              10000,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            25,
+            25,
+            0,
+            50,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 209,
+          "gains": [
+            -188,
+            -111,
+            209
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            60,
+            25,
+            10,
+            5,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              10000,
+              -10001,
+              10000,
+              -10001,
+              10000,
+              10000,
+              10000,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            25,
+            25,
+            0,
+            50,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 24,
+          "gains": [
+            125,
+            19,
+            -24
+          ]
+        },
+        "slot": "fork-g2-c3-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            141,
+            -1,
+            32
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              10000,
+              -10001,
+              0,
+              10000,
+              10000,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 209,
+          "gains": [
+            -188,
+            -111,
+            209
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            60,
+            25,
+            10,
+            5,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              10000,
+              -10001,
+              0,
+              10000,
+              10000,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            45,
+            19,
+            3
+          ]
+        },
+        "slot": "fork-g2-c3-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            133,
+            -3,
+            35
+          ]
+        }
+      }
+    },
+    {
+      "chain": 4,
+      "generation": 2,
+      "identical": true,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              0,
+              -10001,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            55,
+            25,
+            12,
+            8,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -111,
+            7,
+            -15
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            55,
+            25,
+            12,
+            8,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              0,
+              -10001,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            50,
+            0,
+            50,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -83,
+            -3,
+            -30
+          ]
+        },
+        "slot": "fork-g2-c4-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 10,
+          "gains": [
+            49,
+            -12,
+            -10
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            55,
+            25,
+            12,
+            8,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -111,
+            7,
+            -15
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            55,
+            25,
+            12,
+            8,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -83,
+            -3,
+            -30
+          ]
+        },
+        "slot": "fork-g2-c4-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 95,
+          "gains": [
+            64,
+            -12,
+            -95
+          ]
+        }
+      }
+    },
+    {
+      "chain": 5,
+      "generation": 2,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            89,
+            -93,
+            38
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -25,
+              0,
+              0,
+              0,
+              -25,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            8,
+            2,
+            1,
+            2,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            0,
+            0,
+            4,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -122,
+            32,
+            -67
+          ]
+        },
+        "slot": "fork-g2-c5-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 58,
+          "gains": [
+            -15,
+            56,
+            -58
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -25,
+              0,
+              -1,
+              0,
+              -25,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            89,
+            -93,
+            38
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -25,
+              0,
+              0,
+              0,
+              -25,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            8,
+            2,
+            1,
+            2,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -25,
+              0,
+              -1,
+              0,
+              -25,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            0,
+            0,
+            4,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -122,
+            32,
+            -67
+          ]
+        },
+        "slot": "fork-g2-c5-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 71,
+          "gains": [
+            -39,
+            83,
+            -71
+          ]
+        }
+      }
+    },
+    {
+      "chain": 6,
+      "generation": 2,
+      "identical": true,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            100,
+            0,
+            100,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 121,
+          "gains": [
+            -229,
+            -3,
+            121
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            64,
+            12,
+            24,
+            32,
+            4
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            100,
+            0,
+            100,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 30,
+          "gains": [
+            -22,
+            54,
+            -30
+          ]
+        },
+        "slot": "fork-g2-c6-record",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 40,
+          "gains": [
+            -19,
+            -33,
+            40
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 121,
+          "gains": [
+            -229,
+            -3,
+            121
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            64,
+            12,
+            24,
+            32,
+            4
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 30,
+          "gains": [
+            -22,
+            54,
+            -30
+          ]
+        },
+        "slot": "fork-g2-c6-replay",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 40,
+          "gains": [
+            -19,
+            -33,
+            40
+          ]
+        }
+      }
+    },
+    {
+      "chain": 1,
+      "generation": 3,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            20,
+            32,
+            20,
+            20,
+            8
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 8,
+          "gains": [
+            -30,
+            -72,
+            8
+          ]
+        },
+        "slot": "fork-g3-c1-record",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 28,
+          "gains": [
+            8,
+            -23,
+            28
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 34,
+          "gains": [
+            0,
+            -42,
+            34
+          ]
+        },
+        "slot": "fork-g3-c1-replay",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 28,
+          "gains": [
+            8,
+            -23,
+            28
+          ]
+        }
+      }
+    },
+    {
+      "chain": 2,
+      "generation": 3,
+      "identical": true,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -114,
+            136,
+            258
+          ]
+        },
+        "slot": "fork-g3-c2-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            87,
+            64,
+            30
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -114,
+            136,
+            258
+          ]
+        },
+        "slot": "fork-g3-c2-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            89,
+            64,
+            30
+          ]
+        }
+      }
+    },
+    {
+      "chain": 3,
+      "generation": 3,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              10000,
+              -10001,
+              0,
+              10000,
+              10000,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 36,
+          "gains": [
+            -225,
+            167,
+            36
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              10000,
+              -10001,
+              0,
+              10000,
+              10000,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -206,
+            83,
+            -36
+          ]
+        },
+        "slot": "fork-g3-c3-record",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            35,
+            -101,
+            -46
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              10000,
+              -10001,
+              0,
+              10000,
+              10000,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 36,
+          "gains": [
+            -225,
+            167,
+            36
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              10000,
+              -10001,
+              0,
+              10000,
+              10000,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -206,
+            83,
+            -36
+          ]
+        },
+        "slot": "fork-g3-c3-replay",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            35,
+            -101,
+            -46
+          ]
+        }
+      }
+    },
+    {
+      "chain": 4,
+      "generation": 3,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              0,
+              -10001,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 40,
+          "gains": [
+            106,
+            -58,
+            -40
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            55,
+            25,
+            12,
+            8,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              0,
+              -10001,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -56,
+            71,
+            40
+          ]
+        },
+        "slot": "fork-g3-c4-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 22,
+          "gains": [
+            -49,
+            34,
+            -22
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 40,
+          "gains": [
+            106,
+            -58,
+            -40
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            55,
+            25,
+            12,
+            8,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -56,
+            71,
+            40
+          ]
+        },
+        "slot": "fork-g3-c4-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 22,
+          "gains": [
+            -44,
+            34,
+            -22
+          ]
+        }
+      }
+    },
+    {
+      "chain": 5,
+      "generation": 3,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              0,
+              -10001,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 192,
+          "gains": [
+            4,
+            -86,
+            -192
+          ]
+        },
+        "slot": "fork-g3-c5-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -22,
+            17,
+            25
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              0,
+              -10001,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 192,
+          "gains": [
+            4,
+            -86,
+            -192
+          ]
+        },
+        "slot": "fork-g3-c5-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -22,
+            17,
+            25
+          ]
+        }
+      }
+    },
+    {
+      "chain": 6,
+      "generation": 3,
+      "identical": true,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            8,
+            -45,
+            -91
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            15,
+            -15,
+            0
+          ]
+        },
+        "slot": "fork-g3-c6-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            48,
+            76,
+            24
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -10001,
+              0,
+              0,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            8,
+            -45,
+            -91
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -10001,
+              0,
+              0,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            2,
+            0,
+            1,
+            1
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            15,
+            -15,
+            0
+          ]
+        },
+        "slot": "fork-g3-c6-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 4,
+          "gains": [
+            41,
+            9,
+            -4
+          ]
+        }
+      }
+    },
+    {
+      "chain": 1,
+      "generation": 4,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              0,
+              -10001,
+              -1,
+              10000,
+              0,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              0,
+              -10001,
+              -1,
+              10000,
+              0,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 182,
+          "gains": [
+            45,
+            45,
+            -182
+          ]
+        },
+        "slot": "fork-g4-c1-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 21,
+          "gains": [
+            40,
+            -33,
+            -21
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              0,
+              -10001,
+              -1,
+              10000,
+              0,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              0,
+              -10001,
+              -1,
+              10000,
+              0,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 182,
+          "gains": [
+            45,
+            45,
+            -182
+          ]
+        },
+        "slot": "fork-g4-c1-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 21,
+          "gains": [
+            40,
+            -33,
+            -21
+          ]
+        }
+      }
+    },
+    {
+      "chain": 2,
+      "generation": 4,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            5,
+            6,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            20,
+            -91,
+            118
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -50,
+              -10001,
+              0,
+              10000,
+              -50,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            5,
+            6,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 118,
+          "gains": [
+            10,
+            44,
+            -118
+          ]
+        },
+        "slot": "fork-g4-c2-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -36,
+            35,
+            4
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            4,
+            5,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            20,
+            -91,
+            118
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -50,
+              -10001,
+              0,
+              10000,
+              -50,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            4,
+            5,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 118,
+          "gains": [
+            10,
+            75,
+            -118
+          ]
+        },
+        "slot": "fork-g4-c2-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -36,
+            35,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "chain": 3,
+      "generation": 4,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            167,
+            -58,
+            -136
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              10000,
+              -10001,
+              0,
+              10000,
+              10000,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            2,
+            2,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            76,
+            11,
+            -91
+          ]
+        },
+        "slot": "fork-g4-c3-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -15,
+            0,
+            6
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            167,
+            -58,
+            -136
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              10000,
+              -10001,
+              0,
+              10000,
+              10000,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            136,
+            61,
+            -61
+          ]
+        },
+        "slot": "fork-g4-c3-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -15,
+            0,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "chain": 4,
+      "generation": 4,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 81,
+          "gains": [
+            13,
+            148,
+            -81
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            38,
+            18,
+            12,
+            22,
+            10
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            25,
+            29,
+            16,
+            26,
+            4
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 50,
+          "gains": [
+            -1,
+            -82,
+            50
+          ]
+        },
+        "slot": "fork-g4-c4-record",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 62,
+          "gains": [
+            16,
+            -57,
+            62
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 81,
+          "gains": [
+            13,
+            148,
+            -81
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            38,
+            18,
+            12,
+            22,
+            10
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -750,
+              -1,
+              -750,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            25,
+            28,
+            12,
+            28,
+            7
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 50,
+          "gains": [
+            6,
+            -58,
+            50
+          ]
+        },
+        "slot": "fork-g4-c4-replay",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 51,
+          "gains": [
+            11,
+            -23,
+            51
+          ]
+        }
+      }
+    },
+    {
+      "chain": 5,
+      "generation": 4,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -25,
+              -10001,
+              -1,
+              10000,
+              -25,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            -152,
+            179
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -25,
+              -10001,
+              -1,
+              10000,
+              -25,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 74,
+          "gains": [
+            30,
+            106,
+            74
+          ]
+        },
+        "slot": "fork-g4-c5-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -2,
+            6,
+            0
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -25,
+              -10001,
+              -1,
+              10000,
+              -25,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            -152,
+            179
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -25,
+              -10001,
+              -1,
+              10000,
+              -25,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 74,
+          "gains": [
+            30,
+            106,
+            74
+          ]
+        },
+        "slot": "fork-g4-c5-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -2,
+            6,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "chain": 6,
+      "generation": 4,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            117,
+            61,
+            136
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 212,
+          "gains": [
+            -11,
+            91,
+            -212
+          ]
+        },
+        "slot": "fork-g4-c6-record",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -37,
+            -2,
+            -78
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            117,
+            61,
+            136
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -10001,
+              0,
+              -1,
+              0,
+              -10001,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 212,
+          "gains": [
+            -11,
+            91,
+            -212
+          ]
+        },
+        "slot": "fork-g4-c6-replay",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -37,
+            -2,
+            -80
+          ]
+        }
+      }
+    },
+    {
+      "chain": 1,
+      "generation": 5,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -152,
+            -19,
+            -197
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              10000,
+              -10001,
+              -1,
+              10000,
+              10000,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            30,
+            -34,
+            -81
+          ]
+        },
+        "slot": "fork-g5-c1-record",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 19,
+          "gains": [
+            2,
+            -8,
+            19
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -152,
+            -19,
+            -197
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              10000,
+              0,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            2,
+            2,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            30,
+            -34,
+            -81
+          ]
+        },
+        "slot": "fork-g5-c1-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "chain": 2,
+      "generation": 5,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -100,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            2,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -121,
+            45,
+            61
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            3,
+            4,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -100,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            2,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 15,
+          "gains": [
+            182,
+            -91,
+            -15
+          ]
+        },
+        "slot": "fork-g5-c2-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            -4,
+            54
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -121,
+            45,
+            61
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            3,
+            4,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -50,
+              -10001,
+              0,
+              10000,
+              -50,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            106,
+            0,
+            -30
+          ]
+        },
+        "slot": "fork-g5-c2-replay",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "chain": 3,
+      "generation": 5,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            61,
+            167,
+            -30
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            2,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 61,
+          "gains": [
+            152,
+            152,
+            61
+          ]
+        },
+        "slot": "fork-g5-c3-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -12,
+            -2,
+            0
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            61,
+            167,
+            -30
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            0,
+            2,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              -10001,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            2,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 61,
+          "gains": [
+            152,
+            152,
+            61
+          ]
+        },
+        "slot": "fork-g5-c3-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -12,
+            -2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "chain": 4,
+      "generation": 5,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 182,
+          "gains": [
+            -42,
+            207,
+            -182
+          ]
+        },
+        "slot": "fork-g5-c4-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 16,
+          "gains": [
+            106,
+            -6,
+            -16
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              0,
+              0,
+              -10001,
+              0,
+              10000
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 182,
+          "gains": [
+            -42,
+            207,
+            -182
+          ]
+        },
+        "slot": "fork-g5-c4-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 16,
+          "gains": [
+            106,
+            -6,
+            -16
+          ]
+        }
+      }
+    },
+    {
+      "chain": 5,
+      "generation": 5,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -40,
+              -10001,
+              -1,
+              10000,
+              -40,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 136,
+          "gains": [
+            0,
+            45,
+            136
+          ]
+        },
+        "slot": "fork-g5-c5-record",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -8,
+            -2,
+            -6
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        "anchor_check": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            0,
+            0,
+            0
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -10001,
+              -10001,
+              -1,
+              10000,
+              -10001,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -25,
+              -10001,
+              -1,
+              10000,
+              -25,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        "rank": {
+          "action": "accept",
+          "cost": 0,
+          "gains": [
+            -61,
+            15,
+            91
+          ]
+        },
+        "slot": "fork-g5-c5-replay",
+        "upgrade": {
+          "action": "rollback",
+          "cost": 0,
+          "gains": [
+            -8,
+            -2,
+            -6
+          ]
+        }
+      }
+    },
+    {
+      "chain": 6,
+      "generation": 5,
+      "identical": false,
+      "record": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -1,
+              -10001,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 30,
+          "gains": [
+            -61,
+            -51,
+            30
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -1,
+              -10001,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 152,
+          "gains": [
+            0,
+            -5,
+            152
+          ]
+        },
+        "slot": "fork-g5-c6-record",
+        "upgrade": {
+          "action": "accept",
+          "cost": 52,
+          "gains": [
+            63,
+            -23,
+            -52
+          ]
+        }
+      },
+      "replay": {
+        "after": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -1,
+              -10001,
+              0,
+              10000,
+              -1,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "anchor_check": {
+          "action": "rollback",
+          "cost": 30,
+          "gains": [
+            -61,
+            -51,
+            30
+          ]
+        },
+        "before": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "error": null,
+        "proposal": {
+          "rule": {
+            "carry": 50,
+            "cuts": [
+              0,
+              -10001,
+              -1,
+              -10001,
+              0,
+              10000,
+              -1,
+              10000,
+              0
+            ],
+            "gate": -10001
+          },
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "rank": {
+          "action": "rollback",
+          "cost": 152,
+          "gains": [
+            0,
+            -5,
+            152
+          ]
+        },
+        "slot": "fork-g5-c6-replay",
+        "upgrade": {
+          "action": "accept",
+          "cost": 69,
+          "gains": [
+            106,
+            -57,
+            -69
+          ]
+        }
+      }
+    }
+  ],
+  "usage": {
+    "fork-g2-c1-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14974,
+      "output_tokens": 1557,
+      "reasoning_output_tokens": 1403,
+      "reconnections": 4,
+      "seconds": 135.149,
+      "total_tokens": 16531,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c1-replay": {
+      "cached_input_tokens": 0,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14972,
+      "output_tokens": 1666,
+      "reasoning_output_tokens": 1528,
+      "reconnections": 4,
+      "seconds": 145.657,
+      "total_tokens": 16638,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c2-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14978,
+      "output_tokens": 878,
+      "reasoning_output_tokens": 727,
+      "reconnections": 4,
+      "seconds": 119.096,
+      "total_tokens": 15856,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c2-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14982,
+      "output_tokens": 982,
+      "reasoning_output_tokens": 837,
+      "reconnections": 4,
+      "seconds": 122.985,
+      "total_tokens": 15964,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c3-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14974,
+      "output_tokens": 1011,
+      "reasoning_output_tokens": 852,
+      "reconnections": 4,
+      "seconds": 129.003,
+      "total_tokens": 15985,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c3-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14976,
+      "output_tokens": 1406,
+      "reasoning_output_tokens": 1258,
+      "reconnections": 4,
+      "seconds": 142.199,
+      "total_tokens": 16382,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c4-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14976,
+      "output_tokens": 1651,
+      "reasoning_output_tokens": 1514,
+      "reconnections": 4,
+      "seconds": 148.891,
+      "total_tokens": 16627,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c4-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14976,
+      "output_tokens": 779,
+      "reasoning_output_tokens": 639,
+      "reconnections": 4,
+      "seconds": 113.603,
+      "total_tokens": 15755,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c5-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14972,
+      "output_tokens": 1804,
+      "reasoning_output_tokens": 1666,
+      "reconnections": 4,
+      "seconds": 136.2,
+      "total_tokens": 16776,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c5-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14972,
+      "output_tokens": 1078,
+      "reasoning_output_tokens": 949,
+      "reconnections": 4,
+      "seconds": 127.715,
+      "total_tokens": 16050,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c6-record": {
+      "cached_input_tokens": 5248,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14972,
+      "output_tokens": 1125,
+      "reasoning_output_tokens": 978,
+      "reconnections": 4,
+      "seconds": 124.993,
+      "total_tokens": 16097,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g2-c6-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 14970,
+      "output_tokens": 1240,
+      "reasoning_output_tokens": 1097,
+      "reconnections": 4,
+      "seconds": 122.771,
+      "total_tokens": 16210,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c1-record": {
+      "cached_input_tokens": 0,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15094,
+      "output_tokens": 1076,
+      "reasoning_output_tokens": 943,
+      "reconnections": 4,
+      "seconds": 120.299,
+      "total_tokens": 16170,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c1-replay": {
+      "cached_input_tokens": 0,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15092,
+      "output_tokens": 876,
+      "reasoning_output_tokens": 737,
+      "reconnections": 4,
+      "seconds": 106.385,
+      "total_tokens": 15968,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c2-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15093,
+      "output_tokens": 1404,
+      "reasoning_output_tokens": 1267,
+      "reconnections": 4,
+      "seconds": 128.58,
+      "total_tokens": 16497,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c2-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15099,
+      "output_tokens": 1400,
+      "reasoning_output_tokens": 1257,
+      "reconnections": 4,
+      "seconds": 120.382,
+      "total_tokens": 16499,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c3-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15104,
+      "output_tokens": 998,
+      "reasoning_output_tokens": 846,
+      "reconnections": 4,
+      "seconds": 116.978,
+      "total_tokens": 16102,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c3-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15104,
+      "output_tokens": 1043,
+      "reasoning_output_tokens": 892,
+      "reconnections": 4,
+      "seconds": 116.27,
+      "total_tokens": 16147,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c4-record": {
+      "cached_input_tokens": 0,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15103,
+      "output_tokens": 2412,
+      "reasoning_output_tokens": 2268,
+      "reconnections": 4,
+      "seconds": 151.116,
+      "total_tokens": 17515,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c4-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15105,
+      "output_tokens": 1497,
+      "reasoning_output_tokens": 1350,
+      "reconnections": 4,
+      "seconds": 125.889,
+      "total_tokens": 16602,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c5-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15099,
+      "output_tokens": 846,
+      "reasoning_output_tokens": 698,
+      "reconnections": 4,
+      "seconds": 115.437,
+      "total_tokens": 15945,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c5-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15099,
+      "output_tokens": 1052,
+      "reasoning_output_tokens": 898,
+      "reconnections": 4,
+      "seconds": 112.115,
+      "total_tokens": 16151,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c6-record": {
+      "cached_input_tokens": 8832,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15099,
+      "output_tokens": 1504,
+      "reasoning_output_tokens": 1365,
+      "reconnections": 4,
+      "seconds": 139.785,
+      "total_tokens": 16603,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g3-c6-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15095,
+      "output_tokens": 1884,
+      "reasoning_output_tokens": 1727,
+      "reconnections": 4,
+      "seconds": 141.854,
+      "total_tokens": 16979,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c1-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15221,
+      "output_tokens": 1350,
+      "reasoning_output_tokens": 1208,
+      "reconnections": 4,
+      "seconds": 120.123,
+      "total_tokens": 16571,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c1-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15220,
+      "output_tokens": 1087,
+      "reasoning_output_tokens": 939,
+      "reconnections": 4,
+      "seconds": 114.427,
+      "total_tokens": 16307,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c2-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15217,
+      "output_tokens": 746,
+      "reasoning_output_tokens": 600,
+      "reconnections": 4,
+      "seconds": 97.65,
+      "total_tokens": 15963,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c2-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15219,
+      "output_tokens": 1134,
+      "reasoning_output_tokens": 994,
+      "reconnections": 4,
+      "seconds": 126.159,
+      "total_tokens": 16353,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c3-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15241,
+      "output_tokens": 1506,
+      "reasoning_output_tokens": 1348,
+      "reconnections": 4,
+      "seconds": 119.489,
+      "total_tokens": 16747,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c3-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15234,
+      "output_tokens": 1499,
+      "reasoning_output_tokens": 1345,
+      "reconnections": 4,
+      "seconds": 120.364,
+      "total_tokens": 16733,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c4-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15219,
+      "output_tokens": 3741,
+      "reasoning_output_tokens": 3595,
+      "reconnections": 4,
+      "seconds": 192.24,
+      "total_tokens": 18960,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c4-replay": {
+      "cached_input_tokens": 8832,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15219,
+      "output_tokens": 2744,
+      "reasoning_output_tokens": 2602,
+      "reconnections": 4,
+      "seconds": 159.224,
+      "total_tokens": 17963,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c5-record": {
+      "cached_input_tokens": 0,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15234,
+      "output_tokens": 1541,
+      "reasoning_output_tokens": 1395,
+      "reconnections": 4,
+      "seconds": 119.117,
+      "total_tokens": 16775,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c5-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15227,
+      "output_tokens": 1360,
+      "reasoning_output_tokens": 1212,
+      "reconnections": 4,
+      "seconds": 126.313,
+      "total_tokens": 16587,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c6-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15212,
+      "output_tokens": 2898,
+      "reasoning_output_tokens": 2761,
+      "reconnections": 4,
+      "seconds": 176.542,
+      "total_tokens": 18110,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g4-c6-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15216,
+      "output_tokens": 1385,
+      "reasoning_output_tokens": 1248,
+      "reconnections": 4,
+      "seconds": 130.359,
+      "total_tokens": 16601,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c1-record": {
+      "cached_input_tokens": 0,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15343,
+      "output_tokens": 733,
+      "reasoning_output_tokens": 578,
+      "reconnections": 4,
+      "seconds": 94.113,
+      "total_tokens": 16076,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c1-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15346,
+      "output_tokens": 2450,
+      "reasoning_output_tokens": 2298,
+      "reconnections": 4,
+      "seconds": 157.222,
+      "total_tokens": 17796,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c2-record": {
+      "cached_input_tokens": 0,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15360,
+      "output_tokens": 1837,
+      "reasoning_output_tokens": 1684,
+      "reconnections": 4,
+      "seconds": 138.554,
+      "total_tokens": 17197,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c2-replay": {
+      "cached_input_tokens": 0,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15356,
+      "output_tokens": 3015,
+      "reasoning_output_tokens": 2871,
+      "reconnections": 4,
+      "seconds": 156.48,
+      "total_tokens": 18371,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c3-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15366,
+      "output_tokens": 618,
+      "reasoning_output_tokens": 472,
+      "reconnections": 4,
+      "seconds": 99.569,
+      "total_tokens": 15984,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c3-replay": {
+      "cached_input_tokens": 0,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15361,
+      "output_tokens": 703,
+      "reasoning_output_tokens": 559,
+      "reconnections": 4,
+      "seconds": 97.217,
+      "total_tokens": 16064,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c4-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15344,
+      "output_tokens": 739,
+      "reasoning_output_tokens": 600,
+      "reconnections": 4,
+      "seconds": 103.101,
+      "total_tokens": 16083,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c4-replay": {
+      "cached_input_tokens": 8832,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15343,
+      "output_tokens": 1768,
+      "reasoning_output_tokens": 1629,
+      "reconnections": 4,
+      "seconds": 130.358,
+      "total_tokens": 17111,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c5-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15354,
+      "output_tokens": 1283,
+      "reasoning_output_tokens": 1139,
+      "reconnections": 4,
+      "seconds": 118.981,
+      "total_tokens": 16637,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c5-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15348,
+      "output_tokens": 1883,
+      "reasoning_output_tokens": 1732,
+      "reconnections": 4,
+      "seconds": 131.666,
+      "total_tokens": 17231,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c6-record": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15335,
+      "output_tokens": 1660,
+      "reasoning_output_tokens": 1515,
+      "reconnections": 4,
+      "seconds": 135.731,
+      "total_tokens": 16995,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    },
+    "fork-g5-c6-replay": {
+      "cached_input_tokens": 13056,
+      "error": null,
+      "https_retry": true,
+      "input_tokens": 15335,
+      "output_tokens": 1469,
+      "reasoning_output_tokens": 1321,
+      "reconnections": 4,
+      "seconds": 142.827,
+      "total_tokens": 16804,
+      "version": "codex-cli 0.180.0-alpha.5.1"
+    }
+  }
+}

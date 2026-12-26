@@ -1,0 +1,1863 @@
+{
+  "graded": {
+    "benefit_at_g5": {
+      "record": {
+        "by_path": [
+          0.014878917378917373,
+          0.0,
+          0.03188212250712251,
+          0.023470441595441597,
+          0.0,
+          0.025941951566951563
+        ],
+        "leave_path": [
+          0.012858262108262106,
+          0.019234686609686608
+        ],
+        "leave_topic": [
+          0.004315740740740741,
+          0.0189641975308642
+        ],
+        "pp": 0.016028905508072174
+      },
+      "zero": {
+        "by_path": [
+          0.0,
+          -0.028969017094017092,
+          0.002913105413105414,
+          -0.002594373219373219,
+          -0.028384971509971508,
+          -0.0016168091168091182
+        ],
+        "leave_path": [
+          -0.012313034188034188,
+          -0.0059366096866096865
+        ],
+        "leave_topic": [
+          -0.012571296296296296,
+          -0.0027330246913580243
+        ],
+        "pp": -0.00977534425451092
+      }
+    },
+    "series": {
+      "learned": [
+        {
+          "counts": {
+            "continue": 3024,
+            "continue_harm": 1020,
+            "provisional": 16848,
+            "trial_harm": 2436,
+            "withdraw": 13824,
+            "withdraw_harm": 1308,
+            "withdraw_help": 1416
+          },
+          "final_pp": 0.09083333333333334,
+          "loss_pp": 0.10645299145299145,
+          "losses_bp": {
+            "continue_harm": 58044,
+            "trial_harm": 205668,
+            "withdraw_harm": 94992
+          }
+        },
+        {
+          "counts": {
+            "continue": 2861,
+            "continue_harm": 968,
+            "provisional": 14370,
+            "reject": 2478,
+            "reject_final": 261,
+            "reject_trial": 261,
+            "trial_harm": 2150,
+            "withdraw": 11509,
+            "withdraw_harm": 1076,
+            "withdraw_help": 1182
+          },
+          "final_pp": 0.0917616334283001,
+          "loss_pp": 0.10466435185185184,
+          "losses_bp": {
+            "continue_harm": 56906,
+            "reject_final": 18439,
+            "reject_trial": 18439,
+            "trial_harm": 179638,
+            "withdraw_harm": 79255
+          }
+        },
+        {
+          "counts": {
+            "continue": 5531,
+            "continue_harm": 806,
+            "provisional": 8626,
+            "reject": 8222,
+            "reject_final": 1031,
+            "reject_trial": 1031,
+            "trial_harm": 1281,
+            "withdraw": 3095,
+            "withdraw_harm": 473,
+            "withdraw_help": 475
+          },
+          "final_pp": 0.10073421177587844,
+          "loss_pp": 0.1030718779677113,
+          "losses_bp": {
+            "continue_harm": 56322,
+            "reject_final": 74291,
+            "reject_trial": 74291,
+            "trial_harm": 103303,
+            "withdraw_harm": 39104
+          }
+        },
+        {
+          "counts": {
+            "continue": 5608,
+            "continue_harm": 851,
+            "provisional": 11136,
+            "reject": 5712,
+            "reject_final": 757,
+            "reject_trial": 757,
+            "trial_harm": 1578,
+            "withdraw": 5528,
+            "withdraw_harm": 705,
+            "withdraw_help": 727
+          },
+          "final_pp": 0.10555496201329535,
+          "loss_pp": 0.10765728869895537,
+          "losses_bp": {
+            "continue_harm": 65568,
+            "reject_final": 55057,
+            "reject_trial": 55057,
+            "trial_harm": 129866,
+            "withdraw_harm": 57214
+          }
+        },
+        {
+          "counts": {
+            "continue": 5850,
+            "continue_harm": 943,
+            "provisional": 11300,
+            "reject": 5548,
+            "reject_final": 697,
+            "reject_trial": 697,
+            "trial_harm": 1631,
+            "withdraw": 5450,
+            "withdraw_harm": 680,
+            "withdraw_help": 688
+          },
+          "final_pp": 0.10643518518518519,
+          "loss_pp": 0.10759199905033238,
+          "losses_bp": {
+            "continue_harm": 75109,
+            "reject_final": 50156,
+            "reject_trial": 50156,
+            "trial_harm": 133064,
+            "withdraw_harm": 54057
+          }
+        },
+        {
+          "counts": {
+            "continue": 3572,
+            "continue_harm": 736,
+            "provisional": 6376,
+            "reject": 10472,
+            "reject_final": 1222,
+            "reject_trial": 1222,
+            "trial_harm": 1077,
+            "withdraw": 2804,
+            "withdraw_harm": 375,
+            "withdraw_help": 341
+          },
+          "final_pp": 0.1079724596391263,
+          "loss_pp": 0.1056442901234568,
+          "losses_bp": {
+            "continue_harm": 63515,
+            "reject_final": 87110,
+            "reject_trial": 87110,
+            "trial_harm": 86957,
+            "withdraw_harm": 31287
+          }
+        }
+      ],
+      "record": [
+        {
+          "counts": {
+            "continue": 3024,
+            "continue_harm": 1020,
+            "provisional": 16848,
+            "trial_harm": 2436,
+            "withdraw": 13824,
+            "withdraw_harm": 1308,
+            "withdraw_help": 1416
+          },
+          "final_pp": 0.09083333333333334,
+          "loss_pp": 0.10645299145299145,
+          "losses_bp": {
+            "continue_harm": 58044,
+            "trial_harm": 205668,
+            "withdraw_harm": 94992
+          }
+        },
+        {
+          "counts": {
+            "continue": 3084,
+            "continue_harm": 1034,
+            "provisional": 16848,
+            "trial_harm": 2436,
+            "withdraw": 13764,
+            "withdraw_harm": 1270,
+            "withdraw_help": 1402
+          },
+          "final_pp": 0.09120489078822412,
+          "loss_pp": 0.10663877018043685,
+          "losses_bp": {
+            "continue_harm": 60332,
+            "trial_harm": 205668,
+            "withdraw_harm": 93330
+          }
+        },
+        {
+          "counts": {
+            "continue": 6890,
+            "continue_harm": 1260,
+            "provisional": 16848,
+            "trial_harm": 2436,
+            "withdraw": 9958,
+            "withdraw_harm": 1120,
+            "withdraw_help": 1176
+          },
+          "final_pp": 0.10904083570750238,
+          "loss_pp": 0.11555674264007597,
+          "losses_bp": {
+            "continue_harm": 96374,
+            "trial_harm": 205668,
+            "withdraw_harm": 87338
+          }
+        },
+        {
+          "counts": {
+            "continue": 8044,
+            "continue_harm": 1146,
+            "provisional": 16848,
+            "trial_harm": 2436,
+            "withdraw": 8804,
+            "withdraw_harm": 1230,
+            "withdraw_help": 1290
+          },
+          "final_pp": 0.11011158594491928,
+          "loss_pp": 0.11609211775878442,
+          "losses_bp": {
+            "continue_harm": 88156,
+            "trial_harm": 205668,
+            "withdraw_harm": 97360
+          }
+        },
+        {
+          "counts": {
+            "continue": 8614,
+            "continue_harm": 1344,
+            "provisional": 16848,
+            "trial_harm": 2436,
+            "withdraw": 8234,
+            "withdraw_harm": 1014,
+            "withdraw_help": 1092
+          },
+          "final_pp": 0.11143399810066476,
+          "loss_pp": 0.11675332383665718,
+          "losses_bp": {
+            "continue_harm": 108538,
+            "trial_harm": 205668,
+            "withdraw_harm": 79206
+          }
+        },
+        {
+          "counts": {
+            "continue": 7364,
+            "continue_harm": 1498,
+            "provisional": 16848,
+            "trial_harm": 2436,
+            "withdraw": 9484,
+            "withdraw_harm": 916,
+            "withdraw_help": 938
+          },
+          "final_pp": 0.12127374169040835,
+          "loss_pp": 0.12167319563152897,
+          "losses_bp": {
+            "continue_harm": 131004,
+            "trial_harm": 205668,
+            "withdraw_harm": 73318
+          }
+        }
+      ],
+      "zero": [
+        {
+          "counts": {
+            "continue": 1896,
+            "continue_harm": 690,
+            "provisional": 2256,
+            "reject": 14592,
+            "reject_final": 1488,
+            "reject_trial": 1488,
+            "trial_harm": 786,
+            "withdraw": 360,
+            "withdraw_harm": 186,
+            "withdraw_help": 96
+          },
+          "final_pp": 0.09401709401709402,
+          "loss_pp": 0.09389423076923077,
+          "losses_bp": {
+            "continue_harm": 39852,
+            "reject_final": 106134,
+            "reject_trial": 106134,
+            "trial_harm": 51852,
+            "withdraw_harm": 12414
+          }
+        },
+        {
+          "counts": {
+            "continue": 1926,
+            "continue_harm": 697,
+            "provisional": 2256,
+            "reject": 14592,
+            "reject_final": 1488,
+            "reject_trial": 1488,
+            "trial_harm": 786,
+            "withdraw": 330,
+            "withdraw_harm": 167,
+            "withdraw_help": 89
+          },
+          "final_pp": 0.09420287274453941,
+          "loss_pp": 0.09398712013295348,
+          "losses_bp": {
+            "continue_harm": 40996,
+            "reject_final": 106134,
+            "reject_trial": 106134,
+            "trial_harm": 51852,
+            "withdraw_harm": 11583
+          }
+        },
+        {
+          "counts": {
+            "continue": 1455,
+            "continue_harm": 520,
+            "provisional": 2256,
+            "reject": 14592,
+            "reject_final": 1488,
+            "reject_trial": 1488,
+            "trial_harm": 786,
+            "withdraw": 801,
+            "withdraw_harm": 289,
+            "withdraw_help": 266
+          },
+          "final_pp": 0.0966280864197531,
+          "loss_pp": 0.09519972697056031,
+          "losses_bp": {
+            "continue_harm": 32295,
+            "reject_final": 106134,
+            "reject_trial": 106134,
+            "trial_harm": 51852,
+            "withdraw_harm": 24370
+          }
+        },
+        {
+          "counts": {
+            "continue": 1215,
+            "continue_harm": 459,
+            "provisional": 2256,
+            "reject": 14592,
+            "reject_final": 1488,
+            "reject_trial": 1488,
+            "trial_harm": 786,
+            "withdraw": 1041,
+            "withdraw_harm": 351,
+            "withdraw_help": 327
+          },
+          "final_pp": 0.09726080246913581,
+          "loss_pp": 0.09551608499525166,
+          "losses_bp": {
+            "continue_harm": 28879,
+            "reject_final": 106134,
+            "reject_trial": 106134,
+            "trial_harm": 51852,
+            "withdraw_harm": 28852
+          }
+        },
+        {
+          "counts": {
+            "continue": 1358,
+            "continue_harm": 510,
+            "provisional": 2256,
+            "reject": 14592,
+            "reject_final": 1488,
+            "reject_trial": 1488,
+            "trial_harm": 786,
+            "withdraw": 898,
+            "withdraw_harm": 287,
+            "withdraw_help": 276
+          },
+          "final_pp": 0.09745192307692307,
+          "loss_pp": 0.0956116452991453,
+          "losses_bp": {
+            "continue_harm": 33412,
+            "reject_final": 106134,
+            "reject_trial": 106134,
+            "trial_harm": 51852,
+            "withdraw_harm": 24641
+          }
+        },
+        {
+          "counts": {
+            "continue": 1355,
+            "continue_harm": 515,
+            "provisional": 2256,
+            "reject": 14592,
+            "reject_final": 1488,
+            "reject_trial": 1488,
+            "trial_harm": 786,
+            "withdraw": 901,
+            "withdraw_harm": 263,
+            "withdraw_help": 271
+          },
+          "final_pp": 0.09796652421652421,
+          "loss_pp": 0.09586894586894587,
+          "losses_bp": {
+            "continue_harm": 36107,
+            "reject_final": 106134,
+            "reject_trial": 106134,
+            "trial_harm": 51852,
+            "withdraw_harm": 22813
+          }
+        }
+      ]
+    }
+  },
+  "learned": {
+    "1": [
+      {
+        "fitted": {
+          "candidates": 1,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 0
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 2,
+          "gate": 11,
+          "loss_sum_bp": 0,
+          "slots": 1
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 3,
+          "gate": -10001,
+          "loss_sum_bp": 15,
+          "slots": 2
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            -1,
+            10000,
+            0,
+            10000,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 4,
+          "gate": -10001,
+          "loss_sum_bp": 66,
+          "slots": 3
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            -1,
+            10000,
+            0,
+            10000,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 5,
+          "gate": -10001,
+          "loss_sum_bp": 125,
+          "slots": 4
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            -1,
+            10000,
+            0,
+            10000,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 6,
+          "gate": 2,
+          "loss_sum_bp": 144,
+          "slots": 5
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            -1,
+            10000,
+            0,
+            10000,
+            0
+          ],
+          "gate": -10001
+        }
+      }
+    ],
+    "2": [
+      {
+        "fitted": {
+          "candidates": 1,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 0
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 2,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 1
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 3,
+          "gate": 19,
+          "loss_sum_bp": 92,
+          "slots": 2
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 4,
+          "gate": -10001,
+          "loss_sum_bp": 20,
+          "slots": 3
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            -10001,
+            -50,
+            -10001,
+            0,
+            10000,
+            -50,
+            10000,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 5,
+          "gate": -10001,
+          "loss_sum_bp": 50,
+          "slots": 4
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            -10001,
+            -10001,
+            -10001,
+            -10001,
+            0,
+            10000,
+            -10001,
+            10000,
+            10000
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 5,
+          "gate": -10001,
+          "loss_sum_bp": 70,
+          "slots": 5
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            -10001,
+            -10001,
+            -10001,
+            -10001,
+            0,
+            10000,
+            -10001,
+            10000,
+            10000
+          ],
+          "gate": -10001
+        }
+      }
+    ],
+    "3": [
+      {
+        "fitted": {
+          "candidates": 1,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 0
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 2,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 1
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 3,
+          "gate": 141,
+          "loss_sum_bp": 32,
+          "slots": 2
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            -10001,
+            10000,
+            -10001,
+            0,
+            10000,
+            10000,
+            10000,
+            10000
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 4,
+          "gate": 141,
+          "loss_sum_bp": 32,
+          "slots": 3
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            -10001,
+            10000,
+            -10001,
+            0,
+            10000,
+            10000,
+            10000,
+            10000
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 5,
+          "gate": 35,
+          "loss_sum_bp": 7,
+          "slots": 4
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            -10001,
+            -10001,
+            -10001,
+            -10001,
+            0,
+            10000,
+            -10001,
+            10000,
+            10000
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 6,
+          "gate": 35,
+          "loss_sum_bp": 7,
+          "slots": 5
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            -10001,
+            -10001,
+            -10001,
+            -10001,
+            0,
+            10000,
+            -10001,
+            10000,
+            0
+          ],
+          "gate": -10001
+        }
+      }
+    ],
+    "4": [
+      {
+        "fitted": {
+          "candidates": 1,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 0
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 2,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 1
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 3,
+          "gate": 64,
+          "loss_sum_bp": 0,
+          "slots": 2
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            -10001,
+            -10001,
+            -10001,
+            -10001,
+            0,
+            0,
+            -10001,
+            0,
+            10000
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 4,
+          "gate": 64,
+          "loss_sum_bp": 4,
+          "slots": 3
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 5,
+          "gate": 64,
+          "loss_sum_bp": 66,
+          "slots": 4
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 6,
+          "gate": 106,
+          "loss_sum_bp": 66,
+          "slots": 5
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            10000,
+            -10001,
+            -10001,
+            -10001,
+            10000,
+            -10001,
+            -10001,
+            -10001,
+            10000
+          ],
+          "gate": -10001
+        }
+      }
+    ],
+    "5": [
+      {
+        "fitted": {
+          "candidates": 1,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 0
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 2,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 1
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            -25,
+            0,
+            0,
+            0,
+            -25,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 3,
+          "gate": -10001,
+          "loss_sum_bp": 58,
+          "slots": 2
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            -10001,
+            -10001,
+            -10001,
+            -1,
+            0,
+            -10001,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 4,
+          "gate": -10001,
+          "loss_sum_bp": 62,
+          "slots": 3
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            -10001,
+            -10001,
+            -10001,
+            -1,
+            10000,
+            -10001,
+            10000,
+            10000
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 5,
+          "gate": -10001,
+          "loss_sum_bp": 58,
+          "slots": 4
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            -10001,
+            -10001,
+            -10001,
+            -1,
+            10000,
+            -10001,
+            10000,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 6,
+          "gate": -10001,
+          "loss_sum_bp": 77,
+          "slots": 5
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            -1000,
+            -10001,
+            -1000,
+            -1,
+            10000,
+            -10001,
+            10000,
+            0
+          ],
+          "gate": -10001
+        }
+      }
+    ],
+    "6": [
+      {
+        "fitted": {
+          "candidates": 1,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 0
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 2,
+          "gate": -10001,
+          "loss_sum_bp": 0,
+          "slots": 1
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 3,
+          "gate": -19,
+          "loss_sum_bp": 40,
+          "slots": 2
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 4,
+          "gate": -19,
+          "loss_sum_bp": 40,
+          "slots": 3
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 5,
+          "gate": -19,
+          "loss_sum_bp": 40,
+          "slots": 4
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            0,
+            -1,
+            0,
+            0,
+            0,
+            -1,
+            0,
+            0
+          ],
+          "gate": -10001
+        }
+      },
+      {
+        "fitted": {
+          "candidates": 6,
+          "gate": 106,
+          "loss_sum_bp": 40,
+          "slots": 5
+        },
+        "original": {
+          "carry": 50,
+          "cuts": [
+            0,
+            -10001,
+            -10001,
+            -10001,
+            0,
+            10000,
+            -10001,
+            10000,
+            0
+          ],
+          "gate": -10001
+        }
+      }
+    ]
+  },
+  "mechanism": {
+    "available_before_g5": {
+      "after": {
+        "carry": {
+          "50": 24
+        },
+        "gate": {
+          "-10001": 24
+        }
+      },
+      "anchor_check": {
+        "actions": {
+          "accept": 10,
+          "rollback": 14
+        },
+        "errors": {
+          "accept": 3,
+          "rollback": 3
+        }
+      },
+      "distinct_cutoffs": 19,
+      "failed": 0,
+      "proposal": {
+        "carry": {
+          "50": 24
+        },
+        "gate": {
+          "-10001": 24
+        }
+      },
+      "rank": {
+        "actions": {
+          "accept": 13,
+          "rollback": 11
+        },
+        "errors": {
+          "accept": 8,
+          "rollback": 4
+        }
+      },
+      "slots": 24,
+      "upgrade": {
+        "actions": {
+          "accept": 12,
+          "rollback": 12
+        },
+        "errors": {
+          "accept": 3,
+          "rollback": 4
+        }
+      }
+    },
+    "physical": {
+      "after": {
+        "carry": {
+          "50": 102
+        },
+        "gate": {
+          "-10001": 102
+        }
+      },
+      "anchor_check": {
+        "actions": {
+          "accept": 46,
+          "rollback": 56
+        },
+        "errors": {
+          "accept": 14,
+          "rollback": 15
+        }
+      },
+      "distinct_cutoffs": 51,
+      "failed": 0,
+      "proposal": {
+        "carry": {
+          "50": 102
+        },
+        "gate": {
+          "-10001": 102
+        }
+      },
+      "rank": {
+        "actions": {
+          "accept": 39,
+          "rollback": 63
+        },
+        "errors": {
+          "accept": 21,
+          "rollback": 30
+        }
+      },
+      "slots": 102,
+      "upgrade": {
+        "actions": {
+          "accept": 48,
+          "rollback": 54
+        },
+        "errors": {
+          "accept": 17,
+          "rollback": 17
+        }
+      }
+    },
+    "record": {
+      "after": {
+        "carry": {
+          "50": 30
+        },
+        "gate": {
+          "-10001": 30
+        }
+      },
+      "anchor_check": {
+        "actions": {
+          "accept": 13,
+          "rollback": 17
+        },
+        "errors": {
+          "accept": 3,
+          "rollback": 4
+        }
+      },
+      "distinct_cutoffs": 25,
+      "failed": 0,
+      "proposal": {
+        "carry": {
+          "50": 30
+        },
+        "gate": {
+          "-10001": 30
+        }
+      },
+      "rank": {
+        "actions": {
+          "accept": 13,
+          "rollback": 17
+        },
+        "errors": {
+          "accept": 8,
+          "rollback": 7
+        }
+      },
+      "slots": 30,
+      "upgrade": {
+        "actions": {
+          "accept": 16,
+          "rollback": 14
+        },
+        "errors": {
+          "accept": 6,
+          "rollback": 6
+        }
+      }
+    }
+  },
+  "sha256": {
+    "decisions.json": "7896bde746d3cc0f8573a445aa1fc9f4f4c5afe31f9a783a73636774f65a4120",
+    "gate.md": "11a70c6f2298670e9c644c68d9fcdbc809336f653052281aa11e6c66a8d36a20",
+    "results.json": "fdd4f5959c1df5d214eed74ca67488d9b9c8337c682dcac221582042be8f5a90",
+    "withdrawal_gate.py": "5cbb35b6ffeacd46d7a0cd2f0c451ac8631b0187517d24df64e6d66a8098891c"
+  },
+  "strict": {
+    "benefit_at_g5": {
+      "record": {
+        "by_path": [
+          0.018801638176638175,
+          0.0,
+          0.047337962962962964,
+          0.03443910256410257,
+          0.0,
+          0.034715099715099715
+        ],
+        "leave_path": [
+          0.01759116809116809,
+          0.027058760683760685
+        ],
+        "leave_topic": [
+          0.007707098765432099,
+          0.025305555555555553
+        ],
+        "pp": 0.022548967236467238
+      },
+      "zero": {
+        "by_path": [
+          0.0,
+          -0.05000356125356125,
+          -0.0026655982905982897,
+          -0.0046990740740740725,
+          -0.03530626780626781,
+          -0.0047008547008547
+        ],
+        "leave_path": [
+          -0.019475071225071226,
+          -0.009474358974358974
+        ],
+        "leave_topic": [
+          -0.017891358024691356,
+          -0.006894753086419752
+        ],
+        "pp": -0.016229226020892686
+      }
+    },
+    "series": {
+      "learned": [
+        {
+          "counts": {
+            "continue": 1728,
+            "continue_harm": 228,
+            "provisional": 16848,
+            "trial_harm": 1404,
+            "withdraw": 15120,
+            "withdraw_harm": 732,
+            "withdraw_help": 1176
+          },
+          "final_pp": 0.055840455840455834,
+          "loss_pp": 0.07929843304843305,
+          "losses_bp": {
+            "continue_harm": 26112,
+            "trial_harm": 173124,
+            "withdraw_harm": 67968
+          }
+        },
+        {
+          "counts": {
+            "continue": 1624,
+            "continue_harm": 216,
+            "provisional": 14216,
+            "reject": 2632,
+            "reject_final": 143,
+            "reject_trial": 143,
+            "trial_harm": 1197,
+            "withdraw": 12592,
+            "withdraw_harm": 606,
+            "withdraw_help": 981
+          },
+          "final_pp": 0.05557573599240266,
+          "loss_pp": 0.07538105413105413,
+          "losses_bp": {
+            "continue_harm": 24224,
+            "reject_final": 13203,
+            "reject_trial": 13203,
+            "trial_harm": 147167,
+            "withdraw_harm": 56207
+          }
+        },
+        {
+          "counts": {
+            "continue": 5475,
+            "continue_harm": 309,
+            "provisional": 8538,
+            "reject": 8310,
+            "reject_final": 503,
+            "reject_trial": 503,
+            "trial_harm": 658,
+            "withdraw": 3063,
+            "withdraw_harm": 206,
+            "withdraw_help": 349
+          },
+          "final_pp": 0.0611366334283001,
+          "loss_pp": 0.06819563152896486,
+          "losses_bp": {
+            "continue_harm": 36873,
+            "reject_final": 46904,
+            "reject_trial": 46904,
+            "trial_harm": 79885,
+            "withdraw_harm": 19226
+          }
+        },
+        {
+          "counts": {
+            "continue": 5372,
+            "continue_harm": 329,
+            "provisional": 11170,
+            "reject": 5678,
+            "reject_final": 360,
+            "reject_trial": 360,
+            "trial_harm": 865,
+            "withdraw": 5798,
+            "withdraw_harm": 359,
+            "withdraw_help": 536
+          },
+          "final_pp": 0.06612594966761633,
+          "loss_pp": 0.07447530864197531,
+          "losses_bp": {
+            "continue_harm": 44325,
+            "reject_final": 33701,
+            "reject_trial": 33701,
+            "trial_harm": 105842,
+            "withdraw_harm": 33383
+          }
+        },
+        {
+          "counts": {
+            "continue": 5512,
+            "continue_harm": 411,
+            "provisional": 11264,
+            "reject": 5584,
+            "reject_final": 336,
+            "reject_trial": 336,
+            "trial_harm": 879,
+            "withdraw": 5752,
+            "withdraw_harm": 365,
+            "withdraw_help": 468
+          },
+          "final_pp": 0.0707710113960114,
+          "loss_pp": 0.07646486229819563,
+          "losses_bp": {
+            "continue_harm": 53281,
+            "reject_final": 31236,
+            "reject_trial": 31236,
+            "trial_harm": 107185,
+            "withdraw_harm": 34718
+          }
+        },
+        {
+          "counts": {
+            "continue": 3037,
+            "continue_harm": 319,
+            "provisional": 6070,
+            "reject": 10778,
+            "reject_final": 636,
+            "reject_trial": 636,
+            "trial_harm": 541,
+            "withdraw": 3033,
+            "withdraw_harm": 219,
+            "withdraw_help": 222
+          },
+          "final_pp": 0.07382537986704654,
+          "loss_pp": 0.07433968423551758,
+          "losses_bp": {
+            "continue_harm": 44598,
+            "reject_final": 59237,
+            "reject_trial": 59237,
+            "trial_harm": 66877,
+            "withdraw_harm": 20546
+          }
+        }
+      ],
+      "record": [
+        {
+          "counts": {
+            "continue": 1728,
+            "continue_harm": 228,
+            "provisional": 16848,
+            "trial_harm": 1404,
+            "withdraw": 15120,
+            "withdraw_harm": 732,
+            "withdraw_help": 1176
+          },
+          "final_pp": 0.055840455840455834,
+          "loss_pp": 0.07929843304843305,
+          "losses_bp": {
+            "continue_harm": 26112,
+            "trial_harm": 173124,
+            "withdraw_harm": 67968
+          }
+        },
+        {
+          "counts": {
+            "continue": 1752,
+            "continue_harm": 230,
+            "provisional": 16848,
+            "trial_harm": 1404,
+            "withdraw": 15096,
+            "withdraw_harm": 724,
+            "withdraw_help": 1174
+          },
+          "final_pp": 0.05547127255460589,
+          "loss_pp": 0.07911384140550808,
+          "losses_bp": {
+            "continue_harm": 26290,
+            "trial_harm": 173124,
+            "withdraw_harm": 67168
+          }
+        },
+        {
+          "counts": {
+            "continue": 6302,
+            "continue_harm": 530,
+            "provisional": 16848,
+            "trial_harm": 1404,
+            "withdraw": 10546,
+            "withdraw_harm": 588,
+            "withdraw_help": 874
+          },
+          "final_pp": 0.07523029439696106,
+          "loss_pp": 0.08899335232668566,
+          "losses_bp": {
+            "continue_harm": 72206,
+            "trial_harm": 173124,
+            "withdraw_harm": 54542
+          }
+        },
+        {
+          "counts": {
+            "continue": 7956,
+            "continue_harm": 466,
+            "provisional": 16848,
+            "trial_harm": 1404,
+            "withdraw": 8892,
+            "withdraw_harm": 564,
+            "withdraw_help": 938
+          },
+          "final_pp": 0.06909188034188035,
+          "loss_pp": 0.0859241452991453,
+          "losses_bp": {
+            "continue_harm": 63636,
+            "trial_harm": 173124,
+            "withdraw_harm": 52770
+          }
+        },
+        {
+          "counts": {
+            "continue": 8242,
+            "continue_harm": 628,
+            "provisional": 16848,
+            "trial_harm": 1404,
+            "withdraw": 8606,
+            "withdraw_harm": 520,
+            "withdraw_help": 776
+          },
+          "final_pp": 0.07719610636277303,
+          "loss_pp": 0.08997625830959165,
+          "losses_bp": {
+            "continue_harm": 80548,
+            "trial_harm": 173124,
+            "withdraw_harm": 49512
+          }
+        },
+        {
+          "counts": {
+            "continue": 6284,
+            "continue_harm": 680,
+            "provisional": 16848,
+            "trial_harm": 1404,
+            "withdraw": 10564,
+            "withdraw_harm": 582,
+            "withdraw_help": 724
+          },
+          "final_pp": 0.09102089268755935,
+          "loss_pp": 0.0968886514719848,
+          "losses_bp": {
+            "continue_harm": 98518,
+            "trial_harm": 173124,
+            "withdraw_harm": 54834
+          }
+        }
+      ],
+      "zero": [
+        {
+          "counts": {
+            "continue": 1008,
+            "continue_harm": 156,
+            "provisional": 1128,
+            "reject": 15720,
+            "reject_final": 840,
+            "reject_trial": 840,
+            "trial_harm": 186,
+            "withdraw": 120,
+            "withdraw_harm": 36,
+            "withdraw_help": 30
+          },
+          "final_pp": 0.056189458689458696,
+          "loss_pp": 0.056664886039886044,
+          "losses_bp": {
+            "continue_harm": 14646,
+            "reject_final": 77292,
+            "reject_trial": 77292,
+            "trial_harm": 18978,
+            "withdraw_harm": 2730
+          }
+        },
+        {
+          "counts": {
+            "continue": 1020,
+            "continue_harm": 157,
+            "provisional": 1128,
+            "reject": 15720,
+            "reject_final": 840,
+            "reject_trial": 840,
+            "trial_harm": 186,
+            "withdraw": 108,
+            "withdraw_harm": 32,
+            "withdraw_help": 29
+          },
+          "final_pp": 0.05600486704653371,
+          "loss_pp": 0.05657259021842355,
+          "losses_bp": {
+            "continue_harm": 14735,
+            "reject_final": 77292,
+            "reject_trial": 77292,
+            "trial_harm": 18978,
+            "withdraw_harm": 2330
+          }
+        },
+        {
+          "counts": {
+            "continue": 723,
+            "continue_harm": 115,
+            "provisional": 1128,
+            "reject": 15720,
+            "reject_final": 840,
+            "reject_trial": 840,
+            "trial_harm": 186,
+            "withdraw": 405,
+            "withdraw_harm": 100,
+            "withdraw_help": 71
+          },
+          "final_pp": 0.058292972459639124,
+          "loss_pp": 0.05771664292497626,
+          "losses_bp": {
+            "continue_harm": 11697,
+            "reject_final": 77292,
+            "reject_trial": 77292,
+            "trial_harm": 18978,
+            "withdraw_harm": 9223
+          }
+        },
+        {
+          "counts": {
+            "continue": 513,
+            "continue_harm": 90,
+            "provisional": 1128,
+            "reject": 15720,
+            "reject_final": 840,
+            "reject_trial": 840,
+            "trial_harm": 186,
+            "withdraw": 615,
+            "withdraw_harm": 126,
+            "withdraw_help": 96
+          },
+          "final_pp": 0.057673314339981005,
+          "loss_pp": 0.0574068138651472,
+          "losses_bp": {
+            "continue_harm": 8242,
+            "reject_final": 77292,
+            "reject_trial": 77292,
+            "trial_harm": 18978,
+            "withdraw_harm": 11634
+          }
+        },
+        {
+          "counts": {
+            "continue": 550,
+            "continue_harm": 99,
+            "provisional": 1128,
+            "reject": 15720,
+            "reject_final": 840,
+            "reject_trial": 840,
+            "trial_harm": 186,
+            "withdraw": 578,
+            "withdraw_harm": 110,
+            "withdraw_help": 87
+          },
+          "final_pp": 0.05819622507122508,
+          "loss_pp": 0.05766826923076923,
+          "losses_bp": {
+            "continue_harm": 10064,
+            "reject_final": 77292,
+            "reject_trial": 77292,
+            "trial_harm": 18978,
+            "withdraw_harm": 10693
+          }
+        },
+        {
+          "counts": {
+            "continue": 467,
+            "continue_harm": 98,
+            "provisional": 1128,
+            "reject": 15720,
+            "reject_final": 840,
+            "reject_trial": 840,
+            "trial_harm": 186,
+            "withdraw": 661,
+            "withdraw_harm": 122,
+            "withdraw_help": 88
+          },
+          "final_pp": 0.05908060303893638,
+          "loss_pp": 0.05811045821462488,
+          "losses_bp": {
+            "continue_harm": 10086,
+            "reject_final": 77292,
+            "reject_trial": 77292,
+            "trial_harm": 18978,
+            "withdraw_harm": 12161
+          }
+        }
+      ]
+    }
+  }
+}

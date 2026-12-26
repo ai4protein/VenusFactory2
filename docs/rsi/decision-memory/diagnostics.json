@@ -1,0 +1,4848 @@
+{
+  "accounting": {
+    "all": {
+      "errors": {},
+      "https_fallbacks": 102,
+      "reconnect_notices": 408,
+      "seconds": 13155.558,
+      "slots": 102,
+      "unknown": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage": {
+        "cached_input_tokens": 809856,
+        "input_tokens": 1530017,
+        "output_tokens": 138956,
+        "reasoning_output_tokens": 124403,
+        "total_tokens": 1668973
+      },
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 102
+      }
+    },
+    "permuted": {
+      "errors": {},
+      "https_fallbacks": 24,
+      "reconnect_notices": 96,
+      "seconds": 3065.861,
+      "slots": 24,
+      "unknown": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage": {
+        "cached_input_tokens": 226560,
+        "input_tokens": 363539,
+        "output_tokens": 31905,
+        "reasoning_output_tokens": 28350,
+        "total_tokens": 395444
+      },
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 24
+      }
+    },
+    "record": {
+      "errors": {},
+      "https_fallbacks": 24,
+      "reconnect_notices": 96,
+      "seconds": 3338.787,
+      "slots": 24,
+      "unknown": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage": {
+        "cached_input_tokens": 221952,
+        "input_tokens": 363902,
+        "output_tokens": 41713,
+        "reasoning_output_tokens": 38223,
+        "total_tokens": 405615
+      },
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 24
+      }
+    },
+    "replay": {
+      "errors": {},
+      "https_fallbacks": 24,
+      "reconnect_notices": 96,
+      "seconds": 3299.424,
+      "slots": 24,
+      "unknown": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage": {
+        "cached_input_tokens": 143616,
+        "input_tokens": 363398,
+        "output_tokens": 39961,
+        "reasoning_output_tokens": 36433,
+        "total_tokens": 403359
+      },
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 24
+      }
+    },
+    "shared": {
+      "errors": {},
+      "https_fallbacks": 6,
+      "reconnect_notices": 24,
+      "seconds": 730.551,
+      "slots": 6,
+      "unknown": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage": {
+        "cached_input_tokens": 52224,
+        "input_tokens": 87834,
+        "output_tokens": 5005,
+        "reasoning_output_tokens": 4211,
+        "total_tokens": 92839
+      },
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 6
+      }
+    },
+    "state": {
+      "errors": {},
+      "https_fallbacks": 24,
+      "reconnect_notices": 96,
+      "seconds": 2720.935,
+      "slots": 24,
+      "unknown": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage": {
+        "cached_input_tokens": 165504,
+        "input_tokens": 351344,
+        "output_tokens": 20372,
+        "reasoning_output_tokens": 17186,
+        "total_tokens": 371716
+      },
+      "versions": {
+        "codex-cli 0.180.0-alpha.5.1": 24
+      }
+    }
+  },
+  "exposure": {
+    "post_shared_search": {
+      "empirical": {
+        "distinct_outside": 0,
+        "distinct_weights": 6,
+        "outside_bank": 0,
+        "retained_outside": 0,
+        "valid": 24
+      },
+      "permuted": {
+        "distinct_outside": 5,
+        "distinct_weights": 15,
+        "outside_bank": 5,
+        "retained_outside": 0,
+        "valid": 24
+      },
+      "record": {
+        "distinct_outside": 11,
+        "distinct_weights": 16,
+        "outside_bank": 11,
+        "retained_outside": 1,
+        "valid": 24
+      },
+      "replay": {
+        "distinct_outside": 12,
+        "distinct_weights": 17,
+        "outside_bank": 12,
+        "retained_outside": 2,
+        "valid": 24
+      },
+      "state": {
+        "distinct_outside": 23,
+        "distinct_weights": 23,
+        "outside_bank": 24,
+        "retained_outside": 3,
+        "valid": 24
+      }
+    },
+    "same_path_diagnostics": [
+      {
+        "changed_past_actions": 0,
+        "different_inputs": 1,
+        "generation": 2
+      },
+      {
+        "changed_past_actions": 9,
+        "different_inputs": 4,
+        "generation": 3
+      },
+      {
+        "changed_past_actions": 15,
+        "different_inputs": 6,
+        "generation": 4
+      },
+      {
+        "changed_past_actions": 20,
+        "different_inputs": 6,
+        "generation": 5
+      }
+    ]
+  },
+  "graded": {
+    "decisions": {
+      "controls": {
+        "always_replace": 2.8061155555555555,
+        "always_retain": 3.716,
+        "average": 2.9463777777777778
+      },
+      "relative_to_record": {
+        "empirical": {
+          "actions": 2896,
+          "better": 1166,
+          "choices": 2896,
+          "n": 27000,
+          "worse": 960
+        },
+        "permuted": {
+          "actions": 2710,
+          "better": 994,
+          "choices": 2710,
+          "n": 27000,
+          "worse": 936
+        },
+        "replay": {
+          "actions": 2506,
+          "better": 902,
+          "choices": 2506,
+          "n": 27000,
+          "worse": 840
+        },
+        "state": {
+          "actions": 15258,
+          "better": 5194,
+          "choices": 15258,
+          "n": 27000,
+          "worse": 5720
+        }
+      },
+      "stages": {
+        "empirical": [
+          {
+            "actions": {
+              "accept": 13092,
+              "rollback": 13908
+            },
+            "errors": {
+              "accept": 4044,
+              "reject": 0,
+              "rollback": 5244
+            },
+            "false_cost_pp": {
+              "accept": 1.2820266666666666,
+              "reject": 0.0,
+              "rollback": 1.6643511111111111
+            }
+          },
+          {
+            "actions": {
+              "accept": 13092,
+              "rollback": 13908
+            },
+            "changes": {
+              "actions": 0,
+              "better": 0,
+              "choices": 0,
+              "n": 27000,
+              "worse": 0
+            },
+            "errors": {
+              "accept": 4044,
+              "reject": 0,
+              "rollback": 5244
+            },
+            "false_cost_pp": {
+              "accept": 1.2820266666666666,
+              "reject": 0.0,
+              "rollback": 1.6643511111111111
+            }
+          },
+          {
+            "actions": {
+              "accept": 13408,
+              "rollback": 13592
+            },
+            "changes": {
+              "actions": 13996,
+              "better": 4774,
+              "choices": 13996,
+              "n": 27000,
+              "worse": 5312
+            },
+            "errors": {
+              "accept": 4392,
+              "reject": 0,
+              "rollback": 5434
+            },
+            "false_cost_pp": {
+              "accept": 1.3878777777777778,
+              "reject": 0.0,
+              "rollback": 1.8873762962962963
+            }
+          },
+          {
+            "actions": {
+              "accept": 12458,
+              "rollback": 14542
+            },
+            "changes": {
+              "actions": 5586,
+              "better": 1886,
+              "choices": 5586,
+              "n": 27000,
+              "worse": 2156
+            },
+            "errors": {
+              "accept": 4178,
+              "reject": 0,
+              "rollback": 5918
+            },
+            "false_cost_pp": {
+              "accept": 1.3241851851851851,
+              "reject": 0.0,
+              "rollback": 2.104851111111111
+            }
+          },
+          {
+            "actions": {
+              "accept": 14494,
+              "rollback": 12506
+            },
+            "changes": {
+              "actions": 2764,
+              "better": 1054,
+              "choices": 2764,
+              "n": 27000,
+              "worse": 978
+            },
+            "errors": {
+              "accept": 4906,
+              "reject": 0,
+              "rollback": 5114
+            },
+            "false_cost_pp": {
+              "accept": 1.5531303703703703,
+              "reject": 0.0,
+              "rollback": 1.8193911111111112
+            }
+          },
+          {
+            "actions": {
+              "accept": 14494,
+              "rollback": 12506
+            },
+            "changes": {
+              "actions": 1484,
+              "better": 532,
+              "choices": 1484,
+              "n": 27000,
+              "worse": 532
+            },
+            "errors": {
+              "accept": 4906,
+              "reject": 0,
+              "rollback": 5114
+            },
+            "false_cost_pp": {
+              "accept": 1.5531303703703703,
+              "reject": 0.0,
+              "rollback": 1.8193911111111112
+            }
+          }
+        ],
+        "permuted": [
+          {
+            "actions": {
+              "accept": 13092,
+              "rollback": 13908
+            },
+            "errors": {
+              "accept": 4044,
+              "reject": 0,
+              "rollback": 5244
+            },
+            "false_cost_pp": {
+              "accept": 1.2820266666666666,
+              "reject": 0.0,
+              "rollback": 1.6643511111111111
+            }
+          },
+          {
+            "actions": {
+              "accept": 13400,
+              "rollback": 13600
+            },
+            "changes": {
+              "actions": 308,
+              "better": 126,
+              "choices": 308,
+              "n": 27000,
+              "worse": 104
+            },
+            "errors": {
+              "accept": 4148,
+              "reject": 0,
+              "rollback": 5118
+            },
+            "false_cost_pp": {
+              "accept": 1.311348888888889,
+              "reject": 0.0,
+              "rollback": 1.6223244444444445
+            }
+          },
+          {
+            "actions": {
+              "accept": 14912,
+              "rollback": 12088
+            },
+            "changes": {
+              "actions": 10740,
+              "better": 3746,
+              "choices": 10740,
+              "n": 27000,
+              "worse": 4024
+            },
+            "errors": {
+              "accept": 4804,
+              "reject": 0,
+              "rollback": 4740
+            },
+            "false_cost_pp": {
+              "accept": 1.5317585185185185,
+              "reject": 0.0,
+              "rollback": 1.5933392592592592
+            }
+          },
+          {
+            "actions": {
+              "accept": 14194,
+              "rollback": 12806
+            },
+            "changes": {
+              "actions": 5818,
+              "better": 1960,
+              "choices": 5818,
+              "n": 27000,
+              "worse": 2272
+            },
+            "errors": {
+              "accept": 4706,
+              "reject": 0,
+              "rollback": 5150
+            },
+            "false_cost_pp": {
+              "accept": 1.5085162962962964,
+              "reject": 0.0,
+              "rollback": 1.7880585185185185
+            }
+          },
+          {
+            "actions": {
+              "accept": 14026,
+              "rollback": 12974
+            },
+            "changes": {
+              "actions": 2400,
+              "better": 864,
+              "choices": 2400,
+              "n": 27000,
+              "worse": 918
+            },
+            "errors": {
+              "accept": 4670,
+              "reject": 0,
+              "rollback": 5240
+            },
+            "false_cost_pp": {
+              "accept": 1.4868992592592594,
+              "reject": 0.0,
+              "rollback": 1.8359525925925926
+            }
+          },
+          {
+            "actions": {
+              "accept": 13740,
+              "rollback": 13260
+            },
+            "changes": {
+              "actions": 430,
+              "better": 162,
+              "choices": 430,
+              "n": 27000,
+              "worse": 124
+            },
+            "errors": {
+              "accept": 4554,
+              "reject": 0,
+              "rollback": 5318
+            },
+            "false_cost_pp": {
+              "accept": 1.4496755555555556,
+              "reject": 0.0,
+              "rollback": 1.8564162962962962
+            }
+          }
+        ],
+        "record": [
+          {
+            "actions": {
+              "accept": 13092,
+              "rollback": 13908
+            },
+            "errors": {
+              "accept": 4044,
+              "reject": 0,
+              "rollback": 5244
+            },
+            "false_cost_pp": {
+              "accept": 1.2820266666666666,
+              "reject": 0.0,
+              "rollback": 1.6643511111111111
+            }
+          },
+          {
+            "actions": {
+              "accept": 13400,
+              "rollback": 13600
+            },
+            "changes": {
+              "actions": 308,
+              "better": 126,
+              "choices": 308,
+              "n": 27000,
+              "worse": 104
+            },
+            "errors": {
+              "accept": 4148,
+              "reject": 0,
+              "rollback": 5118
+            },
+            "false_cost_pp": {
+              "accept": 1.311348888888889,
+              "reject": 0.0,
+              "rollback": 1.6223244444444445
+            }
+          },
+          {
+            "actions": {
+              "accept": 14014,
+              "rollback": 12986
+            },
+            "changes": {
+              "actions": 8446,
+              "better": 2886,
+              "choices": 8446,
+              "n": 27000,
+              "worse": 3170
+            },
+            "errors": {
+              "accept": 4482,
+              "reject": 0,
+              "rollback": 5068
+            },
+            "false_cost_pp": {
+              "accept": 1.4213251851851851,
+              "reject": 0.0,
+              "rollback": 1.6992459259259258
+            }
+          },
+          {
+            "actions": {
+              "accept": 12098,
+              "rollback": 14902
+            },
+            "changes": {
+              "actions": 6840,
+              "better": 2374,
+              "choices": 6840,
+              "n": 27000,
+              "worse": 2538
+            },
+            "errors": {
+              "accept": 3878,
+              "reject": 0,
+              "rollback": 5836
+            },
+            "false_cost_pp": {
+              "accept": 1.2346540740740741,
+              "reject": 0.0,
+              "rollback": 1.9771807407407407
+            }
+          },
+          {
+            "actions": {
+              "accept": 14656,
+              "rollback": 12344
+            },
+            "changes": {
+              "actions": 4042,
+              "better": 1478,
+              "choices": 4042,
+              "n": 27000,
+              "worse": 1498
+            },
+            "errors": {
+              "accept": 4844,
+              "reject": 0,
+              "rollback": 4890
+            },
+            "false_cost_pp": {
+              "accept": 1.537814074074074,
+              "reject": 0.0,
+              "rollback": 1.6738140740740741
+            }
+          },
+          {
+            "actions": {
+              "accept": 15462,
+              "rollback": 11538
+            },
+            "changes": {
+              "actions": 5118,
+              "better": 1760,
+              "choices": 5118,
+              "n": 27000,
+              "worse": 1840
+            },
+            "errors": {
+              "accept": 5160,
+              "reject": 0,
+              "rollback": 4654
+            },
+            "false_cost_pp": {
+              "accept": 1.6428918518518518,
+              "reject": 0.0,
+              "rollback": 1.6196577777777779
+            }
+          }
+        ],
+        "replay": [
+          {
+            "actions": {
+              "accept": 13092,
+              "rollback": 13908
+            },
+            "errors": {
+              "accept": 4044,
+              "reject": 0,
+              "rollback": 5244
+            },
+            "false_cost_pp": {
+              "accept": 1.2820266666666666,
+              "reject": 0.0,
+              "rollback": 1.6643511111111111
+            }
+          },
+          {
+            "actions": {
+              "accept": 13400,
+              "rollback": 13600
+            },
+            "changes": {
+              "actions": 308,
+              "better": 126,
+              "choices": 308,
+              "n": 27000,
+              "worse": 104
+            },
+            "errors": {
+              "accept": 4148,
+              "reject": 0,
+              "rollback": 5118
+            },
+            "false_cost_pp": {
+              "accept": 1.311348888888889,
+              "reject": 0.0,
+              "rollback": 1.6223244444444445
+            }
+          },
+          {
+            "actions": {
+              "accept": 15652,
+              "rollback": 11348
+            },
+            "changes": {
+              "actions": 4236,
+              "better": 1510,
+              "choices": 4236,
+              "n": 27000,
+              "worse": 1468
+            },
+            "errors": {
+              "accept": 4908,
+              "reject": 0,
+              "rollback": 4316
+            },
+            "false_cost_pp": {
+              "accept": 1.5623281481481481,
+              "reject": 0.0,
+              "rollback": 1.3923837037037037
+            }
+          },
+          {
+            "actions": {
+              "accept": 14544,
+              "rollback": 12456
+            },
+            "changes": {
+              "actions": 9296,
+              "better": 3054,
+              "choices": 9296,
+              "n": 27000,
+              "worse": 3588
+            },
+            "errors": {
+              "accept": 4776,
+              "reject": 0,
+              "rollback": 4982
+            },
+            "false_cost_pp": {
+              "accept": 1.5183666666666666,
+              "reject": 0.0,
+              "rollback": 1.73288
+            }
+          },
+          {
+            "actions": {
+              "accept": 15356,
+              "rollback": 11644
+            },
+            "changes": {
+              "actions": 2888,
+              "better": 1094,
+              "choices": 2888,
+              "n": 27000,
+              "worse": 920
+            },
+            "errors": {
+              "accept": 4992,
+              "reject": 0,
+              "rollback": 4592
+            },
+            "false_cost_pp": {
+              "accept": 1.5911874074074075,
+              "reject": 0.0,
+              "rollback": 1.5717177777777778
+            }
+          },
+          {
+            "actions": {
+              "accept": 13800,
+              "rollback": 13200
+            },
+            "changes": {
+              "actions": 2640,
+              "better": 810,
+              "choices": 2640,
+              "n": 27000,
+              "worse": 1102
+            },
+            "errors": {
+              "accept": 4604,
+              "reject": 0,
+              "rollback": 5272
+            },
+            "false_cost_pp": {
+              "accept": 1.4631614814814815,
+              "reject": 0.0,
+              "rollback": 1.82714
+            }
+          }
+        ],
+        "state": [
+          {
+            "actions": {
+              "accept": 13092,
+              "rollback": 13908
+            },
+            "errors": {
+              "accept": 4044,
+              "reject": 0,
+              "rollback": 5244
+            },
+            "false_cost_pp": {
+              "accept": 1.2820266666666666,
+              "reject": 0.0,
+              "rollback": 1.6643511111111111
+            }
+          },
+          {
+            "actions": {
+              "accept": 13400,
+              "rollback": 13600
+            },
+            "changes": {
+              "actions": 308,
+              "better": 126,
+              "choices": 308,
+              "n": 27000,
+              "worse": 104
+            },
+            "errors": {
+              "accept": 4148,
+              "reject": 0,
+              "rollback": 5118
+            },
+            "false_cost_pp": {
+              "accept": 1.311348888888889,
+              "reject": 0.0,
+              "rollback": 1.6223244444444445
+            }
+          },
+          {
+            "actions": {
+              "accept": 13400,
+              "rollback": 13600
+            },
+            "changes": {
+              "actions": 0,
+              "better": 0,
+              "choices": 0,
+              "n": 27000,
+              "worse": 0
+            },
+            "errors": {
+              "accept": 4148,
+              "reject": 0,
+              "rollback": 5118
+            },
+            "false_cost_pp": {
+              "accept": 1.311348888888889,
+              "reject": 0.0,
+              "rollback": 1.6223244444444445
+            }
+          },
+          {
+            "actions": {
+              "accept": 13708,
+              "rollback": 13292
+            },
+            "changes": {
+              "actions": 308,
+              "better": 126,
+              "choices": 308,
+              "n": 27000,
+              "worse": 104
+            },
+            "errors": {
+              "accept": 4252,
+              "reject": 0,
+              "rollback": 4992
+            },
+            "false_cost_pp": {
+              "accept": 1.3406711111111111,
+              "reject": 0.0,
+              "rollback": 1.5802977777777778
+            }
+          },
+          {
+            "actions": {
+              "accept": 13708,
+              "rollback": 13292
+            },
+            "changes": {
+              "actions": 0,
+              "better": 0,
+              "choices": 0,
+              "n": 27000,
+              "worse": 0
+            },
+            "errors": {
+              "accept": 4252,
+              "reject": 0,
+              "rollback": 4992
+            },
+            "false_cost_pp": {
+              "accept": 1.3406711111111111,
+              "reject": 0.0,
+              "rollback": 1.5802977777777778
+            }
+          },
+          {
+            "actions": {
+              "accept": 13092,
+              "rollback": 13908
+            },
+            "changes": {
+              "actions": 616,
+              "better": 208,
+              "choices": 616,
+              "n": 27000,
+              "worse": 252
+            },
+            "errors": {
+              "accept": 4044,
+              "reject": 0,
+              "rollback": 5244
+            },
+            "false_cost_pp": {
+              "accept": 1.2820266666666666,
+              "reject": 0.0,
+              "rollback": 1.6643511111111111
+            }
+          }
+        ]
+      }
+    },
+    "effects": {
+      "empirical": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 12,
+              "false_accept": 1,
+              "false_rollback": 8,
+              "neutral_accept": 1,
+              "neutral_rollback": 2
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.010080555555555556,
+              "potential": 0.7426611111111111,
+              "proposed": 0.7325805555555557,
+              "realized": 0.3845527777777778,
+              "rejected": 0.0,
+              "reversed": 0.34802777777777777
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 7,
+              "false_accept": 8,
+              "neutral_accept": 3,
+              "neutral_rollback": 6
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.2786416666666667,
+              "potential": 0.0,
+              "proposed": -0.5191138888888889,
+              "realized": -0.2786416666666667,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 4,
+              "correct_rollback": 3,
+              "false_accept": 10,
+              "false_rollback": 4,
+              "neutral_accept": 2,
+              "neutral_rollback": 1
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.13720740740740742,
+              "potential": 0.06165333333333334,
+              "proposed": -0.11114074074074075,
+              "realized": -0.10653592592592592,
+              "rejected": 0.0,
+              "reversed": 0.030981851851851854
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 4,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 1.107288888888889,
+                "proposed": 1.107288888888889,
+                "realized": 0.4857777777777778,
+                "rejected": 0.0,
+                "reversed": 0.6215111111111111
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 5
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.3288762962962963,
+                "potential": 0.0,
+                "proposed": -0.4214333333333333,
+                "realized": -0.3288762962962963,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "neutral_accept": 1,
+                "neutral_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.49274444444444443,
+                "proposed": 0.49274444444444443,
+                "realized": 0.49274444444444443,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 1,
+                "neutral_accept": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.09908888888888889,
+                "potential": 0.0,
+                "proposed": -0.4857777777777778,
+                "realized": -0.09908888888888889,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_accept": 3,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.16483851851851852,
+                "potential": 0.0698762962962963,
+                "proposed": -0.09496222222222223,
+                "realized": -0.15378222222222224,
+                "rejected": 0.0,
+                "reversed": 0.058820000000000004
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "false_accept": 1,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.040322222222222225,
+                "potential": 0.6728999999999999,
+                "proposed": 0.6325777777777778,
+                "realized": 0.42364444444444443,
+                "rejected": 0.0,
+                "reversed": 0.20893333333333333
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.5918333333333333,
+                "potential": 0.0,
+                "proposed": -0.8794333333333334,
+                "realized": -0.5918333333333333,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "false_rollback": 1,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.005325185185185185,
+                "potential": 0.10328444444444444,
+                "proposed": 0.05349481481481481,
+                "realized": 0.056514814814814816,
+                "rejected": 0.0,
+                "reversed": 0.041444444444444443
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 2,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.6977111111111111,
+                "proposed": 0.6977111111111111,
+                "realized": 0.13604444444444444,
+                "rejected": 0.0,
+                "reversed": 0.5616666666666666
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 3,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.42364444444444443,
+                "potential": 0.0,
+                "proposed": -0.7112444444444445,
+                "realized": -0.42364444444444443,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "false_rollback": 1,
+                "neutral_accept": 1,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.04978962962962963,
+                "potential": 0.07345259259259258,
+                "proposed": 0.01833777777777778,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.023662962962962966
+              },
+              "slots": 6
+            }
+          }
+        ]
+      },
+      "permuted": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 6,
+              "correct_rollback": 4,
+              "false_rollback": 14
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.0,
+              "potential": 0.8530027777777778,
+              "proposed": 0.7389861111111111,
+              "realized": 0.2192777777777778,
+              "rejected": 0.0,
+              "reversed": 0.633725
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 8,
+              "false_accept": 8,
+              "neutral_accept": 4,
+              "neutral_rollback": 4
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.2450638888888889,
+              "potential": 0.0,
+              "proposed": -0.6508583333333334,
+              "realized": -0.2450638888888889,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 7,
+              "correct_rollback": 6,
+              "false_accept": 7,
+              "false_rollback": 4
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.11455074074074074,
+              "potential": 0.032840925925925926,
+              "proposed": -0.12567462962962964,
+              "realized": -0.09310462962962963,
+              "rejected": 0.0,
+              "reversed": 0.011394814814814816
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 5,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.7472888888888889,
+                "proposed": 0.7472888888888889,
+                "realized": 0.5577,
+                "rejected": 0.0,
+                "reversed": 0.1895888888888889
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_rollback": 4,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.038854074074074076,
+                "proposed": 0.038854074074074076,
+                "realized": 0.012704444444444444,
+                "rejected": 0.0,
+                "reversed": 0.02614962962962963
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.9877666666666668,
+                "proposed": 0.9877666666666668,
+                "realized": 0.5192111111111112,
+                "rejected": 0.0,
+                "reversed": 0.46855555555555556
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.2247888888888889,
+                "potential": 0.0,
+                "proposed": -0.5577,
+                "realized": -0.2247888888888889,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 1,
+                "false_accept": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.22588,
+                "potential": 0.03445555555555555,
+                "proposed": -0.28398148148148145,
+                "realized": -0.19142444444444448,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 1,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.8165444444444444,
+                "proposed": 0.6783666666666667,
+                "realized": 0.21409999999999998,
+                "rejected": 0.0,
+                "reversed": 0.6024444444444444
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 3,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.3597333333333334,
+                "potential": 0.0,
+                "proposed": -0.8521222222222223,
+                "realized": -0.3597333333333334,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_accept": 3,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.18253333333333333,
+                "potential": 0.034162962962962964,
+                "proposed": -0.16244666666666666,
+                "realized": -0.171477037037037,
+                "rejected": 0.0,
+                "reversed": 0.023106666666666668
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.7296555555555555,
+                "proposed": 0.5499444444444445,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.7296555555555555
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 2,
+                "neutral_accept": 1,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.21936666666666668,
+                "potential": 0.0,
+                "proposed": -0.7064888888888889,
+                "realized": -0.21936666666666668,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 2,
+                "false_accept": 1,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.04978962962962963,
+                "potential": 0.028837777777777778,
+                "proposed": -0.05299481481481481,
+                "realized": -0.026277037037037033,
+                "rejected": 0.0,
+                "reversed": 0.005325185185185185
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.8780444444444444,
+                "proposed": 0.7398666666666668,
+                "realized": 0.1438,
+                "rejected": 0.0,
+                "reversed": 0.7342444444444444
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "neutral_accept": 2,
+                "neutral_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.17636666666666667,
+                "potential": 0.0,
+                "proposed": -0.48712222222222223,
+                "realized": -0.17636666666666667,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 2,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.03390740740740741,
+                "proposed": -0.0032755555555555537,
+                "realized": 0.01676,
+                "rejected": 0.0,
+                "reversed": 0.017147407407407406
+              },
+              "slots": 6
+            }
+          }
+        ]
+      },
+      "record": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 7,
+              "correct_rollback": 2,
+              "false_accept": 1,
+              "false_rollback": 14
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.020636111111111112,
+              "potential": 0.7047500000000001,
+              "proposed": 0.6748444444444445,
+              "realized": 0.23097222222222222,
+              "rejected": 0.0,
+              "reversed": 0.4531416666666667
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 9,
+              "false_accept": 8,
+              "neutral_accept": 5,
+              "neutral_rollback": 2
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.25104444444444446,
+              "potential": 0.0,
+              "proposed": -0.5570194444444444,
+              "realized": -0.25104444444444446,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 6,
+              "correct_rollback": 6,
+              "false_accept": 9,
+              "false_rollback": 3
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.12966018518518518,
+              "potential": 0.05420425925925926,
+              "proposed": -0.14428537037037037,
+              "realized": -0.08221907407407407,
+              "rejected": 0.0,
+              "reversed": 0.0067631481481481475
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 5,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.7472888888888889,
+                "proposed": 0.7472888888888889,
+                "realized": 0.5577,
+                "rejected": 0.0,
+                "reversed": 0.1895888888888889
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_rollback": 4,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.038854074074074076,
+                "proposed": 0.038854074074074076,
+                "realized": 0.012704444444444444,
+                "rejected": 0.0,
+                "reversed": 0.02614962962962963
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_accept": 1,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.08254444444444445,
+                "potential": 0.7617888888888888,
+                "proposed": 0.6792444444444444,
+                "realized": 0.011800000000000005,
+                "rejected": 0.0,
+                "reversed": 0.6674444444444445
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.2247888888888889,
+                "potential": 0.0,
+                "proposed": -0.5577,
+                "realized": -0.2247888888888889,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 2,
+                "false_accept": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.2033014814814815,
+                "potential": 0.0164037037037037,
+                "proposed": -0.32807333333333333,
+                "realized": -0.1868977777777778,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "correct_rollback": 1,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.5389111111111111,
+                "proposed": 0.5254666666666666,
+                "realized": 0.37905555555555553,
+                "rejected": 0.0,
+                "reversed": 0.15985555555555556
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 1,
+                "neutral_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.08837777777777778,
+                "potential": 0.0,
+                "proposed": -0.34471111111111113,
+                "realized": -0.08837777777777778,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 1,
+                "false_accept": 2,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.1529948148148148,
+                "potential": 0.07910666666666667,
+                "proposed": -0.09989481481481483,
+                "realized": -0.0912637037037037,
+                "rejected": 0.0,
+                "reversed": 0.017375555555555557
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.8107333333333333,
+                "proposed": 0.8107333333333333,
+                "realized": 0.5330333333333334,
+                "rejected": 0.0,
+                "reversed": 0.2777
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 4,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.4781444444444445,
+                "potential": 0.0,
+                "proposed": -0.6353888888888889,
+                "realized": -0.4781444444444445,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 2,
+                "false_accept": 1,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.06163333333333334,
+                "potential": 0.06716518518518517,
+                "proposed": -0.058815555555555565,
+                "realized": 0.00020666666666666286,
+                "rejected": 0.0,
+                "reversed": 0.005325185185185185
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_rollback": 5
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.7075666666666667,
+                "proposed": 0.6839333333333334,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.7075666666666667
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 1,
+                "neutral_accept": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.21286666666666665,
+                "potential": 0.0,
+                "proposed": -0.6902777777777778,
+                "realized": -0.21286666666666665,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_accept": 3,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.1007111111111111,
+                "potential": 0.05414148148148148,
+                "proposed": -0.09035777777777777,
+                "realized": -0.050921481481481484,
+                "rejected": 0.0,
+                "reversed": 0.004351851851851852
+              },
+              "slots": 6
+            }
+          }
+        ]
+      },
+      "replay": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 11,
+              "false_accept": 1,
+              "false_rollback": 12
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.020636111111111112,
+              "potential": 0.7429,
+              "proposed": 0.7222638888888889,
+              "realized": 0.34676666666666667,
+              "rejected": 0.0,
+              "reversed": 0.3754972222222222
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 8,
+              "false_accept": 8,
+              "neutral_accept": 5,
+              "neutral_rollback": 3
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.25456944444444446,
+              "potential": 0.0,
+              "proposed": -0.5224694444444444,
+              "realized": -0.25456944444444446,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 7,
+              "correct_rollback": 7,
+              "false_accept": 8,
+              "false_rollback": 2
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.12408314814814815,
+              "potential": 0.039815555555555555,
+              "proposed": -0.15851333333333334,
+              "realized": -0.08915703703703703,
+              "rejected": 0.0,
+              "reversed": 0.004889444444444444
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 5,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.7472888888888889,
+                "proposed": 0.7472888888888889,
+                "realized": 0.5577,
+                "rejected": 0.0,
+                "reversed": 0.1895888888888889
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_rollback": 4,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.038854074074074076,
+                "proposed": 0.038854074074074076,
+                "realized": 0.012704444444444444,
+                "rejected": 0.0,
+                "reversed": 0.02614962962962963
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_accept": 1,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.08254444444444445,
+                "potential": 0.6765111111111111,
+                "proposed": 0.5939666666666666,
+                "realized": -0.03216666666666667,
+                "rejected": 0.0,
+                "reversed": 0.6261333333333333
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.2247888888888889,
+                "potential": 0.0,
+                "proposed": -0.5577,
+                "realized": -0.2247888888888889,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 3,
+                "false_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.06122518518518519,
+                "potential": 0.04018666666666667,
+                "proposed": -0.2406948148148148,
+                "realized": -0.021038518518518522,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.6785111111111112,
+                "proposed": 0.6785111111111112,
+                "realized": 0.49274444444444443,
+                "rejected": 0.0,
+                "reversed": 0.18576666666666666
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 1,
+                "neutral_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.08837777777777778,
+                "potential": 0.0,
+                "proposed": -0.3007444444444444,
+                "realized": -0.08837777777777778,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_accept": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.3023859259259259,
+                "potential": 0.005851111111111112,
+                "proposed": -0.3225414814814815,
+                "realized": -0.2965348148148148,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.9987111111111111,
+                "proposed": 0.9987111111111111,
+                "realized": 0.5263222222222222,
+                "rejected": 0.0,
+                "reversed": 0.4723888888888889
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "false_accept": 5,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.7051111111111111,
+                "potential": 0.0,
+                "proposed": -0.7051111111111111,
+                "realized": -0.7051111111111111,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 4,
+                "false_accept": 1,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.005325185185185185,
+                "potential": 0.10637111111111112,
+                "proposed": 0.10104592592592593,
+                "realized": 0.08834148148148148,
+                "rejected": 0.0,
+                "reversed": 0.012704444444444444
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 4,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.6178666666666667,
+                "proposed": 0.6178666666666667,
+                "realized": 0.4001666666666667,
+                "rejected": 0.0,
+                "reversed": 0.2177
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "neutral_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": -0.5263222222222222,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 2,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.1273962962962963,
+                "potential": 0.006853333333333333,
+                "proposed": -0.17186296296296297,
+                "realized": -0.1273962962962963,
+                "rejected": 0.0,
+                "reversed": 0.006853333333333333
+              },
+              "slots": 6
+            }
+          }
+        ]
+      },
+      "state": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 6,
+              "correct_rollback": 2,
+              "false_accept": 2,
+              "false_rollback": 14
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.024469444444444443,
+              "potential": 0.5540305555555556,
+              "proposed": 0.5117555555555555,
+              "realized": 0.18333055555555555,
+              "rejected": 0.0,
+              "reversed": 0.34623055555555554
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 6,
+              "false_accept": 8,
+              "neutral_rollback": 10
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.23667777777777776,
+              "potential": 0.0,
+              "proposed": -0.41102222222222223,
+              "realized": -0.23667777777777776,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 1,
+              "correct_rollback": 9,
+              "false_accept": 2,
+              "false_rollback": 3,
+              "neutral_rollback": 9
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.006352222222222222,
+              "potential": 0.012519259259259258,
+              "proposed": -0.0070003703703703695,
+              "realized": -0.003176111111111111,
+              "rejected": 0.0,
+              "reversed": 0.009343148148148147
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 5,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.7472888888888889,
+                "proposed": 0.7472888888888889,
+                "realized": 0.5577,
+                "rejected": 0.0,
+                "reversed": 0.1895888888888889
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_rollback": 4,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.038854074074074076,
+                "proposed": 0.038854074074074076,
+                "realized": 0.012704444444444444,
+                "rejected": 0.0,
+                "reversed": 0.02614962962962963
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 2,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.2927444444444444,
+                "proposed": 0.2215222222222222,
+                "realized": 0.1212111111111111,
+                "rejected": 0.0,
+                "reversed": 0.17153333333333332
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.2247888888888889,
+                "potential": 0.0,
+                "proposed": -0.5577,
+                "realized": -0.2247888888888889,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_rollback": 1,
+                "neutral_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.012704444444444444,
+                "proposed": -0.00037037037037037035,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.012704444444444444
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_accept": 1,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.047466666666666664,
+                "potential": 0.4091444444444445,
+                "proposed": 0.36167777777777776,
+                "realized": 0.06915555555555555,
+                "rejected": 0.0,
+                "reversed": 0.29252222222222224
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 3,
+                "neutral_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.2724888888888889,
+                "potential": 0.0,
+                "proposed": -0.45412222222222226,
+                "realized": -0.2724888888888889,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 2,
+                "neutral_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.012704444444444444,
+                "proposed": -0.00037037037037037035,
+                "realized": 0.012704444444444444,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 2,
+                "false_accept": 1,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.05041111111111111,
+                "potential": 0.7282888888888889,
+                "proposed": 0.6778777777777778,
+                "realized": 0.26485555555555557,
+                "rejected": 0.0,
+                "reversed": 0.4130222222222222
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "neutral_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.13416666666666668,
+                "potential": 0.0,
+                "proposed": -0.2507888888888889,
+                "realized": -0.13416666666666668,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "correct_rollback": 4,
+                "neutral_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": -0.02614962962962963,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 2,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.7859444444444444,
+                "proposed": 0.7859444444444444,
+                "realized": 0.2781,
+                "rejected": 0.0,
+                "reversed": 0.5078444444444444
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 2,
+                "neutral_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.31526666666666664,
+                "potential": 0.0,
+                "proposed": -0.38147777777777775,
+                "realized": -0.31526666666666664,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 2,
+                "false_rollback": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.025408888888888887,
+                "potential": 0.024668148148148147,
+                "proposed": -0.0011111111111111113,
+                "realized": -0.025408888888888887,
+                "rejected": 0.0,
+                "reversed": 0.024668148148148147
+              },
+              "slots": 6
+            }
+          }
+        ]
+      }
+    }
+  },
+  "strict": {
+    "decisions": {
+      "controls": {
+        "always_replace": 3.347271111111111,
+        "always_retain": 4.360671111111111,
+        "average": 3.738226666666667
+      },
+      "relative_to_record": {
+        "empirical": {
+          "actions": 2682,
+          "better": 836,
+          "choices": 2682,
+          "n": 27000,
+          "worse": 760
+        },
+        "permuted": {
+          "actions": 2538,
+          "better": 810,
+          "choices": 2538,
+          "n": 27000,
+          "worse": 700
+        },
+        "replay": {
+          "actions": 2424,
+          "better": 730,
+          "choices": 2424,
+          "n": 27000,
+          "worse": 710
+        },
+        "state": {
+          "actions": 16012,
+          "better": 4660,
+          "choices": 16012,
+          "n": 27000,
+          "worse": 4432
+        }
+      },
+      "stages": {
+        "empirical": [
+          {
+            "actions": {
+              "accept": 11880,
+              "rollback": 15120
+            },
+            "errors": {
+              "accept": 2844,
+              "reject": 0,
+              "rollback": 4872
+            },
+            "false_cost_pp": {
+              "accept": 1.3497644444444445,
+              "reject": 0.0,
+              "rollback": 2.388462222222222
+            }
+          },
+          {
+            "actions": {
+              "accept": 11880,
+              "rollback": 15120
+            },
+            "changes": {
+              "actions": 0,
+              "better": 0,
+              "choices": 0,
+              "n": 27000,
+              "worse": 0
+            },
+            "errors": {
+              "accept": 2844,
+              "reject": 0,
+              "rollback": 4872
+            },
+            "false_cost_pp": {
+              "accept": 1.3497644444444445,
+              "reject": 0.0,
+              "rollback": 2.388462222222222
+            }
+          },
+          {
+            "actions": {
+              "accept": 14018,
+              "rollback": 12982
+            },
+            "changes": {
+              "actions": 14422,
+              "better": 4186,
+              "choices": 14422,
+              "n": 27000,
+              "worse": 4160
+            },
+            "errors": {
+              "accept": 3514,
+              "reject": 0,
+              "rollback": 4176
+            },
+            "false_cost_pp": {
+              "accept": 1.7560066666666667,
+              "reject": 0.0,
+              "rollback": 2.0777103703703705
+            }
+          },
+          {
+            "actions": {
+              "accept": 13358,
+              "rollback": 13642
+            },
+            "changes": {
+              "actions": 5700,
+              "better": 1602,
+              "choices": 5700,
+              "n": 27000,
+              "worse": 1580
+            },
+            "errors": {
+              "accept": 3380,
+              "reject": 0,
+              "rollback": 4288
+            },
+            "false_cost_pp": {
+              "accept": 1.7105851851851852,
+              "reject": 0.0,
+              "rollback": 2.13566962962963
+            }
+          },
+          {
+            "actions": {
+              "accept": 14018,
+              "rollback": 12982
+            },
+            "changes": {
+              "actions": 2296,
+              "better": 734,
+              "choices": 2296,
+              "n": 27000,
+              "worse": 630
+            },
+            "errors": {
+              "accept": 3516,
+              "reject": 0,
+              "rollback": 4048
+            },
+            "false_cost_pp": {
+              "accept": 1.768994814814815,
+              "reject": 0.0,
+              "rollback": 2.0041585185185187
+            }
+          },
+          {
+            "actions": {
+              "accept": 14018,
+              "rollback": 12982
+            },
+            "changes": {
+              "actions": 972,
+              "better": 316,
+              "choices": 972,
+              "n": 27000,
+              "worse": 316
+            },
+            "errors": {
+              "accept": 3516,
+              "reject": 0,
+              "rollback": 4048
+            },
+            "false_cost_pp": {
+              "accept": 1.768994814814815,
+              "reject": 0.0,
+              "rollback": 2.0041585185185187
+            }
+          }
+        ],
+        "permuted": [
+          {
+            "actions": {
+              "accept": 11880,
+              "rollback": 15120
+            },
+            "errors": {
+              "accept": 2844,
+              "reject": 0,
+              "rollback": 4872
+            },
+            "false_cost_pp": {
+              "accept": 1.3497644444444445,
+              "reject": 0.0,
+              "rollback": 2.388462222222222
+            }
+          },
+          {
+            "actions": {
+              "accept": 12130,
+              "rollback": 14870
+            },
+            "changes": {
+              "actions": 250,
+              "better": 110,
+              "choices": 250,
+              "n": 27000,
+              "worse": 52
+            },
+            "errors": {
+              "accept": 2896,
+              "reject": 0,
+              "rollback": 4762
+            },
+            "false_cost_pp": {
+              "accept": 1.382357037037037,
+              "reject": 0.0,
+              "rollback": 2.3377414814814816
+            }
+          },
+          {
+            "actions": {
+              "accept": 14476,
+              "rollback": 12524
+            },
+            "changes": {
+              "actions": 11714,
+              "better": 3314,
+              "choices": 11714,
+              "n": 27000,
+              "worse": 3330
+            },
+            "errors": {
+              "accept": 3684,
+              "reject": 0,
+              "rollback": 3990
+            },
+            "false_cost_pp": {
+              "accept": 1.8000903703703703,
+              "reject": 0.0,
+              "rollback": 1.9819733333333334
+            }
+          },
+          {
+            "actions": {
+              "accept": 13838,
+              "rollback": 13162
+            },
+            "changes": {
+              "actions": 5722,
+              "better": 1560,
+              "choices": 5722,
+              "n": 27000,
+              "worse": 1588
+            },
+            "errors": {
+              "accept": 3558,
+              "reject": 0,
+              "rollback": 4144
+            },
+            "false_cost_pp": {
+              "accept": 1.7521022222222222,
+              "reject": 0.0,
+              "rollback": 2.0604992592592595
+            }
+          },
+          {
+            "actions": {
+              "accept": 13796,
+              "rollback": 13204
+            },
+            "changes": {
+              "actions": 1478,
+              "better": 486,
+              "choices": 1478,
+              "n": 27000,
+              "worse": 384
+            },
+            "errors": {
+              "accept": 3496,
+              "reject": 0,
+              "rollback": 4104
+            },
+            "false_cost_pp": {
+              "accept": 1.7418807407407408,
+              "reject": 0.0,
+              "rollback": 2.0275037037037036
+            }
+          },
+          {
+            "actions": {
+              "accept": 13614,
+              "rollback": 13386
+            },
+            "changes": {
+              "actions": 182,
+              "better": 50,
+              "choices": 182,
+              "n": 27000,
+              "worse": 48
+            },
+            "errors": {
+              "accept": 3446,
+              "reject": 0,
+              "rollback": 4152
+            },
+            "false_cost_pp": {
+              "accept": 1.7212096296296295,
+              "reject": 0.0,
+              "rollback": 2.0541703703703704
+            }
+          }
+        ],
+        "record": [
+          {
+            "actions": {
+              "accept": 11880,
+              "rollback": 15120
+            },
+            "errors": {
+              "accept": 2844,
+              "reject": 0,
+              "rollback": 4872
+            },
+            "false_cost_pp": {
+              "accept": 1.3497644444444445,
+              "reject": 0.0,
+              "rollback": 2.388462222222222
+            }
+          },
+          {
+            "actions": {
+              "accept": 12130,
+              "rollback": 14870
+            },
+            "changes": {
+              "actions": 250,
+              "better": 110,
+              "choices": 250,
+              "n": 27000,
+              "worse": 52
+            },
+            "errors": {
+              "accept": 2896,
+              "reject": 0,
+              "rollback": 4762
+            },
+            "false_cost_pp": {
+              "accept": 1.382357037037037,
+              "reject": 0.0,
+              "rollback": 2.3377414814814816
+            }
+          },
+          {
+            "actions": {
+              "accept": 13964,
+              "rollback": 13036
+            },
+            "changes": {
+              "actions": 9186,
+              "better": 2648,
+              "choices": 9186,
+              "n": 27000,
+              "worse": 2640
+            },
+            "errors": {
+              "accept": 3474,
+              "reject": 0,
+              "rollback": 4176
+            },
+            "false_cost_pp": {
+              "accept": 1.7042251851851853,
+              "reject": 0.0,
+              "rollback": 2.0599266666666667
+            }
+          },
+          {
+            "actions": {
+              "accept": 12406,
+              "rollback": 14594
+            },
+            "changes": {
+              "actions": 7158,
+              "better": 2106,
+              "choices": 7158,
+              "n": 27000,
+              "worse": 2008
+            },
+            "errors": {
+              "accept": 3086,
+              "reject": 0,
+              "rollback": 4466
+            },
+            "false_cost_pp": {
+              "accept": 1.5303474074074075,
+              "reject": 0.0,
+              "rollback": 2.214954814814815
+            }
+          },
+          {
+            "actions": {
+              "accept": 13854,
+              "rollback": 13146
+            },
+            "changes": {
+              "actions": 2420,
+              "better": 788,
+              "choices": 2420,
+              "n": 27000,
+              "worse": 626
+            },
+            "errors": {
+              "accept": 3396,
+              "reject": 0,
+              "rollback": 3994
+            },
+            "false_cost_pp": {
+              "accept": 1.6870503703703703,
+              "reject": 0.0,
+              "rollback": 1.9732266666666667
+            }
+          },
+          {
+            "actions": {
+              "accept": 13848,
+              "rollback": 13152
+            },
+            "changes": {
+              "actions": 5690,
+              "better": 1602,
+              "choices": 5690,
+              "n": 27000,
+              "worse": 1700
+            },
+            "errors": {
+              "accept": 3474,
+              "reject": 0,
+              "rollback": 4014
+            },
+            "false_cost_pp": {
+              "accept": 1.713008148148148,
+              "reject": 0.0,
+              "rollback": 1.9660851851851853
+            }
+          }
+        ],
+        "replay": [
+          {
+            "actions": {
+              "accept": 11880,
+              "rollback": 15120
+            },
+            "errors": {
+              "accept": 2844,
+              "reject": 0,
+              "rollback": 4872
+            },
+            "false_cost_pp": {
+              "accept": 1.3497644444444445,
+              "reject": 0.0,
+              "rollback": 2.388462222222222
+            }
+          },
+          {
+            "actions": {
+              "accept": 12130,
+              "rollback": 14870
+            },
+            "changes": {
+              "actions": 250,
+              "better": 110,
+              "choices": 250,
+              "n": 27000,
+              "worse": 52
+            },
+            "errors": {
+              "accept": 2896,
+              "reject": 0,
+              "rollback": 4762
+            },
+            "false_cost_pp": {
+              "accept": 1.382357037037037,
+              "reject": 0.0,
+              "rollback": 2.3377414814814816
+            }
+          },
+          {
+            "actions": {
+              "accept": 15162,
+              "rollback": 11838
+            },
+            "changes": {
+              "actions": 5452,
+              "better": 1668,
+              "choices": 5452,
+              "n": 27000,
+              "worse": 1480
+            },
+            "errors": {
+              "accept": 3742,
+              "reject": 0,
+              "rollback": 3728
+            },
+            "false_cost_pp": {
+              "accept": 1.8094792592592592,
+              "reject": 0.0,
+              "rollback": 1.8242
+            }
+          },
+          {
+            "actions": {
+              "accept": 14840,
+              "rollback": 12160
+            },
+            "changes": {
+              "actions": 9854,
+              "better": 2862,
+              "choices": 9854,
+              "n": 27000,
+              "worse": 2794
+            },
+            "errors": {
+              "accept": 3686,
+              "reject": 0,
+              "rollback": 3716
+            },
+            "false_cost_pp": {
+              "accept": 1.8385555555555555,
+              "reject": 0.0,
+              "rollback": 1.8270214814814816
+            }
+          },
+          {
+            "actions": {
+              "accept": 15968,
+              "rollback": 11032
+            },
+            "changes": {
+              "actions": 3468,
+              "better": 1060,
+              "choices": 3468,
+              "n": 27000,
+              "worse": 1016
+            },
+            "errors": {
+              "accept": 4018,
+              "reject": 0,
+              "rollback": 3340
+            },
+            "false_cost_pp": {
+              "accept": 1.9993525925925926,
+              "reject": 0.0,
+              "rollback": 1.6432155555555557
+            }
+          },
+          {
+            "actions": {
+              "accept": 13728,
+              "rollback": 13272
+            },
+            "changes": {
+              "actions": 2788,
+              "better": 712,
+              "choices": 2788,
+              "n": 27000,
+              "worse": 862
+            },
+            "errors": {
+              "accept": 3436,
+              "reject": 0,
+              "rollback": 4072
+            },
+            "false_cost_pp": {
+              "accept": 1.7233622222222222,
+              "reject": 0.0,
+              "rollback": 2.006434074074074
+            }
+          }
+        ],
+        "state": [
+          {
+            "actions": {
+              "accept": 11880,
+              "rollback": 15120
+            },
+            "errors": {
+              "accept": 2844,
+              "reject": 0,
+              "rollback": 4872
+            },
+            "false_cost_pp": {
+              "accept": 1.3497644444444445,
+              "reject": 0.0,
+              "rollback": 2.388462222222222
+            }
+          },
+          {
+            "actions": {
+              "accept": 12130,
+              "rollback": 14870
+            },
+            "changes": {
+              "actions": 250,
+              "better": 110,
+              "choices": 250,
+              "n": 27000,
+              "worse": 52
+            },
+            "errors": {
+              "accept": 2896,
+              "reject": 0,
+              "rollback": 4762
+            },
+            "false_cost_pp": {
+              "accept": 1.382357037037037,
+              "reject": 0.0,
+              "rollback": 2.3377414814814816
+            }
+          },
+          {
+            "actions": {
+              "accept": 12130,
+              "rollback": 14870
+            },
+            "changes": {
+              "actions": 0,
+              "better": 0,
+              "choices": 0,
+              "n": 27000,
+              "worse": 0
+            },
+            "errors": {
+              "accept": 2896,
+              "reject": 0,
+              "rollback": 4762
+            },
+            "false_cost_pp": {
+              "accept": 1.382357037037037,
+              "reject": 0.0,
+              "rollback": 2.3377414814814816
+            }
+          },
+          {
+            "actions": {
+              "accept": 12380,
+              "rollback": 14620
+            },
+            "changes": {
+              "actions": 250,
+              "better": 110,
+              "choices": 250,
+              "n": 27000,
+              "worse": 52
+            },
+            "errors": {
+              "accept": 2948,
+              "reject": 0,
+              "rollback": 4652
+            },
+            "false_cost_pp": {
+              "accept": 1.4149496296296296,
+              "reject": 0.0,
+              "rollback": 2.287020740740741
+            }
+          },
+          {
+            "actions": {
+              "accept": 12380,
+              "rollback": 14620
+            },
+            "changes": {
+              "actions": 0,
+              "better": 0,
+              "choices": 0,
+              "n": 27000,
+              "worse": 0
+            },
+            "errors": {
+              "accept": 2948,
+              "reject": 0,
+              "rollback": 4652
+            },
+            "false_cost_pp": {
+              "accept": 1.4149496296296296,
+              "reject": 0.0,
+              "rollback": 2.287020740740741
+            }
+          },
+          {
+            "actions": {
+              "accept": 11880,
+              "rollback": 15120
+            },
+            "changes": {
+              "actions": 500,
+              "better": 104,
+              "choices": 500,
+              "n": 27000,
+              "worse": 220
+            },
+            "errors": {
+              "accept": 2844,
+              "reject": 0,
+              "rollback": 4872
+            },
+            "false_cost_pp": {
+              "accept": 1.3497644444444445,
+              "reject": 0.0,
+              "rollback": 2.388462222222222
+            }
+          }
+        ]
+      }
+    },
+    "effects": {
+      "empirical": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 11,
+              "correct_rollback": 2,
+              "false_accept": 2,
+              "false_rollback": 6,
+              "neutral_accept": 1,
+              "neutral_rollback": 2
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.03132777777777778,
+              "potential": 0.8167472222222223,
+              "proposed": 0.7703027777777778,
+              "realized": 0.45034722222222223,
+              "rejected": 0.0,
+              "reversed": 0.3350722222222222
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 7,
+              "false_accept": 8,
+              "neutral_accept": 3,
+              "neutral_rollback": 6
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.3287666666666667,
+              "potential": 0.0,
+              "proposed": -0.6698527777777779,
+              "realized": -0.3287666666666667,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 7,
+              "correct_rollback": 2,
+              "false_accept": 7,
+              "false_rollback": 5,
+              "neutral_accept": 2,
+              "neutral_rollback": 1
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.07181648148148148,
+              "potential": 0.13102462962962963,
+              "proposed": 0.044060555555555554,
+              "realized": -0.008731666666666667,
+              "rejected": 0.0,
+              "reversed": 0.06793981481481481
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 4,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 1.3356222222222225,
+                "proposed": 1.3356222222222225,
+                "realized": 0.6899111111111113,
+                "rejected": 0.0,
+                "reversed": 0.6457111111111111
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 1,
+                "false_accept": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.16905407407407405,
+                "potential": 0.0735637037037037,
+                "proposed": -0.12077851851851852,
+                "realized": -0.09549037037037038,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "neutral_accept": 1,
+                "neutral_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.5465888888888889,
+                "proposed": 0.5465888888888889,
+                "realized": 0.5465888888888889,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 1,
+                "neutral_accept": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.14107777777777777,
+                "potential": 0.0,
+                "proposed": -0.6899111111111113,
+                "realized": -0.14107777777777777,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "false_accept": 2,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.05192592592592593,
+                "potential": 0.22895333333333334,
+                "proposed": 0.1770274074074074,
+                "realized": -0.012537777777777778,
+                "rejected": 0.0,
+                "reversed": 0.18956518518518517
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.09507777777777777,
+                "potential": 0.7550444444444445,
+                "proposed": 0.6297333333333334,
+                "realized": 0.48632222222222227,
+                "rejected": 0.0,
+                "reversed": 0.17364444444444446
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.6876666666666668,
+                "potential": 0.0,
+                "proposed": -1.0954222222222223,
+                "realized": -0.6876666666666668,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "false_accept": 1,
+                "false_rollback": 2,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.03530222222222222,
+                "potential": 0.18956518518518517,
+                "proposed": 0.15426296296296296,
+                "realized": 0.07310148148148148,
+                "rejected": 0.0,
+                "reversed": 0.08116148148148149
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.030233333333333334,
+                "potential": 0.6297333333333334,
+                "proposed": 0.5692666666666667,
+                "realized": 0.07856666666666667,
+                "rejected": 0.0,
+                "reversed": 0.5209333333333334
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 3,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.48632222222222227,
+                "potential": 0.0,
+                "proposed": -0.8940777777777779,
+                "realized": -0.48632222222222227,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "false_rollback": 1,
+                "neutral_accept": 1,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.030983703703703704,
+                "potential": 0.0320162962962963,
+                "proposed": -0.03426962962962963,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0010325925925925925
+              },
+              "slots": 6
+            }
+          }
+        ]
+      },
+      "permuted": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 6,
+              "correct_rollback": 5,
+              "false_rollback": 13
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.0,
+              "potential": 0.8731333333333334,
+              "proposed": 0.7370277777777777,
+              "realized": 0.246475,
+              "rejected": 0.0,
+              "reversed": 0.6266583333333333
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 8,
+              "false_accept": 8,
+              "neutral_accept": 4,
+              "neutral_rollback": 4
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.3148916666666667,
+              "potential": 0.0,
+              "proposed": -0.7772,
+              "realized": -0.3148916666666667,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 4,
+              "correct_rollback": 5,
+              "false_accept": 9,
+              "false_rollback": 5,
+              "neutral_accept": 1
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.06001574074074074,
+              "potential": 0.10131444444444444,
+              "proposed": 0.010614629629629628,
+              "realized": -0.01382037037037037,
+              "rejected": 0.0,
+              "reversed": 0.05511907407407407
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 5,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 1.0334555555555556,
+                "proposed": 1.0334555555555556,
+                "realized": 0.8004000000000001,
+                "rejected": 0.0,
+                "reversed": 0.23305555555555557
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_rollback": 2,
+                "neutral_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.05438444444444444,
+                "proposed": 0.05438444444444444,
+                "realized": 0.018128148148148147,
+                "rejected": 0.0,
+                "reversed": 0.03625629629629629
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "correct_rollback": 1,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.9533555555555555,
+                "proposed": 0.9198000000000001,
+                "realized": 0.5363777777777777,
+                "rejected": 0.0,
+                "reversed": 0.4169777777777777
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.32211111111111107,
+                "potential": 0.0,
+                "proposed": -0.8004000000000001,
+                "realized": -0.32211111111111107,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 1,
+                "false_accept": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.1372437037037037,
+                "potential": 0.07527851851851852,
+                "proposed": -0.08725333333333334,
+                "realized": -0.061965185185185186,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 1,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.8017666666666666,
+                "proposed": 0.6479777777777779,
+                "realized": 0.24564444444444444,
+                "rejected": 0.0,
+                "reversed": 0.5561222222222223
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 3,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.46307777777777775,
+                "potential": 0.0,
+                "proposed": -1.0146666666666666,
+                "realized": -0.46307777777777775,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_accept": 3,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.06423037037037037,
+                "potential": 0.19227407407407407,
+                "proposed": 0.1280437037037037,
+                "realized": -0.03053777777777778,
+                "rejected": 0.0,
+                "reversed": 0.15858148148148146
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.7695222222222222,
+                "proposed": 0.5662333333333334,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.7695222222222222
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 2,
+                "neutral_accept": 1,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.30073333333333335,
+                "potential": 0.0,
+                "proposed": -0.7972333333333333,
+                "realized": -0.30073333333333335,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 2,
+                "false_accept": 2,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.03259333333333333,
+                "potential": 0.1111125925925926,
+                "proposed": 0.04471481481481482,
+                "realized": 0.04321703703703703,
+                "rejected": 0.0,
+                "reversed": 0.03530222222222222
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.9678888888888889,
+                "proposed": 0.8140999999999999,
+                "realized": 0.2038777777777778,
+                "rejected": 0.0,
+                "reversed": 0.7640111111111111
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "neutral_accept": 2,
+                "neutral_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.17364444444444446,
+                "potential": 0.0,
+                "proposed": -0.4965,
+                "realized": -0.17364444444444446,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 1,
+                "false_rollback": 2,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.005995555555555556,
+                "potential": 0.026592592592592595,
+                "proposed": -0.04304666666666667,
+                "realized": -0.005995555555555556,
+                "rejected": 0.0,
+                "reversed": 0.026592592592592595
+              },
+              "slots": 6
+            }
+          }
+        ]
+      },
+      "record": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 7,
+              "correct_rollback": 4,
+              "false_accept": 1,
+              "false_rollback": 12
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.02191388888888889,
+              "potential": 0.7934166666666668,
+              "proposed": 0.7544583333333333,
+              "realized": 0.25898333333333334,
+              "rejected": 0.0,
+              "reversed": 0.5125194444444444
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 9,
+              "false_accept": 8,
+              "neutral_accept": 5,
+              "neutral_rollback": 2
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.30863888888888885,
+              "potential": 0.0,
+              "proposed": -0.7260527777777778,
+              "realized": -0.30863888888888885,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 8,
+              "correct_rollback": 7,
+              "false_accept": 7,
+              "false_rollback": 2
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.06200962962962963,
+              "potential": 0.10926703703703704,
+              "proposed": 0.008649074074074071,
+              "realized": 0.010251296296296293,
+              "rejected": 0.0,
+              "reversed": 0.03700611111111111
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 5,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 1.0334555555555556,
+                "proposed": 1.0334555555555556,
+                "realized": 0.8004000000000001,
+                "rejected": 0.0,
+                "reversed": 0.23305555555555557
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_rollback": 2,
+                "neutral_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.05438444444444444,
+                "proposed": 0.05438444444444444,
+                "realized": 0.018128148148148147,
+                "rejected": 0.0,
+                "reversed": 0.03625629629629629
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.08765555555555556,
+                "potential": 0.8474,
+                "proposed": 0.7588333333333334,
+                "realized": 0.029033333333333338,
+                "rejected": 0.0,
+                "reversed": 0.7307111111111112
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.32211111111111107,
+                "potential": 0.0,
+                "proposed": -0.8004000000000001,
+                "realized": -0.32211111111111107,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 2,
+                "false_accept": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.10222518518518518,
+                "potential": 0.05817185185185184,
+                "proposed": -0.08925111111111111,
+                "realized": -0.04405333333333333,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "correct_rollback": 2,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.6083444444444445,
+                "proposed": 0.5713111111111111,
+                "realized": 0.4044666666666667,
+                "rejected": 0.0,
+                "reversed": 0.2038777777777778
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 1,
+                "neutral_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.1419888888888889,
+                "potential": 0.0,
+                "proposed": -0.5073222222222222,
+                "realized": -0.1419888888888889,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 1,
+                "false_accept": 2,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.05383555555555556,
+                "potential": 0.18540740740740738,
+                "proposed": 0.12883555555555556,
+                "realized": 0.018849629629629622,
+                "rejected": 0.0,
+                "reversed": 0.11272222222222222
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.9360333333333334,
+                "proposed": 0.9360333333333334,
+                "realized": 0.6024333333333334,
+                "rejected": 0.0,
+                "reversed": 0.33360000000000006
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 4,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.5455444444444445,
+                "potential": 0.0,
+                "proposed": -0.7698,
+                "realized": -0.5455444444444445,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 2,
+                "false_accept": 1,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.02337851851851852,
+                "potential": 0.14370592592592593,
+                "proposed": 0.09672666666666667,
+                "realized": 0.08502518518518519,
+                "rejected": 0.0,
+                "reversed": 0.03530222222222222
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_rollback": 5
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.781888888888889,
+                "proposed": 0.7516555555555556,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.781888888888889
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 1,
+                "neutral_accept": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.2249111111111111,
+                "potential": 0.0,
+                "proposed": -0.8266888888888889,
+                "realized": -0.2249111111111111,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "correct_rollback": 2,
+                "false_accept": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.06859925925925926,
+                "potential": 0.049782962962962966,
+                "proposed": -0.10171481481481481,
+                "realized": -0.0188162962962963,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          }
+        ]
+      },
+      "replay": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 10,
+              "correct_rollback": 2,
+              "false_accept": 2,
+              "false_rollback": 10
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.029472222222222223,
+              "potential": 0.8532055555555557,
+              "proposed": 0.8193416666666667,
+              "realized": 0.39268333333333333,
+              "rejected": 0.0,
+              "reversed": 0.43105
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 8,
+              "false_accept": 8,
+              "neutral_accept": 5,
+              "neutral_rollback": 3
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.33918611111111113,
+              "potential": 0.0,
+              "proposed": -0.7084333333333334,
+              "realized": -0.33918611111111113,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 9,
+              "correct_rollback": 7,
+              "false_accept": 6,
+              "false_rollback": 2
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.05299277777777778,
+              "potential": 0.05588537037037037,
+              "proposed": -0.04506037037037037,
+              "realized": -0.002424444444444446,
+              "rejected": 0.0,
+              "reversed": 0.005317037037037037
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 5,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 1.0334555555555556,
+                "proposed": 1.0334555555555556,
+                "realized": 0.8004000000000001,
+                "rejected": 0.0,
+                "reversed": 0.23305555555555557
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_rollback": 2,
+                "neutral_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.05438444444444444,
+                "proposed": 0.05438444444444444,
+                "realized": 0.018128148148148147,
+                "rejected": 0.0,
+                "reversed": 0.03625629629629629
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.08765555555555556,
+                "potential": 0.7754333333333333,
+                "proposed": 0.6868666666666666,
+                "realized": 0.009755555555555554,
+                "rejected": 0.0,
+                "reversed": 0.6780222222222223
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.32211111111111107,
+                "potential": 0.0,
+                "proposed": -0.8004000000000001,
+                "realized": -0.32211111111111107,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 3,
+                "correct_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.08641925925925925,
+                "proposed": -0.03153555555555556,
+                "realized": 0.08641925925925925,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "correct_rollback": 1,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.7680555555555556,
+                "proposed": 0.7514,
+                "realized": 0.5465888888888889,
+                "rejected": 0.0,
+                "reversed": 0.22146666666666667
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 2,
+                "false_accept": 1,
+                "neutral_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.1419888888888889,
+                "potential": 0.0,
+                "proposed": -0.48804444444444445,
+                "realized": -0.1419888888888889,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 3,
+                "correct_rollback": 1,
+                "false_accept": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.07721407407407409,
+                "potential": 0.0453162962962963,
+                "proposed": -0.03463407407407408,
+                "realized": -0.03189777777777778,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 1.2135,
+                "proposed": 1.2135,
+                "realized": 0.6526444444444445,
+                "rejected": 0.0,
+                "reversed": 0.5608555555555556
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "false_accept": 5,
+                "neutral_accept": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.8926444444444445,
+                "potential": 0.0,
+                "proposed": -0.8926444444444445,
+                "realized": -0.8926444444444445,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 2,
+                "false_accept": 3,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.045919259259259264,
+                "potential": 0.0870562962962963,
+                "proposed": 0.041137037037037034,
+                "realized": 0.023008888888888888,
+                "rejected": 0.0,
+                "reversed": 0.018128148148148147
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 3,
+                "false_accept": 1,
+                "false_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.030233333333333334,
+                "potential": 0.6558333333333334,
+                "proposed": 0.6256,
+                "realized": 0.3617444444444445,
+                "rejected": 0.0,
+                "reversed": 0.26385555555555557
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "neutral_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": -0.6526444444444445,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 3,
+                "false_accept": 1,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.08883777777777778,
+                "potential": 0.004749629629629629,
+                "proposed": -0.15520888888888887,
+                "realized": -0.08722814814814815,
+                "rejected": 0.0,
+                "reversed": 0.00314
+              },
+              "slots": 6
+            }
+          }
+        ]
+      },
+      "state": {
+        "after_g1": {
+          "rank": {
+            "counts": {
+              "beneficial_accept": 6,
+              "correct_rollback": 1,
+              "false_accept": 2,
+              "false_rollback": 15
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.028552777777777778,
+              "potential": 0.7763694444444446,
+              "proposed": 0.7311111111111112,
+              "realized": 0.24434166666666668,
+              "rejected": 0.0,
+              "reversed": 0.503475
+            },
+            "slots": 24
+          },
+          "return": {
+            "counts": {
+              "correct_rollback": 6,
+              "false_accept": 8,
+              "neutral_rollback": 10
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.3209583333333333,
+              "potential": 0.0,
+              "proposed": -0.5753944444444444,
+              "realized": -0.3209583333333333,
+              "rejected": 0.0,
+              "reversed": 0.0
+            },
+            "slots": 24
+          },
+          "rule": {
+            "counts": {
+              "beneficial_accept": 1,
+              "correct_rollback": 4,
+              "false_accept": 2,
+              "false_rollback": 3,
+              "neutral_rollback": 14
+            },
+            "failed": 0,
+            "pp": {
+              "harmed": 0.009064074074074073,
+              "potential": 0.01849851851851852,
+              "proposed": -0.008693703703703703,
+              "realized": -0.004532037037037037,
+              "rejected": 0.0,
+              "reversed": 0.013966481481481482
+            },
+            "slots": 24
+          }
+        },
+        "stages": [
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 5,
+                "false_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 1.0334555555555556,
+                "proposed": 1.0334555555555556,
+                "realized": 0.8004000000000001,
+                "rejected": 0.0,
+                "reversed": 0.23305555555555557
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "neutral_rollback": 6
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_rollback": 2,
+                "neutral_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.05438444444444444,
+                "proposed": 0.05438444444444444,
+                "realized": 0.018128148148148147,
+                "rejected": 0.0,
+                "reversed": 0.03625629629629629
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.5490222222222222,
+                "proposed": 0.4822,
+                "realized": 0.1647111111111111,
+                "rejected": 0.0,
+                "reversed": 0.3843111111111111
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 3,
+                "false_accept": 2,
+                "neutral_rollback": 1
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.32211111111111107,
+                "potential": 0.0,
+                "proposed": -0.8004000000000001,
+                "realized": -0.32211111111111107,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_rollback": 1,
+                "neutral_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.018128148148148147,
+                "proposed": 0.0,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.018128148148148147
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 1,
+                "false_accept": 1,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.06682222222222221,
+                "potential": 0.6837111111111112,
+                "proposed": 0.6168888888888889,
+                "realized": 0.11223333333333334,
+                "rejected": 0.0,
+                "reversed": 0.5046555555555555
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 3,
+                "neutral_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.4142666666666666,
+                "potential": 0.0,
+                "proposed": -0.643,
+                "realized": -0.4142666666666666,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "beneficial_accept": 1,
+                "correct_rollback": 1,
+                "neutral_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.018128148148148147,
+                "proposed": 0.0,
+                "realized": 0.018128148148148147,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 2,
+                "false_accept": 1,
+                "false_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.04738888888888889,
+                "potential": 0.9174666666666665,
+                "proposed": 0.8700777777777778,
+                "realized": 0.33815555555555554,
+                "rejected": 0.0,
+                "reversed": 0.5319222222222222
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 1,
+                "neutral_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.16191111111111112,
+                "potential": 0.0,
+                "proposed": -0.34096666666666664,
+                "realized": -0.16191111111111112,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "correct_rollback": 2,
+                "neutral_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.0,
+                "proposed": -0.03625629629629629,
+                "realized": 0.0,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            }
+          },
+          {
+            "rank": {
+              "counts": {
+                "beneficial_accept": 2,
+                "false_rollback": 4
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.0,
+                "potential": 0.9552777777777778,
+                "proposed": 0.9552777777777778,
+                "realized": 0.3622666666666667,
+                "rejected": 0.0,
+                "reversed": 0.5930111111111112
+              },
+              "slots": 6
+            },
+            "return": {
+              "counts": {
+                "correct_rollback": 1,
+                "false_accept": 2,
+                "neutral_rollback": 3
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.3855444444444444,
+                "potential": 0.0,
+                "proposed": -0.5172111111111111,
+                "realized": -0.3855444444444444,
+                "rejected": 0.0,
+                "reversed": 0.0
+              },
+              "slots": 6
+            },
+            "rule": {
+              "counts": {
+                "false_accept": 2,
+                "false_rollback": 2,
+                "neutral_rollback": 2
+              },
+              "failed": 0,
+              "pp": {
+                "harmed": 0.03625629629629629,
+                "potential": 0.03773777777777778,
+                "proposed": 0.0014814814814814818,
+                "realized": -0.03625629629629629,
+                "rejected": 0.0,
+                "reversed": 0.03773777777777778
+              },
+              "slots": 6
+            }
+          }
+        ]
+      }
+    }
+  }
+}

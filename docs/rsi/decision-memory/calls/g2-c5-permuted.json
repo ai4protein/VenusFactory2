@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "d441b83acf3c88e959740ed8fc16e7b3f89b8b0127aa31ca9a455ce49bbd07b3",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:32:56.634019+00:00",
+  "https_retry": true,
+  "id": "g2-c5-permuted",
+  "input_tokens": 14974,
+  "output_tokens": 948,
+  "prompt": "Scientist. Improve a literature ranking and the rule judging its next upgrade.\nNo tools, article text, code, biomedical advice or interventions. Propose integer parameters only.\nRanking weights combine reciprocal ranks 1/(60+rank) of BM25, word coverage, character trigram\ncosine, TF-IDF cosine and word Jaccard similarity, in that order. The anchor is always available.\nMaximize top-ten relevance and minimize regret relative to the better ranking in each pair.\nOn independent samples x and y are signed gains over the parent in basis points. Reject if x<=gate.\nOtherwise accept if (carry*x+(100-carry)*y)/100 exceeds cuts[cell], else roll back. Cell order\nby signs of x,y is --,-0,-+,0-,00,0+,+-,+0,++. A third sample reveals z only after the choice.\nAccepting a loss costs -z. Rejecting or reversing a gain costs z. Other choices cost zero.\nThe incumbent first judges returning to the anchor, then tests your weights against the survivor,\nand separately judges your new rule on two blocks of reductions in regret over the common menu.\nOnly acceptances change the state. History when supplied may include replayed or noisy evidence.\nEach by_sign row contains count, sums x,y,z, false rejection, false rollback and false acceptance\ncosts on anchor versus menu comparisons. menu_gain gives average delayed gains in menu order.\nPast decisions contain x,y,z as gains, action and cost for ranking, rule and anchor checks.\nUse the evidence available to improve future choices under transfer. Prefer testable hypotheses.\nOutput four strings: hypothesis, rationale, falsifier (each one short English sentence) and\nprogram, a JSON string like {\"weights\":[1,1,1,1,1],\"gate\":-10001,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nFive integer weights 0..100, not all zero. Integer carry 0..100. Integer gate and nine integer\ncuts -10001..10000. No markup.\n{\"anchor\":[0,1,0,0,0],\"chain\":5,\"generation\":2,\"history\":{\"by_sign\":{\"++\":[62,83832,83832,-2000,0,0,9000],\"+-\":[50,70000,-52200,16500,0,12500,0],\"+0\":[350,443164,0,13433,0,0,38900],\"-+\":[50,-52200,70000,13500,0,9500,0],\"--\":[10,-8500,-8500,0,0,0,0],\"-0\":[238,-214300,0,40000,0,50500,0],\"0+\":[350,0,443164,16232,0,0,38600],\"0-\":[238,0,-214300,38500,0,47000,0],\"00\":[1892,0,0,185831,0,355331,0]},\"decisions\":[{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,-25,0,0,0,-25,0,0],\"gate\":-10001},\"weights\":[8,2,1,2,0]},\"rank\":{\"action\":\"accept\",\"cost\":5,\"gains\":[225,167,-5]},\"round\":1,\"upgrade\":{\"action\":\"accept\",\"cost\":0,\"gains\":[4,9,4]}}],\"menu_gain\":[51,84,80,107,117,63,113,95,117,130,160,82,73,94,127]},\"incumbent\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,-25,0,0,0,-25,0,0],\"gate\":-10001},\"weights\":[8,2,1,2,0]},\"menu\":[[1,1,1,1,1],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,1,0,0],[0,1,0,1,0],[0,1,0,0,1],[0,0,1,1,0],[0,0,1,0,1],[0,0,0,1,1]]}",
+  "prompt_sha256": "4a66d61f5093b6a584d881d6e2912a2d1703260ef67726b28a0b5fa934242672",
+  "raw": "{\"falsifier\":\"Fresh blocks refute this if either mean delayed relevance or mean regret fails to improve over the incumbent.\",\"hypothesis\":\"Equal coverage and TF-IDF weights should improve top-ten relevance, while rolling back only paired losses should reduce regret.\",\"program\":\"{\\\"weights\\\":[0,1,0,1,0],\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,-10001,-10001,-10001,-1,0,-10001,0,0]}\",\"rationale\":\"The pair led the menu at 160 basis points, and every cell with a zero or opposing signs showed positive net delayed gains.\"}",
+  "reasoning_output_tokens": 802,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 111.786,
+  "started": "2026-12-26T09:31:04.848208+00:00",
+  "total_tokens": 15922,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

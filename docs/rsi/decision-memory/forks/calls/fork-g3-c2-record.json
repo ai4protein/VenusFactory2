@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "8a30c673b57c5608d3bd2f60850e13fb498c1ff1c1f497a222d085ed598eb751",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:55:24.101201+00:00",
+  "https_retry": true,
+  "id": "fork-g3-c2-record",
+  "input_tokens": 15093,
+  "output_tokens": 1404,
+  "prompt": "Scientist. Improve a literature ranking and the rule judging its next upgrade.\nNo tools, article text, code, biomedical advice or interventions. Propose integer parameters only.\nRanking weights combine reciprocal ranks 1/(60+rank) of BM25, word coverage, character trigram\ncosine, TF-IDF cosine and word Jaccard similarity, in that order. The anchor is always available.\nMaximize top-ten relevance and minimize regret relative to the better ranking in each pair.\nOn independent samples x and y are signed gains over the parent in basis points. Reject if x<=gate.\nOtherwise accept if (carry*x+(100-carry)*y)/100 exceeds cuts[cell], else roll back. Cell order\nby signs of x,y is --,-0,-+,0-,00,0+,+-,+0,++. A third sample reveals z only after the choice.\nAccepting a loss costs -z. Rejecting or reversing a gain costs z. Other choices cost zero.\nThe incumbent first judges returning to the anchor, then tests your weights against the survivor,\nand separately judges your new rule on two blocks of reductions in regret over the common menu.\nOnly acceptances change the state. History when supplied may include replayed or noisy evidence.\nEach by_sign row contains count, sums x,y,z, false rejection, false rollback and false acceptance\ncosts on anchor versus menu comparisons. menu_gain gives average delayed gains in menu order.\nPast decisions contain x,y,z as gains, action and cost for ranking, rule and anchor checks.\nUse the evidence available to improve future choices under transfer. Prefer testable hypotheses.\nOutput four strings: hypothesis, rationale, falsifier (each one short English sentence) and\nprogram, a JSON string like {\"weights\":[1,1,1,1,1],\"gate\":-10001,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nFive integer weights 0..100, not all zero. Integer carry 0..100. Integer gate and nine integer\ncuts -10001..10000. No markup.\n{\"anchor\":[0,1,0,0,0],\"chain\":2,\"generation\":3,\"history\":{\"by_sign\":{\"++\":[148,182002,182002,-36200,0,0,57200],\"+-\":[192,252976,-203800,80234,0,33000,2600],\"+0\":[630,678532,0,-65832,0,0,135000],\"-+\":[192,-203800,252976,80234,0,33000,2600],\"--\":[116,-129774,-129774,5332,0,10000,0],\"-0\":[652,-705206,0,37636,0,151142,0],\"0+\":[630,0,678532,-65832,0,0,135000],\"0-\":[652,0,-705206,37636,0,151142,0],\"00\":[3178,0,0,1522,0,458222,0]},\"decisions\":[{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,-15,0,0,0,-15,0,0],\"gate\":-10001},\"weights\":[60,10,15,25,0]},\"rank\":{\"action\":\"rollback\",\"cost\":74,\"gains\":[-160,67,74]},\"round\":1,\"upgrade\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]}},{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,-10001,0,-10001,0,10000,0,10000,0],\"gate\":-10001},\"weights\":[0,0,0,1,0]},\"rank\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[-80,-176,-121]},\"round\":2,\"upgrade\":{\"action\":\"rollback\",\"cost\":92,\"gains\":[19,-20,92]}}],\"menu_gain\":[44,-41,0,-32,-14,-20,76,-20,-28,78,12,-6,63,49,14]},\"incumbent\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"weights\":[0,1,0,0,0]},\"menu\":[[1,1,1,1,1],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,1,0,0],[0,1,0,1,0],[0,1,0,0,1],[0,0,1,1,0],[0,0,1,0,1],[0,0,0,1,1]]}",
+  "prompt_sha256": "2189cc8c53d06f14c4800f18a37bf4d2544463f21040bb4bdbe594e5f876676a",
+  "raw": "{\"falsifier\":\"Fresh samples show nonpositive ranking gain or no reduction in regret against the incumbent.\",\"hypothesis\":\"Combining coverage and trigrams while accepting split signs and isolated negative signals will improve relevance and reduce regret.\",\"program\":\"{\\\"weights\\\":[0,1,1,0,0],\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,-10001,-10001,-10001,0,10000,-10001,10000,10000]}\",\"rationale\":\"The combination led with 78 basis points, while split signs and isolated negatives exhibited positive delayed gains.\"}",
+  "reasoning_output_tokens": 1267,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 128.58,
+  "started": "2026-12-26T09:53:15.521164+00:00",
+  "total_tokens": 16497,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

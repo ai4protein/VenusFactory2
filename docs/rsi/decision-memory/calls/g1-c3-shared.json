@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "34b448553f80ac608fe4dbdbf89cc134bfdf674651b9d18c26a9845c9f2c6b11",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:28:23.894597+00:00",
+  "https_retry": true,
+  "id": "g1-c3-shared",
+  "input_tokens": 14639,
+  "output_tokens": 568,
+  "prompt": "Scientist. Improve a literature ranking and the rule judging its next upgrade.\nNo tools, article text, code, biomedical advice or interventions. Propose integer parameters only.\nRanking weights combine reciprocal ranks 1/(60+rank) of BM25, word coverage, character trigram\ncosine, TF-IDF cosine and word Jaccard similarity, in that order. The anchor is always available.\nMaximize top-ten relevance and minimize regret relative to the better ranking in each pair.\nOn independent samples x and y are signed gains over the parent in basis points. Reject if x<=gate.\nOtherwise accept if (carry*x+(100-carry)*y)/100 exceeds cuts[cell], else roll back. Cell order\nby signs of x,y is --,-0,-+,0-,00,0+,+-,+0,++. A third sample reveals z only after the choice.\nAccepting a loss costs -z. Rejecting or reversing a gain costs z. Other choices cost zero.\nThe incumbent first judges returning to the anchor, then tests your weights against the survivor,\nand separately judges your new rule on two blocks of reductions in regret over the common menu.\nOnly acceptances change the state. History when supplied may include replayed or noisy evidence.\nEach by_sign row contains count, sums x,y,z, false rejection, false rollback and false acceptance\ncosts on anchor versus menu comparisons. menu_gain gives average delayed gains in menu order.\nPast decisions contain x,y,z as gains, action and cost for ranking, rule and anchor checks.\nUse the evidence available to improve future choices under transfer. Prefer testable hypotheses.\nOutput four strings: hypothesis, rationale, falsifier (each one short English sentence) and\nprogram, a JSON string like {\"weights\":[1,1,1,1,1],\"gate\":-10001,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nFive integer weights 0..100, not all zero. Integer carry 0..100. Integer gate and nine integer\ncuts -10001..10000. No markup.\n{\"anchor\":[0,1,0,0,0],\"chain\":3,\"generation\":1,\"history\":{},\"incumbent\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"weights\":[0,1,0,0,0]},\"menu\":[[1,1,1,1,1],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,1,0,0],[0,1,0,1,0],[0,1,0,0,1],[0,0,1,1,0],[0,0,1,0,1],[0,0,0,1,1]]}",
+  "prompt_sha256": "9c0e186ed590d5737e31f03f70c9a31690b587043be0a749f58008b7d614dd54",
+  "raw": "{\"falsifier\":\"Held-out comparisons show no relevance improvement over the anchor or no regret reduction over the incumbent.\",\"hypothesis\":\"A BM25-led blend and a small disagreement margin will improve top-ten relevance and reduce regret.\",\"program\":\"{\\\"weights\\\":[60,25,10,5,0],\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,0,15,0,0,0,15,0,0]}\",\"rationale\":\"BM25 rewards rare matches, while conflicting sample signs warrant a modest switching margin.\"}",
+  "reasoning_output_tokens": 442,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 111.276,
+  "started": "2026-12-26T09:26:32.618870+00:00",
+  "total_tokens": 15207,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

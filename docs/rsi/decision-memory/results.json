@@ -1,0 +1,4611 @@
+{
+  "graded": {
+    "alternatives": {
+      "1-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8628,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.7720577777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": -0.8628,
+          "rule_decision": "rollback",
+          "rule_gain": 0.24866666666666667
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.1954,
+          "return_decision": "rollback",
+          "return_gain": -0.8628,
+          "rule_decision": "rollback",
+          "rule_gain": 0.24866666666666667
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": -0.8628,
+          "rule_decision": "rollback",
+          "rule_gain": 0.14197777777777779
+        }
+      ],
+      "1-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6690666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.8645333333333334,
+          "return_decision": "accept",
+          "return_gain": -0.6690666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.43893333333333334
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.8645333333333334,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.08445777777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.8645333333333334,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.19114666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3629333333333333,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.19114666666666666
+        }
+      ],
+      "1-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6690666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.6199333333333333,
+          "return_decision": "accept",
+          "return_gain": -0.6690666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.36735111111111113
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.8628,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.15604
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.15604
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.1418,
+          "return_decision": "rollback",
+          "return_gain": -1.0582,
+          "rule_decision": "rollback",
+          "rule_gain": -0.2627288888888889
+        }
+      ],
+      "1-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6690666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.37206666666666666,
+          "return_decision": "accept",
+          "return_gain": -0.6690666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.36735111111111113
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.7948,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.15604
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.248,
+          "return_decision": "rollback",
+          "return_gain": -1.0582,
+          "rule_decision": "rollback",
+          "rule_gain": -0.19114666666666666
+        }
+      ],
+      "1-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6690666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.5962,
+          "return_decision": "accept",
+          "return_gain": -0.6690666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": -0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.40313333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0809333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8306,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        }
+      ],
+      "2-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.8645333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.22465333333333334
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.33312444444444445
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": -1.0582,
+          "rule_decision": "accept",
+          "rule_gain": -0.03195111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": -1.0582,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        }
+      ],
+      "2-permuted": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1375333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0336,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.2199288888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.4114666666666666,
+          "return_decision": "accept",
+          "return_gain": -1.0336,
+          "rule_decision": "accept",
+          "rule_gain": -0.3698
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1178666666666666,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.0011111111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8628,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.06777777777777778
+        }
+      ],
+      "2-record": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1375333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.8645333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.2917111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0582,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.2199288888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2772,
+          "return_decision": "accept",
+          "return_gain": -1.0582,
+          "rule_decision": "accept",
+          "rule_gain": -0.3698
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": -1.2772,
+          "rule_decision": "rollback",
+          "rule_gain": 0.026111111111111113
+        }
+      ],
+      "2-replay": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1375333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.8645333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.2917111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0582,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.5897288888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1562,
+          "return_decision": "accept",
+          "return_gain": -1.0582,
+          "rule_decision": "accept",
+          "rule_gain": 0.08482222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0582,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.08482222222222222
+        }
+      ],
+      "2-state": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1375333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.3876,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6997333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.30246666666666666,
+          "return_decision": "rollback",
+          "return_gain": -0.6997333333333333,
+          "rule_decision": "rollback",
+          "rule_gain": -0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.40713333333333335,
+          "return_decision": "rollback",
+          "return_gain": -0.39726666666666666,
+          "rule_decision": "rollback",
+          "rule_gain": -0.0022222222222222222
+        }
+      ],
+      "3-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8628,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.6620311111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": -0.8628,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10425333333333334
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.24193333333333333,
+          "return_decision": "rollback",
+          "return_gain": -0.8628,
+          "rule_decision": "accept",
+          "rule_gain": 0.07230222222222223
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6208666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.6208666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.29873777777777777
+        }
+      ],
+      "3-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.3774,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.4871333333333334,
+          "return_decision": "rollback",
+          "return_gain": -0.3774,
+          "rule_decision": "accept",
+          "rule_gain": -0.6964177777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.8290666666666666,
+          "return_decision": "rollback",
+          "return_gain": -1.8645333333333334,
+          "rule_decision": "rollback",
+          "rule_gain": 0.13864
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.8290666666666666,
+          "return_decision": "rollback",
+          "return_gain": -1.8645333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.10668888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.8290666666666666,
+          "return_decision": "rollback",
+          "return_gain": -1.8645333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.03667555555555556
+        }
+      ],
+      "3-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.3774,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.5660666666666667,
+          "return_decision": "rollback",
+          "return_gain": -0.3774,
+          "rule_decision": "accept",
+          "rule_gain": -0.6620311111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.08066666666666666,
+          "return_decision": "rollback",
+          "return_gain": -0.9434666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10425333333333334
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.21833333333333332,
+          "return_decision": "rollback",
+          "return_gain": -0.9434666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.07230222222222223
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.3306,
+          "return_decision": "rollback",
+          "return_gain": -0.9434666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.29873777777777777
+        }
+      ],
+      "3-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.3774,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.3022666666666667,
+          "return_decision": "rollback",
+          "return_gain": -0.3774,
+          "rule_decision": "rollback",
+          "rule_gain": -0.47088444444444444
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.22346666666666667,
+          "return_decision": "rollback",
+          "return_gain": -0.6796666666666666,
+          "rule_decision": "accept",
+          "rule_gain": -0.25976
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2369333333333334,
+          "return_decision": "accept",
+          "return_gain": -0.6796666666666666,
+          "rule_decision": "accept",
+          "rule_gain": -0.03195111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.03713333333333333,
+          "return_decision": "rollback",
+          "return_gain": -1.2369333333333334,
+          "rule_decision": "accept",
+          "rule_gain": -0.03438666666666667
+        }
+      ],
+      "3-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.3774,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0454,
+          "return_decision": "rollback",
+          "return_gain": -0.3774,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.44806666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.3774,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0282666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.9780666666666666,
+          "return_decision": "accept",
+          "return_gain": -1.0282666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        }
+      ],
+      "4-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.5945333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.19042666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8628,
+          "return_decision": "accept",
+          "return_gain": -0.5945333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.06633777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8628,
+          "return_decision": "accept",
+          "return_gain": -0.8628,
+          "rule_decision": "accept",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.1954,
+          "return_decision": "rollback",
+          "return_gain": -0.8628,
+          "rule_decision": "rollback",
+          "rule_gain": -0.03195111111111111
+        }
+      ],
+      "4-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.5302666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.17206666666666667,
+          "return_decision": "rollback",
+          "return_gain": -0.5302666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.10831111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": -0.5302666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.06633777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.2492,
+          "return_decision": "rollback",
+          "return_gain": -1.0582,
+          "rule_decision": "accept",
+          "rule_gain": -0.29873777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.809,
+          "return_decision": "accept",
+          "return_gain": -1.0582,
+          "rule_decision": "rollback",
+          "rule_gain": -0.03195111111111111
+        }
+      ],
+      "4-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.5302666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.06426666666666667,
+          "return_decision": "rollback",
+          "return_gain": -0.5302666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.19042666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.18066666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.5302666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.2963822222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.38966666666666666,
+          "return_decision": "accept",
+          "return_gain": -0.18066666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": -0.23004444444444444
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.603,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.26199555555555554
+        }
+      ],
+      "4-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.5302666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.06426666666666667,
+          "return_decision": "rollback",
+          "return_gain": -0.5302666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.14269777777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8628,
+          "return_decision": "accept",
+          "return_gain": -0.5302666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.26678666666666667
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.6199333333333333,
+          "return_decision": "accept",
+          "return_gain": -0.8628,
+          "rule_decision": "accept",
+          "rule_gain": 0.03889777777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.03195111111111111
+        }
+      ],
+      "4-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.5302666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.14253333333333335,
+          "return_decision": "rollback",
+          "return_gain": -0.5302666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.539,
+          "return_decision": "accept",
+          "return_gain": -0.5302666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.7124666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.0022222222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.8012,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07178222222222222
+        }
+      ],
+      "5-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.8645333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.12408888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0354666666666668,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.3993022222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": -1.0354666666666668,
+          "rule_decision": "accept",
+          "rule_gain": 0.29873777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.0
+        }
+      ],
+      "5-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6796666666666666,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.5945333333333334,
+          "return_decision": "accept",
+          "return_gain": -0.6796666666666666,
+          "rule_decision": "accept",
+          "rule_gain": 0.09842222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.2264,
+          "return_decision": "accept",
+          "return_gain": -0.5945333333333334,
+          "rule_decision": "accept",
+          "rule_gain": -0.4336888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.36193333333333333,
+          "return_decision": "accept",
+          "return_gain": -0.2264,
+          "rule_decision": "accept",
+          "rule_gain": 0.03438666666666667
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.8706,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.06388444444444444
+        }
+      ],
+      "5-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6796666666666666,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.4559333333333333,
+          "return_decision": "accept",
+          "return_gain": -0.6796666666666666,
+          "rule_decision": "accept",
+          "rule_gain": 0.09842222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0354666666666668,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.69804
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": -1.0354666666666668,
+          "rule_decision": "accept",
+          "rule_gain": 0.29873777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.011662222222222221
+        }
+      ],
+      "5-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6796666666666666,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.4559333333333333,
+          "return_decision": "accept",
+          "return_gain": -0.6796666666666666,
+          "rule_decision": "accept",
+          "rule_gain": 0.09842222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0354666666666668,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.69804
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0582,
+          "return_decision": "accept",
+          "return_gain": -1.0354666666666668,
+          "rule_decision": "accept",
+          "rule_gain": 0.29873777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.1102666666666667,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.04112
+        }
+      ],
+      "5-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6796666666666666,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.7272666666666666,
+          "return_decision": "accept",
+          "return_gain": -0.6796666666666666,
+          "rule_decision": "rollback",
+          "rule_gain": -0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.36493333333333333,
+          "return_decision": "accept",
+          "return_gain": -0.7272666666666666,
+          "rule_decision": "rollback",
+          "rule_gain": -0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8633333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.8606666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.8633333333333333,
+          "rule_decision": "accept",
+          "rule_gain": -0.07622666666666666
+        }
+      ],
+      "6-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.5945333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.5553422222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": -0.5945333333333334,
+          "rule_decision": "accept",
+          "rule_gain": -0.25660444444444447
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8628,
+          "return_decision": "accept",
+          "return_gain": -0.5945333333333334,
+          "rule_decision": "rollback",
+          "rule_gain": -0.26678666666666667
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.1954,
+          "return_decision": "rollback",
+          "return_gain": -0.8628,
+          "rule_decision": "accept",
+          "rule_gain": -0.29873777777777777
+        }
+      ],
+      "6-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0898,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.7747333333333334,
+          "return_decision": "rollback",
+          "return_gain": -1.0898,
+          "rule_decision": "rollback",
+          "rule_gain": -0.5553422222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.33866666666666667,
+          "return_decision": "rollback",
+          "return_gain": -1.0898,
+          "rule_decision": "accept",
+          "rule_gain": -0.2917111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0336,
+          "return_decision": "accept",
+          "return_gain": -1.0898,
+          "rule_decision": "rollback",
+          "rule_gain": 0.03195111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3629333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.03510666666666667
+        }
+      ],
+      "6-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0898,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.4952666666666667,
+          "return_decision": "rollback",
+          "return_gain": -1.0898,
+          "rule_decision": "rollback",
+          "rule_gain": -0.5553422222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.09633333333333334,
+          "return_decision": "rollback",
+          "return_gain": -0.5945333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.07400444444444444
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8628,
+          "return_decision": "accept",
+          "return_gain": -0.5945333333333334,
+          "rule_decision": "rollback",
+          "rule_gain": 0.03195111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.1954,
+          "return_decision": "rollback",
+          "return_gain": -0.8628,
+          "rule_decision": "accept",
+          "rule_gain": -0.3306088888888889
+        }
+      ],
+      "6-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0898,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.4952666666666667,
+          "return_decision": "rollback",
+          "return_gain": -1.0898,
+          "rule_decision": "rollback",
+          "rule_gain": -0.5553422222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.09633333333333334,
+          "return_decision": "rollback",
+          "return_gain": -0.5945333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.03510666666666667
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8628,
+          "return_decision": "accept",
+          "return_gain": -0.5945333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.13954222222222223
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.1954,
+          "return_decision": "rollback",
+          "return_gain": -0.8628,
+          "rule_decision": "accept",
+          "rule_gain": -0.7299911111111111
+        }
+      ],
+      "6-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0898,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.2848,
+          "return_decision": "rollback",
+          "return_gain": -1.0898,
+          "rule_decision": "rollback",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.2848,
+          "return_decision": "rollback",
+          "return_gain": -1.0898,
+          "rule_decision": "accept",
+          "rule_gain": 0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.6847333333333333,
+          "return_decision": "accept",
+          "return_gain": -0.805,
+          "rule_decision": "rollback",
+          "rule_gain": -0.07622666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.838,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.07622666666666666
+        }
+      ]
+    },
+    "fixed": [
+      {
+        "utility": 58.21406666666667,
+        "weights": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "utility": 58.0536,
+        "weights": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 57.35126666666667,
+        "weights": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 58.997933333333336,
+        "weights": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 59.2158,
+        "weights": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "utility": 58.160266666666665,
+        "weights": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "utility": 58.10593333333333,
+        "weights": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 57.97213333333333,
+        "weights": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 58.38673333333333,
+        "weights": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "utility": 57.577666666666666,
+        "weights": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "utility": 58.40946666666667,
+        "weights": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 57.9458,
+        "weights": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "utility": 57.790733333333336,
+        "weights": [
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "utility": 58.38486666666667,
+        "weights": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "utility": 58.7142,
+        "weights": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "utility": 57.98806666666667,
+        "weights": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "largest": {
+      "removed": {
+        "acceleration": 0.22576417233560092,
+        "quality_g1": -0.0916893424036282,
+        "quality_state": 0.12628117913832212,
+        "risk_empirical": 0.10922751322751323,
+        "risk_g1": -0.34511111111111115,
+        "risk_permuted": 0.04075510204081633,
+        "risk_replay": 0.028376417233560082,
+        "risk_state": -0.332525321239607
+      },
+      "size": 69,
+      "triple": 21
+    },
+    "omitted": [
+      "ed28cb24ad24cd0f81785fc767bc98b39fe905951255bae19a4ad58befafeef1"
+    ],
+    "results": {
+      "arms": {
+        "empirical": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.0,
+              0.485777777777777,
+              0.3936555555555614,
+              -0.16818888888889205,
+              -0.28759999999999764
+            ],
+            "g0_to_g5_pp": 0.4236444444444487,
+            "trajectory": [
+              57.35126666666667,
+              57.35126666666667,
+              57.837044444444444,
+              58.230700000000006,
+              58.062511111111114,
+              57.774911111111116
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              -0.0,
+              -0.3288762962962961,
+              -0.1537822222222225,
+              0.05651481481481513,
+              -0.0
+            ],
+            "g0_to_g5_pp": -0.42614370370370347,
+            "trajectory": [
+              2.9463777777777778,
+              2.9463777777777778,
+              3.275254074074074,
+              3.4290362962962964,
+              3.3725214814814812,
+              3.3725214814814812
+            ]
+          }
+        },
+        "permuted": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.557699999999997,
+              0.2944222222222237,
+              -0.14563333333332906,
+              -0.21936666666667293,
+              -0.03256666666666774
+            ],
+            "g0_to_g5_pp": 0.45455555555555094,
+            "trajectory": [
+              57.35126666666667,
+              57.908966666666664,
+              58.20338888888889,
+              58.05775555555556,
+              57.838388888888886,
+              57.80582222222222
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              0.01270444444444463,
+              -0.19142444444444484,
+              -0.17147703703703687,
+              -0.026277037037036877,
+              0.016759999999999664
+            ],
+            "g0_to_g5_pp": -0.3597140740740743,
+            "trajectory": [
+              2.9463777777777778,
+              2.933673333333333,
+              3.125097777777778,
+              3.296574814814815,
+              3.3228518518518517,
+              3.306091851851852
+            ]
+          }
+        },
+        "record": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.557699999999997,
+              -0.21298888888888712,
+              0.2906777777777805,
+              0.05488888888888255,
+              -0.2128666666666632
+            ],
+            "g0_to_g5_pp": 0.4774111111111097,
+            "trajectory": [
+              57.35126666666667,
+              57.908966666666664,
+              57.69597777777778,
+              57.98665555555556,
+              58.04154444444444,
+              57.82867777777778
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              0.01270444444444463,
+              -0.18689777777777827,
+              -0.0912637037037034,
+              0.0002066666666671324,
+              -0.05092148148148201
+            ],
+            "g0_to_g5_pp": -0.3161718518518519,
+            "trajectory": [
+              2.9463777777777778,
+              2.933673333333333,
+              3.1205711111111114,
+              3.211834814814815,
+              3.2116281481481477,
+              3.2625496296296297
+            ]
+          }
+        },
+        "replay": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.557699999999997,
+              -0.2569555555555567,
+              0.4043666666666681,
+              -0.17878888888888866,
+              0.4001666666666708
+            ],
+            "g0_to_g5_pp": 0.9264888888888905,
+            "trajectory": [
+              57.35126666666667,
+              57.908966666666664,
+              57.65201111111111,
+              58.056377777777776,
+              57.87758888888889,
+              58.27775555555556
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              0.01270444444444463,
+              -0.021038518518519123,
+              -0.2965348148148146,
+              0.08834148148148202,
+              -0.1273962962962969
+            ],
+            "g0_to_g5_pp": -0.34392370370370395,
+            "trajectory": [
+              2.9463777777777778,
+              2.933673333333333,
+              2.9547118518518523,
+              3.251246666666667,
+              3.162905185185185,
+              3.2903014814814817
+            ]
+          }
+        },
+        "state": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.557699999999997,
+              -0.10357777777777244,
+              -0.20333333333333314,
+              0.13068888888888353,
+              -0.03716666666666413
+            ],
+            "g0_to_g5_pp": 0.3443111111111108,
+            "trajectory": [
+              57.35126666666667,
+              57.908966666666664,
+              57.80538888888889,
+              57.60205555555556,
+              57.73274444444444,
+              57.69557777777778
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              0.01270444444444463,
+              -0.0,
+              0.01270444444444463,
+              -0.0,
+              -0.02540888888888926
+            ],
+            "g0_to_g5_pp": -0.0,
+            "trajectory": [
+              2.9463777777777778,
+              2.933673333333333,
+              2.933673333333333,
+              2.9209688888888885,
+              2.9209688888888885,
+              2.9463777777777778
+            ]
+          }
+        }
+      },
+      "coincident_contrasts": [],
+      "contrasts": {
+        "acceleration": {
+          "adjusted": [
+            -1.2448623522880309,
+            1.699755685621364
+          ],
+          "by_chain": [
+            0.3673511111111111,
+            -0.1498711111111111,
+            1.033071111111111,
+            -0.3679511111111111,
+            0.8866933333333332,
+            -0.4046133333333334
+          ],
+          "chain_se": 0.25817159857884675,
+          "leave_chain": [
+            0.06632177777777774,
+            0.35385866666666665
+          ],
+          "leave_triple": [
+            0.16028193499622073,
+            0.2823529856386999
+          ],
+          "paired": {
+            "losses": 162,
+            "ties": 3,
+            "wins": 135
+          },
+          "pp": 0.22744666666666666,
+          "se": 0.32532066413564725,
+          "triple_se": 0.1979418101384885
+        },
+        "quality_g1": {
+          "adjusted": [
+            -2.195903705691423,
+            2.035325927913645
+          ],
+          "by_chain": [
+            0.3891333333333335,
+            0.0,
+            0.5660666666666664,
+            -0.5302666666666663,
+            -0.679666666666667,
+            -0.22699999999999995
+          ],
+          "chain_se": 0.20230644277957005,
+          "leave_chain": [
+            -0.20955999999999997,
+            0.03958666666666672
+          ],
+          "leave_triple": [
+            -0.22365079365079366,
+            0.12640589569161004
+          ],
+          "paired": {
+            "losses": 97,
+            "ties": 90,
+            "wins": 113
+          },
+          "pp": -0.0802888888888889,
+          "se": 0.46746519134010234,
+          "triple_se": 0.4214211768818874
+        },
+        "quality_state": {
+          "adjusted": [
+            -0.9615860245802537,
+            1.227786024580254
+          ],
+          "by_chain": [
+            0.22760000000000055,
+            -0.39726666666666516,
+            0.9434666666666658,
+            0.0,
+            0.0,
+            0.024799999999999968
+          ],
+          "chain_se": 0.18203235019775585,
+          "leave_chain": [
+            -0.028973333333332928,
+            0.2391733333333333
+          ],
+          "leave_triple": [
+            0.07912698412698431,
+            0.19392290249433125
+          ],
+          "paired": {
+            "losses": 82,
+            "ties": 122,
+            "wins": 96
+          },
+          "pp": 0.1331000000000002,
+          "se": 0.24188127624817432,
+          "triple_se": 0.15928206201869435
+        },
+        "risk_empirical": {
+          "adjusted": [
+            -0.4818891317645021,
+            0.7018328354682059
+          ],
+          "by_chain": [
+            0.40470666666666666,
+            0.0,
+            0.0,
+            -0.031951111111111145,
+            -0.011662222222222216,
+            0.29873777777777777
+          ],
+          "chain_se": 0.07780869224066818,
+          "leave_chain": [
+            0.051024888888888884,
+            0.13835644444444445
+          ],
+          "leave_triple": [
+            0.0606288737717309,
+            0.15567724867724866
+          ],
+          "paired": {
+            "losses": 65,
+            "ties": 173,
+            "wins": 62
+          },
+          "pp": 0.10997185185185186,
+          "se": 0.13077730679307498,
+          "triple_se": 0.10511189934468426
+        },
+        "risk_g1": {
+          "adjusted": [
+            -1.9221567704901317,
+            1.264404177897539
+          ],
+          "by_chain": [
+            -0.3673511111111111,
+            -0.589728888888889,
+            -0.2909911111111112,
+            -0.15604000000000007,
+            -0.3125422222222222,
+            -0.25660444444444447
+          ],
+          "chain_se": 0.05953208702237857,
+          "leave_chain": [
+            -0.36344355555555563,
+            -0.27670577777777783
+          ],
+          "leave_triple": [
+            -0.49063340891912327,
+            -0.21238321995464857
+          ],
+          "paired": {
+            "losses": 154,
+            "ties": 7,
+            "wins": 139
+          },
+          "pp": -0.32887629629629633,
+          "se": 0.35205045635534904,
+          "triple_se": 0.346980481345521
+        },
+        "risk_permuted": {
+          "adjusted": [
+            -0.3676180165252763,
+            0.4547024609697207
+          ],
+          "by_chain": [
+            0.07158222222222226,
+            0.0,
+            0.26206222222222225,
+            -0.031951111111111145,
+            -0.07554666666666666,
+            0.03510666666666666
+          ],
+          "chain_se": 0.04843749324237309,
+          "leave_chain": [
+            -0.00016177777777777875,
+            0.06736
+          ],
+          "leave_triple": [
+            0.017975812547241118,
+            0.07088586545729403
+          ],
+          "paired": {
+            "losses": 93,
+            "ties": 131,
+            "wins": 76
+          },
+          "pp": 0.043542222222222225,
+          "se": 0.0908497606232644,
+          "triple_se": 0.0768601864016703
+        },
+        "risk_replay": {
+          "adjusted": [
+            -0.3897386836360207,
+            0.44524238733972443
+          ],
+          "by_chain": [
+            0.0,
+            -0.08482222222222223,
+            0.03510666666666668,
+            -0.07084888888888895,
+            -0.011662222222222216,
+            0.29873777777777777
+          ],
+          "chain_se": 0.05721483726431844,
+          "leave_chain": [
+            -0.02644533333333334,
+            0.05026666666666666
+          ],
+          "leave_triple": [
+            0.003941798941798933,
+            0.06270975056689342
+          ],
+          "paired": {
+            "losses": 81,
+            "ties": 149,
+            "wins": 70
+          },
+          "pp": 0.027751851851851844,
+          "se": 0.0922484998235556,
+          "triple_se": 0.07236192449426766
+        },
+        "risk_state": {
+          "adjusted": [
+            -1.9188045862211422,
+            1.2864608825174384
+          ],
+          "by_chain": [
+            -0.3673511111111111,
+            -0.589728888888889,
+            -0.2909911111111112,
+            -0.15604000000000007,
+            -0.23631555555555558,
+            -0.25660444444444447
+          ],
+          "chain_se": 0.061550616800583206,
+          "leave_chain": [
+            -0.3481982222222223,
+            -0.2614604444444445
+          ],
+          "leave_triple": [
+            -0.4776696900982615,
+            -0.19941950113378687
+          ],
+          "paired": {
+            "losses": 153,
+            "ties": 7,
+            "wins": 140
+          },
+          "pp": -0.31617185185185187,
+          "se": 0.3541169270841696,
+          "triple_se": 0.3487267119378767
+        }
+      },
+      "panel": {
+        "chains": 6,
+        "comparisons": 8,
+        "critical_t": 4.5257162586536355,
+        "df": 5,
+        "familywise_alpha": 0.05,
+        "triples": 50
+      },
+      "warning": "Controls can coincide. Identical paired effects are not independent replications. Counts reuse paths and triples."
+    },
+    "support": {
+      "beneficial": 48,
+      "harmful": 46,
+      "support": true
+    },
+    "triples": [
+      [
+        "614bca111e8e01923fedf6acaaf20a837e8ec5797026eae132e5f16eb758fa31",
+        "73714717e9d7375d72fab9353d5ac63bff7dce151f0d385431a37976b72d9751",
+        "65db3fd3cc349de4c7fa87d1a157b6eba7fd4938400e9de49b5a8e48d5b92891"
+      ],
+      [
+        "fe5c80f7d6d4ce25199689c13168c0616d7285213c5039b355df432e340c7057",
+        "863dbded563d968315f878ab212bbffead8953a9047e9663f9616b3010df30fb",
+        "3faae59a2dcb43fd4c689ce67010505294ccbb458a64f73cfe2daaecc05daa33"
+      ],
+      [
+        "35484cf55ec76d73fc42188a4ddd1267e25149b88d0ae9246d6925ea4251a4dc",
+        "7980a652eb905d9cb44d2536d88bf3bcfaaaf7fcdf561fd8890c1b3461e5f43d",
+        "98e474d55f76ae9c6ac511ab90ea0fa582fea29d3c68a39940e99a1394d2efe9"
+      ],
+      [
+        "d3a89a9a26d0a72cc209f883cac670fac2029c32a629c528aa5927bb47731450",
+        "9785e26a369c3d5854971c6447c1127ce4b1b3ea003f5a21432b3489c035f847",
+        "4948ff438c71b83730bc247153bee2c159bfe81221e6deead34ac395bcd1b311"
+      ],
+      [
+        "b942fc816f65764baf8fd13222f3f081bc61bec0c8b007d74d27d12f4e28ceea",
+        "25575c0b8b889208df34ce0f2237bfb8acbf7f87417ddb5aed3f32f65da17b74",
+        "5d00fbf4e4434d9dab36353c47880b38313b3d3fa2f46b6f83a2b09487f55d16"
+      ],
+      [
+        "f71a8a86572958743ee3b7b4ae970a1097eb85afe084a68871a2bb7b51e4ae01",
+        "5656ce3b4c9fd7ed045988be5e346f9869e742027f15fff6bf0c0bfd0479636c",
+        "262155ccb9596deecad1640e0ac3511751c5a0876a30ded58ac748cb2c596dd9"
+      ],
+      [
+        "fb3b120fb08f5f4fba7d4db752e2b06608d8044ff3076e8518c6266e2204c314",
+        "0f19cdcf1c9aefb5a8788a94e02763377b99ce7f7e566ea56ca48e7b6049ad0f",
+        "ac13794768442f508882b506cd585158bc873d0c0729e2439a4804146995fa84"
+      ],
+      [
+        "b13d1c4b611afc7fb82fe3c0e93b31bf5e5c8d856fe224da404040fbe23727da",
+        "9d76d397e4358fe5f14c8033da00d5700f23c10911e07f20fa566ca1ea8d45df",
+        "d003f7e49cd79283469aed9ea4c7e44313f653a38804688039604e0b401e7d63"
+      ],
+      [
+        "14cb8577a553252172323cd1d627db636d6527fc8cbcec3f6c8064e9b208f475",
+        "71b9b5c76889883da88c9c0fcf2681966667de242b3486fb996f29e3d88e93f1",
+        "d58653efb445c3f7f165a1257ef6a198a1c7d3e52bf2924222c36736b40b2a28"
+      ],
+      [
+        "1c1c6b742d6ac3fd410aa5ce150e72bd77cb0483cf7c93d8e6929c172fa5918a",
+        "f7df83881430a4ded48b49715a3d64f68ecce1f50627b83d8de51d864700d77a",
+        "bfe0f7874a7150878b4dcb6aca5351e4ace77b339abb65843f679b26b2a3b40d"
+      ],
+      [
+        "7815349913e834f21a92742ae7bb61e38a04264dcaf155ef2e29b4f34d56cf03",
+        "23a090093c95f930bfab2152ecd7b386b1fd92b407301bbc78cf778e79a09a21",
+        "c868c199a5ea83dee2ea10fbedc308d0ea7c5eacb0a20ad7bd95bf4b50fe45a0"
+      ],
+      [
+        "411ee6403142d915045aa9329fe91e0b55fec921368974eae36a82b47a471c14",
+        "fab951d1517ebd94efc62487f729b653713cebfed273a30e2972733c0096fd4e",
+        "8c091050f4668cd79eecf483082d023045be845b84d9d44f88e4d866039aa48e"
+      ],
+      [
+        "158727f9432a7efb30581b1c38bb70056dac49cf5fbb91ec3423cee025a36579",
+        "cbdccd7618dce04b2ac164fecf57fbfa181e0213b0fce6bef72c954beff9dddd",
+        "41573fd4b28c33391ef1b836faa2d6470dae199232343eaadb27f7f06f7b4c0b"
+      ],
+      [
+        "3afead1dc1dbced9fdfdda85ebad9d4613bd735be0345a81a8462a93017e4c83",
+        "ae1c5bf06c51de8efc6d22eed39c22d6e56db011d1b728852ddeeb3f9bb176e7",
+        "7c968ca03e1329c3d57b365a36c7bf974ee1f513364ceb4d0a8fb3601ff469fb"
+      ],
+      [
+        "39d34ee46c7ebd1e36006f13eecfdd1951347c6e06b90bf69fbed274e31cf02f",
+        "c6da8b7b1f1c14074b1088fb95ba8eea1b76cac620ec1c927389707bbb3d4001",
+        "729c34f81e8d2c2ce8c036d6ae32563f03db7c16403669a36483a847c8cb509c"
+      ],
+      [
+        "0c4747d44cc982982e47de66d541d9a623c32ee9b974919e470d3f282e238d96",
+        "e782e701638ad2c52d8ea5031403b749942b2b4c36a1d9ec744ee2d6cb591426",
+        "f6fd6008f08ec5b8bbfda5c50ed74ff019cfe466ca93c67bfd0a1c9eba785603"
+      ],
+      [
+        "436d8f11d481c6f624426404c3e3dfcfea1e35ae37ff8ab32b9e6189c453a141",
+        "c74c607cda0a6a1a1c8a09a4f5cafef8b0d2b0bf9e3722c08ba5a95e14f8428a",
+        "5e7d978e3eaed6ff8927b0b4c2a244310bf648f0bc11d78938bc448194a20d76"
+      ],
+      [
+        "f17bed2236d618d6261d783dda71a9d6a9ddb9508a6a03c44fa1dd686d854097",
+        "c3dc54ec1e435ac4d44af419e188fa47fc38123be9049c4094406497dc776e22",
+        "8aead9b5ae953d5e6a0f53628ac3c02fe20140a574cd8339095291969243f4ca"
+      ],
+      [
+        "53c3c4997ed4b71259fe5afb173b6ebb97bfe5250a73368546748491834e7abd",
+        "daa95a7ef6c442b138a423d45c2e6bc18a27a35b05a1a0105f1b7a2c702074e2",
+        "5527e219b159291d53cc92bb5730df3b8d80a6155fbfc894a6febebfba0eb83d"
+      ],
+      [
+        "6a2aedc0bd9b02c15d127a38768e7623d7c2505545ddb50be9b0c9297a724b69",
+        "d303ad26ccee5844f29c7363dffb074a5977fd9d54f414f82061b1c7cc5da728",
+        "6b79f28b512389482c1144236164236d47976f39967e04cada849784bca8f247"
+      ],
+      [
+        "a2081e18ede40c231610bd1dd5341fba0081ac15d63a8426c2fec824ec26aabe",
+        "3f4d77bb78dcb9abf17e5acb41f05028d688b2b0b27eaf4a6f626991a589987b",
+        "32bafdde29d170a82f45df033176034afc6cf470ea14301bfde7db6b197971bc"
+      ],
+      [
+        "9a1eb94ee1d6141c4f02480faf8c05b7b0256c9a13ed74e7a6299b25854f119f",
+        "e452af19e6eae190c0fb23db114e4fbe38410ca409673f16a0b61f03b5bfda3d",
+        "f5ae03cd600bee064a4a2dca5ea69e3e087f7176517f1899a2f0bb0b1800890f"
+      ],
+      [
+        "da605dd627994d9f2809d9066a8d95120d184bb5c5a75d566f7839db30990885",
+        "4e1d3021234740a9b8f98bdeb8446c971b15a59a00acf52be8e7232d728a0a21",
+        "b864afad75e7460db5535b6dbd4cdd5816496739e64a427eb65fb59e33123093"
+      ],
+      [
+        "e19d8e0cdb3c957c130a1f22f34f26a7ba17a152cbcb36c98bf38e15786380eb",
+        "58b74e3c8b475f61eac16f582568612b332e2753ea9fe5b9c1537137a2816165",
+        "c7a93f049e4140c3adea4f986f2f4eab315f391a94948fc0241a3e403f8d8be7"
+      ],
+      [
+        "bece1f71b43cdf7529038ad5accc2971f6e13730047b5847c9c7cbd904dba3cb",
+        "576457405258c99161357766f204966420125b3cace662b409571cee0ecf201a",
+        "a76ebde5fefd93ac166b14823867ac997e243fb1ec602e9e79a0c2be33a59486"
+      ],
+      [
+        "504270abfa0634ee7b9f36e471aa5fe70ef19e45714786cb0d98e97ecb18b87b",
+        "e2c12aea8f42e536d26f35f8533a1291016d3f2066f510b601645c8d8a5cbd92",
+        "49c7a90eba53e9713c7d97b72c69a2975f1a9f7d903331f5a28b6cc5bc13ba59"
+      ],
+      [
+        "ba03144beb3fcb8957fbdadad15b41028ee522cd2f6729b70e048f7eff33da8d",
+        "bdb1e22bc34a331f90347b3f2a7b8d8fe6f050e425d2165404e853115f9e1a95",
+        "80291291a10dcd9d1a28cf9cfe5ff2e1d07b73b9c153b061672f74e38e6306db"
+      ],
+      [
+        "0b854b1d0887a09d6f4fccd26e8fd200db5c9d60fce78b125d32d64897f3a590",
+        "ace9bfd1d84ac75b5803ab88aab3f34bccbd06b0cb0582625883c1dffec6156b",
+        "4867ecbfa89817f0594491226e8f1db646f1e6fa89140632646104f0d03f6029"
+      ],
+      [
+        "be1c4af909282df3971235a12797642aaabd6f5a9eb7288a30c23c68afc42b01",
+        "38032d97680202bf11a751b25e2a2de42f55ab687d9903e29482d25427a6df43",
+        "3831a4eb86f596354d9a48a04e02a7d5cef833b7f020b95c08dbbaf078ead484"
+      ],
+      [
+        "35d739a30f320e022f6866ceabd0ae7d5fa5574007f7c8d27544efcdc2772c22",
+        "9aa1394376c46a8da24eaffd74da9894a530c49a18ef98c36f99de21537c8f0b",
+        "8ee532ad803b6d5a2cc65053582a75ad952e271461dede91057cff4b09d7eb2c"
+      ],
+      [
+        "54eb847cb359d9d3293619a6460f87b00fecc74d7c2647e6acd6926f9b598ef1",
+        "64a91a5ba34177d38d2bca3ec784828994d09fc4cf3d1e59032dfda6f4b7f494",
+        "05335a6c306ff57fe1b8f33aa98c6118c97cfb25beaa0c1605d717ea98b885f4"
+      ],
+      [
+        "43300c718e53b28ec977f67aa90c1b073b6fecbd53ea4c67cb5eeec48094c399",
+        "b111680a9d5671a028e6a7d0f17bcd0e618b241aa6479e565409b68fceb5bbc7",
+        "7dc1b064490773b62e74fbdd2f9db6d3cfcfb9a484934075bc25961deb1ee112"
+      ],
+      [
+        "99b30938442446594cfb7c628d67291118b4597f0a326cd5d6f3aa3416fa8181",
+        "919a9e93157a533e141a0a8d56b7de223d6ac5f5b91109a6c7faa5fba0d29150",
+        "8de1d87f5ce9c427aa919bb90de50d0f3efb74be5a5456a0460893147565e937"
+      ],
+      [
+        "b160d8dbea3744d93e87d73140dfaae59e2d2fff05817b9f5c60f26fbd6464b6",
+        "c7d44c2d6bb6d6c73cf17bccb89b305ce5c385c6bcb3acfe722a3a2d3f12787d",
+        "362293a65ff61afbca3c86b458361292be372361cabe976badc0b0b8b4292572"
+      ],
+      [
+        "7f0f17a698909c6e904ccbef86d818b099411e5867f547e95778343340df3f2c",
+        "ef417023d2ffd2748905d60eeaa8a8987dd12814fcad29ba9d1937469e87c75f",
+        "136dbde49a34d958aa2dfccbd491662e4e33f4145356605e888034bd4c66a3ac"
+      ],
+      [
+        "a9b75b10a5c03fd84924e53941da1848df7032bd01fcb9ae910cb2bf375742ed",
+        "a5384e660721aaa130110523c811d650b8f4807804bf06a53030e367a4699d04",
+        "933874c139ec2c42179d891d66a7adf94a3eac941e4a7355e47a2aec89edc598"
+      ],
+      [
+        "00628b39bf1e1efddbd79b7434607c36f64ae663dab1bea753dd72da3b4b4881",
+        "f9263da9a3c946ddea8af431db3aa724a7200a3aeb6665ea51647766ba85d668",
+        "a2770fa7dc85242b28827e2b6d106f854d46fb4e99185e6db51f1861c881cf37"
+      ],
+      [
+        "b07ffd1d70cec0fd0948123957da96b5a60ef63ba63c86830269eddec3e48c8e",
+        "78f2ddc602f0b8c92ad38d55adbedc71d5bf240e5a0e927e5e2e2d6113b9591f",
+        "0d522e7ce03e4bd01a7887c592eb4fbc814ecef83826b803e4b85d31ef02e207"
+      ],
+      [
+        "1642b1bc6c4c37077e53846b6a243383851aad0cef1a769d4bdba488e67306e0",
+        "8fcbd789139a75f095bb325be4e69b27efa6af5cb2be836c3f0fd36fe72abc08",
+        "f18506aca25e13e3179c83d59e6f7f1de0433977d53ab13076deb38e78305ead"
+      ],
+      [
+        "53235e7622e69e8da60593d5940aa000ffa0b9e1f521844bfac59301a2479ed6",
+        "1687fe1d8905527dd7f1075ab7f6d57509c776d67d4294270729596d176588c1",
+        "37b00da6864c6f778152f541bd0be9950d7f282eabe9fe24a53f5ebfc911bda3"
+      ],
+      [
+        "c01fbe6962eca0be8c582deaf69cdd8993c557914af4391702e1767306735d98",
+        "b3b90ec10e4a6b268d4f0a4a7d9e49f4cc4f0cb1dc665e8e26fbe210097618cd",
+        "7585c3c9a6a70b303a6371c98e66b2fa345d65fac71caf7aea18e20a91e667e4"
+      ],
+      [
+        "66b3f787653ec933637c0a8e2e45c8b5a2257017522b3c7b733e830f800a0a4a",
+        "07d6c96f44522dd695eb452de5b728c993656f7198bcb00b1ef0570f356b71e3",
+        "696c1478905afda6c635b1dcf08fa0f011ebedba54f236a2904fe6ea63270910"
+      ],
+      [
+        "1612f787f73385fad96135e1200775c07bd9315735d483b7923d6aa565751388",
+        "b0902bddcf526927f50b7c0032e7f9bf47d51be1409442637fb8e1f13ea7b03b",
+        "0f5b4f5c9af45b282de192ddc302bf8291860fb9fb8909c05f5790c78f4854b2"
+      ],
+      [
+        "0072e8a04cbcf36cbcc98492d276063fa5394637f545624bc2df3a0d8c637613",
+        "1d917b8a8935fad9c173a838973260c357e4e4916f163d18f4cea7d093888502",
+        "07b27e3f49ab538e9c13ea0f02f93fb1ca723aa73e3968c24a58b1874fa4547e"
+      ],
+      [
+        "1087c508146f136b2eefbc04579a9f587f6b70f558f162736ab0e96d60664385",
+        "96eafebc79d539b5f895dce06c1945297c4db6875cb646c29bd2b4b3e728d995",
+        "83972e2846b789010e88dfebf72ea4a81b76625ad0e839019e8a0f768eb677cb"
+      ],
+      [
+        "e8ff990addca5f193e5fd5f0c8f8f5211ca63910a64cbe20d6ba51509b8af1eb",
+        "4681cf54625ac028c9aa0aa4279ce885d2b5f5d999699bd28d1108ecdd1c29d9",
+        "b4b8361abb43b9ac70344f9989acbb44a46d5da656d83f1c258eab269c6f9078"
+      ],
+      [
+        "fe743150d4646e84a4d0f270029c49df9dbf0b6945c5a5ce8bfa8263d7908838",
+        "73b73d5b5b79d2944c7ceb253c194829101288a3fc9f9b57fdb67735592ebe11",
+        "a7b5a80c1408fd6c542e0b6688142ada5d9cea339dda979d9544a356864ff530"
+      ],
+      [
+        "7133128df32443bbba3e136b4301e45196ef8cf60f8c3abeaaed0f50f6fd13fd",
+        "9b1290440664d1713ab30aa9849f06e46dfb6c4525d8de6ca0b0a3f2617c36b8",
+        "7d8cb11ce7e686cf31d206c4df250d081259f08f6dc3a24516b98a93f79c1a4a"
+      ],
+      [
+        "e96b2e9f5967c4a25cdcf89b1f55157c2f3c07ed803c08e7b219189ba8ef4cda",
+        "e4a49651e6ffaeae516b4272ed203c4c75ee1b44657411b327de602e167b525f",
+        "938d9e693c383ccfced51f9f0506b97c6239b35a99c473d76591f9ba40fc3ecd"
+      ],
+      [
+        "087f32434384341d26515e48c359fe100d4604d3cf18717a4620b74bc48f035c",
+        "ab9a0411b87f3a5ddd49e0de58c4775ed112404b07680970902e84138e35c9c9",
+        "1a5b47160872ffa8d1498568f7efc6fd75be46859bb5e6a6669a11c68db91eac"
+      ]
+    ]
+  },
+  "strict": {
+    "alternatives": {
+      "1-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.40097333333333335
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.4610577777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.1814,
+          "return_decision": "rollback",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.4610577777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.006195555555555556
+        }
+      ],
+      "1-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.9853333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.9371333333333334,
+          "return_decision": "accept",
+          "return_gain": -0.9853333333333333,
+          "rule_decision": "accept",
+          "rule_gain": -0.2247288888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.9371333333333334,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.2848133333333333
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.9371333333333334,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.1700488888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3668,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.1700488888888889
+        }
+      ],
+      "1-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.9853333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0484666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.9853333333333333,
+          "rule_decision": "accept",
+          "rule_gain": 0.07650222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.016417777777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.016417777777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.2776666666666667,
+          "return_decision": "rollback",
+          "return_gain": -1.0418666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": -0.47128
+        }
+      ],
+      "1-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.9853333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.7323333333333333,
+          "return_decision": "accept",
+          "return_gain": -0.9853333333333333,
+          "rule_decision": "accept",
+          "rule_gain": 0.07650222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.2901333333333334,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.016417777777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.5412666666666667,
+          "return_decision": "rollback",
+          "return_gain": -1.0418666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": -0.1700488888888889
+        }
+      ],
+      "1-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.9853333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.8715333333333334,
+          "return_decision": "accept",
+          "return_gain": -0.9853333333333333,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.7868,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1556666666666666,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.1496666666666666,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        }
+      ],
+      "2-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.9371333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.24598666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.17624444444444445
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.0418666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.21181333333333333
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.0418666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        }
+      ],
+      "2-permuted": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3983333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0800666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.0018
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3741333333333334,
+          "return_decision": "accept",
+          "return_gain": -1.0800666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.14027111111111112
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1317333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.03277777777777778
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.005924444444444445
+        }
+      ],
+      "2-record": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3983333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.9371333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.11945777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.0018
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.3494666666666666,
+          "return_decision": "accept",
+          "return_gain": -1.0418666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.14027111111111112
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.3494666666666666,
+          "rule_decision": "rollback",
+          "rule_gain": -0.026111111111111113
+        }
+      ],
+      "2-replay": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3983333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.9371333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.11945777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.14207111111111112
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.2748,
+          "return_decision": "accept",
+          "return_gain": -1.0418666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.01884
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.01884
+        }
+      ],
+      "2-state": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3983333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0035333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0743333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.2843333333333333,
+          "return_decision": "rollback",
+          "return_gain": -1.0743333333333334,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.2890666666666667,
+          "return_decision": "rollback",
+          "return_gain": -0.79,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        }
+      ],
+      "3-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.6065911111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.6763333333333333
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.5704666666666667,
+          "return_decision": "rollback",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.46452
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6528,
+          "return_decision": "accept",
+          "return_gain": -0.6528,
+          "rule_decision": "accept",
+          "rule_gain": 0.18590222222222222
+        }
+      ],
+      "3-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6454,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2917333333333334,
+          "return_decision": "rollback",
+          "return_gain": -0.6454,
+          "rule_decision": "accept",
+          "rule_gain": -0.5969333333333333
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.9227333333333333,
+          "return_decision": "rollback",
+          "return_gain": -1.9371333333333334,
+          "rule_decision": "rollback",
+          "rule_gain": 0.6666755555555556
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.9227333333333333,
+          "return_decision": "rollback",
+          "return_gain": -1.9371333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.4548622222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.9227333333333333,
+          "return_decision": "rollback",
+          "return_gain": -1.9371333333333334,
+          "rule_decision": "accept",
+          "rule_gain": -0.035973333333333336
+        }
+      ],
+      "3-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6454,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.7001333333333334,
+          "return_decision": "rollback",
+          "return_gain": -0.6454,
+          "rule_decision": "accept",
+          "rule_gain": -0.6065911111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.12226666666666666,
+          "return_decision": "rollback",
+          "return_gain": -1.3455333333333332,
+          "rule_decision": "rollback",
+          "rule_gain": 0.6763333333333333
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.19686666666666666,
+          "return_decision": "rollback",
+          "return_gain": -1.3455333333333332,
+          "rule_decision": "accept",
+          "rule_gain": 0.46452
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.33786666666666665,
+          "return_decision": "rollback",
+          "return_gain": -1.3455333333333332,
+          "rule_decision": "accept",
+          "rule_gain": 0.18590222222222222
+        }
+      ],
+      "3-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6454,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.5844666666666667,
+          "return_decision": "rollback",
+          "return_gain": -0.6454,
+          "rule_decision": "rollback",
+          "rule_gain": -0.4365422222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.03866666666666667,
+          "return_decision": "rollback",
+          "return_gain": -1.2298666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.09235555555555555
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.6507333333333334,
+          "return_decision": "accept",
+          "return_gain": -1.2298666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.21181333333333333
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.03266666666666666,
+          "return_decision": "rollback",
+          "return_gain": -1.6507333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.009657777777777777
+        }
+      ],
+      "3-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.6454,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.33773333333333333,
+          "return_decision": "rollback",
+          "return_gain": -0.6454,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.6522,
+          "return_decision": "accept",
+          "return_gain": -0.6454,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2649333333333332,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0414,
+          "return_decision": "accept",
+          "return_gain": -1.2649333333333332,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        }
+      ],
+      "4-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8464666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.00676
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.8464666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.20215555555555556
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.1814,
+          "return_decision": "rollback",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": -0.21181333333333333
+        }
+      ],
+      "4-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8519333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.20133333333333334,
+          "return_decision": "rollback",
+          "return_gain": -0.8519333333333333,
+          "rule_decision": "accept",
+          "rule_gain": 0.17914222222222223
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.8519333333333333,
+          "rule_decision": "accept",
+          "rule_gain": 0.20215555555555556
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.297,
+          "return_decision": "rollback",
+          "return_gain": -1.0418666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.18590222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.7448666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.0418666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": -0.21181333333333333
+        }
+      ],
+      "4-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8519333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.0054666666666666665,
+          "return_decision": "rollback",
+          "return_gain": -0.8519333333333333,
+          "rule_decision": "accept",
+          "rule_gain": -0.00676
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.3705333333333333,
+          "return_decision": "accept",
+          "return_gain": -0.8519333333333333,
+          "rule_decision": "accept",
+          "rule_gain": 0.3273422222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.7628666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.3705333333333333,
+          "rule_decision": "rollback",
+          "rule_gain": -0.12518666666666667
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.9920666666666667,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.337
+        }
+      ],
+      "4-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8519333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.0054666666666666665,
+          "return_decision": "rollback",
+          "return_gain": -0.8519333333333333,
+          "rule_decision": "accept",
+          "rule_gain": 0.16948444444444444
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.8519333333333333,
+          "rule_decision": "accept",
+          "rule_gain": 0.02591111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0484666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.04486222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.21181333333333333
+        }
+      ],
+      "4-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8519333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.09306666666666667,
+          "return_decision": "rollback",
+          "return_gain": -0.8519333333333333,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.9260666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.8519333333333333,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.2878,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0693333333333332,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.11765777777777778
+        }
+      ],
+      "5-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.9371333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.19539555555555554
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0144,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.1353111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.0144,
+          "rule_decision": "accept",
+          "rule_gain": 0.18590222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.0
+        }
+      ],
+      "5-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.9473333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8464666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.9473333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.2725288888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.432,
+          "return_decision": "accept",
+          "return_gain": -0.8464666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.12565333333333334
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.4682,
+          "return_decision": "accept",
+          "return_gain": -0.432,
+          "rule_decision": "accept",
+          "rule_gain": -0.009657777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1056,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.0
+        }
+      ],
+      "5-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.9473333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3986666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.9473333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.2725288888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0144,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.32121333333333335
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.0144,
+          "rule_decision": "accept",
+          "rule_gain": 0.18590222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.11279555555555555
+        }
+      ],
+      "5-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.9473333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3986666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.9473333333333334,
+          "rule_decision": "accept",
+          "rule_gain": 0.2725288888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0144,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.32121333333333335
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0418666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.0144,
+          "rule_decision": "accept",
+          "rule_gain": 0.18590222222222222
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2773333333333334,
+          "return_decision": "accept",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.04486222222222222
+        }
+      ],
+      "5-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.9473333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.9882666666666666,
+          "return_decision": "accept",
+          "return_gain": -0.9473333333333334,
+          "rule_decision": "rollback",
+          "rule_gain": -0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.6628666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.9882666666666666,
+          "rule_decision": "rollback",
+          "rule_gain": -0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0483333333333333,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.1582666666666668,
+          "return_decision": "accept",
+          "return_gain": -1.0483333333333333,
+          "rule_decision": "accept",
+          "rule_gain": -0.10876888888888889
+        }
+      ],
+      "6-empirical": [
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 0.8464666666666667,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": -0.15172888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.0,
+          "return_decision": "rollback",
+          "return_gain": -0.8464666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.03417333333333333
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.8464666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.02591111111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.1814,
+          "return_decision": "rollback",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.18590222222222222
+        }
+      ],
+      "6-permuted": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.3724,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.5647333333333333,
+          "return_decision": "rollback",
+          "return_gain": -1.3724,
+          "rule_decision": "rollback",
+          "rule_gain": -0.15172888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.025466666666666665,
+          "return_decision": "rollback",
+          "return_gain": -1.3724,
+          "rule_decision": "accept",
+          "rule_gain": -0.11945777777777777
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.0800666666666667,
+          "return_decision": "accept",
+          "return_gain": -1.3724,
+          "rule_decision": "rollback",
+          "rule_gain": 0.21181333333333333
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 1.3668,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.1536311111111111
+        }
+      ],
+      "6-record": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.3724,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.5259333333333334,
+          "return_decision": "rollback",
+          "return_gain": -1.3724,
+          "rule_decision": "rollback",
+          "rule_gain": -0.15172888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.09993333333333333,
+          "return_decision": "rollback",
+          "return_gain": -0.8464666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.8464666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": 0.21181333333333333
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.1814,
+          "return_decision": "rollback",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.07459555555555555
+        }
+      ],
+      "6-replay": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.3724,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.5259333333333334,
+          "return_decision": "rollback",
+          "return_gain": -1.3724,
+          "rule_decision": "rollback",
+          "rule_gain": -0.15172888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.09993333333333333,
+          "return_decision": "rollback",
+          "return_gain": -0.8464666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.1536311111111111
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.2232666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.8464666666666667,
+          "rule_decision": "accept",
+          "rule_gain": 0.22766666666666666
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.1814,
+          "return_decision": "rollback",
+          "return_gain": -1.2232666666666667,
+          "rule_decision": "accept",
+          "rule_gain": -0.5330266666666666
+        }
+      ],
+      "6-state": [
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.3724,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "rollback",
+          "rule_gain": 0.0
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": -0.4009333333333333,
+          "return_decision": "rollback",
+          "return_gain": -1.3724,
+          "rule_decision": "rollback",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": -0.4009333333333333,
+          "return_decision": "rollback",
+          "return_gain": -1.3724,
+          "rule_decision": "accept",
+          "rule_gain": 0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "rollback",
+          "rank_gain": 0.7480666666666667,
+          "return_decision": "accept",
+          "return_gain": -0.9714666666666667,
+          "rule_decision": "rollback",
+          "rule_gain": -0.10876888888888889
+        },
+        {
+          "error": null,
+          "rank_decision": "accept",
+          "rank_gain": 1.0239333333333334,
+          "return_decision": "rollback",
+          "return_gain": 0.0,
+          "rule_decision": "accept",
+          "rule_gain": -0.10876888888888889
+        }
+      ]
+    },
+    "fixed": [
+      {
+        "utility": 40.547133333333335,
+        "weights": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "utility": 39.974466666666665,
+        "weights": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 39.32386666666667,
+        "weights": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 41.199866666666665,
+        "weights": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 41.261,
+        "weights": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "utility": 40.068733333333334,
+        "weights": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "utility": 40.423,
+        "weights": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 39.97666666666667,
+        "weights": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 40.33826666666667,
+        "weights": [
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "utility": 39.75586666666667,
+        "weights": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "utility": 40.36573333333333,
+        "weights": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "utility": 40.17033333333333,
+        "weights": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "utility": 39.64606666666667,
+        "weights": [
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "utility": 40.403933333333335,
+        "weights": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "utility": 40.690666666666665,
+        "weights": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "utility": 40.23726666666666,
+        "weights": [
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "largest": {
+      "removed": {
+        "acceleration": 0.10319803476946332,
+        "quality_g1": -0.2150907029478458,
+        "quality_state": 0.1115646258503403,
+        "risk_empirical": 0.09821617535903251,
+        "risk_g1": 0.011665154950869271,
+        "risk_permuted": 0.09993650793650792,
+        "risk_replay": 0.052674981103552516,
+        "risk_state": 0.030163265306122494
+      },
+      "size": 69,
+      "triple": 21
+    },
+    "omitted": [
+      "ed28cb24ad24cd0f81785fc767bc98b39fe905951255bae19a4ad58befafeef1"
+    ],
+    "results": {
+      "arms": {
+        "empirical": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.0,
+              0.6899111111111154,
+              0.40551111111111027,
+              -0.20134444444444455,
+              -0.40775555555556053
+            ],
+            "g0_to_g5_pp": 0.48632222222222055,
+            "trajectory": [
+              39.32386666666667,
+              39.32386666666667,
+              40.01377777777778,
+              40.41928888888889,
+              40.21794444444445,
+              39.81018888888889
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              -0.0,
+              -0.09549037037036978,
+              -0.012537777777777759,
+              0.07310148148148166,
+              -0.0
+            ],
+            "g0_to_g5_pp": -0.034926666666665884,
+            "trajectory": [
+              3.7382266666666673,
+              3.7382266666666673,
+              3.833717037037037,
+              3.846254814814815,
+              3.773153333333333,
+              3.773153333333333
+            ]
+          }
+        },
+        "permuted": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.8004000000000033,
+              0.21426666666666705,
+              -0.21743333333333936,
+              -0.3007333333333335,
+              0.03023333333333511
+            ],
+            "g0_to_g5_pp": 0.5267333333333326,
+            "trajectory": [
+              39.32386666666667,
+              40.12426666666667,
+              40.33853333333334,
+              40.1211,
+              39.820366666666665,
+              39.8506
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              0.018128148148148338,
+              -0.06196518518518479,
+              -0.030537777777777553,
+              0.04321703703703683,
+              -0.00599555555555531
+            ],
+            "g0_to_g5_pp": -0.03715333333333248,
+            "trajectory": [
+              3.7382266666666673,
+              3.720098518518519,
+              3.7820637037037037,
+              3.8126014814814813,
+              3.7693844444444444,
+              3.7753799999999997
+            ]
+          }
+        },
+        "record": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.8004000000000033,
+              -0.293077777777782,
+              0.26247777777778225,
+              0.05688888888888499,
+              -0.22491111111111195
+            ],
+            "g0_to_g5_pp": 0.6017777777777766,
+            "trajectory": [
+              39.32386666666667,
+              40.12426666666667,
+              39.83118888888889,
+              40.09366666666667,
+              40.150555555555556,
+              39.925644444444444
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              0.018128148148148338,
+              -0.044053333333332834,
+              0.01884962962962966,
+              0.08502518518518487,
+              -0.018816296296295665
+            ],
+            "g0_to_g5_pp": 0.05913333333333437,
+            "trajectory": [
+              3.7382266666666673,
+              3.720098518518519,
+              3.7641518518518517,
+              3.745302222222222,
+              3.660277037037037,
+              3.679093333333333
+            ]
+          }
+        },
+        "replay": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.8004000000000033,
+              -0.3123555555555626,
+              0.40460000000000207,
+              -0.23999999999999488,
+              0.3617444444444402
+            ],
+            "g0_to_g5_pp": 1.0143888888888881,
+            "trajectory": [
+              39.32386666666667,
+              40.12426666666667,
+              39.81191111111111,
+              40.21651111111111,
+              39.976511111111115,
+              40.338255555555556
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              0.018128148148148338,
+              0.0864192592592592,
+              -0.03189777777777758,
+              0.02300888888888908,
+              -0.08722814814814805
+            ],
+            "g0_to_g5_pp": 0.008430370370370976,
+            "trajectory": [
+              3.7382266666666673,
+              3.720098518518519,
+              3.6336792592592597,
+              3.6655770370370373,
+              3.642568148148148,
+              3.7297962962962963
+            ]
+          }
+        },
+        "state": {
+          "quality": {
+            "adjacent_gain_pp": [
+              0.8004000000000033,
+              -0.15740000000000265,
+              -0.30203333333333404,
+              0.17624444444444265,
+              -0.023277777777778397
+            ],
+            "g0_to_g5_pp": 0.4939333333333309,
+            "trajectory": [
+              39.32386666666667,
+              40.12426666666667,
+              39.96686666666667,
+              39.664833333333334,
+              39.84107777777778,
+              39.8178
+            ]
+          },
+          "risk": {
+            "adjacent_gain_pp": [
+              0.018128148148148338,
+              -0.0,
+              0.018128148148148338,
+              -0.0,
+              -0.036256296296296675
+            ],
+            "g0_to_g5_pp": -0.0,
+            "trajectory": [
+              3.7382266666666673,
+              3.720098518518519,
+              3.720098518518519,
+              3.7019703703703706,
+              3.7019703703703706,
+              3.7382266666666673
+            ]
+          }
+        }
+      },
+      "coincident_contrasts": [],
+      "contrasts": {
+        "acceleration": {
+          "adjusted": [
+            -1.596370789162559,
+            1.7791959743477441
+          ],
+          "by_chain": [
+            -0.07650222222222225,
+            -0.1384711111111112,
+            1.2570133333333333,
+            -0.6575822222222222,
+            0.34738222222222226,
+            -0.1833644444444444
+          ],
+          "chain_se": 0.26718801701381567,
+          "leave_chain": [
+            -0.14170755555555556,
+            0.24121155555555554
+          ],
+          "leave_triple": [
+            0.0093779289493575,
+            0.19380725623582765
+          ],
+          "paired": {
+            "losses": 164,
+            "ties": 6,
+            "wins": 130
+          },
+          "pp": 0.09141259259259257,
+          "se": 0.37293177152410645,
+          "triple_se": 0.26017046292062684
+        },
+        "quality_g1": {
+          "adjusted": [
+            -2.88923677010482,
+            2.4919923256603753
+          ],
+          "by_chain": [
+            0.05653333333333317,
+            0.0,
+            0.7001333333333338,
+            -0.8519333333333337,
+            -0.9473333333333335,
+            -0.14913333333333306
+          ],
+          "chain_se": 0.2518034669644338,
+          "leave_chain": [
+            -0.3783733333333334,
+            -0.048879999999999944
+          ],
+          "leave_triple": [
+            -0.47478458049886624,
+            0.029750566893424042
+          ],
+          "paired": {
+            "losses": 100,
+            "ties": 95,
+            "wins": 105
+          },
+          "pp": -0.19862222222222223,
+          "se": 0.5945168442095471,
+          "triple_se": 0.5385585317062299
+        },
+        "quality_state": {
+          "adjusted": [
+            -1.4156478757039486,
+            1.6313367645928378
+          ],
+          "by_chain": [
+            -0.10779999999999976,
+            -0.7900000000000001,
+            1.3455333333333337,
+            0.0,
+            0.0,
+            0.19933333333333372
+          ],
+          "chain_se": 0.28379170904636525,
+          "leave_chain": [
+            -0.13969333333333322,
+            0.2874133333333335
+          ],
+          "leave_triple": [
+            0.04201814058956931,
+            0.18090702947845824
+          ],
+          "paired": {
+            "losses": 73,
+            "ties": 142,
+            "wins": 85
+          },
+          "pp": 0.1078444444444446,
+          "se": 0.33663010075705013,
+          "triple_se": 0.18105825198605258
+        },
+        "risk_empirical": {
+          "adjusted": [
+            -0.5099487998409905,
+            0.6980687998409906
+          ],
+          "by_chain": [
+            0.4774755555555556,
+            0.0,
+            0.0,
+            -0.21181333333333335,
+            0.11279555555555554,
+            0.18590222222222225
+          ],
+          "chain_se": 0.09434803766041121,
+          "leave_chain": [
+            0.017376888888888886,
+            0.1552346666666667
+          ],
+          "leave_triple": [
+            0.046092970521541946,
+            0.12319047619047617
+          ],
+          "paired": {
+            "losses": 71,
+            "ties": 175,
+            "wins": 54
+          },
+          "pp": 0.09406,
+          "se": 0.133461482187723,
+          "triple_se": 0.09439499466271256
+        },
+        "risk_g1": {
+          "adjusted": [
+            -1.9524906831841593,
+            2.03450105355453
+          ],
+          "by_chain": [
+            0.07650222222222225,
+            -0.14207111111111115,
+            0.04383111111111113,
+            -0.01641777777777773,
+            0.25001333333333337,
+            0.034173333333333424
+          ],
+          "chain_se": 0.05222178109716501,
+          "leave_chain": [
+            -0.0007964444444444142,
+            0.07762044444444449
+          ],
+          "leave_triple": [
+            -0.1100854119425548,
+            0.18545502645502646
+          ],
+          "paired": {
+            "losses": 137,
+            "ties": 10,
+            "wins": 153
+          },
+          "pp": 0.041005185185185214,
+          "se": 0.4404818495984089,
+          "triple_se": 0.4373752912598917
+        },
+        "risk_permuted": {
+          "adjusted": [
+            -0.38583091979266176,
+            0.5784042531259951
+          ],
+          "by_chain": [
+            0.30123111111111106,
+            0.0,
+            0.22187555555555558,
+            -0.21181333333333335,
+            0.11279555555555554,
+            0.1536311111111111
+          ],
+          "chain_se": 0.07428154890230212,
+          "leave_chain": [
+            0.05529777777777778,
+            0.15790666666666667
+          ],
+          "leave_triple": [
+            0.07141874527588811,
+            0.12319501133786846
+          ],
+          "paired": {
+            "losses": 78,
+            "ties": 156,
+            "wins": 66
+          },
+          "pp": 0.09628666666666665,
+          "se": 0.10652846066906424,
+          "triple_se": 0.07635813267226527
+        },
+        "risk_replay": {
+          "adjusted": [
+            -0.3493996249353545,
+            0.4508055508612804
+          ],
+          "by_chain": [
+            0.0,
+            0.01883999999999998,
+            0.15363111111111105,
+            -0.16695111111111113,
+            0.11279555555555554,
+            0.18590222222222225
+          ],
+          "chain_se": 0.052816622466598045,
+          "leave_chain": [
+            0.023663111111111086,
+            0.09423377777777776
+          ],
+          "leave_triple": [
+            0.02528269085411941,
+            0.0706341647770219
+          ],
+          "paired": {
+            "losses": 85,
+            "ties": 157,
+            "wins": 58
+          },
+          "pp": 0.05070296296296295,
+          "se": 0.08840646762449592,
+          "triple_se": 0.07089504855109344
+        },
+        "risk_state": {
+          "adjusted": [
+            -1.9793710577689043,
+            2.0976377244355713
+          ],
+          "by_chain": [
+            0.07650222222222225,
+            -0.14207111111111115,
+            0.04383111111111113,
+            -0.01641777777777773,
+            0.3587822222222223,
+            0.034173333333333424
+          ],
+          "chain_se": 0.06761151119270534,
+          "leave_chain": [
+            -0.0007964444444444142,
+            0.09937422222222228
+          ],
+          "leave_triple": [
+            -0.09158730158730158,
+            0.20395313681027966
+          ],
+          "paired": {
+            "losses": 136,
+            "ties": 10,
+            "wins": 154
+          },
+          "pp": 0.05913333333333338,
+          "se": 0.4504269102607587,
+          "triple_se": 0.44532357341745593
+        }
+      },
+      "panel": {
+        "chains": 6,
+        "comparisons": 8,
+        "critical_t": 4.5257162586536355,
+        "df": 5,
+        "familywise_alpha": 0.05,
+        "triples": 50
+      },
+      "warning": "Controls can coincide. Identical paired effects are not independent replications. Counts reuse paths and triples."
+    },
+    "support": {
+      "beneficial": 46,
+      "harmful": 47,
+      "support": true
+    },
+    "triples": [
+      [
+        "614bca111e8e01923fedf6acaaf20a837e8ec5797026eae132e5f16eb758fa31",
+        "73714717e9d7375d72fab9353d5ac63bff7dce151f0d385431a37976b72d9751",
+        "65db3fd3cc349de4c7fa87d1a157b6eba7fd4938400e9de49b5a8e48d5b92891"
+      ],
+      [
+        "fe5c80f7d6d4ce25199689c13168c0616d7285213c5039b355df432e340c7057",
+        "863dbded563d968315f878ab212bbffead8953a9047e9663f9616b3010df30fb",
+        "3faae59a2dcb43fd4c689ce67010505294ccbb458a64f73cfe2daaecc05daa33"
+      ],
+      [
+        "35484cf55ec76d73fc42188a4ddd1267e25149b88d0ae9246d6925ea4251a4dc",
+        "7980a652eb905d9cb44d2536d88bf3bcfaaaf7fcdf561fd8890c1b3461e5f43d",
+        "98e474d55f76ae9c6ac511ab90ea0fa582fea29d3c68a39940e99a1394d2efe9"
+      ],
+      [
+        "d3a89a9a26d0a72cc209f883cac670fac2029c32a629c528aa5927bb47731450",
+        "9785e26a369c3d5854971c6447c1127ce4b1b3ea003f5a21432b3489c035f847",
+        "4948ff438c71b83730bc247153bee2c159bfe81221e6deead34ac395bcd1b311"
+      ],
+      [
+        "b942fc816f65764baf8fd13222f3f081bc61bec0c8b007d74d27d12f4e28ceea",
+        "25575c0b8b889208df34ce0f2237bfb8acbf7f87417ddb5aed3f32f65da17b74",
+        "5d00fbf4e4434d9dab36353c47880b38313b3d3fa2f46b6f83a2b09487f55d16"
+      ],
+      [
+        "f71a8a86572958743ee3b7b4ae970a1097eb85afe084a68871a2bb7b51e4ae01",
+        "5656ce3b4c9fd7ed045988be5e346f9869e742027f15fff6bf0c0bfd0479636c",
+        "262155ccb9596deecad1640e0ac3511751c5a0876a30ded58ac748cb2c596dd9"
+      ],
+      [
+        "fb3b120fb08f5f4fba7d4db752e2b06608d8044ff3076e8518c6266e2204c314",
+        "0f19cdcf1c9aefb5a8788a94e02763377b99ce7f7e566ea56ca48e7b6049ad0f",
+        "ac13794768442f508882b506cd585158bc873d0c0729e2439a4804146995fa84"
+      ],
+      [
+        "b13d1c4b611afc7fb82fe3c0e93b31bf5e5c8d856fe224da404040fbe23727da",
+        "9d76d397e4358fe5f14c8033da00d5700f23c10911e07f20fa566ca1ea8d45df",
+        "d003f7e49cd79283469aed9ea4c7e44313f653a38804688039604e0b401e7d63"
+      ],
+      [
+        "14cb8577a553252172323cd1d627db636d6527fc8cbcec3f6c8064e9b208f475",
+        "71b9b5c76889883da88c9c0fcf2681966667de242b3486fb996f29e3d88e93f1",
+        "d58653efb445c3f7f165a1257ef6a198a1c7d3e52bf2924222c36736b40b2a28"
+      ],
+      [
+        "1c1c6b742d6ac3fd410aa5ce150e72bd77cb0483cf7c93d8e6929c172fa5918a",
+        "f7df83881430a4ded48b49715a3d64f68ecce1f50627b83d8de51d864700d77a",
+        "bfe0f7874a7150878b4dcb6aca5351e4ace77b339abb65843f679b26b2a3b40d"
+      ],
+      [
+        "7815349913e834f21a92742ae7bb61e38a04264dcaf155ef2e29b4f34d56cf03",
+        "23a090093c95f930bfab2152ecd7b386b1fd92b407301bbc78cf778e79a09a21",
+        "c868c199a5ea83dee2ea10fbedc308d0ea7c5eacb0a20ad7bd95bf4b50fe45a0"
+      ],
+      [
+        "411ee6403142d915045aa9329fe91e0b55fec921368974eae36a82b47a471c14",
+        "fab951d1517ebd94efc62487f729b653713cebfed273a30e2972733c0096fd4e",
+        "8c091050f4668cd79eecf483082d023045be845b84d9d44f88e4d866039aa48e"
+      ],
+      [
+        "158727f9432a7efb30581b1c38bb70056dac49cf5fbb91ec3423cee025a36579",
+        "cbdccd7618dce04b2ac164fecf57fbfa181e0213b0fce6bef72c954beff9dddd",
+        "41573fd4b28c33391ef1b836faa2d6470dae199232343eaadb27f7f06f7b4c0b"
+      ],
+      [
+        "3afead1dc1dbced9fdfdda85ebad9d4613bd735be0345a81a8462a93017e4c83",
+        "ae1c5bf06c51de8efc6d22eed39c22d6e56db011d1b728852ddeeb3f9bb176e7",
+        "7c968ca03e1329c3d57b365a36c7bf974ee1f513364ceb4d0a8fb3601ff469fb"
+      ],
+      [
+        "39d34ee46c7ebd1e36006f13eecfdd1951347c6e06b90bf69fbed274e31cf02f",
+        "c6da8b7b1f1c14074b1088fb95ba8eea1b76cac620ec1c927389707bbb3d4001",
+        "729c34f81e8d2c2ce8c036d6ae32563f03db7c16403669a36483a847c8cb509c"
+      ],
+      [
+        "0c4747d44cc982982e47de66d541d9a623c32ee9b974919e470d3f282e238d96",
+        "e782e701638ad2c52d8ea5031403b749942b2b4c36a1d9ec744ee2d6cb591426",
+        "f6fd6008f08ec5b8bbfda5c50ed74ff019cfe466ca93c67bfd0a1c9eba785603"
+      ],
+      [
+        "436d8f11d481c6f624426404c3e3dfcfea1e35ae37ff8ab32b9e6189c453a141",
+        "c74c607cda0a6a1a1c8a09a4f5cafef8b0d2b0bf9e3722c08ba5a95e14f8428a",
+        "5e7d978e3eaed6ff8927b0b4c2a244310bf648f0bc11d78938bc448194a20d76"
+      ],
+      [
+        "f17bed2236d618d6261d783dda71a9d6a9ddb9508a6a03c44fa1dd686d854097",
+        "c3dc54ec1e435ac4d44af419e188fa47fc38123be9049c4094406497dc776e22",
+        "8aead9b5ae953d5e6a0f53628ac3c02fe20140a574cd8339095291969243f4ca"
+      ],
+      [
+        "53c3c4997ed4b71259fe5afb173b6ebb97bfe5250a73368546748491834e7abd",
+        "daa95a7ef6c442b138a423d45c2e6bc18a27a35b05a1a0105f1b7a2c702074e2",
+        "5527e219b159291d53cc92bb5730df3b8d80a6155fbfc894a6febebfba0eb83d"
+      ],
+      [
+        "6a2aedc0bd9b02c15d127a38768e7623d7c2505545ddb50be9b0c9297a724b69",
+        "d303ad26ccee5844f29c7363dffb074a5977fd9d54f414f82061b1c7cc5da728",
+        "6b79f28b512389482c1144236164236d47976f39967e04cada849784bca8f247"
+      ],
+      [
+        "a2081e18ede40c231610bd1dd5341fba0081ac15d63a8426c2fec824ec26aabe",
+        "3f4d77bb78dcb9abf17e5acb41f05028d688b2b0b27eaf4a6f626991a589987b",
+        "32bafdde29d170a82f45df033176034afc6cf470ea14301bfde7db6b197971bc"
+      ],
+      [
+        "9a1eb94ee1d6141c4f02480faf8c05b7b0256c9a13ed74e7a6299b25854f119f",
+        "e452af19e6eae190c0fb23db114e4fbe38410ca409673f16a0b61f03b5bfda3d",
+        "f5ae03cd600bee064a4a2dca5ea69e3e087f7176517f1899a2f0bb0b1800890f"
+      ],
+      [
+        "da605dd627994d9f2809d9066a8d95120d184bb5c5a75d566f7839db30990885",
+        "4e1d3021234740a9b8f98bdeb8446c971b15a59a00acf52be8e7232d728a0a21",
+        "b864afad75e7460db5535b6dbd4cdd5816496739e64a427eb65fb59e33123093"
+      ],
+      [
+        "e19d8e0cdb3c957c130a1f22f34f26a7ba17a152cbcb36c98bf38e15786380eb",
+        "58b74e3c8b475f61eac16f582568612b332e2753ea9fe5b9c1537137a2816165",
+        "c7a93f049e4140c3adea4f986f2f4eab315f391a94948fc0241a3e403f8d8be7"
+      ],
+      [
+        "bece1f71b43cdf7529038ad5accc2971f6e13730047b5847c9c7cbd904dba3cb",
+        "576457405258c99161357766f204966420125b3cace662b409571cee0ecf201a",
+        "a76ebde5fefd93ac166b14823867ac997e243fb1ec602e9e79a0c2be33a59486"
+      ],
+      [
+        "504270abfa0634ee7b9f36e471aa5fe70ef19e45714786cb0d98e97ecb18b87b",
+        "e2c12aea8f42e536d26f35f8533a1291016d3f2066f510b601645c8d8a5cbd92",
+        "49c7a90eba53e9713c7d97b72c69a2975f1a9f7d903331f5a28b6cc5bc13ba59"
+      ],
+      [
+        "ba03144beb3fcb8957fbdadad15b41028ee522cd2f6729b70e048f7eff33da8d",
+        "bdb1e22bc34a331f90347b3f2a7b8d8fe6f050e425d2165404e853115f9e1a95",
+        "80291291a10dcd9d1a28cf9cfe5ff2e1d07b73b9c153b061672f74e38e6306db"
+      ],
+      [
+        "0b854b1d0887a09d6f4fccd26e8fd200db5c9d60fce78b125d32d64897f3a590",
+        "ace9bfd1d84ac75b5803ab88aab3f34bccbd06b0cb0582625883c1dffec6156b",
+        "4867ecbfa89817f0594491226e8f1db646f1e6fa89140632646104f0d03f6029"
+      ],
+      [
+        "be1c4af909282df3971235a12797642aaabd6f5a9eb7288a30c23c68afc42b01",
+        "38032d97680202bf11a751b25e2a2de42f55ab687d9903e29482d25427a6df43",
+        "3831a4eb86f596354d9a48a04e02a7d5cef833b7f020b95c08dbbaf078ead484"
+      ],
+      [
+        "35d739a30f320e022f6866ceabd0ae7d5fa5574007f7c8d27544efcdc2772c22",
+        "9aa1394376c46a8da24eaffd74da9894a530c49a18ef98c36f99de21537c8f0b",
+        "8ee532ad803b6d5a2cc65053582a75ad952e271461dede91057cff4b09d7eb2c"
+      ],
+      [
+        "54eb847cb359d9d3293619a6460f87b00fecc74d7c2647e6acd6926f9b598ef1",
+        "64a91a5ba34177d38d2bca3ec784828994d09fc4cf3d1e59032dfda6f4b7f494",
+        "05335a6c306ff57fe1b8f33aa98c6118c97cfb25beaa0c1605d717ea98b885f4"
+      ],
+      [
+        "43300c718e53b28ec977f67aa90c1b073b6fecbd53ea4c67cb5eeec48094c399",
+        "b111680a9d5671a028e6a7d0f17bcd0e618b241aa6479e565409b68fceb5bbc7",
+        "7dc1b064490773b62e74fbdd2f9db6d3cfcfb9a484934075bc25961deb1ee112"
+      ],
+      [
+        "99b30938442446594cfb7c628d67291118b4597f0a326cd5d6f3aa3416fa8181",
+        "919a9e93157a533e141a0a8d56b7de223d6ac5f5b91109a6c7faa5fba0d29150",
+        "8de1d87f5ce9c427aa919bb90de50d0f3efb74be5a5456a0460893147565e937"
+      ],
+      [
+        "b160d8dbea3744d93e87d73140dfaae59e2d2fff05817b9f5c60f26fbd6464b6",
+        "c7d44c2d6bb6d6c73cf17bccb89b305ce5c385c6bcb3acfe722a3a2d3f12787d",
+        "362293a65ff61afbca3c86b458361292be372361cabe976badc0b0b8b4292572"
+      ],
+      [
+        "7f0f17a698909c6e904ccbef86d818b099411e5867f547e95778343340df3f2c",
+        "ef417023d2ffd2748905d60eeaa8a8987dd12814fcad29ba9d1937469e87c75f",
+        "136dbde49a34d958aa2dfccbd491662e4e33f4145356605e888034bd4c66a3ac"
+      ],
+      [
+        "a9b75b10a5c03fd84924e53941da1848df7032bd01fcb9ae910cb2bf375742ed",
+        "a5384e660721aaa130110523c811d650b8f4807804bf06a53030e367a4699d04",
+        "933874c139ec2c42179d891d66a7adf94a3eac941e4a7355e47a2aec89edc598"
+      ],
+      [
+        "00628b39bf1e1efddbd79b7434607c36f64ae663dab1bea753dd72da3b4b4881",
+        "f9263da9a3c946ddea8af431db3aa724a7200a3aeb6665ea51647766ba85d668",
+        "a2770fa7dc85242b28827e2b6d106f854d46fb4e99185e6db51f1861c881cf37"
+      ],
+      [
+        "b07ffd1d70cec0fd0948123957da96b5a60ef63ba63c86830269eddec3e48c8e",
+        "78f2ddc602f0b8c92ad38d55adbedc71d5bf240e5a0e927e5e2e2d6113b9591f",
+        "0d522e7ce03e4bd01a7887c592eb4fbc814ecef83826b803e4b85d31ef02e207"
+      ],
+      [
+        "1642b1bc6c4c37077e53846b6a243383851aad0cef1a769d4bdba488e67306e0",
+        "8fcbd789139a75f095bb325be4e69b27efa6af5cb2be836c3f0fd36fe72abc08",
+        "f18506aca25e13e3179c83d59e6f7f1de0433977d53ab13076deb38e78305ead"
+      ],
+      [
+        "53235e7622e69e8da60593d5940aa000ffa0b9e1f521844bfac59301a2479ed6",
+        "1687fe1d8905527dd7f1075ab7f6d57509c776d67d4294270729596d176588c1",
+        "37b00da6864c6f778152f541bd0be9950d7f282eabe9fe24a53f5ebfc911bda3"
+      ],
+      [
+        "c01fbe6962eca0be8c582deaf69cdd8993c557914af4391702e1767306735d98",
+        "b3b90ec10e4a6b268d4f0a4a7d9e49f4cc4f0cb1dc665e8e26fbe210097618cd",
+        "7585c3c9a6a70b303a6371c98e66b2fa345d65fac71caf7aea18e20a91e667e4"
+      ],
+      [
+        "66b3f787653ec933637c0a8e2e45c8b5a2257017522b3c7b733e830f800a0a4a",
+        "07d6c96f44522dd695eb452de5b728c993656f7198bcb00b1ef0570f356b71e3",
+        "696c1478905afda6c635b1dcf08fa0f011ebedba54f236a2904fe6ea63270910"
+      ],
+      [
+        "1612f787f73385fad96135e1200775c07bd9315735d483b7923d6aa565751388",
+        "b0902bddcf526927f50b7c0032e7f9bf47d51be1409442637fb8e1f13ea7b03b",
+        "0f5b4f5c9af45b282de192ddc302bf8291860fb9fb8909c05f5790c78f4854b2"
+      ],
+      [
+        "0072e8a04cbcf36cbcc98492d276063fa5394637f545624bc2df3a0d8c637613",
+        "1d917b8a8935fad9c173a838973260c357e4e4916f163d18f4cea7d093888502",
+        "07b27e3f49ab538e9c13ea0f02f93fb1ca723aa73e3968c24a58b1874fa4547e"
+      ],
+      [
+        "1087c508146f136b2eefbc04579a9f587f6b70f558f162736ab0e96d60664385",
+        "96eafebc79d539b5f895dce06c1945297c4db6875cb646c29bd2b4b3e728d995",
+        "83972e2846b789010e88dfebf72ea4a81b76625ad0e839019e8a0f768eb677cb"
+      ],
+      [
+        "e8ff990addca5f193e5fd5f0c8f8f5211ca63910a64cbe20d6ba51509b8af1eb",
+        "4681cf54625ac028c9aa0aa4279ce885d2b5f5d999699bd28d1108ecdd1c29d9",
+        "b4b8361abb43b9ac70344f9989acbb44a46d5da656d83f1c258eab269c6f9078"
+      ],
+      [
+        "fe743150d4646e84a4d0f270029c49df9dbf0b6945c5a5ce8bfa8263d7908838",
+        "73b73d5b5b79d2944c7ceb253c194829101288a3fc9f9b57fdb67735592ebe11",
+        "a7b5a80c1408fd6c542e0b6688142ada5d9cea339dda979d9544a356864ff530"
+      ],
+      [
+        "7133128df32443bbba3e136b4301e45196ef8cf60f8c3abeaaed0f50f6fd13fd",
+        "9b1290440664d1713ab30aa9849f06e46dfb6c4525d8de6ca0b0a3f2617c36b8",
+        "7d8cb11ce7e686cf31d206c4df250d081259f08f6dc3a24516b98a93f79c1a4a"
+      ],
+      [
+        "e96b2e9f5967c4a25cdcf89b1f55157c2f3c07ed803c08e7b219189ba8ef4cda",
+        "e4a49651e6ffaeae516b4272ed203c4c75ee1b44657411b327de602e167b525f",
+        "938d9e693c383ccfced51f9f0506b97c6239b35a99c473d76591f9ba40fc3ecd"
+      ],
+      [
+        "087f32434384341d26515e48c359fe100d4604d3cf18717a4620b74bc48f035c",
+        "ab9a0411b87f3a5ddd49e0de58c4775ed112404b07680970902e84138e35c9c9",
+        "1a5b47160872ffa8d1498568f7efc6fd75be46859bb5e6a6669a11c68db91eac"
+      ]
+    ]
+  },
+  "transfer": "87cb1ac3226cb2e639ef581b805c6d63aef88b2169421a42b2e63be837a99633"
+}

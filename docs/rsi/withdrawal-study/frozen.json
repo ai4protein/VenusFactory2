@@ -1,0 +1,15 @@
+{
+  "docs/rsi/decision-memory/decisions.json": "7896bde746d3cc0f8573a445aa1fc9f4f4c5afe31f9a783a73636774f65a4120",
+  "docs/rsi/decision-memory/dispatch.json": "cdfc9837d82e5ea47d79d1bf830c5f050ae3a8032a1234b644052943dad44ad8",
+  "docs/rsi/decision-memory/forks/locked.json": "d1ace3aefd0376ab2b4f67bcbe7f478f18bd9c64fd6b4e7ceac488c15da76ff1",
+  "docs/rsi/decision-memory/locked.json": "af971d0ce63dd5f7d7984614ec53d0772fd676a06e863f672eb24fe9dc8ca2db",
+  "docs/rsi/withdrawal-study/PROTOCOL.md": "79fa47d01980ea7674491af13dbfd1b006faee48637c78391d8a590f4dc6f915",
+  "docs/rsi/withdrawal-study/inventory.json": "144d3d11d6d03e8cb4f608363f4e55ab07885b8d17cd78a158c9fee297007fab",
+  "docs/rsi/withdrawal-study/sources.md": "bb0135097d134296e96dd93d5f656266c1564bc11c0d24d9eac0a300daabac5f",
+  "scripts/evidence_lab/check_withdrawal.py": "842fc2b0df96c1c7fdd4f1b80a52e2b98050c984f975b88d402bb48e5cf39055",
+  "scripts/evidence_lab/memory_challenge.py": "55f74fd64eb41bd6f8398c2b24184458c50bd418c798bbe60a0c5c75dedc8bb0",
+  "scripts/evidence_lab/run_withdrawal.py": "fa7c352e5c36ec4afaf25838e1973f11c5b3b4bb366db292a086775e23e5256d",
+  "scripts/evidence_lab/score_memory.py": "5cb4b3d5de7ea841c96b4e3f26ad0fb9a8389f19fe10c6600ba4ada66f492576",
+  "scripts/evidence_lab/trec_inventory.py": "0cf4b7d75d24c772b8d8ee272915846237a1431631b3c8d0f422fe06dc0fceb2",
+  "scripts/evidence_lab/withdrawal.py": "ff9ba2f67a4c55f0d17d984dfde402408ae6fd9a9809a36ed5ba33d526f4bef3"
+}

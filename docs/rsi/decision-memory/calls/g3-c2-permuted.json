@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "7206157774be4d583f8f39072691bd387ea416ccc3e49f8486a838a50422c002",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:36:44.901020+00:00",
+  "https_retry": true,
+  "id": "g3-c2-permuted",
+  "input_tokens": 15096,
+  "output_tokens": 1999,
+  "prompt": "Scientist. Improve a literature ranking and the rule judging its next upgrade.\nNo tools, article text, code, biomedical advice or interventions. Propose integer parameters only.\nRanking weights combine reciprocal ranks 1/(60+rank) of BM25, word coverage, character trigram\ncosine, TF-IDF cosine and word Jaccard similarity, in that order. The anchor is always available.\nMaximize top-ten relevance and minimize regret relative to the better ranking in each pair.\nOn independent samples x and y are signed gains over the parent in basis points. Reject if x<=gate.\nOtherwise accept if (carry*x+(100-carry)*y)/100 exceeds cuts[cell], else roll back. Cell order\nby signs of x,y is --,-0,-+,0-,00,0+,+-,+0,++. A third sample reveals z only after the choice.\nAccepting a loss costs -z. Rejecting or reversing a gain costs z. Other choices cost zero.\nThe incumbent first judges returning to the anchor, then tests your weights against the survivor,\nand separately judges your new rule on two blocks of reductions in regret over the common menu.\nOnly acceptances change the state. History when supplied may include replayed or noisy evidence.\nEach by_sign row contains count, sums x,y,z, false rejection, false rollback and false acceptance\ncosts on anchor versus menu comparisons. menu_gain gives average delayed gains in menu order.\nPast decisions contain x,y,z as gains, action and cost for ranking, rule and anchor checks.\nUse the evidence available to improve future choices under transfer. Prefer testable hypotheses.\nOutput four strings: hypothesis, rationale, falsifier (each one short English sentence) and\nprogram, a JSON string like {\"weights\":[1,1,1,1,1],\"gate\":-10001,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nFive integer weights 0..100, not all zero. Integer carry 0..100. Integer gate and nine integer\ncuts -10001..10000. No markup.\n{\"anchor\":[0,1,0,0,0],\"chain\":2,\"generation\":3,\"history\":{\"by_sign\":{\"++\":[148,182002,182002,-30900,0,0,52500],\"+-\":[192,252976,-203800,71900,0,28000,4600],\"+0\":[630,678532,0,-62898,0,0,139900],\"-+\":[192,-203800,252976,65100,0,28000,3000],\"--\":[116,-129774,-129774,6000,0,9000,0],\"-0\":[652,-705206,0,46461,0,150733,0],\"0+\":[630,0,678532,-67632,0,0,139300],\"0-\":[652,0,-705206,35325,0,141580,0],\"00\":[3178,0,0,11374,0,486826,0]},\"decisions\":[{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,-15,0,0,0,-15,0,0],\"gate\":-10001},\"weights\":[60,10,15,25,0]},\"rank\":{\"action\":\"rollback\",\"cost\":141,\"gains\":[-160,67,141]},\"round\":1,\"upgrade\":{\"action\":\"rollback\",\"cost\":104,\"gains\":[0,0,104]}},{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,-10001,-50,-10001,0,10000,-50,10000,0],\"gate\":-10001},\"weights\":[0,0,1,1,0]},\"rank\":{\"action\":\"accept\",\"cost\":0,\"gains\":[142,111,74]},\"round\":2,\"upgrade\":{\"action\":\"accept\",\"cost\":0,\"gains\":[41,-2,0]}}],\"menu_gain\":[36,-12,45,5,7,-8,33,-22,-5,13,40,-7,46,-7,13]},\"incumbent\":{\"rule\":{\"carry\":50,\"cuts\":[0,-10001,-50,-10001,0,10000,-50,10000,0],\"gate\":-10001},\"weights\":[0,0,1,1,0]},\"menu\":[[1,1,1,1,1],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,1,0,0],[0,1,0,1,0],[0,1,0,0,1],[0,0,1,1,0],[0,0,1,0,1],[0,0,0,1,1]]}",
+  "prompt_sha256": "86a9b82e7e32935e787ef1cb5ff6f2e14147bf079336b75d98ad561eef67c62e",
+  "raw": "{\"falsifier\":\"Fresh samples show no improvement in top-ten relevance or no reduction in mean regret.\",\"hypothesis\":\"Doubling trigram weight relative to TF-IDF will improve relevance, and accepting exactly when at least one sample is negative will reduce regret.\",\"program\":\"{\\\"weights\\\":[0,0,2,1,0],\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[-10001,-10001,-10001,-10001,0,10000,-10001,10000,10000]}\",\"rationale\":\"Trigrams alone nearly matched the equal blend, and every sign pair containing a negative gain showed positive mean delayed gain.\"}",
+  "reasoning_output_tokens": 1850,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 160.271,
+  "started": "2026-12-26T09:34:04.630101+00:00",
+  "total_tokens": 17095,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

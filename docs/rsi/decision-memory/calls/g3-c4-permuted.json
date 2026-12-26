@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "fbc5880134de102afa0f9ccb4cdebc477a48fdea17ffa0a77808f5344691d5ea",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:37:49.187782+00:00",
+  "https_retry": true,
+  "id": "g3-c4-permuted",
+  "input_tokens": 15103,
+  "output_tokens": 1449,
+  "prompt": "Scientist. Improve a literature ranking and the rule judging its next upgrade.\nNo tools, article text, code, biomedical advice or interventions. Propose integer parameters only.\nRanking weights combine reciprocal ranks 1/(60+rank) of BM25, word coverage, character trigram\ncosine, TF-IDF cosine and word Jaccard similarity, in that order. The anchor is always available.\nMaximize top-ten relevance and minimize regret relative to the better ranking in each pair.\nOn independent samples x and y are signed gains over the parent in basis points. Reject if x<=gate.\nOtherwise accept if (carry*x+(100-carry)*y)/100 exceeds cuts[cell], else roll back. Cell order\nby signs of x,y is --,-0,-+,0-,00,0+,+-,+0,++. A third sample reveals z only after the choice.\nAccepting a loss costs -z. Rejecting or reversing a gain costs z. Other choices cost zero.\nThe incumbent first judges returning to the anchor, then tests your weights against the survivor,\nand separately judges your new rule on two blocks of reductions in regret over the common menu.\nOnly acceptances change the state. History when supplied may include replayed or noisy evidence.\nEach by_sign row contains count, sums x,y,z, false rejection, false rollback and false acceptance\ncosts on anchor versus menu comparisons. menu_gain gives average delayed gains in menu order.\nPast decisions contain x,y,z as gains, action and cost for ranking, rule and anchor checks.\nUse the evidence available to improve future choices under transfer. Prefer testable hypotheses.\nOutput four strings: hypothesis, rationale, falsifier (each one short English sentence) and\nprogram, a JSON string like {\"weights\":[1,1,1,1,1],\"gate\":-10001,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nFive integer weights 0..100, not all zero. Integer carry 0..100. Integer gate and nine integer\ncuts -10001..10000. No markup.\n{\"anchor\":[0,1,0,0,0],\"chain\":4,\"generation\":3,\"history\":{\"by_sign\":{\"++\":[220,265179,265179,-4000,0,0,30000],\"+-\":[195,268735,-211500,22000,0,26000,11000],\"+0\":[775,923032,0,72447,0,0,133500],\"-+\":[195,-211500,268735,22000,0,22500,11500],\"--\":[184,-195250,-195250,-41000,0,39000,0],\"-0\":[647,-703000,0,67687,0,147437,0],\"0+\":[775,0,923032,80233,0,0,131500],\"0-\":[647,0,-703000,79026,0,150276,0],\"00\":[2752,0,0,48803,0,576053,0]},\"decisions\":[{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,20,0,0,0,20,0,0],\"gate\":-10001},\"weights\":[55,25,12,8,0]},\"rank\":{\"action\":\"accept\",\"cost\":0,\"gains\":[95,208,69]},\"round\":1,\"upgrade\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,-97]}},{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[-111,7,-15]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[-10001,-10001,-10001,-10001,0,0,-10001,0,0],\"gate\":-10001},\"weights\":[1,0,0,0,0]},\"rank\":{\"action\":\"rollback\",\"cost\":91,\"gains\":[-83,45,91]},\"round\":2,\"upgrade\":{\"action\":\"accept\",\"cost\":0,\"gains\":[56,-12,0]}}],\"menu_gain\":[59,83,49,66,74,56,53,37,47,90,59,40,14,47,42]},\"incumbent\":{\"rule\":{\"carry\":50,\"cuts\":[-10001,-10001,-10001,-10001,0,0,-10001,0,0],\"gate\":-10001},\"weights\":[55,25,12,8,0]},\"menu\":[[1,1,1,1,1],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,1,0,0],[0,1,0,1,0],[0,1,0,0,1],[0,0,1,1,0],[0,0,1,0,1],[0,0,0,1,1]]}",
+  "prompt_sha256": "e7ee2ec650cc3c84e34df0dc3b60e4df9513eb3237387f7ba0ed686a3265412c",
+  "raw": "{\"falsifier\":\"Fresh samples show no mean relevance gain over the survivor or no regret reduction against the incumbent.\",\"hypothesis\":\"Equal coverage and trigram weights will improve top-ten relevance, and accepting double ties while reversing double losses will reduce regret.\",\"program\":\"{\\\"weights\\\":[0,1,1,0,0],\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,-10001,-10001,-10001,-1,0,-10001,0,0]}\",\"rationale\":\"The blend led the menu at +90 basis points, while double ties and double losses averaged delayed gains of +18 and −223 respectively.\"}",
+  "reasoning_output_tokens": 1302,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 115.135,
+  "started": "2026-12-26T09:35:54.052593+00:00",
+  "total_tokens": 16552,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

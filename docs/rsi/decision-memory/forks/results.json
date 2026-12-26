@@ -1,0 +1,4113 @@
+{
+  "groups": {
+    "all": {
+      "anchor_check_disagreements": 0,
+      "both_valid": 24,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "pairs": 24,
+      "proposed": {
+        "action_changes": 11264,
+        "choice_changes": 11264,
+        "comparisons": 108000,
+        "credit_triples_changed": 202,
+        "equal_parameters": 7,
+        "equal_rules": 11,
+        "equal_weights": 15,
+        "proportional_weights": 17,
+        "quality": {
+          "by_chain": {
+            "1": 0.01275,
+            "2": 0.007666666666666666,
+            "3": 0.18765,
+            "4": 0.07505,
+            "5": -0.07526666666666666,
+            "6": 0.0
+          },
+          "leave_chain": [
+            0.00404,
+            0.05662333333333333
+          ],
+          "leave_triple": [
+            0.02401077097505669,
+            0.044087301587301585
+          ],
+          "paired": {
+            "losses": 2,
+            "ties": 17,
+            "wins": 5
+          },
+          "pp": 0.03464166666666667,
+          "record": 58.35353611111111,
+          "replay": 58.318894444444446
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.009002222222222222,
+            "2": 0.008024444444444445,
+            "3": -0.07468444444444444,
+            "4": 0.06876,
+            "5": -0.05806666666666667,
+            "6": 0.13644777777777778
+          },
+          "leave_chain": [
+            -0.009392888888888888,
+            0.03283355555555555
+          ],
+          "leave_triple": [
+            -0.0003713151927437642,
+            0.022209939531368104
+          ],
+          "paired": {
+            "losses": 4,
+            "ties": 13,
+            "wins": 7
+          },
+          "pp": 0.01491388888888889,
+          "record": 3.267577962962963,
+          "replay": 3.282491851851852
+        }
+      },
+      "rank_disagreements": 2,
+      "retained": {
+        "action_changes": 8844,
+        "choice_changes": 8844,
+        "comparisons": 108000,
+        "credit_triples_changed": 138,
+        "equal_parameters": 12,
+        "equal_rules": 15,
+        "equal_weights": 19,
+        "proportional_weights": 20,
+        "quality": {
+          "by_chain": {
+            "1": 0.0,
+            "2": 0.27221666666666666,
+            "3": 0.07461666666666666,
+            "4": 0.0,
+            "5": -0.33981666666666666,
+            "6": 0.0
+          },
+          "leave_chain": [
+            -0.05304,
+            0.06936666666666666
+          ],
+          "leave_triple": [
+            -0.006601473922902494,
+            0.0073327664399092975
+          ],
+          "paired": {
+            "losses": 2,
+            "ties": 20,
+            "wins": 2
+          },
+          "pp": 0.0011694444444444445,
+          "record": 58.00105555555555,
+          "replay": 57.99988611111111
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.07468444444444444,
+            "2": 0.017193333333333335,
+            "3": -0.07468444444444444,
+            "4": 0.1491888888888889,
+            "5": -0.05806666666666667,
+            "6": 0.12672333333333333
+          },
+          "leave_chain": [
+            0.01717,
+            0.06194466666666667
+          ],
+          "leave_triple": [
+            0.03161092214663643,
+            0.04760241874527589
+          ],
+          "paired": {
+            "losses": 2,
+            "ties": 15,
+            "wins": 7
+          },
+          "pp": 0.03917314814814815,
+          "record": 3.212638703703704,
+          "replay": 3.2518118518518517
+        }
+      },
+      "upgrade_disagreements": 2
+    },
+    "different": {
+      "anchor_check_disagreements": 0,
+      "both_valid": 17,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "pairs": 17,
+      "proposed": {
+        "action_changes": 7284,
+        "choice_changes": 7284,
+        "comparisons": 76500,
+        "credit_triples_changed": 165,
+        "equal_parameters": 5,
+        "equal_rules": 8,
+        "equal_weights": 11,
+        "proportional_weights": 11,
+        "quality": {
+          "by_chain": {
+            "1": 0.017,
+            "2": 0.015333333333333332,
+            "3": 0.1507111111111111,
+            "4": 0.10006666666666666,
+            "5": -0.07526666666666666,
+            "6": 0.0
+          },
+          "leave_chain": [
+            0.0057714285714285714,
+            0.06415384615384616
+          ],
+          "leave_triple": [
+            0.01198079231692677,
+            0.04166066426570628
+          ],
+          "paired": {
+            "losses": 2,
+            "ties": 11,
+            "wins": 4
+          },
+          "pp": 0.031349019607843136,
+          "record": 58.39809411764706,
+          "replay": 58.36674509803922
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.012002962962962964,
+            "2": -0.0011444444444444445,
+            "3": 0.0,
+            "4": -0.007659259259259259,
+            "5": -0.05806666666666667,
+            "6": 0.2191
+          },
+          "leave_chain": [
+            -0.014768296296296297,
+            0.03453401709401709
+          ],
+          "leave_triple": [
+            -0.004668000533546752,
+            0.022276110444177672
+          ],
+          "paired": {
+            "losses": 3,
+            "ties": 10,
+            "wins": 4
+          },
+          "pp": 0.012745620915032679,
+          "record": 3.248025620915033,
+          "replay": 3.2607712418300654
+        }
+      },
+      "rank_disagreements": 2,
+      "retained": {
+        "action_changes": 4864,
+        "choice_changes": 4864,
+        "comparisons": 76500,
+        "credit_triples_changed": 101,
+        "equal_parameters": 10,
+        "equal_rules": 12,
+        "equal_weights": 14,
+        "proportional_weights": 14,
+        "quality": {
+          "by_chain": {
+            "1": 0.0,
+            "2": 0.5444333333333333,
+            "3": 0.0,
+            "4": 0.0,
+            "5": -0.33981666666666666,
+            "6": 0.0
+          },
+          "leave_chain": [
+            -0.09061777777777778,
+            0.08375897435897436
+          ],
+          "leave_triple": [
+            -0.024233693477390957,
+            -0.008227290916366547
+          ],
+          "paired": {
+            "losses": 2,
+            "ties": 14,
+            "wins": 1
+          },
+          "pp": -0.015905882352941176,
+          "record": 58.049733333333336,
+          "replay": 58.065639215686275
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.09957925925925926,
+            "2": 0.017193333333333335,
+            "3": 0.0,
+            "4": 0.09957925925925926,
+            "5": -0.05806666666666667,
+            "6": 0.1996511111111111
+          },
+          "leave_chain": [
+            0.026639703703703704,
+            0.07932034188034189
+          ],
+          "leave_triple": [
+            0.03834920634920635,
+            0.057790582899826595
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 12,
+            "wins": 4
+          },
+          "pp": 0.046993986928104574,
+          "record": 3.2202909803921567,
+          "replay": 3.2672849673202613
+        }
+      },
+      "upgrade_disagreements": 2
+    },
+    "identical": {
+      "anchor_check_disagreements": 0,
+      "both_valid": 7,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "pairs": 7,
+      "proposed": {
+        "action_changes": 3980,
+        "choice_changes": 3980,
+        "comparisons": 31500,
+        "credit_triples_changed": 37,
+        "equal_parameters": 2,
+        "equal_rules": 3,
+        "equal_weights": 4,
+        "proportional_weights": 6,
+        "quality": {
+          "by_chain": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.29846666666666666,
+            "4": 0.0,
+            "6": 0.0
+          },
+          "leave_chain": [
+            0.0,
+            0.059693333333333334
+          ],
+          "leave_triple": [
+            0.0289310009718173,
+            0.06294460641399417
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 6,
+            "wins": 1
+          },
+          "pp": 0.04263809523809524,
+          "record": 58.24532380952381,
+          "replay": 58.202685714285714
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.0,
+            "2": 0.017193333333333335,
+            "3": -0.29873777777777777,
+            "4": 0.29801777777777777,
+            "6": 0.053795555555555555
+          },
+          "leave_chain": [
+            -0.026126666666666666,
+            0.07333259259259259
+          ],
+          "leave_triple": [
+            0.0030988014253320374,
+            0.03165662455458374
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 3,
+            "wins": 3
+          },
+          "pp": 0.02017968253968254,
+          "record": 3.315062222222222,
+          "replay": 3.335241904761905
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 3980,
+        "choice_changes": 3980,
+        "comparisons": 31500,
+        "credit_triples_changed": 37,
+        "equal_parameters": 2,
+        "equal_rules": 3,
+        "equal_weights": 5,
+        "proportional_weights": 6,
+        "quality": {
+          "by_chain": {
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.29846666666666666,
+            "4": 0.0,
+            "6": 0.0
+          },
+          "leave_chain": [
+            0.0,
+            0.059693333333333334
+          ],
+          "leave_triple": [
+            0.0289310009718173,
+            0.06294460641399417
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 6,
+            "wins": 1
+          },
+          "pp": 0.04263809523809524,
+          "record": 57.88283809523809,
+          "replay": 57.8402
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.0,
+            "2": 0.017193333333333335,
+            "3": -0.29873777777777777,
+            "4": 0.29801777777777777,
+            "6": 0.053795555555555555
+          },
+          "leave_chain": [
+            -0.026126666666666666,
+            0.07333259259259259
+          ],
+          "leave_triple": [
+            0.0030988014253320374,
+            0.03165662455458374
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 3,
+            "wins": 3
+          },
+          "pp": 0.02017968253968254,
+          "record": 3.194054603174603,
+          "replay": 3.214234285714286
+        }
+      },
+      "upgrade_disagreements": 0
+    }
+  },
+  "pairs": [
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 1,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 2,
+      "identical": true,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.863533333333336,
+          "replay": 57.863533333333336
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.313728888888889,
+          "replay": 3.313728888888889
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.35126666666667,
+          "replay": 57.35126666666667
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.313728888888889,
+          "replay": 3.313728888888889
+        }
+      },
+      "slots": {
+        "record": "fork-g2-c1-record",
+        "replay": "fork-g2-c1-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 1,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 3,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 26,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            19,
+            31,
+            19,
+            19,
+            7
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 1,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "1": 0.051
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.0245578231292517,
+            0.1540816326530612
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.051,
+          "record": 58.26506666666667,
+          "replay": 58.21406666666667
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.469768888888889,
+          "replay": 3.469768888888889
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.35126666666667,
+          "replay": 57.35126666666667
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.313728888888889,
+          "replay": 3.313728888888889
+        }
+      },
+      "slots": {
+        "record": "fork-g3-c1-record",
+        "replay": "fork-g3-c1-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 1,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 4,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.40946666666667,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.5048755555555555,
+          "replay": 3.5048755555555555
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.40946666666667,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.5048755555555555,
+          "replay": 3.5048755555555555
+        }
+      },
+      "slots": {
+        "record": "fork-g4-c1-record",
+        "replay": "fork-g4-c1-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 1,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 5,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 1192,
+        "choice_changes": 1192,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            -10001,
+            10000,
+            -10001,
+            0,
+            0,
+            10000,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.4326,
+          "replay": 58.4326
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.03600888888888889
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.083437641723356,
+            0.0911655328798186
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.03600888888888889,
+          "record": 3.5764577777777777,
+          "replay": 3.6124666666666667
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 742,
+        "choice_changes": 742,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -10000
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "1": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.40946666666667,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "1": 0.29873777777777777
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.15063945578231291,
+            0.44542403628117916
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.29873777777777777,
+          "record": 3.313728888888889,
+          "replay": 3.6124666666666667
+        }
+      },
+      "slots": {
+        "record": "fork-g5-c1-record",
+        "replay": "fork-g5-c1-replay"
+      },
+      "upgrade_disagreements": 1
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 2,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 2,
+      "identical": true,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "2": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 59.2158,
+          "replay": 59.2158
+        },
+        "risk": {
+          "by_chain": {
+            "2": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.238088888888889,
+          "replay": 3.238088888888889
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "2": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.35126666666667,
+          "replay": 57.35126666666667
+        },
+        "risk": {
+          "by_chain": {
+            "2": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 2.9463777777777778,
+          "replay": 2.9463777777777778
+        }
+      },
+      "slots": {
+        "record": "fork-g2-c2-record",
+        "replay": "fork-g2-c2-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 2,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 3,
+      "identical": true,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 542,
+        "choice_changes": 542,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            10001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "2": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.40946666666667,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "2": 0.03438666666666667
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.04200907029478458,
+            0.08270748299319727
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.03438666666666667,
+          "record": 3.50172,
+          "replay": 3.5361066666666665
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 542,
+        "choice_changes": 542,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            10001,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "2": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.40946666666667,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "2": 0.03438666666666667
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.04200907029478458,
+            0.08270748299319727
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.03438666666666667,
+          "record": 3.50172,
+          "replay": 3.5361066666666665
+        }
+      },
+      "slots": {
+        "record": "fork-g3-c2-record",
+        "replay": "fork-g3-c2-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 2,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 4,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 13,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 1,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "2": -0.1852
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.25700680272108845,
+            -0.12095238095238095
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -0.1852,
+          "record": 58.322266666666664,
+          "replay": 58.507466666666666
+        },
+        "risk": {
+          "by_chain": {
+            "2": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.5361066666666665,
+          "replay": 3.5361066666666665
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 13,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 1,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "2": -0.1852
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.25700680272108845,
+            -0.12095238095238095
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -0.1852,
+          "record": 58.322266666666664,
+          "replay": 58.507466666666666
+        },
+        "risk": {
+          "by_chain": {
+            "2": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.5361066666666665,
+          "replay": 3.5361066666666665
+        }
+      },
+      "slots": {
+        "record": "fork-g4-c2-record",
+        "replay": "fork-g4-c2-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 2,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 5,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 900,
+        "choice_changes": 900,
+        "comparisons": 4500,
+        "credit_triples_changed": 36,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            9901,
+            0,
+            -9951,
+            0,
+            0,
+            0,
+            -9951,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "2": 0.21586666666666668
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.08421768707482993,
+            0.32231292517006804
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.21586666666666668,
+          "record": 58.62533333333333,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "2": -0.002288888888888889
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.07943310657596372,
+            0.08609977324263038
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -0.002288888888888889,
+          "record": 3.50172,
+          "replay": 3.499431111111111
+        }
+      },
+      "rank_disagreements": 1,
+      "retained": {
+        "action_changes": 542,
+        "choice_changes": 542,
+        "comparisons": 4500,
+        "credit_triples_changed": 44,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            9901,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            1,
+            0,
+            2,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "2": 1.2740666666666667
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            1.0279591836734694,
+            1.5424489795918368
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 1.2740666666666667,
+          "record": 58.62533333333333,
+          "replay": 57.35126666666667
+        },
+        "risk": {
+          "by_chain": {
+            "2": 0.03438666666666667
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.04200907029478458,
+            0.08270748299319727
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.03438666666666667,
+          "record": 3.50172,
+          "replay": 3.5361066666666665
+        }
+      },
+      "slots": {
+        "record": "fork-g5-c2-record",
+        "replay": "fork-g5-c2-replay"
+      },
+      "upgrade_disagreements": 1
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 3,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 2,
+      "identical": true,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 742,
+        "choice_changes": 742,
+        "comparisons": 4500,
+        "credit_triples_changed": 37,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            10000,
+            0,
+            0,
+            0,
+            10000,
+            0,
+            0,
+            0,
+            10000
+          ],
+          "gate": 0,
+          "weights": [
+            24,
+            24,
+            0,
+            49,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "3": 0.29846666666666666
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.20251700680272108,
+            0.4406122448979592
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.29846666666666666,
+          "record": 58.29473333333333,
+          "replay": 57.99626666666666
+        },
+        "risk": {
+          "by_chain": {
+            "3": -0.29873777777777777
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.44542403628117916,
+            -0.15063945578231291
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -0.29873777777777777,
+          "record": 3.608408888888889,
+          "replay": 3.3096711111111112
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 742,
+        "choice_changes": 742,
+        "comparisons": 4500,
+        "credit_triples_changed": 37,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            10000,
+            0,
+            0,
+            0,
+            10000,
+            0,
+            0,
+            0,
+            10000
+          ],
+          "gate": 0,
+          "weights": [
+            24,
+            24,
+            0,
+            49,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "3": 0.29846666666666666
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.20251700680272108,
+            0.4406122448979592
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.29846666666666666,
+          "record": 58.29473333333333,
+          "replay": 57.99626666666666
+        },
+        "risk": {
+          "by_chain": {
+            "3": -0.29873777777777777
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.44542403628117916,
+            -0.15063945578231291
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -0.29873777777777777,
+          "record": 3.608408888888889,
+          "replay": 3.3096711111111112
+        }
+      },
+      "slots": {
+        "record": "fork-g2-c3-record",
+        "replay": "fork-g2-c3-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 3,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 3,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            -10000,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.21406666666667,
+          "replay": 58.21406666666667
+        },
+        "risk": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.5041555555555557,
+          "replay": 3.5041555555555557
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.29473333333333,
+          "replay": 58.29473333333333
+        },
+        "risk": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.608408888888889,
+          "replay": 3.608408888888889
+        }
+      },
+      "slots": {
+        "record": "fork-g3-c3-record",
+        "replay": "fork-g3-c3-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 3,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 4,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 33,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 1,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "3": 0.45213333333333333
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.1892517006802721,
+            0.5463945578231293
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.45213333333333333,
+          "record": 58.51306666666667,
+          "replay": 58.06093333333333
+        },
+        "risk": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.5361066666666665,
+          "replay": 3.5361066666666665
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.29473333333333,
+          "replay": 58.29473333333333
+        },
+        "risk": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.5361066666666665,
+          "replay": 3.5361066666666665
+        }
+      },
+      "slots": {
+        "record": "fork-g4-c3-record",
+        "replay": "fork-g4-c3-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 3,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 5,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.62533333333333,
+          "replay": 58.62533333333333
+        },
+        "risk": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.2373688888888887,
+          "replay": 3.2373688888888887
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.29473333333333,
+          "replay": 58.29473333333333
+        },
+        "risk": {
+          "by_chain": {
+            "3": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.2373688888888887,
+          "replay": 3.2373688888888887
+        }
+      },
+      "slots": {
+        "record": "fork-g5-c3-record",
+        "replay": "fork-g5-c3-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 4,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 2,
+      "identical": true,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 1952,
+        "choice_changes": 1952,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            10001,
+            0,
+            10001,
+            0,
+            0,
+            0,
+            10001,
+            0,
+            -10000
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            49,
+            0,
+            49,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 0,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.9458,
+          "replay": 57.9458
+        },
+        "risk": {
+          "by_chain": {
+            "4": 0.29801777777777777
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.1533061224489796,
+            0.4333514739229025
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.29801777777777777,
+          "record": 2.8387866666666666,
+          "replay": 3.1368044444444445
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 1952,
+        "choice_changes": 1952,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            10001,
+            0,
+            10001,
+            0,
+            0,
+            0,
+            10001,
+            0,
+            -10000
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.88153333333333,
+          "replay": 57.88153333333333
+        },
+        "risk": {
+          "by_chain": {
+            "4": 0.29801777777777777
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.1533061224489796,
+            0.4333514739229025
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.29801777777777777,
+          "record": 2.8387866666666666,
+          "replay": 3.1368044444444445
+        }
+      },
+      "slots": {
+        "record": "fork-g2-c4-record",
+        "replay": "fork-g2-c4-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 4,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 3,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 742,
+        "choice_changes": 742,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -10000
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.21406666666667,
+          "replay": 58.21406666666667
+        },
+        "risk": {
+          "by_chain": {
+            "4": 0.29873777777777777
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.15063945578231291,
+            0.44542403628117916
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.29873777777777777,
+          "record": 2.7717288888888887,
+          "replay": 3.0704666666666665
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 742,
+        "choice_changes": 742,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            -10000
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.21406666666667,
+          "replay": 58.21406666666667
+        },
+        "risk": {
+          "by_chain": {
+            "4": 0.29873777777777777
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.15063945578231291,
+            0.44542403628117916
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.29873777777777777,
+          "record": 2.7717288888888887,
+          "replay": 3.0704666666666665
+        }
+      },
+      "slots": {
+        "record": "fork-g3-c4-record",
+        "replay": "fork-g3-c4-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 4,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 4,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 1246,
+        "choice_changes": 1246,
+        "comparisons": 4500,
+        "credit_triples_changed": 19,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            -9251,
+            -10000,
+            -9251,
+            0,
+            0,
+            -10000,
+            0,
+            10000
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            1,
+            4,
+            -2,
+            -3
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "4": 0.3002
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.2042857142857143,
+            0.3517006802721088
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.3002,
+          "record": 57.962266666666665,
+          "replay": 57.66206666666667
+        },
+        "risk": {
+          "by_chain": {
+            "4": -0.32171555555555553
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.47340136054421766,
+            -0.17408616780045352
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -0.32171555555555553,
+          "record": 3.0704666666666665,
+          "replay": 2.748751111111111
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.35126666666667,
+          "replay": 57.35126666666667
+        },
+        "risk": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 2.840422222222222,
+          "replay": 2.840422222222222
+        }
+      },
+      "slots": {
+        "record": "fork-g4-c4-record",
+        "replay": "fork-g4-c4-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 4,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 5,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.40946666666667,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.1024177777777777,
+          "replay": 3.1024177777777777
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.40946666666667,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "4": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.1024177777777777,
+          "replay": 3.1024177777777777
+        }
+      },
+      "slots": {
+        "record": "fork-g5-c4-record",
+        "replay": "fork-g5-c4-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 5,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 2,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 1846,
+        "choice_changes": 1846,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            -10001,
+            -9976,
+            -10001,
+            0,
+            0,
+            -9976,
+            0,
+            10000
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.9454,
+          "replay": 58.9454
+        },
+        "risk": {
+          "by_chain": {
+            "5": -0.23226666666666668
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.40537414965986396,
+            -0.08281179138321995
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -0.23226666666666668,
+          "record": 3.0704666666666665,
+          "replay": 2.8382
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 1846,
+        "choice_changes": 1846,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            -10001,
+            -9976,
+            -10001,
+            0,
+            0,
+            -9976,
+            0,
+            10000
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.35126666666667,
+          "replay": 57.35126666666667
+        },
+        "risk": {
+          "by_chain": {
+            "5": -0.23226666666666668
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.40537414965986396,
+            -0.08281179138321995
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -0.23226666666666668,
+          "record": 3.0704666666666665,
+          "replay": 2.8382
+        }
+      },
+      "slots": {
+        "record": "fork-g2-c5-record",
+        "replay": "fork-g2-c5-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 5,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 3,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.38673333333333,
+          "replay": 58.38673333333333
+        },
+        "risk": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.469768888888889,
+          "replay": 3.469768888888889
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.38673333333333,
+          "replay": 58.38673333333333
+        },
+        "risk": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.469768888888889,
+          "replay": 3.469768888888889
+        }
+      },
+      "slots": {
+        "record": "fork-g3-c5-record",
+        "replay": "fork-g3-c5-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 5,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 4,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.40946666666667,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.1299111111111113,
+          "replay": 3.1299111111111113
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.35126666666667,
+          "replay": 57.35126666666667
+        },
+        "risk": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.1299111111111113,
+          "replay": 3.1299111111111113
+        }
+      },
+      "slots": {
+        "record": "fork-g4-c5-record",
+        "replay": "fork-g4-c5-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 5,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 5,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 38,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            -15,
+            0,
+            0,
+            0,
+            -15,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            -2,
+            -1,
+            -1,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "5": -0.30106666666666665
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.4092517006802721,
+            -0.171156462585034
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -0.30106666666666665,
+          "record": 58.40946666666667,
+          "replay": 58.71053333333333
+        },
+        "risk": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.1299111111111113,
+          "replay": 3.1299111111111113
+        }
+      },
+      "rank_disagreements": 1,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 44,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            -2,
+            -2,
+            -1,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 1,
+        "equal_weights": 0,
+        "proportional_weights": 0,
+        "quality": {
+          "by_chain": {
+            "5": -1.3592666666666666
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -1.5485714285714285,
+            -1.1999319727891156
+          ],
+          "paired": {
+            "losses": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          "pp": -1.3592666666666666,
+          "record": 57.35126666666667,
+          "replay": 58.71053333333333
+        },
+        "risk": {
+          "by_chain": {
+            "5": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.171031111111111,
+          "replay": 3.171031111111111
+        }
+      },
+      "slots": {
+        "record": "fork-g5-c5-record",
+        "replay": "fork-g5-c5-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 6,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 2,
+      "identical": true,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            99,
+            0,
+            99,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 1,
+        "equal_weights": 0,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.9458,
+          "replay": 57.9458
+        },
+        "risk": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 3.50172,
+          "replay": 3.50172
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            99,
+            0,
+            99,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 1,
+        "equal_weights": 0,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.9458,
+          "replay": 57.9458
+        },
+        "risk": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 2.9463777777777778,
+          "replay": 2.9463777777777778
+        }
+      },
+      "slots": {
+        "record": "fork-g2-c6-record",
+        "replay": "fork-g2-c6-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 6,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 3,
+      "identical": true,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 744,
+        "choice_changes": 744,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            -10001,
+            0,
+            -10001,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.04213333333333,
+          "replay": 58.04213333333333
+        },
+        "risk": {
+          "by_chain": {
+            "6": 0.10759111111111111
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.013795918367346938,
+            0.17951927437641724
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.10759111111111111,
+          "record": 3.2029822222222224,
+          "replay": 3.310573333333333
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 744,
+        "choice_changes": 744,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            -10001,
+            0,
+            -10001,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 57.9458,
+          "replay": 57.9458
+        },
+        "risk": {
+          "by_chain": {
+            "6": 0.10759111111111111
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.013795918367346938,
+            0.17951927437641724
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.10759111111111111,
+          "record": 3.2029822222222224,
+          "replay": 3.310573333333333
+        }
+      },
+      "slots": {
+        "record": "fork-g3-c6-record",
+        "replay": "fork-g3-c6-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 6,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 4,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 366,
+        "choice_changes": 366,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            10000,
+            0,
+            0,
+            0,
+            10000,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.21406666666667,
+          "replay": 58.21406666666667
+        },
+        "risk": {
+          "by_chain": {
+            "6": 0.03889777777777778
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            -0.01473015873015873,
+            0.07597278911564626
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.03889777777777778,
+          "record": 2.840422222222222,
+          "replay": 2.87932
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 0,
+        "choice_changes": 0,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 1,
+        "equal_rules": 1,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.21406666666667,
+          "replay": 58.21406666666667
+        },
+        "risk": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 2.8723733333333334,
+          "replay": 2.8723733333333334
+        }
+      },
+      "slots": {
+        "record": "fork-g4-c6-record",
+        "replay": "fork-g4-c6-replay"
+      },
+      "upgrade_disagreements": 0
+    },
+    {
+      "anchor_check_disagreements": 0,
+      "both_valid": 1,
+      "chain": 6,
+      "failures": {
+        "record": 0,
+        "replay": 0
+      },
+      "generation": 5,
+      "identical": false,
+      "pairs": 1,
+      "proposed": {
+        "action_changes": 992,
+        "choice_changes": 992,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -10000,
+            0,
+            -10000,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.40946666666667,
+          "replay": 58.40946666666667
+        },
+        "risk": {
+          "by_chain": {
+            "6": 0.3993022222222222
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.25779138321995465,
+            0.47151020408163263
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.3993022222222222,
+          "record": 2.7647822222222223,
+          "replay": 3.1640844444444443
+        }
+      },
+      "rank_disagreements": 0,
+      "retained": {
+        "action_changes": 992,
+        "choice_changes": 992,
+        "comparisons": 4500,
+        "credit_triples_changed": 0,
+        "delta": {
+          "carry": 0,
+          "cuts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            -10000,
+            0,
+            -10000,
+            0
+          ],
+          "gate": 0,
+          "weights": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "equal_parameters": 0,
+        "equal_rules": 0,
+        "equal_weights": 1,
+        "proportional_weights": 1,
+        "quality": {
+          "by_chain": {
+            "6": 0.0
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.0,
+            0.0
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 1,
+            "wins": 0
+          },
+          "pp": 0.0,
+          "record": 58.21406666666667,
+          "replay": 58.21406666666667
+        },
+        "risk": {
+          "by_chain": {
+            "6": 0.3993022222222222
+          },
+          "leave_chain": null,
+          "leave_triple": [
+            0.25779138321995465,
+            0.47151020408163263
+          ],
+          "paired": {
+            "losses": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pp": 0.3993022222222222,
+          "record": 2.7647822222222223,
+          "replay": 3.1640844444444443
+        }
+      },
+      "slots": {
+        "record": "fork-g5-c6-record",
+        "replay": "fork-g5-c6-replay"
+      },
+      "upgrade_disagreements": 0
+    }
+  ],
+  "panel": {
+    "changes": 15,
+    "omitted": [
+      "ed28cb24ad24cd0f81785fc767bc98b39fe905951255bae19a4ad58befafeef1"
+    ],
+    "pairs": 24,
+    "slots": 48,
+    "triples": 50
+  },
+  "scope": "One-step continuations conditional on recorded parents. Positive gains favour record. Repeated triples and parents do not represent independent replications. No full-path or causal effect is estimated."
+}

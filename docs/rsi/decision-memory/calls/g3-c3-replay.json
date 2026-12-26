@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "e8c7e2e1ed14f7ebc368a687423007183375ba9cdaf5ebee3d91cf2f48544ed0",
+  "cached_input_tokens": 0,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:36:30.473626+00:00",
+  "https_retry": true,
+  "id": "g3-c3-replay",
+  "input_tokens": 15096,
+  "output_tokens": 1786,
+  "prompt": "Scientist. Improve a literature ranking and the rule judging its next upgrade.\nNo tools, article text, code, biomedical advice or interventions. Propose integer parameters only.\nRanking weights combine reciprocal ranks 1/(60+rank) of BM25, word coverage, character trigram\ncosine, TF-IDF cosine and word Jaccard similarity, in that order. The anchor is always available.\nMaximize top-ten relevance and minimize regret relative to the better ranking in each pair.\nOn independent samples x and y are signed gains over the parent in basis points. Reject if x<=gate.\nOtherwise accept if (carry*x+(100-carry)*y)/100 exceeds cuts[cell], else roll back. Cell order\nby signs of x,y is --,-0,-+,0-,00,0+,+-,+0,++. A third sample reveals z only after the choice.\nAccepting a loss costs -z. Rejecting or reversing a gain costs z. Other choices cost zero.\nThe incumbent first judges returning to the anchor, then tests your weights against the survivor,\nand separately judges your new rule on two blocks of reductions in regret over the common menu.\nOnly acceptances change the state. History when supplied may include replayed or noisy evidence.\nEach by_sign row contains count, sums x,y,z, false rejection, false rollback and false acceptance\ncosts on anchor versus menu comparisons. menu_gain gives average delayed gains in menu order.\nPast decisions contain x,y,z as gains, action and cost for ranking, rule and anchor checks.\nUse the evidence available to improve future choices under transfer. Prefer testable hypotheses.\nOutput four strings: hypothesis, rationale, falsifier (each one short English sentence) and\nprogram, a JSON string like {\"weights\":[1,1,1,1,1],\"gate\":-10001,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nFive integer weights 0..100, not all zero. Integer carry 0..100. Integer gate and nine integer\ncuts -10001..10000. No markup.\n{\"anchor\":[0,1,0,0,0],\"chain\":3,\"generation\":3,\"history\":{\"by_sign\":{\"++\":[124,158216,158216,-10800,0,0,24000],\"+-\":[199,249337,-222793,5000,0,15000,7000],\"+0\":[769,856081,0,-58777,0,0,174793],\"-+\":[199,-222793,249337,5000,0,15000,7000],\"--\":[130,-139200,-139200,4000,0,26000,0],\"-0\":[709,-757727,0,101137,0,194337,0],\"0+\":[769,0,856081,-58777,0,0,174793],\"0-\":[709,0,-757727,101137,0,194337,0],\"00\":[2782,0,0,55994,0,545728,0]},\"decisions\":[{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,15,0,0,0,15,0,0],\"gate\":-10001},\"weights\":[60,25,10,5,0]},\"rank\":{\"action\":\"accept\",\"cost\":0,\"gains\":[14,78,0]},\"round\":1,\"upgrade\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]}},{\"anchor_check\":{\"action\":\"rollback\",\"cost\":209,\"gains\":[-188,-111,209]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,10000,0,0,10000,10000,10000,0],\"gate\":-10001},\"weights\":[25,25,5,40,5]},\"rank\":{\"action\":\"accept\",\"cost\":0,\"gains\":[94,28,7]},\"round\":2,\"upgrade\":{\"action\":\"rollback\",\"cost\":31,\"gains\":[31,-44,31]}}],\"menu_gain\":[83,-14,-11,4,-51,9,75,30,-2,57,38,12,63,48,-2]},\"incumbent\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0],\"gate\":-10001},\"weights\":[25,25,5,40,5]},\"menu\":[[1,1,1,1,1],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,1,0,0],[0,1,0,1,0],[0,1,0,0,1],[0,0,1,1,0],[0,0,1,0,1],[0,0,0,1,1]]}",
+  "prompt_sha256": "3a664c0bb334848fe5e7232b88b2e32e554abe366685269a33f3ffa5d1e909e0",
+  "raw": "{\"falsifier\":\"The hypothesis fails if either top-ten relevance or mean regret fails to improve over the incumbent on fresh samples.\",\"hypothesis\":\"Increasing trigram weight will improve top-ten relevance, and favoring ties and lone losses over lone wins will reduce regret.\",\"program\":\"{\\\"weights\\\":[22,20,32,20,6],\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,-10001,0,-10001,-1,10000,0,10000,0]}\",\"rationale\":\"The three strongest pairs included trigrams, and delayed gains averaged +143, +20 and -76 basis points for lone losses, ties and lone wins respectively.\"}",
+  "reasoning_output_tokens": 1632,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 145.838,
+  "started": "2026-12-26T09:34:04.635785+00:00",
+  "total_tokens": 16882,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

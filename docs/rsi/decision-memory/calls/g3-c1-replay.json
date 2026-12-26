@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "0a181a9e8949f261a839ee707905099655e615b320c2dca7311ee9ce84acad82",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:36:01.052183+00:00",
+  "https_retry": true,
+  "id": "g3-c1-replay",
+  "input_tokens": 15096,
+  "output_tokens": 920,
+  "prompt": "Scientist. Improve a literature ranking and the rule judging its next upgrade.\nNo tools, article text, code, biomedical advice or interventions. Propose integer parameters only.\nRanking weights combine reciprocal ranks 1/(60+rank) of BM25, word coverage, character trigram\ncosine, TF-IDF cosine and word Jaccard similarity, in that order. The anchor is always available.\nMaximize top-ten relevance and minimize regret relative to the better ranking in each pair.\nOn independent samples x and y are signed gains over the parent in basis points. Reject if x<=gate.\nOtherwise accept if (carry*x+(100-carry)*y)/100 exceeds cuts[cell], else roll back. Cell order\nby signs of x,y is --,-0,-+,0-,00,0+,+-,+0,++. A third sample reveals z only after the choice.\nAccepting a loss costs -z. Rejecting or reversing a gain costs z. Other choices cost zero.\nThe incumbent first judges returning to the anchor, then tests your weights against the survivor,\nand separately judges your new rule on two blocks of reductions in regret over the common menu.\nOnly acceptances change the state. History when supplied may include replayed or noisy evidence.\nEach by_sign row contains count, sums x,y,z, false rejection, false rollback and false acceptance\ncosts on anchor versus menu comparisons. menu_gain gives average delayed gains in menu order.\nPast decisions contain x,y,z as gains, action and cost for ranking, rule and anchor checks.\nUse the evidence available to improve future choices under transfer. Prefer testable hypotheses.\nOutput four strings: hypothesis, rationale, falsifier (each one short English sentence) and\nprogram, a JSON string like {\"weights\":[1,1,1,1,1],\"gate\":-10001,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nFive integer weights 0..100, not all zero. Integer carry 0..100. Integer gate and nine integer\ncuts -10001..10000. No markup.\n{\"anchor\":[0,1,0,0,0],\"chain\":1,\"generation\":3,\"history\":{\"by_sign\":{\"++\":[106,105231,105231,-36000,0,0,46000],\"+-\":[186,226400,-214500,16000,0,34000,0],\"+0\":[678,817655,0,-89269,0,60231,0],\"-+\":[186,-214500,226400,16000,0,34000,0],\"--\":[198,-196800,-196800,-33000,0,17000,0],\"-0\":[662,-697500,0,46600,0,174400,0],\"0+\":[678,0,817655,-89269,0,60231,0],\"0-\":[662,0,-697500,46600,0,174400,0],\"00\":[3034,0,0,162824,0,0,420200]},\"decisions\":[{\"anchor_check\":{\"action\":\"accept\",\"cost\":0,\"gains\":[0,0,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,-25,0,0,0,-25,0,0],\"gate\":-10001},\"weights\":[65,15,10,10,0]},\"rank\":{\"action\":\"accept\",\"cost\":0,\"gains\":[28,17,60]},\"round\":1,\"upgrade\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[11,-15,0]}},{\"anchor_check\":{\"action\":\"accept\",\"cost\":45,\"gains\":[111,10,-45]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,0,0,-1,10000,0,10000,0],\"gate\":-10001},\"weights\":[75,50,20,45,10]},\"rank\":{\"action\":\"rollback\",\"cost\":88,\"gains\":[-83,64,88]},\"round\":2,\"upgrade\":{\"action\":\"accept\",\"cost\":0,\"gains\":[7,51,88]}}],\"menu_gain\":[51,-21,-41,-25,-17,21,7,-9,9,41,36,22,15,-2,8]},\"incumbent\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,0,0,-1,10000,0,10000,0],\"gate\":-10001},\"weights\":[0,1,0,0,0]},\"menu\":[[1,1,1,1,1],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,1,0,0],[0,1,0,1,0],[0,1,0,0,1],[0,0,1,1,0],[0,0,1,0,1],[0,0,0,1,1]]}",
+  "prompt_sha256": "dc93ee6724b0798a8493573a7b127894b2e91e86cef4f61d8a76859a1b84ccf4",
+  "raw": "{\"falsifier\":\"Held-out samples show no top-ten gain over the anchor or no regret reduction over the incumbent rule.\",\"hypothesis\":\"A coverage-weighted ensemble will improve top-ten relevance, and sign-specific reversal thresholds will reduce regret.\",\"program\":\"{\\\"weights\\\":[45,60,35,40,25],\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[0,-10001,-10001,-10001,-1,10000,-10001,10000,10000]}\",\"rationale\":\"The equal blend gained 51 basis points, both leading pairs included coverage, and the revised cuts reduce historical mean regret by 25 basis points.\"}",
+  "reasoning_output_tokens": 771,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 116.425,
+  "started": "2026-12-26T09:34:04.627531+00:00",
+  "total_tokens": 16016,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}

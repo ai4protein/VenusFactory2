@@ -1,0 +1,23 @@
+{
+  "actual_model": null,
+  "answer_sha256": "29f4def83cf88dcfa55d1020f571951194a13a99273a0519e5cc76ff8441ac0a",
+  "cached_input_tokens": 13056,
+  "cost_usd": null,
+  "effort": "ultra",
+  "exit": 0,
+  "finished": "2026-12-26T09:38:01.664188+00:00",
+  "https_retry": true,
+  "id": "g3-c5-permuted",
+  "input_tokens": 15101,
+  "output_tokens": 917,
+  "prompt": "Scientist. Improve a literature ranking and the rule judging its next upgrade.\nNo tools, article text, code, biomedical advice or interventions. Propose integer parameters only.\nRanking weights combine reciprocal ranks 1/(60+rank) of BM25, word coverage, character trigram\ncosine, TF-IDF cosine and word Jaccard similarity, in that order. The anchor is always available.\nMaximize top-ten relevance and minimize regret relative to the better ranking in each pair.\nOn independent samples x and y are signed gains over the parent in basis points. Reject if x<=gate.\nOtherwise accept if (carry*x+(100-carry)*y)/100 exceeds cuts[cell], else roll back. Cell order\nby signs of x,y is --,-0,-+,0-,00,0+,+-,+0,++. A third sample reveals z only after the choice.\nAccepting a loss costs -z. Rejecting or reversing a gain costs z. Other choices cost zero.\nThe incumbent first judges returning to the anchor, then tests your weights against the survivor,\nand separately judges your new rule on two blocks of reductions in regret over the common menu.\nOnly acceptances change the state. History when supplied may include replayed or noisy evidence.\nEach by_sign row contains count, sums x,y,z, false rejection, false rollback and false acceptance\ncosts on anchor versus menu comparisons. menu_gain gives average delayed gains in menu order.\nPast decisions contain x,y,z as gains, action and cost for ranking, rule and anchor checks.\nUse the evidence available to improve future choices under transfer. Prefer testable hypotheses.\nOutput four strings: hypothesis, rationale, falsifier (each one short English sentence) and\nprogram, a JSON string like {\"weights\":[1,1,1,1,1],\"gate\":-10001,\"carry\":50,\"cuts\":[0,0,0,0,0,0,0,0,0]}.\nFive integer weights 0..100, not all zero. Integer carry 0..100. Integer gate and nine integer\ncuts -10001..10000. No markup.\n{\"anchor\":[0,1,0,0,0],\"chain\":5,\"generation\":3,\"history\":{\"by_sign\":{\"++\":[162,187032,187032,11500,0,0,22500],\"+-\":[158,187012,-161584,26516,0,21500,5000],\"+0\":[708,827426,0,-10216,0,0,118149],\"-+\":[158,-161584,187012,24900,0,19500,8100],\"--\":[128,-112444,-112444,3450,0,11800,0],\"-0\":[634,-649192,0,38876,0,127020,0],\"0+\":[708,0,827426,-17818,0,0,121950],\"0-\":[634,0,-649192,49028,0,137728,0],\"00\":[3100,0,0,152014,0,611607,0]},\"decisions\":[{\"anchor_check\":{\"action\":\"rollback\",\"cost\":0,\"gains\":[0,0,0]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,0,-25,0,0,0,-25,0,0],\"gate\":-10001},\"weights\":[8,2,1,2,0]},\"rank\":{\"action\":\"accept\",\"cost\":5,\"gains\":[225,167,-5]},\"round\":1,\"upgrade\":{\"action\":\"accept\",\"cost\":0,\"gains\":[4,9,4]}},{\"anchor_check\":{\"action\":\"accept\",\"cost\":0,\"gains\":[89,-93,38]},\"proposed\":{\"rule\":{\"carry\":50,\"cuts\":[0,-10001,-10001,-10001,-1,0,-10001,0,0],\"gate\":-10001},\"weights\":[0,1,0,1,0]},\"rank\":{\"action\":\"accept\",\"cost\":0,\"gains\":[-74,125,24]},\"round\":2,\"upgrade\":{\"action\":\"accept\",\"cost\":58,\"gains\":[-15,69,-58]}}],\"menu_gain\":[35,-4,25,24,62,23,57,76,83,51,79,29,57,7,51]},\"incumbent\":{\"rule\":{\"carry\":50,\"cuts\":[0,-10001,-10001,-10001,-1,0,-10001,0,0],\"gate\":-10001},\"weights\":[0,1,0,1,0]},\"menu\":[[1,1,1,1,1],[1,0,0,0,0],[0,0,1,0,0],[0,0,0,1,0],[0,0,0,0,1],[1,1,0,0,0],[1,0,1,0,0],[1,0,0,1,0],[1,0,0,0,1],[0,1,1,0,0],[0,1,0,1,0],[0,1,0,0,1],[0,0,1,1,0],[0,0,1,0,1],[0,0,0,1,1]]}",
+  "prompt_sha256": "8e3766f33b19f6284ab3ed797d7d7cf736cd7bd118f412156fe9a2cbf1cce90c",
+  "raw": "{\"falsifier\":\"Fresh samples show no improvement in either top-ten relevance or mean regret over the incumbent.\",\"hypothesis\":\"Equal BM25 and Jaccard weights will improve relevance, while rejecting lone positive signals will reduce regret.\",\"program\":\"{\\\"weights\\\":[1,0,0,0,1],\\\"gate\\\":-10001,\\\"carry\\\":50,\\\"cuts\\\":[-10001,-10001,-10001,-10001,-1,10000,-10001,10000,0]}\",\"rationale\":\"The pair led at 83 basis points, and only the two lone-positive cells had negative aggregate delayed gains.\"}",
+  "reasoning_output_tokens": 776,
+  "reconnections": 4,
+  "requested": "gpt-6.3-astra",
+  "seconds": 113.171,
+  "started": "2026-12-26T09:36:08.493613+00:00",
+  "total_tokens": 16018,
+  "version": "codex-cli 0.180.0-alpha.5.1"
+}
