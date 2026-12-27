@@ -25,6 +25,7 @@ def receipt(path, key, msg, fields, timeout, error=None, program=l.START):
                    events=[["turn.started",0],["item.completed.agent_message",0.5],["turn.completed",0.8]])
     else:
         row["problems"] = [error]
+    row["usage_events"] = [w.delivery._counts(row)]
     path.write_bytes(w.wire(row))
 
 

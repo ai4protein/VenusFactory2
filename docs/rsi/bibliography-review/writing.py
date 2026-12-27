@@ -9,7 +9,7 @@ import learning
 from tally import need, wire, digest, ROOT, protect
 
 sys.path.insert(0,str(ROOT.parent/"version-links"))
-import delivery
+from metering import delivery, verify
 import delivery_bank as receipts
 sys.path.pop(0)
 
@@ -21,7 +21,8 @@ BASE = ROOT/"DEVELOPMENT.md"
 TEXT = "7afb6f17bcaabe2a6a4bb1e3add64cb87d4098eae4cdc8be64bd6aef7a3a2d88"
 STOP = receipts.STOP | {"invalid_cli_version","transport_exception","invalid_usage","duplicate_turn",
                          "invalid_event","unexpected_message","invalid_completion","after_completion",
-                         "invalid_thread","event_limit"}
+                         "invalid_thread","event_limit","missing_start","pipe_in",
+                         "pipe_out","pipe_err","pipe_unclosed"}
 
 
 def vectors(x,n,counts=False):
@@ -96,8 +97,10 @@ def project(path, key, message):
          row["effort"]==delivery.EFFORT and type(row["timeout_limit"]) is int
          and row["timeout_limit"]==receipts.TIMEOUT,"profile or prompt")
     receipts._validate(row)
+    verify(row)
     public = {k:row.get(k) for k in receipts.PUBLIC}
-    public.update(receipt=digest(blob),program=None)
+    public.update(receipt=digest(blob),program=None,observed_effort=row.get("observed_effort"),
+                  usage_events=row.get("usage_events",[]))
     raw = row["raw"]
     if row["error"] is not None:
         need(raw is None,"answer on failure")
