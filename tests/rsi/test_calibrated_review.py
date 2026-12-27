@@ -113,6 +113,27 @@ class DelayedApproval(TestCase):
         self.assertEqual(last.active,NEVER)
         self.assertIsNone(last.previous)
 
+    def test_reversal_uses_all_subsequent_panels(self):
+        first = Series(NEVER).submit(ALWAYS, example(1)).resolve(example(2))
+        good = first.submit(ALWAYS, example(3)).resolve(example(4))
+        mixed = good.submit(ALWAYS, example(5)).resolve(example(6,-1,-1))
+        self.assertEqual(mixed.active, ALWAYS)
+        self.assertEqual(mixed.receipts[-1].reversal.n, 2)
+        bad = mixed.submit(ALWAYS, example(7)).resolve(example(8,-1,-1))
+        self.assertEqual(bad.receipts[-1].reversal.n, 3)
+        self.assertEqual(bad.receipts[-1].decision, "revert")
+        self.assertIsNone(bad.receipts[-1].challenge)
+        self.assertEqual(bad.active, program(0,1))
+
+    def test_forced_choices_do_not_depend_on_admission(self):
+        support = (obs("s1",1,-1), obs("s2",1,1), obs("s3",-1,1))
+        p = Panel(1, (support,), (obs("t",-1,1), obs("u",1,-1)))
+        for keep in ("under","over","rate",["add","avg","last"],"trial_delta"):
+            admitted = votes(program(1,keep),p)[0]
+            refused = votes(program(0,keep),p)[0]
+            self.assertTrue(all(a.entry and not b.entry and a.keep==b.keep
+                                for a,b in zip(admitted,refused,strict=True)))
+
     def test_lineage_guards(self):
         start = Series(NEVER)
         s = start.submit(ALWAYS, example(1))
