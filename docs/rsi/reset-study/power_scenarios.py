@@ -107,7 +107,29 @@ def break_even(intercept, slopes, limit):
     value = float(needed[index])
     if value == math.inf:
         return None
-    return max(0., math.nextafter(value,math.inf))
+    # A quotient rounded by one unit need not change the rounded sum. Verify
+    # strict inequalities in the original scale, including the predecessor.
+    def enough(gain):
+        hits = (intercept+expanded*gain > limit).all(axis=(1,2,3))
+        return np.count_nonzero(hits)>index
+    if enough(0.):
+        return 0.
+    hi = max(0.,math.nextafter(value,math.inf))
+    if hi>0 and enough(hi) and not enough(math.nextafter(hi,0.)):
+        return hi
+    hi = max(hi,1.)
+    while not enough(hi):
+        hi *= 2.
+        if not math.isfinite(hi):
+            return None
+    lo = 0.
+    while math.nextafter(lo,math.inf)<hi:
+        mid = lo + (hi-lo)/2.
+        if enough(mid):
+            hi = mid
+        else:
+            lo = mid
+    return hi
 
 
 def estimate(scenario, scales, calibration=CALIBRATION, validation=VALIDATION):
