@@ -1,0 +1,1369 @@
+{
+  "adequate": true,
+  "decision_hash": "6601a79c2b1457bc1385049554018e12e8dbc136f5ab730e52c3911021802857",
+  "decisions": 2820,
+  "development_only": true,
+  "journals": 360,
+  "leave_source_out": {
+    "1": {
+      "A": {
+        "by_round": [
+          133,
+          156,
+          72,
+          44,
+          126
+        ],
+        "choices": 1137,
+        "eligible": true,
+        "error_proposals": 202,
+        "repeated_pairs": 42,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 531,
+        "ties": 22
+      },
+      "R": {
+        "by_round": [
+          176,
+          182,
+          185,
+          75,
+          85
+        ],
+        "choices": 1268,
+        "eligible": true,
+        "error_proposals": 210,
+        "repeated_pairs": 48,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 703,
+        "ties": 8
+      },
+      "W": {
+        "by_round": [
+          37,
+          21,
+          14,
+          7,
+          16
+        ],
+        "choices": 187,
+        "eligible": true,
+        "error_proposals": 86,
+        "repeated_pairs": 13,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 9,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 95,
+        "ties": 0
+      }
+    },
+    "10": {
+      "A": {
+        "by_round": [
+          133,
+          156,
+          72,
+          91,
+          75
+        ],
+        "choices": 1142,
+        "eligible": true,
+        "error_proposals": 203,
+        "repeated_pairs": 42,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 527,
+        "ties": 22
+      },
+      "R": {
+        "by_round": [
+          176,
+          182,
+          185,
+          133,
+          42
+        ],
+        "choices": 1265,
+        "eligible": true,
+        "error_proposals": 211,
+        "repeated_pairs": 47,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 718,
+        "ties": 7
+      },
+      "W": {
+        "by_round": [
+          37,
+          21,
+          14,
+          21,
+          10
+        ],
+        "choices": 197,
+        "eligible": true,
+        "error_proposals": 92,
+        "repeated_pairs": 16,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 9,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 103,
+        "ties": 0
+      }
+    },
+    "11": {
+      "A": {
+        "by_round": [
+          133,
+          156,
+          72,
+          91,
+          51
+        ],
+        "choices": 1118,
+        "eligible": true,
+        "error_proposals": 202,
+        "repeated_pairs": 42,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 503,
+        "ties": 21
+      },
+      "R": {
+        "by_round": [
+          176,
+          182,
+          185,
+          133,
+          43
+        ],
+        "choices": 1276,
+        "eligible": true,
+        "error_proposals": 209,
+        "repeated_pairs": 47,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 719,
+        "ties": 8
+      },
+      "W": {
+        "by_round": [
+          37,
+          21,
+          14,
+          21,
+          6
+        ],
+        "choices": 198,
+        "eligible": true,
+        "error_proposals": 88,
+        "repeated_pairs": 15,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 9,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 99,
+        "ties": 0
+      }
+    },
+    "12": {
+      "A": {
+        "by_round": [
+          133,
+          156,
+          72,
+          47,
+          126
+        ],
+        "choices": 1144,
+        "eligible": true,
+        "error_proposals": 202,
+        "repeated_pairs": 43,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 534,
+        "ties": 21
+      },
+      "R": {
+        "by_round": [
+          176,
+          182,
+          185,
+          58,
+          85
+        ],
+        "choices": 1251,
+        "eligible": true,
+        "error_proposals": 210,
+        "repeated_pairs": 48,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 686,
+        "ties": 8
+      },
+      "W": {
+        "by_round": [
+          37,
+          21,
+          14,
+          14,
+          16
+        ],
+        "choices": 197,
+        "eligible": true,
+        "error_proposals": 93,
+        "repeated_pairs": 16,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 9,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 102,
+        "ties": 0
+      }
+    },
+    "2": {
+      "A": {
+        "by_round": [
+          133,
+          156,
+          39,
+          91,
+          126
+        ],
+        "choices": 1162,
+        "eligible": true,
+        "error_proposals": 204,
+        "repeated_pairs": 36,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 545,
+        "ties": 19
+      },
+      "R": {
+        "by_round": [
+          176,
+          182,
+          88,
+          133,
+          85
+        ],
+        "choices": 1221,
+        "eligible": true,
+        "error_proposals": 208,
+        "repeated_pairs": 44,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 664,
+        "ties": 8
+      },
+      "W": {
+        "by_round": [
+          37,
+          21,
+          1,
+          21,
+          16
+        ],
+        "choices": 197,
+        "eligible": true,
+        "error_proposals": 87,
+        "repeated_pairs": 12,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 9,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 96,
+        "ties": 0
+      }
+    },
+    "3": {
+      "A": {
+        "by_round": [
+          133,
+          102,
+          72,
+          91,
+          126
+        ],
+        "choices": 1096,
+        "eligible": true,
+        "error_proposals": 201,
+        "repeated_pairs": 44,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 524,
+        "ties": 18
+      },
+      "R": {
+        "by_round": [
+          176,
+          134,
+          185,
+          133,
+          85
+        ],
+        "choices": 1283,
+        "eligible": true,
+        "error_proposals": 210,
+        "repeated_pairs": 48,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 713,
+        "ties": 8
+      },
+      "W": {
+        "by_round": [
+          37,
+          15,
+          14,
+          21,
+          16
+        ],
+        "choices": 201,
+        "eligible": true,
+        "error_proposals": 92,
+        "repeated_pairs": 16,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 9,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 103,
+        "ties": 0
+      }
+    },
+    "4": {
+      "A": {
+        "by_round": [
+          133,
+          156,
+          33,
+          91,
+          126
+        ],
+        "choices": 1154,
+        "eligible": true,
+        "error_proposals": 202,
+        "repeated_pairs": 40,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 539,
+        "ties": 22
+      },
+      "R": {
+        "by_round": [
+          176,
+          182,
+          97,
+          133,
+          85
+        ],
+        "choices": 1232,
+        "eligible": true,
+        "error_proposals": 208,
+        "repeated_pairs": 46,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 673,
+        "ties": 8
+      },
+      "W": {
+        "by_round": [
+          37,
+          21,
+          13,
+          21,
+          16
+        ],
+        "choices": 194,
+        "eligible": true,
+        "error_proposals": 97,
+        "repeated_pairs": 16,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 9,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 108,
+        "ties": 0
+      }
+    },
+    "5": {
+      "A": {
+        "by_round": [
+          133,
+          96,
+          72,
+          91,
+          126
+        ],
+        "choices": 1102,
+        "eligible": true,
+        "error_proposals": 200,
+        "repeated_pairs": 44,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 518,
+        "ties": 17
+      },
+      "R": {
+        "by_round": [
+          176,
+          119,
+          185,
+          133,
+          85
+        ],
+        "choices": 1254,
+        "eligible": true,
+        "error_proposals": 206,
+        "repeated_pairs": 48,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 698,
+        "ties": 8
+      },
+      "W": {
+        "by_round": [
+          37,
+          14,
+          14,
+          21,
+          16
+        ],
+        "choices": 200,
+        "eligible": true,
+        "error_proposals": 92,
+        "repeated_pairs": 12,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          10,
+          11,
+          12
+        ],
+        "sequences": 8,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 102,
+        "ties": 0
+      }
+    },
+    "6": {
+      "A": {
+        "by_round": [
+          78,
+          156,
+          72,
+          91,
+          126
+        ],
+        "choices": 1136,
+        "eligible": true,
+        "error_proposals": 203,
+        "repeated_pairs": 43,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 523,
+        "ties": 19
+      },
+      "R": {
+        "by_round": [
+          126,
+          182,
+          185,
+          133,
+          85
+        ],
+        "choices": 1266,
+        "eligible": true,
+        "error_proposals": 209,
+        "repeated_pairs": 47,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 711,
+        "ties": 7
+      },
+      "W": {
+        "by_round": [
+          22,
+          21,
+          14,
+          21,
+          16
+        ],
+        "choices": 190,
+        "eligible": true,
+        "error_proposals": 85,
+        "repeated_pairs": 15,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 9,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 94,
+        "ties": 0
+      }
+    },
+    "7": {
+      "A": {
+        "by_round": [
+          93,
+          156,
+          72,
+          91,
+          126
+        ],
+        "choices": 1151,
+        "eligible": true,
+        "error_proposals": 205,
+        "repeated_pairs": 44,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 538,
+        "ties": 21
+      },
+      "R": {
+        "by_round": [
+          109,
+          182,
+          185,
+          133,
+          85
+        ],
+        "choices": 1247,
+        "eligible": true,
+        "error_proposals": 209,
+        "repeated_pairs": 48,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 694,
+        "ties": 7
+      },
+      "W": {
+        "by_round": [
+          28,
+          21,
+          14,
+          21,
+          16
+        ],
+        "choices": 194,
+        "eligible": true,
+        "error_proposals": 89,
+        "repeated_pairs": 15,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 9,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 100,
+        "ties": 0
+      }
+    },
+    "8": {
+      "A": {
+        "by_round": [
+          133,
+          114,
+          72,
+          91,
+          126
+        ],
+        "choices": 1134,
+        "eligible": true,
+        "error_proposals": 202,
+        "repeated_pairs": 44,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 536,
+        "ties": 22
+      },
+      "R": {
+        "by_round": [
+          176,
+          111,
+          185,
+          133,
+          85
+        ],
+        "choices": 1245,
+        "eligible": true,
+        "error_proposals": 209,
+        "repeated_pairs": 48,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 690,
+        "ties": 8
+      },
+      "W": {
+        "by_round": [
+          37,
+          13,
+          14,
+          21,
+          16
+        ],
+        "choices": 201,
+        "eligible": true,
+        "error_proposals": 91,
+        "repeated_pairs": 12,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          8,
+          10,
+          11,
+          12
+        ],
+        "sequences": 8,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 101,
+        "ties": 0
+      }
+    },
+    "9": {
+      "A": {
+        "by_round": [
+          95,
+          156,
+          72,
+          91,
+          126
+        ],
+        "choices": 1120,
+        "eligible": true,
+        "error_proposals": 205,
+        "repeated_pairs": 44,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 540,
+        "ties": 18
+      },
+      "R": {
+        "by_round": [
+          117,
+          182,
+          185,
+          133,
+          85
+        ],
+        "choices": 1262,
+        "eligible": true,
+        "error_proposals": 209,
+        "repeated_pairs": 48,
+        "sequence_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "sequences": 12,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 702,
+        "ties": 3
+      },
+      "W": {
+        "by_round": [
+          24,
+          21,
+          14,
+          21,
+          16
+        ],
+        "choices": 198,
+        "eligible": true,
+        "error_proposals": 86,
+        "repeated_pairs": 15,
+        "sequence_ids": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          12
+        ],
+        "sequences": 8,
+        "sign_sources": {
+          "benefit": 11,
+          "harm": 11
+        },
+        "terminal_errors": 96,
+        "ties": 0
+      }
+    }
+  },
+  "offers": {
+    "attempts": 244,
+    "by_round": [
+      58,
+      62,
+      40,
+      38,
+      37
+    ],
+    "distinct_children": 235,
+    "excluded": {
+      "duplicate": [],
+      "failed": [
+        "g5-p07-rotated",
+        "g3-p06-rotated",
+        "g5-p01-hidden",
+        "g5-p12-rotated",
+        "g5-p12-same",
+        "g4-p11-same",
+        "g4-p10-rotated",
+        "g5-p10-masked",
+        "g5-p10-real"
+      ]
+    },
+    "valid": 235
+  },
+  "source_cohorts": [
+    [
+      7,
+      9,
+      6
+    ],
+    [
+      8,
+      5,
+      3
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      1,
+      12
+    ],
+    [
+      11,
+      10
+    ]
+  ],
+  "support": {
+    "A": {
+      "by_round": [
+        133,
+        156,
+        72,
+        91,
+        126
+      ],
+      "choices": 1236,
+      "eligible": true,
+      "error_proposals": 221,
+      "repeated_pairs": 44,
+      "sequence_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "sequences": 12,
+      "sign_sources": {
+        "benefit": 12,
+        "harm": 12
+      },
+      "terminal_errors": 578,
+      "ties": 22
+    },
+    "R": {
+      "by_round": [
+        176,
+        182,
+        185,
+        133,
+        85
+      ],
+      "choices": 1370,
+      "eligible": true,
+      "error_proposals": 228,
+      "repeated_pairs": 48,
+      "sequence_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "sequences": 12,
+      "sign_sources": {
+        "benefit": 12,
+        "harm": 12
+      },
+      "terminal_errors": 761,
+      "ties": 8
+    },
+    "W": {
+      "by_round": [
+        37,
+        21,
+        14,
+        21,
+        16
+      ],
+      "choices": 214,
+      "eligible": true,
+      "error_proposals": 98,
+      "repeated_pairs": 16,
+      "sequence_ids": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        12
+      ],
+      "sequences": 9,
+      "sign_sources": {
+        "benefit": 12,
+        "harm": 12
+      },
+      "terminal_errors": 109,
+      "ties": 0
+    }
+  }
+}
