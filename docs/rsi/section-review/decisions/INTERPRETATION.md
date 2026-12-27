@@ -1,0 +1,9 @@
+# Reading a changing advantage
+
+Secondary checks added during training, before any final scores were available. The primary analysis in [PLAN.md](PLAN.md) and its decision criteria are unchanged. The only question here is how to interpret changes across checkpoints for this fixed set of writers and proposals. All uncertainty estimates are descriptive.
+
+Let D(g) be the mean percentage-point advantage of the linked revision over the rotated one at generation g, with D(0) = 0 because both branches share an initial policy. The first, second and third differential gains are D(1), D(2) - D(1), and D(3) - D(2). Their sum is the final advantage. The fitted slope difference is [-D(1) + D(2) + 3 D(3)] / 10. A positive slope can arise from a single revision. It does not establish that learning is accelerating.
+
+For a short description of changes in the size of the gains we report the third gain minus the first, D(3) - D(2) - D(1). This statistic can be positive even when two updates fail. It does not estimate an intrinsic learning rate. Each generation received a different feedback batch. Proposal authors and decision writers share a requested model, and all checkpoints are evaluated on the same test journals. Neither trajectory is retrained inside the bootstrap.
+
+[stability.py](stability.py) uses the independent physical-method implementation to calculate the scores for each journal separately. It represents each resampled author component by its multiplicity and recomputes both primary intervals and the above descriptive contrasts using the same resampling draws. Any disagreement with either stored primary interval beyond rounding stops the check. A general claim about increasing capacity for self-improvement would require independent replications with multiple training histories and task families.
