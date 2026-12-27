@@ -40,6 +40,8 @@ The [matching sensitivity](PAIRING.md) additionally tests how the gate uses the 
 
 The [decision cost analysis](MECHANISM.md) explains how to regenerate seven CSV tables and compare a recalibrated rule with its own prior.
 
+The [later-panel analysis](FORWARD.md) compares versions on the same questions after resetting their lower ledgers. The [threshold learner](GATE_RULES.md) is a separate implementation for future testing. It did not generate the original observations.
+
 ## A minimal offline example
 
 The supplied counts are synthetic. The two files of recommendations must have been evaluated on identical questions. Hash the complete versioned program including the proposed review rule before proposing it. The API checks that a known identifier is never attached to a different rule. The caller establishes the initial binding between program content and identifier.
