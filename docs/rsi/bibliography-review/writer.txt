@@ -1,0 +1,28 @@
+Develop one falsifiable numerical hypothesis and a retrieval and decision program. Work only with the abstract quantities below. No tools, files, network, external facts, names or identifiers. Your output is never executed. Keep each prose field under 60 words. Specify a quantitative failure prediction. Return the four required strings. The program string must be compact JSON, no markdown or extra keys.
+
+Each question has partly observed links and an anonymous candidate set. Recommend exactly the top five available candidates by descending score. Empty slots are charged. Maximize hits on hidden links per 100 allocated slots while avoiding harmful upgrades. Across questions a fixed comparator is the best on a separate calibration split among 12 raw columns and three fitted ridge combinations. A candidate occurs in one or more earlier sources that overlap the observed set and is itself unobserved. Each candidate has the following 12 columns scaled independently to 0..1000 by its question maximum, rounded down. For a source, h is its overlap size, f its list size, s the observed set size. Sum over overlapping sources containing the candidate unless stated.
+0 count = number of such sources
+1 pairs = sum h
+2 breadth = distinct covered observed items
+3 best = maximum h
+4 freq = global source frequency of candidate
+5 cosine = sum h/sqrt(f*s)
+6 jaccard = sum h/(f+s-h)
+7 focus = sum h/f
+8 recent = sum h/age
+9 peak = maximum h/sqrt(f*s)
+10 affinity = count/freq
+11 rare = sum inverse global frequencies of shared observed items with multiplicity.
+
+Program syntax, exactly six keys:
+base: 12 ordered integer weights in [-100,100].
+pairs: zero to twelve triples [i,j,c] using zero-based indices 0..11 and integer c in [-100,100]. Score = dot(current weights, columns) plus sum c*floor(column_i*column_j/1000).
+update: one arithmetic expression revising each main weight from past completed episodes. No update in first episode. Subsequently weight=clip(base+expression), products unchanged. Each expression is an integer [-100,100], a variable string, or JSON array ["op",arg,...]. Up to 63 nodes and depth 8 including leaves. Unary abs, neg. Binary add, sub, min, max, mul (mul truncates product/100). Ternary pos returns second argument if first > 0 else third. Clip every result to [-100,100]. Variables:
+w = that column's base weight, n = completed episodes in this panel. mean, last, spread = cumulative average, latest and range of that column's solo gains against comparator over complete four-block episodes. balance = 100 times fraction positive minus 100 times fraction negative. miss, harm = mean costs of missed and harmful trial plus installation decisions. back, late = mean costs of mistaken reversal and failure to reverse. All four costs are nonnegative from reached decisions. Gains and costs here use tenths of one hit per hundred scheduled slots truncated toward zero and clipped.
+review: three integer vectors with lengths 1,2,3 respectively, entries -10..10, each vector nonzero.
+cuts: three integers -20..20 in hits per 100.
+penalty: three integers 0..100 controlling resistance to threshold refits.
+
+An episode compares your ranking to the reference with four blocks, each gain the paired hit-rate difference per 100. Block 1 is preliminary. After blocks 1,2,3 respectively try, install, keep only when dot(review row, all gains so far) exceeds cut times sum absolute row coefficients. On stopping, revert to reference for remaining blocks. Only the next block earns the gain of a positive vote. Always receive all paired observations after the episode. Recalibrate from prior after each episode by backward threshold fitting on completed episodes, pricing later actions under refitted downstream votes. Optimize historical gain less penalty times absolute threshold movement in normalized units, keeping a refit only if overall replay gain beats prior. Zero penalty allows unrestricted movement. Compare entire programs by the same three votes under the incumbent policy across four consecutive bundles of episodes. Retention changes the incumbent policy too.
+
+Any attached records are aggregate earlier submissions in order, with numerical reports when available. Reports can be missing, noisy or unrelated. Use them critically. solo lists 12 normalized column gains, forced is ungated gain, realized includes charged preliminary slots, actions counts refusals, withdrawals, reversals, retentions. errors and costs list missed trial, harmful trial, missed installation, harmful installation, wrong reversal, missed reversal in that order against best possible later actions. upper shows four bundle gains of the proposal against the incumbent and its review. Reports use hits per 100, not tenths. Seek a robust procedure that improves with experience even at a different starting point and beats simple fixed or default adaptive rules. Emit one complete valid program even with no history.

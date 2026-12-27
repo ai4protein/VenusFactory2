@@ -103,7 +103,7 @@ def acquire(y, ids, ledger, mask, live):
             rows = json.loads(raw)
             validate(rows,ids,y,mask)
             return rows
-        need("failure" in r and "response" not in r and r["status"] not in (401,403,404,429),
+        need("failure" in r and "response" not in r and r["status"] not in (400,401,403,404,429),
              "unresolved transfer")
     need(live and not shown.exists() and not locked.exists(), "missing or orphan projection")
     for i in range(len(before),4):
