@@ -11,8 +11,22 @@ import frame_ids as ids
 import screen_checks as checks
 
 
+PINS = {
+    "capacity.json": "63929df83cdaeca2c95511fa8986da3b9c95c96c7f10e3c658b5a27cddf08e21",
+    "eligibility_requests.json": "700aed9c12d443f0a76cd979bcbdc531ac3374089db79db63491ded44ada37b0",
+    "earlier_commitments.json": "8ac4bcba4f22b6ae691c97d8ee4b47dfd4ae37aee0eb45db12c8ffbac8b82f65",
+    "inventory.json": "973ddad0fe6d1896a4544b51a23bc82526f4bc2fdeadbfa1ac1c736c7240494a",
+    "count_log.json": "92c1691a4a77203fd0b7a025e7a7e5d5305f759368cf183947b183442a4dc590",
+    "frame_counts.json": "230cf0b597e90f18ecdea72fa451d556aba47171312085b4cf88ec1ec8c5748f",
+}
+
+
 def read(path):
-    return json.loads((HERE / path).read_bytes())
+    location = HERE / path
+    need(location.is_file() and not location.is_symlink(), "source path")
+    raw = location.read_bytes()
+    need(digest(raw) == PINS[path], "source fingerprint")
+    return json.loads(raw)
 
 
 def log(events, expected):
@@ -72,7 +86,43 @@ def frame():
              [*prev["numbers"], prev["titles"], prev["dois"], prev["probes"]]), "fingerprint")
     return inv
 
+def validate_counts(report):
+    def visit(obj):
+        for k, value in obj.items():
+            if type(value) is dict:
+                visit(value)
+            elif k == "eligible":
+                need(type(value) is bool, "decision type")
+            elif k in {"plan", "earlier", "receipts", "allocation"}:
+                need(checks.signature(value), "hash format")
+            else:
+                need(type(value) is int and value >= 0, "nonnegative integer")
+
+    visit(report)
+    need(set(report) == set("allocation author_keys_across_journals checked coverage domains earlier "
+                            "eligible independent multiple_topics plan receipts".split()), "summary fields")
+    topics = set(t for t, _ in f.TERMS)
+    need(set(report["domains"]) == set(report["coverage"]["stages"]) == topics, "topics")
+    need(report["author_keys_across_journals"] <= report["coverage"]["shared_before_ownership"],
+         "shared author keys")
+    for item in report["domains"].values():
+        sample = item["sample"]
+        need(item["no_doi"] <= item["available"] and item["journals"] <= item["available"],
+             "available papers")
+        need(sample["fit_journals"] <= min(item["journals"], sample["fitted"]) and
+             sample["group_available"] >= 30 * sample["groups"] + sample["partial"] and
+             sample["discarded"] >= sample["fit_available"] - sample["fitted"] and
+             sample["groups"] <= item["journals"] - sample["fit_journals"], "journal limits")
+    x = report["checked"]
+    need(x["doi"] <= x["record"] and 0 < x["venue"] <= min(x["author"], x["record"]),
+         "identity counts")
+
+
 def capacity(inv, doc, report):
+    validate_counts(report)
+    need(digest(wire(report)) == PINS["capacity.json"] and
+         digest(wire(doc)) == PINS["eligibility_requests.json"] and
+         digest(wire(inv)) == PINS["inventory.json"], "published snapshot")
     checks.validate_public(doc, inv)
     need(report["plan"] == b.MASK and report["earlier"] == digest((HERE / "earlier_commitments.json").read_bytes()) and
          report["receipts"] == digest((HERE / "eligibility_requests.json").read_bytes()) and
