@@ -12,6 +12,10 @@ Entry.admit is fixed before b. Trial.forced (including refused offers) and
 Trial.actions are fixed before c. Only the returned state contains the new
 history. Missing deliveries use state.failed(). The caller controls which
 branch of an immutable replay to retain. No deployment or persistence occurs.
+
+Only retention expressions can use prefix_delta (the mean of the initial
+pair) and trial_delta (the subsequent observed trial difference). Both
+are clipped to [-8, 8] without rescaling. The audit is never an input.
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ import json
 
 
 _NAMES = ("u", "d", "n", "avg", "mag", "under", "over", "rate", "last")
+_KEEP_ONLY = ("prefix_delta", "trial_delta")
 _ARITY = {"abs": 1, "ifpos": 3, "add": 2, "sub": 2, "mul": 2, "div": 2, "min": 2, "max": 2}
 _ZERO = Fraction()
 _EPS = Fraction(1, 1_000_000)
@@ -56,11 +61,11 @@ def _unique(items):
     return data
 
 
-def _freeze(node, depth=1, remaining=48):
+def _freeze(node, depth=1, remaining=48, *, retention=False):
     if depth > 8 or remaining < 1:
         raise ValueError("tree exceeds depth or size limit")
     remaining -= 1
-    if type(node) is str and node in _NAMES:
+    if type(node) is str and (node in _NAMES or (retention and node in _KEEP_ONLY)):
         return node, remaining
     if type(node) in (int, float) and -8 <= node <= 8:
         value = Fraction(str(node))
@@ -72,7 +77,7 @@ def _freeze(node, depth=1, remaining=48):
         raise ValueError("invalid expression")
     children = []
     for child in node[1:]:
-        subtree, remaining = _freeze(child, depth + 1, remaining)
+        subtree, remaining = _freeze(child, depth + 1, remaining, retention=retention)
         children.append(subtree)
     return (node[0], *children), remaining
 
@@ -97,7 +102,7 @@ class Rule:
                 or any(type(k) is not str for k in data) or set(data) != {"entry", "keep"}):
             raise ValueError("expected entry and keep")
         entry, _ = _freeze(data["entry"])
-        keep, _ = _freeze(data["keep"])
+        keep, _ = _freeze(data["keep"], retention=True)
         object.__setattr__(self, "entry", entry)
         object.__setattr__(self, "keep", keep)
 
@@ -196,6 +201,10 @@ def _positive(tree, history, x, y, b=None):
                             ("under", max(_ZERO, z) if not chosen else _ZERO),
                             ("over", max(_ZERO, -z) if chosen else _ZERO)):
             fields[name] = _bounded(fields[name] + value / count)
+    if b is not None:
+        # Preserve order even when the signed sum cancels. Keep the existing
+        # normalized features unchanged for backwards-compatible replay.
+        fields.update(prefix_delta=_clip((x + y) / 2, 8), trial_delta=_clip(b, 8))
     return _evaluate(tree, fields) > 0
 
 
