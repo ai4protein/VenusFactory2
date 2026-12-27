@@ -223,6 +223,7 @@ class Supervisor:
     active: Rule
     prior: Rule | None = None
     installed: int = 0
+    development: frozenset[str] = frozenset()
     batches: tuple[tuple[int, tuple[Observation, ...]], ...] = ()
     trace: tuple[Revision, ...] = ()
 
@@ -232,6 +233,7 @@ class Supervisor:
         object.__setattr__(self, "active", active)
         object.__setattr__(self, "prior", None)
         object.__setattr__(self, "installed", 0)
+        object.__setattr__(self, "development", frozenset())
         object.__setattr__(self, "batches", ())
         object.__setattr__(self, "trace", ())
 
@@ -242,9 +244,9 @@ class Supervisor:
     def advance(self, proposal: Rule | None, observations: tuple[Observation, ...], *,
                 closed: int, before: int) -> Supervisor:
         """The current proposal is screened in sample, never counted as a test."""
-        return self._update(proposal, observations, closed, before, 0, None, None)
+        return self._update(proposal, observations, closed, before, 0, None, None, self.development)
 
-    def _update(self, proposal, observations, closed, before, start, submitted_at, opened):
+    def _update(self, proposal, observations, closed, before, start, submitted_at, opened, development):
         if proposal is not None and type(proposal) is not Rule:
             raise ValueError("Expected an offline proposal or a missing delivery")
         batches = self.batches + ((closed, observations),)
@@ -261,6 +263,8 @@ class Supervisor:
                 if item.key in seen:
                     raise ValueError("Repeated case")
                 seen.add(item.key)
+        if any(item.key in development for item in observations):
+            raise ValueError("Reused development case in this lineage")
         if len(seen) > 8192:
             raise ValueError("Too many opportunities")
 
@@ -297,6 +301,7 @@ class Supervisor:
         result = Supervisor(active)
         object.__setattr__(result, "prior", prior)
         object.__setattr__(result, "installed", installed)
+        object.__setattr__(result, "development", development)
         object.__setattr__(result, "batches", batches)
         object.__setattr__(result, "trace", self.trace + (event,))
         return result
@@ -324,6 +329,11 @@ class Pending:
             raise ValueError("The parent must exist at nomination")
         if type(self.training) is not frozenset or len(self.training) > 8192:
             raise ValueError("Expected a frozen set of development keys")
+        # Keep already declared exclusions even after a rejection or reversion.
+        combined = self.training | self.parent.development
+        if len(combined) > 8192:
+            raise ValueError("Too many distinct development keys")
+        object.__setattr__(self, "training", combined)
         for key in self.training:
             _check_key(key)
 
@@ -336,4 +346,4 @@ class Pending:
                 or any(type(x) is not Observation or x.key in self.training for x in observations)):
             raise ValueError("Expected new opportunities outside development")
         return self.parent._update(self.proposal, observations, closed, before,
-                                   len(self.parent.batches), self.submitted, opened)
+                                   len(self.parent.batches), self.submitted, opened, self.training)

@@ -149,6 +149,21 @@ class Fresh(unittest.TestCase):
         with self.assertRaises(ValueError):
             a.nominate(rule(1,0),submitted=6,training={"bad"})
 
+    def test_training_keys_follow_the_lineage(self):
+        start=Supervisor(rule(0,0))
+        initial=start.nominate(rule(1,1),submitted=1,training=frozenset({"old-training"}))
+        one=initial.resolve((row("a",1,1),),opened=2,closed=2,before=3)
+        later=one.nominate(rule(0,0),submitted=3,training=frozenset({"recent-training"}))
+        self.assertEqual(later.training,frozenset({"old-training","recent-training"}))
+        with self.assertRaises(ValueError):
+            later.resolve((row("old-training",1,1),),opened=4,closed=4,before=5)
+        two=later.resolve((row("b",-1,-1),),opened=4,closed=4,before=5)
+        self.assertEqual(two.trace[-1].decision,"revert")
+        self.assertEqual(two.development,later.training)
+        with self.assertRaises(ValueError):
+            two.advance(None,(row("old-training",1,1),),closed=6,before=7)
+        self.assertEqual(start.development,frozenset())
+
     def test_no_reuse_of_author_batch(self):
         parent=Supervisor(rule(0,0)).advance(None,(row("dev",-1,-1),),closed=1,before=2)
         winning=(row("audit",1,1),)
