@@ -1,0 +1,17 @@
+# Limited support for a fixed literature review budget
+
+Only two of 2,071 previously screened publications had an association in the SIFTS citation table. The two publications came from different journals and were associated with different entries. Of the 40 batches, 38 had no associated publication and two had one. **None met the criteria for evaluating a learner.** We stopped at the [specified feasibility test](FEASIBILITY.md) without opening later publication cohorts.
+
+The question was how many associated publications could be found by reviewing one fifth of each batch. For a batch of size N with m hits and a review budget K, random selection finds K m / N hits in expectation. Any selection finds at least zero. For even one expected hit of potential loss relative to random selection, m must therefore be at least the ceiling of N / K. This condition is necessary and may be insufficient. The [observed batches](coverage.json) had 51 or 52 papers and ten review slots each. Meeting this one condition would require at least six associated papers per batch, or 240 across the study.
+
+All 2,071 records had a first publication date in 2022 equal to the electronic publication date. The separate bibliographic year was earlier for four records and later for 482. Across all 400 review slots, random selection would have found 10/51 + 10/52 = 0.388 associated publications in expectation. Perfect information could have identified two.
+
+The eight panels partitioned 1,042 journals, of which 401 had multiple papers. No citation entry was shared across panels. Eleven adjacent batches shared a boundary date. The calendar order alone cannot establish when index records became available. Earlier exclusions and a literal title requirement restricted which journals and papers could enter this study. The match rate applies only to this population. It cannot estimate catalogue coverage in all protein research. A link can reflect several [citation roles](https://www.ebi.ac.uk/training/online/courses/exploring-pdb-entry/pdb-entry-overview/citations/), so neither match is evidence for an experimental discovery.
+
+## Evidence and verification
+
+The [SIFTS citation table](https://www.ebi.ac.uk/pdbe/docs/sifts/quick.html) had 234,108 rows in each encoding. CSV and TSV agreed on release fingerprint, total rows and exact in-sample pairs. Three attempts to retrieve the TSV file failed during the TLS connection. A subsequent curl request with certificate verification succeeded. All five requests, transport changes and source hashes are in the receipt ledger in coverage.json. The two encodings check consistency within one source. They cannot validate the catalogue against an independent source.
+
+Run `python -B -S verify.py` here to check the public batch counts, review bounds, release decision, source accounting and tests without network access. The private check `python -B -S verify.py --local` additionally requires the original 2022 inclusion file, two filtered projections and the append-only receipt log. It rebuilds all batches and their matched counts. Public data exclude paper and entry identifiers. The upstream mapping can change over time. A new download may differ from the one used here.
+
+The [proposed comparison](FEASIBILITY.md) would have tested a revision of a learning algorithm by fitting it again on independent target cohorts. The opportunity check supports no claim about the effectiveness of a writer or decision rule. There were no new model calls or model tokens in this check.
