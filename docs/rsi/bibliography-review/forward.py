@@ -19,6 +19,13 @@ import writing as w
 
 PLAN = "64e7d81ccffa0b04b41dc6910c21d11ca433215c0d6a840f34d3f7b25ce8c05e"
 START = l.fingerprint(l.START)
+PINS = (
+    "0893bbee45aad674e9a6da8ee58ad7771fd0d7eab1556b7841b30d21655844dd",
+    "57d70e3e731f4a3e1a139d8a1eeffc98daaeb8981416bc7f93840267bce66f02",
+    "ec421b6d987917ba4b1ba970bcbf71a5f5f84b8a618442b229c1e5ac166db4e1",
+    "0946a86927cdaaac8693a28e33f4655e49d1a01895072e253719fa4b0c96132b",
+    "5155ce58c3a3443a0daf520cfba26df63941d92d5750063588ff65e77c891bc1",
+)
 
 
 def groups(g):
@@ -183,6 +190,22 @@ def measured(vault,g):
     print(g,digest(wire(item)),checked,flush=True)
 
 
+def confirmed(records,supplements):
+    need(type(supplements) is list and len(records)==len(supplements)==len(PINS) and
+         tuple(digest(wire(v)) for v in supplements)==PINS,"forward measurement commitments")
+    return history(records,supplements)
+
+
+def reduce_locally(vault):
+    items,_ = numeric.verified(vault,5)
+    records = [item["evaluation"] for item in items]
+    supplements = [tr.data(vault/f"forward-{g}.json",pin) for g,pin in enumerate(PINS,1)]
+    confirmed(records,supplements)
+    payload = wire(supplements)
+    protect(vault/"anonymous_forward.json",payload)
+    return digest(payload)
+
+
 def export(folder,source,destination):
     index = (folder/"evidence.json").read_bytes()
     evidence.inspect(folder)
@@ -190,7 +213,7 @@ def export(folder,source,destination):
     records = [tr.data(folder/f,pins[f])["evaluation"] for f in
                (f"generation_{g}.json" for g in range(1,6))]
     supplements = tr.data(source,None)
-    result = history(records,supplements)
+    result = confirmed(records,supplements)
     hashes = audit.write(destination,result)
     protect(destination/"forward.json", wire(dict(evidence=digest(index),
             supplements=digest(wire(supplements)),tables=hashes)))

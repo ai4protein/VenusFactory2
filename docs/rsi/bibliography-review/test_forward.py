@@ -146,6 +146,19 @@ class LaterPanels(TestCase):
         self.assertEqual(old["submitted"]["reviewed_hits"], 56)
         self.assertEqual(old["installed"]["reviewed_hits"], 80)
 
+    def test_commitments_bind_verifier_to_all_supplements_in_order(self):
+        pins = tuple(digest(wire(s)) for s in self.extra)
+        with mock.patch.object(f,"PINS",pins):
+            self.assertEqual(f.confirmed(self.records,self.extra), f.history(self.records,self.extra))
+            for bad in (self.extra[:-1], self.extra[::-1], None, self.extra+[{}]):
+                with self.assertRaisesRegex(ValueError,"commitments"):
+                    f.confirmed(self.records,bad)
+            altered = deepcopy(self.extra)
+            altered[1]["extra"] = {}
+            with self.assertRaisesRegex(ValueError,"commitments"):
+                f.confirmed(self.records,altered)
+        self.assertEqual(len(set(f.PINS)),5)
+
     def test_stage_contributions_to_excess_hits(self):
         points = f.history(self.records, self.extra)["versions"]
         stages = ("preliminary", "trial", "monitor", "follow_up")
