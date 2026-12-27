@@ -1,0 +1,11 @@
+# Audit of the development screen
+
+Added during collection after a static review of synthetic cases, before any eligibility or performance totals were available. Keep the original decision in full. No article substitution. This sensitivity analysis cannot turn an unsuccessful screen into a successful one.
+
+A table reference inside a removed figure caption may have participated in labelling its enclosing paragraph. A table containing only header text may pass the original table check. Text such as "Table3" can escape the residual detector. A numerical suffix next to a removed reference may remain in the query. Results headings can include "Results and interpretation". These are risks identified in code. Their incidence in the sample is unknown.
+
+Repeat the same membership query and the successful XML requests only. Require exact response digests and an identical anonymous projection under the original parser, excluding no chosen documents selectively. If a digest changes, the second retrieval fails or the baseline projection differs, report the failure and do not substitute another document. All new request attempts, errors and retries stay in a separate ledger. Neither code path needs to retain full text.
+
+For the stricter reading, remove references nested inside omitted content before counting. Preserve paragraph tails. Require text or numbers in a data cell. Drop paragraphs with an immediately adjacent numeral or range after a table pointer and those with compact or separated table and figure designators. Exclude the extra Results and interpretation heading except when explicitly typed as Results. All other basic criteria are unchanged. Preserve the original article order, candidate and target selection, eligibility formula and scoring. Show changes to document eligibility and the anonymous ranker scores, separately. The stricter analysis is an automated audit of the XML evidence. It is not a manual confirmation of the scientific statements.
+
+Because the three targets are distinct, an arbitrary persistent first choice cannot hit the same target twice. Count W1 and W2 disagreements, simultaneous disagreements and reversals of relative performance separately. Interpret screening thresholds as a lower bound on observable differences only. This sample is not an estimate of the success of a revised policy.
