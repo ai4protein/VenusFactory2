@@ -24,8 +24,10 @@ FILES = {
     "tests/rsi": "test_action_credit.py",
 }
 MODULES = ("audit_cost bank check_install check_returns check_scope diagnosis evaluation index_frame "
-           "instrument pilot scalar_vote scope_report scope_sample sensitivity stability")
-TESTS = "audit_cost pilot diagnosis install returns check_scope scope sensitivity scalar_vote stability"
+           "instrument pilot scalar_vote scope_report scope_sample sensitivity stability "
+           "crossover check_crossover")
+TESTS = ("audit_cost pilot diagnosis install returns check_scope scope sensitivity scalar_vote "
+         "stability crossover check_crossover")
 
 
 def git(*args):
@@ -35,7 +37,8 @@ def git(*args):
 def checkout(head, files):
     """Only regular, byte-matched files listed in the manifest."""
     data = {}
-    proc = subprocess.Popen(["git", "archive", "--format=tar", head, *sorted(files)],
+    proc = subprocess.Popen(["git", "-c", "core.autocrlf=false", "archive", "--format=tar",
+                             head, *sorted(files)],
                             cwd=ROOT, stdout=subprocess.PIPE)
     with proc, tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
         for f in archive:
@@ -79,7 +82,8 @@ results = unittest.TextTestRunner(verbosity=1).run(tests)
 if not results.wasSuccessful():
     raise SystemExit(1)
 if manifest["closed"]:
-    for module in ("check_install","evaluation","check_returns","diagnosis","scalar_vote","stability"):
+    for module in ("check_install","evaluation","check_returns","diagnosis","scalar_vote","stability",
+                   "crossover","check_crossover"):
         print("Checking", module, flush=True)
         runpy.run_path(str(base/(module+".py")),run_name="__main__")
 print("Replayed", manifest["revision"], "closed study", manifest["closed"])
@@ -90,10 +94,10 @@ def build(path, *, fixtures=False):
     revision = git("rev-parse","HEAD").decode().strip()
     tests = ["test_"+x for x in TESTS.split()]
     local = [m+".py" for m in MODULES.split()+tests]
-    local += ["PROTOCOL.md","DESIGN.md","DIAGNOSIS.md","instruction.txt","registration.json",
+    local += ["PROTOCOL.md","DESIGN.md","DIAGNOSIS.md","CROSSOVER.md","instruction.txt","registration.json",
               "sensitivity.json","SENSITIVITY.md"]
     if not fixtures:
-        local += ["sealed.json","ledger.json","results.json","diagnosis.json","stability.json"]
+        local += ["sealed.json","ledger.json","results.json","diagnosis.json","stability.json","crossover.json"]
         receipts = sorted(k for k in json.loads((ROOT/PREFIX/"sealed.json").read_bytes())
                           if k.startswith("calls/"))
         if len(receipts) != 60 or any(k.split("/") != ["calls", Path(k).name] or
