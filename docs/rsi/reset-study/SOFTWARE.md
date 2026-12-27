@@ -8,7 +8,9 @@ The [procedure](RULES.md) is available in the Scientist evidence module only. It
 | Subtests in first selection | 587 passed | 587 passed |
 | Final 180-file regression | 1,166 passed, 2 skipped | 1,166 passed, 2 skipped |
 | Subtests in final selection | 587 passed | 587 passed |
-| Study suite including numerical replay and all order checks | 42 passed | 42 passed |
+| Study suite including numerical replay, order checks and public decision checks | 45 passed | 45 passed |
+
+The first 42 study checks preceded the end of the census. The final run added three public decision checks and repeated all 45 tests on both platforms. An independent automated audit also reconciled the published year totals, capacity, receipt ordering, Wilson intervals and joint detection counts. It had no access to the private inputs.
 
 The original Windows import path omitted optional ASReview dependencies. All eight tests in that file passed in a separate run using the existing environment. The final Windows selection used that environment and skipped only two Linux-specific tests for queue permissions and the stdio server. Linux exercised both and skipped the two optional ASReview cases. Both platforms emitted the pytest warning for the asyncio setting. Windows also emitted the deprecated test client warning. The selected tests do not cover every browser, hosted service or provider.
 

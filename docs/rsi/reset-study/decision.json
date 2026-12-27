@@ -1,0 +1,52 @@
+{
+  "design": {
+    "available": 666,
+    "census_eligible": true,
+    "failures": [
+      "independent_feedback_groups",
+      "joint_sensitivity"
+    ],
+    "minimum_census_journals": 564,
+    "minimum_with_feedback": 708,
+    "missing_for_feedback": 42,
+    "reference_simulation_pass": false
+  },
+  "flow": {
+    "completion": 1418,
+    "headings": 7,
+    "included": 57404,
+    "indexing": 39,
+    "prior_id": 84696,
+    "prior_title": 431,
+    "prior_venue": 164986,
+    "shared_doi": 21,
+    "shared_id": 10532,
+    "shared_title": 1066
+  },
+  "input_pages": 1790,
+  "inventory_sha256": "c59fed79d1f04afedfb47271c191ee6e3fa63d72a2b0c6ca415e06dc3ec2a207",
+  "known_model_tokens": 0,
+  "log_sha256": "2e7196d1e370bbadb51a6b9973fb61dde935d72ef6f2f81c700883905885dff8",
+  "missing_raw_doi": 29725,
+  "model_requests": 0,
+  "receipts": {
+    "failed": [
+      {
+        "error": "HTTPError",
+        "line": 1997,
+        "status": 500
+      },
+      {
+        "error": "HTTPError",
+        "line": 2002,
+        "status": 500
+      }
+    ],
+    "recovered": [
+      1998,
+      2003
+    ],
+    "success": 2024
+  },
+  "status": "closed_without_outcome_access"
+}
