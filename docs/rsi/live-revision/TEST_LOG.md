@@ -11,3 +11,5 @@ The first Linux regression run stopped during collection with eight import error
 The public numerical replay on Windows reproduced the reports and passed 136 study tests and 14 replay tests. The latter overlap the Linux regression suite. Two additional report tests checked the counts in the text. The first test initially required equality of all fields on the three copies of a common call. It failed because the reassigned path also records how it will transform the next report. The corrected test compares every other field including observations, options, scores, actions and code. Both tests then passed. No proposed program or evaluation was changed.
 
 The public verification does not require private requests, article records, or a running model.
+
+The crossed comparison and three new tests passed in isolation. The first combined run stopped before comparing the output because Python resolved the module name exchange to an existing analysis in the version-linkage directory. The new module and its test were given distinct names. The second run compares both archived outputs byte for byte.

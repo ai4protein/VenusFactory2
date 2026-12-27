@@ -36,6 +36,25 @@ The absolute score declined by 7.68 points while the reset score fell by 103.42.
 
 At checkpoint 5 linked writing scored 7.32 points above masked writing and 10.37 above reassigned writing. The previous statistical supervisor scored 268.37. Twelve of the 22 numerical comparisons fell below the [planned margin](lag_estimates.json). No sustained improvement was demonstrated. A separate [bound on feasible actions](BOUNDS.md) showed why improving the supervisor alone could not match a strong journal estimate on these records. Giving a selector more options and [training it on errors](NOMINATOR.md) also failed to improve on that estimate.
 
+## Why a successor could not improve on its own predecessor
+
+In the 24 decisions after an installation, none of the assigned successors offered a positive payoff. The [exchange experiment](EXCHANGE.md) preserved each incumbent and its factual history but evaluated other proposals on the same comparisons. The counts give the number of decisions where **some** legal action on **some** proposal in the indicated set had strictly positive value in hindsight.
+
+| Revision | Decisions after installation | Assigned | Same revision | Up to that revision | All 39 | Five simple controls | Perfect lower decisions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 6 | 0 | 2 | 5 | 6 | 6 | 6 |
+| 4 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5 | 9 | 0 | 8 | 8 | 8 | 8 | 8 |
+| Total | 24 | 0 | 10 | 13 | 14 | 14 | 14 |
+
+In revision 4 even perfect choices among the underlying forecasts could not improve on the incumbents in the two windows that determined payoff. In revision 5 eight incumbents could have benefited from another proposal written at the same stage. The reason for the absence of a second installation therefore differed by round. The nine distinct programs written in each of revisions 3, 4 and 5 produced only three, four and five distinct sets of four measurements, respectively.
+
+The best same-round assignment and action in hindsight would have yielded a mean of 0.157 Brier basis points. Giving all nine same-round candidates equal weight in the comparison and letting the incumbent decide yielded -0.0162, compared with -0.0091 for the assigned proposal. The starting rule given the incumbent's own prior observations on these same crossed comparisons would have yielded -0.0793. These are conditional one-step scores. Replacing earlier decisions would have changed the histories and the subsequent proposals.
+
+Of the [216 pairings](exchange.json), 27 had a profitable action available. The actual rules gained on six, lost on 17 and tied on 193. A [follow-up count by donor](donors.json) attributed all six gains to trials of a single revision 5 program from the reassigned condition. Each trial was withdrawn. Neither of the two retentions gained. All these comparisons reuse papers, writers and histories.
+
+In a further diagnostic, one control program that always retained the underlying forecast changes matched the perfect-information **bound on replacement value** at all 24 points. Offering that program to the factual incumbents for a single decision gave a mean realized gain of 0.344 points, with 13 positive and no negative payoffs. This is a retrospective finding about the lower-level alternatives. It provides no general case for retaining every proposed program. The scarcity of alternatives that could beat even this control limits what the experiment can establish about better judgment.
+
 ## Reproduction
 
 From this directory run `python -B -S verify.py` with Python 3.12 or 3.14. It checks the sample accounting, recomputes the decisions, attainable bounds and calendar scores, reconstructs the writer inputs, and runs the study and application tests. See [execution notes](TEST_LOG.md). The public inputs allow numerical replay. Checking article identity, raw service responses and private exclusions additionally requires the local source archives.

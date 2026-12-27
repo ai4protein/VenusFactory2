@@ -93,6 +93,11 @@ def verify():
     same("nomination",nomination.study(source,report))
     same("nominator",nominator.run(source))
     same("native",native_check.compare(report,bank,transfer))
+    import successor_exchange as exchange
+    import donors
+    crossed = exchange.study(report)
+    same("exchange",crossed)
+    same("donors",donors.report(crossed,report))
     print("Verified public numerical history and calendar scores. Private cohorts and service identities are separate.")
 
 
