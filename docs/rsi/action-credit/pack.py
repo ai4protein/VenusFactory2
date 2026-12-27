@@ -1,6 +1,7 @@
 """Prepare a standalone offline verification directory from committed inputs."""
 import argparse
 from hashlib import sha256
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -37,10 +38,10 @@ def git(*args):
 def checkout(head, files):
     """Only regular, byte-matched files listed in the manifest."""
     data = {}
-    proc = subprocess.Popen(["git", "-c", "core.autocrlf=false", "archive", "--format=tar",
-                             head, *sorted(files)],
-                            cwd=ROOT, stdout=subprocess.PIPE)
-    with proc, tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
+    # Drain the complete archive, including tar padding, before decoding.
+    # Closing a live Git stream at the end marker can fail on Windows.
+    raw_archive = git("-c", "core.autocrlf=false", "archive", "--format=tar", head, *sorted(files))
+    with tarfile.open(fileobj=io.BytesIO(raw_archive), mode="r:") as archive:
         for f in archive:
             if f.isdir():
                 continue
@@ -50,7 +51,7 @@ def checkout(head, files):
             if raw != (ROOT/f.name).read_bytes().replace(b"\r\n", b"\n"):
                 raise ValueError("Changed checkout "+f.name)
             data[f.name] = raw
-    if proc.returncode or set(data) != files:
+    if set(data) != files:
         raise ValueError("Incomplete archive")
     return data
 
