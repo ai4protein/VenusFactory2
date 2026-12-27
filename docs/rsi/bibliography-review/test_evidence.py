@@ -195,8 +195,26 @@ class PortableEvidence(unittest.TestCase):
             evidence.diagnostics_safe(changed)
         rankings = {key: json.loads((folder / f"trace_{key}.json").read_bytes())
                     for key in report["conditions"]}
+        for key in ("chain", "gate", "exposure"):
+            altered = deepcopy(report)
+            altered[key] = "0"*64
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "frozen diagnostic identity"):
+                evidence.comparison(items, altered, rankings)
+        changed = deepcopy(report)
+        changed["conditions"]["prior_removed"]["blocks"] = []
+        with self.assertRaisesRegex(ValueError, "needs a diagnostic panel"):
+            evidence.diagnostics_safe(changed)
+        changed = deepcopy(report)
+        arm = changed["conditions"]["prior_removed"]
+        arm["alternative"]["previous_hits"] = 1 + sum(r["available"] for r in arm["blocks"])
+        with self.assertRaisesRegex(ValueError, "other reference"):
+            evidence.diagnostics_safe(changed)
         # Exercise the reference binding separately from the numerical checks.
         with patch.object(trace, "compare"):
+            altered = deepcopy(report)
+            altered["conditions"]["prior_removed"]["blocks"].pop()
+            with self.assertRaisesRegex(ValueError, "paired diagnostic layout"):
+                evidence.comparison(items, altered, rankings)
             for name in report["conditions"]:
                 altered = deepcopy(report)
                 r = altered["conditions"][name]

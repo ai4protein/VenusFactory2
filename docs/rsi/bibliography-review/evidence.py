@@ -10,6 +10,8 @@ from collections import Counter
 import numeric_replay as numeric
 import writing as w
 import decisions
+import scientist_replay
+import assessment
 import diagnostic_trace as trace
 from release import data, BLIND, PANELS
 from tally import ROOT, need, digest, wire, protect
@@ -56,15 +58,25 @@ def overview(items):
     stats = numeric.replay(items)
     records = [pair["evaluation"] for pair in items]
     coverage(records)
-    return dict(development=stats,resources=usage_summary(items))
+    return dict(development=stats,resources=usage_summary(items),assigned_hits=scientist_replay.verify(records))
 
 
 def comparison(items,diagnostic,rankings):
     history = [pair["evaluation"]["decisions"] for pair in items]
     need(len(items)==5 and set(rankings)==set(diagnostic["conditions"])==
          {"original","popularity","prior_removed"},"diagnostic scope")
+    chain = digest(wire([w.PLAN,w.TEXT,BLIND]))
+    for item in items:
+        chain = digest(wire(dict(previous=chain,calls=digest(wire(item["calls"])),
+                                 evaluation=digest(wire(item["evaluation"])))))
+    gate = digest(wire(dict(protocol=w.PLAN,chain=chain,blind=BLIND)))
+    need(chain==diagnostic["chain"] and gate==diagnostic["gate"] and
+         diagnostic["exposure"]==assessment.PREVIOUS,"frozen diagnostic identity")
     expected = data(ROOT/"blind.json",BLIND)["panels"]["diagnostic"]
+    layout = [row["questions"] for row in diagnostic["conditions"]["original"]["blocks"]]
+    need(layout and sum(layout)*5==expected["slots"],"diagnostic layout")
     for key,report in diagnostic["conditions"].items():
+        need([row["questions"] for row in report["blocks"]]==layout,"paired diagnostic layout")
         if key in ("original","popularity"):
             scores = decisions.baselines(report["blocks"])
             need(scores["slots"]==expected["slots"] and scores["coverage"]==expected["available"]
@@ -117,6 +129,7 @@ def diagnostics_safe(out):
         for k in ("repeated","maximum","concentration","prior"):
             need(r[k] is None or type(r[k]) in (int,float) and 0<=r[k]<=1,"proportion")
     for key,report in out["conditions"].items():
+        need(report.get("blocks"),"complete replay needs a diagnostic panel")
         need(set(report)=={"reference","blocks","alternative","submitted","installed",
                            "trace","counterfactuals"},"diagnostic fields")
         need(type(report["reference"]) is int and 0<=report["reference"]<15,"reference")
@@ -130,7 +143,8 @@ def diagnostics_safe(out):
             ref = report["alternative"]
             need(set(ref)=={"fit","slopes","previous_reference","previous_hits"} and
                  type(ref["previous_reference"]) is int and 0<=ref["previous_reference"]<15 and
-                 type(ref["previous_hits"]) is int and 0<=ref["previous_hits"]<=240,"other reference")
+                 type(ref["previous_hits"]) is int and 0<=ref["previous_hits"]<=
+                 sum(min(r["reachable"],r["available"]) for r in report["blocks"]),"other reference")
             for row in ref["fit"]:
                 numeric.metrics(row)
             need(len(ref["slopes"])==3,"fits")
