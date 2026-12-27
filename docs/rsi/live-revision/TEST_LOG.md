@@ -1,0 +1,3 @@
+# Execution notes
+
+The initial 36-test run had one failed expectation in the parent-installation fixture. Four identical beneficial observations in the first wave already made the statistical starting rule retain all 16 subsequent offers. The unconditional candidate consequently tied at all four stages and was declined. This is the specified behavior. The test now requires that refusal and includes a second case with zero initial value, so a real difference in the first scored wave permits replacement. No rule, dataset, action threshold or exclusion changed. No language model request had been made at this point.
