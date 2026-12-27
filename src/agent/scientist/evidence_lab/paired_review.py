@@ -199,6 +199,8 @@ class Revision:
     """One offline decision on a proposed change, with a separate reversal check."""
 
     before: int
+    submitted_at: int | None
+    opened: int | None
     decision: str
     submitted: Rule | None
     challenger: Review | None
@@ -233,9 +235,16 @@ class Supervisor:
         object.__setattr__(self, "batches", ())
         object.__setattr__(self, "trace", ())
 
+    def nominate(self, proposal: Rule, *, submitted: int, training: frozenset[str]) -> Pending:
+        """Bind a submission to this parent before a separate evaluation batch."""
+        return Pending(self, proposal, submitted, training)
+
     def advance(self, proposal: Rule | None, observations: tuple[Observation, ...], *,
                 closed: int, before: int) -> Supervisor:
         """The current proposal is screened in sample, never counted as a test."""
+        return self._update(proposal, observations, closed, before, 0, None, None)
+
+    def _update(self, proposal, observations, closed, before, start, submitted_at, opened):
         if proposal is not None and type(proposal) is not Rule:
             raise ValueError("Expected an offline proposal or a missing delivery")
         batches = self.batches + ((closed, observations),)
@@ -273,7 +282,7 @@ class Supervisor:
             decision = "revert"
         else:
             # Validate the release even when the author failed to deliver.
-            review = compare(proposal if proposal is not None else active, 0)
+            review = compare(proposal if proposal is not None else active, start)
             if proposal is None:
                 decision = "missing"
             else:
@@ -284,10 +293,47 @@ class Supervisor:
                 else:
                     decision = "revise"
                     prior, installed = self.active, len(batches)
-        event = Revision(before, decision, proposal, candidate, reversal, active)
+        event = Revision(before, submitted_at, opened, decision, proposal, candidate, reversal, active)
         result = Supervisor(active)
         object.__setattr__(result, "prior", prior)
         object.__setattr__(result, "installed", installed)
         object.__setattr__(result, "batches", batches)
         object.__setattr__(result, "trace", self.trace + (event,))
         return result
+
+
+@dataclass(frozen=True, slots=True)
+class Pending:
+    """A prospective review under caller-provided case identities and times.
+
+    Neither a wall clock nor source provenance is inferred here. Data custody
+    must guarantee the declared chronology. A returned branch has no effect on
+    another branch or the service.
+    """
+
+    parent: Supervisor
+    proposal: Rule
+    submitted: int
+    training: frozenset[str]
+
+    def __post_init__(self):
+        if type(self.parent) is not Supervisor or type(self.proposal) is not Rule:
+            raise ValueError("A nomination must bind one parent and one rule")
+        if (type(self.submitted) is not int or self.submitted < 0
+                or (self.parent.trace and self.submitted < self.parent.trace[-1].before)):
+            raise ValueError("The parent must exist at nomination")
+        if type(self.training) is not frozenset or len(self.training) > 8192:
+            raise ValueError("Expected a frozen set of development keys")
+        for key in self.training:
+            _check_key(key)
+
+    def resolve(self, observations: tuple[Observation, ...], *, opened: int,
+                closed: int, before: int) -> Supervisor:
+        if (type(opened) is not int or type(closed) is not int
+                or not self.submitted < opened <= closed):
+            raise ValueError("Validation must open after submission")
+        if (type(observations) is not tuple
+                or any(type(x) is not Observation or x.key in self.training for x in observations)):
+            raise ValueError("Expected new opportunities outside development")
+        return self.parent._update(self.proposal, observations, closed, before,
+                                   len(self.parent.batches), self.submitted, opened)
