@@ -1,0 +1,21 @@
+# Independent feasibility census for a reset experiment
+
+## Question and scope
+
+Does a later procedure improve a decision rule more than an earlier procedure does, starting from exactly the same rule with the same observations? The [old development diagnostic](../opportunity-pilot/README.md) established that several proposals per round could expose repeated mistakes. No existing aggregate, article or assessment result will be treated as an independent test of this question. This stage tests the capacity of a new retrospective bibliographic frame only. There will be no model calls or use of outcomes to change the population.
+
+## Frozen frame
+
+Use the eighteen publication years from 1990 through 2007 inclusive and the exact English MEDLINE [title query](../../../scripts/evidence_lab/fetch_mesh_records.py) for protein or proteins. Use all publication months in each year. Check identifiers against the annual count and remove the entire union of duplicate identifiers across years. Save all failed requests. Recover interrupted requests by repeating the same request. Do not substitute papers or dates. Never extend the date range after counting.
+
+Use the exclusions in the [seven-year study](../venue-editor/SAMPLING.md) including its own unfiltered inputs. Add the identifiers and every available title and DOI fingerprint from the separate PomBase [April 2026](https://www.pombase.org/monthly_releases/2026/pombase-2026-04-01/training_data_for_ML_and_AI/) publication inventory. The first-column identifier projection includes 14,850 unique identifiers. Do not read its triage labels. Exclude all development and assessment journals from the two-year pilot and the seven-year study. Track the remaining journals that previously contributed to fitting. They cannot be called new venues.
+
+Use all raw records when detecting collisions in normalized nonempty titles and DOIs. Retain only unique records with a normalized word protein or proteins in the title, explicit Manual indexing, completion from publication year through two years later, a journal identifier, and at least two distinct eligible assigned headings with explicit flags. Follow the [previous definitions](../salience-study/SAMPLING.md), excluding automatically assigned qualifiers as well as automatically assigned or geographic descriptors. NLM documents the [retrospective indexing field and qualifier flag](https://www.nlm.nih.gov/pubs/techbull/jf25/jf25_pubmed_2025_baseline.html). This definition concerns human topic prominence, with no experimental or clinical interpretation.
+
+Only anonymous fingerprints, bibliographic identifiers, availability flags and numerical title features enter a private local cache. Do not retain abstracts, subject names, article text or titles. Isolate all answer fields in separate files at projection, without computing their distribution or reading them for census or design. Respect the [NLM data terms](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html). Only aggregate counts and nonidentifying receipts may enter a release.
+
+## Stop rules
+
+First reconcile all identifiers. The theoretical minimum after prior-ID and duplicate-ID exclusions is 16,036 papers. This is 24 times 564 plus 2,500 for fitting. If this fails, do not fetch individual records. Otherwise inventory without scoring. Keep a per-year flow of exclusions and missing DOI counts. Record the journal distribution across 1990–95, 1996–2001 and 2002–07, including previously fitted journals. Require 564 distinct eligible journals with 24 or more articles and 2,500 other eligible papers in journals with fewer than 24 articles. No journal may supply two partitions.
+
+This minimum provides space for twelve development sequences of five six-journal rounds and two assessments with at least seventeen six-journal groups each. It is an allocation floor only. Should the frame pass, lock the split balanced for publication period, prior fitting and volume, a precision analysis, candidate provenance, fixed-cost feedback and reset intervention before using any new outcomes. Use separate feedback and assessment data. If precision or support fails, report that failure. Passing this inventory cannot establish learning, cross-source generalization or readiness for publication.
