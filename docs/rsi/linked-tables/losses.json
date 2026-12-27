@@ -1,0 +1,1 @@
+{"events":{"search":{"start":43,"success":43},"xml":{"failed":2,"start":20,"success":18}},"expected":18,"failures":[["xml","HTTPError",500,2]],"structure":{"no_explicit_author":18}}
