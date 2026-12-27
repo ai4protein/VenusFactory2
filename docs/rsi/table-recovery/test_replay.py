@@ -22,7 +22,8 @@ class Recheck(unittest.TestCase):
             ref=independent.simulate(rows,[gate.BASELINES["never"]]*3)[0]
             score,forced=zip(*(v.evaluate(mask) for v in pair.cases))
             self.assertEqual(sum(score)*12,expected["raw"]-ref["raw"])
-            # Under forced installation the comparator is always restoring.
+            # Never-install uses a forced keep. Its summed forced baseline
+            # equals always-restore only because both orientations are present.
             self.assertEqual(sum(forced)*6,expected["forced"]-ref["forced"])
 
     def test_nonanticipation(self):
