@@ -26,9 +26,9 @@ FILES = {
 }
 MODULES = ("audit_cost bank check_install check_returns check_scope diagnosis evaluation index_frame "
            "instrument pilot scalar_vote scope_report scope_sample sensitivity stability "
-           "crossover check_crossover failed_slots")
+           "crossover check_crossover failed_slots components public_replay")
 TESTS = ("audit_cost pilot diagnosis install returns check_scope scope sensitivity scalar_vote "
-         "stability crossover check_crossover failed_slots")
+         "stability crossover check_crossover failed_slots components public_replay")
 
 
 def git(*args):
@@ -83,10 +83,7 @@ results = unittest.TextTestRunner(verbosity=1).run(tests)
 if not results.wasSuccessful():
     raise SystemExit(1)
 if manifest["closed"]:
-    for module in ("check_install","evaluation","check_returns","diagnosis","scalar_vote","stability",
-                   "crossover","check_crossover","failed_slots"):
-        print("Checking", module, flush=True)
-        runpy.run_path(str(base/(module+".py")),run_name="__main__")
+    runpy.run_path(str(base/"public_replay.py"),run_name="__main__")
 print("Replayed", manifest["revision"], "closed study", manifest["closed"])
 '''
 
@@ -100,12 +97,7 @@ def build(path, *, fixtures=False):
     if not fixtures:
         local += ["sealed.json","ledger.json","results.json","diagnosis.json","stability.json",
                   "crossover.json","failure_bounds.json"]
-        receipts = sorted(k for k in json.loads((ROOT/PREFIX/"sealed.json").read_bytes())
-                          if k.startswith("calls/"))
-        if len(receipts) != 60 or any(k.split("/") != ["calls", Path(k).name] or
-                                     not k.endswith(".json") for k in receipts):
-            raise ValueError("Unexpected receipt inventory")
-        local += receipts
+        local += ["commitments.json"]
     files = {d+"/"+name for d, items in FILES.items() for name in items.split()}
     files.update(PREFIX+name for name in local)
     data = checkout(revision, files)
@@ -119,7 +111,7 @@ def build(path, *, fixtures=False):
         "Some links in the study notes refer to the full repository.\n"
     )
     instructions += ("This build contains fixtures only.\n" if fixtures else
-                     "This build includes the recorded model responses and recomputes the evaluation.\n")
+                     "This build replays the recorded numerical rules. Original requests and replies remain private.\n")
     data["README.md"] = instructions.encode()
     data["replay.py"] = RUN.encode()
     manifest = dict(revision=revision, tests=tests+["test_action_credit"], closed=not fixtures,

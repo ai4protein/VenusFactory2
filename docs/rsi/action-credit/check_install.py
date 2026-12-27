@@ -240,7 +240,7 @@ def audit(base=HERE):
     return reconstruct(plan, ledger, records, *bank.load())
 
 
-def reconstruct(plan, ledger, records, batch, development):
+def reconstruct(plan, ledger, records, batch, development, *, projected=False):
     require(canonical(development) == canonical(plan["development"]), "development provenance")
     require(set(ledger) == {"lines", "usage", "changes", "orders"}, "ledger schema")
     arms = [*MAIN, *EXTRA]
@@ -268,7 +268,10 @@ def reconstruct(plan, ledger, records, batch, development):
                 start, end = (datetime.fromisoformat(raw[n]) for n in ("started", "finished"))
                 require(timings <= start <= end, slot+" wave timing")
                 finished.append(end)
-                proposals[slot], usage_map[slot] = decode(slot, raw)
+                if projected:
+                    proposals[slot], usage_map[slot] = raw["formula"], raw["usage"]
+                else:
+                    proposals[slot], usage_map[slot] = decode(slot, raw)
             timings = max(finished)
 
         linked, sham, moved = observations(batch(0, [g-1]), g-1)
@@ -285,7 +288,11 @@ def reconstruct(plan, ledger, records, batch, development):
                 slot = f"g{g}-p{i}-" + ("common" if g == 1 else arm)
                 notes = rotated if source == "sham" else ordinary
                 prompt = f"{head}\nPrior updater\n{parent}\nReference batches\n{canonical(notes)}"
-                require(records[slot]["prompt"] == prompt, slot+" reconstructed prompt")
+                if projected:
+                    require(records[slot]["prompt_digest"] == sha256(prompt.encode()).hexdigest(),
+                            slot+" reconstructed input hash")
+                else:
+                    require(records[slot]["prompt"] == prompt, slot+" reconstructed prompt")
                 prompts[arm] = prompt
                 attributed[arm].append(usage_map[slot])
                 submitted = proposals[slot]

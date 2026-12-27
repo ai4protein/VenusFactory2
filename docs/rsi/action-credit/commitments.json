@@ -1,0 +1,362 @@
+{
+  "g1-p0-common": {
+    "answer_digest": "35e449bcf312b6ede0f669a3d5ac93aac50f59c78b9ef71840ced2bc6c72d332",
+    "finished": "2026-12-27T05:29:26.358045+00:00",
+    "prompt_digest": "2375c31b7914dc27f4de903b6ef1940f6b6967eb0edf00d2298c2de9117ebf0c",
+    "started": "2026-12-27T05:25:22.701362+00:00"
+  },
+  "g1-p1-common": {
+    "answer_digest": "c27c36746f05f1c0cb81abd0b1aa3064247459a4b2156d55011232505fef657c",
+    "finished": "2026-12-27T05:28:41.174537+00:00",
+    "prompt_digest": "2375c31b7914dc27f4de903b6ef1940f6b6967eb0edf00d2298c2de9117ebf0c",
+    "started": "2026-12-27T05:25:22.703112+00:00"
+  },
+  "g1-p2-common": {
+    "answer_digest": "476078de2603e6d3b916f5147e32d5961bd820b8306fabb18dc9daf27fa6fd15",
+    "finished": "2026-12-27T05:29:56.512783+00:00",
+    "prompt_digest": "2375c31b7914dc27f4de903b6ef1940f6b6967eb0edf00d2298c2de9117ebf0c",
+    "started": "2026-12-27T05:25:22.703980+00:00"
+  },
+  "g1-p3-common": {
+    "answer_digest": "d029f0483a1c2c7c88a4508cd1fe88ca3fc9f119adf04871b9dffae352710fce",
+    "finished": "2026-12-27T05:29:30.276229+00:00",
+    "prompt_digest": "2375c31b7914dc27f4de903b6ef1940f6b6967eb0edf00d2298c2de9117ebf0c",
+    "started": "2026-12-27T05:25:22.702216+00:00"
+  },
+  "g2-p0-inherit": {
+    "answer_digest": "025d24b2887a1b6e9ef27c7d87665f9baba141161ee97a9fb4f0687218f87e1f",
+    "finished": "2026-12-27T05:35:07.124941+00:00",
+    "prompt_digest": "0649c5b9f4643aed44a41c986dbc3c7c501b5da993a50120c46a099bf6071aa1",
+    "started": "2026-12-27T05:29:56.593747+00:00"
+  },
+  "g2-p0-restart": {
+    "answer_digest": "348d13695c4f15c3948e52f493fe6631374cbf0f3eca32294313892a64e315d6",
+    "finished": "2026-12-27T05:39:40.421722+00:00",
+    "prompt_digest": "fd7253d8fff7f0253b36f9312662a41303b16909972c8cd225c034312e4f78e2",
+    "started": "2026-12-27T05:35:21.475567+00:00"
+  },
+  "g2-p0-sham": {
+    "answer_digest": "b37e8bcc0ecafb4e3f86e71ebca41cbf6dc44fe9183e5964ab0e063534b0a424",
+    "finished": "2026-12-27T05:44:32.988244+00:00",
+    "prompt_digest": "b148d1319865636edf6a4a3c5a6e4781e9dbb54ccb2489a9bacbc411a5bf4693",
+    "started": "2026-12-27T05:40:47.254382+00:00"
+  },
+  "g2-p1-inherit": {
+    "answer_digest": "06b0a8650b872e4712bf4640dd49876fbe3ff86b0c3da92c79596e9a6fe3318a",
+    "finished": "2026-12-27T05:44:47.135576+00:00",
+    "prompt_digest": "cd29d34eee8bb47773e2b8b23d05feaac3d053dbf80841b285380e064cb2ce4a",
+    "started": "2026-12-27T05:40:47.255150+00:00"
+  },
+  "g2-p1-restart": {
+    "answer_digest": "5652344f0ee00a263627fb0a487360e96f9d6f7c500cb42f624e94849b76547a",
+    "finished": "2026-12-27T05:33:34.310624+00:00",
+    "prompt_digest": "fd7253d8fff7f0253b36f9312662a41303b16909972c8cd225c034312e4f78e2",
+    "started": "2026-12-27T05:29:56.593542+00:00"
+  },
+  "g2-p1-sham": {
+    "answer_digest": "bff4f08ef1b95f0b8737f037132ff17d9d919f227d943bfc74e4a21468566dce",
+    "finished": "2026-12-27T05:39:34.592857+00:00",
+    "prompt_digest": "f00a517f9e3dda6b2d565af82f1e975da260da66145593ae490c883745a6f464",
+    "started": "2026-12-27T05:35:21.474501+00:00"
+  },
+  "g2-p2-inherit": {
+    "answer_digest": "bd8eb63a397d1f75aa216a8f0e97c41fe0a56c5bd1f65dff36be07f196b1d9fb",
+    "finished": "2026-12-27T05:35:07.370895+00:00",
+    "prompt_digest": "05ee03aa2cead8c415412348a2a411e17798d98b13c06777434860d49581ab87",
+    "started": "2026-12-27T05:29:56.592341+00:00"
+  },
+  "g2-p2-restart": {
+    "answer_digest": "3fda34a216496b032ea3e429b6a55cf1c700f8529f0d5fb6e9e65fa861c553b0",
+    "finished": "2026-12-27T05:35:21.471420+00:00",
+    "prompt_digest": "fd7253d8fff7f0253b36f9312662a41303b16909972c8cd225c034312e4f78e2",
+    "started": "2026-12-27T05:29:56.591666+00:00"
+  },
+  "g2-p2-sham": {
+    "answer_digest": "d43c41a2a9a1efc145f967e3e491f1a4bb74e4714de70b05b7bb309c58de3bfc",
+    "finished": "2026-12-27T05:40:47.251995+00:00",
+    "prompt_digest": "271e75f9244e3bd4ef92b52c53e845d39e3570c8c9ef0119f28f99953e40caf8",
+    "started": "2026-12-27T05:35:21.475116+00:00"
+  },
+  "g2-p3-inherit": {
+    "answer_digest": "ca7541283464a74174a48a4cb89ceca557db3cd5d5d93481c26de4d5c8fff1bf",
+    "finished": "2026-12-27T05:46:20.928170+00:00",
+    "prompt_digest": "fd7253d8fff7f0253b36f9312662a41303b16909972c8cd225c034312e4f78e2",
+    "started": "2026-12-27T05:40:47.254732+00:00"
+  },
+  "g2-p3-restart": {
+    "answer_digest": "2f67c8d955135b0e21f5c9359f154307b5a705a978ea1c35db1cbfd379c45f1c",
+    "finished": "2026-12-27T05:40:23.062632+00:00",
+    "prompt_digest": "fd7253d8fff7f0253b36f9312662a41303b16909972c8cd225c034312e4f78e2",
+    "started": "2026-12-27T05:35:21.474117+00:00"
+  },
+  "g2-p3-sham": {
+    "answer_digest": "79e57e61d31d633e4d00f4b24196c1b45b03ca0f536d6fd1e2fd62aab35ca302",
+    "finished": "2026-12-27T05:44:51.196177+00:00",
+    "prompt_digest": "2ea24ce669084c245b2d4edcf231d11e9a3ff20bbf34955369146b954eaf43f1",
+    "started": "2026-12-27T05:40:47.255300+00:00"
+  },
+  "g3-p0-inherit": {
+    "answer_digest": "e09cad0f8d20d327caaeb3d54f4801fc3f3c5339bc4bee183aaabda2b29a391e",
+    "finished": "2026-12-27T06:03:02.103361+00:00",
+    "prompt_digest": "7151c0cc5f847a213f4df538dd5d41a71363573fcc6ec0f3f039143da9f18325",
+    "started": "2026-12-27T05:58:08.950024+00:00"
+  },
+  "g3-p0-restart": {
+    "answer_digest": "f66231296caafc995044eb956ab590962686280b2bb1fe2a165128b89cd4420a",
+    "finished": "2026-12-27T05:57:26.380800+00:00",
+    "prompt_digest": "ee455f93a6f4f245d65aeda43cfa3fe1e55ced7f87668f3d71d6baef5cb536d7",
+    "started": "2026-12-27T05:52:16.526139+00:00"
+  },
+  "g3-p0-sham": {
+    "answer_digest": "3a5c1cbaa54b2ad4a815104f2942accef3b9dd1a2b5e044aed02a8abf95bc558",
+    "finished": "2026-12-27T05:57:20.764489+00:00",
+    "prompt_digest": "b1265d374a85be68396082270d9e87c240b2a0e577cbeef64f682e864af031f3",
+    "started": "2026-12-27T05:52:16.526615+00:00"
+  },
+  "g3-p1-inherit": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:04:09.133589+00:00",
+    "prompt_digest": "d8438f448287d0902d739cdca39e12fc6c0c47777ab330ea749dbb1d1df5b01d",
+    "started": "2026-12-27T05:58:08.950923+00:00"
+  },
+  "g3-p1-restart": {
+    "answer_digest": "f8ea324954974f97a251d468338740b5a51655d5c2050ae9386150625b858f85",
+    "finished": "2026-12-27T05:58:08.947236+00:00",
+    "prompt_digest": "ee455f93a6f4f245d65aeda43cfa3fe1e55ced7f87668f3d71d6baef5cb536d7",
+    "started": "2026-12-27T05:52:16.527095+00:00"
+  },
+  "g3-p1-sham": {
+    "answer_digest": "65a512a1e684e87e79cb790aec88ff046a455d44f597d48c63330d7619d9328e",
+    "finished": "2026-12-27T05:52:16.522616+00:00",
+    "prompt_digest": "fd3b0a800dbe331b63c6fb345fd24cb9f6643b896bdede87ac94924bcd45d5d6",
+    "started": "2026-12-27T05:46:21.042334+00:00"
+  },
+  "g3-p2-inherit": {
+    "answer_digest": "59ac4f2ecc0a57107f14bf08b2664e60d879dcbe0a43a8b60f02a3a31ad12842",
+    "finished": "2026-12-27T06:01:54.091510+00:00",
+    "prompt_digest": "0e696e1413d38d465d0c5267c7e72d013dba6a6930fcfb12251e36b6660bde7c",
+    "started": "2026-12-27T05:58:08.951254+00:00"
+  },
+  "g3-p2-restart": {
+    "answer_digest": "24c861fc3e287ac1ca89127a95ddae7ebec55da49850ffc40249bb32cac24f70",
+    "finished": "2026-12-27T05:51:18.588350+00:00",
+    "prompt_digest": "ee455f93a6f4f245d65aeda43cfa3fe1e55ced7f87668f3d71d6baef5cb536d7",
+    "started": "2026-12-27T05:46:21.032933+00:00"
+  },
+  "g3-p2-sham": {
+    "answer_digest": "b3becb77312a0d7a24374ac5386e9b6f3872902da8644198a6c8205757e7676b",
+    "finished": "2026-12-27T05:56:44.116836+00:00",
+    "prompt_digest": "600f3ffb5f9491d675068d86f89f9695f9d37c958cff18de2a6c00cdc93213da",
+    "started": "2026-12-27T05:52:16.525805+00:00"
+  },
+  "g3-p3-inherit": {
+    "answer_digest": "4246eb878495b41b7b8b8f345d2d0967f2be19d1bdfadf3e24609c14159a9eee",
+    "finished": "2026-12-27T05:51:09.268129+00:00",
+    "prompt_digest": "59de95a6c3f970b22b4dab5e6e2019f9320c4fc67b8a034a0f50f2aa7d705583",
+    "started": "2026-12-27T05:46:21.032609+00:00"
+  },
+  "g3-p3-restart": {
+    "answer_digest": "2c67862b5235d35bcd2b4ff1fd0361271869a9ecaf771328961a6a2f5ef2c48d",
+    "finished": "2026-12-27T05:51:23.537341+00:00",
+    "prompt_digest": "ee455f93a6f4f245d65aeda43cfa3fe1e55ced7f87668f3d71d6baef5cb536d7",
+    "started": "2026-12-27T05:46:21.033152+00:00"
+  },
+  "g3-p3-sham": {
+    "answer_digest": "5693315a1e5d9c110cee200f874ab2905509c1af9f6d8af42849f6278b65b277",
+    "finished": "2026-12-27T06:02:37.799622+00:00",
+    "prompt_digest": "7c66eb76d9bdd35383b1255a1da6123006d10553f87507acd85dec40b4274e81",
+    "started": "2026-12-27T05:58:08.950350+00:00"
+  },
+  "g4-p0-inherit": {
+    "answer_digest": "4626e80cf332d567090a0f4c26730a3a353b722da7cccbbd837ab640d8afb8bf",
+    "finished": "2026-12-27T06:19:58.980566+00:00",
+    "prompt_digest": "8d4ee833c042ca166d7c17f8cfd809077a39373494d338612d9df4f52bab0324",
+    "started": "2026-12-27T06:15:40.748999+00:00"
+  },
+  "g4-p0-restart": {
+    "answer_digest": "eac3d70ea1b5de81a9d6d393307637775fa6eb942e57a74417a83b042c8991eb",
+    "finished": "2026-12-27T06:20:00.411057+00:00",
+    "prompt_digest": "3471f694ebe3c5ce380a95bddc17ecc9364d335ba9b51ee29808f89e6991182a",
+    "started": "2026-12-27T06:15:40.748892+00:00"
+  },
+  "g4-p0-sham": {
+    "answer_digest": "0cbc8364f99423f422cc30e9e393a1ec951f498d8e5ba0f64a8ddde78b4a29ca",
+    "finished": "2026-12-27T06:15:08.026672+00:00",
+    "prompt_digest": "6a0f19b2ed622e14b9bb7033d6b33e49968b07d7e73792960dfc6713c7d7338e",
+    "started": "2026-12-27T06:09:40.564231+00:00"
+  },
+  "g4-p1-inherit": {
+    "answer_digest": "7e0157913e259e09a3a240c8370c74d2f6a0ba27edc9283c020d493e36d334c9",
+    "finished": "2026-12-27T06:08:37.827746+00:00",
+    "prompt_digest": "b969cbbaff2b5d0140999e6bd1c70cb3742582d06bb64258d2a00a77111f481c",
+    "started": "2026-12-27T06:04:09.199591+00:00"
+  },
+  "g4-p1-restart": {
+    "answer_digest": "90babf7856f3ff1228467c6d9579b6d7d671d55b5761fa947b1d86c22a5b14d9",
+    "finished": "2026-12-27T06:08:58.806673+00:00",
+    "prompt_digest": "3471f694ebe3c5ce380a95bddc17ecc9364d335ba9b51ee29808f89e6991182a",
+    "started": "2026-12-27T06:04:09.198731+00:00"
+  },
+  "g4-p1-sham": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:15:40.745294+00:00",
+    "prompt_digest": "de9dc0598f4fb483bdb68c8208cc522eb7ba11eb0dcebf7c2e5651b2fb347fe8",
+    "started": "2026-12-27T06:09:40.563621+00:00"
+  },
+  "g4-p2-inherit": {
+    "answer_digest": "f7d84b4ed21972635db5db9b932b214bdae9768b1350165e740c51b99e87b3ce",
+    "finished": "2026-12-27T06:09:40.560639+00:00",
+    "prompt_digest": "d2c4633b3317404991f086bae90fc1a613218262b81cd0763b16483795a83464",
+    "started": "2026-12-27T06:04:09.197820+00:00"
+  },
+  "g4-p2-restart": {
+    "answer_digest": "41b413e0e4658f63745bbef1717c4d4a3cc6adcf9f7443fc42040beb97f91b8c",
+    "finished": "2026-12-27T06:15:14.133111+00:00",
+    "prompt_digest": "3471f694ebe3c5ce380a95bddc17ecc9364d335ba9b51ee29808f89e6991182a",
+    "started": "2026-12-27T06:09:40.563881+00:00"
+  },
+  "g4-p2-sham": {
+    "answer_digest": "dd24d328336a717766218c4be342986c78c93e67c9248a1e18bb5bcd7635a3b9",
+    "finished": "2026-12-27T06:15:40.197801+00:00",
+    "prompt_digest": "133b56b5fd3a68773bc680cd0cbdbca03c940a96805e423aebda718a5a88a490",
+    "started": "2026-12-27T06:09:40.564558+00:00"
+  },
+  "g4-p3-inherit": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:21:40.928659+00:00",
+    "prompt_digest": "ff86c16b9b7c61c5554f8e2076ae245ade14fa8019b3293e1de9d95e5fda097b",
+    "started": "2026-12-27T06:15:40.748089+00:00"
+  },
+  "g4-p3-restart": {
+    "answer_digest": "57fb12d747db1b54af0a9281d0a33b9220b3d6842a9c6c580fc215d7743f2d40",
+    "finished": "2026-12-27T06:09:13.263486+00:00",
+    "prompt_digest": "3471f694ebe3c5ce380a95bddc17ecc9364d335ba9b51ee29808f89e6991182a",
+    "started": "2026-12-27T06:04:09.199292+00:00"
+  },
+  "g4-p3-sham": {
+    "answer_digest": "9d8a82589f8eca59d7350840e5dd7914df755700050b8f504ad256b045feaeb7",
+    "finished": "2026-12-27T06:20:16.835361+00:00",
+    "prompt_digest": "42e252dfc9f835776c51e4500db6bc7ae97e1ebf1ad83d7e46a05629ec9a90f8",
+    "started": "2026-12-27T06:15:40.747652+00:00"
+  },
+  "g5-p0-inherit": {
+    "answer_digest": "21af682c5ebbcfade58c89e24e369ff53a05b75d12b0b43c43d826a2d76c11f3",
+    "finished": "2026-12-27T06:50:36.467399+00:00",
+    "prompt_digest": "13a8744408026fc40833de674179c614aa977296f6181482d064c571b079e3f0",
+    "started": "2026-12-27T06:45:41.827091+00:00"
+  },
+  "g5-p0-repeat": {
+    "answer_digest": "5cd9ce9fb62cefcb1badef91afb3af8b5653dcc42336374d9ff0550f6b5c0422",
+    "finished": "2026-12-27T06:45:34.154897+00:00",
+    "prompt_digest": "13a8744408026fc40833de674179c614aa977296f6181482d064c571b079e3f0",
+    "started": "2026-12-27T06:39:41.635762+00:00"
+  },
+  "g5-p0-resetdraw": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:45:41.824554+00:00",
+    "prompt_digest": "0bb40a1ed916bcada193a169425a7a33d8844dd2d06156c440a587c804bcbfe6",
+    "started": "2026-12-27T06:39:41.636589+00:00"
+  },
+  "g5-p0-restart": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:33:41.442695+00:00",
+    "prompt_digest": "0bb40a1ed916bcada193a169425a7a33d8844dd2d06156c440a587c804bcbfe6",
+    "started": "2026-12-27T06:27:41.187711+00:00"
+  },
+  "g5-p0-sham": {
+    "answer_digest": "36767782edd16838888359e3e2b855f666d155c03274287b444d7f179613878d",
+    "finished": "2026-12-27T06:44:39.079450+00:00",
+    "prompt_digest": "011cc989dec1eb244bbb8cc285a10b870c172f7c390fe7262f3378c5b2809143",
+    "started": "2026-12-27T06:39:41.636508+00:00"
+  },
+  "g5-p1-inherit": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:33:41.415838+00:00",
+    "prompt_digest": "7fc484b12fbdafc2f3de86a50580dc9a4b9923a57a0009283e55552d90bb26f0",
+    "started": "2026-12-27T06:27:41.187362+00:00"
+  },
+  "g5-p1-repeat": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:51:42.097436+00:00",
+    "prompt_digest": "7fc484b12fbdafc2f3de86a50580dc9a4b9923a57a0009283e55552d90bb26f0",
+    "started": "2026-12-27T06:45:41.826828+00:00"
+  },
+  "g5-p1-resetdraw": {
+    "answer_digest": "7988452a0df98ccb213962f88369ce7f14d26a0d16febe7dc21ae9043b9a886c",
+    "finished": "2026-12-27T06:26:14.133862+00:00",
+    "prompt_digest": "0bb40a1ed916bcada193a169425a7a33d8844dd2d06156c440a587c804bcbfe6",
+    "started": "2026-12-27T06:21:41.001686+00:00"
+  },
+  "g5-p1-restart": {
+    "answer_digest": "ace3f378e1befda0ee522cdc0ce93ac73f41ef3d6236bb521ebed28a898705f6",
+    "finished": "2026-12-27T06:27:10.671506+00:00",
+    "prompt_digest": "0bb40a1ed916bcada193a169425a7a33d8844dd2d06156c440a587c804bcbfe6",
+    "started": "2026-12-27T06:21:41.001987+00:00"
+  },
+  "g5-p1-sham": {
+    "answer_digest": "dc03680d22fd6202afee08aabd56ae67eadb19594a774fdd0e9bebe552532b74",
+    "finished": "2026-12-27T06:26:25.555830+00:00",
+    "prompt_digest": "b8bd0fa03e96d7b40dc57d083c90f53288ba0b56ed69d933e6260c28a687641e",
+    "started": "2026-12-27T06:21:41.001127+00:00"
+  },
+  "g5-p2-inherit": {
+    "answer_digest": "4154de761bc69406a31850f3e5d6baaaf453b8c9cebf3b7b312219961410a765",
+    "finished": "2026-12-27T06:38:18.612794+00:00",
+    "prompt_digest": "e7f2f60d9ca771f011127aef4d9f32cbcdf3ebf93d81af6a710849a54890d139",
+    "started": "2026-12-27T06:33:41.445641+00:00"
+  },
+  "g5-p2-repeat": {
+    "answer_digest": "9fd552be8555c7a7f726a662e1acf7d2a5f4482e8d8e70d14b0e60a937b67dba",
+    "finished": "2026-12-27T06:39:04.594877+00:00",
+    "prompt_digest": "e7f2f60d9ca771f011127aef4d9f32cbcdf3ebf93d81af6a710849a54890d139",
+    "started": "2026-12-27T06:33:41.445133+00:00"
+  },
+  "g5-p2-resetdraw": {
+    "answer_digest": "c3a9190709c2f624831f5b762f541f35948e9757e8a203e3ce0e2718e7322acc",
+    "finished": "2026-12-27T06:50:28.377272+00:00",
+    "prompt_digest": "0bb40a1ed916bcada193a169425a7a33d8844dd2d06156c440a587c804bcbfe6",
+    "started": "2026-12-27T06:45:41.827501+00:00"
+  },
+  "g5-p2-restart": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:33:41.429245+00:00",
+    "prompt_digest": "0bb40a1ed916bcada193a169425a7a33d8844dd2d06156c440a587c804bcbfe6",
+    "started": "2026-12-27T06:27:41.188175+00:00"
+  },
+  "g5-p2-sham": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:39:41.633235+00:00",
+    "prompt_digest": "7966d2eb56b58994b8743ea3b7961b94cd613571e0e5210477450726a0dcf96c",
+    "started": "2026-12-27T06:33:41.446473+00:00"
+  },
+  "g5-p3-inherit": {
+    "answer_digest": "56c4a00369522d4b051747553361b6b3ada3490a955670eb97e1f3cf91f8c959",
+    "finished": "2026-12-27T06:33:35.382455+00:00",
+    "prompt_digest": "4232f15e934d9d910feb20fcef6e8127dd8d4e224da212d7a018a7508c706be0",
+    "started": "2026-12-27T06:27:41.188660+00:00"
+  },
+  "g5-p3-repeat": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:39:41.630848+00:00",
+    "prompt_digest": "4232f15e934d9d910feb20fcef6e8127dd8d4e224da212d7a018a7508c706be0",
+    "started": "2026-12-27T06:33:41.446390+00:00"
+  },
+  "g5-p3-resetdraw": {
+    "answer_digest": null,
+    "finished": "2026-12-27T06:27:41.184796+00:00",
+    "prompt_digest": "0bb40a1ed916bcada193a169425a7a33d8844dd2d06156c440a587c804bcbfe6",
+    "started": "2026-12-27T06:21:41.002366+00:00"
+  },
+  "g5-p3-restart": {
+    "answer_digest": "dc7217eb05e05621b0796c02a518b78a2f91324ea01047a29639200cb5aeacb1",
+    "finished": "2026-12-27T06:50:35.939886+00:00",
+    "prompt_digest": "0bb40a1ed916bcada193a169425a7a33d8844dd2d06156c440a587c804bcbfe6",
+    "started": "2026-12-27T06:45:41.827672+00:00"
+  },
+  "g5-p3-sham": {
+    "answer_digest": "377ef0fbd24fa3d7d432f42d38dfc3e6884a12190aa4d0066c10c1319c30c73f",
+    "finished": "2026-12-27T06:45:34.111753+00:00",
+    "prompt_digest": "797bcb715f68d38a38a839b0926c6cda3fc1f7ed3a90e12f2ffb9cdd0b88f7ee",
+    "started": "2026-12-27T06:39:41.636105+00:00"
+  }
+}
