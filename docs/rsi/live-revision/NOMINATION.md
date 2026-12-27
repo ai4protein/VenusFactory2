@@ -1,0 +1,9 @@
+# After choosing a candidate, does supervision help?
+
+This exploratory diagnostic was added after the non-generating selector lost to empirical Bayes in both pools. It concerns the [same pilot and calendar](SUPPLY.md). It cannot remedy either supply check. Freeze the two menus, their ordering and all previous rules.
+
+Each wave nominates the single alternative with the largest x+y in each pool, breaking ties by the earlier item. A nonpositive nomination is still presented. Every rule sees this identical nomination before deciding. Declining leaves the empirical Bayes forecast unchanged. Charge the full trial or retained contribution as in the opportunity study. The frozen gate must reproduce the earlier selector exactly.
+
+Start with one warm-up wave and four subsequent scoring waves per panel. Use one history for each panel, pool, writing sequence, checkpoint and condition. Observe only the nominated comparison after each decision. Compare complete shadow feedback with empty history before each wave and executed-only observations. Never learn from unscheduled candidates. Report the statistical start, fixed gate and unconditional actions. Evaluate all installed policies including those that never changed. Count trial opportunities, incorrect refusals and withdrawals, harms, and paired payoff changes on these same nominations.
+
+Separate the gain from supplying better candidates from the gain from selecting and supervising them. From the ex post best trial value for the pool subtract the best legal action value for the single nomination, then subtract the realized value from that nomination ceiling. The first gap reflects unavailable substitutions after nomination. The second is the loss due to accepting, refusing or withdrawing the nominated alternative. Opportunity after the nomination is required for changes to this gate to matter. The test says nothing about whether an autonomous writer can invent better forecasts on unseen cohorts.
