@@ -1,0 +1,143 @@
+{
+  "development": {
+    "attribution": {
+      "A": {
+        "continuation": 1743323039,
+        "count": 5892,
+        "oracle_entry": 309881427,
+        "positive_regret": 3075,
+        "terminal_right_with_regret": 278,
+        "terminal_sign": 2797,
+        "terminal_wrong_no_regret": 0,
+        "total": 2053204466
+      },
+      "R": {
+        "continuation": 0,
+        "count": 6920,
+        "helpful_trial": 3244,
+        "oracle_entry": 5023643711,
+        "positive_regret": 4606,
+        "terminal_right_with_regret": 1711,
+        "terminal_sign": 3662,
+        "terminal_wrong_no_regret": 767,
+        "total": 5023643711,
+        "trial_disagrees": 3232
+      },
+      "W": {
+        "continuation": 523199653,
+        "count": 1288,
+        "oracle_entry": 932232610,
+        "positive_regret": 1288,
+        "terminal_right_with_regret": 637,
+        "terminal_sign": 651,
+        "terminal_wrong_no_regret": 0,
+        "total": 1455432263
+      }
+    },
+    "banks": [
+      [
+        7,
+        9,
+        6
+      ],
+      [
+        8,
+        5,
+        3
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        12,
+        11,
+        10
+      ]
+    ],
+    "matrix": "238afd37b482a63ba0434004e02967896ceb0a88d5d752a296c4b6a9f5f525de",
+    "offers": {
+      "attempts": 244,
+      "by_round": [
+        58,
+        62,
+        40,
+        38,
+        37
+      ],
+      "distinct_children": 235,
+      "excluded": {
+        "duplicate": [],
+        "failed": [
+          "g5-p07-rotated",
+          "g3-p06-rotated",
+          "g5-p01-hidden",
+          "g5-p12-rotated",
+          "g5-p12-same",
+          "g4-p11-same",
+          "g4-p10-rotated",
+          "g5-p10-masked",
+          "g5-p10-real"
+        ]
+      },
+      "valid": 235
+    },
+    "per_source": [
+      19,
+      20,
+      19,
+      20,
+      22,
+      20,
+      20,
+      20,
+      19,
+      19,
+      19,
+      18
+    ]
+  },
+  "profile": {
+    "arms": [
+      "inherit",
+      "sham",
+      "restart",
+      "repeat",
+      "resetdraw"
+    ],
+    "effort": "ultra",
+    "generations": 5,
+    "limit": 8000,
+    "paths": 4,
+    "requested": "gpt-6.3-astra",
+    "timeout": 360,
+    "workers": 4
+  },
+  "seed": "de6e16249c53e9b9e5cdaa25b4e4d81af6f16e768a0c2935314518a97950ad2c",
+  "sources": {
+    "docs/rsi/action-credit/DESIGN.md": "2576cde938098e60b52c1f8bd5dfe6f4a5b7b52659f5ce6cf392bfa2c13f95f0",
+    "docs/rsi/action-credit/PROTOCOL.md": "50eff7f19377de1c21d26f116bd5be44c800e7e1c0fbb5fd591c1ec8eba0746c",
+    "docs/rsi/action-credit/audit_cost.py": "649bd7c3b470b0a859f1a94b016b3269f98082afe303d1fb1b1adb965c95defa",
+    "docs/rsi/action-credit/bank.py": "daa04e03fe6d32414fc5b362ad9d169549e221ebb728209b7db524f8e4cc4b7e",
+    "docs/rsi/action-credit/evaluation.py": "63daded1c1782576fbe8337c26b914da41d0f8b284b62d2faae3500b28badbb9",
+    "docs/rsi/action-credit/instruction.txt": "ea86944761cf32205f6cff669a1503976e5aefae81fb3bf8e868362b3ed0d17e",
+    "docs/rsi/action-credit/instrument.py": "71ab83398b78ce70292d17025f0c9069d33d8be1ac45e53c0463af96144e8bcb",
+    "docs/rsi/action-credit/pilot.py": "b56eb3d41f814247ce41ec9ac4bed882794e8572bbdcce9d2574f28823e838e1",
+    "docs/rsi/opportunity-pilot/opportunities.py": "27cb31ffe2a9334b6680d543200a13c7b6c84b31665d81ce4dddc0779876ba76",
+    "docs/rsi/reset-study/precision.py": "0386ce98a632020948dab84734de1b3ef7bf25648e5662134497b90dba2aa4e0",
+    "docs/rsi/salience-study/support.py": "56cde2771049e284f2ed865b51c834a0ffbed4a0d2f79e8c081953697cbb0769",
+    "docs/rsi/venue-editor/evolution.py": "718b4e3a5a01c7b6f23b602d3ad3dfc88eb221ad955e2bca20626446d5fa35e2",
+    "scripts/evidence_lab/run_feedback.py": "5924b0a670680379b68c77456f8c8ff53ac6f3926117de6e969b0b58dcca0386",
+    "src/agent/scientist/evidence_lab/action_credit.py": "57b224bbea2d2d9a3f281807b6813839711ff3cc73749f0c52e4d476f5e22471",
+    "src/agent/scientist/evidence_lab/matched_votes.py": "7b533a9e86261205b3b081b2ba04abd49699261f3c0e8f8bc750338935290d6a",
+    "src/agent/scientist/evidence_lab/notebook.py": "52066b88edcc2a86a060438ea7cf5ad4a1d4f670cc1766534c53b44397a70fba",
+    "src/agent/scientist/evidence_lab/prompts.py": "e247245dfc9d78743d16413c76096897dc0f7f27c692565d2f3d5e949ebfab34",
+    "src/agent/scientist/evidence_lab/revision_rule.py": "6bb7acb4551ec6699bfe6c138ac921eb9dbd2876365468787230cb7fe4cd1b14",
+    "src/agent/scientist/evidence_lab/salience.py": "d68bec08a52cc862c062d935ceba3ea67f539c6b248edf28b20d63b841631c22",
+    "src/agent/scientist/evidence_lab/screening.py": "0979e2ab191ee2a75d0d0e34c9b4cdff54e13ceeee578660735726e44114e7b6",
+    "src/agent/scientist/literature_fallback/accounting.py": "37ee46e8e5f7ca01041ca09e8bc0f9163f74a093468c36b703e8f1af63232ae9",
+    "src/agent/scientist/literature_fallback/desktop.py": "5d05ee833f9a7b8b38976a586571713aaa8bbcf9ba0624a010bbf53ecce4291f"
+  },
+  "time": "2026-12-27T05:24:52.092869+00:00"
+}
