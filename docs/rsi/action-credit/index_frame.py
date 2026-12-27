@@ -96,7 +96,7 @@ def fetch():
         append(event)
 
 
-def prior():
+def load_history():
     sys.path.insert(0, str(HERE.parent/"reset-study"))
     import past
     import reset_census as census
@@ -112,7 +112,12 @@ def prior():
     require(previous.total() == bound["annual"] == 320600 and
             len(previous) == bound["unique"] == 312646, "History size")
     old[0].update(previous.keys())
-    return old[0], past.fingerprint(old)
+    return old, past.fingerprint(old)
+
+
+def prior():
+    history, info = load_history()
+    return history[0], info
 
 
 def census():
