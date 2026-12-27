@@ -1,5 +1,9 @@
 # Revising a procedure before fitting it on different journals
 
+The [five-generation experiment](OPERATOR_RESULTS.md) asked whether a later program could make better revisions and choose better successors. Only one program was replaced after the first round of installations. The [paired tables](TABLES.md), [replay instructions](REPLAY.md) and [execution record](TEST_LOG.md) cover proposal quality, decisions and failed attempts. Two [new sample inventories](ERA_RESULTS.md) fell short before outcome scoring.
+
+## Initial calibration study
+
 Can a change learned from three journals improve the way a procedure learns from the next three? We studied this question using [previously inspected summaries](../venue-editor/DESIGN.md) of papers about proteins. The task was to estimate which assigned subject headings were prominent. The [protocol](PROTOCOL.md) tests support for future comparisons. It does not evaluate a language model or use a new assessment sample.
 
 We fitted a common calibration procedure on 60 journals. In each of 50 disjoint groups, another three journals supplied evidence to revise its coefficients. We froze the coefficients before fitting the resulting procedure separately on the first 12 papers of each block from three other journals. For each target journal, preliminary data determined whether to try the revised procedure, trial observations informed retention and a final audit measured transfer. Each journal received one vote. The two predictors share all 610 blocks of 24 papers.
