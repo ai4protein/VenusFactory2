@@ -102,7 +102,7 @@ class Protocol(TestCase):
     def test_contrasts(self):
         series, blocks, *_ = schedule()
         start = [p.CUMULATIVE]*3
-        data = block(2021,9)
+        data = block(s.TEST,9)
         expected = metrics.analyse(series,start,data,blocks[0]["rows"],[0,1,2],reps=40)
         self.assertTrue(audit.verify_votes(series,start,data,expected))
         for name in ("reassigned","unaided","learn_reassigned","learn_unaided"):

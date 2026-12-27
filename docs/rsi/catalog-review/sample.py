@@ -12,15 +12,16 @@ import intake
 from intake import tag, groups
 import pilot
 
-TRAIN = (2012, 2014, 2019)
-REVIEW = (2013, 2018, 2020)
-TEST = 2021
+QUERY = a.QUERY.replace("OPEN_ACCESS:Y","OPEN_ACCESS:N")
+TRAIN = (2011, 2016, 2022)
+REVIEW = (2015, 2017, 2023)
+TEST = 2024
 YEARS = tuple(sorted(TRAIN+REVIEW+(TEST,)))
 SUPPORT = 12
 SCORE = 24
 TEST_SIZE = 120
 MIN_TEST = 80
-FILES = ("DESIGN.md","sample.py",*pilot.FILES)
+FILES = ("DESIGN.md","PARTITION.md","sample.py",*pilot.FILES)
 
 
 def pin():
@@ -38,7 +39,7 @@ def pages(job):
     year, start, stop = job
     lo = f"{year}-{start:02d}-01"
     hi = f"{year}-{stop:02d}-{monthrange(year,stop)[1]:02d}"
-    q = a.QUERY.format(year)+f" AND FIRST_PDATE:[{lo} TO {hi}]"
+    q = QUERY.format(year)+f" AND FIRST_PDATE:[{lo} TO {hi}]"
     label = f"trial-{year}-{start}"
     total = None
     cursor = "*"
@@ -51,7 +52,7 @@ def pages(job):
         need(0 < count <= 60000 and (total is None or count == total))
         total = count
         records = data.get("resultList",{}).get("result",[])
-        need(all(v["source"] == "MED" for v in records))
+        need(all(v["source"] == "MED" and v.get("isOpenAccess") == "N" for v in records))
         rows.extend(intake.fields(v,year) for v in records)
         log("page", stage=label, year=year, page=j, n=len(records), expected=count,
             cumulative=len(rows))

@@ -20,14 +20,14 @@ def synthetic(year, group, offset):
 class Samples(TestCase):
     def test_split(self):
         earlier = synthetic(2008, 0, 0)
-        records = synthetic(2012,0,0) + synthetic(2012,1,20) + synthetic(2013,1,30)
-        linked = synthetic(2013,2,60)
+        records = synthetic(s.TRAIN[0],0,0) + synthetic(s.TRAIN[0],1,20) + synthetic(s.REVIEW[0],1,30)
+        linked = synthetic(s.REVIEW[0],2,60)
         for i, r in enumerate(linked):
             linked[i] = (*r[:2], records[12+i][2], *r[3:])
-        overlapping = synthetic(2013,3,70)
+        overlapping = synthetic(s.REVIEW[0],3,70)
         flow, _, _ = s.assign(earlier, records+linked+overlapping)
         self.assertEqual(flow["records"]["duplicate"], 4)
-        extra = synthetic(2013,3,90)
+        extra = synthetic(s.REVIEW[0],3,90)
         _, checks, stages = s.assign(earlier, records+linked+extra)
         self.assertEqual([v["support"] for v in checks[:2]],[1,1])
         self.assertEqual(checks[0]["exclusions"]["previous_outlet"],1)
@@ -55,8 +55,16 @@ class Samples(TestCase):
                              Counter(tuple(r[2:]) for r in changed if r[0]==k))
         self.assertEqual(s.paired(rows[:1],2014),rows[:1])
 
+    def test_index_partition(self):
+        self.assertIn("OPEN_ACCESS:N", s.QUERY)
+        self.assertIn("OPEN_ACCESS:Y", s.a.QUERY)
+        self.assertEqual(s.YEARS, (2011,2015,2016,2017,2022,2023,2024))
+        with patch("sample.a.fetch", return_value=b'{"hitCount":1,"resultList":{"result":[{"source":"MED","id":"20","isOpenAccess":"Y","firstPublicationDate":"2022-01-01"}]}}'):
+            with self.assertRaises(ValueError):
+                s.pages((2022,1,3))
+
     def test_quarters(self):
-        with patch("sample.a.fetch",return_value=b'{"hitCount":1,"resultList":{"result":[{"source":"MED","id":"19","firstPublicationDate":"2019-04-17"}]}}'), patch("sample.log"),patch("intake.log"):
+        with patch("sample.a.fetch",return_value=b'{"hitCount":1,"resultList":{"result":[{"source":"MED","id":"19","isOpenAccess":"N","firstPublicationDate":"2019-04-17"}]}}'), patch("sample.log"),patch("intake.log"):
             with self.assertRaises(ValueError):
                 s.pages((2019,1,3))
             self.assertEqual(s.pages((2019,4,6))[1]["returned"],1)
