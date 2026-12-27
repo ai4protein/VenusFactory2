@@ -57,12 +57,12 @@ def pin():
 
 def main(commitment):
     need(pin() == commitment)
-    with (ROOT/"pilot.lock").open("xb") as f:
+    with (ROOT/"pilot_reconciled.lock").open("xb") as f:
         f.write(pack(dict(pin=commitment)))
     log("lock", pin=commitment)
-    raw, initial = frame(YEARS,"first")
+    raw, initial = frame(YEARS,"reconciled-first")
     pool, population = journals(raw)
-    repeated = frame(YEARS,"second")[1]
+    repeated = frame(YEARS,"reconciled-second")[1]
     need(initial == repeated and pin() == commitment)
     rows = [c[0] for _,c in pool]
     group = groups([c[1] for _,c in pool])

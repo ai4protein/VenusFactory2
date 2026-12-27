@@ -31,8 +31,19 @@ def records(year, stage):
     n = len(items)
     unique = len({row.get("id") for row in items})
     print("search", year, "returned", n, "distinct", unique, "reported", total, flush=True)
-    need(n == unique and total*99 <= 100*n <= total*100 and all(row["source"] == "MED" for row in items))
-    return [fields(row, year) for row in items], total
+    need(unique == total and all(row["source"] == "MED" for row in items))
+    return reconcile([fields(row, year) for row in items], total, stage, year), total
+
+
+def reconcile(rows, total, stage, year):
+    by_key = {}
+    for r in rows:
+        pmid = r[0][0]
+        need(pmid.isdecimal() and by_key.setdefault(pmid,r) == r)
+    need(len(by_key) == total)
+    log("membership", stage=stage, year=year, returned=len(rows), distinct=total,
+        exact_repeats=len(rows)-total)
+    return list(by_key.values())
 
 
 def tag(*parts):
