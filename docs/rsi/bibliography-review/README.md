@@ -4,6 +4,8 @@ The code here measures retrospective retrieval and the review of proposed change
 
 The [five-generation results](RESULTS.md) and [numeric archive](measurements/evidence.json) include the failed delivery. The evidence supports a conditional replay of decisions. The common diagnostic failed the prespecified requirements for sustained improvement. The [new rule interface](GATE_RULES.md) is evaluated separately.
 
+An [exploratory replay](CARRYOVER.md) examines changes of incumbent over later rounds. It uses the original anonymous measurements with the proposals held fixed. It does not change future decisions.
+
 ## What the evaluator sees
 
 A policy sees the matched hit differences revealed up to the current decision. The earlier method and proposal each use the same number of reading slots. An offer requires all four evaluations. Completing a declined offer supplies counterfactual evidence for future reviews, at additional offline scoring cost. A hidden time window or missing measurement must never be treated as zero gain. In the historical comparison, six lines share their first generation across four feedback conditions. This design does not provide 24 independent writing histories.
