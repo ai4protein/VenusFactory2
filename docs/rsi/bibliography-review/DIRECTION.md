@@ -1,0 +1,7 @@
+# Check which way the reference links point
+
+Use only the previously excluded documentation examples and their already excluded incoming identifiers from the [interface check](../attention-review/README.md). Do not fetch metadata for any new linked publication. The examples do not enter the graph or the questions.
+
+Reconstruct the incoming associations on the three example records. Require the earlier response commitment and the full 82-member exclusion fingerprint. Request the publication number, publication year, title, DOI and outgoing citedPmids fields for those 82 records with the same source host and database field names. Report the requested field types, missingness and agreement with incoming links. Discard all text, individual links and identities. Document the identity check, transfer status and discrepancies without revealing the individual reference lists. Require exact agreement before using the direction and schema in the study. The public [iCite field definitions](https://support.icite.nih.gov/hc/en-us/articles/9098904899867-Descriptions-of-Citations-Module-data-fields) define the outgoing and incoming identifiers. This diagnostic checks the actual responses in the local acquisition environment.
+
+Use a single iCite client, at least one second between starts, a maximum of four attempts per address and a separate immutable record of any transfer or interpretation failure. No permission or rate-limit error may be bypassed. Do not make a study request until a separate graph and masking plan has been recorded.
