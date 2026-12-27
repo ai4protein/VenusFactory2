@@ -59,3 +59,18 @@ The earlier experiment paid for 39 physical requests. Three first-generation sub
 ## Stability check after inspecting the failures
 
 We will test how much responsiveness is lost if a change must survive the removal of any one completed case. At each stage compare the full calibrated cutoff and every calibration from the same prior with one completed case omitted. Adopt the cutoff closest to the prior if all move in the same direction. Otherwise retain the prior cutoff. This changes a vote only when every fit supports the change at the current score. Recheck joint payoff for the combined cutoffs and keep the prior in a tie or loss. Include a comparison with the initial joint-payoff screen alone, fixed review, and the same omission rule with rotated completed follow-ups. Track all opportunity costs, abstentions from changes, and the cost of blocking both useful and harmful changes. Use the same historical paths and denominators. Selection of this check followed observation of the G3 example. Only an independent evaluation could assess whether it improves transfer.
+
+## The stability requirement prevented all behavioral changes
+
+Requiring every fit to support a change reproduced the fixed dispositions on all 36 scheduled revisions for both families under both feedback assignments. Even the shadow votes were identical. For the cumulative rule, matched feedback changed the fitted cutoffs on four of 35 valid comparisons. For recent evidence it changed five. No score crossed the revised boundaries.
+
+| Rule and pairing | Beneficial changes blocked | Harmful changes blocked | Benefit forgone | Loss avoided |
+|---|---:|---:|---:|---:|
+| Cumulative, matched | 5 | 3 | 0.02327 | 0.03885 |
+| Cumulative, rotated | 3 | 1 | 0.02170 | 0.00031 |
+| Recent, matched | 4 | 4 | 0.02735 | 0.04241 |
+| Recent, rotated | 3 | 3 | 0.00238 | 0.01288 |
+
+Benefits and losses use the same denominator as the primary replay. With at most four completed offers, the historical data give little support for responses that survive deleting one offer. Neither unrestricted calibration nor unanimity demonstrated reliable adaptation. A future comparison should supply several independent observations of each error before evaluating a change and test for both avoided losses and missed gains.
+
+Run `python -B -S -W error stability.py --verify` for the [full record](stability.json). This analysis was added after the adverse historical finding. Both the learned policy and this stability check remain offline.
