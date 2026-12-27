@@ -106,7 +106,7 @@ class Feedback:
         _gain(self.c)
 
 
-def feedback(offers, votes, outcomes, judge):
+def feedback(offers, votes, outcomes, judge, *, expected):
     """Materialize a named judge's actual decisions only after a complete release."""
     offers, votes = tuple(offers), tuple(votes)
     index = {row.key: row for row in offers}
@@ -114,12 +114,15 @@ def feedback(offers, votes, outcomes, judge):
     report = m.release(votes, outcomes)
     if len(index) != len(offers) or set(index) != set(report):
         raise ValueError("Offer binding")
+    replay = {row.key: dict(row.votes)[judge] for row in ballots(offers, {judge: expected})}
     result = []
     for vote in votes:
         offer = index[vote.key]
         if type(vote) is not Decision or offer != vote.offer or judge not in report[vote.key]:
             raise ValueError("Changed observations or missing judge")
-        result.append(Feedback(offer, report[vote.key][judge]["action"], tuple(outcomes[vote.key])))
+        if replay[vote.key] != report[vote.key][judge]["action"]:
+            raise ValueError("Ballot does not match the expected rule")
+        result.append(Feedback(offer, replay[vote.key], outcomes[vote.key]))
     return tuple(result)
 
 
@@ -127,12 +130,17 @@ def _identities(offers):
     seen = set()
     sources, proposals, journals = set(), set(), set()
     cases = set()
+    groups, origins = {}, {}
     for offer in offers:
         if type(offer) is not Offer:
             raise ValueError("Invalid offer")
         case = (offer.proposal, frozenset(offer.journals))
         if offer.key in seen or case in cases:
             raise ValueError("Duplicate evidence")
+        if origins.setdefault(offer.proposal, offer.source) != offer.source:
+            raise ValueError("Proposal assigned to multiple sources")
+        if any(groups.setdefault(j, offer.journals) != offer.journals for j in offer.journals):
+            raise ValueError("Journal reassigned to another group or period")
         seen.add(offer.key)
         cases.add(case)
         sources.add(offer.source)
@@ -197,8 +205,12 @@ def _decision(stage, program, current, previous, summaries):
         weights = np.clip(s._eval(program[stage+"_weight"], env), 0., 1.)
         weights = np.broadcast_to(weights, (size, count))
         n = weights.sum(axis=1)
-        norm = (weights*weights).sum(axis=1)
-        ess = np.divide(n*n, norm, where=norm>0, out=np.zeros_like(n))
+        # The effective size is scale invariant. Squaring the unscaled weights
+        # can underflow, even for a one-case history with positive weight.
+        peak = weights.max(axis=1, keepdims=True)
+        relative = np.divide(weights, peak, where=peak>0, out=np.zeros_like(weights))
+        norm = (relative*relative).sum(axis=1)
+        ess = np.divide(relative.sum(axis=1)**2, norm, where=norm>0, out=np.zeros_like(n))
         stats = {key: (weights*value).sum(axis=1) for key, value in summaries.items()}
     else:
         n = ess = np.zeros(size)

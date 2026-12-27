@@ -36,9 +36,9 @@ class RevisionRule(unittest.TestCase):
                 judges = {"base":rule.fit(code,None)}
                 ballots = rule.ballots([earlier],judges)
                 self.assertEqual(vote(later,code),act)
-                data = rule.feedback([earlier],ballots,{"old":(c,c)},"base")
+                data = rule.feedback([earlier],ballots,{"old":(c,c)},"base",expected=judges["base"])
                 self.assertEqual(vote(later,code,data),after)
-                opposite = rule.feedback([earlier],ballots,{"old":(-c,-c)},"base")
+                opposite = rule.feedback([earlier],ballots,{"old":(-c,-c)},"base",expected=judges["base"])
                 self.assertEqual(vote(later,code,opposite),act)
                 self.assertEqual(vote(later,code),act)
 
@@ -69,20 +69,24 @@ class RevisionRule(unittest.TestCase):
         for changed in (replace(case,key="s"),replace(case,a=(7,11)),replace(case,source="other"),
                         replace(case,proposal="changed"),replace(case,journals=case.journals[::-1])):
             with self.assertRaises(ValueError):
-                rule.feedback([changed],ballots,{"t":(3,1)},"test")
+                rule.feedback([changed],ballots,{"t":(3,1)},"test",expected=agent)
         with self.assertRaises(ValueError):
-            rule.feedback([case],ballots,{"t":(3,1)},"other")
+            rule.feedback([case],ballots,{"t":(3,1)},"other",expected=agent)
 
     def test_vote_cannot_be_relabeled_when_releasing_history(self):
         case = proposal("old")
+        original = rule.fit(rule.POOLED,None)
         plain = m.Ballot(case.key,case.a,case.b,(("a","R"),))
         with self.assertRaises(ValueError):
-            rule.feedback([case],[plain],{case.key:(3,1)},"a")
+            rule.feedback([case],[plain],{case.key:(3,1)},"a",expected=original)
         with self.assertRaises(ValueError):
             rule.Decision(case.key,case.a,case.b,plain.votes,proposal("changed"))
         votes = rule.ballots([case],{"a":rule.fit(rule.POOLED,None)})
         final = [3,1]
-        history = rule.feedback([case],votes,{case.key:final},"a")
+        history = rule.feedback([case],votes,{case.key:final},"a",expected=original)
+        swapped = replace(votes[0],votes=(("a","R"),))
+        with self.assertRaisesRegex(ValueError,"expected rule"):
+            rule.feedback([case],[swapped],{case.key:final},"a",expected=original)
         final[0] = 999
         self.assertEqual(history[0].c,(3,1))
 
@@ -120,6 +124,27 @@ class RevisionRule(unittest.TestCase):
             rule.fit(rule.CONDITIONAL,[data])
         with self.assertRaises(FrozenInstanceError):
             data.action = "W"
+
+    def test_history_weights_stay_finite_under_rescaling(self):
+        item = rule.Feedback(proposal("x"),"R",(1,2))
+        for weight in (1.,1e-200,5e-324):
+            code = program(trial_weight=weight, keep_weight=weight,
+                           trial=["sub","ess",.9],keep=["sub","ess",.9])
+            self.assertEqual(vote(proposal("y"),code,(item,)),"A")
+
+    def test_groups_and_proposal_origins_remain_consistent(self):
+        left = proposal("left")
+        base = proposal("right")
+        judges = {"one":rule.fit(rule.POOLED,None)}
+        same = replace(base,journals=left.journals)
+        self.assertEqual(len(rule.ballots([left,same],judges)),2)
+        for bad in (replace(base,journals=left.journals[:1]+base.journals[1:]),
+                    replace(base,journals=left.journals[::-1]),
+                    replace(base,proposal=left.proposal)):
+            with self.assertRaises(ValueError):
+                rule.ballots([left,bad],judges)
+            with self.assertRaises(ValueError):
+                rule.fit(rule.CONDITIONAL,tuple(rule.Feedback(o,"R",(2,2)) for o in (left,bad)))
 
     def test_input_contract(self):
         a = proposal("0")
