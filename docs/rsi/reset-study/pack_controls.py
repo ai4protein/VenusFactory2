@@ -13,7 +13,8 @@ FILES = {
         "IDENTIFICATION.md PRECISION.md PLANNING_RESULTS.md POWER_PLAN.md POWER_RESULTS.md "
         "RULES.md precision.py precision.json precision_exact.json check_precision.py "
         "power_scenarios.py power.json power_verified.json test_precision.py test_power.py "
-        "test_updater_replay.py"
+        "test_updater_replay.py ORDER_PLAN.md ORDER_RESULTS.md order_study.py order.json "
+        "check_order.py test_order_check.py test_order_study.py CONTEXT.md CLAIM_REVIEW.md"
     ),
     "docs/rsi/venue-editor": (
         "evolution.py scalar_editor.py development.json ledger.json registration.json sealed.json"
@@ -37,7 +38,7 @@ INSTRUCTIONS = """# One-step learning controls and simulation
 Run `python -B replay.py` after extraction with Python 3.12 or 3.14 and NumPy 2.5.5.
 No provider, private metadata, bundled environment or network connection is needed.
 For scalar estimates alone, run `python -B -S docs/rsi/reset-study/check_precision.py`.
-Study notes are in `docs/rsi/reset-study`. Start with PLANNING_RESULTS.md and POWER_RESULTS.md.
+Study notes are in `docs/rsi/reset-study`. Start with PLANNING_RESULTS.md, POWER_RESULTS.md and ORDER_RESULTS.md.
 Some links in those files refer to the full repository at the commit in the manifest.
 The initial outputs precision.json and power.json are audit records. Use
 precision_exact.json and power_verified.json for current numerical results.
@@ -63,7 +64,7 @@ for name, digest in manifest["files"].items():
         raise ValueError("Unexpected file "+name)
 sys.path[:0] = [str(root/"src"), str(root/"docs/rsi/reset-study"), str(root/"tests/rsi")]
 names = ["test_matched_votes", "test_revision_rule", "test_precision", "test_power",
-         "test_updater_replay"]
+         "test_updater_replay", "test_order_check", "test_order_study"]
 result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromNames(names))
 if not result.wasSuccessful():
     raise SystemExit(1)
