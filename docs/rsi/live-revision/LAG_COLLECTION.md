@@ -1,0 +1,7 @@
+# Coverage audit for the 2022 development cohort
+
+The [frame](lag_frame.json) gives 28,043 MED hits. The schema sample has both first dates throughout and only one electronic date among ten records. The January boundary may concentrate issue dates. Keep the electronic-date requirement unchanged. No retrieved observations can be moved to a future evaluation.
+
+Divide the year by calendar month, bisecting any interval with over 1,000 items. Collect one ID-only result per interval. Require exact reconciliation across boundaries, including the annual total and all parent subsets. Next request core metadata in the same date intervals, splitting at 500 by the same check. For a single day too large for a core request use exact ID batches of 80. Stop if a day exceeds the ID limit. Require agreement of all IDs and dates across passes. No pagination, sampling or substitution. Cache only private dates, identifiers, link flags, title and DOI fingerprints, journal keys and indicators needed for the predeclared exclusions. Never save titles, abstracts or authors. Stop on unreconciled changes and preserve all attempts.
+
+Before modeling, record inclusive and eligible journal counts and the number that could supply ten non-overlapping records. Report former training journals. A count of papers is not a count of independent tests. This audit only measures supply. Any use of outcomes requires a further protocol after coverage is known.
