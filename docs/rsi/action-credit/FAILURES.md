@@ -1,0 +1,9 @@
+# Sensitivity to missing proposals on the recorded histories
+
+This check was added after one timeout in the inherited group at generation three was recorded and before computing any performance results. The main analysis remains unchanged. No repeat request is allowed for a timeout. Missing usage stays unknown.
+
+The contribution assigned to a failed submission is zero gain over the initial judge. The supervisor keeps its incumbent. As a descriptive alternative, score the submitted slot as if it had returned the exact input updater. This leaves all later observed histories in place. Report both values and the difference for each early and late contrast, including both comparison arms. Also report the error and unknown usage for every failed physical request, including extra draws.
+
+For each missing response bound its possible direct contribution. On a case with fixed trial and terminal sums B,C, a judge could earn at most max(0,B,B+C) and at least min(0,B,B+C), in the original integer units. Subtract the actual starting judge's return from each limit. Aggregate with the original source and journal weights. A limit on either side treats every decision as if the procedure knew the correct answer, so the limits can be much wider than attainable values. For linked minus reassigned or absent history, take opposite limits. Use signed coefficients for the contrast. Combine the coefficients of shared receipts before bounding the missing terms. In particular, a failed common G1 has no direct effect on a difference of changes between arms.
+
+These ranges condition on observed subsequent prompts and installations, including the consequences of non-delivery. They do not cover what later agents would have generated on another ancestry, and are not confidence intervals. They cannot show why the CLI timed out. The diagnostic cannot substitute for an independent rerun of full trajectories.

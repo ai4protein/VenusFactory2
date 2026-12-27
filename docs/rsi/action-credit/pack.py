@@ -25,9 +25,9 @@ FILES = {
 }
 MODULES = ("audit_cost bank check_install check_returns check_scope diagnosis evaluation index_frame "
            "instrument pilot scalar_vote scope_report scope_sample sensitivity stability "
-           "crossover check_crossover")
+           "crossover check_crossover failed_slots")
 TESTS = ("audit_cost pilot diagnosis install returns check_scope scope sensitivity scalar_vote "
-         "stability crossover check_crossover")
+         "stability crossover check_crossover failed_slots")
 
 
 def git(*args):
@@ -83,7 +83,7 @@ if not results.wasSuccessful():
     raise SystemExit(1)
 if manifest["closed"]:
     for module in ("check_install","evaluation","check_returns","diagnosis","scalar_vote","stability",
-                   "crossover","check_crossover"):
+                   "crossover","check_crossover","failed_slots"):
         print("Checking", module, flush=True)
         runpy.run_path(str(base/(module+".py")),run_name="__main__")
 print("Replayed", manifest["revision"], "closed study", manifest["closed"])
@@ -95,9 +95,10 @@ def build(path, *, fixtures=False):
     tests = ["test_"+x for x in TESTS.split()]
     local = [m+".py" for m in MODULES.split()+tests]
     local += ["PROTOCOL.md","DESIGN.md","DIAGNOSIS.md","CROSSOVER.md","instruction.txt","registration.json",
-              "sensitivity.json","SENSITIVITY.md"]
+              "sensitivity.json","SENSITIVITY.md","HISTORICAL.md","FAILURES.md"]
     if not fixtures:
-        local += ["sealed.json","ledger.json","results.json","diagnosis.json","stability.json","crossover.json"]
+        local += ["sealed.json","ledger.json","results.json","diagnosis.json","stability.json",
+                  "crossover.json","failure_bounds.json"]
         receipts = sorted(k for k in json.loads((ROOT/PREFIX/"sealed.json").read_bytes())
                           if k.startswith("calls/"))
         if len(receipts) != 60 or any(k.split("/") != ["calls", Path(k).name] or
