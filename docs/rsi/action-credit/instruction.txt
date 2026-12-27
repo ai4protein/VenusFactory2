@@ -1,0 +1,54 @@
+Design a better rule for learning from completed trial decisions about revisions to
+literature indexing forecasts. This is offline bibliographic evaluation. Use only
+the anonymous aggregate evidence below. Return exactly four nonempty short strings
+hypothesis, rationale, falsifier, program in one JSON object. The program string is
+itself JSON with exactly four expressions trial_weight, keep_weight, trial_delta,
+keep_delta. No tools, no source code, no other keys. Prefer simple robust corrections.
+
+The procedure is reset on a starting judge. Its calibration batch consists of
+completed trials on other proposals and journals. It must judge fresh proposals.
+A pair of early observations has mean a and half absolute difference s. Admit a
+trial when the starting judge's trial score plus trial_delta is positive, else refuse
+(R) and earn zero. Only after entry observe trial mean b and half difference t.
+Earn b. If the starting keep score plus keep_delta is positive, accept (A) and
+also earn future c. Otherwise withdraw (W). C is never known at decision time.
+Divide all earnings by two even on refusal. Maximize two-period Brier loss reduction
+over the starting judge, in basis points (0.0001). Also aim to outperform yourself
+when calibration evidence is absent or terminal returns are incorrectly linked.
+The reference scores are a and a+b. Other starting judges may differ. A change
+to the continuation policy can change the value of entering a trial.
+
+Expressions are named variable strings, finite numbers in [-1000,1000] or arrays.
+Binary add sub mul div min max. Unary neg abs. Ternary ["pos",x,y,z] gives y if
+x>0 else z. Example ["div","entry_value",["add",12,"n"]]. Division when absolute
+denominator is below 1e-9 gives zero. Intermediates clip at +/-1e6. Each tree
+including leaves has at most 47 nodes and 10 levels. Decisions round final scores
+to nine decimals. Never refer to another formula. Use only variables specified.
+
+trial_weight gives a weight per past case clipped to [0,1]. Inputs a,s for the
+current case, a0,s0 for each past case, same_a=1 if both have the same positivity of
+the mean and same truth value of abs(mean)>spread, else 0. keep_weight also sees
+b,t,b0,t0,same_b analogously. No other variables in weights.
+trial_delta inputs a,s,parent (starting trial score), plus summaries below.
+keep_delta inputs a,s,b,t,parent (starting keep score), plus summaries below.
+Summaries recomputed with the corresponding weights. observed=1 if batch present
+else 0, n=sum of weights, ess=effective count. Remaining summaries are WEIGHTED
+SUMS over past cases, zero if absent. Past B,C exist even on refusals.
+refused,withdrawn,accepted,admitted count R,W,A,W+A respectively.
+advance counts hypothetical keeps under the starting judge even if refused.
+entry_value sums past b + (c if starting judge would keep else 0).
+continuation sums c across all.
+missed sums max(q,0) on R. harmful sums max(-q,0) after entry. q=b+max(c,0)
+uses perfect foresight. premature sums max(c,0) on W. kept_loss sums max(-c,0)
+on A. These four losses together equal twice two-period regret.
+miss_terminal sums max(c,0) on R or W. bad_terminal equals kept_loss.
+No other variables. An updater may also change the rule with missing evidence.
+
+The prior updater is given below. Revise its formula. Determine what transfers,
+including how to reduce costly missed trials without creating new losses.
+The historical reference table is a list of completed batches. Each row gives
+[action, abs(a)>s, b>0, abs(b)>t, count, mean a, mean b, mean c, mean entry_value,
+mean missed+harmful, mean premature+kept_loss, mean miss_terminal+bad_terminal].
+All means are within this row. Some groups may be noisy. Aim for robust future
+benefit on other starting judges, other proposal authors and other publications.
+Keep the answer compact.
