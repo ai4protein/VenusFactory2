@@ -38,10 +38,34 @@ def halves(lo, hi):
     return ((lo, mid), (mid+ONE, hi))
 
 
+def overfull(day, fetch, size, seen):
+    """Use disjoint complements. Include records lacking a creation date."""
+    rest = frame.phrase(day, day)
+    part = set()
+    for i, until in enumerate(("2021-12-31", "2022-01-31", "2022-06-30")):
+        field = f"CREATION_DATE:[1000-01-01 TO {until}]"
+        key = f"split-{day}-{i}"
+        a = fetch(key+"-a", rest+" AND "+field, "idlist", 1000, roster)
+        rest += " NOT "+field
+        b = fetch(key+"-b", rest, "idlist", 1000, roster)
+        left, right = set(a["rows"]), set(b["rows"])
+        require(a["size"]+b["size"] == size and len(left) == a["size"]
+                and not left & right and not part & (left|right), "creation partition")
+        part.update(left)
+        seen = seen | right
+        if b["size"] == len(right):
+            require(seen <= part|right, "lost partial roster")
+            return part|right
+        size = b["size"]
+    raise ValueError("unresolved day")
+
+
 def scan(lo, hi, fetch, bins):
     page = fetch(f"ids-{lo}-{hi}", frame.phrase(lo, hi), "idlist", 1000, roster)
     seen = set(page["rows"])
-    if page["size"] > 1000 or page["size"] > 500 and lo != hi:
+    if lo == hi and page["size"] > 1000:
+        seen = overfull(lo, fetch, page["size"], seen)
+    elif page["size"] > 500 and lo != hi:
         a, b = (scan(*span, fetch, bins) for span in halves(lo, hi))
         require(not a & b and seen <= a|b and len(a|b) == page["size"], "unstable subinterval")
         return a|b

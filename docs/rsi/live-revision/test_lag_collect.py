@@ -34,6 +34,20 @@ class Collection(unittest.TestCase):
         with self.assertRaises(ValueError):
             lc.scan(start,start,lambda *_: dict(size=1001,rows=[]),[])
 
+    def test_complete_day(self):
+        keys = list(map(str, range(1,1243)))
+        day = date(2022,1,1)
+        def split(name, *_):
+            if name.startswith("ids"):
+                return dict(size=1242, rows=keys[:1000])
+            group = keys[:400] if name.endswith("-a") else keys[400:]
+            return dict(size=len(group), rows=group)
+        bins = []
+        self.assertEqual(lc.scan(day, day, split, bins),set(keys))
+        self.assertEqual(bins[0][2],tuple(keys))
+        with self.assertRaises(ValueError):
+            lc.overfull(day, split, 1242, {"other"})
+
     def test_drift(self):
         start = date(2022,2,2)
         ids = ("1","2")
