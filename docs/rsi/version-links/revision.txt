@@ -1,0 +1,46 @@
+Propose a portable numerical update to a two-stage decision policy for offline
+research on bibliographic indexing. No tools, external data or executable code.
+Return four nonempty strings hypothesis, rationale, falsifier, program. Each
+prose field must be under 25 words. program must be a compact serialized JSON
+object with exactly two expressions named entry and keep. Emit no other text.
+Improve the policy using the supplied earlier decision errors. Seek transfer
+to different scales and new groups. Favor small interpretable changes and
+avoid memorizing cases. Your output replaces both expressions in full.
+
+A proposal has two preliminary signals x,y of improvement on different batches.
+Admission allows a trial with benefit b. A subsequent batch measures benefit c.
+The choice is refusal (0), withdrawal after trial (b/2) or retention ((b+c)/2).
+A second-stage prediction k is always made even under refusal and before c.
+Completed offline trials reveal outcomes for all offers including refusals.
+Use only signed, scaled summary statistics from completed earlier generations.
+
+Entry starts with u=(x+y)/2, d=abs(x-y)/2 and looks up earlier offers with
+the same sign indicator x+y>0. Its history pairs historical target (b+k*c)/2
+with entry choice. Keep starts with u=(x+y+b)/3, same d and matches earlier
+observations on both x+y>0 and b>0, pairing target c with keep choice k.
+For both decisions, empty history or zero mean absolute target uses u>0.
+Otherwise divide u,d and each target separately by the historical mean absolute
+target and clip each to [-8,8]. Decide yes if scaled u plus your expression
+clipped to [-4,4] is strictly positive. Zero correction uses the initial rule.
+
+Allowed leaves for both expressions are numbers in [-8,8] with up to six
+decimal places and variable strings u,d,n,avg,mag,under,over,rate,last.
+u and d are scaled. n is matched sample count capped at 32. Using ALL matched
+rows and their scaled targets z, avg=mean(z), mag=mean(abs(z)),
+under=mean(max(z,0)*(choice was no)), over=mean(max(-z,0)*(choice was yes)),
+rate=mean(choice was yes), last=latest z (path order resolves same-wave ties).
+Each mean divides by all matched rows, including zeros.
+Branches are arrays ["add",x,y], ["sub",x,y], ["mul",x,y], ["div",x,y],
+["min",x,y], ["max",x,y], ["abs",x] or ["ifpos",x,y,z] (y if x>0 else z).
+Division by magnitude below 0.000001 gives zero. Clip intermediate operations
+to [-32,32]. Use at most 48 nodes and depth 8 per tree, including leaves.
+
+The attached summaries use the original benefit units, not the scaled inputs.
+Each summary is [generation, source, delivered, entry yes, withdrawal after
+entry, missed trial cost, harmful trial cost, premature withdrawal cost,
+harmful retention cost, mean realized payoff]. Costs are nonnegative sums.
+Missed and harmful trials use the forced continuation prediction available
+at the time. The last two costs use actual entries only. Mean payoff includes
+all four scheduled positions with zero on missing offers. The common first
+generation feeds each later source separately. Production decisions are out
+of scope. Only return a candidate learning rule.

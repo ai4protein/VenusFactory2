@@ -1,0 +1,9 @@
+# Reproducibility checks before ranking the development bank
+
+The original accumulator in [rank.py](rank.py) added floating point terms in lexical order of the token keys. A synthetic test reproduced a change of first place in BM25 after exchanging two vocabulary keys everywhere. With query (a,b,c) the bags (a,b,c,c) and (a,a,b,c) have the same multiset of contributions in a two-document collection. Ordinary accumulation returned 0.6153352541795969 and 0.615335254179597. A second test exposed order dependence with unequal document frequencies.
+
+Reduce contributions in numerical order with accurate summation. Use the same order for the norm. Only exact equality after evaluation breaks a tie by ascending anonymous key. The [regression tests](test_rank.py) cover vocabulary relabelling, repeated terms, different document frequencies, a one-step floating point difference and the window boundary. The change preceded all observed rankings of the development articles.
+
+[Ceiling calculations](ceilings.py) request one additional score per list to detect ties at the cutoff. Only the first 30 are eligible for reranking and recovery. Each method partitions the whole denominator into correct recommendations, incorrect recommendations and abstentions. The reciprocal rank through ten uses zero for every other outcome. Different positive first choices and partial abstention can coincide. The ranking checksum binds the complete sorted eligibility roster, the eligible prefix length for every query and the returned scored lists. Publication year and first bibliographic date are different fields. Calendar dates are validated independently.
+
+The comparison measures difficulty after the [component screen](RETRIEVAL.md). Connecting exact normalized titles before excluding multi-record groups guarantees a unique match in the unchanged-title stratum. Generalization to genuinely ambiguous families and search-time availability of a particular version are untested.

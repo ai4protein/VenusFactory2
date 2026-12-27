@@ -1,0 +1,15 @@
+# Development sample for linking article versions
+
+The [inventory](inventory.json) gave 65,646 MED hits for the title or abstract query over seven years and 13,131 for the title query. A [schema check](relations.json) on 2018 metadata found a reference to PPR on each of three MED records. This historical development exercise was specified after the feasibility counts and before retrieving any target-year core metadata. Its cases cannot enter later confirmation.
+
+## Population and retrieval
+
+Take all 2019, 2020 and 2021 MED hits in the broader query, in separate yearly searches. Do not request any individual results from 2022–2025 for this exercise. Count literal normalized protein or proteins title matches as a stricter subgroup. A broad keyword hit alone does not establish that a work is primarily about proteins. Recover the PPR records named by the incoming links using exact identifiers and check their outgoing links. Use the versions actually named and retain known families. No author names, affiliations, abstracts, article bodies or readable titles may be stored. Retain normalized bibliographic hashes, anonymous token sequences, dates, presence flags, anonymous venue keys and the minimum identifiers for private linkage. Never expose article-level material to a model or a public artifact.
+
+Use Europe PMC search with 200 records per page and a cursor for MED, then sorted batches of at most 80 IDs for PPR. If a named version is not returned, check it once more as part of an exact missing-ID search before reporting it as unresolved. Require a stable count, unique IDs, correct source, year, requested page coverage and fresh cursor. Stop on inconsistency. Preserve retries, failures, counts, projection hashes and query hashes. Do not fill a missing slot from new metadata. No failed or excluded study may be omitted.
+
+## Screening
+
+Exclude 2018 schema observations, any known previous PMID or available normalized title or DOI alias, all records from the previously surveyed eLife journal, prior development and evaluation journals, and any missing venue. Track former training venues separately. Combine duplicates and version aliases across the raw collection before allocation. Retain a single exact reciprocal and unambiguous pairing per publication and preprint family. Exclude ambiguous links, missing or nonmatching dates and pairs with a later preprint date than the journal report. Characterize other linkage and missingness before defining an allocation. Neither a later preprint date nor a missing reciprocal link implies that two reports represent different studies.
+
+The target is recovery of a recorded cross-reference in a bounded candidate set. A distractor is an article linked to a different record, without evidence that it is a true negative. Avoid interpreting metadata links as manual truth. Use no stored lookup identifiers, query ranks, venue names, links or author identity as predictors. Do not filter on model accuracy or title similarity in the initial census. Before any agent evaluation lock the sampling units, candidate selection, challenge sets, intervention, margins and budget separately.

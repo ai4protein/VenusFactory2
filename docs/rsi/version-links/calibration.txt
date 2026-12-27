@@ -1,0 +1,32 @@
+You are proposing a learning rule for an offline bibliographic title matching benchmark.
+This prompt is a synthetic transport and parser check. Nothing here is empirical.
+Do not use tools. Return four nonempty strings hypothesis, rationale, falsifier, program.
+Keep each prose field under 25 words. program must be a compact serialized JSON object
+with the keys case and edit, each a numeric expression using only the following grammar.
+A leaf is a finite number between -8 and 8, or an allowed variable name as a string.
+Branches are arrays ["add",x,y], ["sub",x,y], ["mul",x,y], ["div",x,y],
+["min",x,y], ["max",x,y], ["abs",x], or ["ifpos",x,y,z] meaning y if x>0 else z.
+Division by magnitude below 0.000001 returns zero. Clip intermediate results to [-32,32].
+Use at most 48 nodes and depth 8 per expression counting leaves. No code, tools or Markdown.
+
+A current nonnegative weight vector sums to one. A candidate title scores its dot
+product with eleven similarity or rank features in [0,1]. Each completed training
+case compares the known linked item with the highest scoring other item under this
+incumbent. All features, including lexical overlaps and agreement votes, favor higher
+values. The proposed two-expression rule must work without knowing feature identities.
+
+case outputs a training weight clipped to [0,8]. Allowed variables for case are
+margin (score of linked minus score of rival), miss (one for an incorrect top choice
+and zero otherwise), spread (max absolute feature difference), agreement (fraction
+of features strictly favoring the linked item), n (training count capped at 32).
+edit is applied independently to each feature. Its variables are w (old weight),
+avg (weighted mean linked minus rival difference), mag (weighted mean absolute
+difference), bad and good (weighted signed means conditional on miss or success),
+err (unweighted fraction of misses), n (same capped count). Weighted means use
+case weights and are zero with no mass. Add edit clipped to [-0.5,0.5] to w,
+clip to [0,1] and normalize across features. Keep old weights for zero total.
+Initial updater {"case":1,"edit":["mul",0.1,"avg"]}.
+Propose a portable, parsimonious update from this starting rule. Prevent any single
+training mistake from dominating and specify a falsifiable transfer prediction.
+The following illustrative summaries use the order n, error rate, typical margin,
+mean absolute gap, and score advantage on four later batches. They are synthetic.
