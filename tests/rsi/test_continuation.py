@@ -92,9 +92,18 @@ class AttributionTests(TestCase):
                 paths = choices(rows,w)
                 best = max(x for x,_,_ in paths)
                 greedy = [x for x,y,_ in paths if y]
+                always = sum(sum(dict(row.measurements)["p"])*s for row,s in zip(rows,w,strict=True))
+                parent = "p"
+                advance = 0
+                for row,s in zip(rows,w,strict=True):
+                    hits = dict(row.measurements)
+                    advance += hits[parent][0]*s
+                    parent = row.proposal or parent
+                    advance += sum(hits[parent][1:])*s
                 for x,_,actions in paths:
                     report = audit_path("p",tuple(rows),actions,equal_rounds=equal)
                     self.assertEqual((report.observed,report.best,report.scale),(x,best,w))
+                    self.assertEqual((report.stay,report.advance),(always,advance))
                     self.assertEqual((report.myopic_low,report.myopic_high),(min(greedy),max(greedy)))
                     self.assertEqual(sum(sum(v.path_costs) for v in report.timeline),best-x)
                     self.assertEqual(report.slots,360 if equal else 40)
