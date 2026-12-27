@@ -6,6 +6,8 @@ The [five-generation results](RESULTS.md) and [numeric archive](measurements/evi
 
 An [exploratory replay](CARRYOVER.md) examines changes of incumbent over later rounds. It uses the original anonymous measurements with the proposals held fixed. It does not change future decisions.
 
+A [single-vote replay](SINGLE_VOTE.md) measures what one different decision could have achieved with the same downstream reviewer. It compares two ways of learning from previous errors against fixed choices and a change in the pairing of earlier feedback.
+
 ## What the evaluator sees
 
 A policy sees the matched hit differences revealed up to the current decision. The earlier method and proposal each use the same number of reading slots. An offer requires all four evaluations. Completing a declined offer supplies counterfactual evidence for future reviews, at additional offline scoring cost. A hidden time window or missing measurement must never be treated as zero gain. In the historical comparison, six lines share their first generation across four feedback conditions. This design does not provide 24 independent writing histories.
