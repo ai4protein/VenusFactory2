@@ -1,6 +1,6 @@
 # Two retrospective sampling plans stopped before scoring
 
-Neither group of publications could support its planned comparison. We obtained no new assessment labels and made no model requests for these inventories. They do not estimate improvement, harm or equivalence.
+Neither group of publications could support its planned comparison. The incoming XML included topic indicators. We checked their completeness, retained no new assessment labels, performed no outcome scoring and made no model requests for these inventories. They do not estimate improvement, harm or equivalence.
 
 ## Protein titles in English-language publications
 

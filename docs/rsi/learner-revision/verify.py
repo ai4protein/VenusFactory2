@@ -59,4 +59,24 @@ def verify():
 
 if __name__=="__main__":
     verify()
+    import era_verify
+    import language_count
+    language_count.verify()
+    import verify_writers
+    import precision
+    import test_era_census
+    import operator_pilot as op
+    from reader import wire
+    census = test_era_census.validate(json.loads(f.read(f.HERE/"era_census.json")))
+    require(census["unique"]==era_verify.verify()["unique"],"inventory totals")
+    verify_writers.verify()
+    if op.DONE.exists():
+        import operator_tables
+        require(operator_tables.render()==f.read(f.HERE/"TABLES.md"),"numeric tables")
+        import decompose
+        output = json.loads(f.read(f.HERE/"operator_readout.json"))
+        require(wire(decompose.run(output))==f.read(f.HERE/"decomposition.json"),"factor attribution")
+        diagnostics = precision.compute(output)
+        require(wire(diagnostics)==f.read(f.HERE/"precision.json"),"crossed sensitivity")
+    verify_writers.tests()
     subprocess.run([sys.executable,"-B","-S","-m","unittest","discover"],cwd=f.HERE,check=True)
