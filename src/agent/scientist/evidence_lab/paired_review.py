@@ -137,7 +137,13 @@ def adjudicate(history: tuple[Batch, ...], *, before: int) -> Review:
             forced.append(sum(common) / len(common))
         return Evidence(mask, tuple(payoff), tuple(forced))
 
-    scores = tuple(map(score, COMBINATIONS))
+    return _select_evidence(tuple(map(score, COMBINATIONS)), len(seen))
+
+
+def _select_evidence(scores: tuple[Evidence, ...], observations: int) -> Review:
+    """Apply the same policy to matched votes and separately replayed hybrids."""
+    if tuple(s.change for s in scores) != COMBINATIONS:
+        raise ValueError("Incomplete or misordered comparator set")
     incumbent, retain, admit, joint = scores
     ok = [incumbent]
     if admit.improves(incumbent):
@@ -149,7 +155,7 @@ def adjudicate(history: tuple[Batch, ...], *, before: int) -> Review:
         ok.append(joint)
     # Stable order prefers admission over retention for an exact same-size tie.
     chosen = max(ok, key=lambda x: sum(x.payoff))
-    return Review(chosen.change, scores, tuple(x.change for x in ok), len(seen))
+    return Review(chosen.change, scores, tuple(x.change for x in ok), observations)
 
 
 @dataclass(frozen=True, slots=True)
