@@ -29,9 +29,15 @@ Mean two-period return over the 16 scheduled positions in G2–G5, in Brier basi
 | Always try and withdraw | +0.014465 | −0.006557 | −0.026365 |
 | Always retain | +0.006150 | −0.016401 | −0.051937 |
 
-In the inherited condition the four path differences were +0.020473, −0.002175, +0.003361 and −0.002436. Excluding path 0 gives an average near −0.000417. The generation differences from G1 through G5 were 0, +0.024952, −0.003567, +0.008343 and −0.010505. The joint rule trailed the best constant chosen in hindsight in each condition. Neither the path comparison nor the sequence supports sustained improvement.
+In the inherited condition the four path differences were +0.020473, −0.002175, +0.003361 and −0.002436. Averaging the other three path differences while holding the decisions fixed gives −0.000417. The generation differences from G1 through G5 were 0, +0.024952, −0.003567, +0.008343 and −0.010505. The joint rule trailed the best constant chosen in hindsight in each condition. Neither the path comparison nor the sequence supports sustained improvement.
 
 From G2 onward the joint supervisor tried all 13 delivered inherited proposals, withdrew nine and kept four. The fixed rule refused seven and kept six. On this history, removing missed entry and reducing losses from keeping proposals came with new costs from harmful trials and premature withdrawal. In the restart condition the two changes were both refusals turned into trials followed by withdrawal in G5. Both trials cost more than refusing them. A withdrawal does not refund an earlier trial loss. See the [full cost breakdown](results.json).
+
+## Removing a path from the learning history
+
+The four paths share earlier feedback within each condition. In a [post hoc check](influence.py) we first left one path out of the average while holding all decisions fixed. We then removed that path from all five rounds of supervision and recomputed the decisions on the other three paths. Both calculations keep the originally offered proposals and incumbent rules. Neither regenerates descendants.
+
+For inherited proposals, both procedures gave −0.000417 when excluding path 0. For reassigned prompts, excluding path 3 from scoring gave −0.001167, whereas removing its feedback as well gave +0.008417. For restart the corresponding contrast changed from −0.004241 to zero. This dependence limits what a comparison across paths can establish.
 
 ## Which history comparisons can distinguish the policies?
 
@@ -57,6 +63,7 @@ python -B -S check.py results.json
 python -B -S permutations.py
 python -B -S check_permutations.py permutations.json
 python -B -S localize.py
+python -B -S influence.py
 python -B -S -m unittest discover
 ```
 
