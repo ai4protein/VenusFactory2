@@ -31,7 +31,7 @@ def ledger(folder):
     need(main[-1]["digest"] == sha((ROOT/"observations.json").read_bytes()))
     need(json.loads((folder/"subset.json").read_bytes()) == json.loads(pack(subset(main))))
     first = next(i for i,x in enumerate(main) if x["event"] == "frame_error")
-    new = next(i for i,x in enumerate(main) if str(x.get("label","")).startswith("frame2"))
+    new = next(i for i,x in enumerate(main) if str(x.get("label","")).startswith("frame220"))
     start = next(i for i,x in enumerate(main) if x["event"] == "reserved")
     need(main[first]["kind"] == "KeyError")
     need(main[start-1]["event"] == "frame")
