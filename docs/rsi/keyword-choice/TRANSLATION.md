@@ -1,0 +1,5 @@
+# Decoder amendment for two documented PubMed properties
+
+The first count response returned both hasabstract and haskeyword with the All Fields tag in its normalized search translation. The client expected a Filter or Subset tag. Its Boolean parser rejected the record on the first attempt. The original receipt and validation failure are retained. Only the translation and error flags were examined to determine the source of the error.
+
+The [PubMed guide](https://pubmed.ncbi.nlm.nih.gov/help/) specifies the literal, untagged query hasabstract to retrieve citations containing an abstract and haskeyword for those containing keywords. We submitted both exactly in that form. Permit the All Fields rendering only for these two reserved strings. Preserve all other field tests, the translation truth table, date windows, topic words and exclusion operator. No request is changed or repeated. Treat the counts as results of these documented query strings. They do not certify the presence or origin of either field in an individual XML record. Both an abstract and a publisher-supplied NOTNLM list must be verified independently for any future eligible paper.
