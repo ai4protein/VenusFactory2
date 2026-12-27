@@ -1,0 +1,7 @@
+# Resolve the orientation of the citation links
+
+The second check was negative. All annual items were single-field objects with integer values. The key set did not consist of four-digit year strings. The year-to-list interpretation therefore failed, and the failure is retained. The [NIH examples](https://support.icite.nih.gov/hc/en-us/articles/9513563045787-Bulk-Data-and-API) display only an ellipsis for these nested objects.
+
+Before defining any new paper collection, test whether the objects instead map each citing publication number to its year. Use exactly the original three example publications. The new check requires decimal keys matching each incoming identifier exactly once and integer four-digit values no later than the next calendar year. To rule out other integer-valued properties, check publication years against a second direct metadata request for the union of all citing numbers, capped at one 200-item request. Reserve all identifiers touched by these probes for exclusion. Keep only local exclusion fingerprints, field types, all transfer receipts and aggregate agreement flags. No individual values are to be published or supplied to a writer.
+
+Use the original host, timing and transfer limits. Stop on a changed example response, ambiguous mapping, duplicate links, incomplete coverage, unknown year or any inconsistency. There is no alternate extraction from free text. This diagnostic uses no new study paper.

@@ -1,0 +1,5 @@
+# Annual link representation
+
+The example interface returned the requested fields and additional properties. The citation totals reconciled with distinct incoming links. Each annual collection is an array of objects. The original inspection could not recognize their internal fields, so it did not establish how to recover the annual sets. No response body was retained.
+
+Repeat the original three-example request once under the same origin and transfer restrictions to distinguish objects keyed by four-digit years from objects with named columns. If annual objects use four-digit keys, require unique keys and test whether the arrays contain integer identifiers that reproduce exactly the incoming citations, without repetition. Otherwise retain only the structural types and allowlisted property names. If any unrecognized shape persists, do not process candidate records. No numerical outcome, annual key or linked identifier is to be written to the log. Preserve both attempts. The additional properties must not be used as features.
