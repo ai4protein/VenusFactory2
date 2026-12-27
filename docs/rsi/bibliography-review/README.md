@@ -2,6 +2,8 @@
 
 The code here measures retrospective retrieval and the review of proposed changes. It uses [Scientist's offline reviewer](../../../src/agent/scientist/evidence_lab/bibliography_review.py) and [delayed decision ledger](../../../src/agent/scientist/evidence_lab/sequential_review.py). Neither can change a running service. The first [task](FRAME.md) is to identify missing references in reviews. The second is to decide which proposed methods to try, install and keep. A ranking hit is evidence about an indexed citation. It does not measure scientific validity.
 
+The [five-generation results](RESULTS.md) and [numeric archive](measurements/evidence.json) include the failed delivery. The evidence supports a conditional replay of decisions. The common diagnostic failed the prespecified requirements for sustained improvement. The [new rule interface](GATE_RULES.md) is evaluated separately.
+
 ## What the evaluator sees
 
 A policy sees the matched hit differences revealed up to the current decision. The earlier method and proposal each use the same number of reading slots. An offer requires all four evaluations. Completing a declined offer supplies counterfactual evidence for future reviews, at additional offline scoring cost. A hidden time window or missing measurement must never be treated as zero gain. In the historical comparison, six lines share their first generation across four feedback conditions. This design does not provide 24 independent writing histories.
