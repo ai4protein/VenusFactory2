@@ -57,7 +57,7 @@ def get(topic, year, first, last, logs, addresses, live):
                  (obj["total"], len(obj["ids"]), 200), "projection")
             return obj
         need("failure" in receipt and "response" not in receipt and
-             receipt.get("status") not in (401,403,404,429), "unresolved transfer")
+             receipt.get("status") not in (400,401,403,404,429), "unresolved transfer")
     need(live and not dest.exists(), "missing response")
     for i in range(len(prior), 4):
         time.sleep((1,6,15,32)[i])

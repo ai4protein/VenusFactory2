@@ -131,7 +131,7 @@ def batch(year, ids, ledger, live):
             need(i==len(before) and digest(b)==r["saved"] and wire(rows)==b and
                  validate(rows, ids)==r["missing"] and r["status"]==200, "projection mismatch")
             return rows
-        need("failure" in r and "response" not in r and r["status"] not in (401,403,404,429),
+        need("failure" in r and "response" not in r and r["status"] not in (400,401,403,404,429),
              "unresolved request")
     need(live and not path.exists(), "no projection")
     for i in range(len(before),4):
