@@ -11,23 +11,23 @@ const stages = [
 
 const examples = [
   {
-    title: "Improve enzyme activity",
-    detail: "Build a predictor from wet-lab measurements.",
+    title: ["Improve enzyme activity", "提高酶活性"],
+    detail: ["Build a predictor from wet-lab measurements.", "根据实验测量数据构建预测模型。"],
     prompt: "Use my enzyme activity measurements to develop and improve a variant activity predictor. Evaluate it and suggest variants to test.",
   },
   {
-    title: "Learn from a small dataset",
-    detail: "Predict solubility with limited measurements.",
+    title: ["Learn from a small dataset", "小样本建模"],
+    detail: ["Predict solubility with limited measurements.", "用少量测量数据预测溶解度。"],
     prompt: "Develop a few-shot protein solubility predictor from my small expression dataset, and compare it with simple baselines.",
   },
   {
-    title: "Extend a published study",
-    detail: "Develop and test a new idea from a paper.",
+    title: ["Extend a published study", "延伸研究"],
+    detail: ["Develop and test a new idea from a paper.", "基于已发表的论文提出并验证新想法。"],
     prompt: "Use the paper and data I upload to identify a testable improvement, develop a complementary model and design controlled experiments.",
   },
   {
-    title: "Develop an enzyme mining model",
-    detail: "Turn public data into a candidate ranking method.",
+    title: ["Develop an enzyme mining model", "酶挖掘模型"],
+    detail: ["Turn public data into a candidate ranking method.", "用公开数据构建候选排序方法。"],
     prompt: "For my target reaction, collect public enzyme data and develop a candidate ranking model. Deliver reproducible code, an evaluation report and a candidate shortlist.",
   },
 ];
@@ -45,8 +45,8 @@ export function ScientistWelcome({ lang, disabled, onExample }: {
     </ol>
     <h2>{language ? "推荐研究目标" : "Suggested research goals"}</h2>
     <div className="scientist-start-examples" role="group" aria-label={language ? "研究示例" : "Research examples"}>
-      {examples.map(example => <button key={example.title} type="button" disabled={disabled} title={example.detail} aria-description={example.detail} onClick={() => onExample(example.prompt)}>
-        <strong>{example.title}</strong>
+      {examples.map(example => <button key={example.title[0]} type="button" disabled={disabled} title={example.detail[language]} aria-description={example.detail[language]} onClick={() => onExample(example.prompt)}>
+        <strong>{example.title[language]}</strong>
         <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg>
       </button>)}
     </div>

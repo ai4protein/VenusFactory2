@@ -78,3 +78,31 @@ test("Agent suggestions follow the language of the workspace", async () => {
     assert.equal(html.includes("分析数据"), lang === "zh");
   }
 });
+
+test("Scientist localizes goal labels, tooltips and accessible descriptions together", async () => {
+  const { ScientistWelcome } = await vite.ssrLoadModule("/src/components/ScientistWelcome.tsx");
+  for (const [lang, labels, description] of [
+    ["en", ["Improve enzyme activity", "Learn from a small dataset", "Extend a published study", "Develop an enzyme mining model"], "Build a predictor from wet-lab measurements."],
+    ["zh", ["提高酶活性", "小样本建模", "延伸研究", "酶挖掘模型"], "根据实验测量数据构建预测模型。"],
+  ]) {
+    const html = renderToStaticMarkup(createElement(ScientistWelcome, { lang, disabled: false, onExample() {} }));
+    const goals = html.split('class="scientist-start-examples"')[1].split("</div>")[0];
+    assert.deepEqual([...goals.matchAll(/<strong>([^<]+)<\/strong>/g)].map(match => match[1]), labels);
+    assert.ok(goals.includes(`title="${description}"`));
+    assert.ok(goals.includes(`aria-description="${description}"`));
+  }
+});
+
+test("completed example cards follow the workspace language in both modes", async () => {
+  const { CompletedExamples } = await vite.ssrLoadModule("/src/components/CompletedExamples.tsx");
+  for (const [mode, lang, titles, detail] of [
+    ["scientist", "en", ["Peptide composition tool", "PETase data retrieval"], "Public data · validation · project files"],
+    ["scientist", "zh", ["肽组成分析工具", "PETase 数据检索"], "公开数据 · 验证 · 项目文件"],
+    ["researcher", "en", ["ABL1 · Mouse", "Hemoglobin α · Human"], "8 topics · evidence and model predictions"],
+    ["researcher", "zh", ["ABL1 · 小鼠", "血红蛋白 α 链 · 人"], "8 个主题 · 证据与模型预测"],
+  ]) {
+    const html = renderToStaticMarkup(createElement(CompletedExamples, { mode, lang }));
+    assert.deepEqual([...html.matchAll(/<strong>([^<]+)<\/strong>/g)].map(match => match[1]), titles);
+    assert.ok(html.includes(`<small>${detail}</small>`));
+  }
+});

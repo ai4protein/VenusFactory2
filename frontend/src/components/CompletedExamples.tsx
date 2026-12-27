@@ -4,7 +4,7 @@ import DOMPurify from "dompurify";
 import { marked } from "marked";
 import "./CompletedExamples.css";
 
-type Example = { id: string; title: string; detail: string };
+type Example = { id: string; title: [string, string]; detail: [string, string] };
 type ExampleDocument = {
   title: string; summary: string; objective: string; report: string;
   plan: { title: string; status: string }[];
@@ -13,12 +13,12 @@ type ExampleDocument = {
 };
 const examples: Record<"scientist" | "researcher", Example[]> = {
   scientist: [
-    { id: "peptide-composition", title: "Peptide composition tool", detail: "Python tool · 19 checks · source code" },
-    { id: "petase-retrieval", title: "PETase data retrieval", detail: "Public data · validation · project files" },
+    { id: "peptide-composition", title: ["Peptide composition tool", "肽组成分析工具"], detail: ["Python tool · 19 checks · source code", "Python 工具 · 19 项检查 · 源代码"] },
+    { id: "petase-retrieval", title: ["PETase data retrieval", "PETase 数据检索"], detail: ["Public data · validation · project files", "公开数据 · 验证 · 项目文件"] },
   ],
   researcher: [
-    { id: "abl1-report", title: "ABL1 · Mouse", detail: "8 chapters · function, structure and variants" },
-    { id: "hemoglobin-report", title: "Hemoglobin α · Human", detail: "8 topics · evidence and model predictions" },
+    { id: "abl1-report", title: ["ABL1 · Mouse", "ABL1 · 小鼠"], detail: ["8 chapters · function, structure and variants", "8 章 · 功能、结构与变异"] },
+    { id: "hemoglobin-report", title: ["Hemoglobin α · Human", "血红蛋白 α 链 · 人"], detail: ["8 topics · evidence and model predictions", "8 个主题 · 证据与模型预测"] },
   ],
 };
 const safeLink = (url: string) => /^https?:\/\//i.test(url);
@@ -29,7 +29,7 @@ export function CompletedExamples({ mode, lang }: { mode: "scientist" | "researc
   return <section className="completed-examples" aria-label={language ? "结果样例" : "Completed examples"}>
     <h2>{language ? "结果样例" : "Completed examples"}</h2>
     <div className="completed-example-cards">{examples[mode].map(example => <button type="button" key={example.id} onClick={() => setSelected(example)}>
-      <span className="example-book" aria-hidden="true">▤</span><span><strong>{example.title}</strong><small>{example.detail}</small></span><span aria-hidden="true">↗</span>
+      <span className="example-book" aria-hidden="true">▤</span><span><strong>{example.title[language]}</strong><small>{example.detail[language]}</small></span><span aria-hidden="true">↗</span>
     </button>)}</div>
     {selected && createPortal(<ExampleReader key={selected.id} example={selected} lang={lang} onClose={() => setSelected(null)}/>, document.body)}
   </section>;
@@ -54,7 +54,7 @@ function ExampleReader({ example, lang, onClose }: { example: Example; lang: str
   const content = selectedFile?.content || document?.report || "";
   return <dialog ref={dialog} className="example-reader" aria-labelledby="example-reader-title" onCancel={onClose} onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="example-reader-shell">
-      <header><div><small>{language ? "结果样例" : "Completed example"}</small><h2 id="example-reader-title">{example.title}</h2></div>
+      <header><div><small>{language ? "结果样例" : "Completed example"}</small><h2 id="example-reader-title">{example.title[language]}</h2></div>
         <a href={`/examples/${example.id}.zip`} download>{language ? "下载 ZIP" : "Download ZIP"} ↓</a>
         <button type="button" onClick={onClose} aria-label={language ? "关闭样例" : "Close example"}>×</button>
       </header>
