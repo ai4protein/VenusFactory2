@@ -51,7 +51,7 @@ Numeric retrieval had eight tied maxima at W1. Awarding equal fractional credit 
 | Tied | 0 | 8 | 2 |
 | Caption win | 0 | 3 | 2 |
 
-The trial winner persisted twice and reversed once. Keeping the caption method after every forced trial and restoring numeric retrieval after a W1 loss differed in W2 score at just one outlet. Restoring hurt there. Uniform tie credit gave three persistences and one reversal. With unique maxima required, only two W1 and three W2 comparisons had nonzero differences and the sets were disjoint. Four outlets had at least three tables in each year. Both scored windows tied on all four. Excluding papers with incomplete author names removed no complete outlet.
+The trial winner persisted twice and reversed once. Keeping the caption method after every forced trial and restoring numeric retrieval after a W1 loss differed in W2 score at just one outlet. Restoring hurt there. Uniform tie credit gave three persistences and one reversal. The unique-maximum sensitivity codes an ambiguous window as zero contrast and retains all outlets in the table. Zero in this diagnostic can therefore mean either equal correctness or an uninformative comparison. Both methods had unique maxima for 10 outlets at W1 and 14 at W2. Seven had unique maxima at both stages. Only two W1 and three W2 comparisons had nonzero differences and the sets were disjoint. Four outlets had at least three tables in each year. Both scored windows tied on all four. Excluding papers with incomplete author names removed no complete outlet.
 
 ## Exploratory rule replay
 
