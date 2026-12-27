@@ -36,6 +36,8 @@ python -B docs/rsi/bibliography-review/evidence.py /path/to/numeric-archive
 
 The [independent recount](recount.py) needs the locally protected original questions and answer projections. A public numerical replay checks the inference from recorded hits, including the decision thresholds and all four opportunities. It cannot establish that the original article links were correct. Measurement of model service depends on the private event stream. A missing service identity remains unknown. The query profile records what was requested.
 
+The [decision cost analysis](MECHANISM.md) explains how to regenerate seven CSV tables and compare a recalibrated rule with its own prior.
+
 ## A minimal offline example
 
 The supplied counts are synthetic. The two files of recommendations must have been evaluated on identical questions. Hash the complete versioned program including the proposed review rule before proposing it. The API checks that a known identifier is never attached to a different rule. The caller establishes the initial binding between program content and identifier.

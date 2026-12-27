@@ -181,6 +181,15 @@ class PortableEvidence(unittest.TestCase):
         for name in conditions:
             path = folder / f"trace_{name}.json"
             self.assertEqual(replay["conditions"][name]["trace"], digest(path.read_bytes()))
+        import audit_tables
+        location = root/"inspection"
+        sizes = audit_tables.export(folder, location)
+        self.assertEqual(sizes["requests"], 102)
+        self.assertEqual(sizes["contrasts"], 168)
+        total = json.loads((location/"index.json").read_bytes())
+        self.assertEqual(total["evidence"], proof)
+        for name, sha in total["tables"].items():
+            self.assertEqual(sha, digest((location/(name+".csv")).read_bytes()))
         self.check_bad_exports(folder, replay)
 
     def check_bad_exports(self, folder, report):
