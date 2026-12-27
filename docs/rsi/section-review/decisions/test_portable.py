@@ -17,6 +17,17 @@ class Portable(unittest.TestCase):
             with self.assertRaises(ValueError):
                 p.expand(bad)
 
+    def test_complete_sources(self):
+        files={n:p.digest((p.ROOT/n).read_bytes()) for n in
+               ("gate.py","diagnostics.py","independent.py","effects.py","DIAGNOSTICS.md","portable.py")}
+        p.sources(files)
+        for bad in ({},dict(files,unknown=""),dict(files,**{"gate.py":"a"*64})):
+            with self.assertRaises(ValueError):
+                p.sources(bad)
+        del files["gate.py"]
+        with self.assertRaises(ValueError):
+            p.sources(files)
+
     def test_chain(self):
         def block(n):
             data=[journal((1,-1,1)) for _ in range(n)]

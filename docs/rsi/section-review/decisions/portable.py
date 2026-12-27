@@ -116,14 +116,19 @@ def numerical(data,draws=20000):
     return score,parts
 
 
+def sources(files):
+    names={"gate.py","diagnostics.py","independent.py","effects.py","DIAGNOSTICS.md","portable.py"}
+    need(type(files) is dict and set(files)==names)
+    for name,h in files.items():
+        need(digest((ROOT/name).read_bytes())==h)
+
+
 def main(pin):
     need(len(pin)==64 and not set(pin)-set("0123456789abcdef"))
     raw=(ROOT/"study.json").read_bytes()
     need(digest(raw)==pin)
     data=json.loads(raw)
-    for name,h in data["sources"].items():
-        need(name in ("gate.py","diagnostics.py","independent.py","effects.py","DIAGNOSTICS.md","portable.py"))
-        need(digest((ROOT/name).read_bytes())==h)
+    sources(data["sources"])
     score,changes=numerical(data)
     want=(ROOT/"analysis.json").read_bytes()
     need(pack(dict(tables=score,changes=changes))==want)
