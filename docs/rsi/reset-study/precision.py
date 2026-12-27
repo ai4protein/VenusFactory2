@@ -25,6 +25,25 @@ def digest(*terms):
     return sha256("|".join(map(str, terms)).encode()).digest()
 
 
+def journal_gain(delta, counts):
+    """Accumulate both predictors before exact nearest-even integer rounding."""
+    sizes = np.asarray(counts, dtype=np.int64)
+    if (delta.dtype != np.int64 or delta.shape != (2, int(sizes.sum())) or
+            sizes.ndim != 1 or not sizes.size or np.any(sizes <= 0)):
+        raise ValueError("Require two predictors and a full journal partition")
+    # A period contains two bounded halves. This also bounds the sum on the
+    # largest journal, including differencing, both periods and both predictors.
+    limit = 80*o.e.s.SCALE
+    if (np.any(delta < -limit) or np.any(delta > limit)
+            or int(sizes.max()) > np.iinfo(np.int64).max // (2*limit)):
+        raise ValueError("Unsafe integer accumulation")
+    subtotal = np.add.reduceat(delta.sum(axis=0), np.cumsum([0, *sizes[:-1]]))
+    denominator = 8*sizes
+    q, r = np.divmod(subtotal, denominator)
+    rounded = q + ((2*r > denominator) | ((2*r == denominator) & (q%2 == 1)))
+    return rounded, 2*r == denominator
+
+
 def archival():
     seal = o.read("sealed.json", SEAL)
     registration = o.read("registration.json", seal["registration.json"])
@@ -42,11 +61,18 @@ def archival():
     # Round only after averaging the paired integer difference, as in the pilot.
     programs = {o.wire(x): x for _, _, a, b in offers for x in (a, b)}
     returns = {key: o.e.s.apply(x, src)[3] for key, x in programs.items()}
-    values = []
-    for _, _, a, b in offers:
+    values, differences = [], []
+    ties = 0
+    for name, _, a, b in offers:
         delta = returns[o.wire(b)] - returns[o.wire(a)]
-        grouped = o.e.journals(delta / 4., data["blocks"]).mean(axis=0)
-        values.append(np.rint(grouped[order]).astype(np.int64).reshape(60, 6))
+        exact, tie = journal_gain(delta, data["blocks"])
+        ties += int(tie.sum())
+        first = np.rint(o.e.journals(delta / 4., data["blocks"]).mean(axis=0))
+        for i in np.flatnonzero(first != exact):
+            if not tie[i] or abs(int(first[i])-int(exact[i])) != 1:
+                raise ValueError("Unexplained numerical disagreement")
+            differences.append([name, int(i), int(first[i]), int(exact[i])])
+        values.append(exact[order].reshape(60, 6))
     matrix = np.stack(values, axis=1)
     blocks, identities = {}, {}
     for name, start in (("feedback", 0), ("one", 4), ("two", 8)):
@@ -62,6 +88,7 @@ def archival():
     reuse = {a+"_"+b: len(identities[a] & identities[b])
              for a, b in itertools.combinations(identities, 2)}
     return seed, matrix, [row[0] for row in offers], blocks, dict(
+        half_ties=ties, changes_from_first_run=differences,
         joint_program_counts=reuse, sources={k: v[0] for k, v in blocks.items()},
         valid_per_source={k: list(map(len, v[1])) for k, v in blocks.items()},
         earlier_offers=receipt, values_sha256=sha256(matrix.astype("<i8").tobytes()).hexdigest())
@@ -130,6 +157,8 @@ def choose(fitted, early, pooled):
     if early.shape[-1] != 4:
         raise ValueError("New decisions receive A1, A2, B1 and B2 only")
     a = early[..., :2].sum(-1)
+    if fitted is None:
+        return reference(a, early[..., 2:].sum(-1))
     if pooled:
         bias = fitted[..., 20, None, None]
     else:
@@ -170,7 +199,7 @@ def score(rows, weights, detailed):
         if not pooled:
             tensor.append(u-perm)
         if detailed:
-            zero = choose(np.zeros_like(estimates[0]), rows[..., :4], pooled)
+            zero = choose(None, rows[..., :4], pooled)
             if not np.all(zero == ref):
                 raise ValueError("Missing feedback should reproduce the reference")
             diff = ref_errors-errors(votes[0], c)
