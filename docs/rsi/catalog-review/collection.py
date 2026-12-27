@@ -30,7 +30,7 @@ def summarize(log):
                 need(done[key]<=starts[key])
                 if kind=="failed":
                     errors.append(e)
-        elif kind in ("acquisition_error","error"):
+        elif kind in ("acquisition_error","error","subdivide"):
             errors.append(e)
         elif kind in ("assigned","lock","sealed","collection"):
             checkpoints.append(e)
@@ -50,8 +50,8 @@ def summarize(log):
 def check(item,flow):
     n = item["events"]
     need(n["start"]==n["success"]+n.get("failed",0))
-    need(len(item["errors"])==sum(n.get(k,0) for k in ("error","acquisition_error","failed")))
-    need(all(e["event"] in ("error","acquisition_error","failed") for e in item["errors"]))
+    need(len(item["errors"])==sum(n.get(k,0) for k in ("error","acquisition_error","failed","subdivide")))
+    need(all(e["event"] in ("error","acquisition_error","failed","subdivide") for e in item["errors"]))
     need(all(v["exact_repeats"]>0 and v["returned"]-v["distinct"]==v["exact_repeats"]
              for v in item["repetitions"]))
     years = [c["year"] for c in flow["panels"]]

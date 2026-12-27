@@ -1,5 +1,6 @@
 """Construct the predeclared cohort. Stages retain only numeric window counts."""
 from calendar import monthrange
+from datetime import date, timedelta
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -21,7 +22,7 @@ SUPPORT = 12
 SCORE = 24
 TEST_SIZE = 120
 MIN_TEST = 80
-FILES = ("DESIGN.md","PARTITION.md","sample.py",*pilot.FILES)
+FILES = ("DESIGN.md","PARTITION.md","RECOVERY.md","sample.py",*pilot.FILES)
 
 
 def pin():
@@ -35,33 +36,54 @@ def save(name, value):
     return sha(raw)
 
 
-def pages(job):
-    year, start, stop = job
-    lo = f"{year}-{start:02d}-01"
-    hi = f"{year}-{stop:02d}-{monthrange(year,stop)[1]:02d}"
+def interval(year, low, high, label):
+    lo, hi = low.isoformat(), high.isoformat()
     q = QUERY.format(year)+f" AND FIRST_PDATE:[{lo} TO {hi}]"
-    label = f"trial-{year}-{start}"
     total = None
     cursor = "*"
     rows = []
+    seen = {}
     for j in range(60):
         request = a.url.urlencode(dict(query=q, format="json", resultType="lite",
                                        pageSize=1000, cursorMark=cursor))
         data = json.loads(a.fetch("search?"+request, label+"-"+str(j)))
         count = data["hitCount"]
-        need(0 < count <= 60000 and (total is None or count == total))
+        need(type(count) is int and 0 <= count <= 60000 and (total is None or count == total))
         total = count
         records = data.get("resultList",{}).get("result",[])
         need(all(v["source"] == "MED" and v.get("isOpenAccess") == "N" for v in records))
-        rows.extend(intake.fields(v,year) for v in records)
+        for v in records:
+            row = intake.fields(v,year)
+            key = row[0][0]
+            need(key.isdecimal() and lo<=row[3]<=hi and seen.setdefault(key,row)==row)
+            rows.append(row)
+        need(len(seen)<=total)
         log("page", stage=label, year=year, page=j, n=len(records), expected=count,
-            cumulative=len(rows))
+            cumulative=len(rows),distinct=len(seen))
         following = data.get("nextCursorMark")
-        if not records or not following or len(rows) == count or following == cursor:
+        if not records or not following or len(seen)==count or following==cursor:
             break
         cursor = following
-    rows = intake.reconcile(rows, total, label, year)
-    need(all(lo <= r[3] <= hi for r in rows))
+    if len(seen)<total:
+        log("subdivide",stage=label,year=year,start=lo,end=hi,expected=total,
+            returned=len(rows),distinct=len(seen))
+        need(low<high)
+        middle = low+timedelta(days=(high-low).days//2)
+        left, n = interval(year,low,middle,"half-l-"+label)
+        right, m = interval(year,middle+timedelta(days=1),high,"half-r-"+label)
+        need(n+m==total)
+        full = {row[0][0]:row for row in left+right}
+        need(len(full)==total and all(full.get(k)==v for k,v in seen.items()))
+        rows = left+right
+    return intake.reconcile(rows,total,label,year),total
+
+
+def pages(job):
+    year,start,stop = job
+    lo = date(year,start,1)
+    hi = date(year,stop,monthrange(year,stop)[1])
+    rows,total = interval(year,lo,hi,f"trial-{year}-{start}")
+    need(total>0)
     print("period", year,start,stop,len(rows),total,flush=True)
     return rows,dict(period=list(job), reported=total, returned=len(rows), digest=sha(pack(sorted(rows))))
 
