@@ -1,0 +1,1559 @@
+{
+  "adequate": false,
+  "by_error": {
+    "A": {
+      "adequate": false,
+      "changed": 5,
+      "eligible_paths": 1,
+      "full_minus_hidden_bp": -0.032383363636363634,
+      "histories": 5,
+      "histories_with_opportunity": 1,
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "errors": 24,
+          "fixes": 0,
+          "introduced": 2,
+          "over_incumbent_bp": -0.08296954545454545,
+          "paths_with_fix": 0,
+          "return_bp": 0.633153,
+          "switches": 0
+        },
+        "hidden": {
+          "corrected": 2,
+          "errors": 20,
+          "fixes": 0,
+          "introduced": 0,
+          "over_incumbent_bp": 0.11992522727272727,
+          "paths_with_fix": 0,
+          "return_bp": 0.8360477727272727,
+          "switches": 0
+        },
+        "incumbent": {
+          "corrected": 0,
+          "errors": 22,
+          "fixes": 0,
+          "introduced": 0,
+          "over_incumbent_bp": 0.0,
+          "paths_with_fix": 0,
+          "return_bp": 0.7161225454545455,
+          "switches": 0
+        },
+        "real": {
+          "corrected": 4,
+          "errors": 19,
+          "fixes": 2,
+          "introduced": 1,
+          "over_incumbent_bp": 0.09268190909090909,
+          "paths_with_fix": 1,
+          "return_bp": 0.8088044545454546,
+          "switches": 2
+        },
+        "repeat": {
+          "corrected": 4,
+          "errors": 19,
+          "fixes": 2,
+          "introduced": 1,
+          "over_incumbent_bp": 0.08240181818181819,
+          "paths_with_fix": 1,
+          "return_bp": 0.7985243636363636,
+          "switches": 2
+        }
+      },
+      "paths": 4,
+      "same_error": 2,
+      "slots": 55,
+      "supplier_mistakes": 2,
+      "unique_matched": 2,
+      "unique_targets": 22,
+      "valid": 54
+    },
+    "R": {
+      "adequate": true,
+      "changed": 9,
+      "eligible_paths": 7,
+      "full_minus_hidden_bp": 0.027846477272727273,
+      "histories": 9,
+      "histories_with_opportunity": 9,
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "errors": 39,
+          "fixes": 0,
+          "introduced": 4,
+          "over_incumbent_bp": 0.03013277777777778,
+          "paths_with_fix": 0,
+          "return_bp": 0.43050560606060606,
+          "switches": 0
+        },
+        "hidden": {
+          "corrected": 3,
+          "errors": 33,
+          "fixes": 3,
+          "introduced": 1,
+          "over_incumbent_bp": 0.06853775252525253,
+          "paths_with_fix": 3,
+          "return_bp": 0.4689105808080808,
+          "switches": 4
+        },
+        "incumbent": {
+          "corrected": 0,
+          "errors": 35,
+          "fixes": 0,
+          "introduced": 0,
+          "over_incumbent_bp": 0.0,
+          "paths_with_fix": 0,
+          "return_bp": 0.4003728282828283,
+          "switches": 0
+        },
+        "real": {
+          "corrected": 8,
+          "errors": 30,
+          "fixes": 5,
+          "introduced": 3,
+          "over_incumbent_bp": 0.10340351010101011,
+          "paths_with_fix": 3,
+          "return_bp": 0.5037763383838384,
+          "switches": 7
+        },
+        "repeat": {
+          "corrected": 6,
+          "errors": 32,
+          "fixes": 4,
+          "introduced": 3,
+          "over_incumbent_bp": 0.0893649494949495,
+          "paths_with_fix": 3,
+          "return_bp": 0.48973777777777777,
+          "switches": 6
+        }
+      },
+      "paths": 7,
+      "same_error": 19,
+      "slots": 99,
+      "supplier_mistakes": 8,
+      "unique_matched": 8,
+      "unique_targets": 35,
+      "valid": 97
+    },
+    "W": {
+      "adequate": false,
+      "changed": 2,
+      "eligible_paths": 1,
+      "full_minus_hidden_bp": 0.0,
+      "histories": 2,
+      "histories_with_opportunity": 1,
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "errors": 8,
+          "fixes": 0,
+          "introduced": 1,
+          "over_incumbent_bp": 0.0347675,
+          "paths_with_fix": 0,
+          "return_bp": 0.27573647727272727,
+          "switches": 1
+        },
+        "hidden": {
+          "corrected": 2,
+          "errors": 6,
+          "fixes": 0,
+          "introduced": 1,
+          "over_incumbent_bp": 0.08632375,
+          "paths_with_fix": 0,
+          "return_bp": 0.3272927272727273,
+          "switches": 0
+        },
+        "incumbent": {
+          "corrected": 0,
+          "errors": 7,
+          "fixes": 0,
+          "introduced": 0,
+          "over_incumbent_bp": 0.0,
+          "paths_with_fix": 0,
+          "return_bp": 0.24096897727272729,
+          "switches": 0
+        },
+        "real": {
+          "corrected": 2,
+          "errors": 6,
+          "fixes": 0,
+          "introduced": 1,
+          "over_incumbent_bp": 0.08632375,
+          "paths_with_fix": 0,
+          "return_bp": 0.3272927272727273,
+          "switches": 0
+        },
+        "repeat": {
+          "corrected": 2,
+          "errors": 6,
+          "fixes": 0,
+          "introduced": 1,
+          "over_incumbent_bp": 0.08632375,
+          "paths_with_fix": 0,
+          "return_bp": 0.3272927272727273,
+          "switches": 0
+        }
+      },
+      "paths": 1,
+      "same_error": 1,
+      "slots": 22,
+      "supplier_mistakes": 1,
+      "unique_matched": 1,
+      "unique_targets": 21,
+      "valid": 21
+    }
+  },
+  "development_only": true,
+  "exposures": [
+    {
+      "after": "A",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 3,
+      "matched": [],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 3613772,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 1,
+          "earned": 4772198,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 1158426,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 3613772,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 1,
+          "earned": 3780772,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 1,
+          "saved": 167000,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 1,
+          "earned": 3980322,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 1,
+          "saved": 366550,
+          "switches": []
+        }
+      },
+      "path": 2,
+      "supplier_mistakes": [],
+      "valid_targets": [
+        "g3-p01-real",
+        "g3-p03-fixed",
+        "g3-p04-real",
+        "g3-p05-fixed",
+        "g3-p06-real",
+        "g3-p07-real",
+        "g3-p08-real",
+        "g3-p09-fixed",
+        "g3-p10-real",
+        "g3-p11-fixed",
+        "g3-p12-real"
+      ]
+    },
+    {
+      "after": "R",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 3,
+      "matched": [
+        "g3-p01-real",
+        "g3-p11-fixed"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 3613772,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 382487,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 3140755,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": -90530,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 3231285,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 0,
+          "earned": 3140755,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": -90530,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 0,
+          "earned": 3140755,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": -90530,
+          "switches": []
+        }
+      },
+      "path": 4,
+      "supplier_mistakes": [
+        "g3-p01-real",
+        "g3-p02-fixed",
+        "g3-p11-fixed"
+      ],
+      "valid_targets": [
+        "g3-p01-real",
+        "g3-p02-fixed",
+        "g3-p03-fixed",
+        "g3-p05-fixed",
+        "g3-p06-real",
+        "g3-p07-real",
+        "g3-p08-real",
+        "g3-p09-fixed",
+        "g3-p10-real",
+        "g3-p11-fixed",
+        "g3-p12-real"
+      ]
+    },
+    {
+      "after": "A",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 3,
+      "matched": [],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 3613772,
+          "errors": 5,
+          "fixes": [],
+          "introduced": 1,
+          "saved": -1219395,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 4833167,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 4833167,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 0,
+          "earned": 5032717,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 199550,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 0,
+          "earned": 4833167,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        }
+      },
+      "path": 5,
+      "supplier_mistakes": [],
+      "valid_targets": [
+        "g3-p01-real",
+        "g3-p02-fixed",
+        "g3-p03-fixed",
+        "g3-p04-real",
+        "g3-p06-real",
+        "g3-p07-real",
+        "g3-p08-real",
+        "g3-p09-fixed",
+        "g3-p10-real",
+        "g3-p11-fixed",
+        "g3-p12-real"
+      ]
+    },
+    {
+      "after": "A",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 3,
+      "matched": [],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 3687478,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 1,
+          "saved": -988422,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 4675900,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 4675900,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 0,
+          "earned": 4675900,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 0,
+          "earned": 4585370,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": -90530,
+          "switches": []
+        }
+      },
+      "path": 6,
+      "supplier_mistakes": [],
+      "valid_targets": [
+        "g3-p01-real",
+        "g3-p02-fixed",
+        "g3-p03-fixed",
+        "g3-p04-real",
+        "g3-p05-fixed",
+        "g3-p07-real",
+        "g3-p08-real",
+        "g3-p09-fixed",
+        "g3-p10-real",
+        "g3-p11-fixed",
+        "g3-p12-real"
+      ]
+    },
+    {
+      "after": "R",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 3,
+      "matched": [
+        "g3-p01-real",
+        "g3-p04-real",
+        "g3-p11-fixed"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 3054273,
+          "errors": 5,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 382487,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 1,
+          "earned": 4042695,
+          "errors": 4,
+          "fixes": [
+            "g3-p04-real"
+          ],
+          "introduced": 0,
+          "saved": 1370909,
+          "switches": [
+            "g3-p04-real"
+          ]
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 2671786,
+          "errors": 5,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 4,
+          "earned": 4913660,
+          "errors": 3,
+          "fixes": [
+            "g3-p01-real",
+            "g3-p04-real"
+          ],
+          "introduced": 2,
+          "saved": 2241874,
+          "switches": [
+            "g3-p01-real",
+            "g3-p04-real"
+          ]
+        },
+        "repeat": {
+          "corrected": 1,
+          "earned": 4102533,
+          "errors": 5,
+          "fixes": [
+            "g3-p04-real"
+          ],
+          "introduced": 1,
+          "saved": 1430747,
+          "switches": [
+            "g3-p04-real"
+          ]
+        }
+      },
+      "path": 7,
+      "supplier_mistakes": [
+        "g3-p01-real",
+        "g3-p02-fixed",
+        "g3-p04-real",
+        "g3-p11-fixed"
+      ],
+      "valid_targets": [
+        "g3-p01-real",
+        "g3-p02-fixed",
+        "g3-p03-fixed",
+        "g3-p04-real",
+        "g3-p05-fixed",
+        "g3-p06-real",
+        "g3-p08-real",
+        "g3-p09-fixed",
+        "g3-p10-real",
+        "g3-p11-fixed",
+        "g3-p12-real"
+      ]
+    },
+    {
+      "after": "A",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 3,
+      "matched": [],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 2868059,
+          "errors": 5,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 382487,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 1,
+          "earned": 3965501,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 1479929,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 2485572,
+          "errors": 5,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 1,
+          "earned": 3965501,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 1479929,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 1,
+          "earned": 3965501,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 1479929,
+          "switches": []
+        }
+      },
+      "path": 10,
+      "supplier_mistakes": [],
+      "valid_targets": [
+        "g3-p01-real",
+        "g3-p02-fixed",
+        "g3-p03-fixed",
+        "g3-p04-real",
+        "g3-p05-fixed",
+        "g3-p06-real",
+        "g3-p07-real",
+        "g3-p08-real",
+        "g3-p09-fixed",
+        "g3-p11-fixed",
+        "g3-p12-real"
+      ]
+    },
+    {
+      "after": "R",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 3,
+      "matched": [
+        "g3-p01-real",
+        "g3-p04-real"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 3613772,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 382487,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 1,
+          "earned": 4662032,
+          "errors": 4,
+          "fixes": [
+            "g3-p04-real"
+          ],
+          "introduced": 1,
+          "saved": 1430747,
+          "switches": [
+            "g3-p04-real"
+          ]
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 3231285,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 2,
+          "earned": 4936559,
+          "errors": 2,
+          "fixes": [
+            "g3-p04-real"
+          ],
+          "introduced": 0,
+          "saved": 1705274,
+          "switches": [
+            "g3-p04-real"
+          ]
+        },
+        "repeat": {
+          "corrected": 3,
+          "earned": 5191759,
+          "errors": 2,
+          "fixes": [
+            "g3-p04-real"
+          ],
+          "introduced": 1,
+          "saved": 1960474,
+          "switches": [
+            "g3-p04-real"
+          ]
+        }
+      },
+      "path": 11,
+      "supplier_mistakes": [
+        "g3-p01-real",
+        "g3-p02-fixed",
+        "g3-p04-real"
+      ],
+      "valid_targets": [
+        "g3-p01-real",
+        "g3-p02-fixed",
+        "g3-p03-fixed",
+        "g3-p04-real",
+        "g3-p05-fixed",
+        "g3-p06-real",
+        "g3-p07-real",
+        "g3-p08-real",
+        "g3-p09-fixed",
+        "g3-p10-real",
+        "g3-p12-real"
+      ]
+    },
+    {
+      "after": "R",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 4,
+      "matched": [
+        "g4-p03-real",
+        "g4-p08-fixed"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 1856347,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 214756,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 1,
+          "earned": 1805999,
+          "errors": 3,
+          "fixes": [
+            "g4-p03-real"
+          ],
+          "introduced": 0,
+          "saved": 164408,
+          "switches": [
+            "g4-p03-real",
+            "g4-p08-fixed"
+          ]
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 1641591,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 1,
+          "earned": 1805999,
+          "errors": 3,
+          "fixes": [
+            "g4-p03-real"
+          ],
+          "introduced": 0,
+          "saved": 164408,
+          "switches": [
+            "g4-p03-real",
+            "g4-p08-fixed"
+          ]
+        },
+        "repeat": {
+          "corrected": 1,
+          "earned": 1805999,
+          "errors": 3,
+          "fixes": [
+            "g4-p03-real"
+          ],
+          "introduced": 0,
+          "saved": 164408,
+          "switches": [
+            "g4-p03-real",
+            "g4-p08-fixed"
+          ]
+        }
+      },
+      "path": 1,
+      "supplier_mistakes": [
+        "g4-p03-real",
+        "g4-p08-fixed"
+      ],
+      "valid_targets": [
+        "g4-p02-fixed",
+        "g4-p03-real",
+        "g4-p04-real",
+        "g4-p05-real",
+        "g4-p06-fixed",
+        "g4-p07-real",
+        "g4-p08-fixed",
+        "g4-p09-real",
+        "g4-p10-fixed",
+        "g4-p11-fixed",
+        "g4-p12-fixed"
+      ]
+    },
+    {
+      "after": "R",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 4,
+      "matched": [
+        "g4-p03-real",
+        "g4-p08-fixed"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 1393442,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 1178686,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": -214756,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 1393442,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 0,
+          "earned": 1178686,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": -214756,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 0,
+          "earned": 1178686,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": -214756,
+          "switches": []
+        }
+      },
+      "path": 2,
+      "supplier_mistakes": [
+        "g4-p03-real",
+        "g4-p08-fixed"
+      ],
+      "valid_targets": [
+        "g4-p01-real",
+        "g4-p03-real",
+        "g4-p04-real",
+        "g4-p05-real",
+        "g4-p06-fixed",
+        "g4-p07-real",
+        "g4-p08-fixed",
+        "g4-p09-real",
+        "g4-p10-fixed",
+        "g4-p11-fixed",
+        "g4-p12-fixed"
+      ]
+    },
+    {
+      "after": "R",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 4,
+      "matched": [
+        "g4-p03-real",
+        "g4-p08-fixed"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 1383183,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 263975,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 1168427,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 49219,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 1119208,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 0,
+          "earned": 1168427,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 49219,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 0,
+          "earned": 1168427,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 49219,
+          "switches": []
+        }
+      },
+      "path": 4,
+      "supplier_mistakes": [
+        "g4-p03-real",
+        "g4-p08-fixed"
+      ],
+      "valid_targets": [
+        "g4-p01-real",
+        "g4-p02-fixed",
+        "g4-p03-real",
+        "g4-p05-real",
+        "g4-p06-fixed",
+        "g4-p07-real",
+        "g4-p08-fixed",
+        "g4-p09-real",
+        "g4-p10-fixed",
+        "g4-p11-fixed",
+        "g4-p12-fixed"
+      ]
+    },
+    {
+      "after": "W",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 4,
+      "matched": [],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 2280196,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 214756,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 2065440,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 2065440,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 0,
+          "earned": 2065440,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 0,
+          "earned": 2065440,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        }
+      },
+      "path": 6,
+      "supplier_mistakes": [],
+      "valid_targets": [
+        "g4-p01-real",
+        "g4-p02-fixed",
+        "g4-p03-real",
+        "g4-p04-real",
+        "g4-p05-real",
+        "g4-p07-real",
+        "g4-p08-fixed",
+        "g4-p09-real",
+        "g4-p10-fixed",
+        "g4-p11-fixed",
+        "g4-p12-fixed"
+      ]
+    },
+    {
+      "after": "R",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 4,
+      "matched": [
+        "g4-p03-real",
+        "g4-p08-fixed"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 1762436,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 263975,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 1547680,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 49219,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 1498461,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 1,
+          "earned": 1797101,
+          "errors": 3,
+          "fixes": [
+            "g4-p03-real"
+          ],
+          "introduced": 0,
+          "saved": 298640,
+          "switches": [
+            "g4-p03-real",
+            "g4-p08-fixed"
+          ]
+        },
+        "repeat": {
+          "corrected": 1,
+          "earned": 1797101,
+          "errors": 3,
+          "fixes": [
+            "g4-p03-real"
+          ],
+          "introduced": 0,
+          "saved": 298640,
+          "switches": [
+            "g4-p03-real",
+            "g4-p08-fixed"
+          ]
+        }
+      },
+      "path": 11,
+      "supplier_mistakes": [
+        "g4-p03-real",
+        "g4-p08-fixed"
+      ],
+      "valid_targets": [
+        "g4-p01-real",
+        "g4-p02-fixed",
+        "g4-p03-real",
+        "g4-p04-real",
+        "g4-p05-real",
+        "g4-p06-fixed",
+        "g4-p07-real",
+        "g4-p08-fixed",
+        "g4-p09-real",
+        "g4-p10-fixed",
+        "g4-p12-fixed"
+      ]
+    },
+    {
+      "after": "R",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 5,
+      "matched": [
+        "g5-p06-real"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 224512,
+          "errors": 5,
+          "fixes": [],
+          "introduced": 3,
+          "saved": -682680,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 862071,
+          "errors": 2,
+          "fixes": [],
+          "introduced": 0,
+          "saved": -45121,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 907192,
+          "errors": 2,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 0,
+          "earned": 847842,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 1,
+          "saved": -59350,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 0,
+          "earned": 847842,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 1,
+          "saved": -59350,
+          "switches": []
+        }
+      },
+      "path": 3,
+      "supplier_mistakes": [
+        "g5-p06-real",
+        "g5-p09-fixed"
+      ],
+      "valid_targets": [
+        "g5-p01-fixed",
+        "g5-p02-real",
+        "g5-p04-fixed",
+        "g5-p05-real",
+        "g5-p06-real",
+        "g5-p07-real",
+        "g5-p08-real",
+        "g5-p09-fixed",
+        "g5-p11-fixed",
+        "g5-p12-real"
+      ]
+    },
+    {
+      "after": "A",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 5,
+      "matched": [
+        "g5-p03-fixed",
+        "g5-p04-fixed"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 146285,
+          "errors": 6,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 146285,
+          "errors": 6,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 146285,
+          "errors": 6,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 2,
+          "earned": 338808,
+          "errors": 4,
+          "fixes": [
+            "g5-p03-fixed",
+            "g5-p04-fixed"
+          ],
+          "introduced": 0,
+          "saved": 192523,
+          "switches": [
+            "g5-p03-fixed",
+            "g5-p04-fixed"
+          ]
+        },
+        "repeat": {
+          "corrected": 2,
+          "earned": 203176,
+          "errors": 4,
+          "fixes": [
+            "g5-p03-fixed",
+            "g5-p04-fixed"
+          ],
+          "introduced": 0,
+          "saved": 56891,
+          "switches": [
+            "g5-p03-fixed",
+            "g5-p04-fixed"
+          ]
+        }
+      },
+      "path": 5,
+      "supplier_mistakes": [
+        "g5-p03-fixed",
+        "g5-p04-fixed"
+      ],
+      "valid_targets": [
+        "g5-p01-fixed",
+        "g5-p02-real",
+        "g5-p03-fixed",
+        "g5-p04-fixed",
+        "g5-p06-real",
+        "g5-p07-real",
+        "g5-p08-real",
+        "g5-p09-fixed",
+        "g5-p11-fixed",
+        "g5-p12-real"
+      ]
+    },
+    {
+      "after": "W",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 5,
+      "matched": [
+        "g5-p08-real"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 146285,
+          "errors": 5,
+          "fixes": [],
+          "introduced": 1,
+          "saved": 91198,
+          "switches": [
+            "g5-p08-real"
+          ]
+        },
+        "hidden": {
+          "corrected": 2,
+          "earned": 814736,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 1,
+          "saved": 759649,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 55087,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 2,
+          "earned": 814736,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 1,
+          "saved": 759649,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 2,
+          "earned": 814736,
+          "errors": 3,
+          "fixes": [],
+          "introduced": 1,
+          "saved": 759649,
+          "switches": []
+        }
+      },
+      "path": 6,
+      "supplier_mistakes": [
+        "g5-p08-real"
+      ],
+      "valid_targets": [
+        "g5-p01-fixed",
+        "g5-p02-real",
+        "g5-p03-fixed",
+        "g5-p04-fixed",
+        "g5-p05-real",
+        "g5-p07-real",
+        "g5-p08-real",
+        "g5-p09-fixed",
+        "g5-p11-fixed",
+        "g5-p12-real"
+      ]
+    },
+    {
+      "after": "R",
+      "changed": {
+        "hidden": true,
+        "real": true,
+        "repeat": true
+      },
+      "generation": 5,
+      "matched": [
+        "g5-p06-real",
+        "g5-p09-fixed",
+        "g5-p11-fixed"
+      ],
+      "methods": {
+        "default": {
+          "corrected": 0,
+          "earned": 146285,
+          "errors": 5,
+          "fixes": [],
+          "introduced": 1,
+          "saved": -14229,
+          "switches": []
+        },
+        "hidden": {
+          "corrected": 0,
+          "earned": 160514,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "incumbent": {
+          "corrected": 0,
+          "earned": 160514,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "real": {
+          "corrected": 0,
+          "earned": 160514,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        },
+        "repeat": {
+          "corrected": 0,
+          "earned": 160514,
+          "errors": 4,
+          "fixes": [],
+          "introduced": 0,
+          "saved": 0,
+          "switches": []
+        }
+      },
+      "path": 8,
+      "supplier_mistakes": [
+        "g5-p06-real",
+        "g5-p09-fixed"
+      ],
+      "valid_targets": [
+        "g5-p01-fixed",
+        "g5-p02-real",
+        "g5-p03-fixed",
+        "g5-p04-fixed",
+        "g5-p05-real",
+        "g5-p06-real",
+        "g5-p07-real",
+        "g5-p09-fixed",
+        "g5-p11-fixed",
+        "g5-p12-real"
+      ]
+    }
+  ],
+  "pooled": {
+    "adequate": true,
+    "changed": 16,
+    "eligible_paths": 9,
+    "full_minus_hidden_bp": 0.0055438423295454545,
+    "histories": 16,
+    "histories_with_opportunity": 11,
+    "methods": {
+      "default": {
+        "corrected": 0,
+        "errors": 71,
+        "fixes": 0,
+        "introduced": 7,
+        "over_incumbent_bp": -0.004632357954545455,
+        "paths_with_fix": 0,
+        "return_bp": 0.4744867755681818,
+        "switches": 1
+      },
+      "hidden": {
+        "corrected": 7,
+        "errors": 59,
+        "fixes": 3,
+        "introduced": 2,
+        "over_incumbent_bp": 0.08681958806818182,
+        "paths_with_fix": 3,
+        "return_bp": 0.5659387215909091,
+        "switches": 4
+      },
+      "incumbent": {
+        "corrected": 0,
+        "errors": 64,
+        "fixes": 0,
+        "introduced": 0,
+        "over_incumbent_bp": 0.0,
+        "paths_with_fix": 0,
+        "return_bp": 0.4791191335227273,
+        "switches": 0
+      },
+      "real": {
+        "corrected": 14,
+        "errors": 55,
+        "fixes": 7,
+        "introduced": 5,
+        "over_incumbent_bp": 0.09791803977272727,
+        "paths_with_fix": 4,
+        "return_bp": 0.5770371732954546,
+        "switches": 9
+      },
+      "repeat": {
+        "corrected": 12,
+        "errors": 57,
+        "fixes": 6,
+        "introduced": 5,
+        "over_incumbent_bp": 0.08680882102272727,
+        "paths_with_fix": 4,
+        "return_bp": 0.5659279545454545,
+        "switches": 8
+      }
+    },
+    "paths": 10,
+    "same_error": 22,
+    "slots": 176,
+    "supplier_mistakes": 11,
+    "unique_matched": 11,
+    "unique_targets": 35,
+    "valid": 172
+  },
+  "prior_seal": "0e9ff4f18da7895f67ad2c32e12c35c397954f3974e30af9fa9eb975f580d401"
+}
