@@ -120,7 +120,7 @@ class Memory:
     def advise(self, method: str, prefix: tuple[int, ...], vote: bool) -> Advice:
         """Use only the original vote, visible observations and closed history."""
         _window(prefix, self.slots, (1, 2, 3))
-        if type(method) is not str or method not in METHODS or type(vote) is not bool:
+        if type(method) is not str or method not in (*METHODS, "rotated_hindsight") or type(vote) is not bool:
             raise ValueError("Unknown method or non-Boolean vote")
         stage = len(prefix) - 1
         examples = [e for e in self.past if e.reached > stage and e.votes[stage] == vote]
@@ -129,7 +129,7 @@ class Memory:
         matched = [i for i, e in enumerate(examples)
                    if method.startswith("stage_") or _signs(e.differences[:len(prefix)]) == _signs(prefix)]
         original = sum(values[i] for i in matched)
-        permuted = values[-1:] + values[:-1] if method == "rotated" else values
+        permuted = values[-1:] + values[:-1] if method.startswith("rotated") else values
         value = sum(permuted[i] for i in matched)
         return Advice(value > 0 if value else vote, len(matched), value,
                       values != permuted, original != value)
@@ -144,25 +144,28 @@ class Decision:
     gain: int
 
 
-def replay(memory: Memory, case: Episode) -> tuple[Decision, ...]:
-    """Measure each rule on the next case. Does not update the supplied history."""
+def correction(memory: Memory, case: Episode, method: str) -> Decision:
+    """Reconstruct one intervention without feeding it back into its own history."""
     if (type(memory) is not Memory or type(case) is not Episode or case.slots != memory.slots
             or case.number != len(memory.past) + 1):
         raise ValueError("Expected the next case")
-    output = {}
-    for method in METHODS:
-        advice = []
-        changed = None
-        for stage in range(3):
-            vote = case.votes[stage]
-            advice.append(memory.advise(method, case.differences[:stage+1], vote))
-            if advice[-1].advance != vote:
-                changed = stage
-                break
-            if not vote:
-                break
-        used, gain = (case.used, 0) if changed is None else case.flip(changed)
-        output[method] = Decision(method, tuple(advice), changed, used, gain)
+    advice = []
+    changed = None
+    for stage in range(3):
+        vote = case.votes[stage]
+        advice.append(memory.advise(method, case.differences[:stage+1], vote))
+        if advice[-1].advance != vote:
+            changed = stage
+            break
+        if not vote:
+            break
+    used, gain = (case.used, 0) if changed is None else case.flip(changed)
+    return Decision(method, tuple(advice), changed, used, gain)
+
+
+def replay(memory: Memory, case: Episode) -> tuple[Decision, ...]:
+    """Measure each original rule on the next case with the same past."""
+    output = {method: correction(memory, case, method) for method in METHODS}
     for scope in ("", "stage_"):
         w, v = (output[scope + k] for k in ("continuation", "hindsight"))
         if w.used > v.used or any(a.advance > b.advance for a, b in zip(w.advice, v.advice)):

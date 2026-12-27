@@ -8,6 +8,7 @@ import audit_tables
 import calibration_review
 import episodes
 import evidence
+import vote_controls
 from tally import need, protect, wire
 
 
@@ -39,7 +40,9 @@ def lower(key, choices, slots, tables):
         e, rows = reconstruct(item["actual"], slots, n)
         meta = dict(**key, episode=n, stage_slots=slots)
         tables["vote_values"].extend(dict(**meta, level="lower", **v) for v in rows)
-        for result in replay(memory, e):
+        decisions = replay(memory, e)
+        tables["vote_controls"].extend(vote_controls.controls(meta, memory, e, decisions))
+        for result in decisions:
             tables["vote_replay"].append(dict(
                 **meta, method=result.method, original=e.used, used=result.used,
                 original_return=e.realized, gain=result.gain, changed_at=(
@@ -127,7 +130,7 @@ def sign_changes(rows):
 
 
 def tables(items):
-    result = dict(vote_assignments=[], vote_values=[], vote_replay=[])
+    result = dict(vote_assignments=[], vote_values=[], vote_replay=[], vote_controls=[])
     records = [item["evaluation"] for item in items]
     profiles = calibration_review.compare(records)
     for g, (item, profile) in enumerate(zip(items, profiles, strict=True), 1):
@@ -152,6 +155,7 @@ def tables(items):
                 need(4*len(case["lower"]) == len(blocks), "incomplete lower path")
                 lower(key, case["lower"], width*5, result)
     result["vote_summary"] = list(totals(result["vote_replay"]))
+    result["vote_comparisons"] = list(vote_controls.summarize(result["vote_controls"]))
     result["vote_pairs"] = list(contrasts(result["vote_replay"]))
     result["vote_signs"] = list(sign_changes(result["vote_values"]))
     return result
