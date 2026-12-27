@@ -36,6 +36,8 @@ python -B docs/rsi/bibliography-review/evidence.py /path/to/numeric-archive
 
 The [independent recount](recount.py) needs the locally protected original questions and answer projections. A public numerical replay checks the inference from recorded hits, including the decision thresholds and all four opportunities. It cannot establish that the original article links were correct. Measurement of model service depends on the private event stream. A missing service identity remains unknown. The query profile records what was requested.
 
+The [matching sensitivity](PAIRING.md) additionally tests how the gate uses the pairing of old evidence and returns. Run `python -B docs/rsi/bibliography-review/pairing.py /path/to/numeric-archive /path/to/new-folder` for the individual and grouped results. The `altered` column indicates a changed sequence and `rematched` a changed multiset of quadruples. Only the latter can change the fitted rule.
+
 The [decision cost analysis](MECHANISM.md) explains how to regenerate seven CSV tables and compare a recalibrated rule with its own prior.
 
 ## A minimal offline example
