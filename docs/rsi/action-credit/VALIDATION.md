@@ -28,3 +28,15 @@ The first standalone package build at `bc78f96` failed its input check. Git arch
 After adding the missing-submission checks at `3708d94`, a streaming archive build failed with an incomplete archive. Reading the entire tar stream from Git returned all 68 requested files and a zero exit code. The builder now completes the transfer before parsing any member. The fixtures-only extraction then passed 64 tests. An intermediate diagnostic executed Git in a subdirectory, produced an empty stream, and was repeated from the repository root.
 
 The historical stage analysis, the new sample inventory and the generation pilot have different statistical units. Keep them separate. Only the study-specific numerical checks can reproduce the pilot outcomes. Platform regression results do not assess scientific progress.
+
+## Closed numerical replay
+
+The original on-site check reproduced the 60 deliveries, including all 11 failures, and verified the 68 attributed positions. A separate inspection checked the restricted expressions, input and answer commitments and usage accounting. The public history branches off before the original receipts. It contains slot times, the requested profile, CLI version, numerical formulas, failures, counts and digests. It omits individual prompt and response texts. The generic input template is public. An authorized holder of the originals can additionally use `public_replay.verify_receipts` with the private directory as a Path. The public check alone cannot authenticate the responses.
+
+At `2872b25acf2a9a722d23b73ae683096432edc897` the extracted offline package passed 70 tests and reproduced the numerical results on Windows. Its SHA-256 was `02d894db8a99cef011301e48b95dffc044b20c38c41fd08a9e9e99073d1047bc`. The builder includes the revision in the manifest, so a later documentation commit changes this package digest. The earlier platform suite predates this packaging step. The public package was tested with Python audit hooks blocking socket connections and subprocesses in the driver.
+
+* A separate aggregation of the 51 rules matched 918 action digests, 6,426 fit returns and 3,840 means. Maximum absolute error was 5.56 × 10⁻¹⁷ or less.
+* A scalar implementation checked 2,754 sampled decisions with no differences. Reversing the order of feedback in 6,120 batches changed none of 3,427,200 votes.
+* For 48 stage comparisons the second implementation matched 648 original action digests, 1,476 hybrid action digests and 14,868 fit returns. Five comparisons involved a missing submission scored as identity.
+
+The validation catches discrepancies in computation and record linkage. Analytical checks can share a faulty historical input or measurement definition. They cannot turn the two development panels into independent replications.
