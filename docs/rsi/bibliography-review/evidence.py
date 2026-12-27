@@ -17,6 +17,9 @@ from release import data, BLIND, PANELS
 from tally import ROOT, need, digest, wire, protect
 
 
+RELEASE_INDEX = "e7162b376186eafb312022d6280403df77fa8b9b177a276ef04b5a46e4a232c4"
+
+
 def coverage(records):
     plans = data(ROOT/"blind.json",BLIND)["panels"]
     def check(rows,name):
@@ -104,6 +107,7 @@ def inspect(folder):
          and all(numeric.sha(x) for x in index["files"].values()),"index fields")
     need(index["plan"]==w.PLAN and index["prompt"]==w.TEXT and index["source"]==BLIND,
          "protocol change")
+    need(digest(wire(index))==RELEASE_INDEX,"release index")
     files = index["files"]
 
     def get(name):

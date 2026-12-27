@@ -126,6 +126,7 @@ def write(destination, tables):
 
 def export(folder, destination):
     index = (folder/"evidence.json").read_bytes()
+    need(digest(index)==evidence.RELEASE_INDEX,"released archive")
     _,diagnostic = evidence.inspect(folder)
     manifest = data(folder/"evidence.json",digest(index))
     records = [data(folder/f,manifest["files"][f]) for f in

@@ -208,6 +208,7 @@ def reduce_locally(vault):
 
 def export(folder,source,destination):
     index = (folder/"evidence.json").read_bytes()
+    need(digest(index)==evidence.RELEASE_INDEX,"released archive")
     evidence.inspect(folder)
     pins = tr.data(folder/"evidence.json",digest(index))["files"]
     records = [tr.data(folder/f,pins[f])["evaluation"] for f in

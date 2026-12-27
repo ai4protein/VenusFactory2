@@ -149,6 +149,10 @@ class PortableEvidence(unittest.TestCase):
         folder = root / "anonymous"
         index = folder / "evidence.json"
         self.assertEqual(proof, digest(index.read_bytes()))
+        self.assertNotEqual(evidence.RELEASE_INDEX, proof)
+        with self.assertRaisesRegex(ValueError,"release index"):
+            evidence.inspect(folder)
+        self.enterContext(patch.object(evidence,"RELEASE_INDEX",proof))
         conditions = {"original", "popularity", "prior_removed"}
         filenames = {"diagnostic.json", "development.json", "evidence.json"}
         filenames.update(f"generation_{g}.json" for g in range(1, 6))
@@ -238,6 +242,11 @@ class PortableEvidence(unittest.TestCase):
                 evidence.comparison(items, altered, rankings)
         index = folder / "evidence.json"
         original = index.read_bytes()
+        edited = json.loads(original)
+        edited["files"]["generation_2.json"] = digest(b"")
+        dry.store(index, edited)
+        with self.assertRaisesRegex(ValueError, "release index"):
+            evidence.inspect(folder)
         edited = json.loads(original)
         edited["files"]["extra.json"] = digest(b"")
         dry.store(index, edited)

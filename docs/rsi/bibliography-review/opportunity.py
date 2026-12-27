@@ -73,6 +73,7 @@ def export(folder,destination):
     import evidence
     _,diagnostic = evidence.inspect(folder)
     raw = (folder/"evidence.json").read_bytes()
+    need(digest(raw)==evidence.RELEASE_INDEX,"released archive")
     files = evidence.data(folder/"evidence.json",digest(raw))["files"]
     def load(name):
         return evidence.data(folder/name,files[name])

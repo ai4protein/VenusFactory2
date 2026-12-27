@@ -131,6 +131,7 @@ def summaries(rows):
 
 def export(folder,destination):
     index = (folder/"evidence.json").read_bytes()
+    need(digest(index)==evidence.RELEASE_INDEX,"released archive")
     evidence.inspect(folder)
     manifest = data(folder/"evidence.json",digest(index))
     records = [data(folder/f,manifest["files"][f])["evaluation"] for f in
