@@ -1,0 +1,7 @@
+# Locating a change in joint probability loss
+
+The main comparison uses one forecast per publication. A change in a single revision's trial value need not change this loss if its effect is cancelled by other forecasts. This secondary analysis is specified before comparing checkpoints on the new population. It cannot affect the [decision criteria](LAG_PROTOCOL.md).
+
+For each sequence and panel independently exchange the two score expressions between the actual linked-writing incumbents at checkpoints 1 and 3, then 3 and 5. The third comparison replaces the statistical start by checkpoint 5. Run all four combinations with full feedback on the same dated offers. Every combination starts afresh and uses its own decisions, including its own forced continuation in the admission targets. Never feed a later history into an earlier wave.
+
+Let V(i,j) be the operational gain with the entry code at revision i and continuation code at j. Define the entry contribution as the average of V(new,old) minus V(old,old) and V(new,new) minus V(old,new). Define the continuation contribution by exchanging the roles. Their sum must equal the total change. Report the direction across panels and after deletion of each panel or sequence. Include the difference of differences to show whether the two code changes interact. These are controlled swaps of numerical expressions. They include subsequent changes to each hybrid's history. They do not regenerate the proposal or explain why the writer chose a rule.
