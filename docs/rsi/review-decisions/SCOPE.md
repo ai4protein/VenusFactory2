@@ -1,0 +1,15 @@
+# Can explicit review decisions support a test of question-dependent screening?
+
+This study follows the operator campaign. Two sampling plans failed before scoring. Neither will be extended or reopened. The earlier operator campaign made one replacement beyond the first shared proposals. A new source of judgments is needed to distinguish an improvement in selection from an improvement in the candidates available for selection.
+
+## Initial feasibility stage
+
+The source is version 1 of [Title and Abstract Screening Data for Systematic Review](https://data.mendeley.com/datasets/7sgmg89zb6/1) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [source paper](https://doi.org/10.1017/rsm.2025.1) describes lists from systematic reviews and distinguishes additional references from publications explicitly listed as excluded. The source reports 8,608 reviews and 544,157 bibliographic records. These are upper bounds. They are not independent trials or counts of protein questions. The public catalogue identifies a 466,689,365 byte main archive. No part of the separate 22-review simulation is eligible. The first catalogue lookup preceded this plan. It requested the license and the file names, sizes and identifiers only.
+
+At this stage request only public file metadata, the archive directory, anonymous counts of file types and schema information. Do not examine individual article titles, abstracts, review topics, eligibility classifications, personal data or outcomes. Preserve success and failure receipts. Where supported, use byte ranges on the public archive. Do not execute files. Do not copy raw text into reports or publish individual records. Until the layout has been assessed, no claim is made that anonymous question grouping, publication matching and label isolation are possible.
+
+## Scope of a possible follow-up
+
+A review question and a candidate publication define one pair. The intended endpoint is whether the publication is listed among included rather than explicitly excluded studies, conditional on appearing in either list. All additional references are ineligible. Do not treat a missing reference as a negative label. Do not interpret a decision as a judgment of clinical efficacy or as a record of the initial search. Use anonymous numeric measures only. No molecular or clinical prediction is involved.
+
+Require a reproducible question key, an independently measurable publication identity, the ability to remove earlier review families, an outcome-blind way to define explicit protein questions, and the ability to prevent previous decisions or answer-bearing fields from entering features. If these conditions are not possible, stop before scoring. The prospective question is whether the same candidate is judged differently as a review question changes. A subset with discordant labels cannot be the main analysis. Form connected components by review family and shared publication before separating any future partitions. Prespecify precision, overlap checks and stopping rules separately before using any decisions. No result on this source resolves the earlier sampling failures.
