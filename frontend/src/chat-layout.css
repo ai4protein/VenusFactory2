@@ -27,13 +27,13 @@
   margin: 0 auto 18px;
   padding: 10px 13px;
   background: #fff;
-  border: 1px solid #c8d6cf;
-  border-radius: 16px;
-  box-shadow: 0 2px 3px #16352e06, 0 8px 28px #16352e09;
+  border: 1px solid var(--vf-ink);
+  border-radius: var(--radius-md);
+  box-shadow: 3px 3px 0 #c3d4ec;
 }
 .chat-first-layout .chat-page .composer:focus-within {
-  border-color: #719a8a;
-  box-shadow: 0 0 0 3px #23624d0c, 0 6px 20px #16352e09;
+  border-color: var(--vf-focus);
+  box-shadow: 0 0 0 1px var(--vf-focus), 4px 4px 0 var(--vf-mint);
 }
 .chat-first-layout .chat-page .composer .composer-guidance {
   height: auto;
@@ -45,13 +45,13 @@
   display: none;
 }
 .chat-first-layout .chat-page .composer .composer-row .composer-send-btn {
-  background: var(--vf-green);
+  background: var(--vf-blue);
   color: white;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
 }
 .chat-first-layout .chat-page .composer .composer-row .composer-send-btn:disabled {
   background: var(--vf-soft);
-  color: #74887d;
+  color: var(--vf-muted);
   opacity: 1;
 }
 .chat-first-layout .chat-page .composer textarea {
@@ -73,7 +73,7 @@
   overflow: auto;
 }
 .chat-first-layout .chat-page .composer textarea:focus-visible { outline: 0; }
-.chat-first-layout .chat-page .composer textarea::placeholder { color: #70857b; opacity: 1; }
+.chat-first-layout .chat-page .composer textarea::placeholder { color: var(--vf-muted); opacity: 1; }
 .app-sidebar-history .rr-history {
   display: flex;
   flex: 1;
@@ -98,8 +98,8 @@
 .chat-first-layout .chat-page .timeline-column { padding-top:48px; }
 
 /* File transfer feedback is transient and does not alter composer geometry. */
-.composer.is-file-dragover, .research-revision form.is-file-dragover { position:relative; outline:2px solid #718c7b; outline-offset:-2px; }
-.is-file-dragover::after { content:attr(data-file-drop-label); position:absolute; inset:4px; z-index:10; display:flex; align-items:center; justify-content:center; background:#fffffff2; color:#365842; font-size:13px; font-weight:500; pointer-events:none; border-radius:4px; }
+.composer.is-file-dragover, .research-revision form.is-file-dragover { position:relative; outline:2px solid var(--vf-focus); outline-offset:-2px; }
+.is-file-dragover::after { content:attr(data-file-drop-label); position:absolute; inset:4px; z-index:10; display:flex; align-items:center; justify-content:center; background:#fffffff2; color:var(--vf-blue); font-size:13px; font-weight:500; pointer-events:none; border-radius:4px; }
 
 /* One action group keeps context, attachment and send equally spaced. */
 .chat-first-layout .chat-page .composer-row > .composer-actions {
@@ -136,11 +136,11 @@
   color: var(--muted);
 }
 .chat-first-layout .chat-page .composer .composer-row .composer-actions :is(.file-upload-icon-btn, .research-attach-button, .rr-attach):is(:hover:not(:disabled), [aria-expanded="true"]) {
-  background: #f0f3f1;
+  background: var(--vf-soft);
   color: var(--text);
 }
 .chat-first-layout .chat-page .composer .composer-row .composer-actions :is(.file-upload-icon-btn, .research-attach-button, .rr-attach):focus-visible {
-  outline: 2px solid #8d9b92;
+  outline: 2px solid var(--vf-focus);
   outline-offset: 2px;
 }
 @container (min-width: 421px) and (max-width: 600px) {

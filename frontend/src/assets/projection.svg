@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 128" shape-rendering="crispEdges">
+  <!-- Floating brackets and calibration ticks around the protein. -->
+  <g fill="#5c9ac6">
+    <path d="M12 29V17h12v1H13v11zm136 0V17h-12v1h11v11zM12 80v12h12v-1H13V80zm136 0v12h-12v-1h11V80z"/>
+    <path d="M10 53h4v1h-4zm2-6h1v1h-1zm0 12h1v1h-1zm134-6h4v1h-4zm1-6h1v1h-1zm0 12h1v1h-1zM77 11h1v1h-1zm3-2h1v4h-1zm3 2h1v1h-1z"/>
+  </g>
+  <!-- Sparkles and graph nodes. -->
+  <g fill="#2f69d5">
+    <path d="M24 4h1v3h1v1h3v1h-3v1h-1v3h-1v-3h-1V9h-3V8h3V7h1zM6 35h2v2H6zM135 99h2v2h-2zM142 84h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/>
+    <path d="M22 102h2v2h-2zM131 34h2v2h-2zM144 42h1v1h-1zM5 75h1v1H5z"/>
+  </g>
+  <path fill="#ffb73e" d="M150 2h1v3h1v1h3v1h-3v1h-1v3h-1V8h-1V7h-3V6h3V5h1zM7 91h2v3h3v2H9v3H7v-3H4v-2h3zM111 4h2v2h-2z"/>
+  <!-- Stepped glass turntable. -->
+  <path fill="#5284bf" opacity=".22" d="M42 118h76v1h9v1h6v1h-6v1h-9v1h-13v1H55v-1H42v-1h-9v-1h-6v-1h6v-1h9z"/>
+  <path fill="#183665" d="M58 102h44v1h12v1h9v1h6v1h4v2h2v6h-2v2h-4v1h-6v1h-9v1h-12v1H58v-1H46v-1h-9v-1h-6v-1h-4v-2h-2v-6h2v-2h4v-1h6v-1h9v-1h12z"/>
+  <path fill="#4e81d7" d="M27 109h106v4h-2v2h-6v1h-6v1h-9v1H50v-1h-9v-1h-6v-1h-6v-2h-2z"/>
+  <path fill="#2453b5" d="M32 110h6v5h-3v-1h-3zm72 1h6v7h-6zm9 0h6v6h-6zm10-2h5v6h-3v1h-2z"/>
+  <path fill="#80f9e2" d="M48 115h12v2H48zm15 1h21v2H63zm26 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2z"/>
+  <path fill="#183665" d="M26 108h108v3h-5v1h-6v1h-9v1h-12v1H58v-1H46v-1h-9v-1h-6v-1h-5z"/>
+  <path fill="#a9e4ff" d="M58 103h44v1h12v1h9v1h6v1h3v2h-3v1h-6v1h-9v1h-12v1H58v-1H46v-1h-9v-1h-6v-1h-3v-2h3v-1h6v-1h9v-1h12z"/>
+  <path fill="#66b9ed" d="M61 104h38v1h13v1h8v1h5v2h-7v1h-8v1h-10v1H60v-1H50v-1h-8v-1h-7v-2h5v-1h8v-1h13z"/>
+  <path fill="#fff" d="M63 105h34v1h12v1h6v2h-6v1H97v1H63v-1H51v-1h-6v-2h6v-1h12z"/>
+  <path fill="#bbf9eb" d="M64 106h32v1h13v2H96v1H64v-1H51v-2h13z"/>
+  <g fill="#60bce4">
+    <path opacity=".12" d="M52 72h56v36H52z"/>
+    <path opacity=".48" d="M52 87h1v21h-1zM44 86h1v10h-1zm0 12h1v4h-1zM108 86h1v21h-1zm10-11h1v9h-1zm0 13h1v9h-1zM96 91h1v14h-1zm-28 6h1v9h-1z"/>
+  </g>
+</svg>

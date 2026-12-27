@@ -1,4 +1,4 @@
-.chat-mode-icon { width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.chat-mode-icon { width: 16px; height: 16px; flex: none; }
 .app-sidebar-history .unified-chat-history .session-select-btn {
   display: flex;
   flex-direction: row;
@@ -8,12 +8,12 @@
   padding-block: 8px;
 }
 .app-sidebar-history .unified-chat-history .session-search input {
-  border-radius: 8px;
+  border-radius: 3px;
   border-color: var(--vf-line);
   font-size: 13px;
   padding: 9px 10px;
 }
-.unified-chat-history .session-search input:focus-visible { outline: 2px solid #669384; outline-offset: 1px; }
+.unified-chat-history .session-search input:focus-visible { outline: 2px solid var(--vf-focus); outline-offset: 1px; }
 .unified-chat-history .session-select-btn > .chat-mode-icon { color: var(--vf-muted); }
 .unified-chat-history .session-title-label { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .unified-chat-history .session-select-btn[aria-current="page"] > .chat-mode-icon { color: var(--vf-green); }

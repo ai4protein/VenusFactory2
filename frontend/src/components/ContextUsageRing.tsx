@@ -23,7 +23,7 @@ export function ContextUsageRing({ context, nativeContext, lang }: Props) {
     onKeyDown={e => { if (e.key === "Escape") setDismissed(true); }}>
     <span className="context-usage-meter" role={usage ? "meter" : "img"} tabIndex={0} aria-label={label}
       aria-valuemin={usage ? 0 : undefined} aria-valuemax={usage ? 100 : undefined} aria-valuenow={usage?.percent}
-      aria-valuetext={detail} aria-describedby={tooltipId}>
+      aria-valuetext={usage ? detail : undefined} aria-describedby={tooltipId}>
       <svg viewBox="0 0 28 28" aria-hidden="true">
         <circle className="context-usage-track" cx="14" cy="14" r="11"/>
         <circle className="context-usage-fill" cx="14" cy="14" r="11" pathLength="100"

@@ -494,6 +494,28 @@ function QuoteButton({ content, onQuote }: { content: string; onQuote: (text: st
 }
 
 const SUGGESTED_PROMPTS = {
+  "zh": [
+    {
+      "title": "了解蛋白质",
+      "desc": "查看蛋白质的功能、结构域和已知结构。",
+      "text": "请查找小鼠 ABL1（P00520）的功能、结构域和已知结构，并附上来源链接。"
+    },
+    {
+      "title": "分析数据",
+      "desc": "检查上传的表格并选择合适的图表。",
+      "text": "请检查我上传的数据中是否有缺失值，核对各项测量的单位，并建议用哪些图表展示结果。"
+    },
+    {
+      "title": "查找预测工具",
+      "desc": "比较现有工具的输入要求和适用范围。",
+      "text": "哪些现有工具可以预测蛋白质溶解度？请比较各自的输入要求和适用范围，帮我选择工具。"
+    },
+    {
+      "title": "检索文献",
+      "desc": "整理与研究问题相关的文献证据。",
+      "text": "请查找有关提高 PETase 稳定性和活性的研究，汇总论文中的实验证据，并附上原文链接。"
+    }
+  ],
   "en": [
     {
       "title": "Explore a protein",
@@ -522,7 +544,7 @@ export function ChatSuggestions({ onPick }: { onPick: (prompt: string) => void }
   const { lang } = useLang();
   return (
     <div className="chat-suggested-prompts" role="group" aria-label={lang === "zh" ? "推荐问题" : "Suggested questions"}>
-      {SUGGESTED_PROMPTS.en.map(prompt => (
+      {SUGGESTED_PROMPTS[lang].map(prompt => (
         <button type="button" key={prompt.title} className="chat-suggested-btn"
           title={prompt.desc} aria-description={prompt.desc} onClick={() => onPick(prompt.text)}>
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

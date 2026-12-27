@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 26" shape-rendering="crispEdges">
+  <!-- Distant hills and campus roofs. -->
+  <path fill="#cae7f4" d="M0 16h9v-2h5v-2h7v-2h11v2h13v2h6v3h15v-1h5v-3h4v-1h12v-2h16v2h9v2h7v1h14v2h20v2h23v-2h14v-2h5v-2h9v-2h7V9h11V8h12v3h14v2h8v2h7v2h8v2h15v-2h17v-2h9v-2h14v1h9v2h5v8H0z"/>
+  <path fill="#99c8e3" d="M0 20h14v-4h8v-3h10v4h4V9h5v7h8v-4h10v6h8v2h10v-5h9V9h7v8h8v-3h7v2h6v-6h6v8h4V8h7v7h5v6h19v-4h6v-2h6v4h9v-5h6v3h10v4h6v-8h9v3h6v-3h12V6h10v11h9v-3h8v5h4v-2h9v4h16v-4h6v-4h11v3h8v-6h9v7h3v-4h9v4h5v2h8v4H0z"/>
+  <path fill="#619dc9" d="M0 22h4v-4h5v-4h4v-1h9v9h19v-8h8v6h7v-3h8v-2h9v5h12v-1h12V8h10v2h4v11h14v-4h6v-6h10v8h6v3h16v-4h7v-1h8v4h16v-6h9V7h11v11h13v-4h6v6h13v-4h9v2h6v3h10v-6h7v-3h10v8h16v-3h9V9h10v10h6v3h11v2H0z"/>
+  <path fill="#c2f0ff" d="M14 14h6v7h-6zM43 15h5v4h-5zM66 16h6v1h-6zm0 2h6v1h-6zM99 9h6v12h-6zM133 12h6v1h-6zm0 2h6v1h-6zm0 2h6v1h-6zM205 8h7v12h-7zM248 17h5v2h-5zM280 13h6v5h-6zM315 10h6v1h-6zm0 2h6v1h-6zm0 2h6v1h-6z"/>
+  <!-- Observatory dome, skylights and beacon. -->
+  <path fill="#3c77ab" d="M24 21v-8h1v-2h2V9h3V8h5v1h3v2h2v2h1v8zM183 21V9h4V4h1v5h1V1h1v8h2v12zM259 21v-8h4v-2h5v2h2v8z"/>
+  <path fill="#f9fff8" d="M26 13v-2h2V9h3v4zm8 0V9h2v2h2v2zM25 15h14v1H25zM184 10h3v9h-3zm5 0h2v9h-2zM261 14h6v4h-6z"/>
+  <path fill="#ff8666" d="M189 0h1v2h-1zm-4 13h6v2h-6zM31 8h3v5h-3z"/>
+  <path fill="#69bda9" d="M0 21h5v-1h6v1h5v-2h2v-2h3v2h2v2h6v-1h6v2h3v-3h4v1h7v-2h3v-2h4v2h3v3h6v-1h7v1h3v-2h5v-2h3v1h3v3h8v1h7v-2h5v1h9v-2h4v-2h3v2h2v3h7v-1h7v-2h4v2h6v-1h6v1h6v-2h6v1h5v2h7v-3h6v2h7v-1h8v2h7v-2h6v1h3v-4h3v-2h3v2h2v4h6v-2h4v1h7v2h4v-2h8v1h6v-2h5v2h6v-1h4v-2h4v2h3v1h5v-3h6v1h4v3h9v-2h4v-1h7v1h2v2h4v-3h7v1h6v-2h3v2h3v1h9v2H0z"/>
+  <path fill="#94d9eb" d="M0 23h340v3H0z"/>
+  <path fill="#498ebf" d="M0 23h340v1H0zM8 25h26v1H8zm39 0h7v1h-7zm38 0h36v1H85zm88 0h23v1h-23zm28 0h9v1h-9zm49 0h20v1h-20zm52 0h7v1h-7z"/>
+</svg>

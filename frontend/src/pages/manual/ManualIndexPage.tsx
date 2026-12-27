@@ -1,3 +1,4 @@
+import { ModeLinkIcon } from '../../components/ChatModeIcon';
 import { Link } from 'react-router-dom';
 import { useLang } from '../../lib/i18n';
 import { MANUAL_SECTIONS, manualChatHref } from '../../lib/manualCatalog';
@@ -19,7 +20,7 @@ export function ManualIndexPage() {
           <Link className="manual-guide-ask" to={manualChatHref('start',lang)}>{zh ? '询问 Agent' : 'Ask Agent'} ↗</Link>
         </div>
         <div className="manual-guide-modes">{MANUAL_SECTIONS.filter(s => ['agent','scientist','researcher'].includes(s.key)).map(s =>
-          <Link className="manual-guide-mode" key={s.key} to={`/${lang}/manual/${s.key}`}><h2>{s.title[lang]}</h2><p>{s.summary[lang]}</p><span>{zh ? '查看教程' : 'Read guide'} →</span></Link>
+          <Link className="manual-guide-mode" key={s.key} to={`/${lang}/manual/${s.key}`}><h2><ModeLinkIcon slug={s.key} />{s.title[lang]}</h2><p>{s.summary[lang]}</p><span>{zh ? '查看教程' : 'Read guide'} →</span></Link>
         )}</div>
       </section>
       <section id="guides"><h2>{zh ? '按任务查阅' : 'Find a guide'}</h2>

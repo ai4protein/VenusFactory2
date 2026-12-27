@@ -474,7 +474,6 @@ input[type="file"]::file-selector-button:hover {
   color: var(--muted);
   font-size: 0.8rem;
   padding: 24px 12px;
-  opacity: 0.6;
 }
 
 .session-sidebar-footer {

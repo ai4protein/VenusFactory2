@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "../lib/i18n";
+import { ModeLinkIcon } from "../components/ChatModeIcon";
 import { LanguageSwitch } from "../components/LanguageSwitch";
 import { LangLink } from "../components/LangLink";
 import { QuotaDialog } from "../components/QuotaDialog";
@@ -138,10 +139,10 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
   const toggle = useRef<HTMLButtonElement>(null);
   useDocumentMeta({ title: `VenusFactory2 — ${t.title}`, description: t.lede, keywords: "RSI, recursive self-improvement, protein engineering, AI agents, VenusFactory2, ProSST, VenusREM, VenusVaccine, ProtSolM, VenusX" });
   const modes = [
-    { name: "Agent", title: t.agentTitle, lead: t.agentLead, mode: "agent", icon: "chat" },
-    { name: "Scientist", title: t.scientistTitle, lead: t.scientistLead, mode: "scientist", icon: "flask" },
-    { name: "Researcher", title: t.researcherTitle, lead: t.researcherLead, mode: "researcher", icon: "book" },
-  ];
+    { name: "Agent", title: t.agentTitle, lead: t.agentLead, mode: "agent" },
+    { name: "Scientist", title: t.scientistTitle, lead: t.scientistLead, mode: "scientist" },
+    { name: "Researcher", title: t.researcherTitle, lead: t.researcherLead, mode: "researcher" },
+  ] as const;
   return <div className="landing" lang={lang} id="top">
     <QuotaDialog />
     <header className="landing-nav landing-wrap" onKeyDown={event => {
@@ -171,41 +172,45 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
     </header>
 
     <main>
-      <section className="landing-hero landing-wrap" aria-labelledby="landing-title">
-        <div className="landing-hero-copy">
-          <p className="landing-eyebrow">AI4Protein</p>
-          <h1 id="landing-title" aria-label={t.title}>
-            {lang === "en" ? <>Recursive Self-improvement<br />AI Agents for <em>Protein Engineering</em></>
-              : <>面向蛋白质工程的<br /><em>递归自改进</em> AI 智能体</>}
-          </h1>
-          <p className="landing-lede">{t.lede}</p>
-          <div className="landing-actions">
-            <LangLink to="/agent/chat" className="landing-button">{t.start}<Arrow /></LangLink>
-            <LangLink to="/models" className="landing-button is-secondary">{t.models}</LangLink>
-            <a href={PAPER} target="_blank" rel="noreferrer" className="landing-text-link">{t.paper}<Arrow diagonal /></a>
+      <section className="landing-sky" aria-labelledby="landing-title">
+        <div className="landing-hero landing-wrap">
+          <div className="landing-hero-copy">
+            <p className="landing-eyebrow">AI4Protein</p>
+            <h1 id="landing-title" aria-label={t.title}>
+              {lang === "en" ? <>Recursive Self-improvement<br />AI Agents for <em>Protein Engineering</em></>
+                : <>面向蛋白质工程的<br /><em>递归自改进</em> AI 智能体</>}
+            </h1>
+            <p className="landing-lede">{t.lede}</p>
+            <div className="landing-actions">
+              <LangLink to="/agent/chat" className="landing-button">{t.start}<Arrow /></LangLink>
+              <LangLink to="/models" className="landing-button is-secondary">{t.models}</LangLink>
+              <a href={PAPER} target="_blank" rel="noreferrer" className="landing-text-link">{t.paper}<Arrow diagonal /></a>
+            </div>
+            <div className="landing-academic">
+              <span>{t.academic}</span>
+              <button type="button" onClick={openQuotaRequest}>{t.credit}<Arrow diagonal /></button>
+            </div>
           </div>
-          <div className="landing-academic">
-            <span>{t.academic}</span>
-            <button type="button" onClick={openQuotaRequest}>{t.credit}<Arrow diagonal /></button>
-          </div>
+          <figure className="landing-science">
+            <div className="landing-projection">
+              <img src={proteinFigure} width={868} height={697} alt={t.structureAlt} loading="eager" />
+            </div>
+            <figcaption>
+              <a href="https://www.rcsb.org/structure/1CRN" target="_blank" rel="noreferrer">Crambin · 1CRN<Arrow diagonal /></a>
+              <span>{t.residues}</span>
+            </figcaption>
+            <div className="landing-legend">
+              <span>{t.helix}</span><span>{t.sheet}</span><span>{t.loop}</span>
+            </div>
+          </figure>
         </div>
-        <figure className="landing-science">
-          <img src={proteinFigure} width={868} height={697} alt={t.structureAlt} loading="eager" />
-          <figcaption>
-            <a href="https://www.rcsb.org/structure/1CRN" target="_blank" rel="noreferrer">Crambin · 1CRN<Arrow diagonal /></a>
-            <span>{t.residues}</span>
-          </figcaption>
-          <div className="landing-legend">
-            <span>{t.helix}</span><span>{t.sheet}</span><span>{t.loop}</span>
-          </div>
-        </figure>
       </section>
       <section className="landing-modes landing-wrap" aria-label={t.modes}>
         {modes.map(mode => {
           const localOnly = mode.mode === "scientist" && !scientistAvailable;
           const content = <>
             <div className="landing-mode-top">
-              <ModeIcon type={mode.icon} />
+              <ModeLinkIcon slug={mode.mode} />
               <h2>{mode.name}</h2>
               {localOnly ? <span>{t.local}</span> : <Arrow />}
             </div>
@@ -297,8 +302,4 @@ function PublicationCarousel({ lang, title, label }: { lang: string; title: stri
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{diagonal ? <path d="M6 18 18 6M6 6h12v12" /> : <path d="M4 12h16m-6-6 6 6-6 6" />}</svg>;
-}
-
-function ModeIcon({ type }: { type: string }) {
-  return <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{type === 'chat' ? <><path d="M20 11a8 8 0 0 1-8 8H4l1.5-4A8 8 0 1 1 20 11Z" /><path d="M8 9h8m-8 4h5" /></> : type === 'flask' ? <><path d="M9 3h6m-5 0v7L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3" /><path d="M7 15h10m-6 3h2" /></> : <><path d="M12 5C8 3 5 3 3 4v15c3-1 6 0 9 2 3-2 6-3 9-2V4c-2-1-5-1-9 1Zm0 0v16" /><path d="m6 8 3 1m6 0 3-1m-12 4 3 1m6 0 3-1" /></>}</svg>;
 }

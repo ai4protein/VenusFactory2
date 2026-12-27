@@ -1,45 +1,55 @@
 :root {
   color-scheme: light;
   font-family: "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --vf-ink: #182721;
-  --vf-green: #173f35;
-  --vf-muted: #52665f;
-  --vf-line: #dce5e0;
-  --vf-soft: #f3f7f5;
-  --vf-tint: #e7f2ec;
-  --vf-focus: #287961;
+  /* Pixel lettering is reserved for short display text. */
+  --vf-display: "Jersey 10", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vf-ink: #19284a;
+  --vf-blue: #224ab6;
+  --vf-sun: #ffe183;
+  --vf-mint: #9cebcf;
+  --vf-paper: #fffef9;
+  --vf-grid: rgba(44, 119, 189, .065);
+  --vf-graph-paper:
+    linear-gradient(to right, var(--vf-grid) 1px, transparent 1px) center top / 28px 28px,
+    linear-gradient(to bottom, var(--vf-grid) 1px, transparent 1px) center top / 28px 28px;
+  --vf-green: #213b70; /* Legacy foreground token used across workspace pages. */
+  --vf-muted: #4b5d7c;
+  --vf-line: #d6dfed;
+  --vf-soft: #f2f7ff;
+  --vf-tint: #e2edff;
+  --vf-focus: #2554dc;
   --bg: #fff;
   --bg-soft: var(--vf-soft);
   --surface: #fff;
   --surface-strong: #fff;
   --line: var(--vf-line);
-  --line-strong: #b6cac0;
+  --line-strong: #a8bad4;
   --text: var(--vf-ink);
   --muted: var(--vf-muted);
-  --text-muted: #60726b;
+  --text-muted: #566885;
   --primary: var(--vf-green);
-  --accent: #34725f;
+  --accent: var(--vf-blue);
   --accent-soft: var(--vf-tint);
   --accent-ink: var(--vf-green);
-  --accent-ink-soft: #406356;
+  --accent-ink-soft: #385481;
   --success: #227450;
   --danger: #b74642;
   --nav-active-bg: var(--vf-tint);
   --panel-bg: var(--surface);
   --panel-border: var(--line);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 14px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
-  --shadow: 0 4px 14px rgba(24, 56, 45, 0.07);
-  --shadow-soft: 0 1px 3px rgba(24, 56, 45, 0.05);
+  --shadow: 3px 3px 0 rgba(28, 52, 92, .14);
+  --shadow-soft: 2px 2px 0 rgba(28, 52, 92, .09);
   --btn-primary-bg: var(--accent-ink);
   --btn-primary-fg: #fff;
-  --btn-primary-hover: #0c2d24;
+  --btn-primary-hover: #163982;
   --btn-secondary-bg: rgba(255, 255, 255, 0.78);
   --btn-secondary-fg: var(--text);
 }

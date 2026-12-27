@@ -51,10 +51,10 @@ select option:disabled { color:#9ca3af; }
 .rr-start .rr-input-links { margin: 9px 0 12px; color: var(--vf-muted); flex-wrap: wrap; gap: 8px; }
 .rr-start .rr-input-links button { color: var(--vf-green); font-size: 13px; min-height: 28px; }
 .rr-start .rr-input-links button:hover { text-decoration: underline; }
-.rr-start .rr-search input, .rr-start .rr-paste textarea { border-color: var(--vf-line); border-radius: 9px; font-size: 16px; }
-.rr-start :is(.rr-search, .rr-paste) button { border: 0; background: var(--vf-green); color: #fff; border-radius: 8px; }
-.rr-start :is(.rr-search, .rr-paste) button:disabled { opacity: 1; background: var(--vf-soft); color: var(--vf-muted); }
-.rr-start .rr-matches button[aria-pressed="true"] { background: var(--vf-soft); border-color: var(--vf-green); }
+.rr-start .rr-search input, .rr-start .rr-paste textarea { border-color: var(--line-strong); border-radius: var(--radius-sm); font-size: 16px; }
+.rr-start :is(.rr-search, .rr-paste) button { border: 1px solid var(--vf-ink); background: var(--vf-blue); color: #fff; border-radius: var(--radius-sm); }
+.rr-start :is(.rr-search, .rr-paste) button:disabled { opacity: 1; border-color: var(--vf-line); background: var(--vf-soft); color: var(--vf-muted); }
+.rr-start .rr-matches button[aria-pressed="true"] { background: var(--vf-tint); border-color: var(--vf-blue); }
 @media (max-width: 520px) {
   .rr-start .rr-search > div { flex-wrap: nowrap; }
   .rr-start .rr-search button { width: auto; padding: 6px 9px; }

@@ -14,7 +14,10 @@ export function NewChatStart({ mode, lang, scientistAvailable, onChange }: {
 }) {
   const language = lang === "zh" ? 1 : 0;
   const available = modes.filter(item => item !== "science_expert" || scientistAvailable);
-  return <section className="new-chat-start" aria-label={language ? "开始新对话" : "Start a new chat"}>
+  return <section className="new-chat-start" lang={lang} aria-label={language ? "开始新对话" : "Start a new chat"}>
+    <div className="new-chat-emblem" aria-hidden="true">
+      <ChatModeIcon mode={mode} decorative />
+    </div>
     <h1>{copy[mode].title[language]}</h1>
     <div className="new-chat-mode-options" role="radiogroup" aria-label={language ? "对话模式" : "Chat mode"}>
       {modes.map(value => <button key={value} type="button" role="radio" aria-checked={mode === value}
@@ -31,7 +34,7 @@ export function NewChatStart({ mode, lang, scientistAvailable, onChange }: {
           const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button[role="radio"]:enabled');
           buttons?.[next]?.focus(); onChange(available[next]);
         }}>
-        <ChatModeIcon mode={value}/><span>{CHAT_MODE_LABELS[value]}</span>
+        <ChatModeIcon mode={value} decorative /><span>{CHAT_MODE_LABELS[value]}</span>
       </button>)}
     </div>
     <p>{copy[mode].hint[language]}</p>

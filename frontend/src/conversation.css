@@ -5,7 +5,7 @@
 .chat-page .chat-timeline .chat-msg-content { min-width:0; box-shadow:none; }
 .chat-page .chat-timeline .chat-msg.assistant .chat-msg-content { width:100%; max-width:100%; padding:0; background:transparent; border:0; border-radius:0; }
 .chat-page .chat-timeline .chat-msg.user { flex-direction:row; justify-content:flex-end; margin:8px 0 4px; }
-.chat-page .chat-timeline .chat-msg.user .chat-msg-content { max-width:min(85%,720px); padding:11px 16px; border:0; border-radius:14px 14px 4px 14px; background:var(--vf-soft); }
+.chat-page .chat-timeline .chat-msg.user .chat-msg-content { max-width:min(85%,720px); padding:11px 16px; border:1px solid var(--vf-line); border-radius:6px 6px 0 6px; background:var(--vf-soft); }
 .chat-page .chat-timeline .chat-msg-body { font-size:15px; line-height:1.75; color:var(--vf-ink); overflow-wrap:anywhere; }
 .chat-page .chat-timeline .chat-msg-body > :first-child { margin-top:0; }
 .chat-page .chat-timeline .chat-msg-body > :last-child { margin-bottom:0; }

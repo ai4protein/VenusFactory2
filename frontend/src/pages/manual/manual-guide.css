@@ -6,17 +6,17 @@
 }
 .manual-chapters {
   position:sticky; top:0; padding:27px 14px; height:100dvh; overflow-y:auto;
-  scrollbar-width:thin; background:#fbfdfc; border-right:1px solid var(--vf-line);
+  scrollbar-width:thin; background:var(--vf-paper); border-right:1px solid var(--vf-line);
 }
 .manual-chapters select { display:none; }
 .manual-chapters h2 { margin:0 10px 18px; font-size:19px; letter-spacing:-.4px; }
 .manual-chapters h3 { margin:24px 10px 7px; font-size:12px; color:var(--vf-muted); font-weight:600; }
 .manual-v2-switch-item {
   display:block; padding:8px 10px; font-size:14px; line-height:1.4; text-decoration:none;
-  border-radius:5px; color:#394e44; overflow-wrap:anywhere;
+  border-radius:var(--radius-sm); color:var(--vf-ink); overflow-wrap:anywhere;
 }
 .manual-v2-switch-item:hover { background:var(--vf-soft); }
-.manual-v2-switch-item.active { color:var(--vf-green); background:var(--vf-tint); font-weight:600; }
+.manual-v2-switch-item.active { color:var(--vf-blue); background:var(--vf-tint); box-shadow:inset 3px 0 var(--vf-blue); font-weight:600; }
 .manual-reading { padding:30px clamp(24px,3vw,54px); min-width:0; }
 .manual-reading > .chat-footer-note { margin-top:48px; position:static; }
 .manual-v2-panel {
@@ -78,7 +78,10 @@
 .manual-guide-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
 .manual-guide-mode { display:block; border:1px solid var(--line); border-radius:6px; padding:18px; text-decoration:none; background:var(--surface); color:var(--text); }
 .manual-guide-mode:hover { border-color:var(--line-strong); background:var(--nav-active-bg); }
-.manual-v2-markdown .manual-guide-mode h2 { margin:0 0 6px; font-size:1.15rem; }
+.manual-guide-index:lang(en) .manual-guide-intro h1 { font:400 clamp(32px,3vw,44px)/1.05 var(--vf-display); letter-spacing:0; }
+.manual-v2-markdown .manual-guide-mode h2 { display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:1.08rem; }
+.manual-guide-mode .chat-mode-icon { width:24px; height:24px; flex:none; }
+.manual-guide-mode:lang(en) h2 { font:400 26px/1 var(--vf-display); letter-spacing:0; }
 .manual-v2-markdown .manual-guide-mode p { margin:0 0 14px; font-size:0.9rem; }
 .manual-guide-mode > span { color:var(--muted); font-size:0.82rem; }
 .manual-guide-steps { display:grid; gap:14px; }
