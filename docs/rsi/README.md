@@ -5,6 +5,10 @@ proposed new ways to learn from past decisions on protein literature.
 The study separates submitted rules, the supervisor’s choices and missing
 deliveries. It includes an offline numerical replay.
 
+The [supervisor replay](supervisor/README.md) lets completed trials change
+later decisions on the same offers. Exhaustive reassignment identifies
+which decisions could respond to the pairing of historical feedback.
+
 The [Codex fallback pilot](codex-fallback/README.md) records the failed requests,
 token use and decision outcomes of three literature screening proposals.
 

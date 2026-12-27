@@ -1,0 +1,431 @@
+{
+  "arms": {
+    "inherit": {
+      "above_linked": 0,
+      "action_sequences": 1,
+      "actions": {
+        "changes": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fraction": "1",
+        "identical": 1728
+      },
+      "assignments": 1728,
+      "average": "6793389/704000000",
+      "below_linked": 0,
+      "distribution": [
+        {
+          "count": 1728,
+          "value": "6793389/704000000"
+        }
+      ],
+      "entry": {
+        "changes": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fraction": "1",
+        "identical": 1728
+      },
+      "forced": {
+        "changes": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fraction": "1",
+        "identical": 1728
+      },
+      "linked": "6793389/704000000",
+      "multiplicities": [
+        6,
+        24,
+        6,
+        2
+      ],
+      "tied": 1728,
+      "traces": [
+        {
+          "actions": "AAARWAWAW-WWWWW-W-AA",
+          "count": 1728,
+          "forced": "111101010-00000-0-11",
+          "mean": "6793389/704000000"
+        }
+      ]
+    },
+    "restart": {
+      "above_linked": 0,
+      "action_sequences": 1,
+      "actions": {
+        "changes": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fraction": "1",
+        "identical": 82944
+      },
+      "assignments": 82944,
+      "average": "-225128617/8448000000",
+      "below_linked": 0,
+      "distribution": [
+        {
+          "count": 82944,
+          "value": "-225128617/8448000000"
+        }
+      ],
+      "entry": {
+        "changes": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fraction": "1",
+        "identical": 82944
+      },
+      "forced": {
+        "changes": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fraction": "1",
+        "identical": 82944
+      },
+      "linked": "-225128617/8448000000",
+      "multiplicities": [
+        6,
+        24,
+        24,
+        24
+      ],
+      "tied": 82944,
+      "traces": [
+        {
+          "actions": "AAARAAAARRRRAAAA-W-W",
+          "count": 82944,
+          "forced": "1111111100001111-0-0",
+          "mean": "-225128617/8448000000"
+        }
+      ]
+    },
+    "sham": {
+      "above_linked": 5184,
+      "action_sequences": 2,
+      "actions": {
+        "changes": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5184,
+            0,
+            0,
+            5184
+          ],
+          [
+            0,
+            5184,
+            0,
+            0
+          ]
+        ],
+        "fraction": "1/4",
+        "identical": 1728
+      },
+      "assignments": 6912,
+      "average": "-247665391/33792000000",
+      "below_linked": 0,
+      "distribution": [
+        {
+          "count": 1728,
+          "value": "-93404269/8448000000"
+        },
+        {
+          "count": 5184,
+          "value": "-25710187/4224000000"
+        }
+      ],
+      "entry": {
+        "changes": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "fraction": "1",
+        "identical": 6912
+      },
+      "forced": {
+        "changes": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5184,
+            0,
+            0,
+            5184
+          ],
+          [
+            0,
+            5184,
+            0,
+            0
+          ]
+        ],
+        "fraction": "1/4",
+        "identical": 1728
+      },
+      "linked": "-93404269/8448000000",
+      "multiplicities": [
+        6,
+        24,
+        24,
+        2
+      ],
+      "tied": 1728,
+      "traces": [
+        {
+          "actions": "AAARWAWARWRWA-WAAA-R",
+          "count": 1728,
+          "forced": "1111010100001-0111-0",
+          "mean": "-93404269/8448000000"
+        },
+        {
+          "actions": "AAARWAWARWRWW-WWAW-R",
+          "count": 5184,
+          "forced": "1111010100000-0010-0",
+          "mean": "-25710187/4224000000"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "PERMUTATIONS.md": "da1c9df6387958bb4059ef046b96e3106dec6faa70e7923a440f93de569c8403",
+    "learning.py": "a09eb812ee963373eeec3c44f0622b9059de784b35c38a89de71e99657dd71bb",
+    "permutations.py": "11fde7ca8144ea72ddcf2c6d188b2d816082bd892328c310d90bb41d081fcbc8",
+    "results.json": "5f40df06e3a937262e3e88dbd46948b3957f54244888126ff5e30a4daf24b1b1"
+  }
+}
