@@ -1,10 +1,10 @@
 # Do decisions improve when earlier approvals are checked again?
 
-**The test found no sustained advantage from correctly paired history.** Over 51 held groups the aligned cumulative selector ended at 210.373, compared with 212.675 at the start. The paired gain was 2.302 with a 95% interval from -0.918 to 5.778. The prespecified history rotation selected exactly the same programs. Learning from a separate follow-up sample produced a temporary difference at G2 that disappeared at G3. All three primary criteria failed. Only one endpoint qualified.
+**The test found no sustained advantage from correctly paired history.** Over 51 held groups the aligned cumulative selector ended at 210.373, compared with 212.675 at the start. The paired gain was 2.302 with a 95% interval from -0.918 to 5.778. In the aligned arm, the prespecified history rotation selected exactly the same programs. Learning from a separate follow-up sample produced a temporary difference at G2 that disappeared at G3. All three primary criteria failed. Only one endpoint qualified.
 
 The outcome is literal title coverage among protein-related index records. It does not measure scientific discovery, protein function or intervention outcomes. This is a backwards transfer of a frozen program library to earlier publication years. A program is a pair of bounded score expressions for admitting and retaining a forecast. Approving a program is a separate decision made across groups.
 
-## Design and independent sample
+## Design and separate historical sample
 
 The [original plan](PROTOCOL.md) specified both selection and the minimum group counts. The 2025 attempt stopped with 25 complete groups, below 32. No development or test counts were released. The first screen is preserved in [stopped.json](stopped.json) and its original implementation at commit 60503be. The [new calendar](SEASONS.md) was fixed before the historical intake, using the same allocation and evidence thresholds. The [secondary rule](FEEDBACK.md) was added during intake, before allocation. Both decision histories were committed at 35b1990 before scoring. Digests check the recorded files. They cannot independently attest first access.
 
@@ -33,7 +33,7 @@ Loss is mean Brier loss per scored paper times 1,000. Gain is reference loss min
 | Cumulative without deletion veto | 212.675 | 212.639 | 211.032 | 209.541 |
 | Always adopt | 212.675 | 212.771 | 211.032 | 209.858 |
 
-Constant p scored 214.733, always q scored 226.688 and the positive prefix then positive trial baseline scored 213.632. G3 cumulative selection scored 212.277 in the reassigned-writer arm and 212.864 in the unaided-writer arm. Earlier reassignment of writer feedback is distinct from rotating outcomes during the current selection experiment.
+Constant p scored 214.733, always q scored 226.688 and the positive prefix then positive trial baseline scored 213.632. G3 cumulative selection scored 212.277 in the reassigned-writer arm and 212.864 in the unaided-writer arm. Earlier reassignment of writer feedback is distinct from rotating outcomes during the current selection experiment. The scheduled rotation left the reassigned arm unchanged as well. In the unaided arm it altered one program and 13 lineage-target decisions per generation.
 
 | Aligned G3 comparison | Gain | 95% interval |
 |---|---:|---:|
@@ -56,7 +56,7 @@ Cumulative selection accepted four offers and rejected five. Each acceptance imp
 
 The historical program and the delayed-feedback selector both suffered a return in the third lineage. They returned different components.
 
-* Under historical approval the third lineage restored the earlier admission expression and retained the G2 keep expression. The original G3 loss rose by 0.818 on average (gain interval -2.276 to 0.481). There were 51 additional admissions in the third lineage. The 28 beneficial changes saved 1,498 integer units but 23 harmful changes cost 3,800. The lineage lost 3.135 scaled points. The other two gained 0.637 and 0.042. The new cumulative selector held G2 on that lineage.
+* Under historical approval the third lineage restored the G1 admission expression and retained the G2 keep expression. The original G3 loss rose by 0.818 on average (gain interval -2.276 to 0.481). There were 51 additional admissions in the third lineage. The 28 beneficial changes saved 1,498 integer units but 23 harmful changes cost 3,800, a net loss of 2,302. The [path calculation](posthoc.py) prints both signed sums. The lineage lost 3.135 scaled points. The other two gained 0.637 and 0.042. The new cumulative selector held G2 on that lineage.
 * Under [delayed feedback](feedback.lock), the third lineage missed a useful G1 proposal during development. The subsequent check changed the estimated acceptance gain by +52 integer units at G2, turning a tie into an acceptance. At G3 the return score of 406 exceeded the adjusted new-offer score of 107. The selector returned the whole program to G0. The follow-up gain for that return was -714. On held groups this return cost 2.757 scaled points in the third lineage. The other two rejected their offers, leaving their scores unchanged while missing potential gains.
 
 | Aligned follow-up method | G0 | G1 | G2 | G3 |
