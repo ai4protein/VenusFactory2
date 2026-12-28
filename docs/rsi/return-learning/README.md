@@ -166,7 +166,8 @@ reconnections and no missing token counts.
 | Total | 38 / 39 | 588,287 | 468,552 | 1,056,839 |
 
 From this directory within the repository or portable bundle, use Python
-3.12 with the standard library. No model, network or service is needed.
+3.12 with the standard library. Preserve LF line endings for the byte-level
+checks. No model, network or service is needed.
 
 ```sh
 python -B -E -S -W error -m unittest discover
@@ -181,3 +182,18 @@ and checks byte equality. These checks start from anonymous counts and
 submitted arithmetic expressions. They cannot reproduce the original index
 snapshot or model generation. Private transcripts and article identifiers
 are excluded. The offline study changes no production defaults.
+
+## Building a portable copy
+
+The first export at `5062b4b8` (SHA-256
+`68b7f9da5937a0e8652155892521778395fce6deb4db1abfa7e07f1a6f0865de`)
+omitted the shared sampling protocol. Three round-trip tests failed during
+setup on Windows and Linux because the acquisition digest could not be
+reconstructed. The corrected [file list](bundle.txt) includes
+`docs/rsi/stability-review/PROTOCOL.md`. Use the following command from
+the repository root in a POSIX shell on this revision, with a new output
+path. Extract into an empty directory and run the three checks above.
+
+```sh
+git -c core.autocrlf=false archive --format=zip --output=return-learning.zip HEAD $(cat docs/rsi/return-learning/bundle.txt)
+```
