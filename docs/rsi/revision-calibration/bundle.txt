@@ -1,0 +1,16 @@
+docs/rsi/revision-calibration
+docs/rsi/screening-frame
+docs/rsi/reading-edits/inventory.py
+docs/rsi/curation-choice/corpus.py
+docs/rsi/curation-choice/sources.json
+docs/rsi/catalog-review/adapter.py
+docs/rsi/catalog-review/access.py
+docs/rsi/bibliography-review/metering.py
+docs/rsi/bibliography-review/tally.py
+docs/rsi/version-links/delivery.py
+src/agent/scientist/__init__.py
+src/agent/scientist/evidence_lab/__init__.py
+src/agent/scientist/evidence_lab/offline_replay.py
+src/agent/scientist/evidence_lab/return_policy.py
+src/agent/scientist/evidence_lab/revision_calibration.py
+tests/rsi/test_revision_calibration.py
