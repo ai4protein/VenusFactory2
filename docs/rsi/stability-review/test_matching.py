@@ -42,6 +42,30 @@ class Population(TestCase):
         self.assertFalse(data)
         self.assertEqual(info["complete"], 31)
 
+    def test_labels_do_not_change_selected_roles(self):
+        # Each endpoint gets its own four base-four digits per outlet and period.
+        pool = sample(660)
+        def labelled(flip):
+            out = {}
+            for index,(outlet, rows) in enumerate(pool.items()):
+                out[outlet] = []
+                for d,k,x,_ in rows:
+                    identity = index*2 + int(d[5:7] == "06")
+                    j = int(d[-2:])-1
+                    def bit(offset):
+                        digit = identity//(4**(j//3+offset)) % 4
+                        return int((j%3 < digit) != flip)
+                    out[outlet].append((d,k,x,(bit(0),bit(1))))
+            return matching.allocate(out)
+        original, before = labelled(False)
+        inverted, after = labelled(True)
+        self.assertEqual(before,after)
+        self.assertEqual(before["tasks"],["title","access"])
+        for key in before["tasks"]:
+            for a,b in zip(original[key],inverted[key],strict=True):
+                for role in ("support","targets"):
+                    self.assertEqual(a[role],[[3-x for x in row] for row in b[role]])
+
     def test_selection_never_reads_labels(self):
         pool = sample(319)
         masked = {key: [(d,k,x,None) for d,k,x,_ in rows] for key,rows in pool.items()}
