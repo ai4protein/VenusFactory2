@@ -84,6 +84,8 @@ def main():
     receipts()
     subprocess.run([sys.executable,"-B","-S","-E","-W","error","replay.py","--check"],
                    check=True,cwd=HERE)
+    subprocess.run([sys.executable,"-B","-S","-E","-W","error","diagnose.py","--check"],
+                   check=True,cwd=HERE)
     need(snapshot()==state)
     if create:
         with LOCK.open("xb") as f:
