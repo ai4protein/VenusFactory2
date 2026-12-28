@@ -10,6 +10,7 @@ sys.path.pop(0)
 
 def encode(data,training,development):
     selected = set(training).union(*(set(group) for group in development.values()))
+    need(len(selected)==len(training)+sum(map(len,development.values())))
     by_key = {}
     days = {}
     for row,payload in data:

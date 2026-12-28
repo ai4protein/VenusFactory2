@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 PRIOR = HERE.parent/"revision-calibration"
 sys.path[:0] = [str(PRIOR),str(HERE.parents[2]/"src")]
 from rounds import act, need, Program, START, Stack, hits, pack, sha, save, validate
-from agent.scientist.evidence_lab.program_audit import ROLES, errors, features, reassign, winners
+from agent.scientist.evidence_lab.program_audit import ROLES, errors, features, reassign, signature, winners
 import oracle
 del sys.path[:2]
 
@@ -143,6 +143,8 @@ def perturb(panel,within_menu):
     changed = {key:[] for key in checks}
     by_menu = defaultdict(Counter)
     shifts = defaultdict(lambda:[0,0])
+    crossed = defaultdict(lambda:[0,0])
+    strata = defaultdict(list)
     for (j,r),d in zip(cases,donors,strict=True):
         other,s = cases[d]
         m,f = r["m"],r["features"]
@@ -150,21 +152,39 @@ def perturb(panel,within_menu):
         by_menu[m][a] += 1
         by_menu[m][b] -= 1
         key = (m,*f[:3],*signs(f[3:5]))
+        strata[(m if within_menu else None,r["a"],signature(r["pairs"]))].append((j,r))
         for i,(x,y) in enumerate(zip(gains(a),gains(b),strict=True)):
             shifts[key][i] += x-y
+            if j!=other:
+                crossed[key][i] += x-y
         if j!=other:
             for k,func in checks.items():
                 if func(r,a)!=func(r,b):
                     changed[k].append(j)
     different = sum(any(table.values()) for table in by_menu.values())
     need(not within_menu or different==0)
-    return dict(max_cross=bound,bins=len(shifts),changed_bins=sum(any(v) for v in shifts.values()),
+    effective = sum(any(x and y for x,y in zip(v,crossed[k],strict=True)) for k,v in shifts.items())
+    possible = set()
+    geometry = set()
+    for group in strata.values():
+        ids = {j for j,r in group}
+        if len(ids)>1:
+            for j,r in group:
+                if len(set(r["pairs"]))>1:
+                    geometry.add(j)
+                    if any(j!=l and winners(r["v"])!=winners(s["v"]) for l,s in group):
+                        possible.add(j)
+    need(len(set(changed["optimal"]))<=len(possible)<=len(geometry))
+    return dict(max_cross=bound,bins=len(shifts),changed_bins=effective,
+                displayed_bins=sum(any(v) for v in shifts.values()),
+                possible_journals=len(possible),geometry_journals=len(geometry),
                 changed_menus=different,**{k:dict(n=len(v),journals=len(set(v))) for k,v in changed.items()})
 
 
-def support(stats):
+def support(stats,panel):
     tests = {"total_journals":stats["journals"]>=24,
-             "oracle_room":stats["ceiling"]["role"]>=.02,
+             "oracle_room":all(sum((sum((Fraction(max(r["v"])-r["v"][i]) for r in g),Fraction())/len(g)
+                                    for g in panel),Fraction())>=Fraction(len(panel),50) for i in range(3)),
              "changed_journals":stats["same"]["optimal"]["journals"]>=8,
              "changed_bins":stats["same"]["changed_bins"]>=8}
     for role,r in stats["roles"].items():
@@ -211,6 +231,20 @@ def reconcile(result,verified):
     need(set(verified)=={"full","ordinary","diverse"})
 
 
+def limits(panel):
+    def count(predicate):
+        counts = [sum(any(predicate(r) for r in block) for block in group) for group in panel]
+        return {"blocks":sum(counts),"journals":sum(map(bool,counts))}
+    def changed(pairs,i):
+        return len(set(pairs))>1 if i==0 else pairs[0]!=pairs[i]
+    return {role:dict(
+        possible_win=count(lambda r:r["pairs"].count(r["pairs"][i])==1),
+        win=count(lambda r:winners(r["v"])==(i,)),
+        possible_exercised_harm=count(lambda r:r["a"]==i and changed(r["pairs"],i)),
+        exercised_harm=count(lambda r:r["a"]==i and errors(r["v"])[i]>0))
+        for i,role in enumerate(ROLES)}
+
+
 def study(blocks):
     from verify_cells import verify
     library = menus()
@@ -230,7 +264,8 @@ def study(blocks):
         else:
             stats["comparators"] = compare(screen)
         result[mode] = stats
-    result["criteria"] = support(result["ordinary"])
+    result["criteria"] = support(result["ordinary"],flatten(panel,"ordinary"))
+    result["limits"] = limits(panel)
     reconcile(result,verify(panel,[a for opts,a,*_ in library]))
     return result
 

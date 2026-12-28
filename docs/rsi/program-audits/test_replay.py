@@ -46,6 +46,16 @@ class Replay(unittest.TestCase):
         rows[1][0]["features"] = rows[0][0]["features"]
         self.assertEqual(perturb(rows,True)["changed_bins"],0)
 
+    def test_same_journal_change_is_not_an_effective_treatment(self):
+        def row(k):
+            return dict(m=0,a=0,pairs=((0,1),(0,2),(0,1)),
+                        v=(0,int(k==1),0),features=(0.5,0,0.5,int(k==1),0,0,0))
+        p = perturb([[row(k) for k in range(4)],[row(4)]],True)
+        self.assertEqual(p["changed_bins"],0)
+        self.assertEqual(p["displayed_bins"],2)
+        self.assertEqual(p["optimal"]["n"],0)
+        self.assertEqual(p["possible_journals"],2)
+
     def test_group_weighting_and_closed_criteria(self):
         lo = fake(9)
         hi = fake(11)
@@ -61,6 +71,10 @@ class Replay(unittest.TestCase):
         vect = [[1],[2],[3]]
         data = [(dict(i=i,p="same-day"),(vect,i%2)) for i in range(31)]
         train,dev = [0,1],{"j":list(range(2,31))}
+        with self.assertRaises(ValueError):
+            encode(data,train,dict(dev,overlap=[0]))
+        with self.assertRaises(ValueError):
+            encode(data,train,dict(dev,duplicate=[3]))
         raw,flow = encode(data,train,dev)
         self.assertEqual(len(raw[0]),1)
         self.assertEqual(flow["ties"],[1,1])
