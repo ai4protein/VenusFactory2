@@ -1,0 +1,11 @@
+docs/rsi/ranking-duels
+docs/rsi/reading-edits/panel.json
+docs/rsi/reading-edits/README.md
+docs/rsi/selective-review/transfer.json
+docs/rsi/selective-review/README.md
+docs/rsi/program-trials/README.md
+src/agent/scientist/__init__.py
+src/agent/scientist/evidence_lab/__init__.py
+src/agent/scientist/evidence_lab/reading_editor.py
+src/agent/scientist/evidence_lab/ranking_duel.py
+tests/rsi/test_ranking_duel.py
