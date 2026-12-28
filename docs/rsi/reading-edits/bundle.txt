@@ -1,0 +1,10 @@
+docs/rsi/reading-edits
+docs/rsi/curation-choice/corpus.py
+docs/rsi/curation-choice/sources.json
+docs/rsi/curation-choice/DESIGN.md
+docs/rsi/curation-choice/README.md
+docs/rsi/judgment-support/README.md
+src/agent/scientist/__init__.py
+src/agent/scientist/evidence_lab/__init__.py
+src/agent/scientist/evidence_lab/reading_editor.py
+tests/rsi/test_reading_editor.py
