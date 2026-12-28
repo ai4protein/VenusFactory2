@@ -1,0 +1,14 @@
+docs/rsi/decision-updaters
+docs/rsi/program-audits/collect.py
+docs/rsi/revision-calibration/title_models.py
+docs/rsi/catalog-review/access.py
+docs/rsi/catalog-review/adapter.py
+docs/rsi/bibliography-review/metering.py
+docs/rsi/bibliography-review/tally.py
+docs/rsi/version-links/delivery.py
+src/agent/scientist/__init__.py
+src/agent/scientist/evidence_lab/__init__.py
+src/agent/scientist/evidence_lab/offline_replay.py
+src/agent/scientist/evidence_lab/return_policy.py
+src/agent/scientist/evidence_lab/decision_updater.py
+tests/rsi/test_decision_updater.py
