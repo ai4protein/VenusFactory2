@@ -7,6 +7,7 @@ and the four target pools. The returned counts describe one episode and seed.
 from fractions import Fraction
 from random import Random
 
+import alarm
 import rounds
 from agent.scientist.evidence_lab.active_screening import delayed
 
@@ -118,6 +119,10 @@ def check(program, support, target, episode, rep) -> dict:
         result[c + "_other_gain"] = scope * (not harm) * gain
         result[c + "_harm_change"] = scope * harm * changed
         result[c + "_other_change"] = scope * (not harm) * changed
+    audit = alarm.measure(support[6:8], proposals, observed[:2], counterfactual-realized, positive)
+    for c in _CHANNEL.values():
+        for label, value in audit.items():
+            result[c + "_" + label] = int(c == channel)*value
     exposed = result["s2_revert"]
     result.update(w_action_changed=exposed * changed, w_lists_changed=exposed * lists,
                   w_any_list_changed=exposed * int(lists > 0),

@@ -128,3 +128,26 @@ together from the response to all other preceding actions. Count changes
 of action and contributions to the net gain unconditionally, including
 zeros for paths outside each group. All of these analyses are secondary.
 The criteria for the four primary claims stand independently.
+
+### How informative is a delayed alarm?
+
+For the fixed third-stage proposal lists compute the sharp minimum and
+maximum of the two-pool signed difference in hits using only the four
+observed labels. Its minimum is the observed difference minus the number
+of unobserved positions unique to the retained lists. Its maximum adds
+the number unique to the counterfactual lists instead. Either endpoint
+can be attained by setting the corresponding unseen binary labels.
+A strictly positive minimum certifies harm. A nonpositive maximum rules
+it out. The remaining paths are unresolved without assumptions.
+
+After the paired third-stage decisions close, use all labels in these
+two pools to integrate the estimator over all 28 x 28 possible independent
+draws from those fixed proposal distributions. Its signed expectation
+must equal the full difference divided by two. The mean of its positive
+part can exceed the positive part of that expectation. Report the excess,
+the probability of a positive estimate and the respective contributions
+of false signals and missed harmful actions. Store these four quantities
+in millionths, rounded after exact enumeration per path. This calculation
+conditions on the programs, earlier draws and choice of pools. It does
+not establish accuracy for future literature. No full label vector or
+derived diagnostic is supplied to the writer or to a ranker.

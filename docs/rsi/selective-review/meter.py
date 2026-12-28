@@ -5,7 +5,13 @@ import json
 import math
 import re
 
-from writer import adapter, pin, reconstruct
+import sys
+
+_saved = sys.path[:]
+try:
+    from writer import adapter, pin, reconstruct
+finally:
+    sys.path[:] = _saved
 from rounds import ARMS, PANEL, Program, get, need, pack, sha
 
 
