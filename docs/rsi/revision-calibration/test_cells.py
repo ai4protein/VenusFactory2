@@ -114,9 +114,11 @@ class TestCells(unittest.TestCase):
             cells.numbers(b"invalid")
 
     def test_duplicate_incomplete_or_fractional_ids(self):
-        for records in (_number(1, 6), _number(1, 6) + _number(2, 6),
-                        _number(1, 6) + _number(1, 10), _number(1, 7)):
-            raw = _make(records)
+        # Every invalid full-length case would otherwise pass the row count.
+        tail = b"".join(_number(i, (i << 2) | 2) for i in range(2, 65536))
+        for first in (b"", _number(1, 10), _number(2, 6),
+                      _number(1, (101 << 2) | 3), _number(1, 6) * 2):
+            raw = _make(first + tail)
             with _pin(raw), self.assertRaises(ValueError):
                 cells.numbers(raw)
 

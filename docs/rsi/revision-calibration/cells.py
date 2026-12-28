@@ -25,8 +25,10 @@ def _open(raw):
     _need(type(raw) is bytes and sha256(raw).hexdigest() == _PIN)
     stream = _workbook(raw)
     table = offset = None
+    previous = None
     for code, body, end in _records(stream, 0, len(stream), 0x0005):
-        _need(code != _CONTINUE)
+        _need(previous != _SST or code != _CONTINUE)
+        previous = code
         if code == _BOUND:
             _need(offset is None and len(body) >= 8 and body[5] == 0)
             offset, = unpack_from("<I", body)
