@@ -1,0 +1,45 @@
+{
+  "base": "https://raw.githubusercontent.com/dqshuai/text_classification-of-biomedicine/c2aee2fba42ad8b7e5fc491570cfd7bbc9dc1e9c/",
+  "files": {
+    "a_train": {
+      "path": "word2vec_BC3_ACT/BC3_ACT_Training/bc3_act_all_records.tsv",
+      "sha256": "be9f291792fab233ab544947492dc150229d7e045eba346b78300eb749add5a3"
+    },
+    "la_train": {
+      "path": "word2vec_BC3_ACT/BC3_ACT_Training/bc3_act_gold_standard.tsv",
+      "sha256": "166f4e178b27f7ae59f24b8ade48f737d183f3108cea471afb28bd16c63d6a58"
+    },
+    "a_dev": {
+      "path": "word2vec_BC3_ACT/BC3_ACT_Development/bc3_act_all_records_development.tsv",
+      "sha256": "eb2a3fd06331079c8df5210ee05146138404bcd2e2007098c054684be7b6c2cd"
+    },
+    "la_dev": {
+      "path": "word2vec_BC3_ACT/BC3_ACT_Development/bc3_act_gold_standard_development.tsv",
+      "sha256": "ba6a9f5b86aea70a6d3752351dbd655d803ff96892f593481a479321ad4d70fe"
+    },
+    "a_test": {
+      "path": "word2vec_BC3_ACT/BC3_ACT_Test/bc3_act_all_records_test.tsv",
+      "sha256": "61afecab2737fe592a883eec3b32817b7955c609a886d5296650c957df75861a"
+    },
+    "la_test": {
+      "path": "word2vec_BC3_ACT/BC3_ACT_Test/label.txt",
+      "sha256": "11e2d87704f177f2c8934286fb5af2ca415242cfa81a94be51657a797d924f66"
+    },
+    "i_pos": {
+      "path": "word2vec_ISA/IAS/TRAIN/bc2_ppi_ias_abstract_pos.txt",
+      "sha256": "78b60e9a67e9e48342e2fb8a124ad40c92bee501de279fb589d54a5adc3391e5"
+    },
+    "i_neg": {
+      "path": "word2vec_ISA/IAS/TRAIN/bc2_ppi_ias_abstract_neg.txt",
+      "sha256": "9408697352e50fd90c5ee89928b0c3eac07e50cf839f6e8468be017400b9c07f"
+    },
+    "i_test": {
+      "path": "word2vec_ISA/IAS/TEST/ias_test_abs.txt",
+      "sha256": "b71c38fdbc45d6daa0b52426610f0aa9f212bf0a2bf55d9b80070201e3a4846c"
+    },
+    "li_test": {
+      "path": "word2vec_ISA/IAS/TEST/ias_test_pmid2label.txt",
+      "sha256": "1c0baff87bca6b38d06b95db57b3f4675c3befe5cca8d716cbb3863352682b48"
+    }
+  }
+}
