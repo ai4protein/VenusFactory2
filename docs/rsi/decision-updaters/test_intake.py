@@ -175,6 +175,12 @@ class IntakeTest(unittest.TestCase):
         self.assertEqual(sum(map(len, intake.assign(kept)[1].values())), 2)
 
     def test_calendar_and_reconciliation(self):
+        for item in (_article(1,firstPublicationDate="2009-01-15"),
+                     _article(2,firstIndexDate="2011-01-01")):
+            bad,payload = intake.reduce_row(item,SPAN)
+            self.assertFalse(bad["ok"])
+            self.assertIsNone(payload)
+            self.assertTrue(bad["i"] and bad["t"])
         spans = list(intake.spans())
         self.assertEqual(len(spans), 73)
         start = date(2009, 1, 1)
@@ -203,9 +209,14 @@ class IntakeTest(unittest.TestCase):
         self.assertEqual(intake.parse(_body([{}, {}], 3), SPAN), dict(total=3, rows=[]))
         bad = [_body([], True), _body([], -1), _body([{}], 3), _body([{}], 0),
                b'{"errorMessage":"SecretAlias"}']
-        for fields in (dict(source="bad"), dict(pmid="007"), dict(firstIndexDate="2011-01-01"),
-                       dict(firstPublicationDate="2009-01-03"), dict(id="01", pmid="01")):
+        for fields in (dict(source="bad"), dict(pmid="007"), dict(id="01", pmid="01")):
             bad.append(_body([_article(1, **fields)]))
+        for fields in (dict(firstIndexDate="2011-01-01"),dict(firstPublicationDate="2009-01-03")):
+            block = intake.parse(_body([_article(1,**fields)]),SPAN)
+            self.assertEqual(block["total"],1)
+            row,payload = block["rows"][0]
+            self.assertFalse(row["ok"])
+            self.assertIsNone(payload)
         for raw in bad:
             with self.assertRaises(ValueError):
                 intake.parse(raw, SPAN)

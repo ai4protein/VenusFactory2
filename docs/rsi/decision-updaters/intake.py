@@ -60,6 +60,11 @@ def part(r):
     return 7
 
 
+def matches(p,x,span):
+    return all(not v or str(a)<=v<=str(b)
+               for v,a,b in ((p,span[0],span[1]),(x,span[2],span[3])))
+
+
 def reduce_row(item,span):
     key = item.get("id")
     need(item.get("source")=="MED" and item.get("pmid",key)==key
@@ -72,10 +77,8 @@ def reduce_row(item,span):
                  (item.get("doi") or "").strip().casefold()).strip()
     pmc = (item.get("pmcid") or "").strip().casefold()
     p,x = day(item.get("firstPublicationDate")),day(item.get("firstIndexDate"))
-    for v,a,b in ((p,span[0],span[1]),(x,span[2],span[3])):
-        need(not v or str(a)<=v<=str(b))
     row = dict(i=hashed(key),t=hashed(title),j=venue,d=hashed(doi),c=hashed(pmc),p=p,x=x,
-               ok=item.get("isOpenAccess")=="N" and not ({"protein","proteins"} & set(words)))
+               ok=matches(p,x,span) and item.get("isOpenAccess")=="N" and not ({"protein","proteins"} & set(words)))
     group = part(row)
     payload = None
     if group<=4:
@@ -198,6 +201,7 @@ def retrieve(folder,live=False,ledger=LEDGER):
         folder.mkdir(exist_ok=True)
         opener = build_opener(Direct())
     data = []
+    outside = []
     def read(span,index):
         path = folder/f"slice-{index}.json"
         meta = dict(stage="slice",page=index,request=hashed(url(span)))
@@ -214,6 +218,10 @@ def retrieve(folder,live=False,ledger=LEDGER):
             write(dict(meta,state="ok",digest=save(path,block),total=block["total"]))
         n = block["total"]
         need(len(block["rows"])==(0 if n>SIZE else n))
+        for r,payload in block["rows"]:
+            if not matches(r["p"],r["x"],span):
+                need(not r["ok"] and payload is None)
+                outside.append(index)
         data.extend(block["rows"])
         return n
 
@@ -224,7 +232,7 @@ def retrieve(folder,live=False,ledger=LEDGER):
     report = dict(stage="complete",state="ok",records=len(rows),slices=number,
                   repeated={k:sum(n for v,n in Counter(r[k] for r in rows).items()
                                   if v and n>1) for k in "itdc"},
-                  training=len(train),groups=len(dev),later=sum(map(len,dev.values())),
+                  outside=len(outside),training=len(train),groups=len(dev),later=sum(map(len,dev.values())),
                   eligible=sum(len(g)>=16 for g in dev.values()),roster=digest(pack([train,dev])))
     if live:
         write(report)
