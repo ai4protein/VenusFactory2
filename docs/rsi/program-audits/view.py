@@ -1,7 +1,7 @@
 """Offline, aggregate-only viewer for the archived program audit.
 
-Run python -B -S view.py /path/to/new.html. The adjacent results.json
-is the only input. A destination is required and never overwritten.
+Run python -B -S view.py /path/to/new.html. Read adjacent results.json
+and diagnosis.json only. A destination is required and never overwritten.
 """
 import json
 import math
@@ -168,7 +168,7 @@ def controls():
                     f'<td id="gain-{key}"></td><td id="omit-{key}"></td>'
                     f'<td id="actions-{key}"></td></tr>')
     return ('<div class="scroll" tabindex="0" role="region" aria-label="完整面板基线表"><table>'
-            '<thead><tr><th>方法</th><th>命中数</th><th>较保留增益</th><th>逐一剔除期刊组的增益范围</th>'
+            '<thead><tr><th>方法</th><th>命中数</th><th>较保留增益</th><th>每次去掉一组后的增益范围</th>'
             f'<th>保留 / 安装 / 恢复</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -418,7 +418,65 @@ def rewards():
             f'<tbody>{rows}</tbody></table></div>')
 
 
-def render(report):
+def exploration(report, diagnosis):
+    """Summarize only public counts and scores. Do not embed the program catalog."""
+    missing = diagnosis["missing"]
+    lost, absent = missing["missing_score"], missing["missing_option"]
+    gaps, unavailable = count(lost["blocks"]), count(absent["blocks"])
+    n, blocks = report["ordinary"]["journals"], report["ordinary"]["rows"]
+    require(unavailable <= gaps <= blocks)
+    require(count(absent["journals"]) <= count(lost["journals"]) <= n)
+    # Specialists were appended in fixed order: word, word pair, character, logistic.
+    size = report["programs"]
+    catalog, scores = diagnosis["catalog"], diagnosis["scores"]
+    require(len(catalog) == len(scores) == size + 4)
+    require(diagnosis["specialist_indices"] == list(range(size, size + 4)))
+    char = diagnosis["specialist_indices"][2]
+    require(catalog[char]["mix"] == "c")
+    require(number(scores[char]) == report["full"]["comparators"]["trigram"]["hits"])
+
+    names = ("archive", "specialists", "combined")
+    methods = diagnosis["methods"]
+    columns = {}
+    for key in names:
+        item = methods[key]
+        require(len(item["steps"]) == 4)
+        columns[key] = [number(step["score"]) for step in item["steps"]] + [number(item["static"])]
+    combined = methods["combined"]
+    final, fixed = combined["steps"][-1]["chosen"], combined["static_indices"]
+    for choices in (final, fixed):
+        require(len(choices) == n and all(count(i) < len(catalog) for i in choices))
+    matches = sum(i == j for i, j in zip(final, fixed, strict=True))
+    shared = set(final) | set(fixed)
+    if len(shared) == 1:
+        index = next(iter(shared))
+        require(columns["combined"][-2] == columns["combined"][-1] == scores[index])
+        method = "字符三元组排序" if index == char else "同一份程序"
+        finding = f'两者在所有轮换中都选了{method}（从零编号的程序 <b id="combined-index">{index}</b>）。'
+    else:
+        finding = '<span id="combined-index">不同轮换中涉及多份程序。</span>'
+    rows = []
+    for i, tag in enumerate(("第 1 批", "第 2 批", "第 3 批", "第 4 批", "静态选择")):
+        suffix = str(i + 1) if i < 4 else "static"
+        cells = "".join(f'<td id="{key}-{suffix}">{columns[key][i]:.9f}</td>' for key in names)
+        rows.append(f'<tr><th scope="row">{tag}</th>{cells}</tr>')
+    return f"""<section id="exploratory">
+<div class="head"><h2><em>06</em>探索分析</h2><b>事后诊断 · 不改变主判据</b></div>
+<p>在 {blocks} 个文献块中，字符三元组排序有 <b id="missing-score">{gaps}</b> 个块的命中数超过全部 {size} 份历史程序，
+涉及 {lost["journals"]} 个期刊组。其中 <b id="missing-option">{unavailable}</b> 个块的所有程序内部选项都无法达到该分数，
+另有 <b id="option-not-selected">{gaps - unavailable}</b> 个块存在能达到该分数的选项，但没有程序选中。</p>
+<p>轮流留出一个期刊组用于检验，将其余期刊组分成四批，逐批修订。静态选择一次使用其余全部期刊组挑出一份程序。
+表中为在留出组上每两篇文献的平均命中数。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="三个候选库的四批修订与静态选择">
+<table id="exploration-table"><thead><tr><th>选择时点</th><th>历史程序（{size}）</th>
+<th>单一排序器（4）</th><th>合并（{size + 4}）</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<p class="focus">合并库第 4 批与静态选择有 <b id="combined-matches">{matches}</b> / {n} 次选中相同程序。{finding}</p>
+<p class="note">分析方案是在看到固定排序器的表现后确定的。三个库使用相同的标注文献，但评估程序的次数不同，轮换之间的训练材料也有重叠。
+最终选中已知表现好的固定排序器，不能说明智能体学会了更好地修订程序。</p>
+</section>"""
+
+
+def render(report, diagnosis):
     payload = json.dumps(project(report), allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     return f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -433,12 +491,12 @@ def render(report):
 </svg>SCIENTIST　/　程序决策复核</div>
 <div>主分析推进条件　<b id="advance"></b></div></div>
 <h1>何时值得更换文献筛选程序？</h1>
-<p>把历史上可以保留、安装或恢复的三份程序放到同一批文献上重放。每份程序从末池八篇中选两篇，命中数为其中带有索引标记的篇数。
+<p>把历史上可以保留、安装或恢复的三份程序放到同一批文献上重放。每份程序从待筛选的 8 篇文献中选出两篇，命中数为其中带有索引标记的篇数。
 这里检查的是程序之间的选择机会，历史动作来自另一项任务。</p>
 <div class="controls">{select("mode","分析视图",MODES)}<button type="button" id="reset">重置</button></div>
 <p id="mode-note" aria-live="polite"></p>
 <div class="stats">{cell("journals","期刊组数")}{cell("blocks","文献块数")}{cell("menus-per-block","每块菜单数")}{cell("rows","重放记录数")}</div>
-<p class="note">每块含 24 篇文献，分为支持、复核和末端筛选三池。每套菜单对应一次历史程序选择。
+<p class="note">每块含 24 篇文献。前 8 篇提供初步反馈，中间 8 篇用于复核，最后 8 篇用于筛选。每套菜单对应一次历史程序选择。
 三种视图共用文献，不能合并计算样本量。视图切换只改变第 01 至 03 节。</p>
 </header>
 <noscript>请启用本地 JavaScript 查看交互图表。</noscript>
@@ -491,10 +549,10 @@ def render(report):
 <p>虚线为零，向左表示命中减少，向右表示增加。各方法使用同一尺度。近零值请查阅下表。</p>
 <p>仅截距的规则使用总体信息。仅菜单的规则再区分历史菜单。第三种规则加入名单替换、排序器一致性及起始程序信息。
 三种规则都按预先规定的惩罚系数拟合。</p>
-<p class="note">四种单独排序器与起始程序 G0 直接挑选文献。留一期刊组的预测反映这批开发材料的可预测性，不能说明历史动作的因果作用。</p>
+<p class="note">四种单独排序器与起始程序 G0 直接挑选文献。在留出的期刊组上检验预测，只能反映这批开发材料的可预测性，无法说明历史动作的因果作用。</p>
 </div></div>
-<details><summary>各项命中数、净变化、剔除范围与监督规则的动作次数</summary>{controls()}
-<p class="note">剔除范围来自逐一去掉一个期刊组后的已计分差值，不重新拟合，也不代表置信区间。动作列仅对三种监督规则统计。</p>
+<details><summary>各方法的得分、增益范围与监督规则的动作次数</summary>{controls()}
+<p class="note">每次从已计分的结果中去掉一个期刊组，再计算平均增益。表中列出最小值与最大值，未重新拟合，不代表置信区间。动作列仅对三种监督规则统计。</p>
 </details></section>
 <section><h2><em>05</em>是否具备下一次同菜单反馈试验的条件？</h2>
 <p>仅依据常规抽取，共 <b id="criteria-count"></b> 项达到下限。所有条件都满足才有继续研究的依据。
@@ -506,16 +564,21 @@ def render(report):
 <p>原选择中，保留 <b id="moves-keep"></b> 次、安装 <b id="moves-install"></b> 次、恢复 <b id="moves-restore"></b> 次。
 三份程序使用同一混合规则的菜单有 <b id="common_mix"></b> 套，可恢复到 G0 的有 <b id="initial_restore"></b> 套。</p>
 <p>研究使用开发期刊组。日期相同的记录按预定顺序打破平局，不能还原真实决策时间线。本次重放没有检验新作者是否学会修订，也没有追踪行动对未来提案的影响。</p>
-</details></section></main>
+</details></section>
+{exploration(report, diagnosis)}
+</main>
 <footer>离线汇总报告 · 仅使用汇总计数和命中均值。选择框支持键盘操作，窄屏可在表格内横向滚动。</footer>
 <script type="application/json" id="data">{payload}</script><script>{SCRIPT}</script>
 </body></html>"""
 
 
 def generate(destination):
-    source = HERE / "results.json"
-    require(source.is_file() and not source.is_symlink())
-    page = render(json.loads(source.read_bytes()))
+    def load(name):
+        source = HERE / name
+        require(source.is_file() and not source.is_symlink())
+        return json.loads(source.read_bytes())
+
+    page = render(load("results.json"), load("diagnosis.json"))
     with Path(destination).open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
 
