@@ -105,6 +105,8 @@ def main():
         need(not status["advance"] and not any((HERE/n).exists() for n in (
             "programs.json","assessment.json","requests.jsonl","feedback.jsonl","attempts.jsonl")))
     verify("account_changes.py",pin)
+    if complete:
+        verify("exploratory.py",pin)
     need(snapshot()==state)
     if create:
         with LOCK.open("xb") as f:
