@@ -1,0 +1,16 @@
+{"key":"a_train","state":"requested"}
+{"digest":"be9f291792fab233ab544947492dc150229d7e045eba346b78300eb749add5a3","key":"a_train","size":3268797,"state":"received"}
+{"key":"la_train","state":"requested"}
+{"digest":"166f4e178b27f7ae59f24b8ade48f737d183f3108cea471afb28bd16c63d6a58","key":"la_train","size":25080,"state":"received"}
+{"key":"a_dev","state":"requested"}
+{"digest":"eb2a3fd06331079c8df5210ee05146138404bcd2e2007098c054684be7b6c2cd","key":"a_dev","size":5997858,"state":"received"}
+{"key":"la_dev","state":"requested"}
+{"digest":"ba6a9f5b86aea70a6d3752351dbd655d803ff96892f593481a479321ad4d70fe","key":"la_dev","size":44000,"state":"received"}
+{"key":"a_test","state":"requested"}
+{"digest":"61afecab2737fe592a883eec3b32817b7955c609a886d5296650c957df75861a","key":"a_test","size":9001245,"state":"received"}
+{"key":"i_pos","state":"requested"}
+{"digest":"78b60e9a67e9e48342e2fb8a124ad40c92bee501de279fb589d54a5adc3391e5","key":"i_pos","size":5596996,"state":"received"}
+{"key":"i_neg","state":"requested"}
+{"digest":"9408697352e50fd90c5ee89928b0c3eac07e50cf839f6e8468be017400b9c07f","key":"i_neg","size":2658695,"state":"received"}
+{"key":"i_test","state":"requested"}
+{"digest":"b71c38fdbc45d6daa0b52426610f0aa9f212bf0a2bf55d9b80070201e3a4846c","key":"i_test","size":1025985,"state":"received"}
