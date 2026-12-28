@@ -89,7 +89,10 @@ def compute():
     from project import FLOW, load
     panel=load()
     waves=read_cases()
-    info=inspect(json.loads(FLOW.read_bytes()),waves)
+    from check_screen import check
+    flow=json.loads(FLOW.read_bytes())
+    info=inspect(flow,waves)
+    check(waves,flow,info)
     info["comparison"]=development(panel,waves)
     return info
 
