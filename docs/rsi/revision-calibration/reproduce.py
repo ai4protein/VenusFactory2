@@ -55,6 +55,8 @@ def tests(wheel):
 
 
 def audit():
+    import reader_check
+    reader_check.audit()
     import assess
     import costs
     import release

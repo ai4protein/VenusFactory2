@@ -69,7 +69,7 @@ def verify(panel_pin,lock):
     files = {k:(HERE/k).read_bytes() for k in OUTPUTS}
     need({k:sha(raw) for k,raw in files.items()}==lock["outputs"])
     rows = lambda name: list(map(json.loads,files[name].splitlines()))
-    receipts,events,attempts = (rows(n) for n in OUTPUTS[:3])
+    receipts,attempts,events = (rows(n) for n in OUTPUTS[:3])
     need(len(receipts)==len(events)==36 and len(attempts)==72)
     for group in range(12):
         for j in range(3):
