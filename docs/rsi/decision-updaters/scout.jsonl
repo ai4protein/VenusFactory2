@@ -1,0 +1,4 @@
+{"http": null, "kind": "ValueError", "size": 1000, "state": "failed", "utc": "2026-12-28T11:27:57.843835+00:00", "year": 2007}
+{"digest": "9b6c99d52e030a5544697681a714d9e6af76197dfdc0f14b337f997ea54fc269", "hits": 37892, "http": 200, "size": 1, "state": "ok", "utc": "2026-12-28T11:27:59.891267+00:00", "year": 2008}
+{"digest": "83123959ad8baa594ce5e764d9149d0d3a11f049f2f37a7609311d668c84c984", "hits": 42409, "http": 200, "size": 1, "state": "ok", "utc": "2026-12-28T11:28:01.906392+00:00", "year": 2009}
+{"digest": "578e8281335077c90580e86abe710d07365185ab043e3df4cc68b5a27f06a0db", "hits": 93160, "http": 200, "size": 1, "state": "ok", "utc": "2026-12-28T11:28:03.934678+00:00", "year": 2010}
