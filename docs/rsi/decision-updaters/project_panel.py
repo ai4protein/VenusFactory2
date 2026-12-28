@@ -2,7 +2,8 @@
 from math import exp
 import sys
 
-from intake import HERE, cache, digest, hashed, need, pack, retrieve, save
+from intake import HERE, digest, hashed, need, pack, save
+from multiple import retrieve
 sys.path.insert(0,str(HERE.parent/"revision-calibration"))
 from title_models import _logistic, _dot, _norm
 sys.path.pop(0)
@@ -66,7 +67,7 @@ def build(data, train, groups):
 
 if __name__=="__main__":
     need(sys.argv[1:]==["--project"])
-    panel,flow = build(*retrieve(cache()))
+    panel,flow = build(*retrieve())
     save(HERE/"development.json",panel)
     save(HERE/"flow.json",flow)
     print(pack(flow).decode())

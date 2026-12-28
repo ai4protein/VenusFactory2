@@ -97,7 +97,7 @@ def parse(raw,span):
     return dict(total=n,rows=[] if n>SIZE else [reduce_row(v,span) for v in items])
 
 
-def fetch(opener,span,index,log=write,sleep=time.sleep):
+def fetch(opener,span,index,log=write,sleep=time.sleep,parser=parse):
     key = url(span)
     for attempt in range(1,5):
         meta = dict(page=index,stage="request",attempt=attempt,request=hashed(key))
@@ -124,7 +124,7 @@ def fetch(opener,span,index,log=write,sleep=time.sleep):
                 if length and int(length)!=len(raw):
                     raise OSError("Incomplete response")
                 meta.update(length=len(raw),response=digest(raw))
-            block = parse(raw,span)
+            block = parser(raw,span)
         except Exception as exc:
             if isinstance(exc,OSError):
                 pause = 2**attempt
