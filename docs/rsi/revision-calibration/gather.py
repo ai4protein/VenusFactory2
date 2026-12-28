@@ -52,7 +52,7 @@ def features(data, batch, rows):
 def vectors(selected, rows, directory, events, live):
     guard(selected, rows)
     ledger = [json.loads(line) for line in events.read_bytes().splitlines()]
-    commits = {r["batch"]:r["projection"] for r in ledger if r["stage"]=="vectors"}
+    commits = {r["batch"]:r["projection"] for r in ledger if r.get("stage")=="vectors"}
     audit = lambda r: log(events,r)
     sender = Capture() if live else None
     keys = ordered("vf-title-02/", [i for p in ALLOWED for i in selected[p]])

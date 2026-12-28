@@ -110,8 +110,8 @@ def restore(wheel, cache, events):
     groups = json.loads(checked(BASE/"groups.json",flow["groups_pin"]))
     need(len(refused) == flow["prior_ids"] and len(prior) == flow["prior_titles"])
     ledger = list(map(json.loads, checked(BASE/"retrieval.jsonl",LEDGER).splitlines()))
-    counts = [r for r in ledger if r["stage"] == "metadata" and r["state"] == "ok"]
-    pins = [r for r in ledger if r["stage"] == "progress"]
+    counts = [r for r in ledger if r.get("stage") == "metadata" and r["state"] == "ok"]
+    pins = [r for r in ledger if r.get("stage") == "progress"]
     need([r["batch"] for r in counts] == [r["batch"] for r in pins] == list(range(218)))
     rows = check_chunks(cache,batch,{j:(c["requested"],p["response"])
                                      for j,(c,p) in enumerate(zip(counts,pins,strict=True))})
