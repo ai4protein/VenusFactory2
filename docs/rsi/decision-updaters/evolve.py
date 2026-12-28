@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import traceback
+import provenance
 
 from author import FIELDS, Stack, decode, prompt
 from panels import ARMS, HERE, LIB, PUBLIC, feedback, load, need, pack, paired, save, sha
@@ -20,8 +21,10 @@ def signature(pin):
     path = LIB/"agent/scientist/evidence_lab"
     paths = [path/name for name in ("decision_updater.py","offline_replay.py","return_policy.py")]
     paths += [HERE/name for name in (
-        "design.md","sampling.md","identifiers.md","multiple.py","intake.py","authorship.md","clarifications.md","author.py","evolve.py","project_panel.py","check_forecast.py",
+        "design.md","sampling.md","identifiers.md","recovery.md","recover.py","multiple.py","intake.py","authorship.md","clarifications.md","author.py","evolve.py","project_panel.py","check_forecast.py",
         "oracle.py","check_ridge.py","verify_screen.py","panels.py","screen.py","assess.py")]
+    paths += [PUBLIC/"revision-calibration/title_models.py",PUBLIC/"program-audits/collect.py",
+              HERE/"filtered.py",HERE/"provenance.py"]
     paths += [PUBLIC/"catalog-review"/n for n in ("access.py","adapter.py")]
     paths += [PUBLIC/n for n in adapter.PINS]
     return sha(pack({p.relative_to(HERE.parents[2]).as_posix():sha(p.read_bytes()) for p in paths}
@@ -82,6 +85,7 @@ def verify(pin,lock):
         for j in range(3):
             row = receipts[group*3+j]
             start,end = attempts[group*6+j],attempts[group*6+j+3]
+            provenance.check(row["usage"],row["total_source"])
             need(start["name"]==end["name"]==row["case"])
             need(start["event"]=="reserved" and end["event"]==row["status"])
             need(start["prompt_digest"]==row["request"] and end["digest"]==sha(adapter.wire(row)))
@@ -112,7 +116,8 @@ def dispatch(out,pin,method):
         def send(jobs):
             need(signature(pin)==method)
             return adapter.wave(meter,jobs,out/"requests.jsonl")
-        results = run(panel,send,record)
+        with provenance.annotate(adapter,meter):
+            results = run(panel,send,record)
         save(out/"programs.json",results)
         adapter.accounting(out/"requests.jsonl")
         need(signature(pin)==method)

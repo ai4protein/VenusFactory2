@@ -89,9 +89,32 @@ def cache():
     return base.cache().parent/"decision-updater-issn"
 
 
+def receipts(log):
+    """Keep assembled pages distinct from actual HTTP responses."""
+    chunks,regular = [],[]
+    ordinal = 0
+    for item in log:
+        if item["stage"]!="assembled":
+            regular.append(item)
+            continue
+        import recover
+        chunks.extend(base.paired(regular))
+        ordinal += 1
+        need(item["ordinal"]==ordinal and item["page"]==len(chunks)+1)
+        recover.trigger(regular,item["page"],item["request"])
+        recover.receipt(item,list(map(json.loads,recover.CHILDREN.read_bytes().splitlines())))
+        chunks.append(item)
+        regular = []
+    chunks.extend(base.paired(regular))
+    need([r["page"] for r in chunks]==list(range(1,len(chunks)+1)))
+    if ordinal and log[-1]["stage"]=="complete":
+        need(len(base.paired(list(map(json.loads,recover.CHILDREN.read_bytes().splitlines()))))==ordinal*2)
+    return chunks
+
+
 def retrieve(live=False):
     log = list(map(json.loads,NEW.read_bytes().splitlines())) if NEW.exists() else []
-    chunks = base.paired(log)
+    chunks = receipts(log)
     finished = [e for e in log if e["stage"]=="complete"]
     need(len(finished)==int(not live))
     spans = leaves()
@@ -108,7 +131,10 @@ def retrieve(live=False):
         meta = dict(stage="slice",page=n,previous=prior["page"],request=prior["request"])
         if n<=len(chunks):
             receipt = chunks[n-1]
-            need(all(receipt[k]==v for k,v in meta.items()))
+            need(all(receipt[k]==meta[k] for k in ("page","previous","request")))
+            if receipt["stage"]=="assembled":
+                import recover
+                recover.reconstruct(receipt,folder)
             raw = dest.read_bytes()
             need(receipt["digest"]==digest(raw) and receipt["total"]==prior["total"])
             block = json.loads(raw)

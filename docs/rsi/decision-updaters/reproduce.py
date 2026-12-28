@@ -59,7 +59,7 @@ def receipts():
     need(end["stage"]=="complete" and end["state"]=="ok" and end["records"]==EXPECTED)
     import multiple
     rechecked = list(map(json.loads,multiple.NEW.read_bytes().splitlines()))
-    projected = paired(rechecked)
+    projected = multiple.receipts(rechecked)
     need(end["eligible"]==10 and end["outside"]==1)
     for i,(row,(_,prior)) in enumerate(zip(projected,multiple.leaves(),strict=True),1):
         need(row["page"]==i and row["previous"]==prior["page"])
