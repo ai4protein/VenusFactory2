@@ -161,7 +161,12 @@ circular rotations as a sensitivity analysis. Neighboring blocks are
 coupled for rotated comparisons. Treat those intervals as descriptive
 summaries of the fixed pairs, not uncertainty under fresh reassignment.
 Use exact rational arithmetic in all decisions. Do not count a displayed
-zero due to rounding as a tie.
+zero due to rounding as a tie. All bootstrapped block means are
+rounded to the nearest trillionth before resampling only. Decisions and
+feasibility conditions use the exact values. For the additional mean
+effect following harm, divide the unconditional both-minus-neither mean
+by the observed fraction harmed. This is an identity because the rules
+coincide whenever the observed gap is zero.
 
 ## Reassignment and audit details
 
