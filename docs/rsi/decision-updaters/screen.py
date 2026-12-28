@@ -32,6 +32,7 @@ def comparator(journal,prior,k):
 
 def count(panel,waves,k):
     total = {tag:[0,0,0] for tag in ("win","harm","exercised")}
+    specific = [[0]*3 for _ in PARENTS]
     changed = altered = available = 0
     base,oracle = [],[]
     journal_rows = [g for group in panel["waves"] for g in group]
@@ -39,11 +40,13 @@ def count(panel,waves,k):
         for true,reassigned in wave:
             for original,donor in zip(true,reassigned,strict=True):
                 flags = {tag:set() for tag in total}
+                individual = [set() for _ in PARENTS]
                 different = flipped = displaced = False
                 for event,other in zip(original[k],donor[k],strict=True):
                     need(event.screen==other.screen)
                     a,b = event.losses_by_action(),other.losses_by_action()
-                    moves = {event.screen.parent_choice(p) for p in PARENTS}
+                    chosen = [event.screen.parent_choice(p) for p in PARENTS]
+                    moves = set(chosen)
                     for role in a:
                         w,h = marked(a,role)
                         if w:
@@ -52,19 +55,25 @@ def count(panel,waves,k):
                             flags["harm"].add(role)
                             if role in moves:
                                 flags["exercised"].add(role)
+                                for taken,seen in zip(chosen,individual,strict=True):
+                                    if taken==role:
+                                        seen.add(role)
                     different |= winners(a)!=winners(b)
                     flipped |= any((m in winners(a))!=(m in winners(b)) for m in moves)
                     displaced |= "restore" in a
                 for tag,options in flags.items():
                     for role in options:
                         total[tag][ACTIONS.index(role)] += 1
+                for counts,seen in zip(specific,individual,strict=True):
+                    for role in seen:
+                        counts[ACTIONS.index(role)] += 1
                 changed += different
                 altered += flipped
                 available += displaced
                 base.append(comparator(journal_rows[len(base)],panel["prior"],k))
                 oracle.append(mean(map(float,(min(v.losses) for v in original[k]))))
     means = [mean(col) for col in zip(*base,strict=True)]
-    return dict(total,best_changed=changed,regret_changed=altered,displaced=available,
+    return dict(total,specific=specific,best_changed=changed,regret_changed=altered,displaced=available,
                 room=min(means)-mean(oracle),baselines=means,oracle=mean(oracle))
 
 
@@ -74,7 +83,7 @@ def inspect(panel):
     numeric = [count(panel,waves,k) for k in range(2)]
     alternate = verify(panel)
     for first,second in zip(numeric,alternate,strict=True):
-        for key in ("best_changed","regret_changed","win","harm","exercised"):
+        for key in ("best_changed","regret_changed","win","harm","exercised","specific"):
             need(first[key]==second[key])
         need(abs(first["room"]-second["room"])<1e-10)
     halves = [[len(half[0]) for half in wave] for wave in waves]
@@ -88,6 +97,8 @@ def inspect(panel):
         for key,bound in (("win",12),("harm",12),("exercised",8)):
             for role,n in zip(ACTIONS,info[key],strict=True):
                 criteria[f"{k}_{role}_{key}"] = n>=bound
+        for i,role in enumerate(ACTIONS):
+            criteria[f"{k}_{role}_within_parent"] = max(v[i] for v in info["specific"])>=8
         for key in ("room","oracle"):
             info[key] = round(info[key],12)
         info["baselines"] = [round(v,12) for v in info["baselines"]]

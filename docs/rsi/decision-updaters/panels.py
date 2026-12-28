@@ -87,7 +87,7 @@ def paired(panel,validate=True):
             real,rotated = [],[]
             for i,s in enumerate(group):
                 real.append(make(s,s,panel["prior"],validate))
-                rotated.append(make(s,group[(i+1)%len(group)],panel["prior"],validate))
+                rotated.append(make(s,group[(i-1)%len(group)],panel["prior"],validate))
             wave.append((real,rotated))
         waves.append(wave)
     return waves
@@ -118,10 +118,11 @@ def evaluate(rule, support, target, check=False, parents=PARENTS, mode="warm"):
     return scores
 
 
-def summary(scores):
+def summary(scores,raw=False):
     """Loss, missed gains, bad installs, bad restores, total regret and action counts."""
-    columns = [round(10000*mean(mean(t[i] for t in group) for group in scores),5)
-               for i in range(4,9)]
+    columns = [10000*mean(mean(t[i] for t in group) for group in scores) for i in range(4,9)]
+    if not raw:
+        columns = [round(v,5) for v in columns]
     counts = Counter(t[3] for group in scores for t in group)
     return [*columns,*[counts[a] for a in ACTIONS]]
 
@@ -137,7 +138,7 @@ def feedback(rule,wave,arm,previous=None,check=True):
     reports = {"active":summary(rows),
                "parent":summary(evaluate(rule,support,target,mode="parent")),
                "cold":summary(evaluate(rule,support,target,mode="cold")),
-               "ridge":summary(evaluate(RIDGE,support,target,check,parents=("average",)))}
+               "ridge":summary(evaluate(RIDGE,support,target,check))}
     breakdown = {}
     for k in range(2):
         for s in range(2):

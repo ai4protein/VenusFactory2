@@ -34,7 +34,7 @@ def measure(rule,wave):
     return dict(loss=performance,A=diff(averages(original),performance),
                 F=diff(averages(wrong),performance),C=diff(averages(cold),performance),
                 action=change(original),content=change(wrong),presence=change(cold),
-                report=summary(warm))
+                report=summary(warm,raw=True))
 
 
 def static(panel,g):
@@ -87,8 +87,8 @@ def review(before,event,measure_rule):
     was = values["incumbent"][0]
     now = values[winner][0]
     harm = was-best if winner=="incumbent" else max(0.0,now-was)
-    return dict(state="valid",move=submission["move"],alternatives=values,harm=rounded(harm),
-                regret=rounded(now-best),forecast=submission["prediction"],
+    return dict(state="valid",move=submission["move"],alternatives=values,harm=harm,
+                regret=now-best,forecast=submission["prediction"],
                 met=values["offer"][predicted]<values["incumbent"][predicted])
 
 
@@ -108,6 +108,7 @@ def comparison(by_arm,control_loss,numeric,complete):
             tests[metric+"_"+arm] = gain-change(arm,metric)>1e-12
     for key,value in control_loss.items():
         tests["beat_"+key] = outcome("matched",3,"loss")<value-1e-12
+    changes["C"] = {a:rounded(SCALE*change(a,"C")) for a in ARMS}
     return dict(gain=changes,tests=tests,advance=all(tests.values()))
 
 

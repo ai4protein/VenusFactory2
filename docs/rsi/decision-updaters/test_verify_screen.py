@@ -23,6 +23,7 @@ def make(wave, prior=(500000, 500000)):
 
 
 ZERO = dict(win=[0]*3, harm=[0]*3, exercised=[0]*3,
+            specific=[[0]*3 for _ in range(3)],
             best_changed=0, regret_changed=0, room=0.0)
 
 
@@ -38,19 +39,35 @@ class Screen(unittest.TestCase):
         # parent two switches. J is the best fixed choice across journals.
         self.assertEqual(both, [
             dict(win=[8, 8, 8], harm=[8, 8, 8], exercised=[8, 8, 8],
+                 specific=[[8, 0, 0], [0, 8, 8], [0, 8, 8]],
                  best_changed=16, regret_changed=16, room=19/288),
             ZERO])
 
-    def test_donor_successor_within_odd_half(self):
+    def test_donor_sends_to_successor_within_odd_half(self):
         # Only the first receiver in the larger half can change its
-        # optimum. The successor has four hits, the predecessor none.
+        # optimum. Its predecessor has four hits and its successor none.
         wave = [[episode(4), episode(0)], [episode(4), episode(0)],
-                [episode(0), episode(4)], [tied(4), episode(4)],
-                [tied(0), episode(4)]]
+                [episode(0), episode(4)], [tied(0), episode(4)],
+                [tied(4), episode(4)]]
         a, b = verify(make(wave))
         self.assertEqual((a["best_changed"], a["regret_changed"]), (4, 4))
         self.assertEqual((b["best_changed"], b["regret_changed"]), (0, 0))
         self.assertEqual(a["win"], [8, 4, 4])
+
+    def test_parent_order_and_union(self):
+        # The bases agree at 1/2. H = 2/3 earns b = 5/36 and c = -4/36.
+        # Only average installs. Each count spans both identical starts.
+        p = [250000] * 4 + [500000] * 12
+        y = [0, 0, 1, 1] + [1] * 4 + [1, 0, 0, 0]
+        a, b = verify(make([[[p, y + [0] * 4], [p, y + [1] * 4]]]))
+        self.assertEqual(a["specific"], [[0, 4, 0], [0, 0, 0], [0, 0, 0]])
+        self.assertEqual(b["specific"], [[0, 0, 0], [4, 0, 0], [4, 0, 0]])
+        self.assertEqual(a["exercised"], [0, 4, 0])
+        self.assertEqual(b["exercised"], [4, 0, 0])
+        # With c = -1/36, discount now installs too. Recent still keeps.
+        y[-1] = 1
+        a = verify(make([[[p, y + [0] * 4], tied(0)]]))[0]
+        self.assertEqual(a["specific"], [[0, 4, 0], [0, 0, 0], [0, 4, 0]])
 
     def test_mixture_of_forecasts(self):
         # Across targets with frequencies 1/4 and 1/2 the best fixed
@@ -72,6 +89,7 @@ class Screen(unittest.TestCase):
         a, b = verify(make([[gain, loss]], (820000, 630000)))
         self.assertEqual(a, ZERO | dict(win=[0, 4, 0], harm=[4, 0, 0]))
         self.assertEqual(b, ZERO | dict(win=[4, 0, 0], harm=[0, 4, 0],
+                                        specific=[[0, 4, 0] for _ in range(3)],
                                         exercised=[0, 4, 0]))
         loss[0][-4:] = [710001] * 4
         below = verify(make([[gain, loss]], (820000, 630000)))[1]
