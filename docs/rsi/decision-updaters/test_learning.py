@@ -32,6 +32,12 @@ class HistorySizeTests(unittest.TestCase):
             report = learning.study(example(8))
         self.assertEqual(report["sizes"],[[n]*4 for n in (2,2,3,4)])
         self.assertEqual(report["targets"],[4]*4)
+        from account_changes import fixed
+        panel = example(8)
+        accounting = fixed(panel,learning.paired(panel),report)
+        self.assertEqual(set(accounting),set(learning.METHODS))
+        self.assertEqual(accounting["presence"][1]["F"],0)
+        self.assertEqual(accounting["ridge"][0]["linked"]["pairs"],6*16)
         for result in report["results"]:
             self.assertEqual(result["intervals"]["presence_F"],[0,0,0])
             for curve in result["curves"].values():

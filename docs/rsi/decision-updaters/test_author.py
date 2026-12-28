@@ -62,6 +62,8 @@ class AuthorTests(unittest.TestCase):
             if line["line"]==1:
                 self.assertEqual(line["active"][3],line["active"][4])
         report = assess(panel,results,records)
+        from account_changes import authored
+        self.assertEqual(len(authored(paired(panel)[3],results,report["qualification"])),9)
         self.assertEqual(report["accounting"]["all"]["usage"]["total_tokens"],432)
         self.assertEqual(report["accounting"]["all"]["valid"],33)
         self.assertEqual([len(r["tables"]["matched"]) for r in report["rounds"]],[2,3,4])

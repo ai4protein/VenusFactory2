@@ -24,7 +24,8 @@ def signature(pin):
         "design.md","sampling.md","identifiers.md","recovery.md","recover.py","multiple.py","intake.py","authorship.md","clarifications.md","author.py","evolve.py","project_panel.py","check_forecast.py",
         "oracle.py","check_ridge.py","verify_screen.py","panels.py","screen.py","assess.py")]
     paths += [PUBLIC/"revision-calibration/title_models.py",PUBLIC/"program-audits/collect.py",
-              HERE/"filtered.py",HERE/"provenance.py"]
+              HERE/"filtered.py",HERE/"provenance.py",HERE/"changes.md",HERE/"account_changes.py",
+              HERE/"history-size.md",HERE/"learning.py"]
     paths += [PUBLIC/"catalog-review"/n for n in ("access.py","adapter.py")]
     paths += [PUBLIC/n for n in adapter.PINS]
     return sha(pack({p.relative_to(HERE.parents[2]).as_posix():sha(p.read_bytes()) for p in paths}
