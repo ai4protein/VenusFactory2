@@ -1,0 +1,21 @@
+# Secondary question about learning from approval errors
+
+This test was added during historical metadata acquisition. Neither allocation nor numerical counts had been released. It cannot replace or rescue the frozen primary contrasts. It reuses the same papers, proposals and support groups. It does not supply an independent replication.
+
+The primary selector accumulates empirical losses with a fixed veto. Here the acceptance and return thresholds themselves change. A large apparent advantage on the initial review may repeatedly fade on a second sample, or an initially poor offer may repeatedly recover. Learn the mean discrepancy for each action separately and measure its consequences for the next program choice. No new search, model calls, tuning or extra evidence.
+
+## Forward rule
+
+Keep the same G0 and the same three submitted whole programs. Start each lineage and arm from a fresh stack containing G0. Use strict admission and warm retention throughout. At each wave divide its four training groups in release order. Screen on the first two. Independently follow up on the other two. For accept and, when feasible, return to the most recent stack predecessor, let m be the total screen loss of the incumbent minus that of the alternative. These are totals over 12 targets in units of 1/2400. Hold has score zero. For each feasible alternative use
+
+    score(action) = m + sum(previous follow-up gain - previous m) / (1 + n)
+
+where n is the number of earlier waves in that lineage where this action was available. The added one is a single zero-residual observation. Pick the largest score, breaking ties in order hold, return, accept. Accept pushes the offer. Return pops. Hold rejects the offer. After binding the decision, evaluate **every** available contrast against the same old incumbent on the two follow-up groups. These include refused offers and unchosen returns. Update residuals for the next generation only. Compare each accepted or returned alternative to holding for the wrong-switch count. A rejection is a missed improvement when a feasible alternative scores strictly better on follow-up. Count errors before any correction of the next choice.
+
+Raw uses the same two groups per stage and records follow-up but never adjusts either score. Rotated estimates residuals with distorted follow-up only. Move h1,h2 as a pair one place forward in group and row order within each k among the 12 follow-up targets of each wave. Recompute their trial, keep and losses under the receiving support and prefix. No shift of the first two groups, support, or held data. Compare the three independently evolving stacks and report common-parent decisions where the offset alone changed a choice. Record the number of actual pair changes. G1 must agree exactly. Returns can first influence their own later threshold at G3 and only with a predecessor available. No claim about learning to return if there is no such opportunity.
+
+## Readout
+
+Lock all stacks and residuals from development before test scoring. Report G0-G3 held losses under learned, raw and rotated rules, per-generation regret and wrong accepts, wrong returns and missed improvements against the available held options. For aligned title report G3 versus raw and rotated, both corresponding differences at G2, all three consecutive gains, and change in both paired advantages from G2 to G3. Use the same grouped bootstrap as in the primary analysis. Include other arms and endpoints as diagnostics. For evidence of a growing benefit require positive lower bounds for all nine contrasts on both tasks, with action divergence from both controls. No inference of continued growth if a required contrast has no behavioral variation. Equal observed choices do not establish that adjusted scores were numerically equal.
+
+Counterfactual feedback is available for all options under this prediction loss. The adjustment deliberately pools errors by action within a lineage despite changes in program identity. The decision stack, including which alternatives remain feasible, may differ between controls. The writer does not receive these decisions. At most two prior feedback batches can affect a decision. This test measures a particular learned correction to an approval rule, not unconstrained recursive improvement.
