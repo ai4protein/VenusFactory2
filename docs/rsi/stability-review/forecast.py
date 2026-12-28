@@ -62,11 +62,11 @@ def forecast(key, raw):
     program, group = json.loads(key), json.loads(raw)
     support, targets = group["support"], group["targets"]
     need(len(support) == 4 and len(targets) == 6)
-    examples = tuple(case(2025, "s", i, row) for i,row in enumerate(support))
+    examples = tuple(case("support", "s", i, row) for i,row in enumerate(support))
     prepared = freeze(Rule(program), examples)
     rows = []
     for i, row in enumerate(targets):
-        target = case(2025, "t", i, row)
+        target = case("target", "t", i, row)
         pending = prepared.observe(target.signals)
         e = pending.entry
         k = pending.trial(target.trial)

@@ -26,7 +26,9 @@ def pin():
 
 
 def interval(lo, hi, stage):
-    q = QUERY.format(YEAR)+f" AND FIRST_PDATE:[{lo} TO {hi}]"
+    year = lo.year
+    need(hi.year == year)
+    q = QUERY.format(year)+f" AND FIRST_PDATE:[{lo} TO {hi}]"
     cursor, total, seen = "*", None, {}
     rows = []
     for j in range(60):
@@ -39,14 +41,14 @@ def interval(lo, hi, stage):
         records = data.get("resultList", {}).get("result", [])
         for record in records:
             need(record["source"] == "MED")
-            raw = intake.fields(record, YEAR)
+            raw = intake.fields(record, year)
             flag = record.get("isOpenAccess")
             # Mark missing flags for exclusion, retaining the row in deduplication.
             row = (*raw[:-1], (raw[-1], int(flag == "Y") if flag in ("Y", "N") else -1))
             key = row[0][0]
             need(key.isdecimal() and seen.setdefault(key, row) == row)
             rows.append(row)
-        log("page", stage=stage, year=YEAR, page=j, n=len(records), expected=count,
+        log("page", stage=stage, year=year, page=j, n=len(records), expected=count,
             cumulative=len(rows), distinct=len(seen))
         need(len(seen) <= total)
         nxt = data.get("nextCursorMark")
@@ -54,7 +56,7 @@ def interval(lo, hi, stage):
             break
         cursor = nxt
     if len(seen) < total:
-        log("subdivide", stage=stage, year=YEAR, expected=total, returned=len(rows),
+        log("subdivide", stage=stage, year=year, expected=total, returned=len(rows),
             distinct=len(seen), start=str(lo), end=str(hi))
         need(lo < hi)
         middle = lo+timedelta(days=(hi-lo).days//2)
@@ -63,7 +65,7 @@ def interval(lo, hi, stage):
         rows = left+right
         all_rows = {r[0][0]: r for r in rows}
         need(len(rows) == len(all_rows) == total and all(all_rows.get(k) == v for k,v in seen.items()))
-    return intake.reconcile(rows, total, stage, YEAR)
+    return intake.reconcile(rows, total, stage, year)
 
 
 def month(m):

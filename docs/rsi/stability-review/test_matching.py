@@ -30,6 +30,17 @@ class Population(TestCase):
                         self.assertEqual(block["support"], [expected]*4)
                         self.assertEqual(block["targets"], [expected]*6)
 
+    def test_historical_pivot_preserves_membership_and_counts_removals(self):
+        pool = sample(330)
+        earlier = {key:[(d.replace("2025", "1986" if d[5:7]=="01" else "1997"),k,x,y)
+                       for d,k,x,y in rows] for key,rows in pool.items()}
+        data, info = matching.allocate(earlier, pivot="1992-01-01")
+        self.assertEqual((data,info),matching.allocate(pool))
+        self.assertEqual(info["groups_per_task"],33)
+        for row in info["allocation_counts"]:
+            self.assertEqual(row["shared"],0)
+            self.assertEqual(row["selected"]+row["reused"],330)
+
     def test_global_signature_overlap(self):
         pool = sample(320)
         one, two = list(pool)[:2]

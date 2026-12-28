@@ -6,7 +6,7 @@ import sys
 
 from forecast import sources, loss, verified
 from access import need, pack, sha
-from collect import pin
+from seasons import pin
 from audit_memory import audit
 from agent.scientist.evidence_lab.upgrade_memory import initial
 

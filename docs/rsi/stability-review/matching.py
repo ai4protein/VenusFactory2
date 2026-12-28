@@ -15,11 +15,11 @@ SIZE = (4, 6)
 LIMIT = 128
 
 
-def allocate(pool):
+def allocate(pool, *, pivot="2025-06-01"):
     rows = defaultdict(list)
     for outlet, records in pool.items():
         for item in records:
-            rows[int(item[0][5:7] > "05"), outlet].append(item)
+            rows[int(item[0] >= pivot), outlet].append(item)
     candidates = defaultdict(set)
     first, shared = {}, defaultdict(set)
     for key, values in rows.items():
@@ -47,6 +47,7 @@ def allocate(pool):
     counts = [len(candidates[p]) for p in range(2)]
     queues = [sorted(candidates[p], key=rank, reverse=True) for p in range(2)]
     selected = [[], []]
+    removed = [dict(selected=0, reused=0, shared=0) for p in range(2)]
     n = 0
     for i in range(LIMIT):
         remaining = list(SIZE)
@@ -61,7 +62,11 @@ def allocate(pool):
             selected[p].append(key)
             remaining[p] -= 1
             for side, other in rivals[key] | {(0, key[1]), (1, key[1])}:
-                candidates[side].discard((side, other))
+                if (side,other) in candidates[side]:
+                    reason = ("selected" if key == (side,other) else
+                              "reused" if key[1] == other else "shared")
+                    removed[side][reason] += 1
+                    candidates[side].remove((side,other))
         if sum(remaining):
             break
         n += 1
@@ -73,6 +78,10 @@ def allocate(pool):
     per = n // len(tasks) if tasks else 0
     stats = dict(candidates=counts, complete=n, tasks=tasks, groups_per_task=per,
                  unused=n-per*len(tasks))
+    for p, record in enumerate(removed):
+        record["remaining"] = len(candidates[p])
+        need(sum(record.values()) == counts[p])
+    stats["allocation_counts"] = removed
     result = {task: [] for task in tasks}
     outlets, signatures = set(), set()
     for i in range(per*len(tasks)):
