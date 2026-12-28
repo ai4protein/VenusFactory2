@@ -112,10 +112,13 @@ def reduce_row(item,month):
     return row,payload
 
 
-def parse(raw,month,seen,total):
+def parse(raw,month,seen,total,allow_zero=False):
     obj = json.loads(raw)
     need(not obj.get("error") and not obj.get("errorMessage"))
     count = obj["hitCount"]
+    if allow_zero and type(count) is int and count==0:
+        need(seen==0 and total is None and obj["resultList"] in ({},{"result":[]}))
+        return dict(next=None,total=0,rows=[])
     need(type(count) is int and 0<count<1000000 and total in (None,count))
     rows = obj["resultList"]["result"]
     need(type(rows) is list and 0<len(rows)==min(count-seen,SIZE))
@@ -154,8 +157,10 @@ def request(opener,month,index,cursor,seen,total,write=audit,sleep=time.sleep,ex
                     raise OSError("Incomplete response")
                 meta.update(length=len(raw),response=digest(raw))
             body = json.loads(raw)
-            meta.update(expected=total,found=body.get("hitCount"),size=len(body.get("resultList",{}).get("result",[])))
-            block = parse(raw,month,seen,total)
+            reported = body.get("hitCount")
+            meta.update(expected=total,found=reported if type(reported) is int and
+                        0<=reported<1000000 else None,size=len(body.get("resultList",{}).get("result",[])))
+            block = parse(raw,month,seen,total,allow_zero=expression is not None)
         except Exception as exc:
             if isinstance(exc,OSError):
                 pause = 2**attempt
