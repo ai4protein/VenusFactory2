@@ -14,7 +14,7 @@ sys.path.pop(0)
 
 
 def signature(panel_pin):
-    paths = [HERE/name for name in ("PROTOCOL.md","SAMPLING.md","rounds.py","brief.py",
+    paths = [HERE/name for name in ("PROTOCOL.md","AMENDMENT.md","SAMPLING.md","rounds.py","brief.py",
                                     "evolve.py","release.py","oracle.py","assess.py",
                                     "diagnostics.py","contrast.py","title_models.py")]
     paths += [LIB/"agent/scientist/evidence_lab"/name for name in (
@@ -30,12 +30,13 @@ def run(panel,send,record):
     stacks = {k:Stack() for k in keys}
     paths = {k:dict(line=k[0],arm=k[1],programs=[stacks[k].current.export()],decisions=[])
              for k in keys}
+    last = dict.fromkeys(keys)
     for g,indices in enumerate(order,1):
         wave = [panel[j] for j in indices]
         work = {}
         for key,stack in stacks.items():
             line,arm = key
-            info,audit = history(stack,wave,arm,audit=True)
+            info,audit = history(stack,wave,arm,audit=True,last=last[key])
             message = prompt(stack,info)
             case = f"revision-{line}-{arm}-{g}"
             work[key] = case,message,FIELDS,lambda fields,s=stack:decode(s,fields)
@@ -51,6 +52,7 @@ def run(panel,send,record):
                 status,rule = row["status"],row["rule"]
                 need(status in ("valid","invalid_expression","failed_delivery"))
                 need((status=="valid")== (rule is not None))
+                last[key] = (stacks[key],rule) if rule is not None else None
                 if rule is not None:
                     need(rule["prediction"] in ("yield","adoption","refusal","reversal","regret"))
                     stacks[key] = stacks[key].revise(rule["move"],Program(rule["program"]))

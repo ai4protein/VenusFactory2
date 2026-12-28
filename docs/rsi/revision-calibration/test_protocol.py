@@ -94,7 +94,7 @@ class Decisions(TestCase):
                 g = int(key[-1])
                 result = None
                 if g!=3:
-                    result = parser(dict(mix="1",gate="v",prediction="yield",
+                    result = parser(dict(mix=("x" if g==2 else "1"),gate="v",prediction="yield",
                                          move={1:"install",2:"keep",4:"restore"}[g]))
                 rows.append(dict(case=key,request=sha(body.encode()),
                                  requested="gpt-6.3-astra",effort="ultra",rule=result,
@@ -104,13 +104,16 @@ class Decisions(TestCase):
         frozen = run(development,send,events.append)
         self.assertEqual(len(messages),36)
         self.assertEqual(len(events),36)
+        self.assertEqual(sum(x["review"] is not None for x in events),18)
+        self.assertEqual(events[18]["review"]["choice"],"keep")
+        self.assertIn("install",events[18]["review"]["options"])
         for row in events:
             self.assertEqual(row["request"],sha(messages[row["case"]].encode()))
         self.assertEqual(len(frozen["lines"]),9)
         results,traces = assess(json.loads(pack(frozen)),development,sample(661))
         self.assertFalse(results["passed"])
         self.assertTrue(results["criteria"]["program_moves"])
-        self.assertEqual(len(traces),2)
+        self.assertEqual(len(traces),3)
         self.assertEqual(results["trajectory"]["linked"],results["trajectory"]["reassigned"])
         self.assertEqual(results["contrasts"]["reassigned"]["upper"],0)
         self.assertEqual(results["trajectory"]["linked"][0],results["trajectory"]["linked"][4])

@@ -37,6 +37,7 @@ def evaluate(program,panel):
     need(float(means["yield"])==diagnostics["means"]["selected_hits"])
     need(float(means["regret"])==diagnostics["means"]["regret"])
     return dict(utility=[s[0] for s in scores],means=means,choices=choices,
+                actions=[row[0] for journal in traces for row in journal],
                 diagnostics=diagnostics,trace=traces)
 
 
@@ -55,9 +56,11 @@ def mistaken(choice,truth):
     return metrics[1+ACTIONS.index(choice.action)]>0
 
 
-def coverage(path,order,development):
+def coverage(path,order,development,delivered=False):
     support = {a:[] for a in ACTIONS}
     for g,indices in enumerate(order):
+        if delivered and path["decisions"][g]["status"]!="valid":
+            continue
         actor = Program(path["programs"][g])
         for j in indices:
             types = set()
@@ -92,7 +95,11 @@ def audit_line(line,score):
             delta = -delta
         old = score(actor.current)["choices"]
         count = lambda p:sum(a!=b for a,b in zip(old,score(p)["choices"],strict=True))
+        old_actions = score(actor.current)["actions"]
+        new_actions = score(next_state.current)["actions"]
         results.append(dict(move=rule["move"],prediction=key,predicted_gain=float(delta),
+                            distinct_proposal=proposal!=actor.current,
+                            changed_actions=sum(a!=b for a,b in zip(old_actions,new_actions,strict=True)),
                             prediction_met=delta>0,changed_pairs=count(next_state.current),
                             proposed_changes=count(proposal),
                             options={k:float(v) for k,v in utilities.items()},
@@ -144,24 +151,30 @@ def assess(frozen,development,panel):
         crosses = {k:Program(START.export()|{k:v}) for k,v in end.items()}
         changes = audit_line(line,score)
         if arm=="linked":
-            all_moves.update(r["move"] for r in changes if "move" in r)
+            all_moves.update(r["move"] for r in changes if "move" in r and
+                             (r["move"]!="keep" or r["distinct_proposal"]))
         for choice in line["decisions"]:
             if choice["rule"]:
                 register(Program(choice["rule"]["program"]))
         details.append(dict(line=i,arm=arm,metrics=metrics,changes=changes,
                             coverage=coverage(line,controls["waves"],development),
+                            delivered=coverage(line,controls["waves"],development,True),
                             policies=[register(p) for p in versions],
                             crossed={k:float(score(p)["means"]["yield"]) for k,p in crosses.items()}))
     effects = planned(paths,leaders[-1]["utility"])
     trajectory = {a:[float(average([average(paths[i,a][g]) for i in range(3)]))
                      for g in range(5)] for a in ARMS}
     steps = [b-a for a,b in zip(trajectory["linked"],trajectory["linked"][1:])]
+    gain = average([average(paths[i,"linked"][-1])-average(paths[i,"linked"][0])
+                    for i in range(3)])
     conditions = dict(positive_intervals=all(e["lower"]>0 for e in effects.values()),
-                      minimum_gain=sum(steps)>=0.02,at_least_fixed=trajectory["linked"][-1]>=fixed,
+                      minimum_gain=gain*50>=1,at_least_fixed=trajectory["linked"][-1]>=fixed,
                       all_lines=all(average(paths[i,"linked"][-1])>average(paths[i,"linked"][0])
                                     for i in range(3)),
                       exposure=all(min(d["coverage"].values())>=8
                                    for d in details if d["arm"]=="linked"),
+                      delivered=all(min(d["delivered"].values())>=8
+                                    for d in details if d["arm"]=="linked"),
                       program_moves=all_moves=={"install","keep","restore"})
     return dict(lines=details,contrasts=effects,trajectory=trajectory,steps=steps,
                 references=refs,supervised=[float(p["means"]["yield"]) for p in leaders],
