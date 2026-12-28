@@ -1,0 +1,3 @@
+{"stage":"supplement","state":"begin","time":"2026-12-28T08:36:46.612383+00:00"}
+{"sha256":"28287cd25b1af0c1fdc36457cd6de2bb127c995dcbe3b66932ca5a2f92f46b4c","size":3343872,"stage":"supplement","state":"received","time":"2026-12-28T08:36:49.954684+00:00"}
+{"shape":[{"cols":2,"identifiers":[0],"rows":65536}],"stage":"schema","state":"ok","time":"2026-12-28T08:36:50.362244+00:00"}

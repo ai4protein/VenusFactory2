@@ -1,0 +1,4 @@
+{"stage":"publisher","state":"begin","time":"2026-12-28T08:38:07.224260+00:00"}
+{"http":503,"kind":"HTTPError","stage":"publisher","state":"failed","time":"2026-12-28T08:38:07.566854+00:00"}
+{"stage":"supplement","state":"begin","time":"2026-12-28T08:38:07.575825+00:00"}
+{"sha256":"28287cd25b1af0c1fdc36457cd6de2bb127c995dcbe3b66932ca5a2f92f46b4c","size":3343872,"stage":"supplement","state":"received","time":"2026-12-28T08:38:10.973564+00:00"}

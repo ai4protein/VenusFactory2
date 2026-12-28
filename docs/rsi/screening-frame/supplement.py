@@ -60,6 +60,8 @@ def retrieve(path, pin=None):
         log(path, dict(stage="supplement", state="received", sha256=sha, size=len(data)))
         return data
     except Exception as e:
+        if hasattr(e, "close"):
+            e.close()
         log(path, dict(stage="supplement", state="failed", kind=type(e).__name__,
                        http=getattr(e, "code", None)))
         raise RuntimeError("Supplement unavailable or unexpected") from None
