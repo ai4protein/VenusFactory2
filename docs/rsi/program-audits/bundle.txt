@@ -1,0 +1,13 @@
+docs/rsi/program-audits
+docs/rsi/revision-calibration/programs.json
+docs/rsi/revision-calibration/rounds.py
+docs/rsi/revision-calibration/oracle.py
+docs/rsi/revision-calibration/title_models.py
+src/agent/scientist/__init__.py
+src/agent/scientist/evidence_lab/__init__.py
+src/agent/scientist/evidence_lab/offline_replay.py
+src/agent/scientist/evidence_lab/return_policy.py
+src/agent/scientist/evidence_lab/revision_calibration.py
+src/agent/scientist/evidence_lab/program_audit.py
+tests/rsi/test_program_audit.py
+tests/rsi/test_revision_calibration.py
