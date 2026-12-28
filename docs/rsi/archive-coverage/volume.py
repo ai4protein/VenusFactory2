@@ -18,5 +18,8 @@ def counts(year):
 
 
 if __name__=="__main__":
+    from pathlib import Path
+    a.ROOT = Path.cwd().resolve()
+    a.need(library.HERE.parents[2] not in (a.ROOT,*a.ROOT.parents))
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(counts,range(1996,2008)))

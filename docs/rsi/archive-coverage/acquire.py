@@ -44,7 +44,7 @@ def interval(year, low, high, label):
         for v in records:
             row = intake.fields(v,year)
             key = row[0][0]
-            need(key.isdecimal() and lo<=row[3]<=hi and seen.setdefault(key,row)==row)
+            need(key.isdecimal() and seen.setdefault(key,row)==row)
             rows.append(row)
         need(len(seen)<=total)
         log("page", stage=label, year=year, page=j, n=len(records), expected=count,
@@ -67,14 +67,35 @@ def interval(year, low, high, label):
     return intake.reconcile(rows,total,label,year),total
 
 
+def date_filter(rows,lo,hi):
+    # Retain all identifiers for joint duplicate checks, but no ordering signal
+    # from a reported date outside its original calendar quarter.
+    usable = []
+    dropped = Counter()
+    for row in rows:
+        raw = row[3]
+        try:
+            day = date.fromisoformat(raw)
+            valid = (day.isoformat()==raw and lo<=day<=hi)
+        except ValueError:
+            valid = False
+        if not valid:
+            dropped["date"] += 1
+            row = (*row[:3],"",*row[4:])
+        usable.append(row)
+    return usable,dropped["date"]
+
+
 def pages(job):
     stage,year,start,stop = job
     lo = date(year,start,1)
     hi = date(year,stop,monthrange(year,stop)[1])
     rows,total = interval(year,lo,hi,f"{stage}-{year}-{start}")
     need(total>0)
-    print(stage,year,start,len(rows),flush=True)
-    return rows,dict(period=list(job[1:]), reported=total, returned=len(rows), digest=sha(pack(sorted(rows))))
+    usable,bad = date_filter(rows,lo,hi)
+    print(stage,year,start,len(rows),"date_exclusions",bad,flush=True)
+    return usable,dict(period=list(job[1:]),reported=total,returned=len(rows),
+                       date_ineligible=bad,digest=sha(pack(sorted(rows))))
 
 
 def frame(stage,years):

@@ -22,6 +22,15 @@ class Archive(TestCase):
         self.assertNotIn("OPEN_ACCESS",acquire.QUERY)
         self.assertEqual(len(set((sample.pin(),pilot.pin(),study.methods()))),3)
 
+    def test_unusable_date_cannot_move_quarters(self):
+        rows = [acquire.intake.fields(dict(id=str(i),firstPublicationDate=day),2001)
+                for i,day in enumerate(("2001-03-31","2001-04-01","2001-02-29","", "2000-12-31"))]
+        altered,n = acquire.date_filter(rows,date(2001,1,1),date(2001,3,31))
+        self.assertEqual(n,4)
+        self.assertEqual([v[3] for v in altered],["2001-03-31","","","",""])
+        self.assertEqual([v[0] for v in altered],[v[0] for v in rows])
+        self.assertEqual(rows[1][3],"2001-04-01")
+
     def test_size_floor_and_support(self):
         stages = [block(y,24 if y!=2007 else 80) for y in sample.YEARS]
         checks = acquire.panels(stages)
