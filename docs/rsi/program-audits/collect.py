@@ -56,8 +56,8 @@ def save(path,value):
     return digest(raw)
 
 
-def audit(item):
-    with (HERE/"pages.jsonl").open("ab") as f:
+def audit(item,ledger=HERE/"pages.jsonl"):
+    with ledger.open("ab") as f:
         f.write(pack(dict(item,utc=datetime.now(timezone.utc).isoformat()))+b"\n")
         f.flush()
         os.fsync(f.fileno())
@@ -125,8 +125,8 @@ def parse(raw,month,seen,total):
     return dict(next=next_key,total=count,rows=[reduce_row(v,month) for v in rows])
 
 
-def request(opener,month,index,cursor,seen,total,write=audit,sleep=time.sleep):
-    url = BASE+urlencode(dict(query=query(month),pageSize=SIZE,cursorMark=cursor,
+def request(opener,month,index,cursor,seen,total,write=audit,sleep=time.sleep,expression=None):
+    url = BASE+urlencode(dict(query=expression or query(month),pageSize=SIZE,cursorMark=cursor,
                               resultType="lite",format="json"))
     for attempt in range(1,5):
         meta = dict(month=month,page=index,stage="request",attempt=attempt,request=hashed(url))
@@ -153,13 +153,16 @@ def request(opener,month,index,cursor,seen,total,write=audit,sleep=time.sleep):
                 if length and int(length)!=len(raw):
                     raise OSError("Incomplete response")
                 meta.update(length=len(raw),response=digest(raw))
+            body = json.loads(raw)
+            meta.update(expected=total,found=body.get("hitCount"),size=len(body.get("resultList",{}).get("result",[])))
             block = parse(raw,month,seen,total)
         except Exception as exc:
             if isinstance(exc,OSError):
                 pause = 2**attempt
             if attempt==4 or (pause and pause>120):
                 pause = None
-            write(dict(meta,state="failed",kind=type(exc).__name__,retry=pause))
+            lines = [fr.lineno for fr in traceback.extract_tb(exc.__traceback__) if fr.filename==__file__]
+            write(dict(meta,state="failed",kind=type(exc).__name__,retry=pause,lines=lines))
             if pause is None:
                 raise RuntimeError("Request stopped") from None
             sleep(pause)
