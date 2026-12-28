@@ -1,0 +1,13 @@
+{"event":"initial","valid":[0,1,2]}
+{"digest":"511cdba66d5a455ad53cfc7b15e72c85c12376bfb92fc0a1db7f40ea2ee26b81","event":"training","index":0,"year":2001}
+{"digest":"421da40d1e48a536572727e98e7958ae1ac296a106fd5699b1bfe38137e9f9a6","event":"offers","index":0}
+{"digest":"044a4fec67922c7acd7cb0c47d8ec349649c3932d03bae5133446df3dafb24c4","event":"review","index":0,"year":2002}
+{"actions":["revise","reject","reject","revise","reject","revise","reject","reject","reject"],"event":"decisions","index":0}
+{"digest":"72aec16b4f86f79ec7fab93b172c0a3f05ec787baf825666cda80c9c91b6c58d","event":"training","index":1,"year":2003}
+{"digest":"32f9778970f8cf69037924aef20214a8d2442f5e99620ad516b36c86e8042f21","event":"offers","index":1}
+{"digest":"55d8fc54c4655cb890be315b83e3768dc9b8dff6a7f284c04a5570cab9c6f788","event":"review","index":1,"year":2004}
+{"actions":["revert","revise","revise","revert","reject","revert","revise","revise","reject"],"event":"decisions","index":1}
+{"digest":"533dff3c01275ddc80e6089591cd5ec86e7477def76174474fce90f7c77e5b0e","event":"training","index":2,"year":2005}
+{"digest":"bd49683257c44c752c9a2a5bbda13dfe72e75ddbe80dcb5d3ea42600d0659064","event":"offers","index":2}
+{"digest":"d60e157e3d633073aa92ae5888d7d6617597e95b90f5dd10211fd41a5dd5bf6b","event":"review","index":2,"year":2006}
+{"actions":["revise","reject","revise","revise","revise","reject","revert","revert","reject"],"event":"decisions","index":2}
