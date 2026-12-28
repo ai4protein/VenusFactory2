@@ -1,0 +1,6 @@
+{"stage":"supplement","state":"begin","time":"2026-12-28T09:47:59.513100+00:00"}
+{"sha256":"28287cd25b1af0c1fdc36457cd6de2bb127c995dcbe3b66932ca5a2f92f46b4c","size":3343872,"stage":"supplement","state":"received","time":"2026-12-28T09:48:02.167749+00:00"}
+{"kind":"ValueError","reason":"three_record_fields","stage":"types","state":"failed","time":"2026-12-28T09:48:20.765512+00:00"}
+{"stage":"supplement","state":"begin","time":"2026-12-28T09:48:20.771645+00:00"}
+{"sha256":"28287cd25b1af0c1fdc36457cd6de2bb127c995dcbe3b66932ca5a2f92f46b4c","size":3343872,"stage":"supplement","state":"received","time":"2026-12-28T09:48:24.041098+00:00"}
+{"counts":[["0x27e",0,false,65535],["0xfd",0,true,1],["0xfd",1,false,65535],["0xfd",1,true,1]],"sizes":[84],"stage":"types","state":"ok","time":"2026-12-28T09:48:24.232036+00:00"}
