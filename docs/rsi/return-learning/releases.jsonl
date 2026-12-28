@@ -1,0 +1,17 @@
+{"event":"initial","valid":[true,true,true]}
+{"digest":"840bf0a3bf323f58c4dc0224fa131bd13f1e8b3d006eae1717e4b512baa6fdfc","event":"train","wave":1}
+{"digest":"98abe7448689d25686154b2431e1396e34de43c3908cd4fd574af35856a86128","event":"offers","wave":1}
+{"digest":"0dc2901765bc1e483b49f323210e4d3e78a8a3635c753b15a6b9c413091371c3","event":"approval","wave":1}
+{"digest":"987c0742f45c5d0d54bff58e1dcfa6492980f89f765c4542771bec00131338e0","event":"votes","wave":1}
+{"digest":"a9ddbf0c39940e26d590acd494f3751212e93443211997da45ca000f320e76e9","event":"train","wave":2}
+{"digest":"754f0d1d272ad40a4cfc35d5fd5a9b7547a2f6412aa14e434e0701352b646cf7","event":"offers","wave":2}
+{"digest":"a7b669a1398e8f039cd51df14b8ef64868eb1f56a5d78df29d444f1ac0c4b58e","event":"approval","wave":2}
+{"digest":"1abbf313e4cf1f3e780c68c0a0845065c51afb8509d8c5605e11c5ea01368bde","event":"votes","wave":2}
+{"digest":"b6780e12d48f590ba6a6167e974509d4b5bfee650204d936260001a5ec9469d8","event":"train","wave":3}
+{"digest":"557cdd292710db1e6043f359914345dedc3cb18b0e1b61190b577c3cb0832d95","event":"offers","wave":3}
+{"digest":"d8e23fe32374cd44c021ec427011250c98c6241240462bfb87334cb0f81cfea1","event":"approval","wave":3}
+{"digest":"f5bc44bab57bdba0fc13fc4f3b1be24ce006b592884cdd541b9c15eb288b4dca","event":"votes","wave":3}
+{"digest":"e43a843ac8e81293befc2adf7af383ba1255a55137c146c9eb830cd61a1a4dc7","event":"train","wave":4}
+{"digest":"f96b61bf36c4264151f47cbfd3f3c4ee55074fea68eb38171f7fc2b147c5dc32","event":"offers","wave":4}
+{"digest":"689c6b0c84b5981c21c54e69e5953a4d374a8ec28c9e1300ebcb8def490c55bb","event":"approval","wave":4}
+{"digest":"1359448d3ffdbb581457653172d58f2812ced1ae070ac90ee1c794c269655228","event":"votes","wave":4}
