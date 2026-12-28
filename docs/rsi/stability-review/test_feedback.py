@@ -9,6 +9,7 @@ import feedback
 from access import pack, sha
 import assess
 from check_effects import check_effects
+from check_feedback import check_feedback
 from test_study import sample, fixture, tracks
 import upgrade
 
@@ -57,6 +58,12 @@ class Secondary(TestCase):
                 feedback.score(folder,signature,sha(blind+b" "))
             (folder/"unseen").rename(folder/"test.json")
             secondary = json.loads(feedback.score(folder,signature,sha(blind)))
+            parsed = json.loads(blind)["learning"]
+            args = json.loads(held), parsed, tracks(), secondary["results"]
+            self.assertTrue(check_feedback(*args))
+            parsed["title"]["fitted"][0]["paths"]["learned"][2]["bias"][0] = "invalid"
+            with self.assertRaises(ValueError):
+                check_feedback(*args)
             record = secondary["results"]["title"]["aligned"]
             self.assertEqual(len(record["effects"]),9)
             self.assertEqual(len({s[1] for s in record["loss"].values()}),1)
