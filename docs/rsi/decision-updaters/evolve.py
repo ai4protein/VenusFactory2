@@ -20,7 +20,7 @@ def signature(pin):
     path = LIB/"agent/scientist/evidence_lab"
     paths = [path/name for name in ("decision_updater.py","offline_replay.py","return_policy.py")]
     paths += [HERE/name for name in (
-        "design.md","sampling.md","identifiers.md","multiple.py","intake.py","authorship.md","clarifications.md","author.py","evolve.py","project_panel.py",
+        "design.md","sampling.md","identifiers.md","multiple.py","intake.py","authorship.md","clarifications.md","author.py","evolve.py","project_panel.py","check_forecast.py",
         "oracle.py","check_ridge.py","verify_screen.py","panels.py","screen.py","assess.py")]
     paths += [PUBLIC/"catalog-review"/n for n in ("access.py","adapter.py")]
     paths += [PUBLIC/n for n in adapter.PINS]

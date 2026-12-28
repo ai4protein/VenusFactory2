@@ -57,6 +57,17 @@ def receipts():
     end = log[-1]
     need(len(chunks)==walk(read)==end["slices"])
     need(end["stage"]=="complete" and end["state"]=="ok" and end["records"]==EXPECTED)
+    import multiple
+    rechecked = list(map(json.loads,multiple.NEW.read_bytes().splitlines()))
+    projected = paired(rechecked)
+    need(end["eligible"]==10 and end["outside"]==1)
+    for i,(row,(_,prior)) in enumerate(zip(projected,multiple.leaves(),strict=True),1):
+        need(row["page"]==i and row["previous"]==prior["page"])
+        need(row["total"]==prior["total"] and row["request"]==prior["request"])
+    end = rechecked[-1]
+    need(end["stage"]=="complete" and end["state"]=="ok" and end["records"]==EXPECTED)
+    need(end["slices"]==len(projected) and sum(v["total"] for v in projected)==EXPECTED)
+    need(sum(end["multiplicity"].values())==EXPECTED)
     info = json.loads((HERE/"flow.json").read_bytes())
     panel = json.loads((HERE/"development.json").read_bytes())
     need(info["panel"]==digest(pack(panel)) and info["articles"]==end["records"])

@@ -67,7 +67,10 @@ def build(data, train, groups):
 
 if __name__=="__main__":
     need(sys.argv[1:]==["--project"])
-    panel,flow = build(*retrieve())
+    from check_forecast import check
+    clean,train,dev = retrieve()
+    panel,flow = build(clean,train,dev)
+    check(clean,train,dev,panel)
     save(HERE/"development.json",panel)
     save(HERE/"flow.json",flow)
     print(pack(flow).decode())
