@@ -1,7 +1,7 @@
 """Local development report. Run python -B -S view.py new.html.
 
-Read only the adjacent anonymous flow.json, support.json and optional
-assessment.json. No network, third-party assets or overwrite.
+Read adjacent anonymous flow.json, support.json and optional learning.json,
+assessment.json and exploratory.json. No network, third-party assets or overwrite.
 """
 import json
 from math import isfinite
@@ -68,6 +68,53 @@ def project(flow, screen):
                 **{k:count(flow[k]) for k in ("articles","training","groups","available","strict")},
                 shared={k: tests[k] for k in ("total", "halves", "visible")},
                 pass_count=sum(tests.values()), size=len(tests))
+
+def overview(data, record, audit):
+    """Keep paired internal choices separate from prospective program decisions."""
+    if record is None or audit is None:
+        return ""
+    tests = record["qualification"]["tests"]
+    last = record["rounds"][-1]
+    journals = count(last["n"])
+    check(journals == data["halves"][-1][1])
+    paired = audit["matched"]
+    step = paired["adjacent"][2]
+    n = count(paired["stats"][2]["n"])
+    check(n == count(paired["stats"][3]["n"]) == sum(count(s["pairs"]) for s in step["signals"]))
+    changed = sum(count(s["changed"]) for s in step["signals"])
+    worse = sum(count(s["worse"]) for s in step["signals"])
+    rows = []
+    for j, action, label in ((1,"install","采用"), (0,"refusal","保留"), (2,"restore","恢复")):
+        cells = []
+        for g in (2, 3):
+            stat = paired["stats"][g]
+            harmful, total = count(stat["harmful"][j]), count(stat["selected"][j])
+            check(harmful <= total == last["tables"]["matched"][g]["taken"][j])
+            cells.append(f'<td id="{action}-g{g}">{harmful:,}/{total:,}</td>')
+        rows.append(f'<tr><th>{label}</th>{"".join(cells)}<td id="{action}-cost">{num(step["parts"][j]):+.3f}</td></tr>')
+    decisions = sum(len(r["decisions"]) for r in record["rounds"])
+    installs = sum(count(audit[k]["prospective"].get("install", 0)) for k in ARMS)
+    available = sum(count(audit[k]["restore_available"]) for k in ARMS)
+    best = sum(count(audit[k]["restore_best"]) for k in ARMS)
+    check(installs <= decisions and best <= available <= decisions)
+    restores = (f'<b id="missed-restores">{best}/{available}</b> 次中最优，均未被选择'
+                if installs == decisions and best else f'{best} 次决策中最优')
+    return f"""<section id="decision-summary"><h2><em>摘要</em>开发结果与事后分析</h2>
+<p class="focus">信息检查 <b id="info-count">{data["pass_count"]}/{data["size"]}</b> 项通过，开发判据
+<b id="development-count">{sum(tests.values())}/{len(tests)}</b> 项通过。
+<strong id="transfer">{"开发达标" if all(tests.values()) else "开发未达标"}，现有证据尚不支持跨期刊迁移。</strong></p>
+<div class="grid"><div><h3>配对反馈组 · 内部预测选择</h3>
+<p>第四批共用 <b id="paired-journals">{journals}</b> 个期刊组。每代 <b id="internal-n">{n:,}</b> 次选择中，
+G2 到 G3 有 <b id="switches">{changed}</b> 次改选，其中 <b id="switches-worse">{worse}</b> 次损失上升。</p>
+<table><caption>有害次数 / 该动作总次数。损失变化为 G3 减 G2，单位为 Brier 损失的万分之一。</caption>
+<thead><tr><th>动作</th><th>G2</th><th>G3</th><th>损失变化</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+<p class="note">保留表示拒绝切换。计入其余损失变化 <b id="other-cost">{num(step["parts"][3]):+.3f}</b> 后，
+总损失变化为 <b id="net-cost">{num(step["loss"]):+.3f}</b>。重复选择不增加独立期刊数。</p></div>
+<div><h3>三组汇总 · 智能体的程序升级决策</h3>
+<p>只统计有下一批期刊可检验的决定。撰写程序的智能体在 <b id="program-decisions">{decisions}</b> 次决定中
+<b id="program-installs">{installs}</b> 次采用新程序。</p>
+<p>其中 <b id="restore-options">{available}</b> 次可以恢复旧版。按下一批损失回看，恢复旧版在 {restores}。</p>
+<p class="note">表中统计程序对期刊内预测方法的选择。智能体的升级决定按三种反馈条件、三条修订线和三个后续批次计数。两项任务合并展示，不随下方选择改变。</p></div></div></section>"""
 
 def assessment(record):
     if record is None:
@@ -164,6 +211,9 @@ header .stats div{background:var(--paper)}.stats span{font-size:.84rem;color:var
 caption{text-align:left;margin-bottom:.5rem}
 td,th{text-align:right;padding:.44rem .54rem;border-bottom:1px solid var(--line);white-space:nowrap;word-break:normal;overflow-wrap:normal}
 th:first-child{position:sticky;left:0;background:var(--paper);text-align:left}thead th,thead th:first-child{background:#edf3f2}
+#decision-summary .grid{margin:1rem 0 0}#decision-summary b{white-space:nowrap}
+#decision-summary td,#decision-summary th{padding:.38rem .18rem;font-size:clamp(.77rem,2vw,.88rem)}
+#decision-summary td:last-child,#net-cost{font-weight:700;color:var(--blue)}
 details{margin-top:.8rem}summary{color:var(--blue);cursor:pointer;font-weight:600}
 @media(max-width:65rem){.cards,.grid{grid-template-columns:minmax(0,1fr);gap:1rem}}
 @media(max-width:42rem){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
@@ -264,7 +314,7 @@ F 为正表示正确配对的损失更低，仅看 C 不能判断是否用到了
 <p class="focus">全量减四分之一　A <b id="delta-A"></b>　F <b id="delta-F"></b></p>
 <p class="note">括号为各批内配对重采样目标期刊组 10,000 次的描述性 95% 区间。区间以当前支持样本为条件。规则本身没有演化，结果不改变主判据。</p></section>"""
 
-def render(flow, support, learning=None, extra=None):
+def render(flow, support, learning=None, extra=None, exploratory=None):
     data = project(flow, support)
     secondary = learning_section(data, learning)
     raw = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
@@ -278,13 +328,14 @@ def render(flow, support, learning=None, extra=None):
 <svg width="48" height="32" viewBox="0 0 24 16" aria-hidden="true" shape-rendering="crispEdges">
 <path fill="#162f47" d="M0 0h10v7H0zM0 9h10v7H0zM14 0h10v7H14zM14 9h10v7H14z"/>
 <path fill="#95e6c7" d="M1 1h8v5H1zM15 10h8v5h-8z"/><path fill="#ffe497" d="M15 1h8v5h-8z"/></svg>
-SCIENTIST　/　开发期信息检查</div><div>主判据　<b id="advance"></b></div></div>
+SCIENTIST　/　开发期信息检查</div><div>信息检查　<b id="advance"></b></div></div>
 <h1>现有反馈足以研究何时更换预测方法吗？</h1>
 <p>按 2009 年发表的文献分组，预测 Europe PMC 在检索时是否记录了两种链接标记。两项任务共用同一批文章。
 共有 <b id="passed"></b> / <b id="checks"></b> 项达标，须全部达到下限才满足启动后续程序修订研究的条件。</p>
 <div class="stats">{card("articles","检索记录")}{card("training","标题模型拟合篇数")}{card("groups","开发期刊组")}{card("eligible","满 16 篇的期刊组")}</div>
 <p class="note">按 ISSN 计数，每组只算一次。两种起点、三个父规则和两项任务均不增加独立样本数。不同 ISSN 仍可能相关。</p></header>
 <noscript>请启用本地 JavaScript 查看交互读数。</noscript><main>
+{overview(data, extra, exploratory)}
 <section><div class="head"><h2><em>01</em>动作机会与实际受损</h2>
 <label>链接标记<select id="endpoint">{opts}</select></label></div>
 <p aria-live="polite">本项任务达标 <b id="endpoint-passed"></b> / 15 项。至少一个起点发生过替换的期刊组有 <b id="displaced"></b> 个，只有替换过才有恢复选项。</p>
@@ -328,7 +379,9 @@ def generate(destination):
             return None
         return json.loads(path.read_bytes())
 
-    page = render(load("flow.json"), load("support.json"), load("learning.json", True), load("assessment.json", True))
+    extra = load("assessment.json", True)
+    page = render(load("flow.json"), load("support.json"), load("learning.json", True), extra,
+                  load("exploratory.json", True) if extra is not None else None)
     with Path(destination).open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(page)
 
