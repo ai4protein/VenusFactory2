@@ -4,6 +4,7 @@ export const pageLoaders = {
   AdminPage: () => import("../pages/AdminPage"),
   ModelPlazaPage: () => import("../pages/ModelPlazaPage"),
   ModelCreatePage: () => import("../pages/ModelCreatePage"),
+  ProfileLibrary: () => import("../pages/ProfileLibrary"),
   RSIPlazaPage: () => import("../pages/RSIPlazaPage"),
   ChatPage: () => import("../pages/ChatPage"),
   ReportPage: () => import("../pages/ReportPage"),

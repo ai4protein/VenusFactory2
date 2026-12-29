@@ -1,4 +1,7 @@
 import DOMPurify from "dompurify";
+import enModels from "../../../docs/manual/en/models.md?raw";
+import zhModels from "../../../docs/manual/zh/models.md?raw";
+import { includeProfileGuide } from "./profileGuide";
 import { marked, type Tokens } from "marked";
 import { getManualSection, type ManualLanguage, type ManualSectionKey } from "./manualCatalog";
 export { getManualSection, MANUAL_SECTIONS, langToManual } from "./manualCatalog";
@@ -17,6 +20,9 @@ export async function loadManualMarkdown(sectionKey: ManualSectionKey, language:
   }
   const markdown = await response.text();
   if (!markdown.trim() || /^\s*(?:<!doctype\s+html|<html\b)/i.test(markdown)) throw new Error("No guide content");
+  if (section.key === "models") {
+    return includeProfileGuide(markdown, language === "Chinese" ? zhModels : enModels);
+  }
   return markdown;
 }
 

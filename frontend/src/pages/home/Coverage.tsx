@@ -4,6 +4,7 @@ import { needsPageLoad } from "../../lib/routeRecovery";
 import { LangLink } from "../../components/LangLink";
 import type { Lang } from "../../lib/i18n";
 import { type Coverage, readCoverage, variantCount } from "../../lib/platformCoverage";
+import { profileCatalog } from "../../profiles/intro";
 import hosted from "../../lib/hostedCatalog.json";
 import { inGroup } from "../../lib/sourceDirectory";
 import { Arrow } from "./Arrow";
@@ -45,8 +46,9 @@ export function CoverageStrip({ lang, coverage }: Props) {
   const zh = lang === "zh";
   const { snapshot: { counts, date, current }, status, refresh } = coverage;
   const metrics = [
-    { id: "variants", n: variantCount(counts), text: zh ? "模型版本" : "Model variants", dest: `/${lang}/models?source=platform&kind=model` },
+    { id: "variants", n: variantCount(counts), text: zh ? "服务端模型版本" : "Server variants", dest: `/${lang}/models?source=platform&kind=model` },
     { id: "enabled", n: counts.enabled, text: zh ? "已启用推理" : "Inference enabled", dest: `/${lang}/models?source=platform&kind=inference` },
+    { id: "profiles", n: profileCatalog.count, text: zh ? "Pfam 模型" : "Pfam profiles", dest: `/${lang}${profileCatalog.route}` },
     { id: "tools", n: counts.tools, text: zh ? "分析与检索工具" : "Tools", dest: `/${lang}/models?source=platform&kind=tool` },
     { id: "data", n: inGroup("data").length, text: zh ? "数据库与数据服务" : "Data resources", dest: "#databases" },
     { id: "literature", n: inGroup("literature").length, text: zh ? "文献来源" : "Literature sources", dest: "#literature" },
@@ -69,8 +71,8 @@ export function CoverageStrip({ lang, coverage }: Props) {
     </div>
     <p className={"landing-wrap lp-refresh-status" + (status === "error" ? " is-error" : "")} role="status">
       {status === "error" ? (zh ? "未能读取完整目录，保留上次核对的数字。请稍后重试。" : "The catalog could not be verified. Previous counts are shown. Try again later.")
-        : status === "done" && (zh ? `本次核对显示 ${variantCount(counts)} 个模型版本，${counts.enabled} 个启用了推理，另有 ${counts.tools} 个工具。`
-          : `Current catalog has ${variantCount(counts)} variants, ${counts.enabled} enabled for inference, and ${counts.tools} tools.`)}
+        : status === "done" && (zh ? `服务端目录有 ${variantCount(counts)} 个模型版本，${counts.enabled} 个启用了推理，另有 ${counts.tools} 个工具。`
+          : `Server catalog has ${variantCount(counts)} variants, ${counts.enabled} enabled for inference, and ${counts.tools} tools.`)}
     </p>
   </section>;
 }
@@ -84,7 +86,7 @@ export function CatalogBreakdown({ lang, counts }: { lang: Lang; counts: Coverag
     { key: "trained", n: counts.trained, label: zh ? "独立训练模型" : "Trained models" },
   ].filter(item => item.n > 0);
   return <div id="model-access" tabIndex={-1} className="lp-breakdown">
-    <h2>{zh ? "模型目录" : "Model catalog"}</h2>
+    <h2>{zh ? "服务端模型" : "Server models"}</h2>
     <div className="lp-track" aria-hidden="true">
       {kinds.map(k => <span key={k.key} data-kind={k.key} style={{ flex: k.n }}/>)}
     </div>
@@ -94,7 +96,10 @@ export function CatalogBreakdown({ lang, counts }: { lang: Lang; counts: Coverag
       </LangLink>
     </li>)}</ul>
     <p>{zh
-      ? `按目录配置计数，同一模型的不同骨干或权重可分别列出。目录中有 ${counts.enabled} 个版本启用了推理，实际运行还需满足依赖和额度要求。`
-      : `Each catalog configuration counts once. A model can have several backbones or sets of weights. The catalog lists ${counts.enabled} entries enabled for inference. Runs also require dependencies and quota.`}</p>
+      ? `不同骨干或权重单独计数。${counts.enabled} 个版本已启用推理，使用时需满足依赖和额度要求。`
+      : `Different backbones or weights count separately. ${counts.enabled} variants are enabled for inference, subject to runtime and quota limits.`}</p>
+    <LangLink className="lp-profiles" to={profileCatalog.route}>
+      {zh ? `另有 ${profileCatalog.count} 个 Pfam 模型可在浏览器运行` : `Explore ${profileCatalog.count} additional Pfam profiles in your browser`}<Arrow />
+    </LangLink>
   </div>;
 }

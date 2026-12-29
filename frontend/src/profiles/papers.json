@@ -1,0 +1,402 @@
+{
+  "10322433": {
+    "journal": "Trends Biochem Sci",
+    "pfamListed": false
+  },
+  "10500044": {
+    "journal": "Circulation",
+    "pfamListed": false
+  },
+  "10671519": {
+    "journal": "J Biol Chem",
+    "pfamListed": false
+  },
+  "10842354": {
+    "journal": "Dev Dyn",
+    "pfamListed": false
+  },
+  "10846156": {
+    "journal": "Science",
+    "pfamListed": false
+  },
+  "10847681": {
+    "journal": "Cell",
+    "pfamListed": false
+  },
+  "10906123": {
+    "journal": "J Biol Chem",
+    "pfamListed": false
+  },
+  "10932245": {
+    "journal": "Nat Struct Biol",
+    "pfamListed": true
+  },
+  "10949023": {
+    "journal": "Mol Cell",
+    "pfamListed": true
+  },
+  "10970839": {
+    "journal": "EMBO J",
+    "pfamListed": false
+  },
+  "11179890": {
+    "journal": "Curr Opin Struct Biol",
+    "pfamListed": false
+  },
+  "11266451": {
+    "journal": "J Cell Biol",
+    "pfamListed": true
+  },
+  "11371345": {
+    "journal": "Cell",
+    "pfamListed": false
+  },
+  "11377196": {
+    "journal": "Structure",
+    "pfamListed": false
+  },
+  "11448994": {
+    "journal": "J Cell Biol",
+    "pfamListed": false
+  },
+  "11500367": {
+    "journal": "EMBO J",
+    "pfamListed": false
+  },
+  "11546839": {
+    "journal": "Science",
+    "pfamListed": false
+  },
+  "11598180": {
+    "journal": "Mol Biol Cell",
+    "pfamListed": false
+  },
+  "11687483": {
+    "journal": "Annu Rev Cell Dev Biol",
+    "pfamListed": false
+  },
+  "11737951": {
+    "journal": "Genome Biol",
+    "pfamListed": true
+  },
+  "11751054": {
+    "journal": "Curr Opin Struct Biol",
+    "pfamListed": false
+  },
+  "11854008": {
+    "journal": "Trends Cell Biol",
+    "pfamListed": true
+  },
+  "11911886": {
+    "journal": "FEBS Lett",
+    "pfamListed": false
+  },
+  "11959810": {
+    "journal": "Cell Growth Differ",
+    "pfamListed": false
+  },
+  "12154365": {
+    "journal": "Nat Rev Neurosci",
+    "pfamListed": false
+  },
+  "12297042": {
+    "journal": "Cell",
+    "pfamListed": false
+  },
+  "12520541": {
+    "journal": "J Cell Biochem",
+    "pfamListed": false
+  },
+  "12596228": {
+    "journal": "Bioessays",
+    "pfamListed": false
+  },
+  "12778127": {
+    "journal": "Nat Rev Mol Cell Biol",
+    "pfamListed": false
+  },
+  "12857735": {
+    "journal": "J Biol Chem",
+    "pfamListed": false
+  },
+  "12952931": {
+    "journal": "J Cell Biol",
+    "pfamListed": false
+  },
+  "1350857": {
+    "journal": "Nucleic Acids Res",
+    "pfamListed": true
+  },
+  "14659697": {
+    "journal": "Trends Biochem Sci",
+    "pfamListed": false
+  },
+  "15037599": {
+    "journal": "J Cell Biol",
+    "pfamListed": false
+  },
+  "15073321": {
+    "journal": "Science",
+    "pfamListed": false
+  },
+  "15261670": {
+    "journal": "Curr Opin Cell Biol",
+    "pfamListed": false
+  },
+  "15343335": {
+    "journal": "Nature",
+    "pfamListed": false
+  },
+  "15611647": {
+    "journal": "Cell Cycle",
+    "pfamListed": false
+  },
+  "15699215": {
+    "journal": "J Cell Biol",
+    "pfamListed": false
+  },
+  "15772310": {
+    "journal": "Protein Sci",
+    "pfamListed": true
+  },
+  "15853797": {
+    "journal": "FEBS J",
+    "pfamListed": false
+  },
+  "15944696": {
+    "journal": "Nature",
+    "pfamListed": false
+  },
+  "16198295": {
+    "journal": "Dev Cell",
+    "pfamListed": false
+  },
+  "16615893": {
+    "journal": "Cell",
+    "pfamListed": false
+  },
+  "16710422": {
+    "journal": "Nature",
+    "pfamListed": false
+  },
+  "1708124": {
+    "journal": "Nucleic Acids Res",
+    "pfamListed": false
+  },
+  "17201681": {
+    "journal": "Annu Rev Immunol",
+    "pfamListed": false
+  },
+  "1720597": {
+    "journal": "Am J Clin Nutr",
+    "pfamListed": false
+  },
+  "17261847": {
+    "journal": "J Cell Biol",
+    "pfamListed": false
+  },
+  "17551517": {
+    "journal": "Nat Rev Mol Cell Biol",
+    "pfamListed": false
+  },
+  "18084306": {
+    "journal": "Nat Struct Mol Biol",
+    "pfamListed": true
+  },
+  "18455984": {
+    "journal": "Cell",
+    "pfamListed": false
+  },
+  "18987308": {
+    "journal": "Proc Natl Acad Sci U S A",
+    "pfamListed": false
+  },
+  "1970421": {
+    "journal": "Nature",
+    "pfamListed": false
+  },
+  "19726876": {
+    "journal": "J Clin Invest",
+    "pfamListed": false
+  },
+  "1982376": {
+    "journal": "Trends Genet",
+    "pfamListed": false
+  },
+  "19922875": {
+    "journal": "Dev Cell",
+    "pfamListed": false
+  },
+  "2176636": {
+    "journal": "Genes Dev",
+    "pfamListed": false
+  },
+  "2288911": {
+    "journal": "New Biol",
+    "pfamListed": false
+  },
+  "2404817": {
+    "journal": "FASEB J",
+    "pfamListed": false
+  },
+  "2430973": {
+    "journal": "J Cell Biol",
+    "pfamListed": true
+  },
+  "2688200": {
+    "journal": "Trends Biochem Sci",
+    "pfamListed": false
+  },
+  "2834383": {
+    "journal": "J Biol Chem",
+    "pfamListed": false
+  },
+  "2853609": {
+    "journal": "Annu Rev Genet",
+    "pfamListed": false
+  },
+  "3061804": {
+    "journal": "EMBO J",
+    "pfamListed": false
+  },
+  "30943044": {
+    "journal": "Annu Rev Biophys",
+    "pfamListed": false
+  },
+  "3182802": {
+    "journal": "J Biol Chem",
+    "pfamListed": false
+  },
+  "32725128": {
+    "journal": "J Exp Med",
+    "pfamListed": true
+  },
+  "3282918": {
+    "journal": "FEBS Lett",
+    "pfamListed": false
+  },
+  "7531822": {
+    "journal": "Nature",
+    "pfamListed": false
+  },
+  "7601340": {
+    "journal": "FASEB J",
+    "pfamListed": true
+  },
+  "7606779": {
+    "journal": "Cell",
+    "pfamListed": false
+  },
+  "7644498": {
+    "journal": "Proc Natl Acad Sci U S A",
+    "pfamListed": true
+  },
+  "7744013": {
+    "journal": "EMBO J",
+    "pfamListed": true
+  },
+  "7867070": {
+    "journal": "Cell",
+    "pfamListed": false
+  },
+  "7945274": {
+    "journal": "Bioessays",
+    "pfamListed": false
+  },
+  "8036511": {
+    "journal": "Science",
+    "pfamListed": true
+  },
+  "8266097": {
+    "journal": "Science",
+    "pfamListed": true
+  },
+  "8384699": {
+    "journal": "Nature",
+    "pfamListed": true
+  },
+  "8412987": {
+    "journal": "Matrix",
+    "pfamListed": false
+  },
+  "8548820": {
+    "journal": "Cell",
+    "pfamListed": false
+  },
+  "8684484": {
+    "journal": "Nature",
+    "pfamListed": true
+  },
+  "8755249": {
+    "journal": "Trends Biochem Sci",
+    "pfamListed": true
+  },
+  "8797823": {
+    "journal": "Cell",
+    "pfamListed": false
+  },
+  "8848832": {
+    "journal": "Trends Biochem Sci",
+    "pfamListed": false
+  },
+  "8939648": {
+    "journal": "Curr Opin Cell Biol",
+    "pfamListed": false
+  },
+  "8974395": {
+    "journal": "Science",
+    "pfamListed": false
+  },
+  "8990162": {
+    "journal": "Proc Natl Acad Sci U S A",
+    "pfamListed": true
+  },
+  "9048483": {
+    "journal": "Trends Biochem Sci",
+    "pfamListed": false
+  },
+  "9159132": {
+    "journal": "Proc Natl Acad Sci U S A",
+    "pfamListed": true
+  },
+  "9294196": {
+    "journal": "Proc Natl Acad Sci U S A",
+    "pfamListed": false
+  },
+  "9305837": {
+    "journal": "Nature",
+    "pfamListed": false
+  },
+  "9472040": {
+    "journal": "J Cell Biol",
+    "pfamListed": true
+  },
+  "9600884": {
+    "journal": "Proc Natl Acad Sci U S A",
+    "pfamListed": false
+  },
+  "9671307": {
+    "journal": "Nature",
+    "pfamListed": true
+  },
+  "9693358": {
+    "journal": "Mol Biol Cell",
+    "pfamListed": false
+  },
+  "9757824": {
+    "journal": "Trends Biochem Sci",
+    "pfamListed": true
+  },
+  "9827808": {
+    "journal": "Cell",
+    "pfamListed": true
+  },
+  "9861047": {
+    "journal": "Proc Natl Acad Sci U S A",
+    "pfamListed": false
+  },
+  "9865693": {
+    "journal": "Cell",
+    "pfamListed": false
+  }
+}

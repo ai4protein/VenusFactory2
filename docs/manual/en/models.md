@@ -6,6 +6,17 @@ Open Model Plaza and browse the functional categories or search by model name, p
 
 The catalog can include mutation scoring, protein/residue properties, sequence design, structure-related tools and molecular ADMET. Open a card to see its inputs and parameters. Availability depends on enabled tools, weights and dependencies; an entry in the catalog is not a promise that it can run on every deployment.
 
+## Compare Pfam profiles in the browser
+
+Open **Pfam profiles** in Model Plaza. The library contains 100 individually parameterized profile hidden Markov models. They share a scoring method and are counted separately from server models. Scoring runs in the browser without a login or server quota.
+
+1. Search by accession, such as `PF00041` or `IPR003961`, or by gene. You can filter by entry type. Press the up or down arrow to change profiles and Enter to choose a reference protein.
+2. Select one of 229 reviewed human UniProt records. For example, `P02751` lists a cross-reference to `PF00041`. The first run downloads and verifies about 1.24 MB.
+3. Choose **Score panel** to see the selected score, the panel median and the rank. Switch records to compare scores from the same run. Run again after changing profiles.
+4. Download the CSV for all scores, cross-reference labels and the bundle checksum. If the connection fails, retry over a secure connection.
+
+Scores in bits quantify a single local match relative to a background model. The panel was selected using known annotations. Ranks apply only to this panel, and an unlisted cross-reference does not establish absence of a domain. Europe PMC counts citations of the paper linked by InterPro. Open **Scoring, versions and licenses** to inspect the sources.
+
 ## Run a tool directly
 
 1. Open a model matching the biological question.

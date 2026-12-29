@@ -8,7 +8,8 @@ import '../model-platform.css';
 import '../model-plaza-workspace.css';
 
 const sections = [
-  ['', 'Explore', '工具与模型'], ['rsi', 'RSI Plaza', 'RSI 广场'], ['training', 'Train', '训练'],
+  ['', 'Explore', '工具与模型'], ['profiles', 'Pfam profiles', 'Pfam 模型库'],
+  ['rsi', 'RSI Plaza', 'RSI 广场'], ['training', 'Train', '训练'],
   ['evaluation', 'Evaluate', '评估'], ['predict', 'Custom prediction', '自定义预测'],
   ['leaderboards', 'Leaderboards', '排行榜'],
 ];

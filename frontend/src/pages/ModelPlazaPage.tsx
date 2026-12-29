@@ -1,16 +1,18 @@
 import { lazy, Suspense, useEffect, useMemo, useState, useRef } from 'react';
-import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useCatalogParams } from '../lib/useCatalogParams';
 import { useLang } from '../lib/i18n';
 import { unavailableLabel } from '../lib/capabilityAvailability';
 import { Catalog, ModelCard, plazaCategories, categoryNames, platform, sourceNames, modelTypeNames } from '../lib/modelPlatform';
 import { familyKey, groupModels } from '../lib/plazaGroups';
 import { modelWorkspaceRoute } from '../lib/modelPlazaNavigation';
-import { catalogQuery, checkedCatalog, incompleteCatalog, modelView } from '../lib/catalogSearch';
+import { catalogQuery, checkedCatalog, incompleteCatalog, modelView, resultCount } from '../lib/catalogSearch';
 import { ModalDialog } from '../components/ModalDialog';
 import { CatalogCard, CatalogTable } from '../components/CatalogEntries';
 import { ResearchMark } from '../components/ResearchMark';
 import '../model-platform.css';
 import './PlazaExplore.css';
+import { ProfileMatches } from '../profiles/ProfileMatches';
 
 const RegisteredToolDrawer = lazy(() => import('../components/RegisteredToolDrawer').then(m => ({ default: m.RegisteredToolDrawer })));
 const ModelDrawer = lazy(() => import('../components/ModelPredictionDrawer').then(m => ({ default: m.ModelPredictionDrawer })));
@@ -25,7 +27,7 @@ export function ModelPlazaPage() {
   const { lang } = useLang();
   const zh = lang === 'zh', i = zh ? 1 : 0;
   const navigate = useNavigate();
-  const [params, setParams] = useSearchParams();
+  const [params, setParams] = useCatalogParams();
   const mine = params.get('view') === 'mine', selectedId = params.get('model');
   const location = useLocation();
   const rawQuery = params.get('q') || '';
@@ -217,14 +219,14 @@ export function ModelPlazaPage() {
       </aside>
       <section className="mp-catalog" aria-label={zh ? '搜索结果' : 'Search results'}>
         <div className="px-summary">
-          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : <>{catalog?.total ?? '–'} {modelsOnly || (kind && kind !== 'tool') ? (zh ? '个模型版本' : 'model variants')
-            : kind === 'tool' ? (zh ? '个工具' : 'tools') : (zh ? '个模型与工具' : 'models & tools')}</>}</span>
+          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : resultCount(catalog?.total, kind, zh)}</span>
           {!mine && <div className="mp-task-shortcuts" aria-label={zh ? '常用预测性质' : 'Common properties'}>
             {suggestions.map(([value, en, cn]) => <button key={value} type="button" aria-pressed={query === value}
               onClick={() => change({ q: query === value ? '' : value })}>{zh ? cn : en}</button>)}
           </div>}
           {hasFilters && <button className="px-clear" onClick={clear}>{zh ? '重置' : 'Reset'}</button>}
         </div>
+        {!mine && !category && !source && !kind && query && <ProfileMatches term={query} />}
         {activeFilters.length > 0 && <div className="px-active-filters">
           {activeFilters.map(({ key, label }) => <button key={key} type="button"
             aria-label={(zh ? '移除筛选条件 ' : 'Remove filter ') + label} onClick={() => change({ [key]: '' })}>
@@ -247,7 +249,7 @@ export function ModelPlazaPage() {
           <ResearchMark kind={mine && !hasFilters ? 'catalog' : 'search'} size={48}/>
           {mine && !hasFilters ? <><h2>{zh ? '从你的数据开始' : 'Start with your data'}</h2>
             <Link className="mp-button primary" to={'/' + lang + '/models/new'}>{zh ? '创建模型' : 'Create a model'}</Link></>
-            : <><h2>{zh ? '没有匹配的工具或模型' : 'No matching tools or models'}</h2>
+            : <><h2>{zh ? '服务端目录没有匹配项' : 'No matches in the server catalog'}</h2>
               <button className="mp-button" onClick={clear}>{zh ? '清空筛选' : 'Clear filters'}</button></>}
         </div>}
         {(groups.length > pageSize || batch > 0 || hasNext) && <div className="mp-pagination">

@@ -9,6 +9,7 @@ import { openQuotaRequest } from "../lib/onlineQuota";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { LOGO_VENUS_URL } from "../lib/brandAssets";
 import proteinFigure from "../assets/home-crambin-ribbon.png";
+import { profileDestination } from "../profiles/intro";
 import { needsPageLoad } from "../lib/routeRecovery";
 import { usePageAnchor } from "../lib/usePageAnchor";
 import { usePortalReturn } from "./home/usePortalReturn";
@@ -258,7 +259,8 @@ function CatalogSearch({ lang, visit }: { lang: "en" | "zh"; visit: ReturnType<t
       event.preventDefault();
       visit.remember();
       const q = String(new FormData(event.currentTarget).get("q") || "").trim();
-      const destination = q ? action + "?" + new URLSearchParams({ q }) : action;
+      const profile = profileDestination(q);
+      const destination = profile ? `/${lang}${profile}` : q ? action + "?" + new URLSearchParams({ q }) : action;
       if (needsPageLoad(destination)) window.location.assign(destination);
       else navigate(destination);
     }}>
@@ -272,6 +274,7 @@ function CatalogSearch({ lang, visit }: { lang: "en" | "zh"; visit: ReturnType<t
       <span>{t.examples}</span>
       {["ProSST", "ProtSolM", "VenusX"].map(name =>
         <LangLink key={name} to={`/models?q=${name}`}>{name}</LangLink>)}
+      <LangLink to="/models/profiles?profile=PF00041">PF00041</LangLink>
     </div>
   </form>;
 }

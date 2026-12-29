@@ -1,3 +1,11 @@
+.mp-catalog .px-profile-hit {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  color: var(--vf-green); font-weight: 550; font-size: 14px;
+  margin: 0 0 14px; padding: 10px 12px; background: var(--vf-mint);
+  border-left: 3px solid currentColor; line-height: 1.5; overflow-wrap: anywhere;
+}
+.mp-catalog .px-profile-hit:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 /* Discovery uses the available pane width, including when the sidebar is open. */
 .mp-page.mp-explore-page {
   --mp-ink:var(--vf-ink); --mp-line:var(--vf-line); --mp-muted:var(--vf-muted);

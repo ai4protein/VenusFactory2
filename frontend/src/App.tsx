@@ -15,6 +15,7 @@ const OnlineLibraryPage = lazy(() => pageLoaders.OnlineLibraryPage().then(m => (
 const AdminPage = lazy(() => pageLoaders.AdminPage().then(m => ({ default: m.AdminPage })));
 const ModelPlazaPage = lazy(() => pageLoaders.ModelPlazaPage().then(m => ({ default: m.ModelPlazaPage })));
 const ModelCreatePage = lazy(() => pageLoaders.ModelCreatePage().then(m => ({ default: m.ModelCreatePage })));
+const ProfileLibrary = lazy(() => pageLoaders.ProfileLibrary().then(m => ({ default: m.ProfileLibrary })));
 const RSIPlazaPage = lazy(() => pageLoaders.RSIPlazaPage().then(m => ({ default: m.RSIPlazaPage })));
 const ChatPage = lazy(() => pageLoaders.ChatPage().then(m => ({ default: m.ChatPage })));
 const ReportPage = lazy(() => pageLoaders.ReportPage().then(m => ({ default: m.ReportPage })));
@@ -209,6 +210,7 @@ function LocalizedApp() {
           <Route path="models" element={<ModelPlazaLayout runtimeMode={runtimeMode} />}>
             <Route index element={<ModelPlazaPage />} />
             <Route path="new" element={<ModelCreatePage />} />
+            <Route path="profiles" element={<ProfileLibrary />} />
             <Route path="rsi" element={<RSIPlazaPage />} />
             <Route path="training" element={<CustomModelTrainingPage readonly={runtimeMode === "unknown"} workspaceEnabled={workspaceEnabled} />} />
             <Route path="evaluation" element={<CustomModelEvaluationPage readonly={!localFeaturesEnabled} workspaceEnabled={workspaceEnabled} />} />

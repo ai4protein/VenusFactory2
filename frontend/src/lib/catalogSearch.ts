@@ -7,6 +7,14 @@ export function catalogQuery(raw: string) {
   return raw.slice(0, 200).replace(/[\uD800-\uDBFF]$/, "");
 }
 
+export function resultCount(total: number | undefined, kind: string, zh: boolean): string {
+  const value = total ?? "–";
+  if (kind === "tool") return zh ? value + " 个工具" : value + (total === 1 ? " tool" : " tools");
+  if (kind) return zh ? value + " 个模型版本" : value + (total === 1 ? " model variant" : " model variants");
+  if (total === 1) return zh ? "1 条结果" : "1 result";
+  return zh ? value + " 个模型与工具" : value + " models & tools";
+}
+
 export function incompleteCatalog(catalog: Catalog) {
   return Boolean(catalog.unavailable_sources?.length || catalog.unavailable_tools?.length);
 }
