@@ -112,8 +112,9 @@ always keeping. Switches sum over the three lines on the same journals.
 
 All three matched lines reached the same G2 rule. They compared
 the two mean audit gains only if at least one exceeded its standard
-error. At G3 the second line assigned installation a score of zero
-and allowed positive restoration scores only when neither gain
+error, using features rounded to millionths. At G3 the second line
+assigned installation a score of zero and allowed positive
+restoration scores only when neither gain
 exceeded its standard error. The other two lines allowed restoration
 on the raw audit gain. At G4 the first and third lines penalized
 uncertainty and squared forecast shifts.
@@ -153,15 +154,16 @@ The [sampling protocol](sampling.md), [analysis plan](design.md)
 and [precision analysis](precision.md) predate scoring. We retained
 [all requests](ranges.jsonl), including three HTTP 503 responses and
 one HTTP 500 response before successful retries. The two [counts](inventory.jsonl)
-agreed with all 112 ranges after splitting overflowing requests.
+agreed with the totals across 106 terminal ranges. The ledger records
+112 successful range requests, including six oversized parents.
 The [role and panel digests](assignment.json) were committed in
 `3cd7911`, [choices](choices.json) in `9881aa2` and [outcomes](evaluation.json)
 and [scores](results.json) in `d246c5e`. The sealing process reads full
-panels for integrity checks. Only the first 16 labels per flag reach
-forecast generation. Inverting all 1,576 terminal labels left feature
-digests and decisions unchanged. An initial comparison of tuples to
-JSON lists failed before canonical serialization. Both checks used
-the original data and decisions.
+panels for integrity checks. Only the first 16 labels per flag from
+each test journal enter the decisions. Inverting all 1,576 terminal
+labels left feature digests and decisions unchanged. An initial
+comparison of tuples to JSON lists failed before canonical
+serialization. Both checks used the original data and decisions.
 
 We replayed the 36 [earlier submissions](../program-review/requests.jsonl)
 without further model requests. Local Codex requested gpt-6.3-astra
