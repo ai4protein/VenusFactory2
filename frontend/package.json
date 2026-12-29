@@ -16,20 +16,20 @@
     "prebuild": "python ../scripts/sync_platform_docs.py --check"
   },
   "dependencies": {
-    "dompurify": "^3.5.1",
-    "highlight.js": "^11.11.1",
-    "marked": "^15.0.12",
-    "molstar": "^5.8.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^7.18.5"
+    "dompurify": "^3.5.2",
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.4",
+    "molstar": "^5.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^5.2.0",
-    "typescript": "^5.6.3",
-    "vite": "^7.3.7"
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
