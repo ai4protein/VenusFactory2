@@ -1,0 +1,6 @@
+{"attempt":1,"event":"start","query":"f1b26a29ecf2b0a9edbdeba0229d1ab1d132ea37ff9a60b4133f29753a97d571","utc":"2026-12-29T12:14:36.722+00:00"}
+{"attempt":1,"error":"HTTPError","event":"failed","query":"f1b26a29ecf2b0a9edbdeba0229d1ab1d132ea37ff9a60b4133f29753a97d571","status":500,"utc":"2026-12-29T12:14:37.878+00:00"}
+{"attempt":2,"event":"start","query":"f1b26a29ecf2b0a9edbdeba0229d1ab1d132ea37ff9a60b4133f29753a97d571","utc":"2026-12-29T12:14:39.896+00:00"}
+{"attempt":2,"error":"HTTPError","event":"failed","query":"f1b26a29ecf2b0a9edbdeba0229d1ab1d132ea37ff9a60b4133f29753a97d571","status":500,"utc":"2026-12-29T12:14:40.852+00:00"}
+{"attempt":3,"event":"start","query":"f1b26a29ecf2b0a9edbdeba0229d1ab1d132ea37ff9a60b4133f29753a97d571","utc":"2026-12-29T12:14:44.865+00:00"}
+{"attempt":3,"error":"HTTPError","event":"failed","query":"f1b26a29ecf2b0a9edbdeba0229d1ab1d132ea37ff9a60b4133f29753a97d571","status":500,"utc":"2026-12-29T12:14:45.743+00:00"}
