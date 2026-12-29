@@ -151,6 +151,18 @@ class TestStudy(unittest.TestCase):
             with self.subTest(fields=list(change)), self.assertRaises(ValueError):
                 study.gate(study.FIRST, [dict(rows[0], **change), *rows[1:]])
 
+    def test_private_reconstruction_veto_precedes_any_reservation(self):
+        with (
+            patch.object(run.review, "guarded", side_effect=ValueError("recheck veto")),
+            patch.object(run.writers, "check_environment") as meter,
+            patch.object(log, "directory", return_value=self.base / "unpermitted"),
+            self.assertRaisesRegex(ValueError, "recheck veto"),
+        ):
+            run.author(study.FIRST, METHOD, lambda: METHOD, WAVES[:4])
+        meter.assert_not_called()
+        self.assertFalse((self.base / "unpermitted").exists())
+        self.assertEqual(len(self.endpoint.called), 0)
+
     def test_private_and_public_replay(self):
         phase = study.FIRST
         here = self.base / "public"
@@ -162,11 +174,13 @@ class TestStudy(unittest.TestCase):
             patch.object(log, "directory", return_value=private),
             patch.object(run, "no_late"),
             patch.object(run.blind, "ROOT", here),
+            patch.object(run.review, "guarded", return_value=METHOD) as checked,
             patch.object(run.writers, "check_environment", return_value=self.endpoint),
             patch.object(log, "explicit_totals", return_value=nullcontext()),
         ):
             run.author(phase, METHOD, lambda: METHOD, WAVES[:4])
             self.assertEqual(len(self.endpoint.called), 96)
+            checked.assert_called_once_with()
             # An interrupted export may leave a matching prefix. A mismatch is terminal.
             for index in range(2):
                 first = study.files(phase)[index]

@@ -9,6 +9,7 @@ import transfer_study as study
 import transfer_log as delivery
 import handoff_collect as acquisition
 import handoff_assignment as pairing
+import handoff_recheck as review
 from handoff_population import ROOT, PRIOR
 import blind
 import stop_receipt
@@ -51,9 +52,12 @@ def method():
     count = Counter(str(p) for _, p, _ in roster["plan"]["groups"])
     need(count["0"] >= 36 and count["1"] >= 128)
     roster_check = pairing.ready()
+    review.public(require=True)
     pin = [
         pairing.BINDING,
         pairing.OUTPUT,
+        review.OUTPUT,
+        *(ROOT / f for f in review.CODE),
         *(ROOT / k for k in CODE),
         *(PRIOR / k for k in RESTRICTION),
         acquisition.LOCK,
@@ -107,6 +111,7 @@ def freeze():
         virgin(delivery.directory(phase))
     virgin(PLAN)
     pairing.ready()
+    review.guarded()
     need(delivery.directory(FIRST) != writers.RESERVED)
     need(len(writers.prepare()) == 4)
     writers.check_environment()
@@ -135,6 +140,7 @@ def author(phase, key, validate, waves, before=None):
     """Run with a single locked reservation directory and one CLI invocation per slot."""
     need(key == validate())
     prerequisite(phase, key, before)
+    review.guarded()
     not_exported(phase)
     folder = delivery.directory(phase)
     need(folder != writers.RESERVED and folder.resolve() == folder.absolute())
