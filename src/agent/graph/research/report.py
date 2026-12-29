@@ -72,6 +72,15 @@ async def research_report_node(state: AgentState, config: RunnableConfig):
     sub_reports_text = "\n\n".join(state.get("research_sub_reports", []))
     text = state["messages"][-1].content
     ui_lang = _resolve_ui_lang(state, text)
+    budget_note = ""
+    if state.get("status") == "research_steps_done":
+        remaining = len(state.get("research_sections", [])) - state.get("research_idx", 0)
+        if remaining > 0:
+            unit = "section" if remaining == 1 else "sections"
+            budget_note = (
+                f"已达到工具调用上限，余下 {remaining} 个小节未开始检索。" if ui_lang == "zh" else
+                f"The tool-call limit was reached before {remaining} {unit} could be searched."
+            )
     history = list(state.get("history", []))
 
     if history and (
@@ -82,11 +91,19 @@ async def research_report_node(state: AgentState, config: RunnableConfig):
         history.pop()
 
     try:
-        final_report = await _stream_chain(
-            chains["pi_final_report"],
-            {"input": text, "sub_reports": sub_reports_text},
-            role_id="principal_investigator",
-        )
+        if budget_note and not sub_reports_text.strip():
+            # No evidence was collected. Do not ask a writer to fill the gap.
+            final_report = budget_note
+        else:
+            if budget_note:
+                sub_reports_text = f"{budget_note}\n\n{sub_reports_text}"
+            final_report = await _stream_chain(
+                chains["pi_final_report"],
+                {"input": text, "sub_reports": sub_reports_text},
+                role_id="principal_investigator",
+            )
+            if budget_note and budget_note not in final_report:
+                final_report = f"{budget_note}\n\n{final_report}"
         history.append({"role": "assistant", "content": final_report, "role_id": "principal_investigator"})
     except Exception as e:
         final_report = (

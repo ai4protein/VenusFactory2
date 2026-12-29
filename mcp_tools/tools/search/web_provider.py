@@ -8,9 +8,12 @@ import logging
 import os
 import re
 import time
-from urllib.parse import urlsplit, urlencode, urljoin
+from urllib.parse import urlencode, urljoin, urlsplit
 
 import httpx
+
+from mcp_tools.tools.search.provider_status import provider_failed
+
 
 class SearchError(ValueError):
     """Safe public error: never includes provider payloads or credential URLs."""
@@ -80,6 +83,27 @@ async def _read(response):
     return bytes(raw)
 
 
+def _provider_rows(provider, data):
+    """Require a provider's result array or an explicit no-results signal."""
+    if (not isinstance(data, dict) or provider_failed(data)
+            or data.get("status", "ok") not in ("ok", "success", "completed")):
+        raise SearchError("Search provider could not complete this search")
+    if provider == "tavily":
+        rows = data.get("results")
+    else:
+        meta = data.get("search_metadata", {})
+        if not isinstance(meta, dict) or provider_failed(meta) or meta.get("status", "Success") != "Success":
+            raise SearchError("SerpAPI could not complete this search")
+        rows = data.get("organic_results")
+        if "organic_results" not in data:
+            info = data.get("search_information")
+            if isinstance(info, dict) and info.get("organic_results_state") == "Fully empty":
+                rows = []
+    if not isinstance(rows, list):
+        raise SearchError("Missing search results")
+    return rows
+
+
 async def _provider_search(provider, query, count, engine):
     from backend.scheduler import resource_slot
     if provider != 'bing' and not credential(provider):
@@ -93,15 +117,13 @@ async def _provider_search(provider, query, count, engine):
                         json={'query': query, 'max_results': count, 'search_depth': 'basic', 'topic': 'general',
                               'include_answer': False, 'include_raw_content': False, 'auto_parameters': False}) as response:
                     data = json.loads(await _read(response))
-                rows = data.get('results', [])
+                rows = _provider_rows(provider, data)
             elif provider == 'serpapi':
                 async with client.stream('GET', 'https://serpapi.com/search.json', params={
                         'engine': engine, 'q': query, 'num': count, 'hl': 'en', 'output': 'json',
                         'api_key': credential(provider)}) as response:
                     data = json.loads(await _read(response))
-                if data.get('error') or data.get('search_metadata', {}).get('status') == 'Error':
-                    raise SearchError('SerpAPI could not complete this search')
-                rows = data.get('organic_results', [])
+                rows = _provider_rows(provider, data)
             else:
                 import xml.etree.ElementTree as ET
                 url = 'https://www.bing.com/search?' + urlencode({'format': 'rss', 'q': query, 'setlang': 'en-us', 'cc': 'US'})
@@ -111,24 +133,33 @@ async def _provider_search(provider, query, count, engine):
                         raise SearchError('Unsupported search redirect')
                     async with client.stream('GET', url) as response:
                         if response.status_code in {301, 302, 303, 307, 308}:
-                            url = urljoin(url, response.headers.get('location', '')); continue
+                            url = urljoin(url, response.headers.get('location', ''))
+                            continue
                         raw = await _read(response)
+                    feed = ET.fromstring(raw)
+                    if feed.tag != 'rss' or feed.find('channel') is None or feed.find('.//error') is not None:
+                        raise SearchError('Invalid search feed')
                     rows = [{'title': x.findtext('title'), 'link': x.findtext('link'), 'snippet': x.findtext('description')}
-                            for x in ET.fromstring(raw).findall('.//item')]
+                            for x in feed.findall('./channel/item')]
                     break
                 else:
                     raise SearchError('Search redirect limit reached')
     result, seen = [], set()
     for row in rows:
-        if not isinstance(row, dict): continue
+        if not isinstance(row, dict) or provider_failed(row):
+            continue
         url = safe_url(row.get('url') or row.get('link'))
-        if not url or url in seen: continue
+        if not url or url in seen:
+            continue
         seen.add(url)
         text = plain(row.get('content') or row.get('snippet'), 3000)
         result.append({'title': plain(row.get('title'), 240), 'url': url, 'text': text, 'snippet': text,
                        'kind': 'web', 'source': provider, 'provider': provider,
                        'evidence_level': 'search_extract' if provider == 'tavily' else 'search_snippet'})
-        if len(result) >= count: break
+        if len(result) >= count:
+            break
+    if rows and not result:
+        raise SearchError('No usable search records')
     return result
 
 
@@ -147,7 +178,8 @@ async def search_web(query, max_results=5, provider='auto', engine='google'):
             raise SearchError('Google Scholar requires configured SerpAPI')
         assert_tool_allowed('query_serpapi')
         providers = ['serpapi']
-    if not providers: raise SearchError('Web search is unavailable')
+    if not providers:
+        raise SearchError('Web search is unavailable')
     query = query.strip()
     attempts = []
     for current in providers:
@@ -160,14 +192,15 @@ async def search_web(query, max_results=5, provider='auto', engine='google'):
             attempts.append({'provider': current, 'status': 'unavailable', 'message': message})
             continue
         attempts.append({'provider': current, 'status': 'completed' if rows else 'empty'})
-        if rows or current == providers[-1]:
+        # A miss is definitive only when all attempted providers returned an empty list.
+        if rows or (current == providers[-1] and all(a['status'] == 'empty' for a in attempts)):
             return {'query': query, 'provider': current, 'engine': engine if current == 'serpapi' else current,
                     'count': len(rows), 'results': rows, 'attempts': attempts}
     raise SearchError('; '.join(a['provider'] + ': ' + a.get('message', 'No results') for a in attempts))
 
 
 async def query_web_async(query, max_results=5, provider='auto', engine='google'):
-    from .deepsearch.response_utils import query_success_response, error_response
+    from .deepsearch.response_utils import error_response, query_success_response
     started = time.perf_counter()
     try:
         value = await search_web(query, max_results, provider, engine)

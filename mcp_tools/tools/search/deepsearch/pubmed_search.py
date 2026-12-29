@@ -1,14 +1,11 @@
 import json
-import os
+import re
 import sys
 import time
-from datetime import datetime
 from pathlib import Path
-from typing import List, Annotated
 from xml.etree import ElementTree as ET
 
 import requests
-from langchain_community.utilities import PubMedAPIWrapper
 
 try:
     from langchain_core.documents import Document as BaseDocument
@@ -19,134 +16,158 @@ except ImportError:
             self.metadata = metadata
 
 try:
+    from .response_utils import element_text as _text
     from .response_utils import error_response, query_success_response
 except ImportError:
     _dir = Path(__file__).resolve().parent
     if _dir.name == "deepsearch" and str(_dir.parents[3]) not in sys.path:
         sys.path.insert(0, str(_dir.parents[3]))
+    from mcp_tools.tools.search.deepsearch.response_utils import element_text as _text
     from mcp_tools.tools.search.deepsearch.response_utils import error_response, query_success_response
-
-from xml.etree import ElementTree as ET
 
 SEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 FETCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
-def _pubmed_search(query: str,
-                    max_results: int = 5,
-                    max_content_length: int = 10000,
-                    api_key: str = "") -> List[BaseDocument]:
-    """
-    Execute PubMed search query.
 
-    Args:
-        query: Search query string (must be in English)
-        max_results: Maximum number of results to return
-        max_content_length: Maximum content length per BaseDocument
 
-    Returns:
-        List of BaseDocument objects containing paper information
-    """
+def _pubmed_xml(url, params, root_name):
+    response = requests.get(url, params=params, timeout=15)
+    response.raise_for_status()
+    root = ET.fromstring(response.content)
+    if root.tag.rsplit("}", 1)[-1] != root_name:
+        raise ValueError("Unexpected PubMed document")
+    if root.find(".//{*}ERROR") is not None or _text(root.find("{*}ErrorList")):
+        raise ValueError("PubMed returned an error")
+    return root
+
+
+def _valid_pmid(value):
+    return value.isascii() and value.isdecimal() and bool(value.strip("0"))
+
+
+def _article_doi(record, citation, article):
+    """Read only identifiers for this record, excluding references and corrections."""
+    identifiers = record.findall("{*}PubmedData/{*}ArticleIdList/{*}ArticleId")
+    identifiers += record.findall("{*}PubmedBookData/{*}ArticleIdList/{*}ArticleId")
+    identifiers += citation.findall("{*}ArticleIdList/{*}ArticleId")
+    for element in identifiers + article.findall("{*}ELocationID"):
+        kind = element.get("IdType") or element.get("EIdType", "")
+        if kind.lower() != "doi" or element.get("ValidYN", "Y").upper() != "Y":
+            continue
+        value = _text(element)
+        if re.fullmatch(r"10\.[0-9]+/\S+", value):
+            return value
+    return ""
+
+
+def _pubmed_document(record, limit):
+    # Restrict fields to the cited document. Corrections and reference lists
+    # can themselves contain identifiers and names.
+    citation = record.find("{*}MedlineCitation")
+    if citation is None:
+        citation = record.find("{*}BookDocument")
+    if citation is None:
+        citation = record
+    article = citation.find("{*}Article")
+    if article is None:
+        article = citation
+    pmid = _text(citation.find("{*}PMID"))
+    title = (_text(article.find("{*}ArticleTitle"))
+             or _text(article.find("{*}VernacularTitle"))
+             or _text(article.find("{*}Book/{*}BookTitle")))
+    if not _valid_pmid(pmid) or not title:
+        return None
+
+    authors = []
+    for author in article.findall("{*}AuthorList/{*}Author") or article.findall("{*}Author"):
+        family = _text(author.find("{*}LastName"))
+        given = _text(author.find("{*}Initials")) or _text(author.find("{*}ForeName"))
+        name = _text(author.find("{*}CollectiveName")) or f"{family} {given}".strip()
+        if name:
+            authors.append(name)
+
+    sections = (article.findall("{*}Abstract/{*}AbstractText")
+                or article.findall("{*}AbstractText"))
+    abstract = "\n".join(filter(None, map(_text, sections)))
+    if limit:
+        abstract = abstract[:limit]
+
+    date = article.find(".//{*}PubDate")
+    year = _text(date.find("{*}Year")) if date is not None else ""
+    if year and len(year) == 4 and year.isascii() and year.isdecimal():
+        # Preserve the historical normalized year for clients that sort on it.
+        published = year + "-01-01"
+    elif date is not None:
+        published = year or _text(date.find("{*}MedlineDate"))
+    else:
+        published = ""
+
+    metadata = {
+        "source": "pubmed", "title": title, "pmid": pmid,
+        "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+        "published": published, "published_date": published,
+        "authors": authors, "abstract": abstract,
+    }
+    doi = _article_doi(record, citation, article)
+    if doi:
+        metadata["doi"] = doi
+    return pmid, BaseDocument(page_content=abstract, metadata=metadata)
+
+
+def _pubmed_search(
+    query: str,
+    max_results: int = 5,
+    max_content_length: int = 10000,
+    api_key: str = "",
+) -> list[BaseDocument]:
+    """Legacy list API used by multi-source aggregators."""
     try:
-        search_params = {
-            'db': 'pubmed',
-            'term': query,
-            'retmax': max_results,
-            'retmode': 'xml'
-        }
-
-        search_response = requests.get(SEARCH_URL, params=search_params, timeout=15)
-        search_response.raise_for_status()
-        search_root = ET.fromstring(search_response.content)
-        # NCBI XML may use default namespace (e.g. xmlns="http://..."); support both
-        def _ns(tag):
-            if tag.startswith("{") and "}" in tag:
-                return tag[1 : tag.index("}") + 1]
-            return ""
-
-        def _find_all(root, path):
-            out = root.findall(path)
-            if out:
-                return out
-            ns = _ns(root.tag)
-            if ns:
-                # e.g. .//Id -> .//{http://...}Id
-                path_ns = path.replace(".//", f".//{ns}")
-                return root.findall(path_ns)
-            return []
-
-        def _find(elem, path):
-            if elem is None:
-                return None
-            e = elem.find(path)
-            if e is not None:
-                return e
-            ns = _ns(elem.tag)
-            if ns:
-                path_ns = path.replace(".//", f".//{ns}") if ".//" in path else (ns + path)
-                return elem.find(path_ns)
-            return None
-
-        ids = [e.text for e in _find_all(search_root, ".//Id") if e.text]
-        if not ids:
-            return []
-
-        fetch_params = {
-            "db": "pubmed",
-            "id": ",".join(ids),
-            "retmode": "xml",
-        }
-        fetch_response = requests.get(FETCH_URL, params=fetch_params, timeout=15)
-        fetch_response.raise_for_status()
-        fetch_root = ET.fromstring(fetch_response.content)
-
-        articles = _find_all(fetch_root, ".//PubmedArticle")
-        papers = []
-        for article in articles:
-            try:
-                pmid_elem = _find(article, ".//PMID")
-                pmid = pmid_elem.text if pmid_elem is not None and pmid_elem.text else ""
-                if not pmid:
-                    continue
-                title_elem = _find(article, ".//ArticleTitle")
-                title = title_elem.text if title_elem is not None and title_elem.text else "No Title"
-
-                authors = []
-                for author in _find_all(article, ".//Author"):
-                    last_name = _find(author, "LastName")
-                    initials = _find(author, "Initials")
-                    if last_name is not None and last_name.text and initials is not None and initials.text:
-                        authors.append(f"{last_name.text} {initials.text}")
-
-                abstract_elem = _find(article, ".//AbstractText")
-                abstract = abstract_elem.text if abstract_elem is not None and abstract_elem.text else ""
-
-                pub_date_elem = _find(article, ".//PubDate/Year")
-                pub_date = pub_date_elem.text if pub_date_elem is not None and pub_date_elem.text else "1900"
-                try:
-                    published = datetime.strptime(pub_date, "%Y")
-                except ValueError:
-                    published = None
-                year_str = published.strftime("%Y-%m-%d") if published else pub_date
-
-                papers.append(
-                    BaseDocument(
-                        page_content=abstract,
-                        metadata={
-                            "source": "pubmed",
-                            "title": title,
-                            "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
-                            "published": year_str,
-                            "published_date": year_str,
-                            "authors": authors,
-                            "abstract": abstract,
-                        },
-                    )
-                )
-            except Exception as e:
-                print(f"Error parsing PubMed article: {e}")
-        return papers
-    except Exception as e:
-        print(f"Error executing PubMed search: {e}")
+        return _lookup_pubmed(query, max_results, max_content_length)
+    except Exception:
         return []
+
+
+def _lookup_pubmed(
+    query: str,
+    max_results: int = 5,
+    max_content_length: int = 10000,
+) -> list[BaseDocument]:
+    """Fetch PubMed records. A valid search with no matches returns an empty list."""
+    if max_results < 1 or max_content_length < 0:
+        raise ValueError("Invalid search limits")
+    index = _pubmed_xml(SEARCH_URL, {
+        "db": "pubmed", "term": query, "retmax": max_results, "retmode": "xml",
+    }, "eSearchResult")
+    ids = list(dict.fromkeys(_text(node) for node in index.findall("{*}IdList/{*}Id")))
+    count = _text(index.find("{*}Count"))
+    if count and (not count.isdecimal() or int(count) < len(ids)):
+        raise ValueError("Inconsistent PubMed result count")
+    if not ids:
+        if count == "0" or (not count and index.find("{*}IdList") is not None):
+            return []
+        raise ValueError("Missing PubMed identifier list")
+    if not all(map(_valid_pmid, ids)):
+        raise ValueError("Invalid PubMed identifier list")
+
+    ids = ids[:max_results]
+    root = _pubmed_xml(FETCH_URL, {
+        "db": "pubmed", "id": ",".join(ids), "retmode": "xml",
+    }, "PubmedArticleSet")
+    by_id = {}
+    requested = set(ids)
+    for record in root:
+        if record.tag.rsplit("}", 1)[-1] not in {"PubmedArticle", "PubmedBookArticle"}:
+            continue
+        parsed = _pubmed_document(record, max_content_length)
+        if parsed is not None:
+            pmid, document = parsed
+            if pmid in requested:
+                by_id.setdefault(pmid, document)
+
+    # A batch can return a subset or a different order. Cite only requested records.
+    papers = [by_id[pmid] for pmid in ids if pmid in by_id]
+    if not papers:
+        raise ValueError("No usable records for the returned PubMed identifiers")
+    return papers
 
 
 def query_pubmed(query: str, max_results: int = 5, max_content_length: int = 10000) -> str:
@@ -156,14 +177,17 @@ def query_pubmed(query: str, max_results: int = 5, max_content_length: int = 100
     """
     t0 = time.perf_counter()
     try:
-        docs = _pubmed_search(query, max_results, max_content_length)
+        docs = _lookup_pubmed(query, max_results, max_content_length)
         results = [doc.metadata if hasattr(doc, 'metadata') else doc for doc in docs]
         payload = {"query": query, "count": len(results), "results": results}
         content = json.dumps(payload, ensure_ascii=False, default=str)
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
         return query_success_response(content, query_time_ms=elapsed_ms, source="pubmed")
-    except Exception as e:
-        return error_response("QueryError", str(e), suggestion="Check network connection or PubMed API status.")
+    except Exception:
+        return error_response(
+            "QueryError", "The PubMed search could not be completed.",
+            suggestion="Check the search parameters or PubMed API status.",
+        )
 
 
 if __name__ == "__main__":
@@ -172,7 +196,7 @@ if __name__ == "__main__":
     parser.add_argument("--query", type=str, default="BRCA1", help="Search query")
     parser.add_argument("--max_results", type=int, default=2, help="Max results")
     args = parser.parse_args()
-    
+
     print(f"=== query_pubmed(query='{args.query}', max_results={args.max_results}) ===")
     res = query_pubmed(args.query, max_results=args.max_results)
     print(res)

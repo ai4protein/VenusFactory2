@@ -7,7 +7,7 @@ import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import List, Optional, Dict, Any
+from typing import Any
 
 import requests
 
@@ -26,6 +26,8 @@ except ImportError:
     if _dir.name == "deepsearch" and str(_dir.parents[3]) not in sys.path:
         sys.path.insert(0, str(_dir.parents[3]))
     from mcp_tools.tools.search.deepsearch.response_utils import error_response, query_success_response
+
+from mcp_tools.tools.search.provider_status import provider_failed
 
 logger = logging.getLogger(__name__)
 
@@ -54,7 +56,7 @@ class SemanticScholarAPIWrapper:
             }
         )
 
-    def _parse_date(self, date_str: str) -> Optional[str]:
+    def _parse_date(self, date_str: str) -> str | None:
         """Parse date from Semantic Scholar format and return string."""
         if not date_str:
             return None
@@ -72,42 +74,42 @@ class SemanticScholarAPIWrapper:
             r'https?://arxiv\.org/abs/[^\s,)]+',  # arXiv link
             r'https?://[^\s,)]*\.pdf',  # PDF link
         ]
-        
+
         all_urls = []
         for pattern in url_patterns:
             matches = re.findall(pattern, disclaimer)
             all_urls.extend(matches)
-        
+
         if not all_urls:
             return ""
-        
+
         doi_urls = [url for url in all_urls if 'doi.org' in url]
         if doi_urls:
             return doi_urls[0]
-        
+
         non_unpaywall_urls = [url for url in all_urls if 'unpaywall.org' not in url]
         if non_unpaywall_urls:
             url = non_unpaywall_urls[0]
             if 'arxiv.org/abs/' in url:
                 return url.replace('/abs/', '/pdf/')
             return url
-        
+
         if all_urls:
             url = all_urls[0]
             if 'arxiv.org/abs/' in url:
                 return url.replace('/abs/', '/pdf/')
             return url
-        
+
         return ""
 
-    def get_api_key(self) -> Optional[str]:
+    def get_api_key(self) -> str | None:
         """Get the Semantic Scholar API key from environment variables."""
         api_key = os.getenv("SEMANTIC_SCHOLAR_API_KEY")
         if not api_key or api_key.strip() == "":
             logger.warning("No SEMANTIC_SCHOLAR_API_KEY set or it's empty. Using unauthenticated access with lower rate limits.")
             return None
         return api_key.strip()
-    
+
     def request_api(self, path: str, params: dict) -> Any:
         """Make a request to the Semantic Scholar API."""
         max_retries = 2
@@ -132,115 +134,123 @@ class SemanticScholarAPIWrapper:
                         return None
 
                 response.raise_for_status()
+                if not 200 <= response.status_code < 300:
+                    return None
                 return response.json()
 
             except requests.exceptions.RequestException as e:
-                if getattr(e.response, "status_code", None) == 429 and attempt < max_retries - 1:
+                if getattr(getattr(e, "response", None), "status_code", None) == 429 and attempt < max_retries - 1:
                     wait_time = min(retry_delay * (2 ** attempt), max_wait)
                     logger.warning(f"Rate limited (429). Waiting {wait_time} seconds before retry {attempt + 1}/{max_retries}")
                     time.sleep(wait_time)
                     continue
-                logger.error(f"Error requesting API: {e}")
+                logger.error("Semantic Scholar request failed.")
                 return None
 
         return None
 
-    def search(self, query: str, max_results: int = 5) -> List[Dict[str, Any]]:
-        """Search Semantic Scholar and return raw results."""
-        fields = ["title", "abstract", "year", "citationCount", "authors", "url", "publicationDate", "openAccessPdf", "externalIds", "fieldsOfStudy"]
-        params = {
-            "query": query,
-            "limit": max_results,
-            "fields": ",".join(fields),
-        }
-        
-        data = self.request_api("paper/search", params)
-        if not data or 'data' not in data:
+    def search(self, query: str, max_results: int = 5) -> list[dict[str, Any]]:
+        """Keep the list-returning interface for legacy aggregators."""
+        try:
+            return self._search_checked(query, max_results)
+        except Exception:
             return []
-            
-        processed_results = []
-        for item in data['data']:
-            try:
-                # Extract PDF URL
-                pdf_url = ""
-                if item.get('openAccessPdf'):
-                    open_access_pdf = item['openAccessPdf']
-                    if open_access_pdf.get('url'):
-                        pdf_url = open_access_pdf['url']
-                    elif open_access_pdf.get('disclaimer'):
-                        pdf_url = self._extract_url_from_disclaimer(open_access_pdf['disclaimer'])
 
-                # Format authors
-                authors = [author['name'] for author in item.get('authors', [])]
-                
-                result = {
-                    "title": item.get('title'),
-                    "abstract": item.get('abstract', ''),
-                    "url": item.get('url', ''),
-                    "pdf_url": pdf_url,
-                    "published_date": self._parse_date(item.get('publicationDate', '')),
-                    "authors": authors,
-                    "doi": item.get('externalIds', {}).get('DOI', ''),
-                    "citation_count": item.get('citationCount', 0),
-                    "categories": item.get('fieldsOfStudy', [])
-                }
-                processed_results.append(result)
-            except Exception as e:
-                logger.warning(f"Error processing paper item: {e}")
+    def _search_checked(self, query: str, max_results: int) -> list[dict[str, Any]]:
+        """Only an explicit, consistent empty page establishes a zero-result search."""
+        if type(max_results) is not int or max_results < 1:
+            raise ValueError("Invalid search limit")
+        fields = ["title", "abstract", "year", "citationCount", "authors", "url",
+                  "publicationDate", "openAccessPdf", "externalIds", "fieldsOfStudy"]
+        data = self.request_api("paper/search", {
+            "query": query, "limit": max_results, "fields": ",".join(fields),
+        })
+        if (not isinstance(data, dict) or not isinstance(data.get("data"), list)
+                or provider_failed(data) or data.get("message")
+                or data.get("status", "ok") not in ("ok", "success")):
+            raise ValueError("Invalid Semantic Scholar response")
+        rows = data["data"]
+        if "total" in data:
+            total = data["total"]
+            if isinstance(total, str) and total.isascii() and total.isdecimal() and len(total) <= 20:
+                total = int(total)
+            if type(total) is not int or total < len(rows) or (total and not rows):
+                raise ValueError("Inconsistent Semantic Scholar result count")
+
+        results = []
+        for item in rows:
+            if (not isinstance(item, dict) or provider_failed(item)
+                    or item.get("status", "ok") not in ("ok", "success")):
                 continue
-                
-        return processed_results
+            title = _text(item.get("title"))
+            if not title:
+                continue
+            pdf = item.get("openAccessPdf")
+            pdf = pdf if isinstance(pdf, dict) else {}
+            pdf_url = _text(pdf.get("url"))
+            if not pdf_url and _text(pdf.get("disclaimer")):
+                pdf_url = self._extract_url_from_disclaimer(pdf["disclaimer"])
+            authors = item.get("authors")
+            authors = authors if isinstance(authors, list) else []
+            ids = item.get("externalIds")
+            ids = ids if isinstance(ids, dict) else {}
+            pmid = ids.get("PubMed", ids.get("PMID"))
+            pmid = str(pmid).strip() if type(pmid) in (str, int) else ""
+            if not pmid.isascii() or not pmid.isdecimal() or not pmid.lstrip("0"):
+                pmid = ""
+            results.append({
+                "title": title, "abstract": _text(item.get("abstract")),
+                "url": _text(item.get("url")), "pdf_url": pdf_url,
+                "published_date": self._parse_date(_text(item.get("publicationDate"))),
+                "authors": [author["name"].strip() for author in authors
+                            if isinstance(author, dict) and _text(author.get("name"))],
+                "doi": _text(ids.get("DOI")), "pmid": pmid,
+                "citation_count": item.get("citationCount", 0), "categories": item.get("fieldsOfStudy", []),
+            })
+            if len(results) == max_results:
+                break
+        if rows and not results:
+            raise ValueError("No usable Semantic Scholar records")
+        return results
 
-def _semantic_scholar_search(query: str, max_results: int = 5, max_content_length: int = 10000) -> List[BaseDocument]:
-    """
-    Execute Semantic Scholar search query.
 
-    Args:
-        query (str): Search query.
-        max_results (int, optional): Maximum number of results to return. Defaults to 5.
-        max_content_length (int, optional): Maximum length of document content to include. Defaults to 10000.
+def _text(value: Any) -> str:
+    return value.strip() if isinstance(value, str) else ""
 
-    Returns:
-        List[BaseDocument]: List of documents retrieved from Semantic Scholar.
-    """
+
+def _lookup_semantic_scholar(query: str, max_results: int) -> list[BaseDocument]:
+    results = SemanticScholarAPIWrapper()._search_checked(query, max_results)
+    fields = ("title", "url", "published_date", "authors", "abstract", "doi", "pmid")
+    return [
+        BaseDocument(page_content=row["abstract"], metadata={
+            "source": "semantic_scholar", **{key: row[key] for key in fields},
+        })
+        for row in results
+    ]
+
+
+def _semantic_scholar_search(query: str, max_results: int = 5, max_content_length: int = 10000) -> list[BaseDocument]:
+    """Keep the historical list contract for the multi-provider literature search."""
     try:
-        wrapper = SemanticScholarAPIWrapper()
-        results = wrapper.search(query, max_results=max_results)
-        
-        docs = []
-        for result in results:
-            metadata = {
-                "source": "semantic_scholar",
-                "title": result.get("title"),
-                "url": result.get("url"),
-                "published_date": result.get("published_date"),
-                "authors": result.get("authors"),
-                "abstract": result.get("abstract")
-            }
-            
-            docs.append(BaseDocument(page_content=result.get("abstract", ""), metadata=metadata))
-            
-        return docs
-    except Exception as e:
-        logger.error(f"Semantic Scholar search failed: {e}")
+        return _lookup_semantic_scholar(query, max_results)
+    except Exception:
         return []
 
 
 def query_semantic_scholar(query: str, max_results: int = 5) -> str:
-    """
-    Execute Semantic Scholar search query.
-    Returns rich JSON: status, content, execution_context.
-    """
+    """Return the normal JSON result envelope or an explicit, sanitized query error."""
     t0 = time.perf_counter()
     try:
-        docs = _semantic_scholar_search(query, max_results)
-        results = [doc.metadata if hasattr(doc, 'metadata') else doc for doc in docs]
+        results = [doc.metadata for doc in _lookup_semantic_scholar(query, max_results)]
         payload = {"query": query, "count": len(results), "results": results}
-        content = json.dumps(payload, ensure_ascii=False, default=str)
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
-        return query_success_response(content, query_time_ms=elapsed_ms, source="semantic_scholar")
-    except Exception as e:
-        return error_response("QueryError", str(e), suggestion="Check network connection or Semantic Scholar API limits.")
+        return query_success_response(json.dumps(payload, ensure_ascii=False),
+                                      query_time_ms=elapsed_ms, source="semantic_scholar")
+    except Exception:
+        return error_response(
+            "QueryError", "The Semantic Scholar search could not be completed.",
+            suggestion="Check the search parameters or Semantic Scholar API availability.",
+        )
 
 
 if __name__ == "__main__":
@@ -250,7 +260,7 @@ if __name__ == "__main__":
     parser.add_argument("--query", type=str, default="transformers", help="Search query")
     parser.add_argument("--max_results", type=int, default=2, help="Max results")
     args = parser.parse_args()
-    
+
     print(f"=== query_semantic_scholar(query='{args.query}', max_results={args.max_results}) ===")
     res = query_semantic_scholar(args.query, max_results=args.max_results)
     print(res)

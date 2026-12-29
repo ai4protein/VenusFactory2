@@ -42,6 +42,13 @@ def should_continue_research(state: AgentState):
     sections = state.get("research_sections", [])
 
     if research_idx < len(sections):
+        # The tool limit stops the search without advancing its cursor.
+        # Deliver a started section once, then skip any untouched sections.
+        if state.get("status") == "research_steps_done":
+            if search_idx or state.get("current_search_results") or state.get("current_search_coverage"):
+                return "research_sub_report_start_node"
+            return "research_report_start_node"
+
         section = sections[research_idx]
         queries = section.get("search_queries", [])
         if search_idx < len(queries):

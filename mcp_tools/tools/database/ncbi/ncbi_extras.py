@@ -27,6 +27,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from mcp_tools.tools.database._responses import error_response as _error_response
 from mcp_tools.tools.path_sanitizer import to_client_file_path
 
 
@@ -42,17 +43,6 @@ def _session() -> requests.Session:
     s.mount("https://", HTTPAdapter(max_retries=r))
     s.mount("http://", HTTPAdapter(max_retries=r))
     return s
-
-
-def _error_response(error_type: str, message: str, suggestion: Optional[str] = None) -> str:
-    out: Dict[str, Any] = {
-        "status": "error",
-        "error": {"type": error_type, "message": message},
-        "file_info": None,
-    }
-    if suggestion:
-        out["error"]["suggestion"] = suggestion
-    return json.dumps(out, ensure_ascii=False)
 
 
 def _success_response(

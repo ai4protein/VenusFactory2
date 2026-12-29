@@ -1,5 +1,5 @@
 """
-arXiv search via the official API (http://export.arxiv.org/api/query).
+arXiv search via the official API (https://export.arxiv.org/api/query).
 No LangChain dependency; returns list of dicts compatible with literature_search.
 """
 from __future__ import annotations
@@ -14,11 +14,13 @@ from xml.etree import ElementTree as ET
 import requests
 
 try:
+    from .response_utils import element_text as _text
     from .response_utils import error_response, query_success_response
 except ImportError:
     _dir = Path(__file__).resolve().parent
     if _dir.name == "deepsearch" and str(_dir.parents[3]) not in sys.path:
         sys.path.insert(0, str(_dir.parents[3]))
+    from mcp_tools.tools.search.deepsearch.response_utils import element_text as _text
     from mcp_tools.tools.search.deepsearch.response_utils import error_response, query_success_response
 
 
@@ -30,6 +32,18 @@ def _tag(name: str) -> str:
 
 
 def _arxiv_search(
+    query: str,
+    max_results: int = 5,
+    max_content_length: int = 10000,
+) -> List[dict[str, Any]]:
+    """Legacy list API used by multi-source aggregators."""
+    try:
+        return _lookup_arxiv(query, max_results, max_content_length)
+    except Exception:
+        return []
+
+
+def _lookup_arxiv(
     query: str,
     max_results: int = 5,
     max_content_length: int = 10000,
@@ -46,37 +60,43 @@ def _arxiv_search(
         List of dicts with keys: source, title, url, authors, published, abstract.
         Compatible with literature_search (used as item.metadata or as plain dict).
     """
+    if max_results < 1 or max_content_length < 0:
+        raise ValueError("Invalid search limits")
+    resp = requests.get(
+        "https://export.arxiv.org/api/query",
+        params={
+            "search_query": f"all:{query}",
+            "start": 0,
+            "max_results": max_results,
+            "sortBy": "relevance",
+            "sortOrder": "descending",
+        },
+        timeout=15,
+    )
+    resp.raise_for_status()
+    root = ET.fromstring(resp.content)
+    if root.tag != _tag("feed"):
+        raise ValueError("Unexpected arXiv document")
+
+    entries = root.findall(_tag("entry"))
+    total = (root.findtext("{*}totalResults") or "").strip()
+    if total and (not total.isdecimal() or bool(int(total)) != bool(entries)):
+        raise ValueError("Inconsistent arXiv result count")
+    seen = set()
     out: List[dict[str, Any]] = []
-    try:
-        resp = requests.get(
-            "http://export.arxiv.org/api/query",
-            params={
-                "search_query": f"all:{query}",
-                "start": 0,
-                "max_results": max_results,
-                "sortBy": "relevance",
-                "sortOrder": "descending",
-            },
-            timeout=15,
-        )
-        resp.raise_for_status()
-        root = ET.fromstring(resp.content)
-    except Exception:
-        return out
-
-    for entry in root.findall(_tag("entry")):
-        title_el = entry.find(_tag("title"))
-        summary_el = entry.find(_tag("summary"))
-        published_el = entry.find(_tag("published"))
-        id_el = entry.find(_tag("id"))
-
-        title = (title_el.text or "").strip().replace("\n", " ")
-        abstract = (summary_el.text or "").strip().replace("\n", " ") if summary_el is not None else ""
-        published = (published_el.text or "").strip() if published_el is not None else ""
-        entry_id = (id_el.text or "").strip() if id_el is not None else ""
-
-        if max_content_length and len(abstract) > max_content_length:
-            abstract = abstract[:max_content_length] + "..."
+    for entry in entries:
+        entry_id = (entry.findtext(_tag("id")) or "").strip()
+        if entry_id.partition("#")[0] in {
+            "http://arxiv.org/api/errors", "https://arxiv.org/api/errors"
+        }:
+            raise ValueError("arXiv returned an error entry")
+        title = _text(entry.find(_tag("title")))
+        if not title:
+            continue
+        abstract = _text(entry.find(_tag("summary")))
+        published = (entry.findtext(_tag("published")) or "").strip()
+        if max_content_length:
+            abstract = abstract[:max_content_length]
 
         authors: List[str] = []
         for author in entry.findall(_tag("author")):
@@ -90,9 +110,12 @@ def _arxiv_search(
                 pdf_url = link.get("href", "")
                 break
         url = pdf_url or entry_id
+        key = entry_id or url
+        if key:
+            if key in seen:
+                continue
+            seen.add(key)
 
-        if not title:
-            continue
         out.append({
             "source": "arxiv",
             "title": title,
@@ -102,7 +125,11 @@ def _arxiv_search(
             "published_date": published,
             "abstract": abstract,
         })
-    return out
+    if entries and not out:
+        raise ValueError("No usable arXiv entries")
+    if total and int(total) < len(out):
+        raise ValueError("arXiv total excludes returned entries")
+    return out[:max_results]
 
 
 def query_arxiv(
@@ -116,13 +143,16 @@ def query_arxiv(
     """
     t0 = time.perf_counter()
     try:
-        results = _arxiv_search(query, max_results, max_content_length)
+        results = _lookup_arxiv(query, max_results, max_content_length)
         payload = {"query": query, "count": len(results), "results": results}
         content = json.dumps(payload, ensure_ascii=False)
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
         return query_success_response(content, query_time_ms=elapsed_ms, source="arxiv")
-    except Exception as e:
-        return error_response("QueryError", str(e), suggestion="Check network connection or arXiv API status.")
+    except Exception:
+        return error_response(
+            "QueryError", "The arXiv search could not be completed.",
+            suggestion="Check the search parameters or arXiv API status.",
+        )
 
 
 if __name__ == "__main__":
@@ -131,7 +161,7 @@ if __name__ == "__main__":
     parser.add_argument("--query", type=str, default="protein structure prediction", help="Search query")
     parser.add_argument("--max_results", type=int, default=5, help="Max results")
     args = parser.parse_args()
-    
+
     print(f"=== query_arxiv(query='{args.query}', max_results={args.max_results}) ===")
     res = query_arxiv(args.query, max_results=args.max_results)
     print(res)

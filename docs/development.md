@@ -6,6 +6,7 @@ Implementation and deployment details are organised below:
 - [Repository layout](architecture/repository-layout.md): source ownership, runtime assets and skills.
 - [Model integration](architecture/model-integration.md): pretrained methods, Factory-trained models and RSI artifacts.
 - [Services and operations](architecture/services.md): local/online deployment, API/MCP processes, worker pools and job recovery.
+- See [Retrieval adapters](development/retrieval-adapters.md) for tool registration, database responses and offline contract checks.
 - [Installation](installation.md): dependencies, optional components, model weights and health checks.
 
 ## Maintain the tutorials

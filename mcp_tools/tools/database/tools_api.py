@@ -17,6 +17,7 @@ from fastapi import APIRouter, Query, HTTPException
 from pydantic import BaseModel, Field
 
 # ========== Core layer imports (pure download logic) ==========
+from mcp_tools.tools.database._identifiers import split_identifiers as _split_identifiers
 from .alphafold import (
     download_alphafold_structure_by_uniprot_id,
     download_alphafold_metadata_by_uniprot_id,
@@ -1009,8 +1010,7 @@ def api_rcsb_search(body: RCSBSearchBody):
 
 # ---------- STRING ----------
 def _string_ids(identifiers: str) -> str | List[str]:
-    ids_list = [x.strip() for x in identifiers.split(",") if x.strip()]
-    return ids_list if len(ids_list) > 1 else (ids_list[0] if ids_list else identifiers.strip())
+    return _split_identifiers(identifiers)
 
 
 class StringMapIdsBody(BaseModel):

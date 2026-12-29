@@ -166,7 +166,7 @@ async def recover_evidence(state, publish, add, *, service_cache=None, input_sto
     from mcp_tools.scheduler.receipt_binding import value_digest
 
     from .research_input_snapshot import load_inputs
-    from .research_report import literature_arguments, literature_records
+    from .research_report import literature_arguments, literature_records, merge_topic_sources, search_retention
 
     links = state.get("tool_receipts", {})
     recovered_topics = set()
@@ -240,7 +240,7 @@ async def recover_evidence(state, publish, add, *, service_cache=None, input_sto
             )
     for chapter in state.get("chapters", []):
         retrieval = next((item for item in chapter.get("retrieval", []) if item.get("tool") == "literature"), None)
-        if retrieval and retrieval.get("status") == "completed":
+        if retrieval and retrieval.get("status") in {"completed", "empty"}:
             continue
         link = links.get("chapter:" + chapter["id"] + ":literature")
         if not link:
@@ -253,18 +253,25 @@ async def recover_evidence(state, publish, add, *, service_cache=None, input_sto
             value = await recover_result(link, "query_europepmc", arguments)
             sources = literature_records(value)
             inserted = add(sources)
-            if sources and not inserted:
-                raise ReceiptUnavailable("evidence_capacity")
-            chapter["topic_source_ids"] = list(
-                dict.fromkeys(chapter.get("topic_source_ids", []) + [s["id"] for s in inserted])
-            )
+            result = search_retention(sources, inserted)
+            previous = chapter.get("topic_source_ids", [])
+            index = {s["id"]: s for s in state.get("sources", [])}
+            current = merge_topic_sources([index.get(sid, {"id": sid}) for sid in previous] + inserted)
+            chapter["topic_source_ids"] = [s["id"] for s in current]
+            known = set(previous).union(chapter.get("source_ids", []))
+            if any(s.get("kind") == "literature" and s["id"] not in known for s in current):
+                recovered_topics.add(chapter["id"])
             if retrieval is None:
                 retrieval = {"tool": "literature"}
                 chapter.setdefault("retrieval", []).append(retrieval)
-            retrieval.update(status="completed", recovery="stored_receipt")
+            retrieval.pop("code", None)
+            retrieval.pop("omitted", None)
+            retrieval.update(result)
+            if result.get("omitted"):
+                raise ReceiptUnavailable("evidence_capacity")
+            chapter.pop("retrieval_recovery", None)
+            retrieval["recovery"] = "stored_receipt"
             link.update(consumed=True, result_sha256=value_digest(value), recovered_at=time.time())
-            if inserted:
-                recovered_topics.add(chapter["id"])
         except Exception as exc:
             chapter["retrieval_recovery"] = {
                 "status": "unavailable",

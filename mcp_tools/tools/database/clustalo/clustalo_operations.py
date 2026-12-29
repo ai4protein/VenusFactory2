@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from mcp_tools.tools.database._responses import error_response as _error_response
 from mcp_tools.tools.path_sanitizer import to_client_file_path
 
 try:
@@ -32,17 +33,6 @@ _SOURCE = "EBI Clustal Omega"
 _MAX_FILE_BYTES = 4 * 1024 * 1024  # 4 MB
 _MIN_SEQUENCES = 2
 _MAX_SEQUENCES = 4000
-
-
-def _error_response(error_type: str, message: str, suggestion: Optional[str] = None) -> str:
-    out: Dict[str, Any] = {
-        "status": "error",
-        "error": {"type": error_type, "message": message},
-        "file_info": None,
-    }
-    if suggestion:
-        out["error"]["suggestion"] = suggestion
-    return json.dumps(out, ensure_ascii=False)
 
 
 def _download_success_response(

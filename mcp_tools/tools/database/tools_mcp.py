@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional
 from fastmcp import FastMCP
 
 # ========== Core layer imports (pure download logic, same as tools_api) ==========
+from mcp_tools.tools.database._identifiers import split_identifiers as _split_identifiers
 from .alphafold import (
     download_alphafold_structure_by_uniprot_id,
     download_alphafold_metadata_by_uniprot_id,
@@ -664,8 +665,7 @@ def mcp_download_rcsb_search(
 
 # ---------- STRING ----------
 def _string_ids(identifiers: str):
-    ids = [x.strip() for x in identifiers.split(",") if x.strip()]
-    return ids if len(ids) > 1 else (ids[0] if ids else identifiers.strip())
+    return _split_identifiers(identifiers)
 
 
 @mcp.tool(name="download_string_map_ids")

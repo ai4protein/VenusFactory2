@@ -11,6 +11,11 @@ import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from mcp_tools.tools.database._responses import (
+    error_response as _error_response,
+    query_response as _query_response,
+    read_preview as _read_preview,
+)
 from mcp_tools.tools.path_sanitizer import to_client_file_path
 
 try:
@@ -50,18 +55,6 @@ except ImportError:
 
 _PREVIEW_LEN = 500
 _SOURCE_BRENDA = "BRENDA"
-
-
-def _error_response(error_type: str, message: str, suggestion: Optional[str] = None) -> str:
-    """Build JSON for error: status error, error { type, message, suggestion }, file_info null."""
-    out: Dict[str, Any] = {
-        "status": "error",
-        "error": {"type": error_type, "message": message},
-        "file_info": None,
-    }
-    if suggestion:
-        out["error"]["suggestion"] = suggestion
-    return json.dumps(out, ensure_ascii=False)
 
 
 def _download_success_response(
@@ -122,15 +115,10 @@ def _query_success_response(
     source: str = _SOURCE_BRENDA,
 ) -> str:
     """Build JSON for query success: status, content, content_preview, biological_metadata, execution_context."""
-    preview = (content_preview or content or "")[: _PREVIEW_LEN]
-    out: Dict[str, Any] = {
-        "status": "success",
-        "content": content,
-        "content_preview": preview,
-        "biological_metadata": biological_metadata or {},
-        "execution_context": {"query_time_ms": query_time_ms, "source": source},
-    }
-    return json.dumps(out, ensure_ascii=False)
+    return _query_response(
+        content, content_preview, biological_metadata, query_time_ms, source,
+        preview_length=_PREVIEW_LEN,
+    )
 
 
 # ---------- query_*: return rich JSON (status, content, content_preview, biological_metadata, execution_context) ----------
@@ -228,15 +216,6 @@ def query_brenda_pathway_by_product(
 
 
 # ---------- download_*: save to file, return JSON with success + file_path ----------
-
-
-def _read_preview(path: str, max_chars: int = _PREVIEW_LEN) -> str:
-    """Read first max_chars from file for content_preview."""
-    try:
-        with open(path, "r", encoding="utf-8", errors="replace") as f:
-            return f.read(max_chars)
-    except Exception:
-        return ""
 
 
 def download_brenda_km_values_by_ec_number(

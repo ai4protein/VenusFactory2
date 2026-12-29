@@ -11,6 +11,11 @@ import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, Literal, Optional, Tuple
+from mcp_tools.tools.database._responses import (
+    download_response as _download_response,
+    error_response as _error_response,
+    query_response as _query_response,
+)
 from mcp_tools.tools.path_sanitizer import to_client_file_path
 
 try:
@@ -43,18 +48,6 @@ _PREVIEW_LEN = 500
 _SOURCE_ALPHAFOLD = "AlphaFold DB"
 
 
-def _error_response(error_type: str, message: str, suggestion: Optional[str] = None) -> str:
-    """Build JSON for error: status error, error { type, message, suggestion }, file_info null."""
-    out: Dict[str, Any] = {
-        "status": "error",
-        "error": {"type": error_type, "message": message},
-        "file_info": None,
-    }
-    if suggestion:
-        out["error"]["suggestion"] = suggestion
-    return json.dumps(out, ensure_ascii=False)
-
-
 def _download_success_response(
     file_path: str,
     content_preview: Optional[str] = None,
@@ -63,22 +56,10 @@ def _download_success_response(
     source: str = _SOURCE_ALPHAFOLD,
 ) -> str:
     """Build JSON for download success: status, file_info, content_preview, biological_metadata, execution_context."""
-    path = Path(file_path)
-    file_size = path.stat().st_size if path.exists() else 0
-    fmt = path.suffix.lstrip(".").lower() or "pdb"
-    out: Dict[str, Any] = {
-        "status": "success",
-        "file_info": {
-            "file_path": to_client_file_path(path if path.exists() else file_path),
-            "file_name": path.name,
-            "file_size": file_size,
-            "format": fmt,
-        },
-        "content_preview": (content_preview or "")[: _PREVIEW_LEN],
-        "biological_metadata": biological_metadata or {},
-        "execution_context": {"download_time_ms": download_time_ms, "source": source},
-    }
-    return json.dumps(out, ensure_ascii=False)
+    return _download_response(
+        file_path, content_preview, biological_metadata, download_time_ms, source,
+        default_format="pdb", preview_length=_PREVIEW_LEN, client_path=to_client_file_path,
+    )
 
 
 def _query_success_response(
@@ -89,15 +70,10 @@ def _query_success_response(
     source: str = _SOURCE_ALPHAFOLD,
 ) -> str:
     """Build JSON for query success: status, content, content_preview, biological_metadata, execution_context."""
-    preview = (content_preview or content or "")[: _PREVIEW_LEN]
-    out: Dict[str, Any] = {
-        "status": "success",
-        "content": content,
-        "content_preview": preview,
-        "biological_metadata": biological_metadata or {},
-        "execution_context": {"query_time_ms": query_time_ms, "source": source},
-    }
-    return json.dumps(out, ensure_ascii=False)
+    return _query_response(
+        content, content_preview, biological_metadata, query_time_ms, source,
+        preview_length=_PREVIEW_LEN,
+    )
 
 
 # ---------- query_*: return JSON with success + content ----------

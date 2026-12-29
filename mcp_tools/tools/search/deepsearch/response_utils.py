@@ -1,5 +1,25 @@
 import json
-from typing import Any, Dict, Optional
+from typing import Any, Dict
+
+try:
+    from mcp_tools.tools.database._responses import error_response as error_response
+except ModuleNotFoundError as exc:
+    if exc.name != "mcp_tools":
+        raise
+    # Direct file loaders do not always put the repository on sys.path.
+    from pathlib import Path
+    from runpy import run_path
+
+    _responses = Path(__file__).resolve().parents[2] / "database" / "_responses.py"
+    error_response = run_path(str(_responses))["error_response"]
+
+
+def element_text(element):
+    """Retain text before, inside and after inline XML formatting."""
+    if element is None:
+        return ""
+    return " ".join("".join(element.itertext()).split())
+
 
 def query_success_response(
     content: str,
@@ -12,15 +32,4 @@ def query_success_response(
         "content": content,
         "execution_context": {"query_time_ms": query_time_ms, "source": source},
     }
-    return json.dumps(out, ensure_ascii=False)
-
-def error_response(error_type: str, message: str, suggestion: Optional[str] = None) -> str:
-    """Build JSON for error."""
-    out: Dict[str, Any] = {
-        "status": "error",
-        "error": {"type": error_type, "message": message},
-        "file_info": None,
-    }
-    if suggestion:
-        out["error"]["suggestion"] = suggestion
     return json.dumps(out, ensure_ascii=False)

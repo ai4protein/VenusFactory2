@@ -15,6 +15,7 @@ import sys
 import tempfile
 import time
 import unittest
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -27,8 +28,6 @@ if SRC_DIR not in sys.path:
 from agent.session_store import (  # noqa: E402
     SessionStore,
     SqliteBackend,
-    persistable_state,
-    _PERSISTABLE_KEYS,
 )
 
 
@@ -49,11 +48,14 @@ def _stub_ensure_runtime(state: dict[str, Any]) -> dict[str, Any]:
     return state
 
 
-def _make_store(tmpdir: str) -> tuple[SessionStore, SqliteBackend]:
-    db_path = os.path.join(tmpdir, "sessions.db")
-    backend = SqliteBackend(db_path)
-    store = SessionStore(backend, _stub_ensure_runtime)
-    return store, backend
+@contextmanager
+def _temporary_store():
+    with tempfile.TemporaryDirectory() as tmp:
+        backend = SqliteBackend(os.path.join(tmp, "sessions.db"))
+        try:
+            yield SessionStore(backend, _stub_ensure_runtime), backend
+        finally:
+            backend.close()
 
 
 def _async(fn):
@@ -68,8 +70,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T1
     @_async
     async def test_T1_datetime_serialization(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             now = datetime.now()
             nested_ts = datetime.now() - timedelta(minutes=5)
             sid = "t1"
@@ -109,8 +110,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T2
     @_async
     async def test_T2_minimum_state_missing_fields(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             sid = "t2"
             state = {"session_id": sid, "owner_key": "owner1"}
             await store.create(state)
@@ -129,8 +129,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T3
     @_async
     async def test_T3_int_keys_in_step_results(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             sid = "t3"
             state = {
                 "session_id": sid,
@@ -153,8 +152,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T4
     @_async
     async def test_T4_large_history_10mb(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             sid = "t4"
             big_history = [{"role": "user", "content": "x" * 100} for _ in range(100_000)]
             state = {
@@ -181,8 +179,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T5
     @_async
     async def test_T5_concurrent_save_same_sid(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             sid = "t5"
             state = {"session_id": sid, "owner_key": "owner1", "history": []}
             await store.create(state)
@@ -209,8 +206,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T6
     @_async
     async def test_T6_concurrent_create_distinct_sids(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             n = 50
 
             async def maker(i: int):
@@ -225,8 +221,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T7
     @_async
     async def test_T7_ttl_cleanup_mem_vs_db_consistency(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             sid = "t7"
             await store.create({"session_id": sid, "owner_key": "owner1"})
             # manually backdate the db row's last_accessed to 100 days ago
@@ -253,8 +248,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T8
     @_async
     async def test_T8_delete_filters_immediately(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             sid = "t8"
             await store.create({"session_id": sid, "owner_key": "owner1"})
             await store.save(sid)
@@ -269,8 +263,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T9
     @_async
     async def test_T9_ensure_runtime_does_not_clobber_persistable(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             sid = "t9"
             state = {
                 "session_id": sid,
@@ -290,8 +283,7 @@ class TestSessionStoreEdges(unittest.TestCase):
     # ------------------------------------------------------------------ T10
     @_async
     async def test_T10_sql_special_chars_in_owner_key(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            store, backend = _make_store(tmp)
+        with _temporary_store() as (store, backend):
             evil_owner = "';DROP TABLE sessions;--"
             sid = "t10"
             await store.create({"session_id": sid, "owner_key": evil_owner, "history": [{"role": "user", "content": "hello"}]})

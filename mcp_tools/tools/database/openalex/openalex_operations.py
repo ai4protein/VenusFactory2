@@ -20,6 +20,8 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from mcp_tools.tools.database._literature import configure_retries, file_response
+from mcp_tools.tools.database._responses import error_response as _error_response
 from mcp_tools.tools.path_sanitizer import to_client_file_path
 
 
@@ -38,42 +40,16 @@ ENTITY_TYPES = {
 
 
 def _session() -> requests.Session:
-    s = requests.Session()
-    r = Retry(total=5, backoff_factor=1, status_forcelist=[429, 500, 502, 503, 504], allowed_methods=frozenset({"GET"}))
-    s.mount("https://", HTTPAdapter(max_retries=r))
-    s.mount("http://", HTTPAdapter(max_retries=r))
-    return s
-
-
-def _error_response(error_type: str, message: str, suggestion: Optional[str] = None) -> str:
-    out: Dict[str, Any] = {
-        "status": "error",
-        "error": {"type": error_type, "message": message},
-        "file_info": None,
-    }
-    if suggestion:
-        out["error"]["suggestion"] = suggestion
-    return json.dumps(out, ensure_ascii=False)
+    return configure_retries(requests.Session(), HTTPAdapter, Retry)
 
 
 def _success_response(
     file_path: str, content_preview: str, biological_metadata: Dict[str, Any], elapsed_ms: int,
 ) -> str:
-    path = Path(file_path)
-    size = path.stat().st_size if path.exists() else 0
-    out: Dict[str, Any] = {
-        "status": "success",
-        "file_info": {
-            "file_path": to_client_file_path(path if path.exists() else file_path),
-            "file_name": path.name,
-            "file_size": size,
-            "format": "json",
-        },
-        "content_preview": content_preview[:_PREVIEW_LEN],
-        "biological_metadata": biological_metadata,
-        "execution_context": {"elapsed_ms": elapsed_ms, "source": _SOURCE},
-    }
-    return json.dumps(out, ensure_ascii=False)
+    return file_response(
+        file_path, content_preview, biological_metadata, elapsed_ms,
+        source=_SOURCE, preview_len=_PREVIEW_LEN, client_path=to_client_file_path,
+    )
 
 
 def _build_url(entity_type: str, id_or_query: str = "") -> str:
