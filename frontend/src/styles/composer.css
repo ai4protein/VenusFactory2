@@ -1,5 +1,5 @@
 .composer {
-  border-top: 1px solid rgba(146, 133, 112, 0.14);
+  border-top: 1px solid rgb(var(--vf-outline-rgb) / 0.14);
   padding: 10px 12px 12px;
   background: rgba(255, 255, 255, 0.5);
 }
@@ -21,7 +21,7 @@
   font-size: 0.7rem;
   font-weight: 600;
   border-radius: 8px;
-  background: rgba(146, 133, 112, 0.1);
+  background: rgb(var(--vf-outline-rgb) / 0.1);
   color: var(--muted);
   line-height: 1.5;
   white-space: nowrap;
@@ -161,7 +161,7 @@
   border-radius: 8px;
   /* Unselected: clearly muted / gray so the active mode pops. */
   background: rgba(120, 120, 120, 0.10);
-  color: #8a8680;
+  color: var(--vf-muted);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -174,7 +174,7 @@
 
 .composer-mode-btn:hover:not(:disabled):not(.is-active) {
   background: rgba(120, 120, 120, 0.16);
-  color: #6a6660;
+  color: var(--vf-muted);
   border-color: transparent;
   opacity: 0.9;
   transform: none;
@@ -183,7 +183,7 @@
 .composer-mode-btn.is-active {
   background: #ffffff;
   color: var(--accent-ink);
-  border-color: rgba(146, 133, 112, 0.22);
+  border-color: rgb(var(--vf-outline-rgb) / 0.22);
   box-shadow: var(--shadow-soft);
   opacity: 1;
   font-weight: 700;
@@ -374,7 +374,7 @@
   font-weight: 600;
 }
 .composer-row .btn-primary:hover:not(:disabled) {
-  background: #3a3128;
+  background: var(--vf-ink);
 }
 .composer-row .btn-primary:disabled {
   background: #a89b8a;
@@ -445,10 +445,10 @@
   border-radius: 12px;
   border: 1px solid var(--line);
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgba(247, 240, 230, 0.96));
+    linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgb(var(--vf-wash-rgb) / 0.96));
   box-shadow:
-    0 14px 32px rgba(66, 52, 36, 0.18),
-    0 4px 12px rgba(98, 78, 54, 0.1);
+    0 14px 32px rgb(var(--vf-ink-rgb) / 0.18),
+    0 4px 12px rgb(var(--vf-ink-rgb) / 0.1);
   display: grid;
   gap: 4px;
 }
@@ -471,8 +471,8 @@
 }
 
 .file-source-menu-item:hover:not(:disabled) {
-  background: rgba(146, 133, 112, 0.12);
-  border-color: rgba(146, 133, 112, 0.18);
+  background: rgb(var(--vf-outline-rgb) / 0.12);
+  border-color: rgb(var(--vf-outline-rgb) / 0.18);
 }
 
 .file-source-menu-item.is-disabled,
@@ -574,7 +574,7 @@
 }
 
 .composer-icon-btn:hover:not(:disabled) {
-  background: rgba(146, 133, 112, 0.12);
+  background: rgb(var(--vf-outline-rgb) / 0.12);
   color: var(--text);
 }
 
@@ -598,9 +598,9 @@
 }
 
 .composer-send-btn:disabled {
-  background: rgba(42, 37, 32, 0.32);
+  background: rgb(var(--vf-ink-rgb) / 0.32);
   border-color: transparent;
-  color: rgba(255, 248, 233, 0.78);
+  color: rgb(var(--vf-panel-rgb) / 0.78);
   opacity: 1;
 }
 

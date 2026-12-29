@@ -57,7 +57,7 @@
 }
 
 .insights-segment button[aria-pressed=true] {
-  background: var(--vf-mint); box-shadow: inset 0 0 0 1px #b2d6cf;
+  background: var(--vf-mint); box-shadow: inset 0 0 0 1px var(--vf-accent-border);
   color: var(--vf-green);
   font-weight: 700;
 }
@@ -213,7 +213,7 @@
 }
 
 .insights-world-map-dot {
-  fill: rgba(8, 105, 95, 0.7);
+  fill: rgb(var(--vf-blue-rgb) / 0.7);
   stroke: var(--vf-green);
   stroke-width: 1.2;
 }

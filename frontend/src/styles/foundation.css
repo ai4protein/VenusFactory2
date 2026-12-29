@@ -2,33 +2,45 @@
   color-scheme: light;
   --vf-display: "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-family: var(--vf-display);
-  --vf-ink: #14263b;
-  --vf-blue: #08695f;
+  --vf-ink-rgb: 22 38 66;
+  --vf-outline-rgb: 92 118 156;
+  --vf-active-rgb: 93 133 195;
+  --vf-selected-rgb: 204 222 250;
+  --vf-tint-rgb: 228 237 252;
+  --vf-wash-rgb: 241 246 254;
+  --vf-panel-rgb: 248 251 255;
+  --vf-blue-rgb: 37 83 173;
+  --vf-ink: rgb(var(--vf-ink-rgb));
+  --vf-blue: rgb(var(--vf-blue-rgb));
+  --vf-agent: #0a746e;
+  --vf-scientist: #985400;
+  --vf-researcher: #5551b8;
+  --vf-accent-border: #b3c7ea;
   --vf-sun: #fbefcb;
-  --vf-mint: #e9f5f2;
+  --vf-mint: #edf3ff;
   --vf-paper: #fff;
-  --vf-green: #125c56;
-  --vf-muted: #526478;
-  --vf-line: #d9e2e9;
-  --vf-table-heading: #eef5f6;
-  --vf-rule: #e5ecef;
-  --vf-soft: #f5f8f9;
+  --vf-green: var(--vf-blue);
+  --vf-muted: #50617a;
+  --vf-line: #dae2ef;
+  --vf-table-heading: #eff4fb;
+  --vf-rule: #e7ecf4;
+  --vf-soft: #f5f7fb;
   --vf-tint: var(--vf-mint);
-  --vf-focus: #08766d;
+  --vf-focus: #245dc4;
   --bg: #fff;
   --bg-soft: var(--vf-soft);
   --surface: #fff;
   --surface-strong: #fff;
   --line: var(--vf-line);
-  --line-strong: #a8bac5;
+  --line-strong: #a9bbd5;
   --text: var(--vf-ink);
   --muted: var(--vf-muted);
-  --text-muted: #536779;
+  --text-muted: var(--vf-muted);
   --primary: var(--vf-green);
   --accent: var(--vf-blue);
   --accent-soft: var(--vf-tint);
   --accent-ink: var(--vf-green);
-  --accent-ink-soft: #305e5d;
+  --accent-ink-soft: #3a598b;
   --success: #227450;
   --danger: #b74642;
   --nav-active-bg: var(--vf-tint);
@@ -46,7 +58,7 @@
   --shadow-soft: 0 2px 6px rgba(20, 38, 59, .06);
   --btn-primary-bg: var(--accent-ink);
   --btn-primary-fg: #fff;
-  --btn-primary-hover: #064f48;
+  --btn-primary-hover: #193f8a;
   --btn-secondary-bg: rgba(255, 255, 255, 0.78);
   --btn-secondary-fg: var(--text);
 }
@@ -96,6 +108,7 @@ body {
 
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .mp-page.vf-unavailable {
@@ -146,9 +159,9 @@ body {
 .readonly-banner {
   margin-top: 10px;
   margin-bottom: 14px;
-  border: 1px solid rgba(146, 127, 97, 0.35);
-  background: rgba(219, 204, 178, 0.36);
-  color: #5f4e39;
+  border: 1px solid var(--vf-accent-border);
+  background: var(--vf-mint);
+  color: var(--vf-ink);
   border-radius: 10px;
   padding: 10px 12px;
   font-size: 0.92rem;
@@ -266,7 +279,7 @@ body {
 .chat-header-link {
   text-decoration: none;
   font-size: 0.84rem;
-  color: #4b3f32;
+  color: var(--vf-ink);
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.84);
   border-radius: 999px;

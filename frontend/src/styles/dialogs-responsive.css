@@ -1,7 +1,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: linear-gradient(180deg, rgba(25, 20, 14, 0.36), rgba(25, 20, 14, 0.52));
+  background: linear-gradient(180deg, rgb(var(--vf-ink-rgb) / 0.36), rgb(var(--vf-ink-rgb) / 0.52));
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -12,13 +12,13 @@
 
 .custom-model-modal {
   width: min(620px, 100%);
-  border: 1px solid rgba(146, 133, 112, 0.3);
+  border: 1px solid rgb(var(--vf-outline-rgb) / 0.3);
   border-radius: 16px;
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(247, 240, 230, 0.93));
+    linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgb(var(--vf-wash-rgb) / 0.93));
   box-shadow:
-    0 24px 56px rgba(66, 52, 36, 0.28),
-    0 8px 24px rgba(98, 78, 54, 0.16),
+    0 24px 56px rgb(var(--vf-ink-rgb) / 0.28),
+    0 8px 24px rgb(var(--vf-ink-rgb) / 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.78);
   padding: 18px 18px 16px;
   display: grid;
@@ -28,7 +28,7 @@
 .custom-model-modal h3 {
   margin: 0;
   font-size: 1.06rem;
-  color: #3d3125;
+  color: var(--vf-ink);
   letter-spacing: 0;
 }
 
@@ -37,26 +37,26 @@
   gap: 7px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #5a4a38;
+  color: var(--vf-ink);
 }
 
 .custom-model-modal input {
   min-height: 40px;
   border-radius: 11px;
-  border: 1px solid rgba(146, 133, 112, 0.32);
+  border: 1px solid rgb(var(--vf-outline-rgb) / 0.32);
   background: rgba(255, 255, 255, 0.88);
-  box-shadow: inset 0 1px 2px rgba(70, 54, 36, 0.05);
+  box-shadow: inset 0 1px 2px rgb(var(--vf-ink-rgb) / 0.05);
   padding: 9px 12px;
   font-size: 0.88rem;
-  color: #2f261d;
+  color: var(--vf-ink);
 }
 
 .custom-model-modal input:focus {
   outline: none;
-  border-color: rgba(124, 100, 70, 0.56);
+  border-color: rgb(var(--vf-outline-rgb) / 0.56);
   box-shadow:
-    inset 0 1px 2px rgba(70, 54, 36, 0.04),
-    0 0 0 3px rgba(171, 145, 108, 0.2);
+    inset 0 1px 2px rgb(var(--vf-ink-rgb) / 0.04),
+    0 0 0 3px rgb(var(--vf-outline-rgb) / 0.2);
 }
 
 .custom-model-modal-actions {
@@ -65,7 +65,7 @@
   gap: 10px;
   margin-top: 8px;
   padding-top: 4px;
-  border-top: 1px solid rgba(146, 133, 112, 0.2);
+  border-top: 1px solid rgb(var(--vf-outline-rgb) / 0.2);
 }
 
 .custom-model-modal-actions .btn-secondary,
@@ -78,8 +78,8 @@
 
 .custom-model-modal-actions .btn-secondary {
   background: rgba(255, 255, 255, 0.78);
-  border-color: rgba(146, 133, 112, 0.34);
-  color: #5d5042;
+  border-color: rgb(var(--vf-outline-rgb) / 0.34);
+  color: var(--vf-muted);
 }
 
 .custom-model-modal-actions .btn-secondary:hover:not(:disabled) {
@@ -87,19 +87,19 @@
 }
 
 .custom-model-modal-actions .btn-primary {
-  background: linear-gradient(145deg, #e1ccab 0%, #cfb084 100%);
-  border-color: rgba(135, 106, 71, 0.5);
-  color: #2f2418;
-  box-shadow: 0 8px 18px rgba(114, 85, 52, 0.22);
+  background: linear-gradient(145deg, var(--vf-accent-border) 0%, var(--vf-accent-border) 100%);
+  border-color: rgb(var(--vf-outline-rgb) / 0.5);
+  color: var(--vf-ink);
+  box-shadow: 0 8px 18px rgb(var(--vf-ink-rgb) / 0.22);
 }
 
 .custom-model-modal-actions .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(145deg, #e7d4b6 0%, #d6ba90 100%);
+  background: linear-gradient(145deg, var(--vf-accent-border) 0%, var(--vf-accent-border) 100%);
 }
 
 .custom-model-list {
   margin-top: 4px;
-  border-top: 1px dashed rgba(146, 133, 112, 0.34);
+  border-top: 1px dashed rgb(var(--vf-outline-rgb) / 0.34);
   padding-top: 10px;
   display: grid;
   gap: 8px;
@@ -108,16 +108,16 @@
 .custom-model-list h4 {
   margin: 0;
   font-size: 0.86rem;
-  color: #584936;
+  color: var(--vf-ink);
 }
 
 .custom-model-empty {
-  color: #7a6853;
+  color: var(--vf-muted);
   font-size: 0.8rem;
 }
 
 .custom-model-item {
-  border: 1px solid rgba(146, 133, 112, 0.24);
+  border: 1px solid rgb(var(--vf-outline-rgb) / 0.24);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.72);
   padding: 8px 9px;
@@ -135,12 +135,12 @@
 
 .custom-model-item-main strong {
   font-size: 0.84rem;
-  color: #3c3126;
+  color: var(--vf-ink);
 }
 
 .custom-model-item-main small {
   font-size: 0.75rem;
-  color: #6c5a46;
+  color: var(--vf-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

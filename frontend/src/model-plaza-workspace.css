@@ -15,11 +15,11 @@
   color:var(--muted); border-bottom:2px solid transparent; font-size:14px; text-decoration:none; font-weight:500;
 }
 .mp-section-nav a[aria-current=page] { color:var(--vf-green); border-color:var(--vf-green); font-weight:630; }
-.mp-section-nav a:hover { color:var(--vf-ink); border-color:#a7c6b8; }
+.mp-section-nav a:hover { color:var(--vf-ink); border-color:var(--vf-accent-border); }
 .mp-section-nav a:focus-visible,.mp-training-nav a:focus-visible { outline:2px solid var(--vf-focus); outline-offset:-2px; }
 .mp-training-nav { display:inline-flex; max-width:100%; gap:3px; margin:0 0 20px; background:var(--vf-soft); padding:4px; border-radius:8px; }
 .mp-training-nav a { display:flex; align-items:center; padding:8px 13px; border-radius:5px; text-decoration:none; color:var(--muted); font-size:14px; }
-.mp-training-nav a[aria-current=page] { color:var(--vf-green); background:white; box-shadow:0 1px 4px #143b2a1a; font-weight:600; }
+.mp-training-nav a[aria-current=page] { color:var(--vf-green); background:white; box-shadow:0 1px 4px #1626421a; font-weight:600; }
 .mp-local-panel { max-width:960px; }
 .mp-local-copy { padding:clamp(20px,4vw,44px) 0; }
 .mp-local-tag { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; background:var(--vf-soft); color:var(--muted); font-size:13px; border-radius:5px; }
@@ -57,6 +57,12 @@
 .vf2-main:has(> .mp-shell){padding:0}
 @media(max-width:700px){.mp-shell .model-lab-page .predict-mode-row{grid-template-columns:minmax(0,1fr)}}
 
+@media(max-width:380px) {
+  .mp-shell-header { gap:5px }
+  .mp-shell-header h1 { gap:5px; font-size:18px }
+  .mp-shell-header h1 svg { width:24px; height:24px }
+  .mp-shell-header .job-history-trigger { gap:4px; padding-inline:7px; font-size:12px }
+}
 @media(max-width:660px) {
   .mp-section-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; padding:3px; border:1px solid var(--vf-line); border-radius:7px; }
   .mp-section-nav a { justify-content:center; text-align:center; border:0; border-radius:4px; padding:5px 1px; min-height:38px; line-height:1.2; font-size:clamp(11px,3.28vw,13px); overflow-wrap:anywhere; }

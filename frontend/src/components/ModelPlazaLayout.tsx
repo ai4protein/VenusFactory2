@@ -48,7 +48,8 @@ export function ModelPlazaLayout({ runtimeMode }: { runtimeMode: RuntimeMode }) 
   const shell = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
-    shell.current?.scrollIntoView({ block: 'start' });
+    // Scrolling the whole document can take the navigation bar and language switch off screen.
+    shell.current?.closest('.vf2-main')?.scrollTo({ top: 0 });
     const selected = nav.current?.querySelector<HTMLElement>('[aria-current="page"]');
     if (selected && nav.current) {
       const container = nav.current.getBoundingClientRect();

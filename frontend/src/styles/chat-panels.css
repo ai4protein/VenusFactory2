@@ -12,7 +12,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background: rgba(245, 241, 235, 0.72);
+  background: rgb(var(--vf-wash-rgb) / 0.72);
   backdrop-filter: blur(20px);
 }
 
@@ -25,7 +25,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  background: rgba(245, 241, 235, 0.5);
+  background: rgb(var(--vf-wash-rgb) / 0.5);
 }
 .chat-panel.left.collapsed .session-panel-head,
 .chat-panel.left.collapsed .session-new-btn,
@@ -55,7 +55,7 @@
 
 .session-panel-head {
   padding: 14px 14px 10px;
-  border-bottom: 1px solid rgba(146, 133, 112, 0.12);
+  border-bottom: 1px solid rgb(var(--vf-outline-rgb) / 0.12);
 }
 
 .session-panel-head h3 {
@@ -167,7 +167,7 @@
 .chat-thinking-label { display: inline-block; font-weight: 500; letter-spacing: 0.01em; }
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   .chat-thinking-block.is-thinking .chat-thinking-label {
-    background-image: linear-gradient(100deg, #77766f 0%, #77766f 40%, #ceccc5 50%, #77766f 60%, #77766f 100%);
+    background-image: linear-gradient(100deg, var(--vf-muted) 0%, var(--vf-muted) 40%, var(--vf-line) 50%, var(--vf-muted) 60%, var(--vf-muted) 100%);
     background-size: 250% 100%;
     background-position: 150% 0;
     background-clip: text;

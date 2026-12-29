@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 
-type Visit = { key: string; scroll: number; term: string };
+type Visit = { key: string; scroll: number; expanded: boolean; term: string };
 // Keep one history entry in memory. A new landing-page visit, another tab
 // or a reload should not revive someone else's query.
 let previous: Visit | undefined;
@@ -19,7 +19,7 @@ export function usePortalReturn() {
   }, [visit, hash]);
   function remember() {
     const search = document.querySelector<HTMLInputElement>("#catalog-search");
-    previous = { key, scroll: window.scrollY, term: search?.value || "" };
+    previous = { key, scroll: window.scrollY, expanded: document.getElementById("resource-panel")?.hidden === false, term: search?.value || "" };
   }
-  return { term: visit?.term || "", remember };
+  return { expanded: visit?.expanded, term: visit?.term || "", remember };
 }

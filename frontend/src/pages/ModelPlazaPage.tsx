@@ -192,7 +192,7 @@ export function ModelPlazaPage() {
       </div>
       <div className="mp-search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input maxLength={200} aria-label={zh ? '搜索工具与模型' : 'Search tools and models'} placeholder={zh ? '搜索名称、模型或预测性质' : 'Search by name, model or property'} value={query}
+        <input maxLength={200} aria-label={zh ? '搜索工具与模型' : 'Search tools and models'} placeholder={zh ? '按名称或性质搜索' : 'Name or property'} value={query}
           onChange={e => change({ q: e.target.value }, true)}/>
         {query && <button aria-label={zh ? '清空搜索' : 'Clear search'} onClick={() => change({ q: '' })}>×</button>}
       </div>

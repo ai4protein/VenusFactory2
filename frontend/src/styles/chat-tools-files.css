@@ -221,7 +221,7 @@
   border: 1px solid var(--line-strong);
   color: var(--text);
   font-size: 0.82rem;
-  box-shadow: 0 1px 0 rgba(146, 133, 112, 0.06);
+  box-shadow: 0 1px 0 rgb(var(--vf-outline-rgb) / 0.06);
 }
 .session-files-head {
   display: flex;
@@ -268,7 +268,7 @@
 }
 .session-files-refresh:hover:not(:disabled) {
   color: var(--text);
-  background: rgba(146, 133, 112, 0.12);
+  background: rgb(var(--vf-outline-rgb) / 0.12);
 }
 .session-files-refresh:disabled { opacity: 0.4; cursor: default; }
 
@@ -280,7 +280,7 @@
   color: var(--muted);
   margin-bottom: 8px;
   padding: 4px 8px;
-  background: rgba(146, 133, 112, 0.08);
+  background: rgb(var(--vf-outline-rgb) / 0.08);
   border-radius: 5px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -295,7 +295,7 @@
 .session-files-cwd-block {
   margin-bottom: 10px;
   padding: 6px 8px 7px;
-  background: rgba(146, 133, 112, 0.08);
+  background: rgb(var(--vf-outline-rgb) / 0.08);
   border: 1px solid var(--line);
   border-radius: 6px;
 }
@@ -338,7 +338,7 @@
 }
 .session-files-copy:hover {
   color: var(--text);
-  background: rgba(146, 133, 112, 0.16);
+  background: rgb(var(--vf-outline-rgb) / 0.16);
 }
 
 .session-files-empty,
@@ -415,10 +415,10 @@
 /* Subtle scrollbar matching the warm theme */
 .session-files-list::-webkit-scrollbar { width: 6px; }
 .session-files-list::-webkit-scrollbar-thumb {
-  background: rgba(146, 133, 112, 0.35);
+  background: rgb(var(--vf-outline-rgb) / 0.35);
   border-radius: 3px;
 }
-.session-files-list::-webkit-scrollbar-thumb:hover { background: rgba(146, 133, 112, 0.55); }
+.session-files-list::-webkit-scrollbar-thumb:hover { background: rgb(var(--vf-outline-rgb) / 0.55); }
 .session-files-list::-webkit-scrollbar-track { background: transparent; }
 
 
@@ -446,7 +446,7 @@
   background: var(--bg-soft);
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  box-shadow: 0 24px 80px rgba(40, 30, 20, 0.35);
+  box-shadow: 0 24px 80px rgb(var(--vf-ink-rgb) / 0.35);
   width: min(1400px, 95vw);
   height: min(900px, 92vh);
   display: flex;
@@ -503,7 +503,7 @@
 .fpm-open:hover,
 .fpm-close:hover {
   color: var(--text);
-  background: rgba(146, 133, 112, 0.15);
+  background: rgb(var(--vf-outline-rgb) / 0.15);
 }
 .fpm-body {
   overflow: auto;

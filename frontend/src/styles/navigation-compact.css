@@ -1,42 +1,60 @@
-/* Shared language switch — used by LanguageSwitch component (sidebar, manual, homepage) */
+/* Shared language switch and workspace navigation. */
 .vf2-lang {
   display: inline-flex;
-  border: 1px solid rgba(144, 119, 88, 0.28);
-  border-radius: 999px;
-  padding: 2px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(8px);
+  align-items: center;
+  flex: none;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 11px;
+  border: 1px solid var(--lp-line, var(--vf-line));
+  background: var(--lp-soft, var(--vf-soft));
 }
 .vf2-lang-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: #6b5e4d;
-  font-size: 0.78rem;
-  font-weight: 500;
-  padding: 4px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.15s;
-  line-height: 1;
-  font-family: inherit;
+  appearance: none; border: 0; padding: 4px 9px; min-height: 31px; min-width: 35px;
+  background: transparent; border-radius: 8px; font: 500 13px/1.25 var(--vf-display);
+  color: var(--lp-muted, var(--vf-muted));
 }
-.vf2-lang-btn:hover:not(.active) {
-  color: #2a2520;
-}
+.vf2-lang-btn:hover:not(.active) { color: var(--lp-accent, var(--vf-blue)); background: transparent; }
 .vf2-lang-btn.active {
-  background: #2a2520;
-  color: #fff8e9;
+  background: var(--lp-paper, var(--vf-paper));
+  color: var(--lp-accent, var(--vf-blue)); font-weight: 600; box-shadow: var(--shadow-soft);
 }
-.vf2-lang-pill {
-  margin-left: 0;
+.vf2-lang-compact .vf2-lang-btn { min-height: 28px; padding: 3px 8px; font-size: .75rem; }
+
+.workspace-nav {
+  grid-column: 2; grid-row: 1; min-width: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px clamp(16px, 2.8vw, 44px); gap: 14px;
+  background: var(--vf-paper); border-bottom: 1px solid var(--vf-line);
 }
-.vf2-lang-inline {
-  margin: 0;
+.workspace-nav nav { display: flex; align-items: center; gap: clamp(12px, 2.1vw, 32px); }
+.workspace-nav a {
+  min-height: 38px; display: inline-flex; align-items: center; gap: 7px;
+  color: var(--vf-ink); font-size: 14px; font-weight: 500; text-decoration: none;
 }
-.vf2-lang-compact .vf2-lang-btn {
-  padding: 3px 8px;
-  font-size: 0.72rem;
+.workspace-nav a:hover { color: var(--vf-blue); text-decoration: underline; text-underline-offset: 5px; }
+.workspace-nav a[aria-current] { color: var(--vf-blue); font-weight: 600; }
+.workspace-nav .chat-mode-icon { color: var(--vf-ink); width: 20px; height: 20px; }
+.workspace-nav .workspace-short { display: none; }
+@media (max-width: 740px) {
+  .workspace-nav { padding: 5px 12px; gap: 10px; }
+  .workspace-nav .workspace-long { display: none; }
+  .workspace-nav .workspace-short { display: inline; }
+  .workspace-nav .vf2-lang { padding: 2px; }
+  .workspace-nav .vf2-lang-btn { padding-inline: 4px; min-width: 30px; }
+}
+@media (max-width: 585px) {
+  .workspace-nav .workspace-extras { display: none; }
+  .workspace-nav a { font-size: 13px; gap: 5px; }
+}
+@media (max-width: 420px) {
+  .workspace-nav { padding-inline: 8px; }
+  .workspace-nav nav { gap: 12px; }
+  .workspace-nav .workspace-projects { display: none; }
+}
+@media (max-width: 354px) {
+  .workspace-nav nav { gap: 12px; }
+  .workspace-nav .chat-mode-icon { width: 16px; height: 16px; }
 }
 
 /* Compact mobile navigation keeps the active research workspace in view. */

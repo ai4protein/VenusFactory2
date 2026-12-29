@@ -9,6 +9,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { LangNavigate } from "./components/LangLink";
 import { readDefaultLang, langFromPath } from "./lib/i18n";
+import { WorkspaceNav } from "./components/WorkspaceNav";
 import { AppSidebar, SidebarContext } from "./components/AppSidebar";
 
 const OnlineLibraryPage = lazy(() => pageLoaders.OnlineLibraryPage().then(m => ({ default: m.OnlineLibraryPage })));
@@ -190,6 +191,7 @@ function LocalizedApp() {
       <AppSidebar collapsed={sidebarCollapsed} toggle={() => setSidebarCollapsed(v => !v)} mode={runtimeMode}
         historyRef={setSidebarTarget} onNavigate={closeOnNarrow}/>
       {!sidebarCollapsed && <button className="app-sidebar-backdrop" aria-label="Close sidebar" onClick={() => setSidebarCollapsed(true)}/>}
+      <WorkspaceNav path={pathBeyondLang} />
       <main className="vf2-main">
         <Suspense fallback={<PageLoading/>}><Routes>
           <Route path="" element={<LangNavigate to="/agent/chat" replace />} />

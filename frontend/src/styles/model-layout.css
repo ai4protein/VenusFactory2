@@ -180,7 +180,7 @@
   margin-top: 0;
   gap: 6px !important;
   font-size: 0.82rem !important;
-  color: #6a5845 !important;
+  color: var(--vf-muted) !important;
   line-height: 1.25;
   align-self: end;
   justify-content: flex-start;
@@ -452,7 +452,7 @@
 }
 
 .custom-upload-dropzone-wrap {
-  border: 1px dashed rgba(153, 135, 108, 0.45);
+  border: 1px dashed rgb(var(--vf-outline-rgb) / 0.45);
   border-radius: 10px;
   padding: 6px;
   background: rgba(255, 255, 255, 0.55);
@@ -481,7 +481,7 @@
 
 .custom-upload-item-label {
   font-size: 0.78rem;
-  color: #6c5a46;
+  color: var(--vf-muted);
   font-weight: 600;
 }
 
@@ -493,9 +493,9 @@
   min-height: 30px;
   padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid rgba(144, 125, 99, 0.45);
+  border: 1px solid rgb(var(--vf-outline-rgb) / 0.45);
   background: #fff;
-  color: #604e3a;
+  color: var(--vf-muted);
   font-size: 0.78rem;
   cursor: pointer;
   white-space: nowrap;
@@ -512,11 +512,11 @@
   min-height: 24px;
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(153, 135, 108, 0.3);
+  border: 1px solid rgb(var(--vf-outline-rgb) / 0.3);
   border-radius: 8px;
   padding: 0 8px;
   background: rgba(255, 255, 255, 0.7);
-  color: #6f5b45;
+  color: var(--vf-muted);
   font-size: 0.74rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -542,7 +542,7 @@
 .custom-predict-params .predict-batch-source-row {
   margin-top: 2px;
   padding-top: 10px;
-  border-top: 1px dashed rgba(146, 133, 112, 0.24);
+  border-top: 1px dashed rgb(var(--vf-outline-rgb) / 0.24);
 }
 
 .custom-predict-params .predict-batch-input-row {
@@ -675,7 +675,7 @@
 .custom-model-controls h3 {
   margin: 0;
   font-size: 0.9rem;
-  color: #4a3f32;
+  color: var(--vf-ink);
   letter-spacing: 0.16px;
   line-height: 1.28;
   margin-bottom: 6px;
@@ -684,10 +684,10 @@
 .custom-panel-title {
   margin: 0 0 10px;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(146, 133, 112, 0.18);
+  border-bottom: 1px solid rgb(var(--vf-outline-rgb) / 0.18);
   font-size: 0.98rem;
   font-weight: 600;
-  color: #4a3f32;
+  color: var(--vf-ink);
   letter-spacing: 0.01em;
   line-height: 1.35;
 }
@@ -710,14 +710,14 @@
   align-items: center;
   gap: 6px;
   padding: 5px 8px;
-  border: 1px solid rgba(146, 133, 112, 0.24);
+  border: 1px solid rgb(var(--vf-outline-rgb) / 0.24);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.68);
 }
 
 .custom-mode-inline-label {
   font-size: 0.77rem;
-  color: #7a6853;
+  color: var(--vf-muted);
   margin-right: 2px;
 }
 
@@ -738,7 +738,7 @@
   gap: 10px 12px;
   align-items: end;
   padding: 6px 8px;
-  border: 1px solid rgba(146, 133, 112, 0.22);
+  border: 1px solid rgb(var(--vf-outline-rgb) / 0.22);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.42);
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useLang } from "../lib/i18n";
 import { ModeLinkIcon } from "../components/ChatModeIcon";
 import { LanguageSwitch } from "../components/LanguageSwitch";
@@ -8,22 +8,26 @@ import { QuotaDialog } from "../components/QuotaDialog";
 import { openQuotaRequest } from "../lib/onlineQuota";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { LOGO_VENUS_URL } from "../lib/brandAssets";
-import proteinFigure from "../assets/home-crambin-ribbon.png";
+import { browserUuid } from "../lib/browserUuid";
+import { ProteinViewer } from "./home/ProteinViewer";
+import { researchModes } from "./home/researchModes";
 import { profileDestination } from "../profiles/intro";
 import { needsPageLoad } from "../lib/routeRecovery";
 import { usePageAnchor } from "../lib/usePageAnchor";
 import { usePortalReturn } from "./home/usePortalReturn";
 import { Arrow } from "./home/Arrow";
-import { CatalogBreakdown, CoverageStrip, usePlatformCoverage } from "./home/Coverage";
-import { PlatformCitation, PublicationCarousel, PUBLICATIONS } from "./home/Publications";
+import { CatalogBreakdown, CatalogStatus, CoverageStrip, usePlatformCoverage } from "./home/Coverage";
+import { PAPER, PlatformCitation } from "./home/Publications";
 import { RESOURCE_TARGETS, SourceDirectory } from "./home/SourceDirectory";
 import type { Coverage } from "../lib/platformCoverage";
 import "./HomePage.css";
 import "./home/Resources.css";
 
-const ANCHORS = ["catalog-search", "resources", "tools", "model-access", "cite", "publications", "top", ...RESOURCE_TARGETS];
-
+const directoryTargets = ["catalog-search", "resources", "tools", "model-access", ...RESOURCE_TARGETS];
+const ANCHORS = [...directoryTargets, "modes", "catalog", "cite", "top"];
 const GITHUB = "https://github.com/ai4protein/VenusFactory2";
+const HEADLINE = "Self-evolving AI agents for protein";
+
 const MODELS = [
   { name: "ProSST", en: "Structure-aware mutation scoring", zh: "结合结构的突变评分" },
   { name: "VenusREM", en: "Mutation effect prediction", zh: "突变效应预测" },
@@ -41,54 +45,31 @@ const GUIDES = [
 
 const COPY = {
   en: {
-    title: "AI research workspace for protein engineering",
     searchLabel: "Search models and tools", search: "Search", examples: "Examples", guides: "User guides",
-    method: "X-ray diffraction", resolution: "Resolution", skip: "Skip to search", cite: "Cite the platform",
-    lede: "Search protein models and tools, trace a finding to the literature or review a research project with its code and evidence.",
+    skip: "Skip to search", cite: "Cite", projects: "Research projects", databases: "Databases",
+    lede: "Explore protein models, trace evidence to papers and databases, and compare research methods across revisions.",
     academic: "Free for academic use", credit: "Request extra credits", maintained: "Shanghai Jiao Tong University · Shanghai Innovation Institute",
-    nav: "Main navigation", chat: "Chat", models: "Model Plaza", papers: "Publications", manual: "Manual", start: "Start a chat",
-    helix: "α-helix", sheet: "β-sheet", loop: "Loop", residues: "46 residues",
-    structureAlt: "Crambin ribbon structure from PDB 1CRN with teal helices, gold beta sheets and slate loops",
-    modes: "Research modes", local: "Local only",
-    agentTitle: "Ask a question", agentLead: "Look up a database record, compare sources and ask follow-up questions about a result.",
-    scientistTitle: "Develop a method", scientistLead: "Start from a research question. Compare methods, track revisions and inspect evaluation records.",
-    researcherTitle: "Get a protein report", researcherLead: "Read a report that connects each topic to papers, database records and supporting files.",
-    featured: "Featured models", browse: "All models",
-    loopLabel: "Scientist · RSI", loopTitle: "How Scientist works",
-    loopLead: "Scientist uses results from one round to revise the next. Run a project locally or explore published examples with code, evaluation records and reports.",
-    steps: [
-      ["Frame the question", "Set the scope, available data and evaluation criteria."],
-      ["Choose a comparison", "Define a baseline and decide which observations will test the method."],
-      ["Run and revise", "Compare results, inspect failures and revise the plan."],
-      ["Review the evidence", "Check the limits of the findings and whether the work can be reproduced."],
-    ],
-    cases: "Browse RSI projects", pubLabel: "AI4Protein", licence: "Non-commercial license", back: "Back to top",
+    nav: "Main navigation", models: "Model Plaza", manual: "Manual", start: "Enter workspace",
+    modes: "Three research modes", local: "Local only",
+    featured: "Featured models", browse: "All models", licence: "Non-commercial license", back: "Back to top",
   },
   zh: {
-    title: "蛋白质工程 AI 科研工作台",
     searchLabel: "搜索模型与工具", search: "检索", examples: "示例", guides: "使用指南",
-    method: "X 射线衍射", resolution: "分辨率", skip: "跳到检索", cite: "引用平台论文",
-    lede: "检索蛋白质模型与分析工具，查阅文献和数据库记录，获取附有来源的研究报告与项目文件。",
+    skip: "跳到检索", cite: "引用", projects: "研究项目", databases: "数据库",
+    lede: "检索蛋白质模型，核对文献与数据库记录，查阅研究方案、对照结果和每轮修订。",
     academic: "学术免费使用", credit: "申请额外额度", maintained: "上海交通大学 · 上海创智学院",
-    nav: "主导航", chat: "对话", models: "模型广场", papers: "研究论文", manual: "使用手册", start: "开始对话",
-    helix: "α 螺旋", sheet: "β 折叠", loop: "环区", residues: "46 个残基",
-    structureAlt: "Crambin 带状结构，来自 PDB 1CRN，青绿色为螺旋，金色为折叠，灰蓝色为环区",
-    modes: "研究模式", local: "仅本地可用",
-    agentTitle: "提问与分析", agentLead: "按名称或编号查询数据库，比较不同来源的记录，围绕结果继续提问。",
-    scientistTitle: "开发新方法", scientistLead: "提出研究问题，比较不同方法，跟踪每轮实验、方案修订与评审结果。",
-    researcherTitle: "获取蛋白质报告", researcherLead: "按子课题整合文献和数据库记录，查看带有引文、证据与配套文件的报告。",
-    featured: "精选模型", browse: "全部模型",
-    loopLabel: "Scientist · 递归自改进", loopTitle: "Scientist 如何开展研究",
-    loopLead: "Scientist 根据前一轮的评估结果修订研究方案。你可以在本地开展研究，也可以在线查阅公开案例，下载代码、评估记录和研究报告。",
-    steps: [
-      ["明确研究问题", "说明研究范围、可用材料和评价标准。"],
-      ["制定对照方案", "选定基线方法，明确哪些数据用于检验结果。"],
-      ["执行与修订", "比较本轮结果与基线，分析失败原因，调整后续计划。"],
-      ["评审研究证据", "检查结论的适用范围，以及项目材料能否支持复现。"],
-    ],
-    cases: "浏览 RSI 项目", pubLabel: "AI4Protein", licence: "非商用许可", back: "返回顶部",
+    nav: "主导航", models: "模型广场", manual: "使用手册", start: "进入工作台",
+    modes: "三种研究模式", local: "仅本地运行",
+    featured: "精选模型", browse: "全部模型", licence: "非商用许可", back: "返回顶部",
   },
 };
+
+function PixelArrow({ down = false }: { down?: boolean }) {
+  return <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
+    <path d={down ? "M3 6h2v2H3zM5 8h2v2H5zM7 10h2v2H7zM9 8h2v2H9zM11 6h2v2h-2z"
+      : "M8 2h2v2H8zm2 2h2v2h-2zm2 2h2v1h1v2h-1v1h-2V9H1V7h11zm-2 4h2v2h-2zm-2 2h2v2H8z"} />
+  </svg>;
+}
 
 export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }) {
   const { lang } = useLang();
@@ -113,17 +94,32 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
       wide.removeEventListener("change", closeOnResize);
     };
   }, [menuOpen]);
-  useDocumentMeta({ title: `VenusFactory2 — ${t.title}`, description: t.lede, keywords: "RSI, recursive self-improvement, protein engineering, AI agents, VenusFactory2, ProSST, VenusREM, VenusVaccine, ProtSolM, VenusX" });
-  const modes = [
-    { name: "Agent", title: t.agentTitle, lead: t.agentLead, mode: "agent" },
-    { name: "Scientist", title: t.scientistTitle, lead: t.scientistLead, mode: "scientist" },
-    { name: "Researcher", title: t.researcherTitle, lead: t.researcherLead, mode: "researcher" },
-  ] as const;
+  const [draft] = useState(browserUuid);
+  const modes = researchModes(lang, scientistAvailable, draft);
+  const { hash, key } = useLocation();
+  const requested = directoryTargets.includes(hash.slice(1));
+  const [expanded, setExpanded] = useState(requested || !!visit.expanded);
+  const indexButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (requested) setExpanded(true);
+  }, [requested, key]);
+  function showSearch() {
+    setExpanded(true);
+    requestAnimationFrame(() => {
+      const input = document.getElementById("catalog-search");
+      input?.focus({ preventScroll: true });
+      input?.scrollIntoView({ block: "center" });
+    });
+  }
+  useDocumentMeta({
+    title: `VenusFactory2 — ${HEADLINE}`, description: t.lede,
+    keywords: "protein engineering, research agents, protein models, literature, VenusFactory2, AI4Protein",
+  });
   return <div className="landing" lang={lang} id="top" tabIndex={-1} onClickCapture={event => {
     if (event.target instanceof Element && event.target.closest('a[href^="/"]')) visit.remember();
   }}>
     <QuotaDialog />
-    <a className="landing-skip" href="#catalog-search">{t.skip}</a>
+    <button type="button" className="landing-skip" onClick={showSearch}>{t.skip}</button>
     <header className="landing-nav landing-wrap" onKeyDown={event => {
       if (event.key === "Escape" && menuOpen) {
         setMenuOpen(false);
@@ -141,106 +137,71 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
         </svg>
       </button>
       <nav id="landing-links" data-open={menuOpen} aria-label={t.nav} onClick={() => setMenuOpen(false)}>
-        <LangLink to="/agent/chat">{t.chat}</LangLink>
         <LangLink to="/models">{t.models}</LangLink>
-        <a href="#sources">{lang === "zh" ? "数据库" : "Databases"}</a>
-        <a href="#publications">{t.papers}</a>
+        <LangLink to="/models/rsi">{t.projects}</LangLink>
+        <Link to="#databases" onClick={() => setExpanded(true)}>{t.databases}</Link>
         <LangLink to="/manual/index">{t.manual}</LangLink>
-        <a href={GITHUB} target="_blank" rel="noreferrer">GitHub<Arrow diagonal /></a>
+        <Link to="#cite">{t.cite}</Link>
+        <a className="landing-github" href={GITHUB} target="_blank" rel="noreferrer">GitHub<Arrow diagonal /></a>
       </nav>
       <LanguageSwitch variant="pill" />
     </header>
 
     <main>
-      <section className="landing-intro" aria-labelledby="landing-title">
-        <div className="landing-hero landing-wrap">
-          <div className="landing-hero-copy">
-            <p className="landing-eyebrow">AI4Protein</p>
-            <h1 id="landing-title" aria-label={t.title}>
-              {lang === "en" ? <>AI research workspace<br />for <em>protein engineering</em></>
-                : <>蛋白质工程 <em>AI 科研工作台</em></>}
-            </h1>
-            <p className="landing-lede">{t.lede}</p>
-            <CatalogSearch lang={lang} visit={visit}/>
-            <div className="landing-actions">
-              <LangLink to="/agent/chat" className="landing-button">{t.start}<Arrow /></LangLink>
-              <LangLink to="/manual/start" className="landing-text-link">{GUIDES[0][lang]}</LangLink>
-              <a href="#cite" className="landing-text-link">{t.cite}</a>
-            </div>
+      <section className="landing-hero landing-wrap" aria-labelledby="landing-title">
+        <div className="landing-hero-copy">
+          <p className="landing-eyebrow"><span aria-hidden="true" />AI4Protein
+            <a href={PAPER} target="_blank" rel="noreferrer">arXiv 2603.27303<Arrow diagonal /></a>
+          </p>
+          <h1 id="landing-title" lang="en">Self-evolving <span>AI agents for protein</span></h1>
+          <p className="landing-lede">{t.lede}</p>
+          <div className="landing-actions">
+            <LangLink to={modes[0].to} className="landing-button">{t.start}<PixelArrow /></LangLink>
+            <Link to="#modes" className="landing-text-link">{t.modes}<PixelArrow down /></Link>
           </div>
-          <figure className="landing-science">
-            <div className="landing-structure">
-              <svg className="landing-registration" aria-hidden="true" viewBox="0 0 500 320">
-                <path d="M12 24V12h12m452 0h12v12M12 296v12h12m452 0h12v-12" />
-                <path d="M239 12h22M239 308h22" />
-              </svg>
-              <img src={proteinFigure} width={868} height={697} alt={t.structureAlt} loading="eager" />
-              <svg className="landing-leaders" aria-hidden="true" viewBox="0 0 500 320" fill="none">
-                <path d="M125 117 82 74H16 M324 114 365 63H464 M365 220 409 264H482" />
-                <rect x="121.5" y="113.5" width="7" height="7" />
-                <rect x="320.5" y="110.5" width="7" height="7" />
-                <rect x="361.5" y="216.5" width="7" height="7" />
-              </svg>
-              <span className="landing-helix">{t.helix}</span>
-              <span className="landing-sheet">{t.sheet}</span>
-              <span className="landing-loop-label">{t.loop}</span>
-            </div>
-            <figcaption>
-              <a href="https://www.rcsb.org/structure/1CRN" target="_blank" rel="noreferrer">Crambin · PDB 1CRN<Arrow diagonal /></a>
-              <span>{t.method}</span>
-            <span title={t.resolution}>1.50 Å</span>
-            <span>{t.residues}</span>
-            </figcaption>
-          </figure>
         </div>
+        <ProteinViewer lang={lang} modes={modes} />
       </section>
-      <CoverageStrip lang={lang} coverage={coverage} />
-      <section className="landing-modes landing-wrap" aria-label={t.modes}>
-        {modes.map(mode => {
-          const localOnly = mode.mode === "scientist" && !scientistAvailable;
-          const content = <>
+      <CoverageStrip lang={lang} coverage={coverage} expanded={expanded} setExpanded={setExpanded}
+        showSearch={showSearch} button={indexButton} />
+      <div id="resource-panel" hidden={!expanded} className="lp-collection">
+        <div className="landing-wrap lp-catalog-bar">
+          <CatalogSearch lang={lang} visit={visit} />
+          <CatalogStatus lang={lang} coverage={coverage} />
+        </div>
+        <ResearchDirectory lang={lang} counts={coverage.snapshot.counts} />
+        <ToolCategories lang={lang} />
+        <SourceDirectory lang={lang} />
+        <Guides lang={lang} />
+        <div className="landing-wrap lp-fold-up">
+          <button type="button" onClick={() => {
+            setExpanded(false);
+            indexButton.current?.focus();
+          }}>{lang === "zh" ? "收起资源目录" : "Close resource directory"}<PixelArrow down /></button>
+        </div>
+      </div>
+
+      <section id="modes" tabIndex={-1} className="landing-modes landing-wrap" aria-labelledby="landing-modes-title">
+        <h2 id="landing-modes-title">{t.modes}</h2>
+        <div className="landing-mode-list">
+          {modes.map(mode => <LangLink key={mode.id} to={mode.to} data-mode={mode.id} data-entry="card"
+            className="landing-mode">
             <div className="landing-mode-top">
-              <ModeLinkIcon slug={mode.mode} />
-              <h2>{mode.name}</h2>
-              {localOnly ? <span>{t.local}</span> : <Arrow />}
+              <ModeLinkIcon slug={mode.id} />
+              <h3>{mode.name}</h3>
+              {mode.localOnly && <span>{t.local}</span>}
             </div>
-            <h3>{mode.title}</h3>
-            <p>{mode.lead}</p>
-          </>;
-          return localOnly
-            ? <article key={mode.name} className="landing-mode" aria-disabled="true">{content}</article>
-            : <LangLink key={mode.name} to={`/agent/chat?mode=${mode.mode}`} className="landing-mode">{content}</LangLink>;
-        })}
-      </section>
-
-      <ResearchDirectory lang={lang} counts={coverage.snapshot.counts} />
-      <ToolCategories lang={lang} />
-      <SourceDirectory lang={lang} />
-
-      <section className="landing-loop" aria-labelledby="landing-loop-title">
-        <div className="landing-wrap">
-          <div className="lp-process-intro">
-            <p className="landing-eyebrow">{t.loopLabel}</p>
-            <h2 id="landing-loop-title">{t.loopTitle}</h2>
-            <p>{t.loopLead}</p>
-            <div className="lp-process-links">
-              <LangLink to="/models/rsi" className="landing-text-link">{t.cases}<Arrow /></LangLink>
-              <LangLink to="/manual/scientist" className="landing-text-link">{lang === "zh" ? "Scientist 手册" : "Scientist guide"}<Arrow /></LangLink>
-            </div>
-          </div>
-          <ol>{t.steps.map(([title, detail], i) => <li key={title}>
-            <span aria-hidden="true">0{i + 1}</span>
-            <div><h3>{title}</h3><p>{detail}</p></div>
-          </li>)}</ol>
+            <div className="landing-mode-detail"><strong>{mode.title}</strong><p>{mode.lead}</p></div>
+            <span className="landing-mode-cta">{mode.action}<Arrow /></span>
+          </LangLink>)}
         </div>
       </section>
-      <Guides lang={lang} />
-      <PublicationCarousel lang={lang} title={t.papers} label={t.pubLabel} />
       <PlatformCitation lang={lang} />
     </main>
     <footer className="landing-footer landing-wrap">
       <div><span>VenusFactory<sup>2</sup></span><p>{t.maintained}</p></div>
       <div className="landing-footer-links">
+        <button type="button" onClick={openQuotaRequest}>{t.credit}</button>
         <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://huggingface.co/AI4Protein" target="_blank" rel="noreferrer">Hugging Face</a>
         <a href={`${GITHUB}/blob/main/LICENSE`} target="_blank" rel="noreferrer">{t.licence}</a>
@@ -293,18 +254,11 @@ function ResearchDirectory({ lang, counts }: { lang: "en" | "zh"; counts: Covera
         <thead role="rowgroup"><tr role="row">
           <th role="columnheader" scope="col">{zh ? "模型" : "Model"}</th>
           <th role="columnheader" scope="col">{zh ? "研究任务" : "Task"}</th>
-          <th role="columnheader" scope="col">{zh ? "相关论文" : "Publication"}</th>
         </tr></thead>
-        <tbody role="rowgroup">{MODELS.map(model => {
-          const paper = PUBLICATIONS.find(pub => pub.name === model.name);
-          return <tr role="row" key={model.name}>
-            <th role="rowheader" scope="row"><LangLink to={`/models?q=${encodeURIComponent(model.name)}`}>{model.name}</LangLink></th>
-            <td role="cell">{model[lang]}</td>
-            <td role="cell">{paper && <a href={paper.href} target="_blank" rel="noreferrer" aria-label={paper.venue + " · " + paper.title}>
-              {paper.venue}<Arrow diagonal />
-            </a>}</td>
-          </tr>;
-        })}</tbody>
+        <tbody role="rowgroup">{MODELS.map(model => <tr role="row" key={model.name}>
+          <th role="rowheader" scope="row"><LangLink to={`/models?q=${encodeURIComponent(model.name)}`}>{model.name}<Arrow /></LangLink></th>
+          <td role="cell">{model[lang]}</td>
+        </tr>)}</tbody>
       </table>
     </section>
     <CatalogBreakdown lang={lang} counts={counts} />

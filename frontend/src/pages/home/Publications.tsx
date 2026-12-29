@@ -1,88 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Arrow } from "./Arrow";
 
-const PAPER = "https://arxiv.org/abs/2603.27303";
-export const PUBLICATIONS = [
-  {
-    "name": "VenusFactory2",
-    "venue": "arXiv · 2026 · Preprint",
-    "title": "Self-evolving AI agents for protein discovery and directed evolution",
-    "href": PAPER
-  },
-  {
-    "name": "VenusRAR",
-    "venue": "arXiv · 2026 · Preprint",
-    "title": "Rank-and-Reason: Multi-Agent Collaboration Accelerates Zero-Shot Protein Mutation Prediction",
-    "href": "https://arxiv.org/abs/2602.00197"
-  },
-  {
-    "name": "VenusX",
-    "venue": "ICLR · 2026",
-    "title": "VenusX: Unlocking Fine-Grained Functional Understanding of Proteins",
-    "href": "https://openreview.net/forum?id=zcmL592XRG"
-  },
-  {
-    "name": "VenusFactory",
-    "venue": "ACL Demo · 2025",
-    "title": "VenusFactory: An Integrated System for Protein Engineering with Data Retrieval and Language Model Fine-Tuning",
-    "href": "https://aclanthology.org/2025.acl-demo.23/"
-  },
-  {
-    "name": "VenusREM",
-    "venue": "Bioinformatics · 2025",
-    "title": "From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction with a retrieval-enhanced model",
-    "href": "https://doi.org/10.1093/bioinformatics/btaf189"
-  },
-  {
-    "name": "VenusVaccine",
-    "venue": "ICLR · 2025",
-    "title": "Immunogenicity Prediction with Dual Attention Enables Vaccine Target Selection",
-    "href": "https://openreview.net/forum?id=hWmwL9gizZ"
-  },
-  {
-    "name": "ProtSSN",
-    "venue": "eLife · 2025",
-    "title": "Semantical and geometrical protein encoding toward enhanced bioactivity and thermostability",
-    "href": "https://elifesciences.org/articles/98033"
-  },
-  {
-    "name": "ProSST",
-    "venue": "NeurIPS · 2024",
-    "title": "ProSST: Protein Language Modeling with Quantized Structure and Disentangled Attention",
-    "href": "https://proceedings.neurips.cc/paper_files/paper/2024/file/3ed57b293db0aab7cc30c44f45262348-Paper-Conference.pdf"
-  },
-  {
-    "name": "ProtLOCA",
-    "venue": "IEEE BIBM · 2024",
-    "title": "Protein Representation Learning with Sequence Information Embedding: Does it Always Lead to a Better Performance?",
-    "href": "https://doi.org/10.1109/BIBM62325.2024.10822035"
-  },
-  {
-    "name": "ProtSolM",
-    "venue": "IEEE BIBM · 2024",
-    "title": "PROTSOLM: Protein Solubility Prediction with Multi-Modal Features",
-    "href": "https://ieeexplore.ieee.org/document/10822310"
-  },
-  {
-    "name": "CPDiffusion-SS",
-    "venue": "IEEE BIBM · 2024",
-    "title": "Secondary Structure-Guided Novel Protein Sequence Generation with Latent Graph Diffusion",
-    "href": "https://ieeexplore.ieee.org/document/10822117"
-  },
-  {
-    "name": "PETA",
-    "venue": "Journal of Cheminformatics · 2024",
-    "title": "PETA: evaluating the impact of protein transfer learning with sub-word tokenization on downstream applications",
-    "href": "https://link.springer.com/article/10.1186/s13321-024-00884-3"
-  }
-];
+export const PAPER = "https://arxiv.org/abs/2603.27303";
+const paper = { title: "Self-evolving AI agents for protein discovery and directed evolution", href: PAPER };
 
 const AUTHORS = [
   "Yang Tan", "Lingrong Zhang", "Mingchen Li", "Yuanxi Yu", "Bozitao Zhong", "Bingxin Zhou", "Nanqing Dong", "Liang Hong",
 ];
 
 export function PlatformCitation({ lang }: { lang: "en" | "zh" }) {
-  const paper = PUBLICATIONS[0];
   const zh = lang === "zh";
   const bibtex = `@misc{tan2026venusfactory2,
   title = {${paper.title.replace("AI agents", "{AI} agents")}},
@@ -157,44 +83,6 @@ export function PlatformCitation({ lang }: { lang: "en" | "zh" }) {
           : state === "copied" && confirmation}
       </p>
       <pre><code id="platform-bibtex" ref={block} tabIndex={0} lang="en" translate="no">{bibtex}</code></pre>
-    </div>
-  </section>;
-}
-
-export function PublicationCarousel({ lang, title, label }: { lang: "en" | "zh"; title: string; label: string }) {
-  const rail = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ previous: false, next: true });
-  const zh = lang === "zh";
-  function updateEdges() {
-    const el = rail.current;
-    if (el) setEdges({ previous: el.scrollLeft > 2, next: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
-  }
-  useEffect(() => {
-    const el = rail.current;
-    if (!el) return;
-    updateEdges();
-    const observer = new ResizeObserver(updateEdges);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  function move(direction: number) {
-    const el = rail.current, card = el?.firstElementChild;
-    if (!el || !card) return;
-    const gap = parseFloat(getComputedStyle(el).columnGap || '0');
-    const stride = card.getBoundingClientRect().width + gap;
-    const count = Math.max(1, Math.round((el.clientWidth + gap) / stride));
-    el.scrollBy({ left: direction * stride * count, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  }
-  return <section className="landing-publications landing-wrap" id="publications" tabIndex={-1} aria-labelledby="landing-pubs-title">
-    <div className="landing-section-heading"><div><p className="landing-eyebrow">{label}</p><h2 id="landing-pubs-title">{title}</h2></div>
-      <div className="landing-pub-controls" role="group" aria-label={zh ? '浏览研究论文' : 'Browse publications'}>
-        <button type="button" aria-label={zh ? '上一组论文' : 'Previous publications'} aria-controls="landing-publication-rail" disabled={!edges.previous} onClick={() => move(-1)}><span className="landing-pub-previous"><Arrow /></span></button>
-        <button type="button" aria-label={zh ? '下一组论文' : 'Next publications'} aria-controls="landing-publication-rail" disabled={!edges.next} onClick={() => move(1)}><Arrow /></button>
-      </div>
-    </div>
-    <div ref={rail} id="landing-publication-rail" className="landing-publication-list" role="region" aria-label={zh ? '论文卡片，可左右滚动' : 'Publication cards, scroll horizontally'} tabIndex={0} onScroll={updateEdges}
-      onKeyDown={event => { if (event.target !== event.currentTarget) return; if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); } }}>
-      {PUBLICATIONS.slice(1).map(pub => <a key={pub.href} href={pub.href} target="_blank" rel="noreferrer"><span className="landing-pub-meta"><strong>{pub.name}</strong><span className="landing-pub-venue">{pub.venue}</span></span><h3>{pub.title}</h3><Arrow diagonal /></a>)}
     </div>
   </section>;
 }

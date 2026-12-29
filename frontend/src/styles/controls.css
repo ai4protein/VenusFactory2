@@ -43,7 +43,7 @@
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(146, 133, 112, 0.1);
+  background: rgb(var(--vf-outline-rgb) / 0.1);
   color: var(--text);
   border-color: transparent;
 }
@@ -60,7 +60,7 @@
 }
 
 .btn-icon:hover:not(:disabled) {
-  background: rgba(146, 133, 112, 0.12);
+  background: rgb(var(--vf-outline-rgb) / 0.12);
   color: var(--text);
   border-color: transparent;
 }

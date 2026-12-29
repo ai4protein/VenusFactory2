@@ -158,7 +158,7 @@
 }
 
 .rich-csv-table tr:hover td {
-  background: rgba(143, 127, 106, 0.06);
+  background: rgb(var(--vf-outline-rgb) / 0.06);
 }
 
 .rich-csv-more {

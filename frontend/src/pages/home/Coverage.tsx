@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type RefObject, useState } from "react";
 import { Link } from "react-router-dom";
 import { needsPageLoad } from "../../lib/routeRecovery";
 import { LangLink } from "../../components/LangLink";
@@ -42,39 +42,73 @@ export function usePlatformCoverage() {
 
 type Props = { lang: Lang; coverage: ReturnType<typeof usePlatformCoverage> };
 
-export function CoverageStrip({ lang, coverage }: Props) {
+type StripProps = Props & {
+  button: RefObject<HTMLButtonElement>;
+  expanded: boolean;
+  setExpanded: (open: boolean) => void;
+  showSearch: () => void;
+};
+
+export function CoverageStrip({ lang, coverage, expanded, setExpanded, showSearch, button }: StripProps) {
   const zh = lang === "zh";
-  const { snapshot: { counts, date, current }, status, refresh } = coverage;
+  const { counts, date, current } = coverage.snapshot;
   const metrics = [
-    { id: "variants", n: variantCount(counts), text: zh ? "服务端模型版本" : "Server variants", dest: `/${lang}/models?source=platform&kind=model` },
-    { id: "enabled", n: counts.enabled, text: zh ? "已启用推理" : "Inference enabled", dest: `/${lang}/models?source=platform&kind=inference` },
-    { id: "profiles", n: profileCatalog.count, text: zh ? "Pfam 模型" : "Pfam profiles", dest: `/${lang}${profileCatalog.route}` },
-    { id: "tools", n: counts.tools, text: zh ? "分析与检索工具" : "Tools", dest: `/${lang}/models?source=platform&kind=tool` },
+    { id: "variants", n: variantCount(counts), text: zh ? "服务端模型版本" : "Server model variants", dest: `/${lang}/models?source=platform&kind=model` },
+    { id: "profiles", n: profileCatalog.count, text: zh ? "Pfam 家族模型" : "Pfam profiles", dest: `/${lang}${profileCatalog.route}` },
     { id: "data", n: inGroup("data").length, text: zh ? "数据库与数据服务" : "Data resources", dest: "#databases" },
     { id: "literature", n: inGroup("literature").length, text: zh ? "文献来源" : "Literature sources", dest: "#literature" },
   ];
   const origin = current ? (zh ? "当前部署" : "This installation") : (zh ? "官网目录" : "Hosted catalog");
-  return <section className="lp-coverage" aria-label={zh ? "平台概览" : "Platform overview"}>
-    <div className="landing-wrap lp-metrics">
-      <div className="lp-metric-origin">
-        <p>{origin} <time dateTime={date}>{date}</time></p>
-        <button type="button" onClick={refresh} disabled={status === "checking"}>
-          <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.65" viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M17 9A7 7 0 1 0 15.8 14M17 3v6h-6"/>
-          </svg>
-          {status === "checking" ? (zh ? "核对中…" : "Checking…") : (zh ? "核对模型与工具" : "Check models & tools")}
-        </button>
-      </div>
-      {metrics.map(m => <Link to={m.dest} reloadDocument={needsPageLoad(m.dest)} key={m.id} className="lp-metric" data-metric={m.id}>
-        <strong>{m.n}</strong><span>{m.text}<Arrow /></span>
-      </Link>)}
+  return <section className="lp-coverage landing-wrap" id="catalog" tabIndex={-1} aria-label={zh ? "平台概览" : "Platform overview"}>
+    <button type="button" ref={button} className="lp-toggle" aria-expanded={expanded} aria-controls="resource-panel"
+      onClick={() => setExpanded(!expanded)}>
+      <strong>{zh ? "资源目录" : "Resource directory"}
+        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
+          <path d="M2 8h12"/>{!expanded && <path d="M8 2v12"/>}
+        </svg>
+      </strong>
+      <time dateTime={date} title={origin}>{date}</time>
+    </button>
+    {metrics.map(m => <Link to={m.dest} reloadDocument={needsPageLoad(m.dest)} key={m.id} className="lp-metric" data-metric={m.id}
+      onClick={m.dest.startsWith("#") ? () => setExpanded(true) : undefined}>
+      <strong>{m.n}</strong><span>{m.text}</span>
+    </Link>)}
+    <button type="button" className="lp-find" onClick={showSearch} aria-controls="resource-panel">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+        <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+      </svg>
+      {zh ? "检索模型" : "Search models"}
+    </button>
+  </section>;
+}
+
+export function CatalogStatus({ lang, coverage }: Props) {
+  const zh = lang === "zh";
+  const { snapshot: { counts, current }, status, refresh } = coverage;
+  return <div className="lp-catalog-status">
+    <div className="lp-class-counts">
+      <LangLink data-metric="enabled" to="/models?source=platform&kind=inference">
+        <strong>{counts.enabled}</strong> {zh ? "已启用推理" : "Inference enabled"}<Arrow />
+      </LangLink>
+      <LangLink data-metric="tools" to="/models?source=platform&kind=tool">
+        <strong>{counts.tools}</strong> {zh ? "分析与检索工具" : "Tools"}<Arrow />
+      </LangLink>
     </div>
-    <p className={"landing-wrap lp-refresh-status" + (status === "error" ? " is-error" : "")} role="status">
+    <div className="lp-metric-origin">
+      <span>{current ? (zh ? "当前部署" : "This installation") : (zh ? "官网目录" : "Hosted catalog")}</span>
+      <button type="button" onClick={refresh} disabled={status === "checking"}>
+        <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.65" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M17 9A7 7 0 1 0 15.8 14M17 3v6h-6"/>
+        </svg>
+        {status === "checking" ? (zh ? "核对中…" : "Checking…") : (zh ? "核对模型与工具" : "Check models & tools")}
+      </button>
+    </div>
+    <p className={"lp-refresh-status" + (status === "error" ? " is-error" : "")} role="status">
       {status === "error" ? (zh ? "未能读取完整目录，保留上次核对的数字。请稍后重试。" : "The catalog could not be verified. Previous counts are shown. Try again later.")
         : status === "done" && (zh ? `服务端目录有 ${variantCount(counts)} 个模型版本，${counts.enabled} 个启用了推理，另有 ${counts.tools} 个工具。`
           : `Server catalog has ${variantCount(counts)} variants, ${counts.enabled} enabled for inference, and ${counts.tools} tools.`)}
     </p>
-  </section>;
+  </div>;
 }
 
 export function CatalogBreakdown({ lang, counts }: { lang: Lang; counts: Coverage }) {

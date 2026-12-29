@@ -156,8 +156,8 @@
 .pf-form label, .pf-view h4 { color: var(--text); font-size: 16px; font-weight: 610; line-height: 1.45; }
 .pf-run { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; margin: 10px 0; }
 .pf-run select { width: 100%; font-variant-numeric: tabular-nums; min-height: 43px; }
-.pf-view .pf-action { background: #006c61; border: 1px solid #006c61; padding: 9px 17px; color: white; border-radius: 5px; font-weight: 590; min-height: 43px; }
-.pf-view .pf-action:hover { background: #00554e; }
+.pf-view .pf-action { background: var(--vf-blue); border: 1px solid var(--vf-blue); padding: 9px 17px; color: white; border-radius: 5px; font-weight: 590; min-height: 43px; }
+.pf-view .pf-action:hover { background: var(--btn-primary-hover); }
 .pf-caption { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; overflow-wrap: anywhere; }
 .pf-caption span { color: var(--muted); }
 .pf-form p, .pf-evidence p, .pf-interpret { margin-top: 10px; font-size: 13px; line-height: 1.58; }

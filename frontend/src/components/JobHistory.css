@@ -26,7 +26,7 @@
   background:white; color:var(--vf-green); border:1px solid var(--vf-line); min-height:38px;
   font:inherit; font-size:14px; font-weight:550; padding:7px 13px; border-radius:7px; cursor:pointer;
 }
-.mp-shell-header .job-history-trigger:hover { background:var(--vf-soft); border-color:#b2ccc0; }
+.mp-shell-header .job-history-trigger:hover { background:var(--vf-soft); border-color:var(--vf-accent-border); }
 .job-history-panel {
   position:fixed; inset:0 0 0 auto; margin:0; padding:0; border:0; border-radius:0;
   width:min(950px,100vw); height:100dvh; max-height:100dvh; max-width:100vw;

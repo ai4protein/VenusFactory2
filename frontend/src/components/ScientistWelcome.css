@@ -6,7 +6,7 @@
   margin: 0 0 20px;
   padding: 12px 0;
   border-radius: 8px;
-  background: #f6f9fa;
+  background: var(--vf-soft);
 }
 .scientist-research-cycle li { position: relative; padding: 0 8px; text-align: center; line-height: 1.45; }
 .scientist-research-cycle strong { color: var(--vf-ink); font-size: 14px; font-weight: 600; }
@@ -16,7 +16,7 @@
   right: 0;
   top: 50%;
   transform: translate(50%, -50%);
-  color: #56827d;
+  color: var(--vf-muted);
   font-style: normal;
 }
 .scientist-welcome > h2 { margin: 0 0 8px; color: var(--vf-muted); font-size: 13px; font-weight: 550; }
@@ -36,8 +36,8 @@
   font: inherit;
 }
 .scientist-start-examples strong { color: var(--vf-ink); font-weight: 500; font-size: 13px; line-height: 1.4; }
-.scientist-start-examples svg { flex: 0 0 14px; width: 14px; height: 14px; fill: none; stroke: #08695f; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.scientist-start-examples button:hover:not(:disabled) { border-color: #a7c9c3; background: #f6fbfa; }
+.scientist-start-examples svg { flex: 0 0 14px; width: 14px; height: 14px; fill: none; stroke: var(--vf-blue); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.scientist-start-examples button:hover:not(:disabled) { border-color: var(--vf-accent-border); background: var(--vf-soft); }
 .scientist-start-examples button:disabled { cursor: default; opacity: .55; }
 @media (max-width: 620px) {
   .scientist-research-cycle { display: flex; flex-wrap: wrap; gap: 4px 5px; justify-content: space-evenly; padding: 8px 4px; margin-bottom: 14px; }

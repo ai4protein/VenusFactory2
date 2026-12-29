@@ -3,9 +3,9 @@
 .research-workspace-heading { flex:1; min-width:0; }
 .research-workspace-heading h1 { margin:0; font-size:21px; font-weight:650; letter-spacing:-.025em; }
 .research-workspace-heading p { margin:6px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
-.workspace-mode-switch { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:14px; background:#eeeae3; flex:none; }
+.workspace-mode-switch { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:14px; background:var(--vf-soft); flex:none; }
 .workspace-mode-switch button { display:flex; gap:9px; align-items:center; border:1px solid transparent; border-radius:10px; padding:9px 15px; background:transparent; color:var(--muted); cursor:pointer; text-align:left; }
-.workspace-mode-switch button[aria-pressed="true"] { background:#fffefa; border-color:#d7d3c7; color:#334f40; box-shadow:0 1px 3px #293d3510; }
+.workspace-mode-switch button[aria-pressed="true"] { background:var(--vf-paper); border-color:var(--vf-line); color:var(--vf-blue); box-shadow:0 1px 3px #16264210; }
 .workspace-mode-switch button:disabled { opacity:.55; cursor:wait; }
 .workspace-mode-switch svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .workspace-mode-switch span { font-size:13px; font-weight:650; }
@@ -29,7 +29,7 @@
 .composer-blocker { padding:9px 11px; margin-top:8px; border:1px solid #e6d9bb; background:#fbf5e9; border-radius:8px; font-size:12px; color:#786143; }
 .execution-availability { align-self:flex-end; flex:0 0 auto; position:static; font-size:11px; color:var(--muted); }
 .execution-availability summary { display:flex; align-items:center; justify-content:center; gap:7px; min-height:34px; box-sizing:border-box; white-space:nowrap; cursor:pointer; padding:0 10px; border:1px solid var(--line); border-radius:8px; }
-.execution-availability-panel { position:absolute; bottom:calc(100% - 5px); left:12px; right:12px; margin:0 auto; max-width:440px; max-height:48dvh; overflow:auto; border:1px solid var(--line-strong); border-radius:13px; padding:16px; box-shadow:0 12px 36px #18291d26; background:#fffefa; z-index:60; color:var(--text); }
+.execution-availability-panel { position:absolute; bottom:calc(100% - 5px); left:12px; right:12px; margin:0 auto; max-width:440px; max-height:48dvh; overflow:auto; border:1px solid var(--line-strong); border-radius:13px; padding:16px; box-shadow:0 12px 36px #18291d26; background:var(--vf-paper); z-index:60; color:var(--text); }
 .execution-availability-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:-4px -4px 8px 0; }
 .execution-availability-header strong { font-size:13px; font-weight:600; }
 .execution-availability-close { display:grid; place-items:center; width:32px; min-width:32px; height:32px; padding:0; border:0; border-radius:7px; background:transparent; color:var(--muted); font-size:24px; line-height:1; cursor:pointer; box-shadow:none; }
@@ -41,9 +41,9 @@
 .execution-availability-item span { font-size:10px; color:#8b7250; }
 .execution-availability-item span.is-ready { color:#486f54; }
 .chat-page .science-goal-panel { margin:0; border:0; border-radius:0; background:transparent; padding:clamp(16px,2.3vw,28px); }
-.goal-step-caption { display:flex; align-items:center; gap:8px; color:#536650; font-size:11px; font-weight:600; margin:18px 0 10px; }
+.goal-step-caption { display:flex; align-items:center; gap:8px; color:var(--vf-muted); font-size:11px; font-weight:600; margin:18px 0 10px; }
 .goal-step-caption span { display:grid; place-items:center; width:21px; height:21px; background:#e6ede2; border-radius:50%; font-size:10px; }
-.goal-requirements { border:1px solid var(--line); background:#f6f7f0; border-radius:10px; margin:14px 0; padding:11px 14px; }
+.goal-requirements { border:1px solid var(--line); background:var(--vf-soft); border-radius:10px; margin:14px 0; padding:11px 14px; }
 .goal-requirements > summary { cursor:pointer; font-size:12px; font-weight:550; color:#4d634e; }
 .goal-requirements .goal-acceptance { background:transparent; padding:5px 0; border:0; margin:10px 0; }
 .goal-start-hint { color:var(--muted); font-size:11px; margin:0 0 8px; }

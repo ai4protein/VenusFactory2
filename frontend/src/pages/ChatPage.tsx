@@ -78,7 +78,8 @@ export function ChatPage({ runtimeMode }: ChatPageProps) {
   if (!sessionId && params.get("mode") === "scientist") {
     if (runtimeMode === "unknown") return <PageLoading/>;
     if (runtimeMode === "online") {
-      return <Navigate replace to={newChatLocation(lang, "science_agent", params.get("new") || browserUuid())} />;
+      const target = newChatLocation(lang, "science_agent", params.get("new") || browserUuid());
+      return <Navigate replace to={params.get("entry") === "home" ? target + "&topic=scientist" : target} />;
     }
   }
   return <ChatWorkspace workspaceEnabled={runtimeMode === "local"} />;
@@ -813,7 +814,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
               {error && !isDailyQuotaMessage(error) && <ChatNotice lang={lang} message={/exceeds 10 MB|超过 10 MB|Each file must be 10 MB|turn limit|轮上限|message is too long|消息太长/i.test(error) ? error : friendlyErrorHint(error, t)} onDismiss={dismissError} />}
             </div>
             <div className="timeline-wrap" ref={timelineRef} onScroll={rememberScroll}>
-            {isNewChat && <NewChatStart scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || browserUuid()), { replace: true })}/>}
+            {isNewChat && <NewChatStart scientistIntro={!workspaceEnabled && routeMode === "science_agent" && workspaceParams.get("topic") === "scientist"} scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || browserUuid()), { replace: true })}/>}
             <ResearcherPanel reviewEnabled={reviewEnabled && researcherMode} onHistoryActivity={onHistoryActivity} ref={researcherPanelRef} freshDraftId={freshDraftId} onHistoryChange={setResearchReports} routeJobId={researcherMode ? routeSessionId : undefined} onJobChange={(id, replace = false) => { if (visibleModeRef.current === "researcher") syncSessionUrl(id, "researcher", replace); }} noticeTarget={noticeTarget} active={researcherMode} lang={lang} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} />
             <ScienceGoalPanel onDraftChange={editing => { draftInProgress.current = editing; }} onHistoryActivity={onHistoryActivity} noticeTarget={noticeTarget} readOnly={!workspaceEnabled} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} sessionId={chatMode === "science_expert" ? sessionId : scientistSessionId} draftRevision={scientistDraftRevision} science={!researcherMode && chatMode === "science_expert"} busy={running}
               reviewEnabled={reviewEnabled && routeMode === "science_expert"}

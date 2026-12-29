@@ -1,0 +1,136 @@
+.landing .fold {
+  width: min(100%, 680px);
+  justify-self: end;
+  container-type: inline-size;
+  --fold-icon: #192c48;
+  --fold-button: #f6f8fc;
+  --fold-selected: #ebf2ff;
+}
+.fold-scene { position: relative; isolation: isolate; aspect-ratio: 640 / 368; }
+.fold-scene::before {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  background: radial-gradient(#aec4df .8px, transparent 1px) center/18px 18px;
+  mask-image: radial-gradient(ellipse, #000 0%, #000b 48%, transparent 75%);
+  inset: -4px 0 -4px 39%;
+  opacity: .38;
+}
+.fold-scene nav { position: absolute; inset: 0 auto 0 0; width: 25.6%; z-index: 2; }
+.fold-mode {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 21%;
+  gap: 1.85cqi;
+  font-weight: 550;
+}
+.fold-mode:first-child { top: 17.12%; }
+.fold-mode:last-child { top: 82.88%; }
+.fold-mode span { white-space: nowrap; display: flex; align-items: center; gap: .35cqi; font-size: clamp(11px, 2.5cqi, 17px); }
+.fold-mode span svg { width: clamp(10px, 2cqi, 14px); opacity: .65; }
+.fold-mode .chat-mode-icon { width: 7.6cqi; height: 7.6cqi; color: var(--fold-icon); }
+.fold-mode:is(:hover,:focus-visible) { color: var(--lp-accent); }
+.fold-links { width: 100%; height: 100%; pointer-events: none; }
+.fold-scene:has(.fold-mode:is(:hover,:focus-visible)) g { opacity: .18; }
+.fold-scene:has([data-mode=agent]:is(:hover,:focus-visible)) g:first-child,
+.fold-scene:has([data-mode=scientist]:is(:hover,:focus-visible)) g:nth-child(2),
+.fold-scene:has([data-mode=researcher]:is(:hover,:focus-visible)) g:last-child { opacity: 1; stroke-width: 2; }
+.fold-flow { stroke-dashoffset: -35; animation: fold-flow 2.9s linear infinite paused; }
+.fold[data-moving=true] .fold-flow { animation-play-state: running; }
+@keyframes fold-flow { from { stroke-dashoffset: 10; } to { stroke-dashoffset: -160; } }
+.fold-view {
+  width: 58.6%;
+  aspect-ratio: 158 / 154;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+.fold-view :is(canvas, img) { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.fold-view img { z-index: 1; pointer-events: none; }
+.fold-view canvas { touch-action: pan-y; cursor: grab; user-select: none; border-radius: 4px; }
+.fold-view canvas:active { cursor: grabbing; }
+.fold-view canvas[aria-hidden=true] { visibility: hidden; }
+.fold-help { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fold button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  width: 36px;
+  height: 38px;
+  color: var(--lp-muted);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.fold button:hover { color: var(--lp-accent); background: var(--fold-button); }
+.fold .fold-reset { position: absolute; top: 0; right: 0; background: color-mix(in srgb, var(--lp-paper), transparent 14%); }
+.fold figcaption { margin-top: 23px; display: flex; flex-direction: column; align-items: center; gap: 13px; }
+.fold-caption, .fold-controls, .fold-thumbs, .fold-caption a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fold-caption { min-height: 33px; font-size: 14px; gap: 14px; flex-wrap: wrap; row-gap: 2px; }
+.fold-caption strong { font-size: 16px; font-weight: 550; }
+.fold-caption a { color: var(--lp-accent); gap: 2px; }
+.fold-caption a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.fold-caption > span { color: var(--lp-muted); }
+.fold-controls { gap: 9px; }
+.fold-thumbs { gap: 10px; }
+.fold-thumbs button { width: 55px; height: 47px; border: 1px solid transparent; background: var(--fold-button); }
+.fold-thumbs img { width: 40px; height: 37px; object-fit: contain; }
+.fold-thumbs button:hover { border-color: var(--lp-line); }
+.fold-thumbs button[aria-pressed=true] { box-shadow: inset 0 0 0 .75px var(--lp-accent); border-color: var(--lp-accent); background: var(--fold-selected); }
+@media (min-width: 1540px) { .landing .fold { justify-self: center; } }
+@media (prefers-reduced-motion: no-preference) {
+  .fold-mode .chat-mode-icon { transition: transform .2s; }
+  .fold-mode:is(:hover,:focus-visible) .chat-mode-icon { transform: translateY(-3px); }
+}
+@container (min-width: 490px) { .fold-controls::before { content: ""; width: 36px; } }
+@container (max-width: 532px) {
+  .fold-controls { gap: 5px; }
+  .fold-thumbs { gap: 7px; }
+  .fold-thumbs button { width: 10.8cqi; height: 9cqi; min-height: 37px; }
+  .fold-thumbs img { width: 8.5cqi; height: 7.9cqi; }
+  .fold figcaption { margin-top: 15px; gap: 7px; }
+  .fold .fold-reset { top: -7%; }
+  .fold .fold-mode { gap: 1.15cqi; }
+  .fold-mode span { font-size: clamp(10px, 3.16cqi, 14px); }
+  .fold-scene nav { width: 27.7%; }
+  .fold-mode span svg { width: 2cqi; }
+  .fold-mode .chat-mode-icon { width: 8cqi; height: 8cqi; }
+  .fold-caption { gap: 5px 10px; font-size: 13px; }
+  .fold-caption strong { font-size: 14px; }
+}
+@container (max-width: 405px) {
+  .fold-controls { gap: 4px; }
+  .fold-controls > button { width: 8.2cqi; min-width: 24px; }
+  .fold-thumbs { gap: 5px; }
+  .fold-thumbs button { width: 11.4cqi; }
+  .fold-thumbs img { width: 9cqi; height: auto; }
+  .fold-caption { font-size: 12px; gap: 2px 7px; }
+  .fold-caption strong { font-size: 13px; }
+  .landing[lang=en] .fold-caption strong { flex-basis: 100%; text-align: center; font-size: 14px; }
+}
+@container (max-width: 385px) {
+  .fold-mode span svg { display: none; }
+  .fold-mode span { font-size: max(10.5px, 3.2cqi); }
+  .fold-scene nav { width: 29%; }
+  .fold-mode .chat-mode-icon { width: 7.5cqi; height: 7.5cqi; flex: none; }
+}
+@media (prefers-color-scheme: dark) {
+  .landing .fold { --fold-icon: #b9d4f6; --fold-button: #1b2b43; --fold-selected: #263f65; }
+  .fold-view :is(canvas, img) { filter: drop-shadow(0 0 1px #cbebff91); }
+}
+@media (forced-colors: active) {
+  .fold button { border: 1px solid ButtonText; }
+  .fold button[aria-pressed=true] { outline: 2px solid Highlight; }
+  .fold-links g { stroke: CanvasText; }
+}

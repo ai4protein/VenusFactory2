@@ -142,26 +142,75 @@ test("the five visible Scientist stages are readable without their tooltips", as
   }
 });
 
-test("the research landing page labels its illustration and preserves the local Scientist restriction", async () => {
+test("both language versions pair every illustrated shortcut with the corresponding new chat", async () => {
   const { HomePage } = await vite.ssrLoadModule("/src/pages/HomePage.tsx");
   const { LanguageProvider } = await vite.ssrLoadModule("/src/lib/i18n.tsx");
-  for (const [lang, labels] of [
-    ["zh", ["α 螺旋", "β 折叠", "环区"]],
-    ["en", ["α-helix", "β-sheet", "Loop"]],
-  ]) {
+  for (const lang of ["en", "zh"]) {
     for (const scientistAvailable of [true, false]) {
       const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/" + lang + "/" },
         createElement(LanguageProvider, null, createElement(HomePage, { scientistAvailable }))));
       const diagram = html.match(/<figure\b[\s\S]*?<\/figure>/)?.[0];
       assert.ok(diagram);
-      assert.match(diagram, /alt="[^"]*1CRN[^"]*"/);
-      assert.match(diagram, /href="https:\/\/www.rcsb.org\/structure\/1CRN"/);
-      assert.match(diagram, /<svg class="landing-leaders" aria-hidden="true"/);
-      for (const text of labels) assert.ok(diagram.includes(">" + text + "</span>"));
-      for (const mode of ["agent", "scientist", "researcher"]) {
-        const href = 'href="/' + lang + '/agent/chat?mode=' + mode + '"';
-        assert.equal(html.includes(href), mode !== "scientist" || scientistAvailable);
+      assert.match(diagram, /<canvas [^>]*role="img"[^>]*aria-label="[^"]*1GFL[^"]*"[^>]*aria-describedby="fold-help"/);
+      assert.match(diagram, /href="https:\/\/www.rcsb.org\/structure\/1GFL"/);
+      assert.match(diagram, /<svg class="fold-links" aria-hidden="true"/);
+      for (const pdb of ["1GFL", "1MBN", "1UBQ", "4HHB", "1CRN"]) {
+        assert.ok(diagram.match(/<button [^>]*aria-pressed="(?:true|false)"[^>]*>/g).some(b => b.includes(pdb)));
       }
+      assert.equal((diagram.match(/aria-pressed="true"/g) || []).length, 1);
+      assert.ok(diagram.includes(lang === "zh" ? "上一个蛋白质" : "Previous protein"));
+      assert.match(html, /<h1 [^>]*>Self-evolving <span>AI agents for protein<\/span><\/h1>/);
+      const entries = html.match(/<a [^>]*data-entry="[^"]+"[^>]*>/g);
+      assert.equal(entries.length, 6);
+      for (const mode of ["agent", "scientist", "researcher"]) {
+        const links = entries.filter(a => a.includes('data-mode="' + mode + '"'));
+        assert.equal(links.length, 2);
+        assert.deepEqual(links.map(a => a.match(/data-entry="([^"]+)"/)[1]), ["icon", "card"]);
+        const destinations = links.map(a => a.match(/href="([^"]+)"/)[1]);
+        assert.equal(destinations[0], destinations[1]);
+        const url = new URL(destinations[0].replaceAll("&amp;", "&"), "https://example.test");
+        assert.equal(url.pathname, "/" + lang + "/agent/chat");
+        assert.equal(url.searchParams.get("mode"), mode);
+        assert.match(url.searchParams.get("new"), /^[a-f0-9-]{36}$/);
+        assert.equal(url.searchParams.get("entry"), "home");
+      }
+      assert.equal(html.includes(lang === "zh" ? "仅本地运行" : "Local only"), !scientistAvailable);
+    }
+  }
+});
+
+test("the workspace header always exposes the catalog and preserves the selected language", async () => {
+  const { WorkspaceNav } = await vite.ssrLoadModule("/src/components/WorkspaceNav.tsx");
+  const { LanguageProvider } = await vite.ssrLoadModule("/src/lib/i18n.tsx");
+  for (const lang of ["en", "zh"]) for (const path of ["/models", "/models/rsi", "/manual/index", "/agent/chat"]) {
+    const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/" + lang + path },
+      createElement(LanguageProvider, null, createElement(WorkspaceNav, { path }))));
+    for (const key of ["/models", "/models/rsi", "/#databases", "/manual/index", "/agent/chat"]) {
+      assert.ok(html.includes('href="/' + lang + key + '"'), key);
+    }
+    const current = html.match(/<a [^>]*aria-current="(?:location|page)"[^>]*>/g);
+    assert.equal(current.length, 1);
+    assert.ok(current[0].includes('href="/' + lang + path + '"'));
+    const active = html.match(/<button [^>]*aria-pressed="true"[^>]*>([^<]+)<\/button>/)[1];
+    assert.equal(active, lang === "en" ? "EN" : "中");
+  }
+});
+
+test("a direct link to a database group expands the directory and marks the right filter", async () => {
+  const { HomePage } = await vite.ssrLoadModule("/src/pages/HomePage.tsx");
+  const { LanguageProvider } = await vite.ssrLoadModule("/src/lib/i18n.tsx");
+  for (const hash of ["", "#modes", "#databases", "#literature", "#tools", "#catalog-search"]) {
+    const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/en" + hash },
+      createElement(LanguageProvider, null, createElement(HomePage, { scientistAvailable: false }))));
+    const open = !["", "#modes"].includes(hash);
+    assert.equal(html.includes('aria-expanded="true" aria-controls="resource-panel"'), open);
+    assert.equal(html.includes('id="resource-panel" hidden=""'), !open);
+    if (hash === "#databases" || hash === "#literature") {
+      const filters = html.match(/<div class="lp-source-filters"[\s\S]*?<\/div>/)?.[0];
+      assert.ok(filters);
+      assert.equal((filters.match(/aria-pressed="true"/g) || []).length, 1);
+      assert.ok(filters.match(/<button [^>]*aria-pressed="true"[^>]*>([\s\S]*?)<\/button>/)[1]
+        .includes(hash === "#databases" ? "Data" : "Literature"));
     }
   }
 });
@@ -227,22 +276,21 @@ test("portal search, documentation, entries and preprint citation are valid in b
     assert.ok(html.includes('action="/' + lang + '/models"'));
     assert.match(html, /role="search"/);
     assert.match(html, /type="search" name="q"/);
-    assert.match(html, /1\.50 Å/);
+    assert.match(html, /1\.90 Å/);
     assert.ok(html.includes(lang === "zh" ? "平台预印本" : "Platform preprint"));
     const links = Array.from(html.matchAll(/href="\/(?:zh|en)\/manual\/([a-z-]+)"/g), match => match[1]);
     assert.ok(links.length >= 5);
     for (const key of links) assert.ok(key === "index" || getManualSection(key), key);
     const table = html.match(/<table\b[\s\S]*?<\/table>/)?.[0];
     assert.ok(table);
-    assert.equal((table.match(/role="columnheader"/g) || []).length, 3);
+    assert.equal((table.match(/role="columnheader"/g) || []).length, 2);
     const rows = (table.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/g) || []).slice(1);
     assert.equal(rows.length, 5);
     for (const row of rows) {
       assert.match(row, /role="rowheader"/);
-      assert.equal((row.match(/role="cell"/g) || []).length, 2);
+      assert.equal((row.match(/role="cell"/g) || []).length, 1);
       assert.ok(row.includes('href="/' + lang + '/models?q='));
-      assert.match(row, /href="https:\/\//);
-      assert.match(row, /rel="noreferrer"/);
+      assert.doesNotMatch(row, /href="https:\/\//);
     }
     const bib = decodeURIComponent(html.match(/href="data:text\/plain;charset=utf-8,([^"]+)"/)?.[1]);
     assert.match(bib, /author = \{Yang Tan and Lingrong Zhang .* and Liang Hong\}/);
@@ -265,7 +313,8 @@ test("the selectable citation is the last section and is identical to the BibTeX
     const bib = decodeURIComponent(html.match(/href="data:text\/plain;charset=utf-8,([^"]+)"/)?.[1]);
     assert.ok(code);
     assert.equal(code, bib);
-    assert.ok(html.indexOf('id="publications"') < html.indexOf('id="cite"'));
+    assert.doesNotMatch(html, /id="publications"|landing-publication-rail/);
+    assert.ok(html.indexOf('id="modes"') > 0 && html.indexOf('id="modes"') < html.indexOf('id="cite"'));
     assert.match(html, /<\/code><\/pre><\/div><\/section><\/main><footer/);
     assert.ok(html.includes(lang === "zh" ? "复制 BibTeX" : "Copy BibTeX"));
     assert.ok(html.includes(hosted.date));

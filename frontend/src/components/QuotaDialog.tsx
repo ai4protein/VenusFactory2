@@ -5,6 +5,8 @@ import { disconnectQuota, fetchQuota, validateQuota, QUOTA_EVENT, savedQuota, sa
 import { allowanceEmailLink } from '../lib/allowanceEmail';
 import './access.css';
 
+const useDialogEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 export function QuotaDialog() {
   const { lang } = useLang(); const zh = lang === 'zh'; const t = (a: string, b: string) => zh ? b : a;
   const ref = useRef<HTMLDialogElement>(null);
@@ -30,7 +32,7 @@ export function QuotaDialog() {
     };
     window.addEventListener(QUOTA_EVENT, show); return () => window.removeEventListener(QUOTA_EVENT, show);
   }, [zh]);
-  useLayoutEffect(() => { if (open) ref.current?.showModal(); else ref.current?.close(); }, [open]);
+  useDialogEffect(() => { if (open) ref.current?.showModal(); else ref.current?.close(); }, [open]);
   function begin(action: 'save' | 'remove') {
     if (pending.current) return false;
     pending.current = true;

@@ -33,7 +33,7 @@
 }
 .chat-first-layout .chat-page .composer:focus-within {
   border-color: var(--vf-focus);
-  box-shadow: 0 0 0 3px #08695f14, 0 8px 28px #14263b0a;
+  box-shadow: 0 0 0 3px #2553ad14, 0 8px 28px #14263b0a;
 }
 .chat-first-layout .chat-page .composer .composer-guidance {
   height: auto;
@@ -45,7 +45,7 @@
   display: none;
 }
 .chat-first-layout .chat-page .composer .composer-row .composer-send-btn {
-  background: #08695f;
+  background: var(--vf-blue);
   color: #fff;
   border-radius: 8px;
 }

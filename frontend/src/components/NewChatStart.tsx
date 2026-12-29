@@ -1,5 +1,6 @@
 import { CHAT_MODE_LABELS, type WorkspaceChatMode } from "../lib/unifiedChatHistory";
 import { ChatModeIcon } from "./ChatModeIcon";
+import { LangLink } from "./LangLink";
 import "./NewChatStart.css";
 
 const modes: WorkspaceChatMode[] = ["science_agent", "science_expert", "researcher"];
@@ -9,8 +10,8 @@ const copy = {
   researcher: { title: ["Which protein would you like to study?", "你想研究哪种蛋白质？"], hint: ["Explore the evidence and build an in-depth report.", "汇总文献与数据库证据，生成带引用的研究报告。"] },
 };
 
-export function NewChatStart({ mode, lang, scientistAvailable, onChange }: {
-  mode: WorkspaceChatMode; lang: string; scientistAvailable: boolean; onChange: (mode: WorkspaceChatMode) => void;
+export function NewChatStart({ mode, lang, scientistAvailable, scientistIntro, onChange }: {
+  mode: WorkspaceChatMode; lang: string; scientistAvailable: boolean; scientistIntro?: boolean; onChange: (mode: WorkspaceChatMode) => void;
 }) {
   const language = lang === "zh" ? 1 : 0;
   const available = modes.filter(item => item !== "science_expert" || scientistAvailable);
@@ -34,9 +35,13 @@ export function NewChatStart({ mode, lang, scientistAvailable, onChange }: {
           const buttons = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button[role="radio"]:enabled');
           buttons?.[next]?.focus(); onChange(available[next]);
         }}>
-        <ChatModeIcon mode={value} decorative /><span>{CHAT_MODE_LABELS[value]}</span>
+        <ChatModeIcon mode={value} decorative illustrated={mode === value} /><span>{CHAT_MODE_LABELS[value]}</span>
       </button>)}
     </div>
-    <p>{copy[mode].hint[language]}</p>
+    {scientistIntro ? <p className="new-chat-local">
+      {language ? "Scientist 仅在本地运行。你可以在这里向 Agent 咨询研究方案，或" :
+        "Scientist runs locally. Ask Agent about a research plan here, or "}
+      <LangLink to="/manual/scientist">{language ? "查看本地使用指南" : "read the local guide"}</LangLink>{language ? "。" : "."}
+    </p> : <p>{copy[mode].hint[language]}</p>}
   </section>;
 }
