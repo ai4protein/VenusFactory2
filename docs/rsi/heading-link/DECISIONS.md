@@ -1,0 +1,180 @@
+# Learning from decisions in bibliographic linkage
+
+## Scope
+
+This study concerns retrieval of a single indexed title from its
+controlled headings. The [sample](SAMPLE.md) and [allocation](IDENTITY.md)
+fix the calendar, exclusions, candidate panels, query order and author
+signatures. This endpoint differs from prediction of a cited reference.
+The [earlier interruption](../citation-feedback/STOP.md) and the
+[insufficient transfer sample](../citation-handoff/STOP.md) remain
+separate outcomes. Neither supplies training observations, drafts or
+results for this study. Historical metadata may be used for exclusion.
+No earlier reserved position may be opened.
+
+Require all 84 scheduled parts, a second private reconstruction of the
+allocation, exactly 200 early components and at least 128 later ones.
+Each journal component contributes two disjoint panels of twelve
+records. Each panel uses its own titles as candidates. The queries are
+the heading lists of the first eight A records or first nine B records
+in the prespecified order. A title can be a plausible alternative
+without being the title of the indexed paper. Interpret all scores as
+linkage accuracy within these panels.
+
+## Inputs and conventional methods
+
+After the identity check, independently permute the twelve candidates
+of every panel using system randomness. Keep this order fixed across
+all queries in that panel so reverse ranking is defined. No permutation is
+transmitted to a writer. Each true position is committed separately
+with its journal, side, query, design identifier and a fresh private
+32-byte nonce. The private files are named early, teacher, support,
+extra, test and unused. The early file contains the traditional sixteen
+positions of components 0 to 163. Teacher covers the corresponding
+sixteen positions of components 164 to 199. Support provides all
+sixteen positions for components 200 to 223 and the A panel plus
+four B anchors for every target. Extra and test are disjoint and hold
+only the fifth B anchor or the last four B outcomes for each target.
+Unused contains the 224 non-target fifth anchors and remains closed. Store a one-time private permutation record and
+separate opening files. Publish only the anonymized numerical inputs to ranking
+and the commitments before any opening. The only candidate indices in
+the numerical matrices are the independently randomized row positions.
+
+Reuse the equations in [the similarity implementation](../citation-feedback/similarity.py)
+without fitting new features. Place the first ten major heading words
+nearest the boundary, using the reversed primary list as the left input
+and the other words in their stored order on the right. Distance refers
+to the rank in this constructed list, with no interpretation as distance
+in prose. Use as background the words occurring in at least three of
+the twelve different candidate titles. This background is computed once
+per panel independently of the match. Validate the scale and shape of
+all twelve similarity columns. Neither a year, journal, author, external
+identifier nor the association between headings and a candidate title
+is a feature.
+
+Use the [eight conventional rankers](../citation-feedback/retrieval.py).
+The six individual scores are BM25 on all heading words, TF-IDF cosine,
+the distance-weighted score, character similarity, word Dice and BM25
+on the ten priority words. Add reciprocal rank fusion and the conditional
+logit. Fit the latter exactly once on the 20 early fitting components
+using the original 200 iterations, step of 0.30 and penalty of 0.03.
+All methods share these coefficients throughout. Ties receive their
+expected rank utility, with the original per-query rounding.
+
+## Timing and eligibility
+
+Each A panel supplies four initial and four audit queries. B supplies
+four approval anchors, one distinct succession anchor, and four later
+outcomes, in that order. Use the first and last groups of four in B for
+the ordinary method and approval evaluations. Omit the succession
+anchor in fitting, teaching, adaptation and the original four approvals.
+Neither terminal features nor answers may inform an action.
+
+1. Commit the assignment and the numerical protocol. Generate each
+   permutation and commitment once. Reconstruct all matrices, openings,
+   and commitments independently of the first write before committing
+   their manifest. Validate each public shard by name, digest, order,
+   shape and scale. No assessment of accuracy takes place at this step.
+2. Open only the fitting and first four teaching waves. On the 80
+   early assessment components require the original [capacity conditions](../citation-feedback/CAPACITY.md)
+   at both levels, including opportunities, errors, reassignment and
+   evidence reuse. Use all four learning batches in each wave. The
+   threshold is 0.005 mean reciprocal rank (MRR). Insufficient capacity
+   stops all authoring and all later openings. No substitute set or
+   alternate threshold will be used on this sample.
+3. If eligible, lock the four-wave authoring protocol, literal prompts
+   and software. Require 96 terminal receipts, one in each assigned
+   slot. Require the delivery and token checks below. Only then release
+   the fifth teaching wave for a possible 24 additional requests.
+4. Fix the resulting scope of inference, archive, decision software,
+   sensitivity analyses and independent reconstruction before any late
+   opening. Open only ordinary support in the 24 adaptation components
+   and A plus the first four B anchors in the late assessment components.
+   The fifth assessment anchor is released separately only if the
+   additional cohort qualifies. Before terminal disclosure publish the
+   action files, their digests and the authority audit. Recompute decisions
+   with terminal matrices removed and require bytewise equality. Check
+   all terminal commitments and independently reconstruct all numerical
+   contrasts before interpreting the results.
+
+Earlier studies can share journal components with this sample. The
+journal and author exclusions refer to the declared units of linkage
+and signature matching, not to definitive identity or complete
+historical novelty. Panels A and B can share their boundary year.
+
+The private openings are local procedural controls without an
+independent custodian. Publication dates order the historical sample.
+The heading labels come from the later baseline and cannot establish
+that the index was available at the time of publication.
+
+## Intervention
+
+Use eight blocks of three independent histories. In each block and
+generation give the same opportunities to a matched history, a history
+with reassigned later outcomes, and a history with all feedback absent.
+The rotation is the cyclic successor in each learning batch and
+assessment set. Preserve all previous own submissions, failures and
+reports within a history. The submitting system can change the
+[credit, partition, weight, choice and approval expressions](../citation-feedback/MEMORY.md)
+with the same starting rule and expression language. The 24 method
+triples, conventional rankers and evaluation interface remain fixed.
+A proposal cannot introduce arbitrary code. Decisions to install, keep
+or restore a program use the [governance rules](../citation-feedback/GOVERNANCE.md)
+at both levels. The fifth offer uses the additional fresh anchor,
+with the incumbent, its actual immediate predecessor if available and
+the offered successor.
+
+Use a new series of local Codex requests for gpt-6.3-astra with ultra
+reasoning in each arm. Assign one 1,200-second opportunity per slot,
+three histories in parallel within a block. No tools, shell, continuations
+or retries. Preserve the response, time, token fields, declared and
+observed provenance, and every failure. Equal opportunities do not
+ensure equal token use or model realizations. A missing return consumes
+its slot. Use the [previously specified acceptance criteria](../citation-handoff/TRANSFER.md)
+for delivery, including complete reconciled input, output and total
+tokens, no critical integrity events and at least four valid proposals
+per arm per round and 24 per arm over G1-G4. G5 requires at least six
+valid proposals in each arm. A failure in the first four waves stops the
+experiment. If delivery fails only at the fifth wave, retain the four
+eligible waves and omit all fifth-round claims. A shared integrity
+failure stops both analyses. No later answer can affect this choice.
+
+## Tests of improvement
+
+Apply the [original 53 contrasts](../citation-feedback/ANALYSIS.md)
+and the [four additional tests of the successor decision](../citation-handoff/SUCCESSOR.md)
+to this endpoint under their fixed definitions. Keep the [transfer
+plan's single family of 57 tests](../citation-handoff/TRANSFER.md)
+and the one-sided tail probability 0.05/57 even when fifth-round
+results are unavailable. Use 50,000 paired resamples with the specified
+seed, with writer blocks, journals and crossed resampling. Include
+all chronological differences from the common root through G4. Retain
+all submitted programs, failed proposals, carries, ties and unused
+authority in the intended denominators. Compare each history under
+linked adaptation, reassigned adaptation and no adaptation. The effects
+of a revised rule, its ability to use correctly linked feedback, and its
+authority over later decisions are distinct estimands.
+
+Keep the same effect thresholds and deletion and block checks. Use the
+same sensitivity analyses, including reversed ranking, alternative
+metrics, held triples, reused and reassigned evidence and the complete
+record of rejection, acceptance and restoration errors. Any success
+claim requires the original full claim and all four successor tests.
+Report negative and uncertain results and the stage of any stop. A
+change in this benchmark alone cannot establish improvement in other
+scientific tasks or justify a production policy change.
+
+The reassignment for target evaluation forms one cycle. An observation
+and its donor cannot be counted as independent draws. The diagnostic
+that borrows the next target's evidence is descriptive only. This
+restriction does not change the comparison of the three regimes on
+the same target with feedback reassigned inside the separate support
+batches. Resampling targets and writers conditions on the fixed
+training and adaptation sets, calendar, prompts and provider.
+
+Report the numbers of components with tied and separated boundary
+years. Describe prior journal representation using the indicators in the
+allocation separately from the article exclusions. These indicators
+are pooled by phase. Derive bounds on target overlap by allowing any
+of the 24 support components to carry the flag. Do not infer the
+indicator of a particular target from these totals.
