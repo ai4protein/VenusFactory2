@@ -4,7 +4,7 @@ from itertools import permutations
 from unittest import TestCase
 
 from bench import ARMS, QUOTA, act, archive, mask, pack
-from measure import DEN, UNIT, assigned, bounds, check_counts, loss, matched_comparisons, outcomes
+from measure import DEN, UNIT, assigned, bounds, check_counts, loss, matched_comparisons, operational, outcomes
 from menu import Case
 
 
@@ -40,6 +40,13 @@ class Comparison(TestCase):
         fixed["ridge"][0] += 1
         _, newer = matched_comparisons(raw, fixed)
         self.assertTrue(newer["ridge"] and not newer["keep"])
+
+    def test_comparators(self):
+        thresholds = dict(keep=True, install=True, restore=True, audit=True, ridge=True,
+                          shrunk=True, reassigned=False, absent=False)
+        self.assertTrue(operational(thresholds))
+        for name in ("keep", "install", "restore", "audit", "ridge", "shrunk"):
+            self.assertFalse(operational(thresholds | {name: False}))
 
     def test_inputs(self):
         y = [[[[[500000]*20, [0]*20] for _ in range(2)]]]

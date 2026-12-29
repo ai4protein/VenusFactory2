@@ -149,6 +149,10 @@ def check_counts(line, quotas):
         need(tuple(row.count(i) for i in range(3)) == tuple(q))
 
 
+def operational(thresholds):
+    return all(thresholds[k] for k in ("audit", "keep", "install", "restore", "shrunk", "ridge"))
+
+
 def score(panel, batch, decisions, seed):
     rows, orders = batch["rows"], batch["order"]
     x, sets, models = blinded(panel, mask([rows])[0], orders)
@@ -161,6 +165,6 @@ def score(panel, batch, decisions, seed):
     data = {mode: outcomes(mode, decisions, result, orders, seed) for mode in REGIMES}
     data["journals"] = len(rows)
     data["distinct"] = [sum(len(set(c.losses)) == k for row in result for c in row) for k in (1, 2, 3)]
-    data["operational"] = all(data["free"]["thresholds"].values())
+    data["operational"] = operational(data["free"]["thresholds"])
     data["cases"] = [[list(c.losses) for c in row] for row in result]
     return data
