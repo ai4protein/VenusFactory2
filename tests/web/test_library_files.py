@@ -9,7 +9,7 @@ def test_lists_all_session_dates_and_excludes_control_files(tmp_path,monkeypatch
                  'sessions/newer/control/connection.json','sessions/newer/.env','sessions/newer/state.json']:
         path=tmp_path/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('fixture')
     (tmp_path/'sessions/escape.txt').symlink_to(tmp_path/'sessions/newer/.env')
-    files={str(p.relative_to(tmp_path)) for p in library.area_files('sessions')}
+    files={p.relative_to(tmp_path).as_posix() for p in library.area_files('sessions')}
     assert files=={'sessions/older/2025/01/01/result.csv','sessions/newer/2026/10/31/input.fasta'}
 
 
