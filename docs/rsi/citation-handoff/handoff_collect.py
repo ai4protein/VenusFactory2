@@ -4,7 +4,7 @@ from contextlib import contextmanager
 import json
 import sys
 
-import handoff_screen as selection
+import complete_screen as selection
 import handoff_reconcile as ids
 import handoff_projection as projection
 import handoff_slots as slots
