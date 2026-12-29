@@ -69,7 +69,9 @@ class TestIntervals(unittest.TestCase):
         self.assertEqual(result["lower_probability"], 0.05 / 6)
         self.assertEqual(result["sizes"], sizes)
         self.assertEqual(set(result["contrasts"]), set(KEYS))
+        exact=summarize(raw,sizes,unit=4096)
         for name, lower in zip(KEYS, reference(raw, sizes), strict=True):
+            self.assertAlmostEqual(exact["contrasts"][name]["lower"], lower, places=10)
             self.assertAlmostEqual(result["contrasts"][name]["lower"], lower, places=10)
 
     def test_journals_have_equal_weight_and_strata_keep_their_sizes(self):

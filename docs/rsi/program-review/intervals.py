@@ -15,7 +15,9 @@ LOWER_PROBABILITY = 0.05 / 6
 CONTROLS = ("reassigned", "absent")
 
 
-def _validate(scores, sizes):
+def _validate(scores, sizes, unit=1):
+    if type(unit) is not int or unit < 1:
+        raise ValueError("Bad unit")
     if (type(sizes) is not list or len(sizes) != 4
             or any(type(v) is not int or v < 1 for v in sizes)):
         raise ValueError("Expected four positive journal counts")
@@ -31,7 +33,7 @@ def _validate(scores, sizes):
             for losses in line:
                 if type(losses) is not list or len(losses) != n:
                     raise ValueError("Inconsistent number of journals")
-                if any(type(x) not in (int, float, Fraction) or not 0 <= x <= 1
+                if any(type(x) not in (int, float, Fraction) or not 0 <= x <= unit or (unit != 1 and type(x) is not int)
                        for x in losses):
                     raise ValueError("Expected unscaled finite Brier losses")
 
@@ -46,7 +48,7 @@ def _contrasts(scores):
         ]
     for arm in CONTROLS:
         yield "vs_" + arm, [
-            [fsum((a, -b, -c, d)) for a, b, c, d in
+            [a-b-c+d if type(a) is int else fsum((a, -b, -c, d)) for a, b, c, d in
              zip(m[1], m[4], control[1], control[4], strict=True)]
             for m, control in zip(matched, scores[arm], strict=True)
         ]
@@ -55,32 +57,32 @@ def _contrasts(scores):
 def _lower(samples):
     """Linear interpolation at (B - 1) * p on zero-indexed order statistics."""
     samples.sort()
-    pos = (RESAMPLES - 1) * LOWER_PROBABILITY
-    k = int(pos)
-    return samples[k] + (pos - k) * (samples[k + 1] - samples[k])
+    k, r = divmod(RESAMPLES - 1, 120)
+    return ((120-r)*samples[k] + r*samples[k+1])/120
 
 
-def summarize(scores, sizes):
+def summarize(scores, sizes, unit=1):
     """Return four adjacent gains and two matched-minus-control G1-G4 gains.
 
     Supply arm -> line -> generation -> journal losses in [0, 1]. Each
-    flattened vector must follow the same journal order in four contiguous
+    flattened vector, or integer loss numerator with supplied unit, must follow the same journal order in four contiguous
     groups of lengths sizes. All gains and lower bounds use Brier x 10,000.
     A positive gain means less loss. omit[i] drops line i from both arms.
     """
-    _validate(scores, sizes)
+    _validate(scores, sizes, unit)
+    total = sum if unit != 1 else fsum
     n = sum(sizes)
-    scale = 10_000 / (3 * n)
+    scale = 10_000 / (3 * n * unit)
     contrasts, totals = {}, []
     for name, rows in _contrasts(scores):
         # Sum the three lines per journal. Divide by three after resampling.
-        combined = [fsum(triple) for triple in zip(*rows, strict=True)]
+        combined = [total(triple) for triple in zip(*rows, strict=True)]
         totals.append(combined)
         contrasts[name] = {
-            "mean": fsum(combined) * scale,
-            "lines": [fsum(row) * 10_000 / n for row in rows],
-            "omit": [fsum(x for j, row in enumerate(rows) if i != j for x in row)
-                     * 10_000 / (2 * n) for i in range(3)],
+            "mean": total(combined) * scale,
+            "lines": [total(row) * 10_000 / (n * unit) for row in rows],
+            "omit": [total(x for j, row in enumerate(rows) if i != j for x in row)
+                     * 10_000 / (2 * n * unit) for i in range(3)],
         }
 
     # Each stratum contributes its original count, preserving journal weights.
@@ -92,9 +94,9 @@ def summarize(scores, sizes):
     for _ in range(RESAMPLES):
         indices = [start + draw(size) for start, size in bins]
         for row, samples in zip(totals, distributions, strict=True):
-            samples.append(fsum(map(row.__getitem__, indices)) * scale)
+            samples.append(total(map(row.__getitem__, indices)))
     for result, samples in zip(contrasts.values(), distributions, strict=True):
-        result["lower"] = _lower(samples)
+        result["lower"] = _lower(samples) * scale
     return {
         "contrasts": contrasts,
         "sustained": all(row["lower"] > 0 for row in contrasts.values()),

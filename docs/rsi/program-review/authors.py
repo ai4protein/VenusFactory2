@@ -39,7 +39,7 @@ def prompt(active,report):
 
 def signature():
     sources=[p for p in HERE.iterdir() if p.suffix==".py" or p.name in (
-        "design.md","sampling.md","conventions.md","flow.json","development.json",
+        "design.md","sampling.md","conventions.md","resume.md","flow.json","development.json",
         "offers.json","qualification.json","ranges.jsonl","count.jsonl","bundle.txt")]
     for line in (HERE/"bundle.txt").read_text("ascii").splitlines()[1:]:
         p=ROOT/line
