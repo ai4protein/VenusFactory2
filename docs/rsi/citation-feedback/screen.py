@@ -14,6 +14,14 @@ OUTPUT = PRIVATE/'pool.json'
 MIN, MAX = 2018, 2024
 
 
+def identifier_class(s):
+    if re.fullmatch('[1-9][0-9]{0,8}', s):
+        return 'med'
+    if re.fullmatch('PPR[0-9]+', s):
+        return 'ppr'
+    raise ValueError('unknown historical key format')
+
+
 def index(rows):
     """Intersect protected inventory keys with this frame. No target labels."""
     records = extra()
@@ -27,7 +35,9 @@ def index(rows):
             by_id = {r['i'] for r in rows}
             lines = data.decode('ascii').splitlines()
             need(len(lines) == details['n'])
-            need(all(v.isalpha() or (v.isnumeric() and len(v)<=9 and v[0]!='0') for v in lines))
+            classes = Counter(identifier_class(v) for v in lines)
+            known = json.loads(read(REPORT))['kinds']
+            need(classes == {'med':known['med'], 'ppr':known['other']})
             taken = by_id.intersection(lines)
             del lines
         else:

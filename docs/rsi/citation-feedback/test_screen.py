@@ -3,7 +3,7 @@ from collections import defaultdict
 import unittest
 
 from identity import key
-from screen import components, prior, screen
+from screen import components, identifier_class, prior, screen
 
 
 def item(n, **changes):
@@ -44,6 +44,15 @@ class Exclusions(unittest.TestCase):
         pool, flow = screen(data,defaultdict(set))
         self.assertEqual(flow['steps'],{'duplicate':2,'period':1,'eligible':1})
         self.assertEqual(len(pool),1)
+
+    def test_preprint_namespace_is_separate(self):
+        self.assertEqual(identifier_class('PPR123456'),'ppr')
+        self.assertEqual(identifier_class('123456'),'med')
+        for malformed in ('PPR', 'PPR 123', '00', 'PM123', 'A', ''):
+            with self.assertRaises(ValueError):
+                identifier_class(malformed)
+        history = defaultdict(set, numbers={'PPR123456'})
+        self.assertEqual(prior(item(123456),history),[])
 
     def test_history_signatures(self):
         r = item(555)

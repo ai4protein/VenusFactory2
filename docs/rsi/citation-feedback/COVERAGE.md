@@ -37,8 +37,17 @@ identifier assertion after writing 30,825,349 bytes (SHA-256
 The partial file remains private and unused. Its replacement uses a
 new directory, retains every ASCII key and reports key types. Of the
 3,514,050 keys, 3,485,512 match the MED-number format and 28,538 contain
-letters only. No letter-only key is a numeric MED article identifier.
-Do not infer an arbitrary article number from such a key.
+the prefix PPR followed by digits. The identifiers belong to distinct
+namespaces. Do not treat a preprint number as a MED number by removing
+its prefix.
+
+A diagnostic initially replaced digits by an alphabetic placeholder
+before reducing runs of letters and misclassified the PPR keys as
+alphabetic. The first screen rejected this assumption before writing
+any allocation. A second pass with a non-alphabetic placeholder
+identified one mixed format. The screen now validates the full key
+against separate MED and PPR patterns, checks both counts against the
+original lookup, and matches only exact identifiers.
 
 ## Restricted periods
 
