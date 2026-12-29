@@ -206,8 +206,9 @@ def identity_book():
 
 def process():
     book = identity_book()
-    before = history.audit_index()
-    table, selected, flow = filter_frame(book, history.all_prior())
+    earlier = history.all_prior()
+    before = history.audit_index(earlier.journals)
+    table, selected, flow = filter_frame(book, earlier)
     members, indicators, margin = labels(table, selected, book)
     flow.update(older_scope=before, population=margin)
     need(pack(identity_book()) == pack(book))

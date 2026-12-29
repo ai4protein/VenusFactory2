@@ -59,7 +59,16 @@ class Journals:
         return self.root(name)
 
 
-def audit_index():
+def mark_index(rows, journals):
+    names = {row["venue"] for row in rows if row["venue"]}
+    for uid in names:
+        need(len(uid) == 64 and len(bytes.fromhex(uid)) == 32)
+        if journals is not None:
+            journals.add((uid, [], []), ("earlier_scope",))
+    return len(names)
+
+
+def audit_index(journals=None):
     """Check the entire earlier scope trial, including ineligible identities."""
     file = fields.PUB / "scope.json"
     need(
@@ -103,7 +112,12 @@ def audit_index():
         need(len(found) == len(ids))
         counts[label] = len(found)
     need(counts == dict(numbers=36000, titles=36000, dois=34614))
-    return dict(source=scope["records"], sample=scope["sample"], contained=counts)
+    return dict(
+        source=scope["records"],
+        sample=scope["sample"],
+        contained=counts,
+        venues=mark_index(data, journals),
+    )
 
 
 def inventory(rows):

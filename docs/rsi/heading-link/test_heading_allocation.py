@@ -71,6 +71,15 @@ class IdentityTests(unittest.TestCase):
         m.scan(1, identity(2, "Y"))
         self.assertFalse(m.taken)
 
+    def test_scope_recovery(self):
+        graph = h.Journals()
+        uid = key("scope")
+        rows = [{"venue": s} for s in (uid, uid, "")]
+        self.assertEqual(h.mark_index(rows, graph), 1)
+        graph.add((uid, ["s"], ["title"]))
+        graph.add((key("other"), ["s"], ["name"]))
+        self.assertEqual(graph.labels[graph.label(key("other"))], {"earlier_scope"})
+
     def test_late_journal_bridge(self):
         graph = h.Journals()
         graph.add(("A", ["I"], []), ["published"])

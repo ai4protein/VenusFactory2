@@ -18,6 +18,11 @@ citation positions enter the identity screen.
   bibliography and review projections by their receipts. Compare
   unprefixed historical probes against identifier, title and DOI keys
   where applicable. Include the three withheld calendar probes.
+  Verify the earlier scope's NLM journal keys and flag their components.
+  Older venue overlap is measured only for these keys and the two
+  citation frames. Earlier author checks are limited to the two
+  citation collections. This is not a complete history of people
+  or journals across the repository.
 * Include both earlier citation metadata frames in full, including
   withheld dates, preserved article aliases and the previous target
   identities. Include all recoverable bibliography entries from the
@@ -45,7 +50,13 @@ citation positions enter the identity screen.
 ## Exclusions and allocation before any performance calculation
 
 For the 84 parts order each observation by part and by its zero-based
-position within part. Require one unambiguous MED identity, at most
+position within part. Use the canonical MedlineCitation PMID and issue year
+as preserved by the reader. The projection does not compare the
+additional ArticleIdList publication number, inspect a separate
+version attribute or retain CommentsCorrections relationships. A
+different record with a different title and DOI can escape detection.
+These data do not support a claim of work-family independence.
+Require one unambiguous projected MED identity, at most
 one distinct PMC identifier and at most one DOI per article. Exclude
 every occurrence of a duplicated key, including a match to a rejected
 record in any part. Compare nonempty title (both normalizations),
