@@ -29,8 +29,9 @@ can revise the draft even if it never became the governing program.
 
 A new draft can gain by changing its initial preferences. An increase
 in the value of learning requires an additional comparison with copies
-of the same draft given no feedback or reassigned feedback. Both the retrieval and the approval decisions are judged
-against outcomes withheld at decision time. Descriptive reports from a teaching wave do not
+of the same draft given no feedback or reassigned feedback. Both the retrieval and the
+approval decisions are judged against outcomes withheld at decision
+time. Descriptive reports from a teaching wave do not
 estimate performance on the reserved targets.
 
 ## Authorization and records
@@ -85,3 +86,41 @@ time and provider behavior are observations. A reported setting is
 distinguished from a runtime confirmation. An incomplete total for a
 single slot precludes reporting a full cohort total. Record the sum
 on measured slots and the missing count separately.
+
+## Event integrity
+
+One invocation can report the same counters in several fields of one
+turn. This is different from observing two starts or two completions.
+The [original meter](../bibliography-review/metering.py) reconciles
+numeric fields and the [reader](../version-links/delivery.py) labels
+irregular event sequences. Matching counts cannot resolve a duplicated
+turn. The issue codes must survive export even when the counts agree.
+
+For this cohort, an ambiguous turn or event stream prevents authorization
+at either stage. This includes duplicate turns, malformed or additional
+completion events, unexpected messages, missing starts, invalid threads,
+unreadable events and incomplete event capture. Treat an unknown issue
+the same way. A marked transport reconnect during a single turn remains
+an observation about that request. A timeout, failed CLI return or
+missing completion can leave only a partial record. An oversized or
+malformed reply consumes one opportunity. All these cases remain subject
+to the original metering, delivery and integrity requirements. Identical
+token totals never waive a failed integrity check.
+
+The response reader limits the entire JSON answer to 8,000 characters
+in addition to the limits on individual expressions in the prompts.
+It retains the text only on successful delivery. An invalid expression
+can therefore have a retained answer. A failed delivery with an answer
+can have just its length and digest. A missing answer can have neither.
+Keep all existing receipts, problems, failed reservations and available
+counts. Never infer missing counters or include an incomplete sum as
+the cost of a whole cohort.
+
+Verification of an archive authenticates its recorded disposition.
+An ineligible archive can pass verification. Authorization additionally
+requires affirmative eligibility. A fifth cohort that falls short of
+the prespecified delivery or metering minima alone cannot supply a
+fifth-round estimate. An unresolved integrity failure blocks evaluation
+of both cohorts. Both archives must be complete and verified before
+the first support opening. An interrupted or incomplete set of records
+does not authorize a fallback analysis.

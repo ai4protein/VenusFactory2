@@ -290,7 +290,9 @@ def verify_first():
 
 
 def eligible(result):
-    need(result[1]["accounting"]["advance"] is True)
+    obj = result[1]["accounting"]
+    need(obj["advance"] is True and obj["turn_integrity"] is True and obj["ambiguous_slots"] == [])
+    need(obj["support"] is True and obj["metered"] is True)
     return result
 
 

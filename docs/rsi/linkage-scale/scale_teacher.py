@@ -94,6 +94,19 @@ def verified():
     return result
 
 
+def decision_scope():
+    """Read both archives. Authenticating a negative disposition is not a grant."""
+    first.eligible(first.verify_first())
+    fifth = verified()
+    info = fifth[1]["accounting"]
+    need(info["turn_integrity"] is True and info["ambiguous_slots"] == [])
+    if info["advance"]:
+        first.eligible(fifth)
+        return 5
+    need(info["advance"] is False and (not info["metered"] or not info["support"]))
+    return 4
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     if len(args) == 2 and args[0] == "--disclose":

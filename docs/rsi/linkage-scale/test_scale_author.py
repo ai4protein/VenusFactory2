@@ -337,6 +337,103 @@ class TestStudy(unittest.TestCase):
             self.assertNotIn("PMID", body)
             self.assertEqual("final revision" in body, path == study.FIFTH)
 
+    def test_ambiguous_stream_with_identical_counters_blocks_both_phases(self):
+        baseline = study.generate(study.FIRST, WAVES[:4], self.simulate())
+        study.generate(study.NEXT, WAVES[4:], self.simulate(), baseline)
+        for phase, records in ((study.FIRST, self.records[:96]), (study.NEXT, self.records[96:])):
+            self.assertTrue(study.gate(phase, records)["turn_integrity"])
+            for issue in (
+                "duplicate_turn",
+                "invalid_thread",
+                "after_completion",
+                "invalid_completion",
+                "missing_start",
+                "unexpected_message",
+                "invalid_event",
+                "event_limit",
+                "pipe_out",
+                "unknown_issue",
+            ):
+                bad = [
+                    dict(records[0], issues=[issue], status="failed_delivery", rule=None),
+                    *records[1:],
+                ]
+                with self.subTest(phase=phase, issue=issue):
+                    metrics = study.gate(phase, bad)
+                    self.assertTrue(metrics["support"] and metrics["metered"])
+                    self.assertFalse(metrics["turn_integrity"])
+                    self.assertFalse(metrics["advance"])
+                    self.assertEqual(metrics["ambiguous_slots"], [bad[0]["case"]])
+            for issue in ("invalid_response", "oversize_response"):
+                records2 = [
+                    dict(records[0], issues=[issue], status="failed_delivery", rule=None),
+                    *records[1:],
+                ]
+                self.assertTrue(study.gate(phase, records2)["advance"])
+
+    def test_real_event_decoder_disambiguates_counter_repetition(self):
+        meter = run.writers.adapter.runtime()
+        usage = dict(input_tokens=10, output_tokens=5, total_tokens=15)
+        one = {"type": "turn.completed", "usage": usage, "turn": {"usage": usage}}
+        ans = {
+            "type": "item.completed",
+            "item": {
+                "type": "agent_message",
+                "text": json.dumps({k: "0" for k in run.writers.FIELDS}),
+            },
+        }
+        for starts, ends in [(1, 1), (1, 2), (2, 1)]:
+            event = meter.MeteredTurn()
+            feed = (
+                [{"type": "thread.started"}]
+                + [{"type": "turn.started"}] * starts
+                + [ans]
+                + [one] * ends
+            )
+            for i, entry in enumerate(feed):
+                event.observe(json.dumps(entry), i + 1.0)
+            rec = dict(exit=0, raw=None, problems=[], error=None)
+            event.finalize(rec, run.writers.FIELDS)
+            self.assertEqual(rec["total_tokens"], 15)
+            self.assertEqual(
+                bool(set(rec["problems"]) - study.DELIVERY_FAILURES), starts + ends > 2
+            )
+            self.assertEqual(rec["raw"] is None, starts + ends > 2)
+
+    def test_scope_requires_separate_authorization(self):
+        def result(passes, integrity=True, metered=True, support=True):
+            return (
+                [],
+                {
+                    "accounting": dict(
+                        advance=passes,
+                        turn_integrity=integrity,
+                        metered=metered,
+                        support=support,
+                        ambiguous_slots=[] if integrity else ["x"],
+                    )
+                },
+                [],
+            )
+
+        with (
+            patch.object(run, "verify_first", return_value=result(False)) as parent,
+            patch.object(teacher, "verified") as fifth,
+        ):
+            with self.assertRaises(ValueError):
+                teacher.decision_scope()
+            fifth.assert_not_called()
+            parent.return_value = result(True)
+            for r in (result(False, False), result(False, False, False), result(False)):
+                fifth.return_value = r
+                with self.assertRaises(ValueError):
+                    teacher.decision_scope()
+            for r in (result(False, metered=False), result(False, support=False)):
+                fifth.return_value = r
+                self.assertEqual(teacher.decision_scope(), 4)
+            fifth.return_value = result(True)
+            self.assertEqual(teacher.decision_scope(), 5)
+
 
 if __name__ == "__main__":
     unittest.main()

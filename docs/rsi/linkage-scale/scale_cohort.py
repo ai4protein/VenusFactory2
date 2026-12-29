@@ -41,6 +41,29 @@ def request(arm, history, reports):
     return template.read_text("ascii") + pack(state).decode("ascii")
 
 
+# Transport failures consume their slot. Other issues may compromise the
+# one-turn boundary even when the reconciled token counters agree.
+DELIVERY_FAILURES = frozenset(
+    {
+        "timeout",
+        "missing_completion",
+        "turn_failed",
+        "cli_failed",
+        "invalid_response",
+        "oversize_response",
+    }
+)
+
+
+def gate(phase, records):
+    accounting = design.gate(phase, records)
+    ambiguous = [row["case"] for row in records if set(row["issues"]) - DELIVERY_FAILURES]
+    accounting["ambiguous_slots"] = ambiguous
+    accounting["turn_integrity"] = not ambiguous
+    accounting["advance"] = accounting["advance"] and not ambiguous
+    return accounting
+
+
 def files(phase, private=False):
     need(phase in delivery.COHORTS)
     if private:
@@ -92,7 +115,7 @@ def generate(phase, waves, send, before=None):
                 exceptions.append(
                     {k: row[k] for k in ("case", "receipt_digest", "usage", "issues", "status")}
                 )
-    return history, dict(logs=accepted, accounting=design.gate(phase, records)), exceptions
+    return history, dict(logs=accepted, accounting=gate(phase, records)), exceptions
 
 
 def verify(phase, method, waves, before=None, private=False):
