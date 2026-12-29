@@ -60,6 +60,8 @@ def events(ledger, records, journal, losses, unit):
                 delta = values[0]-values[2]
                 best = values[2] < values[0] and (values[1] is None or values[2] < values[1])
                 yield dict(unit=unit, block=block, arm=arm, stage=g,
+                           reused_sum=sum(b-a for a,b in paired), restore=rewind,
+                           challenger=challenger,
                            edge=(unit, prior.review, current.review), hop=g-state.ids[-1],
                            audit=sign(x[1]), exact=sign(sum(b-a for a,b in paired)),
                            score=sign(rewind), obstacle=obstacle, cost_delta=delta,
@@ -88,7 +90,7 @@ def summarize(rows):
                 pair_gain_sign=dict(Counter(sign(v[0]['cost_delta']) for v in repeated.values())))
 
 
-def extract():
+def extract(table=None):
     ledger, _ = old.authorized(False)
     rows = old.inputs(old.TEST)
     model = old.load()
@@ -102,6 +104,8 @@ def extract():
     for period, group in enumerate(zip(frames, lock['periods'], losses, strict=True)):
         for i, (frame, journal, charges) in enumerate(zip(*group, strict=True)):
             probes.extend(events(ledger, frame, journal, charges, (period,i)))
+    if table is not None:
+        table.extend(probes)
     data = {}
     for arm in ARMS:
         selected = [r for r in probes if r['arm'] == arm]
