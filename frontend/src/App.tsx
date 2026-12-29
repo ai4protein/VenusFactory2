@@ -1,5 +1,6 @@
 import { pageLoaders } from "./lib/pageLoaders";
 import { ResearchMark } from "./components/ResearchMark";
+import { RouteBoundary } from "./components/RouteBoundary";
 import { PageLoading } from "./components/PageLoading";
 import { initializeGoogleAnalytics, type AnalyticsRuntimeConfig } from "./lib/googleAnalytics";
 import { QuotaDialog } from "./components/QuotaDialog";
@@ -47,6 +48,7 @@ const LeaderboardsPage = lazy(() => pageLoaders.LeaderboardsPage().then(m => ({ 
  *  client-side. */
 export default function App() {
   return (
+    <RouteBoundary>
     <Suspense fallback={<PageLoading/>}><Routes>
       <Route path="/admin" element={<AdminPage />} />
       <Route path="/en/admin" element={<AdminPage />} />
@@ -58,11 +60,13 @@ export default function App() {
       {/* Legacy / external links without lang prefix → prepend default lang. */}
       <Route path="/*" element={<LegacyToLangRedirect />} />
     </Routes></Suspense>
+    </RouteBoundary>
   );
 }
 
 function DefaultLangRedirect() {
-  return <Navigate to={`/${readDefaultLang()}`} replace />;
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: `/${readDefaultLang()}`, search, hash }} replace />;
 }
 
 // Path prefixes that are NEVER React-Router routes — they're served by

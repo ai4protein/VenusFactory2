@@ -252,3 +252,51 @@ test("portal search, documentation, entries and preprint citation are valid in b
     assert.equal(bib.split("{").length, bib.split("}").length);
   }
 });
+
+test("the selectable citation is the last section and is identical to the BibTeX download", async () => {
+  const { HomePage } = await vite.ssrLoadModule("/src/pages/HomePage.tsx");
+  const { LanguageProvider } = await vite.ssrLoadModule("/src/lib/i18n.tsx");
+  const { variantCount } = await vite.ssrLoadModule("/src/lib/platformCoverage.ts");
+  const { default: hosted } = await vite.ssrLoadModule("/src/lib/hostedCatalog.json");
+  for (const lang of ["en", "zh"]) {
+    const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/" + lang },
+      createElement(LanguageProvider, null, createElement(HomePage, { scientistAvailable: false }))));
+    const code = html.match(/<code id="platform-bibtex"[^>]*>([\s\S]*?)<\/code>/)?.[1];
+    const bib = decodeURIComponent(html.match(/href="data:text\/plain;charset=utf-8,([^"]+)"/)?.[1]);
+    assert.ok(code);
+    assert.equal(code, bib);
+    assert.ok(html.indexOf('id="publications"') < html.indexOf('id="cite"'));
+    assert.match(html, /<\/code><\/pre><\/div><\/section><\/main><footer/);
+    assert.ok(html.includes(lang === "zh" ? "复制 BibTeX" : "Copy BibTeX"));
+    assert.ok(html.includes(hosted.date));
+    for (const [id, value, kind] of [
+      ["variants", variantCount(hosted.counts), "model"],
+      ["enabled", hosted.counts.enabled, "inference"],
+      ["tools", hosted.counts.tools, "tool"],
+    ]) {
+      const link = html.match(new RegExp('<a [^>]*data-metric="' + id + '"[^>]*>.*?</a>'))?.[0];
+      assert.ok(link);
+      assert.ok(link.includes("<strong>" + value + "</strong>"));
+      assert.ok(link.includes("/" + lang + "/models?source=platform&amp;kind=" + kind + '"'));
+    }
+  }
+});
+
+test("empty or fallback markup does not masquerade as a manual chapter", async () => {
+  const { loadManualMarkdown } = await vite.ssrLoadModule("/src/lib/manualContent.ts");
+  const original = global.fetch;
+  try {
+    for (const text of ["", "   \n  ", "  <!DOCTYPE html><body>missing</body>", "<html lang='en'>"]) {
+      global.fetch = async () => new Response(text);
+      await assert.rejects(loadManualMarkdown("start", "English"));
+    }
+    for (const type of ["text/html; charset=UTF-8", "application/json"]) {
+      global.fetch = async () => new Response("Error", { headers: { "content-type": type } });
+      await assert.rejects(loadManualMarkdown("start", "Chinese"));
+    }
+    global.fetch = async () => new Response("# Manual\n\nExample");
+    assert.equal(await loadManualMarkdown("start", "English"), "# Manual\n\nExample");
+  } finally {
+    global.fetch = original;
+  }
+});

@@ -71,13 +71,14 @@ export function ManualLayout() {
             </div>
           ))}
         </div>
-        <select aria-label={t.indexLabel} value={location.pathname.split('/').at(-1)}
+        <select aria-label={t.indexLabel} value={canonicalPath ? canonicalPath.split('/').at(-1) : ''}
           onChange={event => navigate(`/${lang}/manual/${event.target.value}`)}>
+          {!canonicalPath && <option value="" disabled>{zh ? '选择章节' : 'Choose a guide'}</option>}
           {chapters.map(tab => <option key={tab.path} value={tab.path}>{tab.label}</option>)}
         </select>
       </nav>
       <div className="manual-reading">
-        <Outlet context={{ language } satisfies ManualLayoutContext} />
+        <Outlet key={location.pathname} context={{ language } satisfies ManualLayoutContext} />
         <PageFooter showNotice={false} />
       </div>
     </div>

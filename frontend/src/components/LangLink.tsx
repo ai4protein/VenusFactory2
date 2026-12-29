@@ -2,6 +2,7 @@ import { forwardRef } from "react";
 import type { ComponentProps } from "react";
 import { Link, Navigate, NavLink } from "react-router-dom";
 import { useLang } from "../lib/i18n";
+import { needsPageLoad } from "../lib/routeRecovery";
 
 function prefix(lang: string, to: string): string {
   if (!to) return `/${lang}`;
@@ -18,7 +19,7 @@ export const LangLink = forwardRef<HTMLAnchorElement, ComponentProps<typeof Link
   function LangLink({ to, ...rest }, ref) {
     const { lang } = useLang();
     const target = typeof to === "string" ? prefix(lang, to) : to;
-    return <Link ref={ref} to={target} {...rest} />;
+    return <Link ref={ref} to={target} reloadDocument={typeof target === "string" && needsPageLoad(target)} {...rest} />;
   }
 );
 

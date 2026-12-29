@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-29",
+  "counts": {
+    "foundation": 55,
+    "pretrained": 22,
+    "finetuned": 68,
+    "trained": 0,
+    "enabled": 88,
+    "tools": 25
+  }
+}

@@ -19,7 +19,9 @@ const STRINGS = {
     noHeadings: "No headings found.",
     imageAlt: "Manual image",
     closeImage: "Close image",
-    imageMissing: "Image unavailable."
+    imageMissing: "Image unavailable.",
+    failed: "Guide temporarily unavailable",
+    retry: "Retry",
   },
   zh: {
     notFoundTitle: "未找到手册章节",
@@ -28,7 +30,9 @@ const STRINGS = {
     noHeadings: "未找到标题。",
     imageAlt: "手册图片",
     closeImage: "关闭图片",
-    imageMissing: "图片暂不可用。"
+    imageMissing: "图片暂不可用。",
+    failed: "教程暂不可用",
+    retry: "重试",
   }
 };
 
@@ -43,6 +47,8 @@ export function ManualDocPage() {
   const t = useLang().t(STRINGS);
 
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [toc, setToc] = useState<TocItem[]>([]);
   const [html, setHtml] = useState("");
   const [activeId, setActiveId] = useState("");
@@ -50,28 +56,34 @@ export function ManualDocPage() {
   const contentRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    let alive = true;
-    async function run() {
-      setLoading(true);
-      setActiveId("");
-      if (!section) {
-        setToc([]);
-        setHtml(buildNotFoundHtml(t.notFoundTitle, t.notFoundBody));
-        setLoading(false);
-        return;
-      }
-      const markdown = await loadManualMarkdown(section.key, language);
-      if (!alive) return;
+    if (!section) {
+      setHtml(buildNotFoundHtml(t.notFoundTitle, t.notFoundBody));
+      setLoading(false);
+      return;
+    }
+    let active = true;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    setLoading(true);
+    void loadManualMarkdown(section.key, language, controller.signal).then(markdown => {
+      if (!active) return;
       const rendered = renderManualHtml(markdown, language);
+      if (!rendered.html.trim()) throw new Error("Empty guide");
       setToc(rendered.toc);
       setHtml(rendered.html);
-      setLoading(false);
-    }
-    void run();
+      setFailed(false);
+    }).catch(() => {
+      if (active) setFailed(true);
+    }).finally(() => {
+      window.clearTimeout(timeout);
+      if (active) setLoading(false);
+    });
     return () => {
-      alive = false;
+      active = false;
+      window.clearTimeout(timeout);
+      controller.abort();
     };
-  }, [language, section, t]);
+  }, [language, section, t, attempt]);
 
   useEffect(() => {
     if (!contentRef.current) return;
@@ -191,7 +203,14 @@ export function ManualDocPage() {
 
       <div className="manual-v2-content-wrap">
         {section && <div className="manual-guide-actions"><Link to={manualChatHref(section.key, language === 'Chinese' ? 'zh' : 'en')} className="manual-guide-ask">{language === 'Chinese' ? '询问 Agent' : 'Ask Agent'} <span aria-hidden="true">↗</span></Link></div>}
+        {failed && <div className="manual-load-error">
+          <div role="alert"><h1>{loading ? (language === "Chinese" ? "正在加载教程…" : "Loading guide…") : t.failed}</h1></div>
+          <button type="button" aria-disabled={loading} className="mp-button"
+            onClick={() => { if (!loading) setAttempt(n => n + 1); }}>{t.retry}</button>
+        </div>}
+        {loading && !failed && <p role="status">{language === "Chinese" ? "正在加载教程…" : "Loading guide…"}</p>}
         <article
+          aria-busy={loading}
           ref={contentRef}
           className="manual-v2-content manual-v2-markdown"
           dangerouslySetInnerHTML={{ __html: html }}

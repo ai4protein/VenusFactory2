@@ -7,16 +7,17 @@ export type { ManualLanguage, ManualSectionKey } from "./manualCatalog";
 export type TocItem = { id: string; title: string; level: 1 | 2 | 3 };
 marked.setOptions({gfm: true, breaks: true});
 
-export async function loadManualMarkdown(sectionKey: ManualSectionKey, language: ManualLanguage): Promise<string> {
+export async function loadManualMarkdown(sectionKey: ManualSectionKey, language: ManualLanguage, signal?: AbortSignal): Promise<string> {
   const section = getManualSection(sectionKey);
-  if (!section) return language === "Chinese" ? "# 未找到教程" : "# Guide not found";
-  try {
-    const response = await fetch(`/manual-docs/${section.files[language]}`, {cache: "no-store"});
-    if (!response.ok || response.headers.get('content-type')?.includes('text/html')) throw new Error('unavailable');
-    return await response.text();
-  } catch {
-    return language === "Chinese" ? "# 教程暂不可用\n\n请刷新页面重试。" : "# Guide temporarily unavailable\n\nRefresh the page to try again.";
+  if (!section) throw new Error("Unknown guide");
+  const response = await fetch(`/manual-docs/${section.files[language]}`, { cache: "no-store", signal });
+  const type = response.headers.get("content-type")?.toLowerCase() || "";
+  if (!response.ok || type.includes("text/html") || type.includes("application/json")) {
+    throw new Error("Guide unavailable");
   }
+  const markdown = await response.text();
+  if (!markdown.trim() || /^\s*(?:<!doctype\s+html|<html\b)/i.test(markdown)) throw new Error("No guide content");
+  return markdown;
 }
 
 function resolveImagePath(src: string): string {

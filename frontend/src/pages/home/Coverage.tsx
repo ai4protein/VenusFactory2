@@ -1,0 +1,100 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { needsPageLoad } from "../../lib/routeRecovery";
+import { LangLink } from "../../components/LangLink";
+import type { Lang } from "../../lib/i18n";
+import { type Coverage, readCoverage, variantCount } from "../../lib/platformCoverage";
+import hosted from "../../lib/hostedCatalog.json";
+import { inGroup } from "../../lib/sourceDirectory";
+import { Arrow } from "./Arrow";
+
+type Snapshot = { counts: Coverage; date: string; current?: boolean };
+
+// Remember only the latest successful aggregate in this tab, never the
+// raw page, session identity or responses from personal workspaces.
+let verified: Snapshot | undefined;
+
+export function usePlatformCoverage() {
+  const [snapshot, setSnapshot] = useState<Snapshot>(() => verified ?? hosted);
+  const [status, setStatus] = useState<"idle" | "checking" | "error" | "done">("idle");
+  // Opening the catalog starts a browser workspace. Keep the landing page
+  // stateless until the visitor explicitly checks the current deployment.
+  async function refresh() {
+    if (status === "checking") return;
+    setStatus("checking");
+    const controller = new AbortController();
+    const deadline = window.setTimeout(() => controller.abort(), 20000);
+    try {
+      const { platform } = await import("../../lib/modelPlatform");
+      const counts = await readCoverage(path => platform(path, { signal: controller.signal }));
+      verified = { counts, current: true, date: new Date().toISOString().slice(0, 10) };
+      setSnapshot(verified);
+      setStatus("done");
+    } catch {
+      setStatus("error");
+    } finally {
+      window.clearTimeout(deadline);
+    }
+  }
+  return { snapshot, status, refresh };
+}
+
+type Props = { lang: Lang; coverage: ReturnType<typeof usePlatformCoverage> };
+
+export function CoverageStrip({ lang, coverage }: Props) {
+  const zh = lang === "zh";
+  const { snapshot: { counts, date, current }, status, refresh } = coverage;
+  const metrics = [
+    { id: "variants", n: variantCount(counts), text: zh ? "模型版本" : "Model variants", dest: `/${lang}/models?source=platform&kind=model` },
+    { id: "enabled", n: counts.enabled, text: zh ? "已启用推理" : "Inference enabled", dest: `/${lang}/models?source=platform&kind=inference` },
+    { id: "tools", n: counts.tools, text: zh ? "分析与检索工具" : "Tools", dest: `/${lang}/models?source=platform&kind=tool` },
+    { id: "data", n: inGroup("data").length, text: zh ? "数据库与数据服务" : "Data resources", dest: "#databases" },
+    { id: "literature", n: inGroup("literature").length, text: zh ? "文献来源" : "Literature sources", dest: "#literature" },
+  ];
+  const origin = current ? (zh ? "当前部署" : "This installation") : (zh ? "官网目录" : "Hosted catalog");
+  return <section className="lp-coverage" aria-label={zh ? "平台概览" : "Platform overview"}>
+    <div className="landing-wrap lp-metrics">
+      <div className="lp-metric-origin">
+        <p>{origin} <time dateTime={date}>{date}</time></p>
+        <button type="button" onClick={refresh} disabled={status === "checking"}>
+          <svg width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.65" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M17 9A7 7 0 1 0 15.8 14M17 3v6h-6"/>
+          </svg>
+          {status === "checking" ? (zh ? "核对中…" : "Checking…") : (zh ? "核对模型与工具" : "Check models & tools")}
+        </button>
+      </div>
+      {metrics.map(m => <Link to={m.dest} reloadDocument={needsPageLoad(m.dest)} key={m.id} className="lp-metric" data-metric={m.id}>
+        <strong>{m.n}</strong><span>{m.text}<Arrow /></span>
+      </Link>)}
+    </div>
+    <p className={"landing-wrap lp-refresh-status" + (status === "error" ? " is-error" : "")} role="status">
+      {status === "error" ? (zh ? "未能读取完整目录，保留上次核对的数字。请稍后重试。" : "The catalog could not be verified. Previous counts are shown. Try again later.")
+        : status === "done" && (zh ? `本次核对显示 ${variantCount(counts)} 个模型版本，${counts.enabled} 个启用了推理，另有 ${counts.tools} 个工具。`
+          : `Current catalog has ${variantCount(counts)} variants, ${counts.enabled} enabled for inference, and ${counts.tools} tools.`)}
+    </p>
+  </section>;
+}
+
+export function CatalogBreakdown({ lang, counts }: { lang: Lang; counts: Coverage }) {
+  const zh = lang === "zh";
+  const kinds = [
+    { key: "finetuned", n: counts.finetuned, label: zh ? "微调模型" : "Fine-tuned models" },
+    { key: "pretrained", n: counts.pretrained, label: zh ? "预训练模型" : "Pretrained models" },
+    { key: "foundation", n: counts.foundation, label: zh ? "基础模型" : "Backbones" },
+    { key: "trained", n: counts.trained, label: zh ? "独立训练模型" : "Trained models" },
+  ].filter(item => item.n > 0);
+  return <div id="model-access" tabIndex={-1} className="lp-breakdown">
+    <h2>{zh ? "模型目录" : "Model catalog"}</h2>
+    <div className="lp-track" aria-hidden="true">
+      {kinds.map(k => <span key={k.key} data-kind={k.key} style={{ flex: k.n }}/>)}
+    </div>
+    <ul>{kinds.map(k => <li key={k.key}>
+      <LangLink to={"/models?source=platform&kind=" + k.key}>
+        <span className="lp-key" data-kind={k.key}/>{k.label} <strong>{k.n}</strong><Arrow />
+      </LangLink>
+    </li>)}</ul>
+    <p>{zh
+      ? `不同骨干和权重版本分别计数。目录中有 ${counts.enabled} 个版本启用了推理，实际运行还需满足依赖和额度要求。`
+      : `Backbones and weight variants count separately. The catalog lists ${counts.enabled} entries enabled for inference. Runs also require dependencies and quota.`}</p>
+  </div>;
+}

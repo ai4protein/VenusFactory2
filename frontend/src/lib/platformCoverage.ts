@@ -1,0 +1,62 @@
+import type { Catalog, ModelCard } from "./modelPlatform";
+
+type Entry = Pick<ModelCard, "id" | "source" | "visibility" | "node_kind" | "model_type" | "available" | "predictable">;
+type CatalogPage = Pick<Catalog, "total" | "unavailable_sources" | "unavailable_tools"> & { items: Entry[] };
+
+export type Coverage = {
+  foundation: number;
+  pretrained: number;
+  finetuned: number;
+  trained: number;
+  enabled: number;
+  tools: number;
+};
+export const variantCount = (n: Coverage) => n.foundation + n.pretrained + n.finetuned + n.trained;
+
+export function isUtility(entry: Entry) {
+  return entry.node_kind === "tool" || entry.model_type === "tool";
+}
+
+export function inferenceEnabled(entry: Entry) {
+  return !isUtility(entry) && entry.model_type !== "foundation"
+    && entry.available === true && entry.predictable === true;
+}
+
+// The existing API classifies some analysis utilities as nodes of kind "model".
+// Keep only counts. No titles, user models or per-session catalog are persisted.
+export async function readCoverage(readPage: (path: string) => Promise<CatalogPage>): Promise<Coverage> {
+  const counts: Coverage = { foundation: 0, pretrained: 0, finetuned: 0, trained: 0, enabled: 0, tools: 0 };
+  const seen = new Set<string>();
+  let total: number | undefined;
+  do {
+    const page = await readPage("/catalog?source=platform&mine=false&limit=100&offset=" + seen.size);
+    if (!Number.isSafeInteger(page.total) || page.total < 0 || page.total > 10000
+        || (total !== undefined && total !== page.total)
+        || !Array.isArray(page.items) || page.items.length !== Math.min(100, page.total - seen.size)
+        || !Array.isArray(page.unavailable_sources) || page.unavailable_sources.length
+        || (page.unavailable_tools !== undefined && (!Array.isArray(page.unavailable_tools) || page.unavailable_tools.length))) {
+      throw new Error("Incomplete catalog");
+    }
+    total = page.total;
+    for (const entry of page.items) {
+      const { id, node_kind, model_type } = entry;
+      if (entry.source !== "platform" || entry.visibility !== "public" || typeof id !== "string" || !id || seen.has(id)) {
+        throw new Error("Unverified catalog entry");
+      }
+      seen.add(id);
+      if (isUtility(entry)) {
+        counts.tools++;
+        continue;
+      }
+      if (node_kind !== "model" || !isModelType(model_type) || typeof entry.available !== "boolean"
+          || typeof entry.predictable !== "boolean") throw new Error("Unknown model status");
+      counts[model_type]++;
+      if (inferenceEnabled(entry)) counts.enabled++;
+    }
+  } while (seen.size < total);
+  return counts;
+}
+
+function isModelType(value?: string): value is Exclude<keyof Coverage, "enabled" | "tools"> {
+  return value === "foundation" || value === "pretrained" || value === "finetuned" || value === "trained";
+}
