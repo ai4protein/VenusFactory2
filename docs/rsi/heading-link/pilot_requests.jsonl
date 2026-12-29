@@ -1,0 +1,3 @@
+{"attempt":1,"event":"start","item":"pubmed26n0181.xml.gz.md5","utc":"2026-12-29T12:34:51.833+00:00"}
+{"attempt":1,"event":"received","item":"pubmed26n0181.xml.gz.md5","sha256":"48a892a7eb1b3d85ba4e13de3a61197bc24ee160828b0350292d59be823b256a","size":60,"utc":"2026-12-29T12:34:52.722+00:00"}
+{"error":"ValueError","event":"invalid_companion","part":181,"utc":"2026-12-29T12:34:52.730+00:00"}
