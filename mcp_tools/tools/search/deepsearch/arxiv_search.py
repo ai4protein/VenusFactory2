@@ -70,6 +70,8 @@ def _arxiv_search(
         published_el = entry.find(_tag("published"))
         id_el = entry.find(_tag("id"))
 
+        if title_el is None:
+            continue
         title = (title_el.text or "").strip().replace("\n", " ")
         abstract = (summary_el.text or "").strip().replace("\n", " ") if summary_el is not None else ""
         published = (published_el.text or "").strip() if published_el is not None else ""

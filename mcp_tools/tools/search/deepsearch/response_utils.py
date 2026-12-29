@@ -1,5 +1,8 @@
 import json
-from typing import Any, Dict, Optional
+from typing import Any, Dict
+
+from mcp_tools.tools.database._responses import error_response as error_response
+
 
 def query_success_response(
     content: str,
@@ -12,15 +15,4 @@ def query_success_response(
         "content": content,
         "execution_context": {"query_time_ms": query_time_ms, "source": source},
     }
-    return json.dumps(out, ensure_ascii=False)
-
-def error_response(error_type: str, message: str, suggestion: Optional[str] = None) -> str:
-    """Build JSON for error."""
-    out: Dict[str, Any] = {
-        "status": "error",
-        "error": {"type": error_type, "message": message},
-        "file_info": None,
-    }
-    if suggestion:
-        out["error"]["suggestion"] = suggestion
     return json.dumps(out, ensure_ascii=False)

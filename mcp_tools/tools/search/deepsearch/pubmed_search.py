@@ -1,14 +1,12 @@
 import json
-import os
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
-from typing import List, Annotated
+from typing import List
 from xml.etree import ElementTree as ET
 
 import requests
-from langchain_community.utilities import PubMedAPIWrapper
 
 try:
     from langchain_core.documents import Document as BaseDocument
@@ -25,8 +23,6 @@ except ImportError:
     if _dir.name == "deepsearch" and str(_dir.parents[3]) not in sys.path:
         sys.path.insert(0, str(_dir.parents[3]))
     from mcp_tools.tools.search.deepsearch.response_utils import error_response, query_success_response
-
-from xml.etree import ElementTree as ET
 
 SEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 FETCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
