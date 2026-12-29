@@ -37,7 +37,8 @@ def decision_table(grid):
     for name in ("chosen", "errors", "available", "wins", "harm"):
         out[name] = [sum(getattr(v, name)[i] for v in items) for i in range(3)]
     out["cost"] = [x*scale for x in out["harm"]]
-    out.update(n=count, loss=sum(v.loss for v in items)*scale,
+    loss_sum = sum(v.loss for v in items)
+    out.update(n=count, loss_sum=loss_sum, loss=loss_sum*scale,
                regret=sum(v.regret for v in items)*scale,
                material=[sum(any(v.material[i] for v in row) for row in grid) for i in range(3)],
                restore_gain=sum(v.restore_gain for v in items)*scale,
@@ -63,10 +64,12 @@ def arm_table(group, offset):
     grid = [mean(lambda w: w["grid"][i], 7*CELL) for i in range(3)]
     runs = {}
     for mode in MODES:
-        losses = [mean(lambda w: w["runs"][mode][0][g]) for g in range(5)]
+        sums = [sum(w["runs"][mode][0][g] for row in panel for w in row) for g in range(5)]
+        losses = [v*10000/(CELL*8*n) for v in sums]
         actions = [decisions(lambda w: w["runs"][mode][1][g]) for g in range(4)]
-        need(all(abs(a["loss"]-b) < 1e-9 for a, b in zip(actions, losses[1:], strict=True)))
-        runs[mode] = dict(losses=losses, decisions=actions)
+        need(all(a["n"] == 8*n and a["loss_sum"] == b
+                 for a, b in zip(actions, sums[1:], strict=True)))
+        runs[mode] = dict(losses=losses, loss_sums=sums, decisions=actions)
     follow = decisions(lambda w: w["runs"]["native"][2])
     actual = [[m for w in row for m in w["runs"]["native"][1]] for row in panel]
     return dict(shared=shared, direct=direct, grid=grid, paths=runs,
@@ -93,6 +96,14 @@ def criteria(limits, all_periods, exposure):
     others = [all_periods[a] for a in ARMS[1:]]
     gate = q["shared"]
     native = q["all_steps"]
+    # Compare integer SSE totals before scaling. Each native path has one
+    # decision per step, whereas a common gate has 84 slots per journal/block.
+    path = q["paths"]["native"]
+    count = path["decisions"][-1]["n"]
+    need(gate[0]["n"] == gate[4]["n"] == EXTERNAL*count)
+    need(all(r["shared"][4]["n"] == gate[4]["n"] for r in others))
+    gate_gain = gate[0]["loss_sum"] - gate[4]["loss_sum"]
+    native_gain = path["loss_sums"][0] - path["loss_sums"][4]
     types = []
     for i in range(3):
         decrease = gate[1]["harm"][i] - gate[4]["harm"][i]
@@ -101,10 +112,11 @@ def criteria(limits, all_periods, exposure):
                           controls=all(decrease > r["shared"][1]["harm"][i] -
                                        r["shared"][4]["harm"][i] for r in others)))
     checks = dict(bounds=all(z["positive"] for z in limits.values()),
-                  minimum=all(limits[k]["mean"] >= 1 for k in ("gate","native")),
+                  minimum=(10000*gate_gain >= gate[4]["n"]*CELL
+                           and 10000*native_gain >= count*CELL),
                   periods=all(min(limits[k]["periods"]) > 0 for k in ("gate","native")),
                   omit=all(min(limits["change_"+k]["omit"]) > 0 for k in ARMS[1:]),
-                  final=all(gate[4]["loss"] < r["shared"][4]["loss"] for r in others),
+                  final=all(gate[4]["loss_sum"] < r["shared"][4]["loss_sum"] for r in others),
                   actions=all(all(t.values()) for t in types))
     rollback = native["restore_journals"] >= 8 and native["restore_gain"] > 0
     return dict(actions=types, tests=checks, rollback=rollback, passes=all(checks.values()) and rollback)
