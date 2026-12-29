@@ -1,5 +1,6 @@
 import type { KeyboardEvent } from "react";
 import { useLang } from "../../lib/i18n";
+import { submitsComposer } from "../../lib/composerKeys";
 import type { ChatMessages } from "./chatMessages";
 
 type InputProps = {
@@ -14,9 +15,7 @@ export function AgentInput({ value, onChange, onSend, disabled, placeholder }: I
   const { lang } = useLang();
 
   function onComposerKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
-    if (e.key !== "Enter") return;
-    // Keep Shift+Enter for newline; ignore IME composition Enter.
-    if (e.shiftKey || e.nativeEvent.isComposing) return;
+    if (!submitsComposer(e.nativeEvent)) return;
     e.preventDefault();
     onSend();
   }

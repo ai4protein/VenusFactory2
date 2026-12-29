@@ -88,6 +88,8 @@ export function SessionFilesPanel({ sessionId, authHeaders, liveRefresh = false,
 
   function closePreview() {
     requestVersion.current += 1;
+    // A superseded request skips its finally block. Release the row immediately.
+    setOpening("");
     setPreview(null);
     if (blob.current) URL.revokeObjectURL(blob.current);
     blob.current = "";
@@ -149,9 +151,11 @@ export function SessionFilesPanel({ sessionId, authHeaders, liveRefresh = false,
   useEffect(() => {
     const handler = async (e: Event) => {
       const epoch = generation.current;
+      closePreview();
+      const ticket = ++requestVersion.current;
       setOpen(true);
       const rows = await refresh();
-      if (epoch !== generation.current) return;
+      if (epoch !== generation.current || ticket !== requestVersion.current) return;
       const file = rows.find(row => row.key === (e as CustomEvent).detail?.key);
       if (file) await show(file);
     };
@@ -217,7 +221,7 @@ export function SessionFilesPanel({ sessionId, authHeaders, liveRefresh = false,
 
   return <>
     <div className="chat-file-actions">{quota}{actions}
-      <button ref={trigger} className="session-files-toggle" type="button" onClick={() => { if (structure) { closePreview(); setWide(false); } else setOpen(!open); }} aria-expanded={open} aria-controls={panelId} aria-label={zh ? "研究文件" : "Research files"} title={zh ? "文件" : "Files"}><FileIcon name="folder"/></button>
+      <button ref={trigger} className="session-files-toggle" type="button" onClick={() => { if (structure) { closePreview(); setWide(false); } else if (open) closePanel(); else setOpen(true); }} aria-expanded={open} aria-controls={panelId} aria-label={zh ? "研究文件" : "Research files"} title={zh ? "文件" : "Files"}><FileIcon name="folder"/></button>
     </div>
     {open && <aside ref={panel} id={panelId} tabIndex={-1} style={{ "--structure-width": `${structureWidth}px` } as CSSProperties} className={`session-files-sidebar${structure ? " is-structure" : ""}${wide && structure ? " is-wide" : ""}`} aria-labelledby={`${panelId}-title`}>
       {structure ? <>
@@ -259,7 +263,14 @@ export function SessionFilesPanel({ sessionId, authHeaders, liveRefresh = false,
       <div className="session-files-results" aria-busy={loading}>
         {filtered.map(f => <div className="session-files-entry" key={f.key}>
           {selecting && <input type="checkbox" aria-label={(zh ? "选择 " : "Select ") + f.name} checked={selected.has(f.key)} onChange={e => setSelected(previous => { const next = new Set(previous); if (e.target.checked) next.add(f.key); else next.delete(f.key); return next; })}/>}
-          <button type="button" className="session-file-preview" onClick={() => void show(f)} title={f.rel} disabled={!!opening} aria-busy={opening === f.key}>
+          <button type="button" className="session-file-preview" title={f.rel}
+                aria-disabled={!!opening} aria-busy={opening === f.key}
+                onClick={event => {
+                  if (opening) return;
+                  // Keep the opener focused while the preview loads for dialog focus return.
+                  event.currentTarget.focus({ preventScroll: true });
+                  void show(f);
+                }}>
             <span className="session-file-extension">{f.ext.slice(0, 5) || "FILE"}</span>
             <span className="session-file-info"><strong>{f.name}</strong><small>{new Date(f.mtime * 1000).toLocaleDateString(zh ? "zh-CN" : "en", { month: "short", day: "numeric" })} · {formatSize(f.size)} · {f.scope.startsWith("research-") ? "Scientist" : f.scope === "uploads" ? (zh ? "上传" : "Upload") : "Agent"}</small></span>
             <span className="session-file-action">{opening === f.key ? "…" : "↗"}</span>

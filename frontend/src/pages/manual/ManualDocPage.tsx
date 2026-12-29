@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ModalDialog } from "../../components/ModalDialog";
 import { Link, useOutletContext, useParams } from "react-router-dom";
 import {
   getManualSection,
@@ -17,6 +18,7 @@ const STRINGS = {
     loadingOutline: "Loading outline...",
     noHeadings: "No headings found.",
     imageAlt: "Manual image",
+    closeImage: "Close image",
     imageMissing: "Image unavailable."
   },
   zh: {
@@ -25,6 +27,7 @@ const STRINGS = {
     loadingOutline: "目录加载中…",
     noHeadings: "未找到标题。",
     imageAlt: "手册图片",
+    closeImage: "关闭图片",
     imageMissing: "图片暂不可用。"
   }
 };
@@ -74,17 +77,43 @@ export function ManualDocPage() {
     if (!contentRef.current) return;
     const root = contentRef.current;
 
+    // The same table may fit on a desktop and scroll in a narrow reading pane.
+    const tables = Array.from(root.querySelectorAll<HTMLElement>('table, pre'));
+    const updateOverflow = () => {
+      for (const el of tables) {
+        if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
+        else el.removeAttribute('tabindex');
+      }
+    };
+    updateOverflow();
+    const observer = new ResizeObserver(updateOverflow);
+    for (const el of tables) observer.observe(el);
+
     const handleImageClick = (event: Event) => {
       const target = event.target as HTMLElement | null;
-      if (!target || target.tagName.toLowerCase() !== "img") return;
+      if (!target || target.tagName.toLowerCase() !== "img" || target.closest("a")) return;
       const image = target as HTMLImageElement;
       setModalImage({ src: image.src, alt: image.alt || t.imageAlt });
     };
     root.addEventListener("click", handleImageClick);
 
+    const activateImage = (event: KeyboardEvent) => {
+      if (!(event.target instanceof HTMLImageElement) || event.target.closest("a")) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        event.target.click();
+      }
+    };
+    root.addEventListener("keydown", activateImage);
     const images = Array.from(root.querySelectorAll("img"));
     const restoreFns: Array<() => void> = [];
     for (const image of images) {
+      if (!image.closest("a")) {
+        image.tabIndex = 0;
+        image.setAttribute("role", "button");
+        image.setAttribute("aria-label", image.alt || t.imageAlt);
+        image.setAttribute("aria-haspopup", "dialog");
+      }
       const onError = () => {
         const holder = document.createElement("div");
         holder.className = "manual-v2-image-error";
@@ -96,6 +125,8 @@ export function ManualDocPage() {
     }
 
     return () => {
+      observer.disconnect();
+      root.removeEventListener("keydown", activateImage);
       root.removeEventListener("click", handleImageClick);
       for (const fn of restoreFns) fn();
     };
@@ -147,6 +178,7 @@ export function ManualDocPage() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
+                  aria-current={activeId === item.id ? "location" : undefined}
                   className={`manual-v2-nav-link level-${item.level} ${activeId === item.id ? "active" : ""}`}
                 >
                   {item.title}
@@ -167,9 +199,10 @@ export function ManualDocPage() {
       </div>
 
       {modalImage && (
-        <div className="manual-v2-image-modal" onClick={() => setModalImage(null)}>
+        <ModalDialog className="manual-v2-image-modal" label={modalImage.alt} onDismiss={() => setModalImage(null)}>
+          <button type="button" aria-label={t.closeImage} onClick={() => setModalImage(null)}>×</button>
           <img src={modalImage.src} alt={modalImage.alt} />
-        </div>
+        </ModalDialog>
       )}
     </section>
   );

@@ -9,9 +9,41 @@ import { Dataset, Job, platform, post, uploadDataset } from '../lib/modelPlatfor
 import { downloadJobFile, type JobFile } from '../lib/jobDownload';
 import { notifyJobs } from '../lib/jobUpdates';
 
+function ModelSymbol({ kind }: { kind: string }) {
+  switch (kind) {
+    case 'data':
+    case 'processing':
+      return <><ellipse cx="16" cy="7" rx="10" ry="4"/><path d="M6 7v17c0 6 20 6 20 0V7M6 15c0 6 20 6 20 0"/></>;
+    case 'output':
+      return <><rect x="5" y="3" width="22" height="26" rx="1"/><path d="M10 10h12M10 16h12M10 22h7"/></>;
+    case 'admet':
+    case 'molecular_admet':
+    case 'docking':
+      return <><path d="m16 3 11 6v14l-11 6-11-6V9Z M16 3v10l11 10M16 13 5 23"/><circle cx="16" cy="13" r="3"/></>;
+    case 'design':
+      return <path d="m6 24 3-8L23 2l7 7-14 14-10 3Z M19 6l7 7M9 16l7 7"/>;
+    case 'discovery':
+    case 'search':
+      return <><circle cx="14" cy="13" r="9"/><path d="m21 20 8 9M10 13h8M14 9v8"/></>;
+    case 'foundation':
+      return <path d="m2 10 14-7 14 7-14 7ZM3 16l13 7 13-7M3 22l13 7 13-7"/>;
+    case 'properties':
+      return <path d="M3 25h26M7 21V11h4v10m3 0V5h4v16m3 0v-7h4v7"/>;
+    case 'custom':
+      return <path d="M4 8h5m6 0h13M4 16h15m6 0h3M4 24h8m6 0h10M9 5h6v6H9zM19 13h6v6h-6zM12 21h6v6h-6z"/>;
+    case 'function':
+      return <path d="M3 16h6l4-10 6 20 4-10h6"/>;
+    case 'residue':
+      return <><path d="M3 13h6v6H3zm20 0h6v6h-6zM12 8h8m-8 16h8"/><path fill="currentColor" d="M13 13h6v6h-6Z"/></>;
+    default:
+      return <><path d="M7 3c0 11 18 15 18 26M25 3C25 14 7 18 7 29M8 7h16M11 12h10M11 21h10M8 26h16"/><circle cx="16" cy="16.5" r="2"/></>;
+  }
+}
+
 export function ModelGlyph({ kind = 'function', size = 25 }: { kind?: string; size?: number }) {
-  return <svg width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-    {(kind === 'data' || kind === 'processing') ? <><ellipse cx="16" cy="7" rx="10" ry="4"/><path d="M6 7v17c0 6 20 6 20 0V7M6 15c0 6 20 6 20 0"/></> : kind === 'output' ? <><rect x="5" y="3" width="22" height="26" rx="1"/><path d="M10 10h12M10 16h12M10 22h7"/></> : (kind === 'admet' || kind === 'docking') ? <><path d="m16 3 11 6v14l-11 6-11-6V9Z M16 3v10l11 10M16 13 5 23"/><circle cx="16" cy="13" r="3"/></> : kind === 'design' ? <><path d="m6 24 3-8L23 2l7 7-14 14-10 3Z M19 6l7 7M9 16l7 7"/></> : (kind === 'discovery' || kind === 'search') ? <><circle cx="14" cy="13" r="9"/><path d="m21 20 8 9M10 13h8M14 9v8"/></> : <><path d="M7 3c0 11 18 15 18 26M25 3C25 14 7 18 7 29M8 7h16M11 12h10M11 21h10M8 26h16"/><circle cx="16" cy="16.5" r="2"/></>}
+  return <svg width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor"
+    strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <ModelSymbol kind={kind}/>
   </svg>;
 }
 
@@ -48,7 +80,7 @@ export function ResultTable({ rows, inputColumns = [] }: { rows: Record<string, 
   const all = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
   const identifiers = all.filter(c => inputColumns.includes(c) && /^(name|id|sample|sample_id|protein_id|sequence_id|accession)$/i.test(c));
   const columns = [...identifiers, ...all.filter(c => !inputColumns.includes(c)), ...all.filter(c => inputColumns.includes(c) && !identifiers.includes(c))];
-  return <div className="mp-table-scroll"><table><thead><tr>{columns.map(c => <th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{columns.map(c => <td key={c} title={typeof r[c] === 'object' ? JSON.stringify(r[c]) : String(r[c] ?? '')}>{typeof r[c] === 'object' ? JSON.stringify(r[c]) : typeof r[c] === 'number' ? Number((r[c] as number).toPrecision(6)) : String(r[c] ?? '')}</td>)}</tr>)}</tbody></table></div>;
+  return <div className="mp-table-scroll" tabIndex={0}><table><thead><tr>{columns.map(c => <th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{columns.map(c => <td key={c} title={typeof r[c] === 'object' ? JSON.stringify(r[c]) : String(r[c] ?? '')}>{typeof r[c] === 'object' ? JSON.stringify(r[c]) : typeof r[c] === 'number' ? Number((r[c] as number).toPrecision(6)) : String(r[c] ?? '')}</td>)}</tr>)}</tbody></table></div>;
 }
 
 export function JobProgress({ initial, onChange, inputColumns, showControls = true }: { initial: Job; onChange?: (j: Job) => void; inputColumns?: string[]; showControls?: boolean }) {

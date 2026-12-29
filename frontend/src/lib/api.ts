@@ -1,4 +1,4 @@
-import { readResponseError } from "./responseError";
+import { HttpResponseError, readResponseError } from "./responseError";
 import type { SessionMeta } from "./chatSessions";
 import { shareRead, invalidateRead } from "./readRequests";
 import { validateUploads } from "./uploadLimits";
@@ -382,9 +382,11 @@ export async function getChatSession(sessionId: string) {
     headers: getChatSessionAuthHeaders(sessionId)
   });
   if (!res.ok) {
-    throw new Error(await readResponseError(res, quotaError));
+    throw new HttpResponseError(res.status, await readResponseError(res, quotaError));
   }
-  return res.json() as Promise<ChatSnapshot>;
+  const snapshot = await res.json() as ChatSnapshot;
+  if (snapshot?.session_id !== sessionId) throw new Error("Unexpected conversation response");
+  return snapshot;
   });
 }
 
@@ -652,50 +654,51 @@ function withTimeRange(fromIso: string, toIso: string) {
   return params;
 }
 
+type InsightsEndpoints = {
+  overview: InsightsOverview;
+  "tool-calls": InsightsToolCalls;
+  "ip-distribution": InsightsIpDistribution;
+  "token-usage": InsightsTokenUsage;
+  map: InsightsMap;
+};
+
+async function getInsights<K extends keyof InsightsEndpoints>(path: K, params: URLSearchParams): Promise<InsightsEndpoints[K]> {
+  const res = await fetch(`${API_ROOT}/api/settings/insights/${path}?${params.toString()}`);
+  if (!res.ok) throw new HttpResponseError(res.status, "Insights unavailable");
+  const body = await res.json();
+  const data = body?.data;
+  const valid = path === "overview"
+    ? ["total_calls", "active_owners", "unique_ips", "total_tokens", "input_tokens", "output_tokens",
+       "estimated_cost_usd", "success_rate"].every(key => Number.isFinite(data?.[key]))
+    : Array.isArray(data?.rows) && data.rows.every((row: unknown) => row != null && typeof row === "object");
+  if (!valid) throw new Error("Invalid insights response");
+  return body;
+}
+
 export async function getInsightsOverview(fromIso: string, toIso: string) {
   const params = withTimeRange(fromIso, toIso);
-  const res = await fetch(`${API_ROOT}/api/settings/insights/overview?${params.toString()}`);
-  if (!res.ok) {
-    throw new Error(`Fetch insights overview failed: ${res.status}`);
-  }
-  return res.json() as Promise<InsightsOverview>;
+  return getInsights("overview", params);
 }
 
 export async function getInsightsToolCalls(fromIso: string, toIso: string, groupBy: "tool" | "day" | "hour") {
   const params = withTimeRange(fromIso, toIso);
   params.set("group_by", groupBy);
-  const res = await fetch(`${API_ROOT}/api/settings/insights/tool-calls?${params.toString()}`);
-  if (!res.ok) {
-    throw new Error(`Fetch tool calls failed: ${res.status}`);
-  }
-  return res.json() as Promise<InsightsToolCalls>;
+  return getInsights("tool-calls", params);
 }
 
 export async function getInsightsIpDistribution(fromIso: string, toIso: string, level: "country" | "region") {
   const params = withTimeRange(fromIso, toIso);
   params.set("level", level);
-  const res = await fetch(`${API_ROOT}/api/settings/insights/ip-distribution?${params.toString()}`);
-  if (!res.ok) {
-    throw new Error(`Fetch IP distribution failed: ${res.status}`);
-  }
-  return res.json() as Promise<InsightsIpDistribution>;
+  return getInsights("ip-distribution", params);
 }
 
 export async function getInsightsTokenUsage(fromIso: string, toIso: string, groupBy: "model" | "tool" | "day") {
   const params = withTimeRange(fromIso, toIso);
   params.set("group_by", groupBy);
-  const res = await fetch(`${API_ROOT}/api/settings/insights/token-usage?${params.toString()}`);
-  if (!res.ok) {
-    throw new Error(`Fetch token usage failed: ${res.status}`);
-  }
-  return res.json() as Promise<InsightsTokenUsage>;
+  return getInsights("token-usage", params);
 }
 
 export async function getInsightsMap(fromIso: string, toIso: string) {
   const params = withTimeRange(fromIso, toIso);
-  const res = await fetch(`${API_ROOT}/api/settings/insights/map?${params.toString()}`);
-  if (!res.ok) {
-    throw new Error(`Fetch map data failed: ${res.status}`);
-  }
-  return res.json() as Promise<InsightsMap>;
+  return getInsights("map", params);
 }

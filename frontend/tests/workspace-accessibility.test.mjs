@@ -165,3 +165,90 @@ test("the research landing page labels its illustration and preserves the local 
     }
   }
 });
+
+test("research section marks are distinct, decorative and independent of external images", async () => {
+  const { ResearchMark } = await vite.ssrLoadModule("/src/components/ResearchMark.tsx");
+  const drawings = new Set();
+  for (const kind of ["catalog", "library", "folder", "project", "search", "analytics"]) {
+    const html = renderToStaticMarkup(createElement(ResearchMark, { kind, size: 32 }));
+    assert.match(html, /aria-hidden="true"/);
+    assert.match(html, /focusable="false"/);
+    assert.match(html, /viewBox="0 0 16 16"/);
+    assert.match(html, /shape-rendering="crispEdges"/);
+    assert.doesNotMatch(html, /<image\b|<text\b|aria-label=/);
+    drawings.add(html);
+  }
+  assert.equal(drawings.size, 6);
+});
+
+test("the catalog table and cards expose the same status, input and grouped backbones", async () => {
+  const { CatalogCard, CatalogTable } = await vite.ssrLoadModule("/src/components/CatalogEntries.tsx");
+  const { groupModels } = await vite.ssrLoadModule("/src/lib/plazaGroups.ts");
+  const entry = {
+    source: "platform", visibility: "public", category: "function", adapter: "function",
+    training_dataset: "Journal_Index", model_type: "finetuned", input_format: "CSV",
+    description: "Index <test> & notes", id: "a", name: "Index A", backbone: { name: "A" },
+  };
+  const groups = groupModels([
+    { ...entry, available: false },
+    { ...entry, id: "b", name: "Index B", available: true, backbone: { name: "B" } },
+    { ...entry, id: "c", name: "Draft C", visibility: "private", available: false, disabled_reason: "local_only" },
+  ]);
+  assert.equal(groups.length, 2);
+  assert.equal(groups[0].model.id, "b");
+  for (const zh of [false, true]) {
+    const open = () => assert.fail("must never start an action during render");
+    const table = renderToStaticMarkup(createElement(CatalogTable, { groups, zh, open }));
+    assert.equal(table.match(/scope="col"/g)?.length, 4);
+    assert.equal(table.match(/scope="row"/g)?.length, 2);
+    const grid = groups.map(group => renderToStaticMarkup(createElement(CatalogCard, { group, zh, open }))).join("");
+    for (const html of [grid, table]) {
+      assert.equal(html.match(/aria-disabled="true"/g)?.length, 1);
+      assert.equal(html.match(/aria-disabled="false"/g)?.length, 1);
+      assert.ok(html.includes(zh ? "线上无法提供" : "Unavailable online"));
+      assert.ok(html.includes(zh ? "使用模型" : "Use model"));
+      assert.ok(html.includes(zh ? "仅自己" : "Private"));
+      assert.ok(html.includes(zh ? "2 种骨干" : "2 backbones"));
+      assert.match(html, /Index &lt;test&gt; &amp; notes/);
+      assert.match(html, /Journal_<wbr\/?\s*>Index/);
+      assert.match(html, /CSV/);
+      assert.doesNotMatch(html, /<test>/);
+    }
+  }
+});
+
+test("portal search, documentation, entries and preprint citation are valid in both languages", async () => {
+  const { HomePage } = await vite.ssrLoadModule("/src/pages/HomePage.tsx");
+  const { LanguageProvider } = await vite.ssrLoadModule("/src/lib/i18n.tsx");
+  const { getManualSection } = await vite.ssrLoadModule("/src/lib/manualCatalog.ts");
+  for (const lang of ["zh", "en"]) {
+    const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/" + lang + "/" },
+      createElement(LanguageProvider, null, createElement(HomePage, { scientistAvailable: false }))));
+    assert.ok(html.includes('action="/' + lang + '/models"'));
+    assert.match(html, /role="search"/);
+    assert.match(html, /type="search" name="q"/);
+    assert.match(html, /1\.50 Å/);
+    assert.ok(html.includes(lang === "zh" ? "平台预印本" : "Platform preprint"));
+    const links = Array.from(html.matchAll(/href="\/(?:zh|en)\/manual\/([a-z-]+)"/g), match => match[1]);
+    assert.ok(links.length >= 5);
+    for (const key of links) assert.ok(key === "index" || getManualSection(key), key);
+    const table = html.match(/<table\b[\s\S]*?<\/table>/)?.[0];
+    assert.ok(table);
+    assert.equal((table.match(/role="columnheader"/g) || []).length, 3);
+    const rows = (table.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/g) || []).slice(1);
+    assert.equal(rows.length, 5);
+    for (const row of rows) {
+      assert.match(row, /role="rowheader"/);
+      assert.equal((row.match(/role="cell"/g) || []).length, 2);
+      assert.ok(row.includes('href="/' + lang + '/models?q='));
+      assert.match(row, /href="https:\/\//);
+      assert.match(row, /rel="noreferrer"/);
+    }
+    const bib = decodeURIComponent(html.match(/href="data:text\/plain;charset=utf-8,([^"]+)"/)?.[1]);
+    assert.match(bib, /author = \{Yang Tan and Lingrong Zhang .* and Liang Hong\}/);
+    assert.match(bib, /eprint = \{2603\.27303\}/);
+    assert.match(bib, /archivePrefix = \{arXiv\}/);
+    assert.match(bib, /https:\/\/arxiv.org\/abs\/2603\.27303/);
+    assert.equal(bib.split("{").length, bib.split("}").length);
+  }
+});

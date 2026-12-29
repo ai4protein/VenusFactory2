@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
+import { ResearchMark } from '../components/ResearchMark';
 import { LibraryIcon } from '../components/LibraryIcon';
 import '../online-library.css';
 
@@ -7,7 +8,7 @@ export function OnlineLibraryPage() {
   const { lang } = useLang();
   const zh = lang === 'zh';
   return <section className="online-library-unavailable">
-    <h1>{zh ? '文件库' : 'Library'}</h1>
+    <h1 className="vf-section-title"><ResearchMark kind="library"/>{zh ? '文件库' : 'Library'}</h1>
     <div role="status">
       <LibraryIcon />
       <h2>{zh ? '文件库仅在本地版可用' : 'Library is available locally'}</h2>

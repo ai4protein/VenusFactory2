@@ -10,6 +10,48 @@ export function saveQuota(value: { email: string; key: string } | null) {
   if (value) localStorage.setItem(QUOTA_STORAGE_KEY, JSON.stringify(value)); else localStorage.removeItem(QUOTA_STORAGE_KEY);
   window.dispatchEvent(new Event(QUOTA_CHANGED));
 }
+type Validation =
+  | { status: 'ok'; quota: Quota }
+  | { status: 'invalid' | 'rate-limited' | 'unavailable' };
+
+export async function validateQuota(value: { email: string; key: string }): Promise<Validation> {
+  try {
+    const response = await fetch('/api/quota/validate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Venus-Access': '1' },
+      body: JSON.stringify(value),
+    });
+    if (response.status === 429) return { status: 'rate-limited' };
+    if (response.status === 401 || response.status === 422) return { status: 'invalid' };
+    if (!response.ok) return { status: 'unavailable' };
+    const quota = await response.json();
+    // A proxy error page or an incomplete status must not replace a working key.
+    if (quota?.enforced !== true || !Number.isFinite(quota.limit) || !Number.isFinite(quota.remaining)) {
+      return { status: 'unavailable' };
+    }
+    return { status: 'ok', quota };
+  } catch {
+    return { status: 'unavailable' };
+  }
+}
+
+// Only discard the saved key after the service acknowledges disconnection.
+// Refreshing the allowance is independent and must never undo this step.
+export async function disconnectQuota(): Promise<'removed' | 'disconnect-failed' | 'storage-failed'> {
+  try {
+    const response = await fetch('/api/quota/disconnect', { method: 'POST', headers: { 'X-Venus-Access': '1' } });
+    if (!response.ok) return 'disconnect-failed';
+  } catch {
+    return 'disconnect-failed';
+  }
+  try {
+    saveQuota(null);
+    return 'removed';
+  } catch {
+    return 'storage-failed';
+  }
+}
+
 export function quotaHeaders(): Record<string, string> {
   const { email, key } = savedQuota();
   return email && key ? { 'X-Venus-Quota-Email': email, 'X-Venus-Quota-Key': key } : {};

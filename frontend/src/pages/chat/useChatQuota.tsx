@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getChatQuota, type ChatQuota } from "../../lib/api";
 import { openQuota, QUOTA_CHANGED, QUOTA_STORAGE_KEY, quotaRetryLabel } from "../../lib/onlineQuota";
 import type { ChatMessages } from "./chatMessages";
@@ -6,13 +6,15 @@ import type { ChatMessages } from "./chatMessages";
 export function useChatQuota(lang: "en" | "zh", t: ChatMessages) {
   const [chatQuota, setChatQuota] = useState<ChatQuota | null>(null);
 
+  const version = useRef(0);
   async function refreshChatQuota(): Promise<ChatQuota | null> {
+    const current = ++version.current;
     try {
       const quota = await getChatQuota();
-      setChatQuota(quota);
+      if (current === version.current) setChatQuota(quota);
       return quota;
     } catch {
-      setChatQuota(null);
+      if (current === version.current) setChatQuota(null);
       return null;
     }
   }

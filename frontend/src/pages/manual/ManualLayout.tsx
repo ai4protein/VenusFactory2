@@ -2,6 +2,7 @@ import { Navigate, NavLink, Outlet, useLocation, useNavigate } from "react-route
 import { useLayoutEffect, useRef } from "react";
 import "./manual-guide.css";
 import { MANUAL_SECTIONS, langToManual, type ManualLanguage } from "../../lib/manualContent";
+import { ModeLinkIcon } from "../../components/ChatModeIcon";
 import { PageFooter } from "../../components/PageFooter";
 import { useLang } from "../../lib/i18n";
 import { useDocumentMeta } from "../../lib/useDocumentMeta";
@@ -55,7 +56,7 @@ export function ManualLayout() {
   return (
     <div className="manual-v2-page" ref={guide}>
       <nav className="manual-chapters" aria-label={t.title}>
-        <h2>{t.title}</h2>
+        <h2 className="vf-section-title"><ModeLinkIcon slug="researcher"/>{t.title}</h2>
         <div className="manual-v2-switcher">
           {chapters.map(tab => (
             <div key={tab.path}>

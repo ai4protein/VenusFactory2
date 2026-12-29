@@ -28,6 +28,7 @@ export function AppSidebar({ collapsed, toggle, mode, historyRef, onNavigate }: 
   const deploymentLabel = mode === "local" ? label("Local", "本地") : mode === "online" ? label("Online", "在线") : "";
   const modelsLabel = label("Model Plaza", "模型广场");
   const libraryLabel = mode === "online" ? label("Library · Unavailable online", "文件库 · 在线模式不可用") : label("Library", "文件库");
+  const manualLabel = label("Manual", "使用手册");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsRoot = useRef<HTMLElement>(null);
   const settingsButton = useRef<HTMLButtonElement>(null);
@@ -51,7 +52,7 @@ export function AppSidebar({ collapsed, toggle, mode, historyRef, onNavigate }: 
   function navigateFromSettings() { setSettingsOpen(false); onNavigate(); }
   return <aside className={`vf2-sidebar app-sidebar${collapsed ? " collapsed" : ""}`} aria-label={label("Sidebar", "侧栏")}>
     <div className="app-sidebar-top">
-      <LangNavLink to="/" className="app-sidebar-brand" title="VenusFactory2" aria-label="VenusFactory2">
+      <LangNavLink to="/" end className="app-sidebar-brand" title="VenusFactory2" aria-label="VenusFactory2">
         <img src={LOGO_VENUS_URL} width={28} height={28} alt=""/><span>VenusFactory<sup>2</sup></span>
       </LangNavLink>
       <button type="button" className="app-sidebar-toggle" onClick={toggle} aria-expanded={!collapsed}
@@ -69,6 +70,10 @@ export function AppSidebar({ collapsed, toggle, mode, historyRef, onNavigate }: 
         <SidebarIcon name="library"/><span>{label("Library", "文件库")}</span>
         {mode === "online" && <small>{label("Local only", "仅本地")}</small>}
       </LangNavLink>
+      <LangNavLink to="/manual" onClick={onNavigate} title={manualLabel} aria-label={collapsed ? manualLabel : undefined}
+        className={({ isActive }) => `app-sidebar-link${isActive ? " active" : ""}`}>
+        <SidebarIcon name="manual"/><span>{manualLabel}</span>
+      </LangNavLink>
     </nav>
     <div className="app-sidebar-history" ref={historyRef}/>
     <footer className="app-sidebar-footer" ref={settingsRoot}
@@ -79,9 +84,6 @@ export function AppSidebar({ collapsed, toggle, mode, historyRef, onNavigate }: 
           <SidebarIcon name="language"/><span>{label("Language", "语言")}</span><LanguageSwitch variant="compact"/>
         </div>
         <div className="sidebar-settings-divider"/>
-        <LangNavLink to="/manual/index" className="sidebar-settings-item" onClick={navigateFromSettings}>
-          <SidebarIcon name="manual"/><span>{label("Manual", "使用手册")}</span>
-        </LangNavLink>
         {mode === "online" && <button type="button" className="sidebar-settings-item" onClick={() => { navigateFromSettings(); openQuota(); }}><SidebarIcon name="chat"/><span>{label("Extra allowance (Feedback)", "额外额度（反馈）")}</span></button>}
         {mode === "local" && <>
           <LangNavLink to="/admin" className="sidebar-settings-item" onClick={navigateFromSettings}><SidebarIcon name="settings"/><span>{label("Administration", "管理后台")}</span></LangNavLink>

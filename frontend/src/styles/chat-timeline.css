@@ -1,16 +1,25 @@
 /* ── Feedback Buttons ── */
 .chat-feedback-buttons {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 4px;
   margin-top: 6px;
   opacity: 1;
 }
+.chat-feedback-buttons .feedback-failed {
+  order: 1;
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--danger);
+}
+
 .chat-feedback-buttons .feedback-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--bg-soft);
@@ -131,7 +140,7 @@
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  color: var(--muted, #6b5e4f);
+  color: var(--muted);
   margin-bottom: 10px;
   text-transform: none;
 }
@@ -197,7 +206,7 @@
 }
 .agent-gate-card-subtitle {
   margin-top: 2px;
-  color: #6e7781;
+  color: var(--vf-muted);
   font-size: 0.8rem;
   line-height: 1.4;
   white-space: pre-wrap;
@@ -219,7 +228,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #6e7781;
+  color: var(--vf-muted);
 }
 .ask-user-question-text {
   font-weight: 600;
@@ -231,7 +240,7 @@
   margin-left: 6px;
   font-weight: 400;
   font-size: 0.75rem;
-  color: #6e7781;
+  color: var(--vf-muted);
 }
 .ask-user-options {
   display: flex;
@@ -284,7 +293,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #6e7781;
+  color: var(--vf-muted);
 }
 .approval-tool-name {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -314,7 +323,7 @@
   font: inherit;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6e7781;
+  color: var(--vf-muted);
   text-align: left;
 }
 .approval-plan-toggle:hover:not(:disabled) {
@@ -326,7 +335,7 @@
 .approval-plan-toggle-hint {
   margin-left: auto;
   font-weight: 400;
-  color: #8c959f;
+  color: var(--vf-muted);
 }
 .approval-plan-body {
   border-top: 1px solid #e1e4e8;
@@ -342,7 +351,7 @@
 .approval-approaches-label {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6e7781;
+  color: var(--vf-muted);
   margin-bottom: 6px;
 }
 .approval-reject-reason {
@@ -353,7 +362,7 @@
 }
 .approval-reject-label {
   font-size: 0.75rem;
-  color: #6e7781;
+  color: var(--vf-muted);
 }
 .agent-gate-card-actions {
   display: flex;
@@ -412,7 +421,7 @@
   list-style: none;
   padding: 4px 0;
   font-weight: 600;
-  color: var(--muted, #6b5e4f);
+  color: var(--muted);
 }
 .chat-research-fold > summary::-webkit-details-marker { display: none; }
 .chat-research-fold-icon { font-size: 0.85rem; opacity: 0.85; }
@@ -488,7 +497,7 @@
 }
 .chat-msg.assistant .chat-msg-content {
   background: rgba(255, 255, 255, 0.62);
-  border-color: rgba(146, 133, 112, 0.12);
+  border-color: var(--vf-rule);
   border-top-left-radius: 4px;
 }
 

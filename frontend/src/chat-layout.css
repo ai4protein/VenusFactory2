@@ -146,3 +146,30 @@
 @container (min-width: 421px) and (max-width: 600px) {
   .chat-first-layout .chat-page .composer-row { grid-template-columns: minmax(0, 1fr) auto; }
 }
+.session-read-error {
+  width: min(calc(100% - 32px), 34rem);
+  margin: clamp(22px, 10vh, 102px) auto 20px;
+  padding: 20px 0;
+  border-block: 1px solid var(--vf-line);
+  color: var(--vf-ink);
+  line-height: 1.6;
+  font-size: 15px;
+}
+.session-read-error p { margin: 0 0 16px; }
+.session-read-error button {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--vf-green);
+  font-weight: 600;
+  cursor: pointer;
+}
+.session-read-error button + button { margin-left: 10px; }
+.session-read-error button:first-of-type {
+  background: var(--vf-blue);
+  color: var(--vf-paper);
+  border-color: var(--vf-blue);
+}
+.session-read-error button:hover { text-decoration: underline; text-underline-offset: 3px; }

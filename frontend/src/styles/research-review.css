@@ -17,13 +17,13 @@
   word-break: break-word;
   font-weight: 600;
   font-size: 0.92rem;
-  color: #4a3f35;
+  color: var(--vf-ink);
 }
 
 .clarification-multi-hint {
   font-weight: 400;
   font-size: 0.78rem;
-  color: var(--muted, #9a8c7a);
+  color: var(--muted);
   margin-left: 6px;
 }
 
@@ -48,19 +48,19 @@
 }
 
 .clarification-option:hover {
-  background: rgba(230, 213, 187, 0.3);
+  background: var(--vf-soft);
 }
 
 .clarification-option.selected {
-  background: rgba(230, 213, 187, 0.55);
-  border-color: rgba(144, 119, 88, 0.5);
+  background: var(--vf-tint);
+  border-color: var(--vf-blue);
 }
 
 .clarification-option input[type="radio"],
 .clarification-option input[type="checkbox"] {
   width: 14px;
   height: 14px;
-  accent-color: #8b6f5a;
+  accent-color: var(--vf-green);
 }
 
 .clarification-custom-input {
@@ -74,8 +74,9 @@
 .clarification-submit {
   align-self: flex-start;
   padding: 8px 24px;
-  background: linear-gradient(135deg, #e6d5bb 0%, #dcc4a2 100%);
-  border: 1px solid rgba(144, 119, 88, 0.4);
+  background: var(--vf-tint);
+  color: var(--vf-green);
+  border: 1px solid var(--vf-green);
   border-radius: 10px;
   cursor: pointer;
   font-size: 0.84rem;
@@ -83,7 +84,8 @@
 }
 
 .clarification-submit:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ebddc7 0%, #dfcaaa 100%);
+  background: var(--vf-green);
+  color: var(--vf-paper);
 }
 
 .clarification-submit:disabled {
@@ -100,7 +102,7 @@
 }
 
 .plan-editor-step {
-  border: 1px solid var(--line, #e0d6c8);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
   background: rgba(255, 255, 255, 0.6);
@@ -116,15 +118,15 @@
 .plan-editor-step-num {
   font-weight: 600;
   font-size: 0.86rem;
-  color: #4a3f35;
+  color: var(--vf-ink);
 }
 
 .plan-editor-tool-badge {
   font-size: 0.76rem;
   padding: 2px 8px;
   border-radius: 12px;
-  background: rgba(139, 111, 90, 0.12);
-  color: #8b6f5a;
+  background: var(--vf-soft);
+  color: var(--vf-green);
   font-family: monospace;
 }
 
@@ -149,7 +151,7 @@
 }
 
 .plan-editor-btn:hover:not(:disabled) {
-  background: rgba(230, 213, 187, 0.4);
+  background: var(--vf-soft);
 }
 
 .plan-editor-btn:disabled {
@@ -168,7 +170,7 @@
 
 .plan-editor-desc {
   width: 100%;
-  border: 1px solid var(--line, #e0d6c8);
+  border: 1px solid var(--line);
   border-radius: 6px;
   padding: 6px 8px;
   font-size: 0.86rem;
@@ -186,8 +188,8 @@
 .plan-editor-confirm {
   padding: 8px 18px;
   background: transparent;
-  color: var(--muted, #6b5e4f);
-  border: 1px solid var(--line, #e0d6c8);
+  color: var(--muted);
+  border: 1px solid var(--line);
   border-radius: 10px;
   cursor: pointer;
   font-size: 0.84rem;
@@ -196,9 +198,9 @@
 }
 
 .plan-editor-confirm:hover:not(:disabled) {
-  background: rgba(230, 213, 187, 0.35);
-  border-color: var(--line-strong, #c9b9a0);
-  color: var(--text, #3a3128);
+  background: var(--vf-soft);
+  border-color: var(--line-strong);
+  color: var(--text);
 }
 
 .plan-editor-confirm:disabled {
@@ -209,9 +211,9 @@
 /* Primary recommended: confirm & auto-execute */
 .plan-editor-auto-execute {
   padding: 8px 24px;
-  background: #4a3f33;
+  background: var(--vf-green);
   color: #fff;
-  border: 1px solid #4a3f33;
+  border: 1px solid var(--vf-green);
   border-radius: 10px;
   cursor: pointer;
   font-size: 0.84rem;
@@ -219,15 +221,15 @@
   order: 1;
 }
 .plan-editor-auto-execute:hover:not(:disabled) {
-  background: #3a3128;
-  border-color: #3a3128;
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
 }
 .plan-editor-auto-execute:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  background: #a89b8a;
-  border-color: #a89b8a;
-  color: rgba(255, 255, 255, 0.75);
+  background: var(--vf-line);
+  border-color: var(--vf-line);
+  color: var(--vf-muted);
 }
 
 /* Iteration Decision */
@@ -312,16 +314,16 @@
   font-size: 0.9rem;
 }
 .step-checkpoint-btn-continue { color: var(--text); }
-.step-checkpoint-btn-rewrite { color: var(--accent, #6366f1); }
+.step-checkpoint-btn-rewrite { color: var(--accent); }
 .step-checkpoint-btn-abort { color: var(--muted); }
 .step-checkpoint-btn-primary {
-  background: #4a3f33;
+  background: var(--vf-green);
   color: #fff !important;
-  border-color: #4a3f33;
+  border-color: var(--vf-green);
 }
 .step-checkpoint-btn-primary:hover:not(:disabled) {
-  background: #3a3128;
-  border-color: #3a3128;
+  background: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
   color: #fff !important;
 }
 
@@ -353,8 +355,9 @@
 
 /* Report Download Button */
 .report-download-btn {
-  background: linear-gradient(135deg, #e6d5bb 0%, #dcc4a2 100%);
-  border: 1px solid rgba(144, 119, 88, 0.4);
+  background: var(--vf-tint);
+  color: var(--vf-green);
+  border: 1px solid var(--vf-green);
   border-radius: 10px;
   padding: 8px 14px;
   font-size: 0.84rem;
@@ -363,7 +366,8 @@
   transition: all 0.15s;
 }
 .report-download-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ebddc7 0%, #dfcaaa 100%);
+  background: var(--vf-green);
+  color: var(--vf-paper);
 }
 .report-download-btn:disabled {
   opacity: 0.5;

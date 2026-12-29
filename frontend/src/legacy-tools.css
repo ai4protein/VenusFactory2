@@ -7,7 +7,7 @@
   --text: var(--vf-ink, #182721);
   --muted: var(--vf-muted, #52665f);
   --line: var(--vf-line, #dce5e0);
-  --line-strong: #bdcec6;
+  --line-strong: #a8bac5;
   --accent-ink: var(--vf-green, #173f35);
   --bg-soft: var(--vf-soft, #f3f7f5);
   container-type: inline-size;
@@ -97,7 +97,7 @@
     box-shadow: none;
   }
   & .chat-panel select { appearance: auto; }
-  & .chat-panel :is(input, textarea)::placeholder { color: #687a73; }
+  & .chat-panel :is(input, textarea)::placeholder { color: var(--vf-muted); }
   & .chat-panel input[type=file] { padding: 4px; }
   & .chat-panel input[type=file]::file-selector-button {
     padding: 6px 9px;
@@ -113,7 +113,7 @@
   & .chat-panel :is(input, select, textarea):focus {
     border-color: var(--accent-ink);
     background: white;
-    box-shadow: 0 0 0 3px #173f3514;
+    box-shadow: 0 0 0 3px rgba(8, 105, 95, .1);
   }
   & :is(button, a):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
   & .chat-panel :is(button, .chat-header-link, .quick-ai-toggle, .advanced-ai-toggle, .quick-tools-checkbox, .custom-segment-switch, .advanced-dataset-grid) {
@@ -135,7 +135,7 @@
   }
   & .chat-panel button:is(.active, .custom-btn-primary) { border-color: var(--accent-ink); }
   & .chat-panel button.custom-btn-primary { background: var(--accent-ink); color: white; font-size: 14px; min-height: 42px; }
-  & .chat-panel button.custom-btn-primary:enabled:hover { background: #24584a; color: white; }
+  & .chat-panel button.custom-btn-primary:enabled:hover { background: var(--btn-primary-hover); color: white; }
   & .chat-panel .advanced-dataset-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
   & .chat-panel .advanced-dataset-item { display: grid; padding: 8px 10px; gap: 3px; }
   & .advanced-dataset-item-status { position: static; font-size: 12px; color: var(--muted); }

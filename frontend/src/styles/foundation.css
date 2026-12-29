@@ -10,6 +10,8 @@
   --vf-green: #125c56;
   --vf-muted: #526478;
   --vf-line: #d9e2e9;
+  --vf-table-heading: #eef5f6;
+  --vf-rule: #e5ecef;
   --vf-soft: #f5f8f9;
   --vf-tint: var(--vf-mint);
   --vf-focus: #08766d;
@@ -66,9 +68,46 @@ body {
   outline-offset: 2px;
 }
 
+:where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+:where(table, time, output) {
+  font-variant-numeric: tabular-nums;
+}
+
+.vf-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--vf-ink);
+  text-wrap: balance;
+}
+
+.vf-research-mark,
+.vf-section-title .chat-mode-icon {
+  flex: none;
+  color: var(--vf-green);
+}
+
+@media (max-width: 600px) {
+  .vf-section-title { gap: 8px; }
+}
+
 #root {
   min-height: 100vh;
 }
+
+.mp-page.vf-unavailable {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  padding: 24px 10px;
+}
+.mp-page.vf-unavailable h1 { margin: 0; font-size: clamp(20px, 2vw, 26px); }
 
 .vf2-layout {
   display: grid;
@@ -286,4 +325,9 @@ button:active {
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+.research-table-scroll:focus-visible,
+.access-admin-table:focus-visible,
+.mp-table-scroll:focus-visible {
+  outline-offset: -2px;
 }

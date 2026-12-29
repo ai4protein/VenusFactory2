@@ -1,3 +1,4 @@
+import { ModalDialog } from './ModalDialog';
 import { inputLabel, outputLabel } from '../lib/plazaGroups';
 import { unavailableLabel } from '../lib/capabilityAvailability';
 import { useEffect, useState } from 'react';
@@ -26,9 +27,7 @@ export function RegisteredToolDrawer({ tool: summary, onClose }: { tool: ModelCa
     let alive = true;
     void platform<ModelCard>('/tools/' + encodeURIComponent(summary.id)).then(value => { if (alive) { setTool(value); setReady(true); } }).catch(e => { if (alive) setError(e.message); });
     void platform<Dataset[]>('/datasets').then(d => { if (alive) setDatasets(d); }).catch(e => { if (alive) setError(e.message); });
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', key);
-    return () => { alive = false; document.removeEventListener('keydown', key); };
+    return () => { alive = false; };
   }, [tool.id]);
   async function run() {
     if (active || tool.available === false || (!tool.standalone && !dataset)) return;
@@ -37,8 +36,8 @@ export function RegisteredToolDrawer({ tool: summary, onClose }: { tool: ModelCa
       setJob(await post<Job>('/tools/run', { tool_id: tool.id, dataset_id: dataset || undefined, config: { parameters, sequence_column: sequence } }));
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
-  return <div className="mp-overlay" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
-    <section className="mp-drawer" role="dialog" aria-modal="true" aria-labelledby="tool-detail-title">
+  return <ModalDialog className="mp-overlay" labelledBy="tool-detail-title" onDismiss={onClose}>
+    <section className="mp-drawer">
       <header><span className="mp-eyebrow">{categoryNames[tool.category]?.[zh ? 1 : 0]}</span><button autoFocus className="mp-close" aria-label={zh ? '关闭' : 'Close'} onClick={onClose}>×</button></header>
       <div className="mp-detail-heading"><ModelGlyph kind={tool.category} size={24}/><h2 id="tool-detail-title">{tool.name}</h2></div>
       {tool.description !== tool.name && <p className="mp-muted">{tool.description}</p>}
@@ -70,5 +69,5 @@ export function RegisteredToolDrawer({ tool: summary, onClose }: { tool: ModelCa
       {error && <p role="alert" className="mp-error">{error}</p>}
       {job && <JobProgress key={job.id} initial={job} onChange={setJob}/>}
     </section>
-  </div>;
+  </ModalDialog>;
 }

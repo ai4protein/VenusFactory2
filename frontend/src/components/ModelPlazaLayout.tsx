@@ -1,8 +1,9 @@
 import { Link, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useLayoutEffect, useRef } from 'react';
+import { ResearchMark } from './ResearchMark';
 import { JobHistory } from './JobHistory';
 import { useLang } from '../lib/i18n';
-import { modelPlazaSection } from '../lib/modelPlazaNavigation';
+import { modelPlazaRoute } from '../lib/modelPlazaNavigation';
 import '../model-platform.css';
 import '../model-plaza-workspace.css';
 
@@ -39,8 +40,7 @@ function LocalModelPanel({ evaluation }: { evaluation: boolean }) {
 export function ModelPlazaLayout({ runtimeMode }: { runtimeMode: RuntimeMode }) {
   const { lang } = useLang(); const zh = lang === 'zh';
   const { pathname } = useLocation();
-  const active = modelPlazaSection(pathname);
-  const tabular = pathname.endsWith('/new');
+  const { section: active, tabular } = modelPlazaRoute(pathname);
   const custom = ['evaluation', 'predict'].includes(active);
   const localOnly = runtimeMode === 'online' && custom;
   const task = !localOnly && !tabular && (custom || active === 'training') ? active : undefined;
@@ -57,7 +57,7 @@ export function ModelPlazaLayout({ runtimeMode }: { runtimeMode: RuntimeMode }) 
     }
   }, [pathname]);
   return <section className="mp-shell" ref={shell}>
-    <header className="mp-shell-header"><h1>{zh ? '模型广场' : 'Model Plaza'}</h1>
+    <header className="mp-shell-header"><h1 className="vf-section-title"><ResearchMark kind="catalog"/>{zh ? '模型广场' : 'Model Plaza'}</h1>
       <JobHistory key={task || 'platform'} customTask={task} presentation="dialog" defer />
     </header>
     <nav ref={nav} className="mp-section-nav" aria-label={zh ? '模型广场导航' : 'Model plaza navigation'}>

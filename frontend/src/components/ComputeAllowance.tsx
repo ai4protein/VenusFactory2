@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../lib/i18n';
 import { platform } from '../lib/modelPlatform';
+import { QUOTA_CHANGED } from '../lib/onlineQuota';
 import { COMPUTE_QUOTA_CHANGED, type ComputeQuota } from '../lib/computeQuota';
 import './ComputeAllowance.css';
 
@@ -9,12 +10,21 @@ export function ComputeAllowance({ only }: { only?: 'prediction' }) {
   const [quota, setQuota] = useState<ComputeQuota>();
   useEffect(() => {
     let alive = true;
-    const refresh = () => { void platform<ComputeQuota>('/allowance').then(value => { if (alive) setQuota(value); }).catch(() => { /* Admission remains authoritative if the status request fails. */ }); };
+    let version = 0;
+    const refresh = () => {
+      const current = ++version;
+      void platform<ComputeQuota>('/allowance').then(value => {
+        if (alive && current === version) setQuota(value);
+      }).catch(() => {
+        if (alive && current === version) setQuota(undefined);
+      });
+    };
     refresh();
     window.addEventListener(COMPUTE_QUOTA_CHANGED, refresh);
+    window.addEventListener(QUOTA_CHANGED, refresh);
     window.addEventListener('focus', refresh);
     const timer = setInterval(refresh, 60000);
-    return () => { alive = false; clearInterval(timer); window.removeEventListener(COMPUTE_QUOTA_CHANGED, refresh); window.removeEventListener('focus', refresh); };
+    return () => { alive = false; clearInterval(timer); window.removeEventListener(COMPUTE_QUOTA_CHANGED, refresh); window.removeEventListener(QUOTA_CHANGED, refresh); window.removeEventListener('focus', refresh); };
   }, []);
   if (!quota?.enforced) return null;
   return <div className="compute-allowance" aria-label={zh ? '今日剩余额度' : 'Remaining today'}>

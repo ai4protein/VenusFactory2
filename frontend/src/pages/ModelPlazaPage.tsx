@@ -1,11 +1,13 @@
-import { Fragment, lazy, Suspense, useEffect, useMemo, useState, useRef } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
 import { unavailableLabel } from '../lib/capabilityAvailability';
 import { Catalog, ModelCard, plazaCategories, categoryNames, platform, sourceNames, modelTypeNames } from '../lib/modelPlatform';
-import { familyKey, groupModels, inputLabel, outputLabel, type PlazaGroup } from '../lib/plazaGroups';
+import { familyKey, groupModels } from '../lib/plazaGroups';
 import { modelWorkspaceRoute } from '../lib/modelPlazaNavigation';
-import { ModelGlyph } from '../components/ModelPlatformShared';
+import { ModalDialog } from '../components/ModalDialog';
+import { CatalogCard, CatalogTable } from '../components/CatalogEntries';
+import { ResearchMark } from '../components/ResearchMark';
 import '../model-platform.css';
 import './PlazaExplore.css';
 
@@ -17,36 +19,6 @@ const suggestions = [
 ];
 const pageSize = 18;
 const batchSize = 100;
-
-function CatalogCard({ group, zh, open }: { group: PlazaGroup; zh: boolean; open: (model: ModelCard) => void }) {
-  const { model: m, title, variants } = group;
-  const unavailable = m.available === false;
-  const meta = m.visibility === 'private' ? (zh ? '仅自己' : 'Private')
-    : m.source !== 'platform' ? sourceNames[m.source]?.[zh ? 1 : 0] || m.source
-    : categoryNames[m.category]?.[zh ? 1 : 0];
-  const action = unavailable ? unavailableLabel(m, zh) : m.category === 'foundation' ? (zh ? '微调模型' : 'Fine-tune model')
-    : m.node_kind === 'tool' ? (zh ? '使用工具' : 'Use tool') : (zh ? '使用模型' : 'Use model');
-  const description = m.description && m.description !== m.name ? m.description : outputLabel(m, zh);
-  return <article className={'mp-card' + (unavailable ? ' is-unavailable' : '')} title={unavailable ? action : description}>
-    <button className="mp-card-main" aria-disabled={unavailable} onClick={() => open(m)}>
-      <span className="px-heading">
-        <span className={'mp-model-mark compact ' + m.category}><ModelGlyph kind={m.category} size={20}/></span>
-        <span className="px-name">
-          <small>{meta}</small>
-          <h2>{title.split('_').map((part, i) =>
-            <Fragment key={i}>{i > 0 && <>_<wbr /></>}{part}</Fragment>
-          )}</h2>
-        </span>
-      </span>
-      <span className="px-purpose">{description}</span>
-      <span className="px-card-foot">
-        <span>{inputLabel(m, zh)}</span>
-        {variants.length > 1 && <span className="px-variants">{variants.length} {zh ? '种骨干' : 'backbones'}</span>}
-        <span className="px-open" aria-label={action}>{unavailable ? action : <><span>{action}</span> →</>}</span>
-      </span>
-    </button>
-  </article>;
-}
 
 export function ModelPlazaPage() {
   const { lang } = useLang();
@@ -143,6 +115,7 @@ export function ModelPlazaPage() {
   }
   const activePage = Math.max(0, Math.min(page, Math.ceil(groups.length / pageSize) - 1));
   const hasNext = (batch + 1) * batchSize < (catalog?.total || 0);
+  const visibleGroups = groups.slice(activePage * pageSize, (activePage + 1) * pageSize);
   const hasFilters = !!(query || category || source || kind);
   function turnPage(direction: number) {
     const next = activePage + direction;
@@ -152,7 +125,7 @@ export function ModelPlazaPage() {
     } else setPage(next);
     top.current?.scrollIntoView({ block: 'start' });
   }
-  const categoryLabel = (key: string) => key ? categoryNames[key][i] : zh ? '全部功能' : 'All functions';
+  const categoryLabel = (key: string) => key ? categoryNames[key]?.[i] || key : zh ? '全部功能' : 'All functions';
   const count = (key: string) => !catalog ? '–' : key ? catalog.categories[key] ?? 0 : Object.values(catalog.categories).reduce((a, b) => a + b, 0);
   const filters = <>
     <select aria-label={zh ? '来源' : 'Source'} value={source} onChange={e => change({ source: e.target.value })}>
@@ -166,9 +139,17 @@ export function ModelPlazaPage() {
       {Object.entries(modelTypeNames).filter(([k]) => k !== 'tool').map(([k, v]) => <option key={k} value={k}>{v[i]}</option>)}
     </select>
   </>;
-  const clear = () => setParams(mine ? { view: 'mine' } : {});
+  const clear = () => change({ q: '', category: '', source: '', kind: '' });
+  const activeFilters = [
+    { key: 'category', label: category && categoryLabel(category) },
+    { key: 'source', label: sourceNames[source]?.[i] || source },
+    { key: 'kind', label: kind === 'model' ? (zh ? '模型' : 'Models') : modelTypeNames[kind]?.[i] || kind },
+  ].filter(filter => filter.label);
   return <div className="mp-page mp-explore-page">
-    {notice && <div className="mp-cap-notice" role="status">{notice}<button aria-label={zh ? '关闭提示' : 'Dismiss notice'} onClick={() => setNotice('')}>×</button></div>}
+    {notice && <div className="mp-cap-notice" role="status">{notice}<button aria-label={zh ? '关闭提示' : 'Dismiss notice'} onClick={() => {
+      setNotice('');
+      if (selectedId && !selected) closeModel();
+    }}>×</button></div>}
     <div className="px-rail" ref={top}>
       <div className="px-views">
         <button aria-pressed={!mine} onClick={() => setParams({})}>{zh ? '工具与模型' : 'Tools & models'}</button>
@@ -195,30 +176,40 @@ export function ModelPlazaPage() {
       {filters}
     </div>
     <div className="mp-explore">
-      <aside className="mp-filters">
+      <aside className="mp-filters" aria-label={zh ? '筛选模型与工具' : 'Filter models and tools'}>
         <div className="mp-filter-label">{zh ? '功能分类' : 'Function'}</div>
         {['', ...plazaCategories].map(k => <button key={k} aria-pressed={category === k} className={category === k ? 'active' : ''}
           onClick={() => change({ category: k })}><span>{categoryLabel(k)}</span><small>{count(k)}</small></button>)}
         <div className="px-refine">{filters}</div>
       </aside>
-      <section className="mp-catalog">
+      <section className="mp-catalog" aria-label={zh ? '搜索结果' : 'Search results'}>
         <div className="px-summary">
           <span role="status">{catalog?.total ?? '–'} {zh ? '个模型与工具' : 'models & tools'}</span>
           {!mine && <div className="mp-task-shortcuts" aria-label={zh ? '常用预测性质' : 'Common properties'}>
             {suggestions.map(([value, en, cn]) => <button key={value} type="button" aria-pressed={query === value}
-              onClick={() => setParams(query === value ? {} : { q: value })}>{zh ? cn : en}</button>)}
+              onClick={() => change({ q: query === value ? '' : value })}>{zh ? cn : en}</button>)}
           </div>}
           {hasFilters && <button className="px-clear" onClick={clear}>{zh ? '重置' : 'Reset'}</button>}
         </div>
+        {activeFilters.length > 0 && <div className="px-active-filters">
+          {activeFilters.map(({ key, label }) => <button key={key} type="button"
+            aria-label={(zh ? '移除筛选条件 ' : 'Remove filter ') + label} onClick={() => change({ [key]: '' })}>
+            {label} <span aria-hidden="true">×</span>
+          </button>)}
+        </div>}
         {(error || catalog?.unavailable_sources.length || catalog?.unavailable_tools?.length) ? <p role="alert" className="mp-error">
           {error || (zh ? '部分来源暂时无法加载' : 'Some sources could not be loaded')} · <button onClick={() => setRevision(r => r + 1)}>{zh ? '重试' : 'Retry'}</button>
         </p> : null}
-        <div className={'mp-grid' + (list ? ' px-list' : '')} aria-busy={loading}>
-          {loading && !catalog && Array.from({ length: 6 }, (_, n) => <div key={n} className="mp-card mp-card-skeleton" aria-hidden="true"><span/><span/><span/></div>)}
-          {groups.slice(activePage * pageSize, (activePage + 1) * pageSize).map(g => <CatalogCard key={g.key} group={g} zh={zh} open={chooseModel}/>)}
+        <div aria-busy={loading}>
+          {list && visibleGroups.length > 0
+            ? <CatalogTable groups={visibleGroups} zh={zh} open={chooseModel}/>
+            : <div className="mp-grid">
+              {loading && !catalog && Array.from({ length: 6 }, (_, n) => <div key={n} className="mp-card mp-card-skeleton" aria-hidden="true"><span/><span/><span/></div>)}
+              {visibleGroups.map(g => <CatalogCard key={g.key} group={g} zh={zh} open={chooseModel}/>)}
+            </div>}
         </div>
         {!loading && !error && !groups.length && <div className="mp-empty">
-          <ModelGlyph size={36}/>
+          <ResearchMark kind={mine && !hasFilters ? 'catalog' : 'search'} size={48}/>
           {mine && !hasFilters ? <><h2>{zh ? '从你的数据开始' : 'Start with your data'}</h2>
             <Link className="mp-button primary" to={'/' + lang + '/models/new'}>{zh ? '创建模型' : 'Create a model'}</Link></>
             : <><h2>{zh ? '没有匹配的工具或模型' : 'No matching tools or models'}</h2>
@@ -231,6 +222,6 @@ export function ModelPlazaPage() {
         </div>}
       </section>
     </div>
-    {selected && <Suspense fallback={<div className="mp-overlay"><section className="mp-drawer" role="dialog" aria-modal="true" aria-label={selected.name}><header><h2>{selected.name}</h2><button className="mp-close" aria-label={zh ? "关闭" : "Close"} onClick={closeModel}>×</button></header><p role="status">{zh ? "正在加载…" : "Loading…"}</p></section></div>}>{(selected.adapter === 'registered-tool' ? <RegisteredToolDrawer key={selected.id} tool={selected} onClose={closeModel}/> : <ModelDrawer key={familyKey(selected)} model={selected} variants={variants} onVariant={id => change({ model: id }, true)} onClose={closeModel} onUpdate={() => setRevision(r => r + 1)}/>)}</Suspense>}
+    {selected && <Suspense fallback={<ModalDialog className="mp-overlay" label={selected.name} onDismiss={closeModel}><section className="mp-drawer"><header><h2>{selected.name}</h2><button className="mp-close" aria-label={zh ? "关闭" : "Close"} onClick={closeModel}>×</button></header><p role="status">{zh ? "正在加载…" : "Loading…"}</p></section></ModalDialog>}>{(selected.adapter === 'registered-tool' ? <RegisteredToolDrawer key={selected.id} tool={selected} onClose={closeModel}/> : <ModelDrawer key={familyKey(selected)} model={selected} variants={variants} onVariant={id => change({ model: id }, true)} onClose={closeModel} onUpdate={() => setRevision(r => r + 1)}/>)}</Suspense>}
   </div>;
 }

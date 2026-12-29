@@ -1,7 +1,12 @@
 /** Keep model development inside the plaza while retaining old shared links. */
+export function modelPlazaRoute(pathname: string) {
+  const page = pathname.toLowerCase().replace(/\/+$/, '').split('/models/')[1] || '';
+  const tabular = page === 'new';
+  return { section: tabular ? 'training' : page, tabular };
+}
+
 export function modelPlazaSection(pathname: string): string {
-  const page = pathname.replace(/\/$/, '').split('/models')[1]?.replace(/^\//, '') || '';
-  return page === 'new' ? 'training' : page;
+  return modelPlazaRoute(pathname).section;
 }
 
 export function modelWorkspaceRoute(model: { category?: string; name: string; route?: string }): string {

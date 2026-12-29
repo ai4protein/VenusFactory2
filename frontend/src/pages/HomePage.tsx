@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useLang } from "../lib/i18n";
 import { ModeLinkIcon } from "../components/ChatModeIcon";
 import { LanguageSwitch } from "../components/LanguageSwitch";
@@ -20,12 +21,21 @@ const MODELS = [
   { name: "VenusX", en: "Functional residues", zh: "功能残基识别" },
 ];
 
+const GUIDES = [
+  { key: "start", en: "Getting started", zh: "快速上手" },
+  { key: "data", en: "Data sources and literature", zh: "数据来源与文献检索" },
+  { key: "researcher", en: "Reports and references", zh: "科研报告与参考文献" },
+  { key: "rsi-plaza", en: "Research projects and files", zh: "研究项目与配套文件" },
+];
+
 const COPY = {
   en: {
     title: "AI research workspace for protein engineering",
-    lede: "Search the literature, run predictions, or use your own data to develop and evaluate models.",
+    searchLabel: "Search models and tools", search: "Search", examples: "Examples", guides: "User guides",
+    method: "X-ray diffraction", resolution: "Resolution", skip: "Skip to search", cite: "Cite the platform",
+    lede: "Find literature, compare models and review the evidence behind a protein report.",
     academic: "Free for academic use", credit: "Request extra credits", maintained: "Shanghai Jiao Tong University · Shanghai Innovation Institute",
-    nav: "Main navigation", chat: "Chat", models: "Model Plaza", papers: "Publications", manual: "Manual", start: "Start a chat", paper: "Read the paper",
+    nav: "Main navigation", chat: "Chat", models: "Model Plaza", papers: "Publications", manual: "Manual", start: "Start a chat",
     helix: "α-helix", sheet: "β-sheet", loop: "Loop", residues: "46 residues",
     structureAlt: "Crambin ribbon structure from PDB 1CRN with teal helices, gold beta sheets and slate loops",
     modes: "Research modes", local: "Local only",
@@ -39,10 +49,12 @@ const COPY = {
     cases: "Browse RSI projects", pubLabel: "AI4Protein", licence: "Non-commercial license", back: "Back to top",
   },
   zh: {
-    title: "面向蛋白质工程的 AI 科研工作台",
-    lede: "查阅文献、运行预测，或使用自己的数据开发和评估模型。",
+    title: "蛋白质工程 AI 科研工作台",
+    searchLabel: "搜索模型与工具", search: "检索", examples: "示例", guides: "使用指南",
+    method: "X 射线衍射", resolution: "分辨率", skip: "跳到检索", cite: "引用平台论文",
+    lede: "检索文献，比较模型，查阅蛋白质研究报告及其证据来源。",
     academic: "学术免费使用", credit: "申请额外额度", maintained: "上海交通大学 · 上海创智学院",
-    nav: "主导航", chat: "对话", models: "模型广场", papers: "研究论文", manual: "使用手册", start: "开始对话", paper: "阅读论文",
+    nav: "主导航", chat: "对话", models: "模型广场", papers: "研究论文", manual: "使用手册", start: "开始对话",
     helix: "α 螺旋", sheet: "β 折叠", loop: "环区", residues: "46 个残基",
     structureAlt: "Crambin 带状结构，来自 PDB 1CRN，青绿色为螺旋，金色为折叠，灰蓝色为环区",
     modes: "研究模式", local: "仅本地可用",
@@ -62,7 +74,7 @@ const PUBLICATIONS = [
     "name": "VenusFactory2",
     "venue": "arXiv · 2026 · Preprint",
     "title": "Self-evolving AI agents for protein discovery and directed evolution",
-    "href": "https://arxiv.org/abs/2603.27303"
+    "href": PAPER
   },
   {
     "name": "VenusRAR",
@@ -137,6 +149,15 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
   const t = COPY[lang];
   const [menuOpen, setMenuOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOutside = (event: MouseEvent) => {
+      const header = toggle.current?.closest("header");
+      if (event.target instanceof Node && !header?.contains(event.target)) setMenuOpen(false);
+    };
+    document.addEventListener("click", closeOutside);
+    return () => document.removeEventListener("click", closeOutside);
+  }, [menuOpen]);
   useDocumentMeta({ title: `VenusFactory2 — ${t.title}`, description: t.lede, keywords: "RSI, recursive self-improvement, protein engineering, AI agents, VenusFactory2, ProSST, VenusREM, VenusVaccine, ProtSolM, VenusX" });
   const modes = [
     { name: "Agent", title: t.agentTitle, lead: t.agentLead, mode: "agent" },
@@ -145,6 +166,7 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
   ] as const;
   return <div className="landing" lang={lang} id="top">
     <QuotaDialog />
+    <a className="landing-skip" href="#catalog-search">{t.skip}</a>
     <header className="landing-nav landing-wrap" onKeyDown={event => {
       if (event.key === "Escape" && menuOpen) {
         setMenuOpen(false);
@@ -178,17 +200,14 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
             <p className="landing-eyebrow">AI4Protein</p>
             <h1 id="landing-title" aria-label={t.title}>
               {lang === "en" ? <>AI research workspace<br />for <em>protein engineering</em></>
-                : <>面向蛋白质工程的<br /><em>AI 科研工作台</em></>}
+                : <>蛋白质工程 <em>AI 科研工作台</em></>}
             </h1>
             <p className="landing-lede">{t.lede}</p>
+            <CatalogSearch lang={lang}/>
             <div className="landing-actions">
               <LangLink to="/agent/chat" className="landing-button">{t.start}<Arrow /></LangLink>
-              <LangLink to="/models" className="landing-button is-secondary">{t.models}</LangLink>
-              <a href={PAPER} target="_blank" rel="noreferrer" className="landing-text-link">{t.paper}<Arrow diagonal /></a>
-            </div>
-            <div className="landing-academic">
-              <span>{t.academic}</span>
-              <button type="button" onClick={openQuotaRequest}>{t.credit}<Arrow diagonal /></button>
+              <LangLink to="/manual/start" className="landing-text-link">{GUIDES[0][lang]}</LangLink>
+              <a href="#cite" className="landing-text-link">{t.cite}</a>
             </div>
           </div>
           <figure className="landing-science">
@@ -210,7 +229,9 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
             </div>
             <figcaption>
               <a href="https://www.rcsb.org/structure/1CRN" target="_blank" rel="noreferrer">Crambin · PDB 1CRN<Arrow diagonal /></a>
-              <span>{t.residues}</span>
+              <span>{t.method}</span>
+            <span title={t.resolution}>1.50 Å</span>
+            <span>{t.residues}</span>
             </figcaption>
           </figure>
         </div>
@@ -233,18 +254,7 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
         })}
       </section>
 
-      <section className="landing-models landing-wrap" aria-labelledby="landing-models-title">
-        <div className="landing-section-heading">
-          <h2 id="landing-models-title">{t.featured}</h2>
-          <LangLink to="/models" className="landing-text-link">{t.browse}<Arrow /></LangLink>
-        </div>
-        <div className="landing-model-list">
-          {MODELS.map(model => <LangLink key={model.name} to={`/models?q=${encodeURIComponent(model.name)}`}>
-            <strong>{model.name}<Arrow /></strong>
-            <span>{model[lang]}</span>
-          </LangLink>)}
-        </div>
-      </section>
+      <ResearchDirectory lang={lang}/>
 
       <section className="landing-loop" aria-labelledby="landing-loop-title">
         <div className="landing-wrap">
@@ -273,7 +283,111 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
   </div>;
 }
 
-function PublicationCarousel({ lang, title, label }: { lang: string; title: string; label: string }) {
+function CatalogSearch({ lang }: { lang: "en" | "zh" }) {
+  const navigate = useNavigate();
+  const t = COPY[lang];
+  const action = `/${lang}/models`;
+  return <form className="landing-search" role="search" method="get" action={action}
+    aria-label={t.searchLabel} onSubmit={event => {
+      event.preventDefault();
+      const q = String(new FormData(event.currentTarget).get("q") || "").trim();
+      navigate(q ? action + "?" + new URLSearchParams({ q }) : action);
+    }}>
+    <div className="landing-search-input">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.7" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      <input id="catalog-search" type="search" name="q" aria-label={t.searchLabel} maxLength={200} placeholder={t.searchLabel}/>
+      <button type="submit">{t.search}</button>
+    </div>
+    <div className="landing-examples">
+      <span>{t.examples}</span>
+      {["ProSST", "ProtSolM", "VenusX"].map(name =>
+        <LangLink key={name} to={`/models?q=${name}`}>{name}</LangLink>)}
+    </div>
+  </form>;
+}
+
+function ResearchDirectory({ lang }: { lang: "en" | "zh" }) {
+  const t = COPY[lang];
+  const zh = lang === "zh";
+  return <div className="landing-directory landing-wrap" id="resources">
+    <section className="landing-models" aria-labelledby="landing-models-title">
+      <div className="landing-section-heading">
+        <h2 id="landing-models-title">{t.featured}</h2>
+        <LangLink to="/models" className="landing-text-link">{t.browse}<Arrow /></LangLink>
+      </div>
+      {/* Preserve native table semantics when rows switch to a grid on narrow screens. */}
+      <table role="table" className="landing-model-list" aria-labelledby="landing-models-title">
+        <thead role="rowgroup"><tr role="row">
+          <th role="columnheader" scope="col">{zh ? "模型" : "Model"}</th>
+          <th role="columnheader" scope="col">{zh ? "研究任务" : "Task"}</th>
+          <th role="columnheader" scope="col">{zh ? "相关论文" : "Publication"}</th>
+        </tr></thead>
+        <tbody role="rowgroup">{MODELS.map(model => {
+          const paper = PUBLICATIONS.find(pub => pub.name === model.name);
+          return <tr role="row" key={model.name}>
+            <th role="rowheader" scope="row"><LangLink to={`/models?q=${encodeURIComponent(model.name)}`}>{model.name}</LangLink></th>
+            <td role="cell">{model[lang]}</td>
+            <td role="cell">{paper && <a href={paper.href} target="_blank" rel="noreferrer" aria-label={paper.venue + " · " + paper.title}>
+              {paper.venue}<Arrow diagonal />
+            </a>}</td>
+          </tr>;
+        })}</tbody>
+      </table>
+    </section>
+    <section className="landing-guides" aria-labelledby="landing-guides-title">
+      <div className="landing-section-heading">
+        <h2 id="landing-guides-title">{t.guides}</h2>
+        <LangLink to="/manual/index" className="landing-text-link">{t.manual}<Arrow /></LangLink>
+      </div>
+      <nav aria-labelledby="landing-guides-title">
+        {GUIDES.map(guide => <LangLink key={guide.key} to={`/manual/${guide.key}`}>
+          {guide[lang]}<Arrow />
+        </LangLink>)}
+      </nav>
+      <div className="landing-academic">
+        <span>{t.academic}</span>
+        <button type="button" onClick={openQuotaRequest}>{t.credit}<Arrow diagonal /></button>
+      </div>
+    </section>
+  </div>;
+}
+
+const AUTHORS = [
+  "Yang Tan", "Lingrong Zhang", "Mingchen Li", "Yuanxi Yu", "Bozitao Zhong", "Bingxin Zhou", "Nanqing Dong", "Liang Hong",
+];
+
+function PlatformCitation({ lang }: { lang: "en" | "zh" }) {
+  const paper = PUBLICATIONS[0];
+  const zh = lang === "zh";
+  const bibtex = `@misc{tan2026venusfactory2,
+  title = {${paper.title.replace("AI agents", "{AI} agents")}},
+  author = {${AUTHORS.join(" and ")}},
+  year = {2026},
+  eprint = {2603.27303},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {${paper.href}}
+}
+`;
+  return <section className="landing-citation" id="cite" aria-labelledby="citation-title">
+    <div>
+      <p className="landing-eyebrow">{zh ? "平台预印本" : "Platform preprint"}</p>
+      <h2 id="citation-title"><a href={paper.href} target="_blank" rel="noreferrer">{paper.title} <Arrow diagonal /></a></h2>
+      <p className="landing-authors">{AUTHORS.join(", ")}</p>
+      <a className="landing-record" href={paper.href} target="_blank" rel="noreferrer">arXiv:2603.27303 · 2026</a>
+    </div>
+    <a className="landing-bib" download="VenusFactory2.bib"
+      href={"data:text/plain;charset=utf-8," + encodeURIComponent(bibtex)}>
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/>
+      </svg>
+      {zh ? "下载 BibTeX" : "Download BibTeX"}
+    </a>
+  </section>;
+}
+
+function PublicationCarousel({ lang, title, label }: { lang: "en" | "zh"; title: string; label: string }) {
   const rail = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ previous: false, next: true });
   const zh = lang === "zh";
@@ -292,11 +406,13 @@ function PublicationCarousel({ lang, title, label }: { lang: string; title: stri
   function move(direction: number) {
     const el = rail.current, card = el?.firstElementChild;
     if (!el || !card) return;
-    const stride = card.getBoundingClientRect().width + parseFloat(getComputedStyle(el).columnGap || '0');
-    const count = Math.max(1, Math.floor(el.clientWidth / stride));
+    const gap = parseFloat(getComputedStyle(el).columnGap || '0');
+    const stride = card.getBoundingClientRect().width + gap;
+    const count = Math.max(1, Math.round((el.clientWidth + gap) / stride));
     el.scrollBy({ left: direction * stride * count, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
   return <section className="landing-publications landing-wrap" id="publications" aria-labelledby="landing-pubs-title">
+    <PlatformCitation lang={lang}/>
     <div className="landing-section-heading"><div><p className="landing-eyebrow">{label}</p><h2 id="landing-pubs-title">{title}</h2></div>
       <div className="landing-pub-controls" role="group" aria-label={zh ? '浏览研究论文' : 'Browse publications'}>
         <button type="button" aria-label={zh ? '上一组论文' : 'Previous publications'} aria-controls="landing-publication-rail" disabled={!edges.previous} onClick={() => move(-1)}><span className="landing-pub-previous"><Arrow /></span></button>
@@ -305,7 +421,7 @@ function PublicationCarousel({ lang, title, label }: { lang: string; title: stri
     </div>
     <div ref={rail} id="landing-publication-rail" className="landing-publication-list" role="region" aria-label={zh ? '论文卡片，可左右滚动' : 'Publication cards, scroll horizontally'} tabIndex={0} onScroll={updateEdges}
       onKeyDown={event => { if (event.target !== event.currentTarget) return; if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); move(event.key === 'ArrowRight' ? 1 : -1); } }}>
-      {PUBLICATIONS.map(pub => <a key={pub.href} href={pub.href} target="_blank" rel="noreferrer"><span className="landing-pub-meta"><strong>{pub.name}</strong><span className="landing-pub-venue">{pub.venue}</span></span><h3>{pub.title}</h3><Arrow diagonal /></a>)}
+      {PUBLICATIONS.slice(1).map(pub => <a key={pub.href} href={pub.href} target="_blank" rel="noreferrer"><span className="landing-pub-meta"><strong>{pub.name}</strong><span className="landing-pub-venue">{pub.venue}</span></span><h3>{pub.title}</h3><Arrow diagonal /></a>)}
     </div>
   </section>;
 }

@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useLang } from '../lib/i18n';
 import { quotaHeaders } from '../lib/onlineQuota';
 import { getChatSessionAuthHeaders } from '../lib/api';
+import { ResearchMark } from '../components/ResearchMark';
 import { renderMarkdown } from '../lib/markdown';
 import { caseDate, caseEndpoint, caseSession, firstCaseFile, repositoryTree, type RsiCaseDetail, type RsiCatalog, type RsiPreview, type RsiTree } from '../lib/rsiPlaza';
 import './RSIPlazaPage.css';
@@ -101,9 +102,7 @@ export function RSIPlazaPage() {
     {error && <div role="alert" className="mp-error">{error} {retry}</div>}
     <div className="rsi-case-grid" aria-busy={loading}>{loading ? Array.from({length:4},(_,i)=><div key={i} className="rsi-case-skeleton" aria-hidden="true"/>) : catalog?.items.map(item => <button key={item.id} className="rsi-case-card" onClick={() => openCase(item.id)}><div className="rsi-card-top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2Zm0 14h15M8 7h7M8 10h5"/></svg><h3>{item.title}</h3></div><p>{item.summary}</p><div className="rsi-meta"><span>{item.visibility === 'private' ? say('Private', '仅自己') : say('Public', '公开')}</span>{item.author_email && <span title={item.author_email}>{item.author_email}</span>}<time>{caseDate(item.created_at, lang)}</time></div><span className="rsi-card-action">{say('View repository', '查看仓库')} →</span></button>)}</div>
     {!loading && !error && !catalog?.items.length && <div className="rsi-empty" role="status">
-      <svg aria-hidden="true" viewBox="0 0 32 32" width="34" height="34" stroke="currentColor" fill="none" strokeWidth="1.5" strokeLinejoin="round">
-        <path d="M4 24V7a2 2 0 0 1 2-2h7l3 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM4 13h24M10 18h11M10 21h7"/>
-      </svg>
+      <ResearchMark kind={query ? "search" : "project"} size={48}/>
       <h3>{query ? say('No matching cases', '没有匹配的案例') : mine ? say('No projects in this workspace', '此工作区暂无项目') : say('No published cases yet', '暂无已发布案例')}</h3>
       {query ? <button type="button" className="mp-button" onClick={() => setQuery('')}>{say('Clear search', '清除搜索')}</button>
         : <Link to={`/${lang}/manual/rsi-plaza`}>{say('How to browse a research project', '了解如何查看研究项目')} →</Link>}

@@ -19,6 +19,24 @@ export function isSubmissionHint(message: string): boolean {
   return Object.values(submissionHints).some(({ en, zh }) => message === en || message === zh);
 }
 
+// Keep the status independent of the localized or server-provided message.
+export class HttpResponseError extends Error {
+  readonly status: number;
+  constructor(status: number, message: string) {
+    super(message);
+    this.name = "HttpResponseError";
+    this.status = status;
+  }
+}
+
+export function readFailure(error: unknown): "denied" | "missing" | "unavailable" {
+  if (error instanceof HttpResponseError) {
+    if (error.status === 401 || error.status === 403) return "denied";
+    if (error.status === 404 || error.status === 410) return "missing";
+  }
+  return "unavailable";
+}
+
 function apiMessage(value: unknown): string {
   if (typeof value === "string") return value.trim();
   if (!value || typeof value !== "object") return "";

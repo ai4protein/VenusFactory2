@@ -1,4 +1,17 @@
-.insights-page .chat-header {
+.insights-page.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  min-height: min-content;
+  max-width: 1230px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 4px clamp(0px, 1vw, 12px) 20px;
+  color: var(--vf-ink);
+  font-variant-numeric: tabular-nums;
+}
+.insights-page > .research-page-header {
   margin-bottom: 10px;
 }
 
@@ -8,10 +21,12 @@
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
-  padding: 12px 14px;
+  padding: 8px 0;
+  flex-wrap: wrap;
 }
 
 .insights-filter-group {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -19,7 +34,7 @@
 
 .insights-filter-group span {
   font-size: 0.85rem;
-  color: #6a5a4c;
+  color: var(--vf-muted);
   font-weight: 600;
 }
 
@@ -27,23 +42,23 @@
   display: inline-flex;
   gap: 6px;
   padding: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(146, 133, 112, 0.24);
+  border-radius: var(--radius-sm);
+  background: var(--vf-soft);
+  border: 1px solid var(--vf-line);
 }
 
 .insights-segment button {
   border: none;
   background: transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   padding: 5px 10px;
   font-size: 0.82rem;
-  color: #6d5d50;
+  color: var(--vf-muted);
 }
 
-.insights-segment button.active {
-  background: rgba(191, 173, 145, 0.32);
-  color: #3c342c;
+.insights-segment button[aria-pressed=true] {
+  background: var(--vf-mint); box-shadow: inset 0 0 0 1px #b2d6cf;
+  color: var(--vf-green);
   font-weight: 700;
 }
 
@@ -55,15 +70,15 @@
 }
 
 .insights-kpi-card {
-  border: 1px solid rgba(146, 133, 112, 0.22);
-  border-radius: 14px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(247, 240, 231, 0.76));
+  border: 1px solid var(--vf-line);
+  border-radius: var(--radius-md);
+  background: var(--vf-paper);
   padding: 16px;
-  box-shadow: 0 8px 20px rgba(96, 76, 52, 0.08);
+  overflow-wrap: anywhere;
 }
 
 .insights-kpi-title {
-  color: #7a695a;
+  color: var(--vf-muted);
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -72,25 +87,30 @@
 .insights-kpi-value {
   margin-top: 6px;
   font-size: 1.48rem;
-  font-weight: 800;
-  color: #2f2822;
+  font-weight: 640;
+  color: var(--vf-ink);
 }
 
 .insights-kpi-meta {
   margin-top: 4px;
-  color: #6f5f51;
+  color: var(--vf-muted);
   font-size: 0.8rem;
   line-height: 1.45;
 }
 
 .insights-board-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
-.insights-panel {
-  min-height: 220px;
+.insights-page .insights-panel {
+  min-width: 0;
+  height: auto;
+  box-shadow: none;
+  border: 1px solid var(--vf-line);
+  border-radius: var(--radius-md);
+  min-height: 190px;
   padding: 16px 18px;
 }
 
@@ -100,23 +120,25 @@
 }
 
 .insights-panel-head {
+  flex-wrap: wrap;
+  gap: 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 16px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(146, 133, 112, 0.18);
+  border-bottom: 1px solid var(--vf-rule);
 }
 
 .insights-panel-head h3 {
   margin: 0;
   font-size: 1rem;
-  color: #3b3229;
+  color: var(--vf-ink);
 }
 
 .insights-panel-head span {
   font-size: 0.75rem;
-  color: #7a695a;
+  color: var(--vf-muted);
   text-transform: uppercase;
 }
 
@@ -127,12 +149,12 @@
 
 .insights-sparkline polyline {
   fill: none;
-  stroke: #8f7657;
+  stroke: var(--vf-blue);
   stroke-width: 2.6;
 }
 
 .insights-empty-inline {
-  color: #8e7b68;
+  color: var(--vf-muted);
   font-size: 0.84rem;
   min-height: 86px;
   display: flex;
@@ -150,8 +172,8 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.86rem;
-  color: #524538;
-  border-bottom: 1px dashed rgba(146, 133, 112, 0.22);
+  color: var(--vf-ink);
+  border-bottom: 1px dashed var(--vf-line);
   padding: 3px 2px 8px;
   line-height: 1.4;
 }
@@ -166,13 +188,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 1px solid rgba(146, 133, 112, 0.2);
-  border-radius: 9px;
+  border: 1px solid var(--vf-line);
+  border-radius: var(--radius-sm);
   padding: 10px 12px;
   font-size: 0.84rem;
   line-height: 1.35;
-  color: #4c4033;
-  background: rgba(255, 255, 255, 0.62);
+  color: var(--vf-ink);
+  background: var(--vf-soft);
 }
 
 .insights-world-map {
@@ -181,24 +203,24 @@
 }
 
 .insights-world-map-bg {
-  fill: rgba(255, 255, 255, 0.62);
-  stroke: rgba(146, 133, 112, 0.25);
+  fill: var(--vf-soft);
+  stroke: var(--vf-line);
 }
 
 .insights-world-map-grid {
-  stroke: rgba(146, 133, 112, 0.18);
+  stroke: var(--vf-rule);
   stroke-width: 1;
 }
 
 .insights-world-map-dot {
-  fill: rgba(143, 118, 87, 0.7);
-  stroke: rgba(100, 81, 58, 0.6);
+  fill: rgba(8, 105, 95, 0.7);
+  stroke: var(--vf-green);
   stroke-width: 1.2;
 }
 
 .insights-world-map-label {
   font-size: 12px;
-  fill: #5f4f41;
+  fill: var(--vf-ink);
   text-anchor: middle;
 }
 
@@ -211,14 +233,15 @@
 
 .insights-token-row {
   display: grid;
-  grid-template-columns: 1fr 160px 140px;
+  grid-template-columns: minmax(0, 1.24fr) repeat(2, minmax(0, 1fr));
+  overflow-wrap: anywhere;
   gap: 8px;
   font-size: 0.84rem;
-  color: #4a3d31;
+  color: var(--vf-ink);
   align-items: center;
   line-height: 1.4;
   padding: 9px 6px;
-  border-bottom: 1px solid rgba(146, 133, 112, 0.18);
+  border-bottom: 1px solid var(--vf-rule);
 }
 
 .insights-token-row span:nth-child(2),
@@ -227,10 +250,10 @@
 }
 
 .insights-token-head {
-  color: #6e5e50;
+  color: var(--vf-muted);
   text-transform: uppercase;
   font-size: 0.75rem;
-  border-bottom: 1px solid rgba(146, 133, 112, 0.28);
+  border-bottom: 1px solid var(--vf-line);
 }
 
 @media (max-width: 1200px) {
@@ -254,7 +277,7 @@
   }
 
   .insights-token-row {
-    grid-template-columns: 1fr 120px 120px;
+    font-size: 0.8rem;
   }
 }
 
@@ -271,4 +294,24 @@
   .insights-panel {
     padding: 12px;
   }
+}
+.insights-token-head {
+  background: var(--vf-table-heading);
+  color: var(--vf-green);
+  font-weight: 600;
+}
+.insights-segment button {
+  min-height: 34px;
+}
+.insights-segment button:hover {
+  color: var(--vf-green);
+}
+.insights-top-item, .insights-country-item {
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.insights-page .insights-panel > .chat-empty,
+.insights-page .insights-panel .chat-empty {
+  font-size: 14px;
+  color: var(--vf-muted);
 }

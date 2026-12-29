@@ -58,6 +58,8 @@ import { AttachedFiles, ComposerFilePicker, type AttachmentPanel } from "./chat/
 import { type WorkspaceFile } from "../lib/workspaceApi";
 import { persistChatMode, type ChatMode } from "../lib/useModelRegistry";
 import { useChatTimeline } from "./chat/useChatTimeline";
+import { readFailure } from "../lib/responseError";
+import { SessionReadError } from "./chat/SessionReadError";
 import { useChatRecovery } from "./chat/useChatRecovery";
 import { useChatQuota } from "./chat/useChatQuota";
 import { useChatModels } from "./chat/useChatModels";
@@ -91,6 +93,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   const handledRoute = useRef<string | null>(null);
   const routeInitialized = useRef(false);
   const [sessionId, setSessionId] = useState<string>("");
+  const [failedRead, setFailedRead] = useState<{ id: string; reason: ReturnType<typeof readFailure> } | null>(null);
   const sessionLoad = useRef({ target: "", revision: 0, pending: false });
   const sessionPreviews = useRef(new SessionPreviewCache<ChatSnapshot>());
   const sessionCreation = useRef<{ promise: Promise<string>; ownsView: () => boolean } | null>(null);
@@ -205,8 +208,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     } else if (routeSessionId) {
       void refreshChatQuota();
       void fetchSessions().catch(() => {});
-      void refreshCurrentSession(routeSessionId, { syncComposer: true, updateUrl: false })
-        .catch(err => setError(err instanceof Error ? err.message : t.errHintSession));
+      openSelectedSession(routeSessionId, routeMode);
     } else if (initial) {
       void bootstrapSession();
     } else {
@@ -214,8 +216,10 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     }
   }, [routeSessionId, routeMode, workspaceParams.get('help'), freshDraftId]);
 
+  const readFailureReason = !researcherMode && chatMode === "science_agent" && !snapshot &&
+    failedRead?.id === sessionId ? failedRead.reason : null;
   const { running, setRunning, abortRef, runningRef, snapshotRef, viewMounted } = useChatRecovery({
-    sessionId, chatMode, researcherMode, snapshot, stopStream, refreshCurrentSession,
+    sessionId: readFailureReason ? "" : sessionId, chatMode, researcherMode, snapshot, stopStream, refreshCurrentSession,
   });
   const agentWorking = !researcherMode && chatMode === "science_agent" && (running || isRunActive(snapshot?.status));
   const { pendingTurn, setPendingTurn, visibleHistory, chatLayoutRef, timelineRef, rememberScroll } =
@@ -341,6 +345,14 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     if (stillIdle()) createAndActivateSession(false, false);
   }
 
+  function openSelectedSession(id: string, mode: ChatMode) {
+    if (sessionLoad.current.target === id && sessionLoad.current.pending) return;
+    void refreshCurrentSession(id, { syncComposer: true, mode, updateUrl: false }).catch(err => {
+      // Agent shows an actionable state in the timeline, including on direct links.
+      if (mode !== "science_agent") setError(err instanceof Error ? err.message : t.errHintSession);
+    });
+  }
+
   async function refreshCurrentSession(
     targetId?: string,
     opts?: { localMode?: boolean; syncComposer?: boolean; mode?: ChatMode; updateUrl?: boolean; finishedRun?: string }
@@ -355,6 +367,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     const requestedModeRevision = modeChoiceRevision.current;
     const navigation = syncComposer || !sessionLoad.current.target;
     if (navigation) {
+      setFailedRead(null);
       if (sid !== sessionLoad.current.target) detachStream();
       sessionLoad.current = { target: sid, revision: sessionLoad.current.revision + 1, pending: true };
       setSessionId(sid);
@@ -393,18 +406,20 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       const msg = err instanceof Error ? err.message : "";
       // A preview cannot stand in for a failed authenticated refresh.
       // A transient background poll must not blank the already loaded chat.
-      if (navigation || /403|404|authentication|forbidden|not found|expired|denied/i.test(msg)) {
+      const reason = readFailure(err);
+      if (navigation || reason !== "unavailable" || /403|404|authentication|forbidden|not found|expired|denied/i.test(msg)) {
+        if (requestedMode === "science_agent") setFailedRead({ id: sid, reason });
         sessionPreviews.current.forget(sid);
         setSnapshot(null);
         snapshotRef.current = null;
       }
-      if (msg.includes("404") || msg.includes("not found") || msg.includes("Not Found")) {
+      if (reason === "missing" || /404|not found/i.test(msg)) {
         if (sid === sessionId && routeSessionId !== sid) {
           setSessionId("");
           setSnapshot(null);
           rememberActiveSession(activeModeRef.current, "");
         }
-        setSessions((prev) => prev.filter((s) => s.session_id !== sid));
+        if (routeSessionId !== sid) setSessions((prev) => prev.filter((s) => s.session_id !== sid));
       }
       throw err;
     } finally {
@@ -740,8 +755,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     snapshotRef.current = null;
     rememberActiveSession(next, nextId);
     if (updateUrl) syncSessionUrl(nextId, next);
-    if (nextId) void refreshCurrentSession(nextId, { syncComposer: true, mode: next, updateUrl: false })
-      .catch(err => setError(err instanceof Error ? err.message : t.errCreateSession));
+    if (nextId) openSelectedSession(nextId, next);
   }
 
   const pickSuggestion = (text: string) => {
@@ -781,16 +795,23 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
         <SidebarContent>
           <UnifiedChatHistory rows={history.rows} activeKey={history.activeKey}
             lang={lang} disabled={startingTurn}
-            onOpen={row => { navigate(chatSessionLocation(lang, row.id, row.mode)); closeOnNarrow(); }}
+            onOpen={row => {
+            if (readFailureReason && row.mode === "science_agent" && row.id === sessionId) {
+              openSelectedSession(sessionId, row.mode);
+            } else {
+              navigate(chatSessionLocation(lang, row.id, row.mode));
+            }
+            closeOnNarrow();
+          }}
             onDelete={row => row.mode === "researcher" ? researcherPanelRef.current?.deleteReport(row.id) || Promise.resolve(false) : deleteAndSelectNextSession(row.id)}/>
         </SidebarContent>
 
         <section className="chat-panel center quota-notice-anchor">
-          <div className="chat-notice-stack" ref={setNoticeTarget}>
-            <QuotaNotice quota={chatQuota} lang={lang} />
-            {error && !isDailyQuotaMessage(error) && <ChatNotice lang={lang} message={/exceeds 10 MB|超过 10 MB|Each file must be 10 MB|turn limit|轮上限|message is too long|消息太长/i.test(error) ? error : friendlyErrorHint(error, t)} onDismiss={dismissError} />}
-          </div>
           <div className="timeline-column">
+            <div className="chat-notice-stack" ref={setNoticeTarget}>
+              <QuotaNotice quota={chatQuota} lang={lang} />
+              {error && !isDailyQuotaMessage(error) && <ChatNotice lang={lang} message={/exceeds 10 MB|超过 10 MB|Each file must be 10 MB|turn limit|轮上限|message is too long|消息太长/i.test(error) ? error : friendlyErrorHint(error, t)} onDismiss={dismissError} />}
+            </div>
             <div className="timeline-wrap" ref={timelineRef} onScroll={rememberScroll}>
             {isNewChat && <NewChatStart scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || browserUuid()), { replace: true })}/>}
             <ResearcherPanel reviewEnabled={reviewEnabled && researcherMode} onHistoryActivity={onHistoryActivity} ref={researcherPanelRef} freshDraftId={freshDraftId} onHistoryChange={setResearchReports} routeJobId={researcherMode ? routeSessionId : undefined} onJobChange={(id, replace = false) => { if (visibleModeRef.current === "researcher") syncSessionUrl(id, "researcher", replace); }} noticeTarget={noticeTarget} active={researcherMode} lang={lang} toolbarTarget={researchToolbar} composerTarget={scienceComposer} actionsTarget={scienceActions} footerTarget={scienceFooter} />
@@ -799,6 +820,9 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
               ensureSession={ensureGoalSession} onRunning={setGoalRunning}
               onGoalStatus={(sid, status) => setGoalStatuses(previous => previous[sid] === status ? previous : { ...previous, [sid]: status })}
               onChanged={async (sid) => { if (visibleModeRef.current !== "researcher" && activeModeRef.current === "science_expert" && sid === scientistSessionId) void refreshCurrentSession(sid, { syncComposer: false }); await fetchSessions(); }} />
+            {readFailureReason && !pendingTurn && <SessionReadError lang={lang} reason={readFailureReason}
+              onRetry={() => openSelectedSession(sessionId, "science_agent")}
+              onNewChat={() => navigate(newChatLocation(lang, "science_agent", browserUuid()))} />}
             {agentView && sessionLoad.current.pending && sessionId && !snapshot && !pendingTurn && <PageLoading/>}
             {agentView && (!sessionId || snapshot || pendingTurn) && <ChatTimeline
               reviewEnabled={reviewEnabled && snapshot?.session_id === sessionId && snapshot.status === "completed"
@@ -830,7 +854,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
             )}
             </div>
           </div>
-          {(researcherMode || chatMode === "science_agent" || workspaceEnabled) && <div className="composer" ref={setComposerElement} data-science={!researcherMode && chatMode === "science_expert"}>
+          {!readFailureReason && (researcherMode || chatMode === "science_agent" || workspaceEnabled) && <div className="composer" ref={setComposerElement} data-science={!researcherMode && chatMode === "science_expert"}>
             <div className="scientist-composer-input" ref={setScienceComposer} />
             {agentView && (
               <AgentInput value={message} onChange={setMessage} onSend={sendMessage}
@@ -894,8 +918,8 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
           {isNewChat && routeMode === "science_agent" && <ChatSuggestions onPick={pickSuggestion} />}
         </section>
 
-        {researcherMode && <div className="chat-file-actions">{quotaPill}{notebook}</div>}
-        {!researcherMode && (
+        {(researcherMode || readFailureReason) && <div className="chat-file-actions">{quotaPill}{researcherMode && notebook}</div>}
+        {!researcherMode && !readFailureReason && (
           <ConversationFiles sessionId={sessionId} running={running} goalRunning={goalRunning}
             setRunning={setRunning} setError={setError} quota={<>{quotaPill}{notebook}</>} />
         )}

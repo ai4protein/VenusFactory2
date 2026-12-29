@@ -1,3 +1,4 @@
+import { ModalDialog } from './ModalDialog';
 import { inputLabel, outputLabel } from '../lib/plazaGroups';
 import { publicationEmail } from '../lib/publicationEmail';
 import { ComputeAllowance } from './ComputeAllowance';
@@ -37,9 +38,7 @@ export function ModelPredictionDrawer({ model, variants = [], onVariant, onClose
   useEffect(() => {
     let alive = true;
     void platform<Dataset[]>('/datasets').then(d => { if (alive) setDatasets(d); }).catch(e => { if (alive) setError(e.message); });
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', key);
-    return () => { alive = false; document.removeEventListener('keydown', key); };
+    return () => { alive = false; };
   }, []);
   const molecular = detail.adapter === 'external:admet_ai';
   const parseInput = (value:string) => molecular ? value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean).map((smiles,i)=>({id:String(i+1),smiles})) : parseProteinInput(value, detail.sequence_column || 'sequence', zh);
@@ -73,8 +72,8 @@ export function ModelPredictionDrawer({ model, variants = [], onVariant, onClose
   }
   const extraValid = (detail.extra_inputs || []).every(input => extraInputs[input.key] || (!input.required && extraInputs[input.key] !== null));
   const valid = extraValid && (paste ? parsed.length > 0 : !!selectedData && missing.length === 0 && (!needsSequence || !!sequence));
-  return <div className="mp-overlay" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
-    <section className="mp-drawer" role="dialog" aria-modal="true" aria-labelledby="model-detail-title">
+  return <ModalDialog className="mp-overlay" labelledBy="model-detail-title" onDismiss={onClose}>
+    <section className="mp-drawer">
       <header><span className="mp-eyebrow">{sourceNames[model.source]?.[zh ? 1 : 0]}</span><button autoFocus className="mp-close" aria-label={zh ? '关闭' : 'Close'} onClick={onClose}>×</button></header>
       <div className="mp-detail-heading"><ModelGlyph kind={model.category} size={24}/><h2 id="model-detail-title">{model.name}</h2></div>
       <p className="mp-muted">{model.description}</p>
@@ -119,5 +118,5 @@ export function ModelPredictionDrawer({ model, variants = [], onVariant, onClose
       {detail.author_email && <p className="mp-muted">{zh ? '作者邮箱' : 'Author email'}: <a href={'mailto:' + encodeURIComponent(detail.author_email)}>{detail.author_email}</a></p>}
       {detail.owned && <div className="mp-visibility"><span>{detail.visibility === 'public' ? (zh ? '已上架' : 'Published') : (zh ? '私有模型' : 'Private model')}</span><a href={publicationEmail(detail.name, detail.id)}>{zh ? '邮件申请上架' : 'Request publication by email'}</a></div>}
     </section>
-  </div>;
+  </ModalDialog>;
 }

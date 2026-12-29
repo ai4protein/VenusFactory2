@@ -1,4 +1,5 @@
 import { pageLoaders } from "./lib/pageLoaders";
+import { ResearchMark } from "./components/ResearchMark";
 import { PageLoading } from "./components/PageLoading";
 import { initializeGoogleAnalytics, type AnalyticsRuntimeConfig } from "./lib/googleAnalytics";
 import { QuotaDialog } from "./components/QuotaDialog";
@@ -261,6 +262,7 @@ function LocalizedApp() {
             path="/custom-model/predict"
             element={<LegacyModelRedirect to="/models/predict" />}
           />
+          <Route path="*" element={<UnavailablePage />} />
         </Routes></Suspense>
       </main>
     </div>
@@ -270,5 +272,9 @@ function LocalizedApp() {
 
 function UnavailablePage() {
   const lang = langFromPath(useLocation().pathname) || 'en';
-  return <section className="mp-page"><span className="mp-eyebrow">404</span><h1>{lang === 'zh' ? '页面不可用' : 'Page unavailable'}</h1><a className="mp-button" href={`/${lang}/agent/chat`}>{lang === 'zh' ? '返回对话' : 'Back to chat'}</a></section>;
+  return <section className="mp-page vf-unavailable">
+    <ResearchMark kind="search" size={48}/>
+    <h1>{lang === 'zh' ? '404 · 页面不可用' : '404 · Page unavailable'}</h1>
+    <a className="mp-button" href={`/${lang}/agent/chat`}>{lang === 'zh' ? '返回对话' : 'Back to chat'} →</a>
+  </section>;
 }

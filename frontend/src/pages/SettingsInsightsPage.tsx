@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ResearchMark } from "../components/ResearchMark";
 import { PageFooter } from "../components/PageFooter";
 import {
   getInsightsIpDistribution,
@@ -13,6 +14,7 @@ import {
   type InsightsToolCalls
 } from "../lib/api";
 import { useLang } from "../lib/i18n";
+import { readFailure } from "../lib/responseError";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 const STRINGS = {
@@ -46,8 +48,9 @@ const STRINGS = {
     noTokens: "No token usage in range.",
     noData: "No data",
     mapAriaLabel: "IP access world map",
-    errOverview: "Failed to load insights overview.",
-    errInsights: "Failed to load insights."
+    denied: "You do not have access to these insights.",
+    unavailable: "Insights are unavailable. Check your connection and refresh.",
+    partial: "This data could not be loaded. Refresh to try again."
   },
   zh: {
     title: "运行洞察",
@@ -79,8 +82,9 @@ const STRINGS = {
     noTokens: "此时间段无 Token 消耗。",
     noData: "无数据",
     mapAriaLabel: "IP 访问世界地图",
-    errOverview: "加载洞察概览失败。",
-    errInsights: "加载洞察数据失败。"
+    denied: "当前没有权限查看统计数据。",
+    unavailable: "暂时无法加载统计数据，请检查网络连接后刷新。",
+    partial: "该项数据加载失败，请刷新重试。"
   }
 };
 
@@ -189,7 +193,7 @@ export function SettingsInsightsPage() {
   const [window, setWindow] = useState<TimeWindow>("7d");
   const [reloadSeed, setReloadSeed] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<"denied" | "unavailable" | null>(null);
   const [overview, setOverview] = useState<InsightsOverview | null>(null);
   const [toolCalls, setToolCalls] = useState<InsightsToolCalls | null>(null);
   const [ipDist, setIpDist] = useState<InsightsIpDistribution | null>(null);
@@ -200,7 +204,7 @@ export function SettingsInsightsPage() {
     let alive = true;
     async function loadAll() {
       setLoading(true);
-      setError("");
+      setError(null);
       try {
         const { fromIso, toIso } = buildRange(window);
         const [overviewResult, toolCallsResult, ipResult, tokenResult, mapResult] = await Promise.allSettled([
@@ -212,10 +216,7 @@ export function SettingsInsightsPage() {
         ]);
         if (!alive) return;
 
-        if (overviewResult.status !== "fulfilled") {
-          const reason = overviewResult.reason;
-          throw reason instanceof Error ? reason : new Error(t.errOverview);
-        }
+        if (overviewResult.status !== "fulfilled") throw overviewResult.reason;
         setOverview(overviewResult.value);
 
         setToolCalls(toolCallsResult.status === "fulfilled" ? toolCallsResult.value : null);
@@ -224,7 +225,7 @@ export function SettingsInsightsPage() {
         setMapData(mapResult.status === "fulfilled" ? mapResult.value : null);
       } catch (err) {
         if (!alive) return;
-        setError(err instanceof Error ? err.message : t.errInsights);
+        setError(readFailure(err) === "denied" ? "denied" : "unavailable");
       } finally {
         if (alive) setLoading(false);
       }
@@ -252,22 +253,22 @@ export function SettingsInsightsPage() {
 
   return (
     <div className="settings-page insights-page">
-      <header className="chat-header">
+      <header className="research-page-header">
         <div>
-          <h2>{t.title}</h2>
+          <h1 className="vf-section-title"><ResearchMark kind="analytics"/>{t.title}</h1>
           <p>{t.subtitle}</p>
         </div>
       </header>
 
-      <section className="insights-filter-bar chat-panel">
+      <section className="insights-filter-bar">
         <div className="insights-filter-group">
           <span>{t.timeRange}</span>
-          <div className="insights-segment">
+          <div className="insights-segment" role="group" aria-label={t.timeRange}>
             {(["24h", "7d", "30d"] as TimeWindow[]).map((item) => (
               <button
                 key={item}
                 type="button"
-                className={item === window ? "active" : ""}
+                aria-pressed={item === window}
                 onClick={() => setWindow(item)}
               >
                 {item}
@@ -281,7 +282,7 @@ export function SettingsInsightsPage() {
       </section>
 
       {loading && <div className="chat-panel chat-empty">{t.loadingDash}</div>}
-      {!loading && error && <div className="error-box">{error}</div>}
+      {!loading && error && <div role="alert" className="error-box">{t[error]}</div>}
 
       {!loading && !error && overview && (
         <section className="insights-grid">
@@ -317,7 +318,7 @@ export function SettingsInsightsPage() {
               <h3>{t.panelTrend}</h3>
               <span>{toolCalls?.data.group_by || "day"}</span>
             </div>
-            <Sparkline values={trendValues} noDataLabel={t.noData} />
+            {toolCalls && <Sparkline values={trendValues} noDataLabel={t.noData} />}
             <div className="insights-top-list">
               {topTools.map(([tool, count]) => (
                 <div className="insights-top-item" key={tool}>
@@ -325,7 +326,7 @@ export function SettingsInsightsPage() {
                   <strong>{formatNumber(count)}</strong>
                 </div>
               ))}
-              {topTools.length === 0 && <div className="chat-empty">{t.noToolCalls}</div>}
+              {topTools.length === 0 && <div className="chat-empty">{toolCalls ? t.noToolCalls : t.partial}</div>}
             </div>
           </article>
 
@@ -341,7 +342,7 @@ export function SettingsInsightsPage() {
                   <span>PV {formatNumber(row.pv)} / UV {formatNumber(row.uv)}</span>
                 </div>
               ))}
-              {(ipDist?.data.rows || []).length === 0 && <div className="chat-empty">{t.noAccess}</div>}
+              {(ipDist?.data.rows || []).length === 0 && <div className="chat-empty">{ipDist ? t.noAccess : t.partial}</div>}
             </div>
           </article>
 
@@ -350,7 +351,9 @@ export function SettingsInsightsPage() {
               <h3>{t.panelMap}</h3>
               <span>{t.panelMapUnit}</span>
             </div>
-            <WorldMapPanel mapData={mapData?.data.rows || []} mapAriaLabel={t.mapAriaLabel} />
+            {mapData?.data.rows?.length
+                ? <WorldMapPanel mapData={mapData.data.rows} mapAriaLabel={t.mapAriaLabel} />
+                : <div className="insights-empty-inline">{mapData ? t.noAccess : t.partial}</div>}
           </article>
 
           <article className="chat-panel insights-panel insights-panel-token">
@@ -371,7 +374,7 @@ export function SettingsInsightsPage() {
                   <span>{formatUsd(row.estimated_cost_usd)}</span>
                 </div>
               ))}
-              {(tokenUsage?.data.rows || []).length === 0 && <div className="chat-empty">{t.noTokens}</div>}
+              {(tokenUsage?.data.rows || []).length === 0 && <div className="chat-empty">{tokenUsage ? t.noTokens : t.partial}</div>}
             </div>
           </article>
         </section>

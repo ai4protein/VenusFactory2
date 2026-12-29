@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ModalDialog } from "./ModalDialog";
 import { MolstarViewer } from "./MolstarViewer";
 import { fileUrlFor } from "../lib/richContent";
 import { renderMarkdown } from "../lib/markdown";
@@ -153,16 +154,6 @@ export function FilePreviewModal({
 }) {
   const zh = useLang().lang === "zh";
   const downloadLabel = zh ? "下载原文件" : "Download original file";
-  // Close on Escape.
-  useEffect(() => {
-    if (!file) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [file, onClose]);
-
   if (!file) return null;
   const ext = (file.ext || "").toLowerCase();
   const url = file.url || fileUrlFor(file.abs);
@@ -209,8 +200,8 @@ export function FilePreviewModal({
   }
 
   return (
-    <div className="fpm-backdrop" onClick={onClose}>
-      <div className="fpm-modal" onClick={(e) => e.stopPropagation()}>
+    <ModalDialog className="fpm-backdrop" label={file.name} onDismiss={onClose}>
+      <div className="fpm-modal">
         <header className="fpm-head">
           <span className="fpm-name" title={file.name}>{file.name}</span>
           <span className="fpm-meta">
@@ -238,6 +229,6 @@ export function FilePreviewModal({
         </header>
         <div className="fpm-body">{body}</div>
       </div>
-    </div>
+    </ModalDialog>
   );
 }

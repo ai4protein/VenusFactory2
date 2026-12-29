@@ -222,7 +222,7 @@
   top: 6px;
   left: 12px;
   font-size: 0.7rem;
-  color: #6e7781;
+  color: var(--vf-muted);
   text-transform: lowercase;
   font-weight: 500;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -372,7 +372,7 @@
   width: 22px;
   height: 22px;
   border-radius: 4px;
-  color: #6e7781;
+  color: var(--vf-muted);
   opacity: 0.7;
   transition: background 0.12s, color 0.12s, opacity 0.12s;
 }
