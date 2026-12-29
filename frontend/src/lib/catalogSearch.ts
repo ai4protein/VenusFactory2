@@ -1,5 +1,5 @@
 import type { Catalog } from "./modelPlatform";
-import { inferenceEnabled, isUtility, publicKind } from "./platformCoverage";
+import { inferenceEnabled, isUtility, publicKind, validCategories } from "./platformCoverage";
 
 // Match the browser's maxlength even for a pasted link. Never send half
 // of a UTF-16 surrogate pair as a different character to the server.
@@ -13,8 +13,7 @@ export function incompleteCatalog(catalog: Catalog) {
 
 export function checkedCatalog(result: Catalog) {
   if (!result || !Array.isArray(result.items) || !Number.isSafeInteger(result.total)
-      || result.total < result.items.length || !result.categories || Array.isArray(result.categories)
-      || typeof result.categories !== "object" || Object.values(result.categories).some(n => !Number.isSafeInteger(n) || n < 0)
+      || result.total < result.items.length || !validCategories(result.categories)
       || !Array.isArray(result.unavailable_sources)
       || (result.unavailable_tools !== undefined && !Array.isArray(result.unavailable_tools))
       || result.items.some(m => !m || typeof m.id !== "string" || !m.id || typeof m.name !== "string" || !m.name || typeof m.category !== "string" || !m.category)) {

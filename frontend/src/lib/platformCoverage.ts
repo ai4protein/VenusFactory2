@@ -1,7 +1,7 @@
 import type { Catalog, ModelCard } from "./modelPlatform";
 
 type Entry = Pick<ModelCard, "id" | "name" | "category" | "source" | "visibility" | "node_kind" | "model_type" | "available" | "predictable">;
-type CatalogPage = Pick<Catalog, "total" | "unavailable_sources" | "unavailable_tools"> & { items: Entry[] };
+type CatalogPage = Pick<Catalog, "total" | "categories" | "unavailable_sources" | "unavailable_tools"> & { items: Entry[] };
 
 export type Coverage = {
   foundation: number;
@@ -12,6 +12,11 @@ export type Coverage = {
   tools: number;
 };
 export const variantCount = (n: Coverage) => n.foundation + n.pretrained + n.finetuned + n.trained;
+
+export function validCategories(value: unknown) {
+  return !!value && typeof value === "object" && !Array.isArray(value)
+    && Object.values(value).every(n => Number.isSafeInteger(n) && n >= 0);
+}
 
 export function isUtility(entry: Entry) {
   return entry.node_kind === "tool" || entry.model_type === "tool";
@@ -44,7 +49,7 @@ export async function readCoverage(readPage: (path: string) => Promise<CatalogPa
   let total: number | undefined;
   do {
     const page = await readPage("/catalog?source=platform&mine=false&limit=100&offset=" + seen.size);
-    if (!Number.isSafeInteger(page.total) || page.total < 0 || page.total > 10000
+    if (!validCategories(page.categories) || !Number.isSafeInteger(page.total) || page.total < 0 || page.total > 10000
         || (total !== undefined && total !== page.total)
         || !Array.isArray(page.items) || page.items.length !== Math.min(100, page.total - seen.size)
         || !Array.isArray(page.unavailable_sources) || page.unavailable_sources.length

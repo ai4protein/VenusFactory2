@@ -125,8 +125,11 @@ test("named public filters reject opaque cards and inconsistent scope or item ty
   await assert.rejects(select(entry(1, { node_kind: "tool", available: undefined }), "tool"));
   await assert.rejects(readCoverage(async () => page([entry(1, { model_type: "tool", predictable: undefined })])));
   for (const kind of ["tool", "foundation", "finetuned"]) await assert.rejects(select(entry(4), kind));
-  for (const categories of [[], { custom: -1 }, { custom: "5" }]) {
-    assert.throws(() => checkedCatalog(page([], { categories })));
+  for (const categories of [null, undefined, [], { custom: -1 }, { custom: 0.5 }, { custom: "5" }, { custom: 1e25 }]) {
+    const result = page([entry(1)], { categories });
+    assert.throws(() => checkedCatalog(result));
+    await assert.rejects(readCoverage(async () => result));
+    await assert.rejects(modelView(async () => result, "", false));
   }
   for (const card of [entry(1, { model_type: "tool" }), entry(2, { node_kind: "tool" })]) {
     assert.equal((await select(card, "tool")).total, 1);
