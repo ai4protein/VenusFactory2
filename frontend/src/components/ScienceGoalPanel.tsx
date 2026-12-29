@@ -21,6 +21,7 @@ import { goalCatalog, listGoals, createGoal, controlGoal, provideResearchInput, 
 import { ChatNotice, useDismissibleError } from "./ChatNotice";
 import { executionModelItems } from "./ExecutionModelOptions";
 import { ComposerSelect } from "./ComposerSelect";
+import { modelResponseHint } from "../lib/pickerNavigation";
 import { useDismissibleDetails } from "../lib/useDismissibleDetails";
 import { modelStopText, preferredModel, projectFileListing, restoreScientistExecution } from "../lib/researchUi";
 import "./ScienceGoalPanel.css";
@@ -233,7 +234,7 @@ export function ScienceGoalPanel({ reviewEnabled, onDraftChange, noticeTarget, r
           placeholder={say("Loading…", "加载中…")}
           items={(catalog?.execution?.harnesses || []).map(h => ({ value: h.id, label: harnessNames[h.id] || h.id, disabled: !choices.some(c => c.harness === h.id && c.ready), hint: say("Not configured", "未配置") }))}
           onChange={harness => setExecution({ harness, model_id: preferredModel(choices, catalog?.execution?.models || [], harness, execution.model_id, catalog?.execution?.default.model_id) })}/>
-        <ComposerSelect label={say("Model", "模型")} ariaLabel="Scientist model" helpText={say("API response times vary. Please allow some time for a response.", "根据API反馈速度不一可能需要耐心等待")} value={execution.model_id} disabled={pending || busy || active || !catalog}
+        <ComposerSelect label={say("Model", "模型")} ariaLabel="Scientist model" helpText={modelResponseHint(zh)} value={execution.model_id} disabled={pending || busy || active || !catalog}
           placeholder={modelItems.some(m => !m.disabled) ? say("Choose a model", "选择模型") : say("No models available", "暂无可用模型")}
           items={modelItems}
           onChange={model_id => setExecution({ ...execution, model_id })}/>

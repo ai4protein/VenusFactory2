@@ -37,5 +37,10 @@
 .composer-picker-wrap { display:inline-flex; position:relative; min-width:0; }
 .composer-picker-wrap.has-help { padding-right:28px; }
 .chat-page .composer-picker-help { position:absolute; top:3px; right:0; display:grid; place-items:center; width:26px; height:26px; min-width:26px; min-height:26px; padding:0; box-sizing:border-box; border:1px solid var(--line-strong); border-radius:50%; color:var(--vf-muted); background:transparent; font-size:12px; line-height:1; cursor:help; }
-.composer-picker-help:hover { color:var(--vf-blue); border-color:var(--vf-blue); }
+.chat-page .composer-picker-help[aria-expanded="true"],
+.chat-page .composer-picker-help:hover { color:var(--vf-blue); border-color:var(--vf-blue); }
 .composer-picker-help:focus-visible { outline:2px solid var(--vf-focus); outline-offset:2px; }
+.composer-picker-menu.composer-picker-hint {
+  padding:10px 12px; font-size:13px; line-height:1.5; text-align:left; overflow:auto;
+  white-space:normal; overflow-wrap:anywhere; color:var(--vf-ink);
+}

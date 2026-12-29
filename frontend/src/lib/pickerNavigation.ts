@@ -28,3 +28,6 @@ export function pickerPlacement(rect: { left: number; top: number; bottom: numbe
     ...(upward ? { bottom: viewport.height - rect.top + 6 } : { top: rect.bottom + 6 }),
   };
 }
+export function modelResponseHint(zh: boolean): string {
+  return zh ? "响应时间会随模型和服务端负载变化。" : "Response times vary by model and service load.";
+}
