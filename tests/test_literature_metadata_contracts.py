@@ -193,3 +193,203 @@ def test_pubmed_query_adapter_loads_without_langchain_wrappers(monkeypatch):
         call(search.SEARCH_URL, params={"db": "pubmed", "term": "index", "retmax": 5, "retmode": "xml"}, timeout=15),
         call(search.FETCH_URL, params={"db": "pubmed", "id": "1", "retmode": "xml"}, timeout=15),
     ]
+
+
+def search_adapter(provider, responses, monkeypatch):
+    with patch.dict(sys.modules, {"_deepsearch.response_utils": queries}):
+        module = load("search/deepsearch/" + provider + "_search.py", "_deepsearch.")
+    mocked = Mock(side_effect=[
+        body if isinstance(body, Exception) else Mock(content=body.encode("utf-8"))
+        for body in responses
+    ])
+    monkeypatch.setattr(module.requests, "get", mocked)
+    return getattr(module, "query_" + provider), mocked
+
+
+INDEX = "<eSearchResult><IdList><Id>1</Id></IdList></eSearchResult>"
+ATOM = '<feed xmlns="http://www.w3.org/2005/Atom">{}</feed>'
+PAPER = """<PubmedArticleSet><PubmedArticle><MedlineCitation>
+    <PMID>1</PMID><Article><ArticleTitle>An <i>old</i> archive</ArticleTitle>
+    <Abstract><AbstractText Label="FIRST">First <b>part</b>.</AbstractText>
+              <AbstractText>Second <i>part</i>.</AbstractText></Abstract>
+    <AuthorList><Author><LastName>Doe</LastName><Initials>A</Initials></Author>
+                <Author><CollectiveName>Editors</CollectiveName></Author></AuthorList>
+    </Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"""
+
+
+@pytest.mark.parametrize("index_ns,fetch_ns", [(False, False), (True, False), (False, True), (True, True)])
+def test_pubmed_namespaces_and_section_text(monkeypatch, index_ns, fetch_ns):
+    def document(xml, namespaced):
+        return xml.replace(">", ' xmlns="urn:test">', 1) if namespaced else xml
+
+    query, http = search_adapter("pubmed", [
+        document(INDEX, index_ns), document(PAPER, fetch_ns)
+    ], monkeypatch)
+    result = json.loads(query("archives"))
+    assert result["status"] == "success"
+    row, = json.loads(result["content"])["results"]
+    assert row["title"] == "An old archive"
+    assert row["abstract"] == "First part.\nSecond part."
+    assert row["published"] == row["published_date"] == ""
+    assert row["authors"] == ["Doe A", "Editors"]
+    assert http.call_count == 2
+
+
+def test_pubmed_book_and_partial_issue_date(monkeypatch):
+    xml = """<PubmedArticleSet>
+      <PubmedArticle><MedlineCitation><PMID>2</PMID></MedlineCitation></PubmedArticle>
+      <PubmedBookArticle><BookDocument><PMID>1</PMID>
+        <Book><BookTitle>Index of <i>Archives</i></BookTitle>
+        <PubDate><MedlineDate>2005 Winter</MedlineDate></PubDate></Book>
+      </BookDocument></PubmedBookArticle></PubmedArticleSet>"""
+    query, _ = search_adapter("pubmed", [INDEX, xml], monkeypatch)
+    row, = json.loads(json.loads(query("archives"))["content"])["results"]
+    assert row["title"] == "Index of Archives"
+    assert row["published"] == row["published_date"] == "2005 Winter"
+
+
+@pytest.mark.parametrize("provider,documents", [
+    ("pubmed", [INDEX, PAPER.replace("First <b>part</b>.", "0123456789")]),
+    ("arxiv", [ATOM.format("<entry><title>Test</title><summary>0123456789</summary></entry>")]),
+])
+@pytest.mark.parametrize("limit", [1, 4, 0, -1])
+def test_enforce_abstract_limit(monkeypatch, provider, documents, limit):
+    query, http = search_adapter(provider, documents, monkeypatch)
+    result = json.loads(query("archives", max_content_length=limit))
+    if limit < 0:
+        assert result["status"] == "error"
+        http.assert_not_called()
+        return
+    row, = json.loads(result["content"])["results"]
+    if limit:
+        assert row["abstract"] == "0123456789"[:limit]
+    else:
+        assert row["abstract"].startswith("0123456789")
+
+
+@pytest.mark.parametrize("provider,document", [
+    ("pubmed", "<eSearchResult><Count>0</Count><IdList/></eSearchResult>"),
+    ("pubmed", "<eSearchResult><IdList/></eSearchResult>"),
+    ("arxiv", ATOM.format("")),
+])
+def test_true_zero_is_success(monkeypatch, provider, document):
+    query, http = search_adapter(provider, [document], monkeypatch)
+    result = json.loads(query("archives"))
+    assert result["status"] == "success"
+    assert json.loads(result["content"]) == {"query": "archives", "count": 0, "results": []}
+    http.assert_called_once()
+
+
+@pytest.mark.parametrize("provider,documents", [
+    ("pubmed", [requests.Timeout("sensitive-detail")]),
+    ("pubmed", [INDEX, requests.HTTPError("sensitive-detail")]),
+    ("pubmed", ["<incomplete>"]),
+    ("pubmed", ["<html/>"]),
+    ("pubmed", ["<eSearchResult><ERROR>sensitive-detail</ERROR></eSearchResult>"]),
+    ("pubmed", ["<eSearchResult><Count>2</Count><IdList/></eSearchResult>"]),
+    ("pubmed", [INDEX, "<PubmedArticleSet/>"]),
+    ("pubmed", [INDEX, "<PubmedArticleSet><ERROR>bad</ERROR></PubmedArticleSet>"]),
+    ("arxiv", [requests.Timeout("sensitive-detail")]),
+    ("arxiv", ["<missing>"]),
+    ("arxiv", ["<html/>"]),
+    ("arxiv", [ATOM.format("<entry><id>http://arxiv.org/api/errors#sensitive-detail</id>"
+                            "<title>Error</title></entry>")]),
+    ("arxiv", [ATOM.format("<entry><id>1</id></entry>")]),
+    ("arxiv", [ATOM.format("<totalResults>3</totalResults>")]),
+])
+def test_provider_failure_is_not_an_empty_search(monkeypatch, provider, documents, capsys):
+    query, _ = search_adapter(provider, documents, monkeypatch)
+    result = json.loads(query("archives"))
+    assert result["status"] == "error"
+    assert result["error"]["type"] == "QueryError"
+    assert result["file_info"] is None and "content" not in result
+    assert "sensitive-detail" not in json.dumps(result)
+    captured = capsys.readouterr()
+    assert not captured.out and not captured.err
+
+
+def test_response_helper_can_load_by_path_without_a_package(monkeypatch):
+    # Reproduce a legacy single-file loader without modifying the import path.
+    import builtins
+
+    real_import = builtins.__import__
+    before = list(sys.path)
+
+    def standalone(name, *args, **kwargs):
+        if name.startswith("mcp_tools."):
+            raise ModuleNotFoundError("no package", name="mcp_tools")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", standalone)
+    helper = load("search/deepsearch/response_utils.py")
+    assert helper.error_response("QueryError", "missing") == queries.error_response("QueryError", "missing")
+    assert list(sys.path) == before
+
+
+def test_pubmed_matches_the_index_and_restores_its_order(monkeypatch):
+    ids = "<Id>3</Id><Id>1</Id><Id>3</Id><Id>2</Id>"
+    index = INDEX.replace("<Id>1</Id>", ids)
+    rows = "".join(
+        f"<PubmedArticle><PMID>{num}</PMID><ArticleTitle>Item {num}</ArticleTitle></PubmedArticle>"
+        for num in (2, 9, 1, 1, 3)
+    )
+    query, http = search_adapter("pubmed", [index, f"<PubmedArticleSet>{rows}</PubmedArticleSet>"], monkeypatch)
+    payload = json.loads(json.loads(query("archives", max_results=2))["content"])
+    assert http.call_args.kwargs["params"]["id"] == "3,1"
+    assert payload["count"] == 2
+    assert [item["title"] for item in payload["results"]] == ["Item 3", "Item 1"]
+
+
+def test_arxiv_uses_inline_text_and_caps_unique_entries(monkeypatch):
+    entry = """<entry><id>{key}</id>
+        <title type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">The <i>index</i></div></title>
+        <summary>Part <b>one</b> and two</summary>
+        </entry>"""
+    data = ATOM.format("".join(entry.format(key=item) for item in ("first", "first", "next", "last")))
+    query, _ = search_adapter("arxiv", [data], monkeypatch)
+    payload = json.loads(json.loads(query("archives", max_results=2))["content"])
+    assert payload["count"] == 2
+    assert [row["url"] for row in payload["results"]] == ["first", "next"]
+    assert payload["results"][0]["title"] == "The index"
+    assert payload["results"][0]["abstract"] == "Part one and two"
+
+
+@pytest.mark.parametrize("provider,documents", [
+    ("pubmed", [INDEX, PAPER.replace("<PMID>1</PMID>", "<PMID>2</PMID>")]),
+    ("pubmed", [INDEX.replace("<IdList>", "<Count>0</Count><IdList>"), PAPER]),
+    ("arxiv", [ATOM.format("<totalResults>0</totalResults><entry><title>Item</title></entry>")]),
+])
+def test_inconsistent_provider_record_is_not_cited(monkeypatch, provider, documents):
+    query, _ = search_adapter(provider, documents, monkeypatch)
+    assert json.loads(query("archives"))["status"] == "error"
+
+
+@pytest.mark.parametrize("provider", ["pubmed", "arxiv"])
+@pytest.mark.parametrize("max_results", [0, -1])
+def test_out_of_range_result_limit_skips_provider(monkeypatch, provider, max_results):
+    query, http = search_adapter(provider, [], monkeypatch)
+    assert json.loads(query("archives", max_results=max_results))["status"] == "error"
+    http.assert_not_called()
+
+
+@pytest.mark.parametrize("provider", ["pubmed", "arxiv"])
+def test_legacy_export_and_public_query_handle_timeout_differently(monkeypatch, provider, capsys):
+    with patch.dict(sys.modules, {"_deepsearch.response_utils": queries}):
+        module = load("search/deepsearch/" + provider + "_search.py", "_deepsearch.")
+    http = Mock(side_effect=requests.Timeout("sensitive-detail"))
+    monkeypatch.setattr(module.requests, "get", http)
+    assert getattr(module, "_" + provider + "_search")("archives") == []
+    result = json.loads(getattr(module, "query_" + provider)("archives"))
+    assert result["status"] == "error" and result["error"]["type"] == "QueryError"
+    assert http.call_count == 2
+    assert "sensitive-detail" not in json.dumps(result)
+    captured = capsys.readouterr()
+    assert not captured.out and not captured.err
+
+
+def test_arxiv_reported_total_must_cover_the_unique_results(monkeypatch):
+    atom = ATOM.format("<totalResults>1</totalResults>"
+                       "<entry><title>One</title><id>first</id></entry>"
+                       "<entry><title>Two</title><id>second</id></entry>")
+    query, _ = search_adapter("arxiv", [atom], monkeypatch)
+    assert json.loads(query("archives"))["status"] == "error"

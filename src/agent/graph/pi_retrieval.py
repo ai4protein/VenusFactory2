@@ -5,6 +5,8 @@ import json
 
 from langchain_core.messages import HumanMessage
 
+from agent.graph.search_results import _extract_deepsearch_data as _extract_deepsearch_data
+from agent.graph.search_results import search_outcome
 from config import get_config
 from logger import get_logger
 from mcp_tools.common.citations import (
@@ -145,21 +147,8 @@ def _refine_query_for_search(user_text: str, max_len: int = 80) -> str:
     return " ".join(out)[:max_len]
 
 
-def _extract_deepsearch_data(data: dict) -> dict:
-    """Helper to extract inner data from deepsearch tool wrapped response."""
-    if isinstance(data, dict):
-        if data.get("status") == "error":
-            return {"success": False, "error": data.get("error", {})}
-        if data.get("status") == "success" and "content" in data:
-            content_val = data["content"]
-            if isinstance(content_val, str) and content_val.strip().startswith("{"):
-                try:
-                    return json.loads(content_val)
-                except Exception:
-                    pass
-            elif isinstance(content_val, dict):
-                return content_val
-    return data
+def _parse_results(raw_str: str) -> list:
+    return search_outcome(raw_str).items
 
 
 def _is_search_result_empty(tool_name: str, data: dict) -> bool:
@@ -265,27 +254,10 @@ def _run_section_search(query: str, max_results: int = None, mode: str = "full")
             except Exception:
                 pass
 
-    def _parse_refs(raw_str: str) -> list:
-        try:
-            data = json.loads(raw_str) if isinstance(raw_str, str) and raw_str.strip().startswith("{") else {}
-        except Exception:
-            return []
-        data = _extract_deepsearch_data(data) if isinstance(data, dict) else {}
-        if not isinstance(data, dict) or data.get("success") is False:
-            return []
-        refs = (data.get("references") or data.get("results")
-                or data.get("papers") or data.get("datasets") or [])
-        if isinstance(refs, str):
-            try:
-                refs = json.loads(refs) if refs.strip().startswith("[") else []
-            except Exception:
-                refs = []
-        return refs if isinstance(refs, list) else []
-
     # Merge literature across all 4 sources, dedupe by URL/DOI/PMID/title
     lit_refs: list = []
     for tn in LITERATURE:
-        lit_refs.extend(_parse_refs(results_by_tool.get(tn, "")))
+        lit_refs.extend(_parse_results(results_by_tool.get(tn, "")))
     seen = set()
     deduped_lit = []
     for r in lit_refs:
@@ -305,7 +277,7 @@ def _run_section_search(query: str, max_results: int = None, mode: str = "full")
     # Merge web across both sources
     web_refs: list = []
     for tn in WEB:
-        web_refs.extend(_parse_refs(results_by_tool.get(tn, "")))
+        web_refs.extend(_parse_results(results_by_tool.get(tn, "")))
     seen = set()
     deduped_web = []
     for r in web_refs:
@@ -329,7 +301,6 @@ def _run_section_search(query: str, max_results: int = None, mode: str = "full")
     # if no paper exists for "5XJH", at least look up the RCSB metadata.
     if not sections:
         try:
-            import re as _re
             db_sections = _pi_database_fallback(query, tools_dict)
             if db_sections:
                 sections.extend(db_sections)
@@ -510,23 +481,6 @@ def _fetch_search_for_pi_report(user_text: str, max_results: int = None, llm=Non
             except Exception as e:
                 _logger.warning("PI %s failed: %s", tool_name, e)
                 return (tool_name, tool_input, json.dumps({"success": False, "error": str(e)}))
-
-        def _parse_results(raw_str: str) -> list:
-            try:
-                data = json.loads(raw_str) if isinstance(raw_str, str) and raw_str.strip().startswith("{") else {}
-            except Exception:
-                return []
-            data = _extract_deepsearch_data(data) if isinstance(data, dict) else {}
-            if not isinstance(data, dict) or data.get("success") is False:
-                return []
-            refs = (data.get("references") or data.get("results")
-                    or data.get("papers") or data.get("datasets") or [])
-            if isinstance(refs, str):
-                try:
-                    refs = json.loads(refs) if refs.strip().startswith("[") else []
-                except Exception:
-                    refs = []
-            return refs if isinstance(refs, list) else []
 
         def _dedupe(items: list, key_fn) -> list:
             seen = set()
