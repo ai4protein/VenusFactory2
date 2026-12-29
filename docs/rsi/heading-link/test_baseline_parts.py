@@ -28,6 +28,21 @@ class BaselineTests(unittest.TestCase):
         self.hex = hashlib.md5(self.data, usedforsecurity=False).hexdigest().encode("ascii")
         self.tries = []
 
+    def test_exact_compact_companion_once(self):
+        reader = read.Calendar(self.log)
+        with patch.object(
+            read.Reader, "once", side_effect=AssertionError("unexpected new request")
+        ):
+            first = reader.get(181, True)
+            self.assertEqual(read.digest(first), read.recovery()[1]["sha256"])
+            self.assertEqual(
+                read.provider_digest(first, read.name(181)), "990706621dd6b357d7f3fe9c43dea567"
+            )
+            with self.assertRaises(ValueError):
+                reader.get(181, True)
+            with self.assertRaises(ValueError):
+                read.provider_digest(first, read.name(180))
+
     def test_auxiliary_file(self):
         name = read.name(4)
         for text in (

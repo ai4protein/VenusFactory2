@@ -44,7 +44,7 @@ def provider_digest(token, filename):
     words = re.findall(r"\b[0-9a-fA-F]{32}\b", token.decode("ascii"))
     need(len(words) == 1)
     rest = token.decode("ascii").replace(words[0], "").strip()
-    need(rest in ("", filename, "*" + filename, f"MD5 ({filename}) ="))
+    need(rest in ("", filename, "*" + filename, f"MD5 ({filename}) =", f"MD5({filename})="))
     return words[0].lower()
 
 
@@ -232,8 +232,8 @@ def pilot(nodes):
     return dict(records=len(ids), years=years, flags=counts), ids
 
 
-def inspect(log, numbers, folder=None):
-    order = iter(lines(log))
+def inspect(log, numbers, folder=None, prefix=()):
+    order = iter([*prefix, *lines(log)])
     results = []
     previous = None
     for i in numbers:
@@ -273,17 +273,54 @@ def inspect(log, numbers, folder=None):
     return results
 
 
+DIAGNOSTIC = ROOT / "companion_diagnostic.jsonl"
+AFTER = ROOT / "calendar_requests.jsonl"
+KNOWN = b"MD5(pubmed26n0181.xml.gz)= 990706621dd6b357d7f3fe9c43dea567\n"
+
+
+def recovery():
+    need(
+        digest(LOG.read_bytes())
+        == "b0954416baaef2fce24accb378f5a0a96627dc49afee68a555eb93c14e9d4920"
+    )
+    need(
+        digest(DIAGNOSTIC.read_bytes())
+        == "9635674dfb0b6591efdbfa45251b4573d489fc94f15155126f5f4e7fdce361dc"
+    )
+    previous, verified = lines(LOG), lines(DIAGNOSTIC)
+    need(previous[-1]["event"] == "invalid_companion" and previous[-1]["part"] == PILOT[0])
+    need(len(previous) == 3 and len(verified) == 2)
+    for row in (previous[1], verified[1]):
+        need(row["sha256"] == digest(KNOWN) and row["size"] == len(KNOWN))
+        need(row["item"] == name(PILOT[0]) + ".md5")
+    return verified
+
+
+class Calendar(Reader):
+    def get(self, index, aux):
+        if index == PILOT[0] and aux:
+            recovery()
+            item = name(index) + ".md5"
+            need(item not in self.selected and not self.stopped)
+            self.selected.add(item)
+            return KNOWN
+        return super().get(index, aux)
+
+
 def pilot_run(online=False, private=False):
     folder = PRIVATE / "calendar"
+    prefix = recovery()
     if online:
-        need(not any(p.exists() or p.is_symlink() for p in (PRIVATE, LOG, CENSUS)))
-        folder.mkdir(parents=True)
-        r = Reader(LOG)
+        need(not any(p.exists() or p.is_symlink() for p in (AFTER, CENSUS)))
+        need(not PRIVATE.is_symlink() and not folder.is_symlink() and not list(folder.iterdir()))
+        r = Calendar(AFTER)
         for n in PILOT:
             r.read(n, folder, pilot)
-    results = inspect(LOG, PILOT, folder if private or online else None)
+    results = inspect(AFTER, PILOT, folder if private or online else None, prefix)
     result = dict(
-        parts=results, ledger=digest(LOG.read_bytes()), method=digest(Path(__file__).read_bytes())
+        parts=results,
+        ledger={f.name: digest(f.read_bytes()) for f in (LOG, DIAGNOSTIC, AFTER)},
+        method=digest(Path(__file__).read_bytes()),
     )
     if online:
         write(CENSUS, result)
