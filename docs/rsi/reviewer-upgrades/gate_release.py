@@ -10,6 +10,7 @@ from gate_table import results, SIZES
 from menu import close
 from evaluation import mask
 from crosscheck_table import verify as independent
+from deletion import summarize as drop_blocks
 
 PREV = HERE.parent / "reviewer-transfer"
 SEALED = HERE.parents[3] / "lag-validation" / "reviewer-transfer" / "upgrade-test.json"
@@ -19,6 +20,7 @@ LOCK = HERE / "choices.json"
 CHALLENGE = HERE / "mask.json"
 TEST = HERE / "evaluation.json"
 RESULTS = HERE / "results.json"
+SENSITIVITY = HERE / "deletion.json"
 
 
 def exact(path, obj, create):
@@ -153,6 +155,17 @@ def evaluate(op, pin):
     independent(decisions, values, summary["panels"])
     need(program() == method)
     exact(RESULTS, dict(cases=values, **summary), writing)
+    # This diagnostic is separate from the prespecified decision above.
+    dropped = drop_blocks(decisions, values)
+    for name, gain in dropped["full"]["overall"]["gains"].items():
+        if name.startswith("final_"):
+            arm = name.removeprefix("final_")
+            expected = (summary["summary"][arm]["shared"][4]["loss"] -
+                        summary["summary"]["matched"]["shared"][4]["loss"])
+        else:
+            expected = summary["limits"][name]["mean"]
+        need(abs(gain-expected) < 1e-9)
+    exact(SENSITIVITY, dropped, writing)
     print("checks", summary["checks"], digest(RESULTS.read_bytes()))
 
 
