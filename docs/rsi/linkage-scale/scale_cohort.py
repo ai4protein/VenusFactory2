@@ -1,0 +1,126 @@
+"""Numerical linkage histories and new request directories, with the frozen transfer rules."""
+
+import scale_allocation as allocation
+from transport import digest, lines, need, pack
+from experience import ARMS, LEVERS, coded, feedback
+from succession import drafts
+import transfer_log as delivery
+import transfer_study as design
+import write_rules as writers
+
+ROOT = allocation.ROOT
+FIRST = design.FIRST
+NEXT = design.NEXT
+SUMMARY = design.SUMMARY
+FIFTH = ROOT / "fifth.txt"
+PROMPT = ROOT / "instructions.txt"
+
+
+def directory(phase):
+    need(phase in delivery.COHORTS)
+    # The phase names and receipt formats are unchanged, but the stores never overlap.
+    path = ROOT.parents[3] / ("linkage-scale-" + phase + "-receipts")
+    need(path != delivery.directory(phase) and path != writers.RESERVED)
+    need(not path.is_symlink() and path.resolve() == path.absolute())
+    return path
+
+
+def request(arm, history, reports):
+    """Use only the current history's latest draft and its own feedback."""
+    generation = len(reports)
+    need(arm in ARMS and len(history) + 1 == generation and 1 <= generation <= 5)
+    current = drafts([writers.program(o) for o in history])[-1]
+    state = dict(
+        available=int(arm != "absent"),
+        generation=generation,
+        draft=current.export(),
+        offers=history,
+        reports=[coded(r) for r in reports],
+    )
+    template = FIFTH if generation == 5 else PROMPT
+    return template.read_text("ascii") + pack(state).decode("ascii")
+
+
+def files(phase, private=False):
+    need(phase in delivery.COHORTS)
+    if private:
+        return [directory(phase) / k for k in SUMMARY]
+    return [ROOT / f"{phase}_{k}" for k in SUMMARY]
+
+
+def generate(phase, waves, send, before=None):
+    prior, reports = design.previous(phase, before)
+    need(len(waves) == (4 if phase == FIRST else 1))
+    history, accepted, records, exceptions = [], [], [], []
+    for slots in design.schedule(phase):
+        jobs = []
+        for b, a, g in slots:
+            key = (b, a)
+            seq = prior[key]
+            need(len(seq) == len(reports[key]) == g - 1)
+            report = feedback(
+                waves[g - 1 if phase == FIRST else 0], a, [writers.program(v) for v in seq]
+            )
+            reports[key].append(report)
+            text = request(a, seq, reports[key])
+            name = design.case(phase, b, a, g)
+            jobs.append((name, text, writers.FIELDS, writers.parse))
+            history.append(dict(case=name, request=digest(text.encode()), summary=report))
+        for slot, job, row in zip(slots, jobs, send(jobs), strict=True):
+            b, a, g = slot
+            need(row["case"] == job[0] and row["request"] == digest(job[1].encode()))
+            offer = delivery.validate(row, phase)
+            seq = prior[(b, a)]
+            old = drafts([writers.program(v) for v in seq])[-1]
+            new = offer or old
+            changed = [k for k in LEVERS if old.export()[k] != new.export()[k]]
+            seq.append(row["rule"])
+            records.append(row)
+            accepted.append(
+                dict(
+                    block=b,
+                    arm=a,
+                    generation=g,
+                    case=row["case"],
+                    status=row["status"],
+                    draft=new.export(),
+                    changed=changed,
+                    proposal=row["rule"],
+                )
+            )
+            if row["status"] != "valid":
+                exceptions.append(
+                    {k: row[k] for k in ("case", "receipt_digest", "usage", "issues", "status")}
+                )
+    return history, dict(logs=accepted, accounting=design.gate(phase, records)), exceptions
+
+
+def verify(phase, method, waves, before=None, private=False):
+    paths = files(phase, private)
+    need(all(p.is_file() and not p.is_symlink() and p.resolve() == p.absolute() for p in paths))
+    records, events = [lines(p) for p in paths[:2]]
+    image = design.trace(phase, method, records, events)
+    need(pack(image) == paths[-1].read_bytes())
+    tracker = iter(records)
+    meter = writers.adapter.runtime() if private else None
+
+    def replay(jobs):
+        rows = [next(tracker) for _ in jobs]
+        if private:
+            for job, row in zip(jobs, rows, strict=True):
+                target = directory(phase) / "private" / (job[0] + ".json")
+                need(pack(delivery.project(meter, job, target)) == pack(row))
+        return rows
+
+    result = generate(phase, waves, replay, before)
+    need(next(tracker, None) is None)
+    need(image["metered"] is result[1]["accounting"]["metered"])
+    if private:
+        root = directory(phase)
+        need((root / ".batches" / "complete").read_bytes() == pack(image))
+        need(
+            {p.name for p in (root / "private").iterdir()} == {r["case"] + ".json" for r in records}
+        )
+    for document, path in zip(result, paths[2:-1], strict=True):
+        need(pack(document) == path.read_bytes())
+    return result
