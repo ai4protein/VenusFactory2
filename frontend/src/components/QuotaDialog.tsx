@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLang } from '../lib/i18n';
+import { controlledDialogEvents } from '../lib/controlledDialog';
 import { disconnectQuota, fetchQuota, validateQuota, QUOTA_EVENT, savedQuota, saveQuota, type Quota } from '../lib/onlineQuota';
 import { allowanceEmailLink } from '../lib/allowanceEmail';
 import './access.css';
@@ -29,7 +30,7 @@ export function QuotaDialog() {
     };
     window.addEventListener(QUOTA_EVENT, show); return () => window.removeEventListener(QUOTA_EVENT, show);
   }, [zh]);
-  useEffect(() => { if (open) ref.current?.showModal(); else ref.current?.close(); }, [open]);
+  useLayoutEffect(() => { if (open) ref.current?.showModal(); else ref.current?.close(); }, [open]);
   function begin(action: 'save' | 'remove') {
     if (pending.current) return false;
     pending.current = true;
@@ -97,7 +98,8 @@ export function QuotaDialog() {
     });
     setNotice(t('Complete and send the request in your email app.', '请在邮件客户端中确认并发送申请。'));
   }
-  return <dialog ref={ref} className="access-dialog" aria-labelledby="quota-dialog-title" onCancel={() => setOpen(false)} onClose={() => setOpen(false)} onClick={e => { if (e.target === ref.current) setOpen(false); }}>
+  return <dialog ref={ref} className="access-dialog" aria-labelledby="quota-dialog-title"
+    {...controlledDialogEvents(() => setOpen(false))}>
     <div className="access-dialog-inner">
       <header><h2 id="quota-dialog-title">{t('Extra allowance (Feedback)', '额外额度（反馈）')}</h2><button type="button" aria-label={t('Close', '关闭')} onClick={() => setOpen(false)}>×</button></header>
       <p>{t('Daily allowances for new conversations and model predictions are shared across the online service. Existing conversations can continue.', '新对话和模型推理的每日额度由各在线入口共享。已有对话可继续使用。')}</p>

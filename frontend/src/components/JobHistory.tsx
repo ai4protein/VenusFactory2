@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLang } from '../lib/i18n';
+import { controlledDialogEvents } from '../lib/controlledDialog';
 import { canRetryJob, isActiveJob, jobClient, type JobPage, type JobSummary } from '../lib/jobs';
 import { JobDetails } from './JobDetails';
 import { JobNumber } from './JobNumber';
@@ -35,7 +36,7 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
     document.addEventListener('visibilitychange', refresh);
     return () => { window.removeEventListener(JOBS_CHANGED, changed); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
   }, [customTask]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (presentation !== 'dialog') return;
     if (open && !dialog.current?.open) dialog.current?.showModal();
     else if (!open && dialog.current?.open) { dialog.current.close(); trigger.current?.focus(); }
@@ -106,7 +107,8 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
       <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 10a9 9 0 1 1 2 8M3 5v5h5M12 7v5l3 2"/>
       </svg>{zh ? '我的作业' : 'My jobs'}{active}</button>
-    {createPortal(<dialog ref={dialog} className="job-history job-history-panel" aria-labelledby="job-history-title" onClose={() => setOpen(false)} onClick={e => { if (e.target === e.currentTarget) setOpen(false); }}>
+    {createPortal(<dialog ref={dialog} className="job-history job-history-panel" aria-labelledby="job-history-title"
+      {...controlledDialogEvents(() => setOpen(false))}>
       <header className="job-history-heading"><div><h2 id="job-history-title">{zh ? '我的作业' : 'My jobs'}</h2>
         {customTask && kinds[customTask] && <span className="job-history-kind">{tr(kinds[customTask])}</span>}{active}</div><button className="job-history-close" aria-label={zh ? '关闭作业面板' : 'Close jobs'} onClick={() => setOpen(false)}>×</button></header>
       <div className="job-history-content">{content}</div>
