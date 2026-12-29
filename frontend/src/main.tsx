@@ -4,7 +4,6 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { LanguageProvider } from "./lib/i18n";
 import "highlight.js/styles/github.css";
-import "@fontsource/jersey-10/latin-400.css";
 import "./styles.css";
 import "./research-workspace.css";
 import "./conversation.css";

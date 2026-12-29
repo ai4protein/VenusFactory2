@@ -16,7 +16,6 @@
     "prebuild": "python ../scripts/sync_platform_docs.py --check"
   },
   "dependencies": {
-    "@fontsource/jersey-10": "6.0.0",
     "dompurify": "^3.5.1",
     "highlight.js": "^11.11.1",
     "marked": "^15.0.12",

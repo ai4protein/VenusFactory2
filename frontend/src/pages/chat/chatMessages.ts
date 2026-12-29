@@ -60,7 +60,7 @@ export const chatMessages = {
     checkpointSubReport: "Sub-report checkpoint",
     checkpointStep: "Step checkpoint",
     checkpointIteration: "Next step",
-    composerPlaceholder: "Ask anything about AI protein engineering...",
+    composerPlaceholder: "Enter a question, protein name or database ID",
     quotaPillTitle: (remaining: number, limit: number) =>
       `${remaining} of ${limit} new conversations left today, shared by Agent and Researcher. Follow-ups and retries do not use another conversation.`,
     quotaPillLabel: (remaining: number, limit: number) => `${remaining} left / ${limit}`,
@@ -145,7 +145,7 @@ export const chatMessages = {
     checkpointSubReport: "小报告检查点",
     checkpointStep: "步骤检查点",
     checkpointIteration: "下一步",
-    composerPlaceholder: "随时提问 AI 蛋白质工程相关的任何问题……",
+    composerPlaceholder: "输入问题、蛋白质名称或数据库编号",
     quotaPillTitle: (remaining: number, limit: number) =>
       `今日还可开启 ${remaining}/${limit} 个新对话，Agent 和 Researcher 共享；补充消息和重试不重复占用。`,
     quotaPillLabel: (remaining: number, limit: number) => `剩余 ${remaining}/${limit}`,

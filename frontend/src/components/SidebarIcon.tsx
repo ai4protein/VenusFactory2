@@ -1,17 +1,35 @@
 const icons = {
-  chat: "M1 1h14v11H8v1H6v1H4v1H2v-3H1zm2 2v7h1v2h1v-1h2v-1h6V3zM5 6h6v1H5z",
-  newChat: "M2 1h8v2H3v10h10V6h2v8h-1v1H2v-1H1V2h1zM7 5h2v2h2v2H9v2H7V9H5V7h2zM12 1h3v3h-3z",
-  library: "M1 2h5v12H1zm2 2v6h1V4zm4-2h2v12H7zm3 1h3v3h1v4h1v4h-3v-4h-1V6h-1z",
-  settings: "M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2zM6 5v1H5v4h1v1h4v-1h1V6h-1V5z",
-  models: "M1 1h6v6H1zm2 2v2h2V3zm6-2h6v6H9zm2 2v2h2V3zM1 9h6v6H1zm2 2v2h2v-2zm6-2h6v6H9z",
-  language: "M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2zM3 7h2V4H4v1H3zm4 0h2V4H8V3H7zm4 0h2V5h-1V4h-1zm0 2v3h1v-1h1V9zM7 9v3h1v1h1V9zM3 9v2h1v1h1V9z",
-  manual: "M0 2h6v1h4V2h6v11h-6v1H6v-1H0zm2 2v7h4v1h1V5H6V4zm12 0h-4v1H9v7h1v-1h4z",
-  environment: "M1 3h3V2h3v1h8v1H7v1H4V4H1zm0 4h9V6h3v1h2v1h-2v1h-3V8H1zm0 4h4v-1h3v1h7v1H8v1H5v-1H1z",
-  panel: "M1 2h14v12H1zm2 2v8h2V4zm4 0v8h6V4z",
+  chat: <path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-6 3v-3.5a2.5 2.5 0 0 1-1-2v-9A2.5 2.5 0 0 1 5.5 4ZM8 11h8" />,
+  newChat: <path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M9 15l.75-3.75L18 3a2.12 2.12 0 0 1 3 3l-8.25 8.25L9 15ZM16 5l3 3" />,
+  library: <path d="M4 4v16M9 4v16M14 5l4-1 3.5 15-4 1L14 5Z" />,
+  settings: <>
+    <circle cx="9" cy="7" r="2.5" />
+    <circle cx="15" cy="17" r="2.5" />
+    <path d="M3 7h3.5m5 0H21M3 17h9.5m5 0H21" />
+  </>,
+  models: <>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </>,
+  language: <>
+    <circle cx="12" cy="12" r="9.5" />
+    <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+    <path d="M2.5 12h19" />
+  </>,
+  manual: <path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14" />,
+  environment: <path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9M6 4h4v4H6zM14 10h4v4h-4zM8 16h4v4H8z" />,
+  panel: <>
+    <rect x="3" y="4" width="18" height="16" rx="2.5" />
+    <path d="M9 4v16" />
+  </>,
 };
 
 export function SidebarIcon({ name }: { name: keyof typeof icons }) {
-  return <svg aria-hidden="true" viewBox="0 0 16 16" className="app-sidebar-icon" shapeRendering="crispEdges">
-    <path fill="currentColor" fillRule="evenodd" d={icons[name]} />
+  return <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"
+    className="app-sidebar-icon" fill="none" stroke="currentColor" strokeWidth="1.75"
+    strokeLinecap="round" strokeLinejoin="round">
+    {icons[name]}
   </svg>;
 }

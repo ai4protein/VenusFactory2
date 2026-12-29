@@ -2,11 +2,11 @@ import { CompletedExamples } from "./CompletedExamples";
 import "./ScientistWelcome.css";
 
 const stages = [
-  { name: "PI", detail: ["Set direction", "确定方向"], title: ["Principal Investigator: define the research goal", "研究负责人：明确研究目标"] },
-  { name: "Plan", detail: ["Design experiments", "规划实验"], title: ["Biology and modelling experts plan data and experiments", "生物学与建模专家规划数据和实验"] },
-  { name: "Implement", detail: ["Build, train & test", "开发、训练与测试"], title: ["Develop methods, run experiments and collect evidence", "开发方法、执行实验并积累证据"] },
-  { name: "SC", detail: ["Scientific acceptance", "科学验收"], title: ["Assess usefulness from measured evidence; return unmet goals to PI", "依据实测证据验收成果价值，未达到目标时退回 PI"] },
-  { name: "Review", detail: ["Validate & deliver", "验证与交付"], title: ["Review the evidence, code and model deliverables", "审核证据、代码与模型交付物"] },
+  { name: ["Define", "立项"], detail: ["Set the goal", "明确研究目标"], title: ["Principal Investigator: define the research goal", "研究负责人：明确研究目标"] },
+  { name: ["Plan", "规划"], detail: ["Design experiments", "设计实验方案"], title: ["Biology and modelling experts plan data and experiments", "生物学与建模专家规划数据和实验"] },
+  { name: ["Run", "实施"], detail: ["Build, train & test", "开发、训练与测试"], title: ["Develop methods, run experiments and collect evidence", "开发方法、执行实验并积累证据"] },
+  { name: ["Assess", "验收"], detail: ["Check evidence", "评估证据"], title: ["Assess usefulness from measured evidence; return unmet goals to PI", "依据实测证据验收成果价值，未达到目标时退回 PI"] },
+  { name: ["Deliver", "交付"], detail: ["Review outputs", "复核项目材料"], title: ["Review the evidence, code and model deliverables", "审核证据、代码与模型交付物"] },
 ];
 
 const examples = [
@@ -38,8 +38,8 @@ export function ScientistWelcome({ lang, disabled, onExample }: {
   const language = lang === "zh" ? 1 : 0;
   return <div className="scientist-welcome">
     <ol className="scientist-research-cycle" aria-label={language ? "科研协作与迭代流程" : "Research and improvement cycle"}>
-      {stages.map((stage, index) => <li key={stage.name} title={stage.title[language]}>
-        <strong>{stage.name}</strong><span>{stage.detail[language]}</span>
+      {stages.map((stage, index) => <li key={stage.name[0]} title={stage.title[language]}>
+        <strong>{stage.name[language]}</strong><span>{stage.detail[language]}</span>
         {index < stages.length - 1 && <i aria-hidden="true">{index === 2 ? "↔" : "›"}</i>}
       </li>)}
     </ol>

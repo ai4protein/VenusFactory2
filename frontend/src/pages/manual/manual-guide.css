@@ -78,10 +78,8 @@
 .manual-guide-modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
 .manual-guide-mode { display:block; border:1px solid var(--line); border-radius:6px; padding:18px; text-decoration:none; background:var(--surface); color:var(--text); }
 .manual-guide-mode:hover { border-color:var(--line-strong); background:var(--nav-active-bg); }
-.manual-guide-index:lang(en) .manual-guide-intro h1 { font:400 clamp(32px,3vw,44px)/1.05 var(--vf-display); letter-spacing:0; }
 .manual-v2-markdown .manual-guide-mode h2 { display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:1.08rem; }
 .manual-guide-mode .chat-mode-icon { width:24px; height:24px; flex:none; }
-.manual-guide-mode:lang(en) h2 { font:400 26px/1 var(--vf-display); letter-spacing:0; }
 .manual-v2-markdown .manual-guide-mode p { margin:0 0 14px; font-size:0.9rem; }
 .manual-guide-mode > span { color:var(--muted); font-size:0.82rem; }
 .manual-guide-steps { display:grid; gap:14px; }

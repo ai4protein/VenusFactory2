@@ -4,9 +4,9 @@ import "./NewChatStart.css";
 
 const modes: WorkspaceChatMode[] = ["science_agent", "science_expert", "researcher"];
 const copy = {
-  science_agent: { title: ["What would you like to explore?", "今天想探索什么？"], hint: ["Ask about a protein, analyze data or find a tool.", "查蛋白、分析数据或查找工具。"] },
-  science_expert: { title: ["What would you like to develop?", "你想研发什么？"], hint: ["Plan and test a new method with a PI-led research team.", "PI 主导科研协作，在实验与评议中迭代改进。"] },
-  researcher: { title: ["Which protein would you like to study?", "你想研究哪个蛋白？"], hint: ["Explore the evidence and build an in-depth report.", "检索信息、预测分析，生成深入的研究报告。"] },
+  science_agent: { title: ["What would you like to explore?", "想研究什么问题？"], hint: ["Ask about a protein, analyze data or find a tool.", "查询蛋白质信息、分析数据或检索文献。"] },
+  science_expert: { title: ["What is your research goal?", "你的研究目标是什么？"], hint: ["Plan experiments, review the evidence and refine your method.", "规划实验，审查证据，逐轮改进研究方法。"] },
+  researcher: { title: ["Which protein would you like to study?", "你想研究哪种蛋白质？"], hint: ["Explore the evidence and build an in-depth report.", "汇总文献与数据库证据，生成带引用的研究报告。"] },
 };
 
 export function NewChatStart({ mode, lang, scientistAvailable, onChange }: {
@@ -16,7 +16,7 @@ export function NewChatStart({ mode, lang, scientistAvailable, onChange }: {
   const available = modes.filter(item => item !== "science_expert" || scientistAvailable);
   return <section className="new-chat-start" lang={lang} aria-label={language ? "开始新对话" : "Start a new chat"}>
     <div className="new-chat-emblem" aria-hidden="true">
-      <ChatModeIcon mode={mode} decorative />
+      <ChatModeIcon mode={mode} decorative illustrated />
     </div>
     <h1>{copy[mode].title[language]}</h1>
     <div className="new-chat-mode-options" role="radiogroup" aria-label={language ? "对话模式" : "Chat mode"}>

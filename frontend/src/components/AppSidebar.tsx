@@ -26,6 +26,8 @@ export function AppSidebar({ collapsed, toggle, mode, historyRef, onNavigate }: 
   const label = (en: string, cn: string) => zh ? cn : en;
   const location = useLocation();
   const deploymentLabel = mode === "local" ? label("Local", "本地") : mode === "online" ? label("Online", "在线") : "";
+  const modelsLabel = label("Model Plaza", "模型广场");
+  const libraryLabel = mode === "online" ? label("Library · Unavailable online", "文件库 · 在线模式不可用") : label("Library", "文件库");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsRoot = useRef<HTMLElement>(null);
   const settingsButton = useRef<HTMLButtonElement>(null);
@@ -50,7 +52,7 @@ export function AppSidebar({ collapsed, toggle, mode, historyRef, onNavigate }: 
   return <aside className={`vf2-sidebar app-sidebar${collapsed ? " collapsed" : ""}`} aria-label={label("Sidebar", "侧栏")}>
     <div className="app-sidebar-top">
       <LangNavLink to="/" className="app-sidebar-brand" title="VenusFactory2" aria-label="VenusFactory2">
-        <img src={LOGO_VENUS_URL} width={27} height={27} alt=""/><span>VenusFactory<sup>2</sup></span>
+        <img src={LOGO_VENUS_URL} width={28} height={28} alt=""/><span>VenusFactory<sup>2</sup></span>
       </LangNavLink>
       <button type="button" className="app-sidebar-toggle" onClick={toggle} aria-expanded={!collapsed}
         title={label(collapsed ? "Expand sidebar" : "Collapse sidebar", collapsed ? "展开侧栏" : "收起侧栏")}
@@ -58,11 +60,11 @@ export function AppSidebar({ collapsed, toggle, mode, historyRef, onNavigate }: 
     </div>
     <nav className="app-sidebar-primary" aria-label={label("Main navigation", "主导航")}>
       <NewChatButton lang={lang} onNavigate={onNavigate}/>
-      <LangNavLink to="/models" onPointerEnter={() => warmPage("ModelPlazaPage")} onFocus={() => warmPage("ModelPlazaPage")} onClick={onNavigate} title={label("Model Plaza", "模型广场")}
+      <LangNavLink to="/models" onPointerEnter={() => warmPage("ModelPlazaPage")} onFocus={() => warmPage("ModelPlazaPage")} onClick={onNavigate} title={modelsLabel} aria-label={modelsLabel}
         className={({ isActive }) => `app-sidebar-link${isActive ? " active" : ""}`}>
-        <SidebarIcon name="models"/><span>{label("Model Plaza", "模型广场")}</span>
+        <SidebarIcon name="models"/><span>{modelsLabel}</span>
       </LangNavLink>
-      <LangNavLink to="/library" onClick={onNavigate} title={mode === "online" ? label("Library · Unavailable online", "文件库 · Online 模式不可用") : label("Library", "文件库")}
+      <LangNavLink to="/library" onClick={onNavigate} title={libraryLabel} aria-label={collapsed ? libraryLabel : undefined}
         className={({ isActive }) => `app-sidebar-link${isActive ? " active" : ""}`}>
         <SidebarIcon name="library"/><span>{label("Library", "文件库")}</span>
         {mode === "online" && <small>{label("Local only", "仅本地")}</small>}

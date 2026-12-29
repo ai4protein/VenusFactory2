@@ -27,13 +27,13 @@
   margin: 0 auto 18px;
   padding: 10px 13px;
   background: #fff;
-  border: 1px solid var(--vf-ink);
-  border-radius: var(--radius-md);
-  box-shadow: 3px 3px 0 #c3d4ec;
+  border: 1px solid var(--vf-line);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px #14263b08, 0 8px 28px #14263b0a;
 }
 .chat-first-layout .chat-page .composer:focus-within {
   border-color: var(--vf-focus);
-  box-shadow: 0 0 0 1px var(--vf-focus), 4px 4px 0 var(--vf-mint);
+  box-shadow: 0 0 0 3px #08695f14, 0 8px 28px #14263b0a;
 }
 .chat-first-layout .chat-page .composer .composer-guidance {
   height: auto;
@@ -45,9 +45,9 @@
   display: none;
 }
 .chat-first-layout .chat-page .composer .composer-row .composer-send-btn {
-  background: var(--vf-blue);
-  color: white;
-  border-radius: var(--radius-sm);
+  background: #08695f;
+  color: #fff;
+  border-radius: 8px;
 }
 .chat-first-layout .chat-page .composer .composer-row .composer-send-btn:disabled {
   background: var(--vf-soft);

@@ -35,6 +35,29 @@ test("mode selection has one keyboard stop and no duplicate accessible icon labe
   }
 });
 
+test("the same pixel glyph stays decorative in controls and labelled in history", async () => {
+  const { ChatModeIcon, ModeLinkIcon } = await vite.ssrLoadModule("/src/components/ChatModeIcon.tsx");
+  const silhouettes = new Set();
+  for (const [mode, slug, label] of [
+    ["science_agent", "agent", "Agent"],
+    ["science_expert", "scientist", "Scientist"],
+    ["researcher", "researcher", "Researcher"],
+  ]) {
+    const glyph = renderToStaticMarkup(createElement(ChatModeIcon, { mode }));
+    assert.match(glyph, /role="img"/);
+    assert.ok(glyph.includes('aria-label="' + label + '"'));
+    assert.match(glyph, /viewBox="0 0 16 16"/);
+    const link = renderToStaticMarkup(createElement(ModeLinkIcon, { slug }));
+    assert.match(link, /aria-hidden="true"/);
+    assert.doesNotMatch(link, /aria-label=|role="img"|<image\b/);
+    const path = glyph.match(/<path[^>]* d="([^"]+)"/)?.[1];
+    assert.ok(path && link.includes(path));
+    silhouettes.add(path);
+  }
+  assert.equal(silhouettes.size, 3);
+  assert.equal(renderToStaticMarkup(createElement(ModeLinkIcon, { slug: "missing" })), "");
+});
+
 test("only a measured context meter exposes numeric ARIA attributes", async () => {
   const { ContextUsageRing } = await vite.ssrLoadModule("/src/components/ContextUsageRing.tsx");
   const unknown = renderToStaticMarkup(createElement(ContextUsageRing, { lang: "en" }));
@@ -104,5 +127,41 @@ test("completed example cards follow the workspace language in both modes", asyn
     const html = renderToStaticMarkup(createElement(CompletedExamples, { mode, lang }));
     assert.deepEqual([...html.matchAll(/<strong>([^<]+)<\/strong>/g)].map(match => match[1]), titles);
     assert.ok(html.includes(`<small>${detail}</small>`));
+  }
+});
+
+test("the five visible Scientist stages are readable without their tooltips", async () => {
+  const { ScientistWelcome } = await vite.ssrLoadModule("/src/components/ScientistWelcome.tsx");
+  for (const [lang, stages] of [
+    ["zh", ["立项", "规划", "实施", "验收", "交付"]],
+    ["en", ["Define", "Plan", "Run", "Assess", "Deliver"]],
+  ]) {
+    const html = renderToStaticMarkup(createElement(ScientistWelcome, { lang, disabled: false, onExample() {} }));
+    const process = html.split("</ol>")[0];
+    assert.deepEqual([...process.matchAll(/<strong>([^<]+)<\/strong>/g)].map(m => m[1]), stages);
+  }
+});
+
+test("the research landing page labels its illustration and preserves the local Scientist restriction", async () => {
+  const { HomePage } = await vite.ssrLoadModule("/src/pages/HomePage.tsx");
+  const { LanguageProvider } = await vite.ssrLoadModule("/src/lib/i18n.tsx");
+  for (const [lang, labels] of [
+    ["zh", ["α 螺旋", "β 折叠", "环区"]],
+    ["en", ["α-helix", "β-sheet", "Loop"]],
+  ]) {
+    for (const scientistAvailable of [true, false]) {
+      const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/" + lang + "/" },
+        createElement(LanguageProvider, null, createElement(HomePage, { scientistAvailable }))));
+      const diagram = html.match(/<figure\b[\s\S]*?<\/figure>/)?.[0];
+      assert.ok(diagram);
+      assert.match(diagram, /alt="[^"]*1CRN[^"]*"/);
+      assert.match(diagram, /href="https:\/\/www.rcsb.org\/structure\/1CRN"/);
+      assert.match(diagram, /<svg class="landing-leaders" aria-hidden="true"/);
+      for (const text of labels) assert.ok(diagram.includes(">" + text + "</span>"));
+      for (const mode of ["agent", "scientist", "researcher"]) {
+        const href = 'href="/' + lang + '/agent/chat?mode=' + mode + '"';
+        assert.equal(html.includes(href), mode !== "scientist" || scientistAvailable);
+      }
+    }
   }
 });

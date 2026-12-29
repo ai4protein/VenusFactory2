@@ -22,8 +22,8 @@ const MODELS = [
 
 const COPY = {
   en: {
-    title: "Recursive Self-improvement AI Agents for Protein Engineering",
-    lede: "Ask a question about a protein, run a prediction, or bring your own data to develop and evaluate a model.",
+    title: "AI research workspace for protein engineering",
+    lede: "Search the literature, run predictions, or use your own data to develop and evaluate models.",
     academic: "Free for academic use", credit: "Request extra credits", maintained: "Shanghai Jiao Tong University · Shanghai Innovation Institute",
     nav: "Main navigation", chat: "Chat", models: "Model Plaza", papers: "Publications", manual: "Manual", start: "Start a chat", paper: "Read the paper",
     helix: "α-helix", sheet: "β-sheet", loop: "Loop", residues: "46 residues",
@@ -39,16 +39,16 @@ const COPY = {
     cases: "Browse RSI projects", pubLabel: "AI4Protein", licence: "Non-commercial license", back: "Back to top",
   },
   zh: {
-    title: "面向蛋白质工程的递归自改进 AI 智能体",
-    lede: "围绕一个蛋白质提问、运行预测，或带上自己的数据，开发并评估新模型。",
+    title: "面向蛋白质工程的 AI 科研工作台",
+    lede: "查阅文献、运行预测，或使用自己的数据开发和评估模型。",
     academic: "学术免费使用", credit: "申请额外额度", maintained: "上海交通大学 · 上海创智学院",
     nav: "主导航", chat: "对话", models: "模型广场", papers: "研究论文", manual: "使用手册", start: "开始对话", paper: "阅读论文",
     helix: "α 螺旋", sheet: "β 折叠", loop: "环区", residues: "46 个残基",
     structureAlt: "Crambin 带状结构，来自 PDB 1CRN，青绿色为螺旋，金色为折叠，灰蓝色为环区",
     modes: "研究模式", local: "仅本地可用",
-    agentTitle: "探索一个问题", agentLead: "在对话中查询数据库、调用工具，并解读分析结果。",
-    scientistTitle: "开发新方法", scientistLead: "提供研究目标与数据，跟进实验、修订和评审过程。",
-    researcherTitle: "获取蛋白质报告", researcherLead: "综合文献、数据库记录与预测结果，生成带引用的研究报告。",
+    agentTitle: "提问与分析", agentLead: "查询数据库，调用工具并解读分析结果。",
+    scientistTitle: "开发新方法", scientistLead: "设定目标，跟踪每轮实验、调整和评审。",
+    researcherTitle: "获取蛋白质报告", researcherLead: "整合文献与预测结果，生成含引用的报告。",
     featured: "精选模型", browse: "全部模型",
     loopLabel: "Scientist · 递归自改进", loopTitle: "Scientist 如何开展研究",
     loopLead: "根据每轮实验结果调整下一轮计划。项目仓库可打包为 ZIP 下载，包含代码、评估依据和研究报告。",
@@ -172,13 +172,13 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
     </header>
 
     <main>
-      <section className="landing-sky" aria-labelledby="landing-title">
+      <section className="landing-intro" aria-labelledby="landing-title">
         <div className="landing-hero landing-wrap">
           <div className="landing-hero-copy">
             <p className="landing-eyebrow">AI4Protein</p>
             <h1 id="landing-title" aria-label={t.title}>
-              {lang === "en" ? <>Recursive Self-improvement<br />AI Agents for <em>Protein Engineering</em></>
-                : <>面向蛋白质工程的<br /><em>递归自改进</em> AI 智能体</>}
+              {lang === "en" ? <>AI research workspace<br />for <em>protein engineering</em></>
+                : <>面向蛋白质工程的<br /><em>AI 科研工作台</em></>}
             </h1>
             <p className="landing-lede">{t.lede}</p>
             <div className="landing-actions">
@@ -192,16 +192,26 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
             </div>
           </div>
           <figure className="landing-science">
-            <div className="landing-projection">
+            <div className="landing-structure">
+              <svg className="landing-registration" aria-hidden="true" viewBox="0 0 500 320">
+                <path d="M12 24V12h12m452 0h12v12M12 296v12h12m452 0h12v-12" />
+                <path d="M239 12h22M239 308h22" />
+              </svg>
               <img src={proteinFigure} width={868} height={697} alt={t.structureAlt} loading="eager" />
+              <svg className="landing-leaders" aria-hidden="true" viewBox="0 0 500 320" fill="none">
+                <path d="M125 117 82 74H16 M324 114 365 63H464 M365 220 409 264H482" />
+                <rect x="121.5" y="113.5" width="7" height="7" />
+                <rect x="320.5" y="110.5" width="7" height="7" />
+                <rect x="361.5" y="216.5" width="7" height="7" />
+              </svg>
+              <span className="landing-helix">{t.helix}</span>
+              <span className="landing-sheet">{t.sheet}</span>
+              <span className="landing-loop-label">{t.loop}</span>
             </div>
             <figcaption>
-              <a href="https://www.rcsb.org/structure/1CRN" target="_blank" rel="noreferrer">Crambin · 1CRN<Arrow diagonal /></a>
+              <a href="https://www.rcsb.org/structure/1CRN" target="_blank" rel="noreferrer">Crambin · PDB 1CRN<Arrow diagonal /></a>
               <span>{t.residues}</span>
             </figcaption>
-            <div className="landing-legend">
-              <span>{t.helix}</span><span>{t.sheet}</span><span>{t.loop}</span>
-            </div>
           </figure>
         </div>
       </section>

@@ -29,7 +29,12 @@ export function CompletedExamples({ mode, lang }: { mode: "scientist" | "researc
   return <section className="completed-examples" aria-label={language ? "结果样例" : "Completed examples"}>
     <h2>{language ? "结果样例" : "Completed examples"}</h2>
     <div className="completed-example-cards">{examples[mode].map(example => <button type="button" key={example.id} onClick={() => setSelected(example)}>
-      <span className="example-book" aria-hidden="true">▤</span><span><strong>{example.title[language]}</strong><small>{example.detail[language]}</small></span><span aria-hidden="true">↗</span>
+      <span className="example-book" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M5 2h7l4 4v10a2 2 0 0 1-2 2H5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5 2ZM11.5 2v4.5H16M7 10h5.5M7 13.5h4" />
+        </svg>
+      </span>
+      <span><strong>{example.title[language]}</strong><small>{example.detail[language]}</small></span><span aria-hidden="true">↗</span>
     </button>)}</div>
     {selected && createPortal(<ExampleReader key={selected.id} example={selected} lang={lang} onClose={() => setSelected(null)}/>, document.body)}
   </section>;

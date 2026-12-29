@@ -16,7 +16,7 @@ export function NewChatButton({ lang, onNavigate }: { lang: string; onNavigate: 
     window.addEventListener(OPEN_NEW_CHAT, start);
     return () => window.removeEventListener(OPEN_NEW_CHAT, start);
   }, [start]);
-  return <button type="button" className="app-sidebar-link" aria-label={label} title={label}
+  return <button type="button" className="app-sidebar-link app-sidebar-new" aria-label={label} title={label}
     onPointerEnter={() => warmPage("ChatPage")} onFocus={() => warmPage("ChatPage")} onClick={start}>
     <SidebarIcon name="newChat"/>
     <span>{label}</span>
