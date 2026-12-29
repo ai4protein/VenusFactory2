@@ -1,0 +1,80 @@
+{
+  "review": "Identity and calendar feasibility only. No query scores, decisions or labels.",
+  "output_sha256": "eac33c2c9449b49f6f1a25db62e0a433fcc2f53c44b4a416357f90971568e4f9",
+  "projected_before_duplicates_and_earlier_general_inventories": 180772,
+  "distinct_unassigned": 147055,
+  "probes": [
+    {
+      "cutoff": 2000,
+      "policy": "balanced",
+      "candidates": [
+        620,
+        720
+      ],
+      "shared": 484,
+      "allocated": [
+        473,
+        197
+      ],
+      "historical": [
+        288,
+        154
+      ]
+    },
+    {
+      "cutoff": 2000,
+      "policy": "priority",
+      "candidates": [
+        620,
+        720
+      ],
+      "shared": 484,
+      "allocated": [
+        473,
+        197
+      ],
+      "historical": [
+        288,
+        154
+      ]
+    },
+    {
+      "cutoff": 2001,
+      "policy": "balanced",
+      "candidates": [
+        701,
+        615
+      ],
+      "shared": 492,
+      "allocated": [
+        500,
+        161
+      ],
+      "historical": [
+        324,
+        110
+      ]
+    },
+    {
+      "cutoff": 2001,
+      "policy": "priority",
+      "candidates": [
+        701,
+        615
+      ],
+      "shared": 492,
+      "allocated": [
+        500,
+        160
+      ],
+      "historical": [
+        324,
+        110
+      ]
+    }
+  ],
+  "choice": {
+    "cutoff": 2001,
+    "policy": "balanced"
+  }
+}
