@@ -8,6 +8,7 @@ import sys
 import transfer_study as study
 import transfer_log as delivery
 import handoff_collect as acquisition
+import handoff_assignment as pairing
 from handoff_population import ROOT, PRIOR
 import blind
 import stop_receipt
@@ -49,7 +50,10 @@ def method():
     n = acquisition.layout(roster)
     count = Counter(str(p) for _, p, _ in roster["plan"]["groups"])
     need(count["0"] >= 36 and count["1"] >= 128)
+    roster_check = pairing.ready()
     pin = [
+        pairing.BINDING,
+        pairing.OUTPUT,
         *(ROOT / k for k in CODE),
         *(PRIOR / k for k in RESTRICTION),
         acquisition.LOCK,
@@ -60,6 +64,7 @@ def method():
         teaching=teaching,
         files=blind.signature(pin),
         journals=count,
+        qualified=roster_check["counts"],
         scheduled=n,
         requests=96,
         reserve_for_successor=24,
@@ -101,6 +106,7 @@ def freeze():
         not_exported(phase)
         virgin(delivery.directory(phase))
     virgin(PLAN)
+    pairing.ready()
     need(delivery.directory(FIRST) != writers.RESERVED)
     need(len(writers.prepare()) == 4)
     writers.check_environment()
