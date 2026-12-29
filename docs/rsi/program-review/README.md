@@ -10,7 +10,9 @@ feedback. No change to the deployed decision policy follows.
 
 The [preceding experiment](../decision-updaters/README.md) recorded
 27 adoptions in 27 assessable decisions about newly written programs.
-Here separate authors saw evidence for the programs before choosing.
+Here separate authors wrote rules to review programs. The rules
+saw the evidence for each offer at decision time. Authors had no
+access to held cases.
 The three actions were to keep the incumbent, adopt the submitted
 program or restore its most recently displaced predecessor. These were
 real [earlier submissions](../decision-updaters/programs.json). We
