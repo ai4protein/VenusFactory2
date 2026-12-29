@@ -12,9 +12,11 @@ import json
 import sqlite3
 import threading
 import time
+import weakref
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any
 
 from logger import get_logger
 
@@ -42,7 +44,8 @@ _PERSISTABLE_KEYS: frozenset[str] = frozenset({
     "ui_lang", "sub_report_rewrite_comment", "auto_execute", "skipped_steps",
     # research
     "research_sections", "research_idx", "search_idx",
-    "current_search_results", "research_sub_reports",
+    "current_search_results", "current_search_identities", "current_search_coverage",
+    "research_sub_reports",
     # conversation
     "dialogue_memory", "history", "conversation_log", "tool_executions",
     "temp_files", "latest_tool_output_file",
@@ -197,6 +200,10 @@ def session_has_content(state: dict[str, Any]) -> bool:
     }
 
 
+class _SessionConnection(sqlite3.Connection):
+    """A weak-referenceable handle for a worker thread."""
+
+
 class SqliteBackend:
     """Thread-safe SQLite K-V backend for session persistence.
 
@@ -212,6 +219,8 @@ class SqliteBackend:
         self._db_path = db_path
         Path(db_path).parent.mkdir(parents=True, exist_ok=True)
         self._tls = threading.local()
+        self._workers: weakref.WeakSet[_SessionConnection] = weakref.WeakSet()
+        self._closed = False
         # Retain a long-lived "primary" connection + lock for backward-compat
         # (older tests / callers reach into backend._conn / backend._lock).
         # New code paths must use _get_conn() instead.
@@ -243,13 +252,33 @@ class SqliteBackend:
         """Return a per-thread connection (created lazily). Auto-commit mode."""
         conn = getattr(self._tls, "conn", None)
         if conn is None:
-            conn = sqlite3.connect(
-                self._db_path, check_same_thread=False, isolation_level=None
-            )
-            conn.execute("PRAGMA journal_mode=WAL")
-            conn.execute("PRAGMA busy_timeout=5000")
-            self._tls.conn = conn
+            with self._lock:
+                if self._closed:
+                    raise sqlite3.ProgrammingError("The session database is closed")
+                conn = sqlite3.connect(
+                    self._db_path, check_same_thread=False, isolation_level=None,
+                    factory=_SessionConnection,
+                )
+                try:
+                    conn.execute("PRAGMA journal_mode=WAL")
+                    conn.execute("PRAGMA busy_timeout=5000")
+                except Exception:
+                    conn.close()
+                    raise
+                self._workers.add(conn)
+                self._tls.conn = conn
         return conn
+
+    def close(self) -> None:
+        """Close all handles after the caller has drained outstanding work."""
+        with self._lock:
+            if self._closed:
+                return
+            self._closed = True
+            for conn in list(self._workers):
+                conn.close()
+            self._conn.close()
+            self._tls = threading.local()
 
     def upsert(self, session_id: str, owner_key: str, payload: dict) -> None:
         now = time.time()
@@ -271,7 +300,7 @@ class SqliteBackend:
         row = self._get_conn().execute("SELECT last_accessed FROM sessions WHERE session_id=?", (session_id,)).fetchone()
         return row[0] if row else None
 
-    def load(self, session_id: str) -> Optional[dict]:
+    def load(self, session_id: str) -> dict | None:
         conn = self._get_conn()
         row = conn.execute(
             "SELECT data FROM sessions WHERE session_id = ?",
@@ -289,7 +318,7 @@ class SqliteBackend:
         conn = self._get_conn()
         conn.execute("DELETE FROM sessions WHERE session_id = ?", (session_id,))
 
-    def list_ids(self, owner_key: Optional[str] = None) -> list[str]:
+    def list_ids(self, owner_key: str | None = None) -> list[str]:
         conn = self._get_conn()
         if owner_key is None:
             rows = conn.execute(
@@ -311,7 +340,7 @@ class SqliteBackend:
         return cur.rowcount or 0
 
     # ------------------------------------------------------------------ new API
-    def peek_owner(self, session_id: str) -> Optional[str]:
+    def peek_owner(self, session_id: str) -> str | None:
         """Return owner_key for a session without rebuilding runtime state."""
         conn = self._get_conn()
         row = conn.execute(
@@ -319,7 +348,7 @@ class SqliteBackend:
         ).fetchone()
         return row[0] if row else None
 
-    def list_summaries(self, owner_key: Optional[str] = None, *, extra_session_ids=()) -> list[dict]:
+    def list_summaries(self, owner_key: str | None = None, *, extra_session_ids=()) -> list[dict]:
         """Lightweight summary listing. Parses minimal fields from data JSON
         without rebuilding any runtime state. Sorted newest-first.
         """
@@ -395,7 +424,7 @@ class SessionStore:
         await asyncio.to_thread(self._backend.upsert, sid, owner, persistable_state(state))
         self._mem_revision[sid] = await asyncio.to_thread(self._backend.revision, sid)
 
-    async def get(self, session_id: str) -> Optional[dict[str, Any]]:
+    async def get(self, session_id: str) -> dict[str, Any] | None:
         revision = await asyncio.to_thread(self._backend.revision, session_id)
         async with self._lock:
             if self._mem_revision.get(session_id) != revision:
@@ -447,7 +476,7 @@ class SessionStore:
             self._mem_last_accessed.pop(session_id, None)
         await asyncio.to_thread(self._backend.delete, session_id)
 
-    async def list_ids(self, owner_key: Optional[str] = None) -> list[str]:
+    async def list_ids(self, owner_key: str | None = None) -> list[str]:
         # DB is the source of truth for ownership; mem is a hot cache. We rely on
         # SqliteBackend.list_ids to filter by owner. Then we union in any mem-only
         # sessions (e.g. just created, not yet persisted) that match the filter.
@@ -466,7 +495,7 @@ class SessionStore:
         return ordered
 
     # ------------------------------------------------------------------ new API
-    async def peek_owner(self, session_id: str) -> Optional[str]:
+    async def peek_owner(self, session_id: str) -> str | None:
         """Resolve the owner_key for a session without rebuilding runtime state.
 
         Checks the in-memory cache first, then falls back to the SQLite backend.
@@ -479,7 +508,7 @@ class SessionStore:
             return owner or None
         return await asyncio.to_thread(self._backend.peek_owner, session_id)
 
-    async def list_summaries(self, owner_key: Optional[str] = None, *, extra_session_ids=()) -> list[dict]:
+    async def list_summaries(self, owner_key: str | None = None, *, extra_session_ids=()) -> list[dict]:
         """Return lightweight per-session summaries (no runtime rebuild).
 
         Includes mem-only sessions that have not been persisted yet so callers

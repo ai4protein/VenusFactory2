@@ -142,8 +142,11 @@ async def run_long_report(payload, update, *, service_cache=None, checkpoint=Non
                                   'model_id': payload['model_id'], 'attempts': 0, 'draft': '', 'length': 0})
     if checkpoint and checkpoint.get('workflow') == 'specialist_research_v2':
         state = copy.deepcopy(checkpoint)
-        if state.get('phase') in {'chapters', 'reviewing', 'completed', 'incomplete'}: state['collection_complete'] = True
-        state.pop('status', None); state.pop('message', None); state.pop('stop_reason', None)
+        if state.get('phase') in {'chapters', 'reviewing', 'completed', 'incomplete'}:
+            state['collection_complete'] = True
+        state.pop('status', None)
+        state.pop('message', None)
+        state.pop('stop_reason', None)
         state['model_call_limit'] = report_model_call_limit(checkpoint)
         # Legacy checkpoints cannot distinguish collection and writer failures.
         state.setdefault('collection_partial', bool(state.get('partial')))
@@ -194,25 +197,31 @@ async def run_long_report(payload, update, *, service_cache=None, checkpoint=Non
         with receipt_scope(state, publish):
             base = await research.run_research(payload, collect_update, synthesize=False, model_call=model_call,
                                                service_cache=service_cache, **input_options)
-        state.update(base); state['collection_complete'] = True
+        state.update(base)
+        state['collection_complete'] = True
         state['collection_partial'] = bool(base.get('partial'))
     state['phase'] = 'chapters'
     base_sources = list(state['sources'])
     entry = research.reference_entry(base_sources, state.get('protein', {}).get('accession', ''))
     identity_text = ' '.join(str(state.get('protein', {}).get(k, '')) for k in ('name', 'organism', 'accession')).strip() or payload.get('protein') or 'unidentified protein'
     def add(rows):
+        if rows and all(row.get('kind') in {'literature', 'web'} for row in rows):
+            return research.store_topic_sources(state, rows, 96)
         found = []
         for row in rows:
             old = next((s for s in state['sources'] if s.get('url') and s['url'] == row.get('url')), None)
             if old:
-                found.append(old); continue
+                found.append(old)
+                continue
             if len(state['sources']) >= 96:
                 break
             saved = {**row, 'id': 'S' + str(len(state['sources'])+1), 'retrieved': datetime.now(timezone.utc).isoformat()}
-            state['sources'].append(saved); found.append(saved)
+            state['sources'].append(saved)
+            found.append(saved)
         return found
     if entry and 'structure' in payload['analyses'] and not any(s['id'] == 'structure_metadata' and s['status'] in {'completed', 'empty'} for s in state['steps']):
-        state['steps'].append({'id': 'structure_metadata', 'status': 'running', 'message': ''}); publish()
+        state['steps'].append({'id': 'structure_metadata', 'status': 'running', 'message': ''})
+        publish()
         records = await structure_evidence(entry)
         base_sources += add(records)
         state['steps'][-1].update(status='completed' if records else 'empty', message=str(len(records)))
@@ -268,30 +277,39 @@ async def run_long_report(payload, update, *, service_cache=None, checkpoint=Non
     async def specialist(index, specification):
         identity, en, zh, remit, terms = specification
         chapter = state['chapters'][index]
-        if chapter_ready(chapter, state['sources']) or (chapter.get('draft_status') == 'completed' and chapter.get('draft')): return
+        if chapter_ready(chapter, state['sources']) or (chapter.get('draft_status') == 'completed' and chapter.get('draft')):
+            return
         async with semaphore:
-            chapter.update(status='searching', started=time.time()); publish()
+            chapter.update(status='searching', started=time.time())
+            publish()
             retrieved = topic_sources(chapter)
             retrieval = []
+
+            def record(tool, rows):
+                kept = add(rows)
+                retrieved.extend(kept)
+                retrieval.append({'tool': tool, **research.search_retention(rows, kept)})
+
             if 'literature' in payload['analyses'] or 'engineering' in payload['analyses']:
                 query = chapter.get('literature_query') or research.literature_topic_query(entry, identity_text, terms)
                 chapter['literature_query'] = query
                 try:
                     with receipt_scope(state, publish, 'chapter:' + identity + ':literature'):
-                        retrieved += add(await research.literature(query))
-                    retrieval.append({'tool': 'literature', 'status': 'completed'})
+                        record('literature', await research.literature(query))
                 except Exception:
                     retrieval.append({'tool': 'literature', 'status': 'unavailable'})
             if 'web' in payload['analyses']:
                 chapter['web_query'] = (identity_text + ' ' + terms)[:300]
                 try:
-                    retrieved += add(await research.web_search(chapter['web_query'])); retrieval.append({'tool': 'web', 'status': 'completed'})
+                    record('web', await research.web_search(chapter['web_query']))
                 except Exception:
                     retrieval.append({'tool': 'web', 'status': 'unavailable'})
             # Retain the exact retrieved evidence for deterministic resume.
-            chapter['topic_source_ids'] = list(dict.fromkeys(s['id'] for s in retrieved))
+            retrieved = research.merge_topic_sources(retrieved)
+            chapter['topic_source_ids'] = [s['id'] for s in retrieved]
             evidence = selected_evidence(index, identity, terms, retrieved)
-            chapter.update(status='writing', retrieval=retrieval, source_ids=[s['id'] for s in evidence]); publish()
+            chapter.update(status='writing', retrieval=retrieval, source_ids=[s['id'] for s in evidence])
+            publish()
             from .research_chapter_context import chapter_bundle
             bundle = chapter_bundle(state, payload, chapter, remit, evidence)
             chapter['evidence_sha256'] = value_digest(bundle['sources'])
@@ -315,7 +333,8 @@ async def run_long_report(payload, update, *, service_cache=None, checkpoint=Non
                 remember_chapter(chapter, draft, audit, truncated)
                 chapter.update(draft=draft, audit=audit, length=audit['length'])
                 if incomplete_chapter(audit, truncated, bool(evidence)):
-                    chapter.update(status='revising'); publish()
+                    chapter.update(status='revising')
+                    publish()
                     # One bounded revision per specialist; no fabricated padding is allowed.
                     revision = {'role': 'user', 'content': 'Revise the chapter using only the evidence above. Retain supported details relevant to the research question; remove unsupported claims rather than adding filler. Correct unsupported citations; preserve uncertainty. Return the full revised chapter. Use square brackets exactly as in these allowed citations: ' + ', '.join('['+identity+']' for identity in chapter['source_ids']) + '. Validation feedback: ' + json.dumps(audit) + '. Do not emit raw protein sequences; refer to the verified FASTA. Prior draft:\n' + draft[:12000]}
                     revised, revision_truncated = await model_call(payload['model_id'], [*messages, revision], 6000, attempt=chapter)
@@ -335,7 +354,8 @@ async def run_long_report(payload, update, *, service_cache=None, checkpoint=Non
             state['report'] = assemble(state, lang)
             publish()
     await asyncio.gather(*(specialist(i, spec) for i, spec in enumerate(CHAPTERS)))
-    state['phase'] = 'reviewing'; publish()
+    state['phase'] = 'reviewing'
+    publish()
     candidates = [c for c in state["chapters"] if c.get("draft_status") == "completed" or chapter_ready(c, state["sources"])]
     receipts = await review_documents(state, payload, [chapter_document(c) for c in candidates], model_call, publish,
                                      recovery_reserve=min(12, state["model_call_limit"] // 4))
@@ -347,7 +367,9 @@ async def run_long_report(payload, update, *, service_cache=None, checkpoint=Non
     completed = sum(chapter_ready(c, state["sources"]) for c in state["chapters"])
     state['completed_chapters'] = completed
     state['minimum_met'] = completed >= MINIMUM_CHAPTERS
-    state['partial'] = bool(state.get('collection_partial')) or completed != len(state["chapters"])
+    lost_sources = any(r.get('code') == 'evidence_capacity'
+                       for c in state['chapters'] for r in c.get('retrieval', []))
+    state['partial'] = bool(state.get('collection_partial')) or lost_sources or completed != len(state["chapters"])
     if state["minimum_met"]:
         await review_editor(state, payload, model_call, publish)
     else:

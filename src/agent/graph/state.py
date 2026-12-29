@@ -34,6 +34,8 @@ class AgentState(TypedDict):
     research_idx: int
     search_idx: int
     current_search_results: list[str]
+    current_search_identities: list[list[str]]
+    current_search_coverage: list[str]
     research_sub_reports: list[str]
 
     # Clarification state

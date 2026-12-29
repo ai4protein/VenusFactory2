@@ -1,12 +1,16 @@
 """Literature, database and web retrieval for principal-investigator reports."""
 from __future__ import annotations
 
+import concurrent.futures as futures
 import json
+import re
+from contextvars import copy_context
 
 from langchain_core.messages import HumanMessage
 
 from agent.graph.search_results import _extract_deepsearch_data as _extract_deepsearch_data
-from agent.graph.search_results import search_outcome
+from agent.graph.search_results import confirmed_empty, search_outcome
+from agent.graph.section_evidence import components, reference_keys
 from config import get_config
 from logger import get_logger
 from mcp_tools.common.citations import (
@@ -77,8 +81,8 @@ def _fetch_literature_for_pi(user_text: str, max_results: int = None) -> tuple:
             lines.append(f"[{i}] {title}. {authors}. {year}. {url}")
         return ("\n".join(lines) if lines else "", tool_input, raw_out)
 
-    except Exception as e:
-        _logger.warning("PI literature_search failed: %s", e)
+    except Exception:
+        _logger.warning("PI literature search failed")
         return empty
 
 
@@ -100,7 +104,6 @@ def _refine_query_for_search(user_text: str, max_len: int = 80) -> str:
     3. Drop stop-words and prepositions.
     4. Cap at max_len chars.
     """
-    import re
     t = (user_text or "").strip()
     if not t:
         return ""
@@ -197,7 +200,128 @@ def _translate_user_query_to_english(user_text: str, llm) -> str:
     return ""
 
 
-def _run_section_search(query: str, max_results: int = None, mode: str = "full") -> tuple:
+def _failed_search(kind: str) -> str:
+    # Exception text can contain the user's query or provider credentials.
+    return json.dumps({"success": False, "status": "error", "error": {"type": kind}})
+
+
+def _invoke_search(tool, arguments: dict) -> str:
+    if tool is None:
+        return _failed_search("ToolUnavailable")
+    try:
+        value = tool.invoke(arguments)
+        raw = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+        # Preserve malformed code units as JSON escapes in the tool receipt.
+        # The decoder checks individual records before they enter a citation.
+        return raw.encode("utf-8", errors="backslashreplace").decode("utf-8")
+    except PermissionError:
+        return _failed_search("PermissionDenied")
+    except TimeoutError:
+        return _failed_search("Timeout")
+    except Exception:
+        return _failed_search("QueryError")
+
+
+def _collect_searches(tools: dict, plan: list) -> tuple[dict, list, bool]:
+    """One result per requested source, in plan order, with a shared collection deadline."""
+    if not plan:
+        return {}, [], False
+
+    pool = futures.ThreadPoolExecutor(max_workers=min(6, len(plan)))
+    jobs = {}
+    received = {}
+    try:
+        for name, arguments in plan:
+            # Request-scoped restrictions need their own copy in each worker.
+            task = pool.submit(copy_context().run, _invoke_search, tools.get(name), arguments)
+            jobs[task] = (name, arguments)
+        try:
+            for task in futures.as_completed(jobs, timeout=120):
+                name, _ = jobs[task]
+                try:
+                    received[name] = task.result()
+                except Exception:
+                    received[name] = _failed_search("QueryError")
+        except futures.TimeoutError:
+            # The iterator, not just an individual future, can time out.
+            for task, (name, _) in jobs.items():
+                if name not in received:
+                    task.cancel()
+                    received[name] = _failed_search("Timeout")
+    finally:
+        # Already running calls stop at their provider timeouts. They cannot
+        # update the returned evidence or cause a second dispatch.
+        pool.shutdown(wait=False, cancel_futures=True)
+
+    found = {}
+    logged = []
+    empty = True
+    for name, arguments in plan:
+        raw = received[name]
+        result = search_outcome(raw)
+        if result.ok and not result.items and not confirmed_empty(raw):
+            raw = _failed_search("UnusableResponse")
+            result = search_outcome(raw)
+        empty = empty and result.ok and not result.items
+        found[name] = result.items
+        logged.append((name, arguments, raw))
+    return found, logged, empty
+
+
+def _publication_ids(row: dict) -> set:
+    """Match explicit bibliographic identifiers across hosts, ignoring placeholder values."""
+    ids = set()
+    doi = str(row.get("doi") or "").strip().casefold()
+    for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "http://dx.doi.org/", "doi:"):
+        if doi.startswith(prefix):
+            doi = doi[len(prefix):].strip()
+            break
+    if re.fullmatch(r"10\.[0-9]+/\S+", doi):
+        ids.add(("doi", doi))
+    pmid = str(row.get("pmid") or "").strip().lstrip("0")
+    if pmid.isascii() and pmid.isdecimal():
+        ids.add(("pmid", pmid))
+    return ids
+
+
+def _merge_records(found: dict, names: list, limit: int, displayed_urls: set, *,
+                   publications=False, identities=None) -> list:
+    """Keep source priority and all aliases of every displayed record."""
+    records = []
+    groups = []
+    for name in names:
+        for item in found[name]:
+            record = {"title": item} if isinstance(item, str) else item
+            link = record.get("url") or record.get("link") or record.get("html_url")
+            url = link.strip() if isinstance(link, str) else ""
+            if url and url in displayed_urls:
+                continue
+            ids = _publication_ids(record) if publications else set()
+            if ids and not (record.get("title") or record.get("citation") or "").strip():
+                kind, value = min(ids)
+                record = {**record, "title": f"{kind.upper()} {value}"}
+            if url:
+                ids.add(("url", url))
+                record = {**record, "url": url}
+            if not ids:
+                ids.add(("record", json.dumps(record, sort_keys=True, ensure_ascii=False)))
+            records.append(record)
+            groups.append(ids)
+
+    merged = []
+    for index, aliases in components(groups):
+        if len(merged) >= limit:
+            break
+        merged.append(records[index])
+        displayed_urls.update(value for kind, value in aliases if kind == "url")
+        if identities is not None:
+            identities.append(reference_keys(aliases))
+    return merged
+
+
+def _run_section_search(
+    query: str, max_results: int = None, mode: str = "full", *, identities=None,
+) -> tuple:
     """Per-section deep-research: parallel-invoke literature + web sources,
     merge/dedupe, then fall back to structural-DB metadata if empty.
 
@@ -205,8 +329,6 @@ def _run_section_search(query: str, max_results: int = None, mode: str = "full")
       - ``full``: PubMed + S2 + arXiv + bioRxiv + configured web routes
       - ``lite``: PubMed + Semantic Scholar + configured web routes (Expert timeline-friendly)
     """
-    import concurrent.futures as _cf
-
     if max_results is None:
         max_results = SEARCH_MAX_RESULTS
     query = (query or "").strip()[:80]
@@ -220,7 +342,6 @@ def _run_section_search(query: str, max_results: int = None, mode: str = "full")
         return ([], [])
 
     sections: list = []
-    logged: list = []
 
     if (mode or "full").strip().lower() == "lite":
         LITERATURE = ["query_pubmed", "query_semantic_scholar"]
@@ -231,75 +352,22 @@ def _run_section_search(query: str, max_results: int = None, mode: str = "full")
     plan = [(tn, {"query": query, "max_results": max_results})
             for tn in LITERATURE + WEB]
 
-    def _invoke(tn, ti):
-        tool = tools_dict.get(tn)
-        if not tool:
-            return (tn, ti, json.dumps({"success": False, "error": "tool not available"}))
-        try:
-            _logger.info("PI section invoking (parallel): %s with %s", tn, ti)
-            out = tool.invoke(ti)
-            raw = out if isinstance(out, str) else json.dumps(out, ensure_ascii=False)
-            return (tn, ti, raw)
-        except Exception as e:
-            return (tn, ti, json.dumps({"success": False, "error": str(e)}))
-
-    results_by_tool: dict = {}
-    with _cf.ThreadPoolExecutor(max_workers=min(6, len(plan))) as ex:
-        futures = {ex.submit(_invoke, tn, ti): (tn, ti) for tn, ti in plan}
-        for fut in _cf.as_completed(futures, timeout=120):
-            try:
-                tn, ti, raw = fut.result()
-                results_by_tool[tn] = raw
-                logged.append((tn, ti, raw))
-            except Exception:
-                pass
-
-    # Merge literature across all 4 sources, dedupe by URL/DOI/PMID/title
-    lit_refs: list = []
-    for tn in LITERATURE:
-        lit_refs.extend(_parse_results(results_by_tool.get(tn, "")))
-    seen = set()
-    deduped_lit = []
-    for r in lit_refs:
-        if isinstance(r, dict):
-            k = (r.get("url") or r.get("doi") or r.get("pmid") or r.get("title") or str(id(r)))[:120]
-        else:
-            k = str(r)[:120]
-        if k in seen:
-            continue
-        seen.add(k)
-        deduped_lit.append(r)
+    results, logged, confirmed_miss = _collect_searches(tools_dict, plan)
+    displayed = set()
+    deduped_lit = _merge_records(results, LITERATURE, max_results * 2, displayed,
+                                  publications=True, identities=identities)
     if deduped_lit:
         lines = _format_literature_for_reading(deduped_lit, max_n=max_results * 2, abstract_max=400)
         if lines:
             sections.extend(lines)
 
-    # Merge web across both sources
-    web_refs: list = []
-    for tn in WEB:
-        web_refs.extend(_parse_results(results_by_tool.get(tn, "")))
-    seen = set()
-    deduped_web = []
-    for r in web_refs:
-        if isinstance(r, dict):
-            k = (r.get("url") or r.get("link") or r.get("title") or str(id(r)))[:120]
-        else:
-            k = str(r)[:120]
-        if k in seen:
-            continue
-        seen.add(k)
-        deduped_web.append(r)
+    deduped_web = _merge_records(results, WEB, max_results * 2, displayed, identities=identities)
     if deduped_web:
         lines = _format_web_for_reading(deduped_web, max_n=max_results * 2, snippet_max=300)
         if lines:
             sections.extend(lines)
 
-    # Structural / sequence-database fallback when literature + web returned
-    # nothing. Detect identifier patterns in the query (4-char PDB IDs,
-    # UniProt accessions, common gene names) and call the corresponding
-    # metadata endpoint directly. This is what a senior researcher would do:
-    # if no paper exists for "5XJH", at least look up the RCSB metadata.
-    if not sections:
+    if not sections and confirmed_miss:
         try:
             db_sections = _pi_database_fallback(query, tools_dict)
             if db_sections:
@@ -307,9 +375,8 @@ def _run_section_search(query: str, max_results: int = None, mode: str = "full")
                 logged.append(("__db_fallback__",
                               {"query": query, "via": "_pi_database_fallback"},
                               json.dumps({"sections_added": len(db_sections)})))
-        except Exception as e:
-            logged.append(("__db_fallback__", {"query": query},
-                          json.dumps({"success": False, "error": str(e)})))
+        except Exception:
+            logged.append(("__db_fallback__", {"query": query}, _failed_search("QueryError")))
 
     if not sections:
         return ([], logged)
@@ -445,8 +512,6 @@ def _fetch_search_for_pi_report(user_text: str, max_results: int = None, llm=Non
     - DB metadata fallback: RCSB/UniProt/HPA/STRING when bio identifiers
       are present in the prompt
     """
-    import concurrent.futures as _cf
-
     if max_results is None:
         max_results = SEARCH_MAX_RESULTS
 
@@ -460,41 +525,13 @@ def _fetch_search_for_pi_report(user_text: str, max_results: int = None, llm=Non
     if not query:
         return ("", [])
 
+    logged = []
     try:
         from mcp_tools.tools.tools_agent_hub import get_tools
         tools = get_tools()
         tools_dict = {getattr(t, "name", ""): t for t in tools}
 
         sections: list = []
-        logged: list = []
-
-        def _invoke_one(tool_name: str, tool_input: dict) -> tuple:
-            """Invoke a single search tool; return (tool_name, input, raw_str)."""
-            tool = tools_dict.get(tool_name)
-            if not tool:
-                return (tool_name, tool_input, json.dumps({"success": False, "error": "tool not available"}))
-            try:
-                _logger.info("PI deep-research invoking: %s with %s", tool_name, tool_input)
-                out = tool.invoke(tool_input)
-                raw = out if isinstance(out, str) else json.dumps(out, ensure_ascii=False)
-                return (tool_name, tool_input, raw)
-            except Exception as e:
-                _logger.warning("PI %s failed: %s", tool_name, e)
-                return (tool_name, tool_input, json.dumps({"success": False, "error": str(e)}))
-
-        def _dedupe(items: list, key_fn) -> list:
-            seen = set()
-            out = []
-            for it in items:
-                try:
-                    k = key_fn(it)
-                except Exception:
-                    k = id(it)
-                if k in seen:
-                    continue
-                seen.add(k)
-                out.append(it)
-            return out
 
         # Build the parallel invocation plan
         LITERATURE = ["query_pubmed", "query_semantic_scholar", "query_arxiv", "query_biorxiv"]
@@ -510,86 +547,52 @@ def _fetch_search_for_pi_report(user_text: str, max_results: int = None, llm=Non
         if any(kw.lower() in user_text.lower() for kw in FDA_KEYWORDS) and "query_fda" in tools_dict:
             plan.append(("query_fda", {"query": query, "max_results": max_results}))
 
-        # Parallel execution — bounded concurrency to be polite to upstream
-        # rate limits but not so slow that everything is serialized.
-        results_by_tool: dict[str, str] = {}
-        with _cf.ThreadPoolExecutor(max_workers=min(6, len(plan))) as ex:
-            futures = {ex.submit(_invoke_one, tn, ti): (tn, ti) for tn, ti in plan}
-            for fut in _cf.as_completed(futures, timeout=120):
-                try:
-                    tn, ti, raw = fut.result()
-                    results_by_tool[tn] = raw
-                    logged.append((tn, ti, raw))
-                except _cf.TimeoutError:
-                    pass
-                except Exception:
-                    pass
-
-        # Merge literature across PubMed + S2 + arXiv + bioRxiv
-        lit_refs: list = []
-        for tn in LITERATURE:
-            lit_refs.extend(_parse_results(results_by_tool.get(tn, "")))
-        lit_refs = _dedupe(lit_refs, lambda r: (
-            (r.get("url") or r.get("doi") or r.get("pmid") or r.get("title") or "")[:120]
-            if isinstance(r, dict) else str(r)[:120]
-        ))
+        results, logged, confirmed_miss = _collect_searches(tools_dict, plan)
+        displayed = set()
+        next_index = 1
+        lit_refs = _merge_records(results, LITERATURE, max_results * 2, displayed, publications=True)
         if lit_refs:
-            lines = _format_literature_citations(lit_refs[: max_results * 2], max_n=max_results * 2)
+            lines = _format_literature_citations(lit_refs, max_n=max_results * 2)
             if lines:
-                productive = [t for t in LITERATURE if _parse_results(results_by_tool.get(t, ""))]
+                productive = [t for t in LITERATURE if results[t]]
                 source_tag = ", ".join(t.replace("query_", "") for t in productive) or "literature"
-                sections.append(f"**Literature ({source_tag}; cite as [1], [2], ...)**\n" + "\n".join(lines))
+                sections.append(f"**Literature ({source_tag})**\n" + "\n".join(lines))
+                next_index += len(lines)
 
-        # Merge web across configured web routes
-        web_refs: list = []
-        for tn in WEB:
-            web_refs.extend(_parse_results(results_by_tool.get(tn, "")))
-        web_refs = _dedupe(web_refs, lambda r: (
-            (r.get("url") or r.get("link") or r.get("title") or "")[:120]
-            if isinstance(r, dict) else str(r)[:120]
-        ))
+        web_refs = _merge_records(results, WEB, max_results * 2, displayed)
         if web_refs:
-            lines = _format_web_citations(web_refs[: max_results * 2], max_n=max_results * 2)
+            lines = _format_web_citations(web_refs, max_n=max_results * 2, start=next_index)
             if lines:
-                productive_web = [t for t in WEB if _parse_results(results_by_tool.get(t, ""))]
+                productive_web = [t for t in WEB if results[t]]
                 source_tag = ", ".join(t.replace("query_", "") for t in productive_web) or "web"
-                sections.append(f"**Web ({source_tag}; cite as [1], [2], ...)**\n" + "\n".join(lines))
+                sections.append(f"**Web ({source_tag})**\n" + "\n".join(lines))
+                next_index += len(lines)
 
-        # Merge datasets across GitHub + HuggingFace
-        ds_refs: list = []
-        for tn in DATASETS:
-            ds_refs.extend(_parse_results(results_by_tool.get(tn, "")))
-        ds_refs = _dedupe(ds_refs, lambda r: (
-            (r.get("url") or r.get("html_url") or r.get("id") or r.get("name") or "")[:120]
-            if isinstance(r, dict) else str(r)[:120]
-        ))
+        ds_refs = _merge_records(results, DATASETS, max_results * 2, displayed)
         if ds_refs:
-            lines = _format_dataset_citations(ds_refs[: max_results * 2], max_n=max_results * 2)
+            lines = _format_dataset_citations(ds_refs, max_n=max_results * 2, start=next_index)
             if lines:
-                productive_ds = [t for t in DATASETS if _parse_results(results_by_tool.get(t, ""))]
+                productive_ds = [t for t in DATASETS if results[t]]
                 source_tag = ", ".join(t.replace("query_", "") for t in productive_ds) or "datasets"
-                sections.append(f"**Datasets ({source_tag}; cite as [1], [2], ...)**\n" + "\n".join(lines))
+                sections.append(f"**Datasets ({source_tag})**\n" + "\n".join(lines))
+                next_index += len(lines)
 
         # FDA (when triggered)
-        if "query_fda" in results_by_tool:
-            fda_refs = _parse_results(results_by_tool["query_fda"])
+        if "query_fda" in results:
+            fda_refs = results["query_fda"]
             if fda_refs:
                 fda_lines = []
                 for r in fda_refs[:max_results]:
                     if isinstance(r, dict):
                         nm = r.get("title") or r.get("name") or r.get("brand_name") or "FDA record"
                         url = r.get("url") or r.get("link") or ""
-                        fda_lines.append(f"- [{nm}]({url})" if url else f"- {nm}")
+                        label = f"[{nm}]({url})" if url else nm
+                        fda_lines.append(f"[{next_index}] {label}")
+                        next_index += 1
                 if fda_lines:
                     sections.append("**FDA (drug/clinical context)**\n" + "\n".join(fda_lines))
 
-        # Structural / functional database fallback: when literature + web
-        # + dataset search all returned nothing useful, parse the ORIGINAL
-        # user query (not the truncated keyword form) for identifier
-        # patterns and call the corresponding metadata endpoint. This is
-        # what gets the report substantive content for prompts like
-        # "Search for PDB 5XJH" where no paper indexes the PDB ID directly.
-        if not sections:
+        if not sections and confirmed_miss:
             try:
                 db_sections = _pi_database_fallback(user_text, tools_dict)
                 if db_sections:
@@ -602,18 +605,16 @@ def _fetch_search_for_pi_report(user_text: str, max_results: int = None, llm=Non
                         {"query": user_text},
                         json.dumps({"sections_added": len(db_sections)}),
                     ))
-            except Exception as e:
-                _logger.warning("PI DB fallback failed: %s", e)
-                logged.append((
-                    "__db_fallback__",
-                    {"query": user_text},
-                    json.dumps({"success": False, "error": str(e)}),
-                ))
+            except Exception:
+                logged.append(("__db_fallback__", {"query": user_text}, _failed_search("QueryError")))
+                return ("Search incomplete.", logged)
 
         if not sections:
-            return ("No search results.", logged)
+            return ("No search results." if confirmed_miss else "Search incomplete.", logged)
         intro = "References from search (use [1], [2], etc. in your report):\n\n"
+        if any(not search_outcome(raw).ok for _, _, raw in logged):
+            intro = "Search incomplete. Some sources were unavailable.\n\n" + intro
         return (intro + "\n\n".join(sections), logged)
-    except Exception as e:
-        _logger.warning("PI report search failed: %s", e)
-        return ("", [])
+    except Exception:
+        _logger.warning("PI report search incomplete")
+        return ("Search incomplete.", logged)

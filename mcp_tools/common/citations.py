@@ -35,7 +35,7 @@ def _format_literature_for_reading(refs: list, max_n: int = 5, abstract_max: int
     Only shows available fields, no NA or empty values.
     """
     out = []
-    for i, r in enumerate((refs or [])[:max_n], 1):
+    for r in (refs or [])[:max_n]:
         if not isinstance(r, dict):
             continue
         title = (r.get("title") or r.get("citation") or "No title").strip()
@@ -66,10 +66,10 @@ def _format_literature_for_reading(refs: list, max_n: int = 5, abstract_max: int
         out.append(line)
     return out
 
-def _format_web_citations(results: list, max_n: int = 5) -> list:
+def _format_web_citations(results: list, max_n: int = 5, *, start: int = 1) -> list:
     """Format web search results as [n] [title](url) for PI citations (Markdown link format)."""
     out = []
-    for i, r in enumerate((results or [])[:max_n], 1):
+    for i, r in enumerate((results or [])[:max_n], start):
         if isinstance(r, dict):
             title = (r.get("title") or r.get("snippet") or str(r)).strip()
             url = r.get("url") or ""
@@ -101,10 +101,10 @@ def _format_web_for_reading(results: list, max_n: int = 5, snippet_max: int = 30
             out.append(f"[{i}] {str(r)}")
     return out
 
-def _format_dataset_citations(datasets: list, max_n: int = 5) -> list:
+def _format_dataset_citations(datasets: list, max_n: int = 5, *, start: int = 1) -> list:
     """Format dataset search results as [n] [title](url) for PI citations (Markdown link format)."""
     out = []
-    for i, d in enumerate((datasets or [])[:max_n], 1):
+    for i, d in enumerate((datasets or [])[:max_n], start):
         if not isinstance(d, dict):
             continue
         title = (d.get("title") or "Untitled").strip()

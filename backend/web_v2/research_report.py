@@ -7,7 +7,7 @@ import html
 import json
 import os
 import re
-from urllib.parse import urlsplit, quote
+from urllib.parse import urlsplit
 
 import httpx
 from mcp_tools.tools.runtime_tool_policy import is_online_mode
@@ -221,9 +221,12 @@ def knowledge_plan(entry, scopes):
     planned = [('ensembl', 'query_ensembl', {'operation': 'lookup', 'identifier': gene, 'species': species})]
     if organism.get('taxonId') == 9606 and re.fullmatch(r'ENSG[0-9]{11}', gene) and set(scopes) & {'function', 'variants', 'interactions', 'engineering'}:
         resources = ['diseases', 'drugs']
-        if set(scopes) & {'function', 'interactions'}: resources.append('expression')
-        if 'variants' in scopes: resources.append('genetic_constraint')
-        if 'engineering' in scopes: resources.append('tractability')
+        if set(scopes) & {'function', 'interactions'}:
+            resources.append('expression')
+        if 'variants' in scopes:
+            resources.append('genetic_constraint')
+        if 'engineering' in scopes:
+            resources.append('tractability')
         planned += [('opentargets_' + resource, 'query_opentargets',
                      {'operation': 'target', 'identifier': gene, 'resource': resource, 'limit': 5})
                     for resource in resources]
@@ -239,6 +242,73 @@ def literature_arguments(query):
 async def literature(query):
     obj = await knowledge_tool('query_europepmc', literature_arguments(query))
     return literature_records(obj)
+
+
+def store_search_sources(sources, rows, limit, *, protected=()):
+    """Keep citation IDs stable and return one usable record per exact search URL."""
+    kept = {}
+    for row in rows:
+        url = row.get('url')
+        matches = [s for s in sources if url and s.get('url') == url
+                   and s.get('kind') in {'literature', 'web'}]
+        old = next((s for s in matches if s['kind'] == 'literature'), matches[0] if matches else None)
+        promote = old is not None and old['kind'] == 'web' and row.get('kind') == 'literature'
+        if old is None or (promote and old['id'] in protected):
+            # A bound snippet cannot be rewritten under an existing review receipt.
+            if len(sources) >= limit:
+                continue
+            number = len(sources) + 1
+            while any(s.get('id') == f'S{number}' for s in sources):
+                number += 1
+            old = {**row, 'id': f'S{number}', 'retrieved': row.get('retrieved') or datetime.now(timezone.utc).isoformat()}
+            sources.append(old)
+        elif old['id'] not in protected and (old['kind'], old.get('provider')) != (row.get('kind'), row.get('provider')):
+            # Preserve provenance without mixing snippets or provider fields into an article.
+            other = old if promote else row
+            fields = ('kind', 'provider', 'source', 'title', 'url', 'evidence_level', 'aliases')
+            alias = {k: other[k] for k in fields if k in other}
+            aliases = list(old.get('source_aliases', []))
+            for existing in row.get('source_aliases', []):
+                if existing not in aliases:
+                    aliases.append(existing)
+            if alias not in aliases:
+                aliases.append(alias)
+            if promote:
+                replacement = {**row, 'id': old['id'], 'retrieved': row.get('retrieved') or datetime.now(timezone.utc).isoformat()}
+                old.clear()
+                old.update(replacement)
+            old['source_aliases'] = aliases
+        kept[('url', url) if url else ('id', old['id'])] = old
+    return list(kept.values())
+
+
+def store_topic_sources(state, rows, limit):
+    """Entries referenced by drafts, past reviews or topic checkpoints are immutable."""
+    protected = {sid for chapter in state.get('chapters', [])
+                 for version in [chapter, *chapter.get('evidence_history', [])]
+                 for field in ('source_ids', 'topic_source_ids') for sid in version.get(field, [])}
+    return store_search_sources(state['sources'], rows, limit, protected=protected)
+
+
+def merge_topic_sources(rows):
+    """Use the article for an exact shared URL without rewriting historical citations."""
+    selected = {}
+    for row in rows:
+        search_url = row.get('url') if row.get('kind') in {'web', 'literature'} else None
+        key = ('url', search_url) if search_url else ('id', row['id'])
+        if key not in selected or (selected[key].get('kind') == 'web' and row.get('kind') == 'literature'):
+            selected[key] = row
+    return list(selected.values())
+
+
+def search_retention(rows, kept):
+    """Count distinct returned records actually available as sources."""
+    expected = len({row.get('url') or i for i, row in enumerate(rows)})
+    count = len({s.get('url') or s['id'] for s in kept})
+    if count < expected:
+        return {'status': 'partial' if count else 'unavailable', 'code': 'evidence_capacity',
+                'count': count, 'omitted': expected - count}
+    return {'status': 'completed' if count else 'empty', 'count': count}
 
 
 def literature_records(obj):
@@ -474,7 +544,8 @@ async def run_research(payload, update, *, synthesize=True, model_call=None, ser
     def step(key, status, message=''):
         old = next((x for x in steps if x['id'] == key), None)
         if old is None:
-            old = {'id': key}; steps.append(old)
+            old = {'id': key}
+            steps.append(old)
         old.update(status=status, message=message)
         publish()
     def add(rows):
@@ -486,8 +557,16 @@ async def run_research(payload, update, *, synthesize=True, model_call=None, ser
         step(key, 'running')
         try:
             rows = await fn()
-            add(rows)
-            step(key, 'completed' if rows else 'empty', str(len(rows)))
+            if key.startswith(('literature_', 'web_')):
+                result = search_retention(rows, store_search_sources(sources, rows, 48))
+                message = str(result['count'])
+                if result.get('omitted'):
+                    state['partial'] = True
+                    message += '/' + str(result['count'] + result['omitted'])
+                step(key, result['status'], message)
+            else:
+                add(rows)
+                step(key, 'completed' if rows else 'empty', str(len(rows)))
         except Exception:
             state['partial'] = True
             step(key, 'unavailable', 'Source temporarily unavailable')
@@ -518,7 +597,8 @@ async def run_research(payload, update, *, synthesize=True, model_call=None, ser
         if payload.get('pdb_id'):
             from mcp_tools.tools.database.rcsb.research_target import load_pdb_target
             target = await load_pdb_target(payload['pdb_id'], structure_chain)
-            card = target['protein']; state['protein'] = card
+            card = target['protein']
+            state['protein'] = card
             sequence, structure_pdb, structure_chain = target['sequence'], target['structure_pdb'], target['structure_chain']
             source_chain, accession = target['source_chain'], card['accession']
             protein = card['name'] + ' (' + card['organism'] + ')'
@@ -588,7 +668,8 @@ async def run_research(payload, update, *, synthesize=True, model_call=None, ser
             step('plan', 'partial', 'Using protein and selected topics for search')
     else:
         step('plan', 'completed')
-    state['queries'] = queries; publish()
+    state['queries'] = queries
+    publish()
     if any(s in scopes for s in ('literature', 'engineering')) and protein != 'unidentified protein':
         planned_literature = literature_queries(entry, protein, queries)
         state['literature_queries'] = planned_literature
@@ -655,8 +736,10 @@ async def run_research(payload, update, *, synthesize=True, model_call=None, ser
                 state['partial'] = True
                 return
             evidence = public_services.source(row)
-            if evidence: add([evidence])
-            if row['status'] in {'pending', 'unavailable'}: state['partial'] = True
+            if evidence:
+                add([evidence])
+            if row['status'] in {'pending', 'unavailable'}:
+                state['partial'] = True
     publish()
     async def model_analysis():
         if 'ai_predictions' in scopes:
@@ -665,26 +748,31 @@ async def run_research(payload, update, *, synthesize=True, model_call=None, ser
             import tempfile
             folder = Path(service_cache).parent/'predictions' if service_cache else Path(tempfile.mkdtemp(prefix='venus-report-predictions-'))
             def prediction_update(rows):
-                state['predictions'] = rows; publish()
+                state['predictions'] = rows
+                publish()
             results = await research_predictions.run_predictions(context, prediction_update, folder)
             for row in results:
-                if row['status'] != 'completed': continue
+                if row['status'] != 'completed':
+                    continue
                 from .research_recovery import prediction_evidence
                 section, source = prediction_evidence(row)
                 sections.append(section)
                 add([source])
             completed = sum(row['status'] == 'completed' for row in results)
             step('ai_predictions', 'completed' if results and completed == len(results) else 'partial' if completed else 'empty', f'{completed}/{len(results)}')
-            if results and completed < len(results): state['partial'] = True
+            if results and completed < len(results):
+                state['partial'] = True
     await asyncio.gather(*(public_analysis(key) for key in remote_ids), model_analysis())
     legacy_topics = EXPENSIVE.intersection(scopes) - {'ai_predictions'}
-    if 'ai_predictions' in scopes: legacy_topics -= {'predict_function', 'residue'}
+    if 'ai_predictions' in scopes:
+        legacy_topics -= {'predict_function', 'residue'}
     for topic in sorted(legacy_topics):
         # Recheck immediately before any local GPU prediction, including a queued mode change.
         validate_scopes([topic])
         step(topic, 'running')
         if not sequence:
-            step(topic, 'empty', 'A sequence is required'); continue
+            step(topic, 'empty', 'A sequence is required')
+            continue
         try:
             from mcp_tools.tools.predict import report_workflows as predictions
             fn = {'mutation': predictions.handle_individual_mutation_prediction, 'predict_function': predictions.handle_individual_function_prediction,
@@ -697,9 +785,11 @@ async def run_research(payload, update, *, synthesize=True, model_call=None, ser
             sections.append({'id': topic, 'title': topic, 'text': str(result)[:30000]})
             step(topic, 'completed')
         except Exception:
-            state['partial'] = True; step(topic, 'unavailable', 'Prediction could not be completed')
+            state['partial'] = True
+            step(topic, 'unavailable', 'Prediction could not be completed')
     state['collection_nonprediction_partial'] = bool(
         identity_partial or
+        any(x['status'] == 'partial' and x['id'].startswith(('literature_', 'web_')) for x in steps) or
         any(x.get('status') in {'unavailable', 'pending'} for x in steps if x['id'] != 'ai_predictions') or
         any(x.get('status') in {'pending', 'unavailable'} for x in state['remote_services']))
     if not synthesize:

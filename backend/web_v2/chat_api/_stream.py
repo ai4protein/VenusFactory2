@@ -23,8 +23,6 @@ from agent.graph.common.streaming import (
     reset_sse_queue,
     sse_config_keys,
 )
-from logger import get_logger
-
 from backend.web_v2.chat_api._hooks_runtime import (
     _dispatch_hook,
     _get_compiled_graph,
@@ -39,6 +37,7 @@ from backend.web_v2.chat_api._shared import (
     clear_agent_gates,
 )
 from backend.web_v2.chat_api._uploads import _archive_conversation, _normalize_uploaded_file
+from logger import get_logger
 
 _logger = get_logger('backend.web_v2.chat_api.stream')
 # Keep strong refs so background graph finishers are not GC'd mid-flight.
@@ -52,6 +51,7 @@ _STREAM_STATE_KEYS: frozenset[str] = frozenset({
     "pi_report", "pi_suggest_steps", "plan", "protein_context",
     "current_step_index", "step_results", "research_sections",
     "research_idx", "search_idx", "current_search_results",
+    "current_search_identities", "current_search_coverage",
     "research_sub_reports", "sub_report_rewrite_comment",
     "auto_execute", "tool_cache", "execution_failed",
     "failed_step", "failed_reason",
@@ -117,7 +117,7 @@ async def _background_finish_graph(
                 break
             try:
                 item = await asyncio.wait_for(astream_q.get(), timeout=1.0)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 if task.done():
                     # Drain any trailing updates after the producer finishes.
                     while True:
@@ -449,6 +449,8 @@ async def _stream_graph(
         "research_idx": 0,
         "search_idx": 0,
         "current_search_results": [],
+        "current_search_identities": [],
+        "current_search_coverage": [],
         "research_sub_reports": list(state.get("research_sub_reports", [])) if skip_research else [],
         "execution_failed": False,
         "failed_step": None,

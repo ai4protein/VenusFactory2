@@ -1,8 +1,8 @@
 import json
+import re
 import sys
 import time
 from pathlib import Path
-from typing import List
 from xml.etree import ElementTree as ET
 
 import requests
@@ -40,6 +40,25 @@ def _pubmed_xml(url, params, root_name):
     return root
 
 
+def _valid_pmid(value):
+    return value.isascii() and value.isdecimal() and bool(value.strip("0"))
+
+
+def _article_doi(record, citation, article):
+    """Read only identifiers for this record, excluding references and corrections."""
+    identifiers = record.findall("{*}PubmedData/{*}ArticleIdList/{*}ArticleId")
+    identifiers += record.findall("{*}PubmedBookData/{*}ArticleIdList/{*}ArticleId")
+    identifiers += citation.findall("{*}ArticleIdList/{*}ArticleId")
+    for element in identifiers + article.findall("{*}ELocationID"):
+        kind = element.get("IdType") or element.get("EIdType", "")
+        if kind.lower() != "doi" or element.get("ValidYN", "Y").upper() != "Y":
+            continue
+        value = _text(element)
+        if re.fullmatch(r"10\.[0-9]+/\S+", value):
+            return value
+    return ""
+
+
 def _pubmed_document(record, limit):
     # Restrict fields to the cited document. Corrections and reference lists
     # can themselves contain identifiers and names.
@@ -55,7 +74,7 @@ def _pubmed_document(record, limit):
     title = (_text(article.find("{*}ArticleTitle"))
              or _text(article.find("{*}VernacularTitle"))
              or _text(article.find("{*}Book/{*}BookTitle")))
-    if not pmid.isascii() or not pmid.isdecimal() or not title:
+    if not _valid_pmid(pmid) or not title:
         return None
 
     authors = []
@@ -82,15 +101,16 @@ def _pubmed_document(record, limit):
     else:
         published = ""
 
-    return pmid, BaseDocument(
-        page_content=abstract,
-        metadata={
-            "source": "pubmed", "title": title,
-            "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
-            "published": published, "published_date": published,
-            "authors": authors, "abstract": abstract,
-        },
-    )
+    metadata = {
+        "source": "pubmed", "title": title, "pmid": pmid,
+        "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+        "published": published, "published_date": published,
+        "authors": authors, "abstract": abstract,
+    }
+    doi = _article_doi(record, citation, article)
+    if doi:
+        metadata["doi"] = doi
+    return pmid, BaseDocument(page_content=abstract, metadata=metadata)
 
 
 def _pubmed_search(
@@ -98,7 +118,7 @@ def _pubmed_search(
     max_results: int = 5,
     max_content_length: int = 10000,
     api_key: str = "",
-) -> List[BaseDocument]:
+) -> list[BaseDocument]:
     """Legacy list API used by multi-source aggregators."""
     try:
         return _lookup_pubmed(query, max_results, max_content_length)
@@ -110,7 +130,7 @@ def _lookup_pubmed(
     query: str,
     max_results: int = 5,
     max_content_length: int = 10000,
-) -> List[BaseDocument]:
+) -> list[BaseDocument]:
     """Fetch PubMed records. A valid search with no matches returns an empty list."""
     if max_results < 1 or max_content_length < 0:
         raise ValueError("Invalid search limits")
@@ -125,7 +145,7 @@ def _lookup_pubmed(
         if count == "0" or (not count and index.find("{*}IdList") is not None):
             return []
         raise ValueError("Missing PubMed identifier list")
-    if not all(item.isascii() and item.isdecimal() for item in ids):
+    if not all(map(_valid_pmid, ids)):
         raise ValueError("Invalid PubMed identifier list")
 
     ids = ids[:max_results]

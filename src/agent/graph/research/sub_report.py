@@ -30,6 +30,31 @@ async def research_sub_report_start_node(state: AgentState, config: RunnableConf
     return {"history": history}
 
 
+def _section_references(rows, coverage, language, *, skipped_queries=0):
+    """Preserve uncertainty in both the writing prompt and the saved section."""
+    zh = language == "zh"
+    lines = []
+    if skipped_queries:
+        unit = "search" if skipped_queries == 1 else "searches"
+        lines.append(
+            f"已达到工具调用上限，本节有 {skipped_queries} 项检索未执行。" if zh else
+            f"The tool-call limit was reached with {skipped_queries} pending {unit} in this section."
+        )
+    if coverage and all(item == "unavailable" for item in coverage):
+        lines.append("本节检索来源不可用。" if zh else "Search sources were unavailable for this section.")
+    elif any(item in ("partial", "unavailable") for item in coverage):
+        lines.append("本节检索不完整，部分来源不可用。" if zh else
+                     "Search coverage was incomplete. Some sources were unavailable.")
+    if "context" in coverage:
+        lines.append("本节包含提供的上下文。" if zh else "This section includes supplied context.")
+    if not lines and not rows:
+        if coverage and all(item == "empty" for item in coverage):
+            return "该小节没有检索结果。" if zh else "No search results for this section."
+        return "本节缺少检索记录。" if zh else "No search record is available for this section."
+    lines.extend(f"[{i}] {item}" for i, item in enumerate(rows, 1))
+    return "\n\n".join(lines)
+
+
 async def research_sub_report_node(state: AgentState, config: RunnableConfig):
     """PI phase 2b: Generate sub-report for the current section after searches are done."""
     chains = config.get("configurable", {}).get("chains", {})
@@ -44,15 +69,11 @@ async def research_sub_report_node(state: AgentState, config: RunnableConfig):
         return {"status": "research_steps_done"}
 
     section = sections[research_idx]
-    # Join all collected results from all queries in this section with sequential numbering [1], [2], ...
-    formatted_refs = []
-    for i, res_item in enumerate(current_search_results, 1):
-        formatted_refs.append(f"[{i}] {res_item}")
-
-    search_results_str = (
-        "\n\n".join(formatted_refs)
-        if formatted_refs
-        else ("该小节没有检索结果。" if ui_lang == "zh" else "No search results for this section.")
+    skipped = 0
+    if state.get("status") == "research_steps_done":
+        skipped = max(0, len(section.get("search_queries", [])) - state.get("search_idx", 0))
+    search_results_str = _section_references(
+        current_search_results, state.get("current_search_coverage", []), ui_lang, skipped_queries=skipped
     )
 
     rewrite_comment = state.get("sub_report_rewrite_comment", "")
@@ -106,7 +127,10 @@ async def research_sub_report_node(state: AgentState, config: RunnableConfig):
                 f"### {title}\n\n**References:**\n{search_results_str}\n\n**Sub-report:**\n{body}"
             )
     except Exception as e:
-        sub_reports.append(_ui_text(ui_lang, "sub_report_failed", section=section["section_name"], error=str(e)))
+        failure = _ui_text(ui_lang, "sub_report_failed", section=section["section_name"], error=str(e))
+        if skipped and not rewrite_mode:
+            failure += f"\n\n**References:**\n{search_results_str}"
+        sub_reports.append(failure)
 
     next_research_idx = research_idx + 1
     has_more_sections = next_research_idx < len(sections)
@@ -140,6 +164,8 @@ async def research_sub_report_node(state: AgentState, config: RunnableConfig):
             "research_idx": next_research_idx,
             "search_idx": 0,
             "current_search_results": [],
+            "current_search_identities": [],
+            "current_search_coverage": [],
             "sub_report_rewrite_comment": "",
             "status": "waiting_for_sub_report_review",
             "waiting_for": "sub_report_review",
@@ -153,6 +179,8 @@ async def research_sub_report_node(state: AgentState, config: RunnableConfig):
         "research_idx": next_research_idx,
         "search_idx": 0,
         "current_search_results": [],
+        "current_search_identities": [],
+        "current_search_coverage": [],
         "sub_report_rewrite_comment": "",
         "status": "research_step_done",
         "waiting_for": None,

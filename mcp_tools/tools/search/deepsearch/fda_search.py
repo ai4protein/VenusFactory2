@@ -4,15 +4,15 @@ import json
 import sys
 import time
 from pathlib import Path
-from typing import Any, List
+from typing import Any
 
 try:
-    from .fda import FDAQuery
+    from .fda.fda_query import FDAQuery, _checked_page
 except ImportError:
     _dir = Path(__file__).resolve().parent
     if _dir.name == "deepsearch" and str(_dir.parents[3]) not in sys.path:
         sys.path.insert(0, str(_dir.parents[3]))
-    from mcp_tools.tools.search.deepsearch.fda import FDAQuery
+    from mcp_tools.tools.search.deepsearch.fda.fda_query import FDAQuery, _checked_page
 
 try:
     from .response_utils import error_response, query_success_response
@@ -22,83 +22,120 @@ except ImportError:
         sys.path.insert(0, str(_dir.parents[3]))
     from mcp_tools.tools.search.deepsearch.response_utils import error_response, query_success_response
 
-
-def _events_to_items(
-    events: List[dict],
-    query: str,
-    max_content_length: int,
-) -> List[dict[str, Any]]:
-    """Map drug/event API results to same shape as label results (source, title, abstract, etc.)."""
-    out: List[dict[str, Any]] = []
-    for entry in events:
-        patient = entry.get("patient") or {}
-        drugs = patient.get("drug") or []
-        reactions = patient.get("reaction") or []
-        drug_name = ""
-        indications: List[str] = []
-        for d in drugs:
-            names = d.get("medicinalproduct") or []
-            if names:
-                drug_name = drug_name or (names[0] if isinstance(names[0], str) else str(names[0]))
-            ind = d.get("drugindication") or []
-            if ind:
-                indications.extend([x if isinstance(x, str) else str(x) for x in ind])
-        reaction_strs: List[str] = []
-        for r in reactions:
-            pt = r.get("reactionmeddrapt")
-            if isinstance(pt, list):
-                reaction_strs.extend(str(x) for x in pt if x is not None)
-            elif pt is not None:
-                reaction_strs.append(str(pt))
-        title = drug_name or f"Adverse event: {query}"
-        abstract_parts = []
-        if indications:
-            abstract_parts.append("Indication: " + "; ".join(indications[:3]))
-        if reaction_strs:
-            abstract_parts.append("Reactions: " + "; ".join(reaction_strs[:5]))
-        if not abstract_parts:
-            abstract_parts.append("FAERS adverse event report.")
-        abstract = " ".join(abstract_parts).replace("\n", " ")
-        if max_content_length and len(abstract) > max_content_length:
-            abstract = abstract[:max_content_length] + "..."
-        receivedate = entry.get("receivedate", "")
-        if len(receivedate) == 8 and receivedate.isdigit():
-            receivedate = f"{receivedate[:4]}-{receivedate[4:6]}-{receivedate[6:]}"
-        out.append({
-            "source": "fda_event",
-            "title": title,
-            "url": "https://open.fda.gov/apis/drug/event/",
-            "authors": [],
-            "published": receivedate,
-            "published_date": receivedate,
-            "abstract": abstract,
-        })
-    return out
+from mcp_tools.tools.search.provider_status import provider_failed
 
 
-def _fda_search(
-    query: str,
-    max_results: int = 5,
-    max_content_length: int = 10000,
-) -> List[dict[str, Any]]:
-    """
-    Search FDA drug data: try drug/label first, then drug/event (adverse events) as fallback.
-    Uses openFDA API; see src/agent/skills/fda/references/drugs.md for search syntax.
+def _rows(page: dict) -> list:
+    if page == {"error": "No results found", "results": []}:
+        return []
+    checked = _checked_page(page)
+    if "error" in checked:
+        raise ValueError("Search did not complete")
+    return checked["results"]
 
-    Args:
-        query: Search query string (e.g. drug name).
-        max_results: Maximum number of results to return.
-        max_content_length: Max length for text fields (truncate if longer).
 
-    Returns:
-        List of dicts with keys: source, title, url, authors, published, abstract.
-    """
-    out: List[dict[str, Any]] = []
+def _strings(value) -> list[str]:
+    if isinstance(value, str):
+        value = [value]
+    return [s.strip() for s in value if isinstance(s, str) and s.strip()] if isinstance(value, list) else []
+
+
+def _date(value) -> str:
+    if not isinstance(value, str):
+        return ""
+    if len(value) == 8 and value.isdigit():
+        return f"{value[:4]}-{value[4:6]}-{value[6:]}"
+    return value
+
+
+def _short(text: str, limit: int) -> str:
+    text = text.replace("\n", " ")
+    return text[:limit] + "..." if limit and len(text) > limit else text
+
+
+def _event(entry, query, limit):
+    patient = entry.get("patient")
+    if not isinstance(patient, dict):
+        return None
+    drugs = patient.get("drug") or []
+    reactions = patient.get("reaction") or []
+    if not isinstance(drugs, list) or not isinstance(reactions, list):
+        return None
+    names, indications, reactions_seen = [], [], []
+    for item in drugs:
+        if isinstance(item, dict):
+            names.extend(_strings(item.get("medicinalproduct")))
+            indications.extend(_strings(item.get("drugindication")))
+    for item in reactions:
+        if isinstance(item, dict):
+            reactions_seen.extend(_strings(item.get("reactionmeddrapt")))
+    if not (names or indications or reactions_seen):
+        return None
+    parts = []
+    if indications:
+        parts.append("Indication: " + "; ".join(indications[:3]))
+    if reactions_seen:
+        parts.append("Reactions: " + "; ".join(reactions_seen[:5]))
+    date = _date(entry.get("receivedate"))
+    return {
+        "source": "fda_event",
+        "title": names[0] if names else f"Adverse event: {query}",
+        "url": "https://open.fda.gov/apis/drug/event/",
+        "authors": [],
+        "published": date,
+        "published_date": date,
+        "abstract": _short(" ".join(parts) or "FAERS adverse event report.", limit),
+    }
+
+
+def _label(entry, query, limit):
+    record = entry.get("openfda")
+    if not isinstance(record, dict):
+        return None
+    names = _strings(record.get("brand_name")) or _strings(record.get("generic_name"))
+    if not names:
+        return None
+    desc = _strings(entry.get("description")) or _strings(entry.get("indications_and_usage"))
+    date = _date(entry.get("effective_time"))
+    url = ""
+    numbers = _strings(record.get("application_number"))
+    if numbers:
+        number = numbers[0].replace("ANDA", "").replace("NDA", "").replace("BLA", "")
+        if number.isascii() and number.isdigit():
+            url = "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=" + number
+    return {
+        "source": "fda",
+        "title": names[0].title(),
+        "url": url,
+        "authors": _strings(record.get("manufacturer_name")),
+        "published": date,
+        "published_date": date,
+        "abstract": _short(desc[0] if desc else "", limit),
+    }
+
+
+def _items(rows, convert, query, length):
+    for row in rows:
+        if not isinstance(row, dict) or provider_failed(row):
+            continue
+        item = convert(row, query, length)
+        if item is not None:
+            yield item
+
+
+def _events_to_items(events: list[dict], query: str, max_content_length: int) -> list[dict[str, Any]]:
+    return list(_items(events, _event, query, max_content_length))
+
+
+def _lookup_fda(query: str, max_results: int, max_content_length: int) -> list[dict[str, Any]]:
+    if (not isinstance(query, str) or not query.strip()
+            or type(max_results) is not int or max_results < 1
+            or type(max_content_length) is not int or max_content_length < 0):
+        raise ValueError("Invalid search parameters")
     fda = FDAQuery()
     query_clean = query.strip()
     query_upper = query_clean.upper()
 
-    # 1) Drug label (drug/label): per drugs.md use openfda.brand_name / openfda.generic_name
     label_searches = [
         f"openfda.generic_name:{query_clean}+OR+openfda.brand_name:{query_clean}",
         f"openfda.generic_name:{query_upper}+OR+openfda.brand_name:{query_upper}",
@@ -106,63 +143,30 @@ def _fda_search(
         f"purpose:*{query_clean}*",
         f"indications_and_usage:*{query_clean}*",
     ]
-    resp: dict = {"results": []}
-    for search_str in label_searches:
-        resp = fda.query("drug", "label", search=search_str, limit=max_results)
-        if "error" in resp:
-            continue
-        if resp.get("results"):
-            break
-    else:
-        resp = resp if "results" in resp else {"results": []}
+    for search_str in dict.fromkeys(label_searches):
+        rows = _rows(fda.query("drug", "label", search=search_str, limit=max_results))
+        if rows:
+            out = list(_items(rows, _label, query_clean, max_content_length))
+            if not out:
+                raise ValueError("No usable records")
+            return out[:max_results]
 
-    if "results" in resp:
-        for entry in resp["results"]:
-            openfda = entry.get("openfda", {})
-            brand_names = openfda.get("brand_name", [])
-            generic_names = openfda.get("generic_name", [])
-            title = ""
-            if brand_names:
-                title = brand_names[0]
-            elif generic_names:
-                title = generic_names[0]
-            if not title:
-                continue
-            abstract_parts = []
-            if "description" in entry and entry["description"]:
-                abstract_parts.append(entry["description"][0])
-            elif "indications_and_usage" in entry and entry["indications_and_usage"]:
-                abstract_parts.append(entry["indications_and_usage"][0])
-            abstract = " ".join(abstract_parts).strip().replace("\n", " ")
-            if max_content_length and len(abstract) > max_content_length:
-                abstract = abstract[:max_content_length] + "..."
-            published = entry.get("effective_time", "")
-            if len(published) == 8 and published.isdigit():
-                published = f"{published[:4]}-{published[4:6]}-{published[6:]}"
-            authors = openfda.get("manufacturer_name", [])
-            url = ""
-            app_nums = openfda.get("application_number", [])
-            if app_nums:
-                url = f"https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo={app_nums[0].replace('NDA', '').replace('ANDA', '').replace('BLA', '')}"
-            out.append({
-                "source": "fda",
-                "title": title.title(),
-                "url": url,
-                "authors": authors,
-                "published": published,
-                "published_date": published,
-                "abstract": abstract,
-            })
+    # Only a confirmed miss permits the existing secondary query.
+    rows = _rows(fda.query_drug_events(query_clean, limit=max_results))
+    out = _events_to_items(rows, query_clean, max_content_length)
+    if rows and not out:
+        raise ValueError("No usable records")
+    return out[:max_results]
 
-    # 2) Fallback: drug adverse events (drug/event), per drugs.md patient.drug.medicinalproduct
-    if not out:
-        event_resp = fda.query_drug_events(query_clean, limit=max_results)
-        if event_resp.get("results"):
-            out = _events_to_items(
-                event_resp["results"], query_clean, max_content_length
-            )[:max_results]
 
-    return out
+def _fda_search(
+    query: str, max_results: int = 5, max_content_length: int = 10000,
+) -> list[dict[str, Any]]:
+    """Retain the list interface for callers that combine multiple providers."""
+    try:
+        return _lookup_fda(query, max_results, max_content_length)
+    except Exception:
+        return []
 
 
 def query_fda(query: str, max_results: int = 5, max_content_length: int = 10000) -> str:
@@ -172,13 +176,14 @@ def query_fda(query: str, max_results: int = 5, max_content_length: int = 10000)
     """
     t0 = time.perf_counter()
     try:
-        results = _fda_search(query, max_results, max_content_length)
+        results = _lookup_fda(query, max_results, max_content_length)
         payload = {"query": query, "count": len(results), "results": results}
         content = json.dumps(payload, ensure_ascii=False, default=str)
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
         return query_success_response(content, query_time_ms=elapsed_ms, source="fda")
-    except Exception as e:
-        return error_response("QueryError", str(e), suggestion="Check network connection or FDA API key.")
+    except Exception:
+        return error_response("QueryError", "The search could not be completed.",
+                              suggestion="Check network connection or FDA API key.")
 
 
 if __name__ == "__main__":
@@ -187,8 +192,7 @@ if __name__ == "__main__":
     parser.add_argument("--query", type=str, default="aspirin", help="Drug name query")
     parser.add_argument("--max_results", type=int, default=5, help="Max results")
     args = parser.parse_args()
-    
+
     print(f"=== query_fda(query='{args.query}', max_results={args.max_results}) ===")
     res = query_fda(args.query, max_results=args.max_results)
     print(res)
-

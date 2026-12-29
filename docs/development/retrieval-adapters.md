@@ -48,8 +48,40 @@ These tests check response keys, file sizes, Unicode previews, error handling, r
 
 See also the [developer guide](../development.md) and [capability administration](../capability-administration.md).
 
+## Parallel report searches
+
+Section searches and report searches use [the same collector](../../src/agent/graph/pi_retrieval.py). It copies the request context into each worker, uses at most six workers per plan and collects responses for up to 120 seconds. It records each source in plan order, including timeouts and unavailable tools. The collector cancels queued calls at the deadline. An already running call can finish at its own provider timeout. Its late response cannot change the returned citations. This deadline covers the parallel collection stage only.
+
+Only a confirmed empty list from every planned source permits the existing metadata fallback. A missing tool, permission denial, timeout or unusable response leaves the search incomplete. A partial search still returns usable references. The timeline distinguishes incomplete coverage, an empty search and context supplied by a restricted runner. The latter never enables a general search.
+
+During a single search, an exact URL that has already been displayed does not occupy a second place in a different group. Literature results also use nonzero numeric PubMed identifiers and normalized DOI strings. Otherwise, identical unlinked records can be collapsed. The provider receipts remain separate. Titles alone cannot establish that two different linked articles are the same paper.
+
 Run the restricted search and timeline integration tests with the graph dependencies and the async pytest plugin installed.
 
 ```bash
-python -B -m pytest -q tests/rsi/test_scientist_evidence.py
+python -B -m pytest -q tests/rsi/test_scientist_evidence.py tests/test_pi_search_delivery.py
+```
+
+## Provider and section boundaries
+
+Use [provider_failed](../../mcp_tools/tools/search/provider_status.py) for explicit error flags, denial messages and failure statuses in provider control fields. Do not inspect the document title, abstract or snippet for words that indicate failure. Each provider still checks its own schema, valid completion statuses and empty-result contract. A successful HTTP response alone cannot establish an empty search.
+
+- The web adapter records each attempted provider. An unavailable provider followed by a working one can yield useful citations with incomplete coverage. The [legacy web entry point](../../mcp_tools/tools/search/source/web_search.py) also accepts document lists and returns its original six fields. It has no channel for reporting missing providers. It matches a title and its URL together, ignoring case in the title, scheme and host. Case differences in a path, query or fragment may denote separate resources and are preserved.
+- JSON providers may return unpaired Unicode surrogates or nonfinite numbers. The graph keeps the receipt as text and withholds only the affected rows from citations. These responses count as incomplete, even when no usable rows remain. A malformed record must not discard an independently usable reference or trigger the empty-search fallback.
+- GitHub and Hugging Face share the [catalogue reader](../../mcp_tools/tools/search/deepsearch/_catalogue.py). A malformed row or an interrupted iterator leaves usable records intact and marks coverage incomplete. Provider authentication and request parameters remain separate.
+- [Section identity](../../src/agent/graph/section_evidence.py) links repeated records by URL, DOI or PMID across queries within a section. The first displayed record represents all linked identifiers, including those discovered later. The checkpoint stores their hashes separately from the rendered text. Old unindexed rows and user-supplied context remain distinct. The history counts per-query hits. The report numbers unique section references.
+- An exhausted search budget ends the current search. A started section retains its available references and states how many queries were skipped. The report states how many sections never started. The limit applies at query entry. A single search can still log several provider receipts. The local configuration may have no limit.
+- [Chapter recovery](../../backend/web_v2/research_recovery.py) associates evidence with the original request. Changed evidence invalidates the chapter's earlier approval and preserves its history. Check incomplete and full reference lists separately.
+
+Exercise these boundaries with the graph and provider dependencies installed. All providers in the following tests use local fixtures.
+
+```bash
+python -B -m pytest -q \
+  tests/test_web_receipts.py tests/test_periodical_receipts.py \
+  tests/test_catalogue_receipts.py tests/test_semantic_scholar_contract.py \
+  tests/test_html_search_receipts.py tests/test_legacy_web_catalogue.py \
+  tests/test_regulatory_receipts.py tests/test_pi_search_delivery.py \
+  tests/test_section_identity.py tests/test_section_search_coverage.py tests/test_search_utf8_delivery.py \
+  tests/test_pi_budget_delivery.py tests/test_report_evidence_status.py \
+  tests/agent/test_session_backend_close.py tests/agent/test_session_store_edges.py
 ```

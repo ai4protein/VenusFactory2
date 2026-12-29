@@ -169,6 +169,8 @@ async def research_plan_node(state: AgentState, config: RunnableConfig):
         "research_idx": 0,
         "search_idx": 0,
         "current_search_results": [],
+        "current_search_identities": [],
+        "current_search_coverage": [],
         "research_sub_reports": [],
         "history": history,
         "ui_lang": ui_lang,
