@@ -1,6 +1,6 @@
 import type { Catalog, ModelCard } from "./modelPlatform";
 
-type Entry = Pick<ModelCard, "id" | "source" | "visibility" | "node_kind" | "model_type" | "available" | "predictable">;
+type Entry = Pick<ModelCard, "id" | "name" | "category" | "source" | "visibility" | "node_kind" | "model_type" | "available" | "predictable">;
 type CatalogPage = Pick<Catalog, "total" | "unavailable_sources" | "unavailable_tools"> & { items: Entry[] };
 
 export type Coverage = {
@@ -19,11 +19,15 @@ export function isUtility(entry: Entry) {
 
 export function publicKind(entry: Entry): keyof Omit<Coverage, 'enabled'> {
   if (entry.source !== 'platform' || entry.visibility !== 'public') throw new Error('Non-public platform entry');
+  if (![entry.id, entry.name, entry.category].every(v => typeof v === "string" && v.trim())
+      || (entry.node_kind !== "model" && entry.node_kind !== "tool")) {
+    throw new Error("Incomplete public catalog record");
+  }
   if (typeof entry.available !== 'boolean' || typeof entry.predictable !== 'boolean') {
     throw new Error('Unknown catalog status');
   }
   if (isUtility(entry)) return 'tools';
-  if (entry.node_kind !== 'model' || !isModelType(entry.model_type)) throw new Error('Unknown model status');
+  if (!isModelType(entry.model_type)) throw new Error('Unknown model status');
   return entry.model_type;
 }
 

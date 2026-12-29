@@ -154,6 +154,23 @@ test("a training dataset can have variants in different server batches", async (
   assert.deepEqual(groups[0].variants.map(v => v.id), ["0", "100"]);
 });
 
+test("the overview, mixed catalog and named filters reject the same malformed public tools", async () => {
+  for (const bad of [
+    { node_kind: undefined }, { node_kind: "other" }, { name: null }, { name: " " },
+    { category: "" }, { id: " " }, { available: "false" }, { predictable: 1 },
+  ]) {
+    const result = page([entry(1, { model_type: "tool", ...bad })]);
+    await assert.rejects(readCoverage(async () => result));
+    assert.throws(() => checkedCatalog(result));
+    for (const platform of [true, false]) {
+      await assert.rejects(modelView(async () => result, "", true, { platform, kind: "inference" }));
+    }
+  }
+  assert.throws(() => checkedCatalog(page([entry(1), entry(1)])));
+  const privateResult = page([entry(2, { source: "personal", visibility: "private", node_kind: undefined })]);
+  assert.equal(checkedCatalog(privateResult), privateResult);
+});
+
 // Bind the named resources to existing registrations. These checks concern
 // routes and labels only. They do not call or certify an external service.
 const tool = path => readFileSync(new URL("../../mcp_tools/tools/" + path, import.meta.url), "utf8");

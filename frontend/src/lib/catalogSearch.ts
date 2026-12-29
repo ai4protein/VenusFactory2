@@ -20,6 +20,14 @@ export function checkedCatalog(result: Catalog) {
       || result.items.some(m => !m || typeof m.id !== "string" || !m.id || typeof m.name !== "string" || !m.name || typeof m.category !== "string" || !m.category)) {
     throw new Error("Invalid catalog response");
   }
+  const seen = new Set<string>();
+  for (const card of result.items) {
+    if (!card.id.trim() || !card.name.trim() || !card.category.trim() || seen.has(card.id)) {
+      throw new Error("Incomplete or duplicate catalog entry");
+    }
+    seen.add(card.id);
+    if (card.source === "platform") publicKind(card);
+  }
   return result;
 }
 
@@ -48,7 +56,7 @@ export async function modelView(
     for (const card of page.items) {
       if (ids.has(card.id)) throw new Error("Catalog changed while loading");
       ids.add(card.id);
-      if (selection.platform) publicKind(card);
+      if (selection.platform && card.source !== "platform") throw new Error("Unexpected catalog source");
       if (selection.kind === "model" || selection.kind === "inference") {
         if (isUtility(card)) continue;
       } else if (selection.kind === "tool" ? !isUtility(card) : selection.kind && selection.kind !== card.model_type) {
