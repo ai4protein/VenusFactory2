@@ -24,6 +24,8 @@ LOCAL = (
     "heading_features.py",
     "heading_capacity.py",
     "test_heading_blind.py",
+    "heading_review.py",
+    "test_heading_review.py",
     "identity.lock",
     "panels.json",
     "baseline.json",
@@ -41,6 +43,8 @@ REFERENCE = (
     "valuation.py",
     "controls.py",
     "feasibility.py",
+    "contrasts.py",
+    "experience.py",
     "succession.py",
     "trial.py",
     "masked.py",
@@ -83,7 +87,10 @@ def specification():
         *(ROOT / k for k in LOCAL),
         *(a.source.b.CITATIONS / k for k in REFERENCE),
         *(a.h.LINKS / k for k in PRIOR),
-        repo / "src/agent/scientist/evidence_lab/paired_memory.py",
+        *(
+            repo / "src/agent/scientist/evidence_lab" / f
+            for f in ("paired_memory.py", "offline_replay.py", "return_policy.py")
+        ),
     ]
     return dict(
         identity=a.seal(),

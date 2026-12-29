@@ -155,6 +155,21 @@ linked adaptation, reassigned adaptation and no adaptation. The effects
 of a revised rule, its ability to use correctly linked feedback, and its
 authority over later decisions are distinct estimands.
 
+Before opening early labels, require a matching [reconstruction
+record](heading_review.py). Verify input source integrity and repeat
+the full private allocation from its projections. Recompute every
+feature independently with a second scalar implementation. Check
+every opening across files, including unused positions, against the
+private permutations and public commitments. This consistency check
+does not reveal retrieval scores to the analysis process. Commit
+the manifest and the independent record before early disclosure.
+The gate must reject a missing or mismatched review. For support on
+later targets, replace terminal matrices with empty slots before the
+rankers run. For the final audit, remove their contents at input as
+well, and require identical decision files. Use the specified seed
+729053 and 57-test denominator for the full family. The old 53-test
+quantile routine does not implement this change.
+
 Keep the same effect thresholds and deletion and block checks. Use the
 same sensitivity analyses, including reversed ranking, alternative
 metrics, held triples, reused and reassigned evidence and the complete

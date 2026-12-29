@@ -3,6 +3,7 @@
 import sys
 
 import heading_blind as b
+import heading_review as review
 import heading_features as f
 import feasibility
 import retrieval
@@ -21,6 +22,12 @@ def inputs(name, item, material):
     disclosed = f.decode(manifest["plan"], name, item["rows"], commitments, manifest["size"])
     y = f.keys(disclosed)
     x = {j: f.panel_without_extra(matrices[j]) for j in y}
+    if name == "support":
+        for j in x:
+            if j >= 224:
+                first, second = x[j]
+                need(len(y[j][1]) == 4)
+                x[j] = first, [*second[:4], None, None, None, None]
     return x, y
 
 
@@ -53,6 +60,7 @@ def assess(material, item):
 
 def check(require=False):
     material = b.public()
+    review.receipt(material[0])
     item = b.load(ANSWER)
     result = assess(material, item)
     need(b.plain(SCREEN).read_bytes() == pack(result))
@@ -64,6 +72,7 @@ def check(require=False):
 def release(pin):
     need(not any(p.exists() or p.is_symlink() for p in (ANSWER, SCREEN)))
     material = b.public()
+    review.receipt(material[0])
     need(f.hexadecimal(pin) and digest(pack(material[0])) == pin)
     item = b.load(b.labels("early"))
     inputs("early", item, material)

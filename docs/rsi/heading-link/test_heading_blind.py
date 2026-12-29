@@ -60,6 +60,8 @@ class Scope(unittest.TestCase):
             if kind == "support":
                 self.assertEqual(len(yy[223][1]), 8)
                 self.assertEqual(len(yy[224][1]), 4)
+                self.assertEqual(xx[224][1][4:], [None] * 4)
+                self.assertEqual(xx[223][1][4:], [5, 6, 7, 8])
             with self.assertRaises(ValueError):
                 c.inputs("early", data, mm)
 
