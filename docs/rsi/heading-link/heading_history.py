@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from io import BytesIO
 import json
 import sys
 
@@ -103,7 +104,7 @@ def audit_index(journals=None):
         raw = screen.read(screen.BUNDLE / (label + ".dat"))
         need(digest(raw) == table[label]["sha256"])
         if label == "numbers":
-            found = ids.intersection(raw.decode("ascii").splitlines())
+            found = ids.intersection(line.rstrip(b"\r\n").decode("ascii") for line in BytesIO(raw))
         else:
             need(len(raw) == 32 * table[label]["n"])
             found = {bytes.fromhex(x) for x in ids}.intersection(
