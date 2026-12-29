@@ -33,6 +33,9 @@ export function ModelPlazaPage() {
   const source = params.get('source') || '', kind = params.get('kind') || '';
   const top = useRef<HTMLDivElement>(null);
   const modelsOnly = kind === 'model' || kind === 'inference';
+  const platformOnly = !mine && source === 'platform';
+  // The unfiltered public list can also split one family between two server pages.
+  const collect = modelsOnly || platformOnly || kind === 'finetuned' || (!mine && !source && !kind);
   const filterKey = JSON.stringify([query, category, source, mine, kind]);
   const [position, setPosition] = useState({ filterKey, page: 0, batch: 0 });
   const { page, batch } = position.filterKey === filterKey ? position : { page: 0, batch: 0 };
@@ -74,7 +77,7 @@ export function ModelPlazaPage() {
   useEffect(() => {
     let alive = true;
     const filters = new URLSearchParams({
-      query: query.trim(), category: modelsOnly ? '' : category, source, mine: String(mine),
+      query: query.trim(), category: collect ? '' : category, source, mine: String(mine),
       kind: modelsOnly ? 'model' : '', model_type: modelsOnly ? '' : kind, limit: String(batchSize),
     });
     const fetchBatch = (offset: number) => {
@@ -84,8 +87,8 @@ export function ModelPlazaPage() {
     setRefreshing(true);
     const timer = setTimeout(async () => {
       try {
-        const result = modelsOnly
-          ? await modelView(fetchBatch, category, kind === 'inference')
+        const result = collect
+          ? await modelView(fetchBatch, category, kind === 'inference', { platform: platformOnly, kind })
           : checkedCatalog(await fetchBatch(batch * batchSize));
         if (alive) setResponse({ key: requestKey, data: result });
       } catch {
@@ -95,7 +98,7 @@ export function ModelPlazaPage() {
       }
     }, query ? 180 : 0);
     return () => { alive = false; clearTimeout(timer); };
-  }, [query, category, source, mine, kind, revision, batch, requestKey, modelsOnly]);
+  }, [query, category, source, mine, kind, revision, batch, requestKey, modelsOnly, collect, platformOnly]);
   useEffect(() => {
     const refresh = () => { if (document.visibilityState !== 'hidden') setRevision(r => r + 1); };
     window.addEventListener('focus', refresh);
@@ -143,7 +146,7 @@ export function ModelPlazaPage() {
     }
   }
   const activePage = Math.max(0, Math.min(page, Math.ceil(groups.length / pageSize) - 1));
-  const hasNext = !modelsOnly && (batch + 1) * batchSize < (catalog?.total || 0);
+  const hasNext = !collect && (batch + 1) * batchSize < (catalog?.total || 0);
   const visibleGroups = groups.slice(activePage * pageSize, (activePage + 1) * pageSize);
   const hasFilters = !!(query || category || source || kind);
   function turnPage(direction: number) {
@@ -214,7 +217,7 @@ export function ModelPlazaPage() {
       </aside>
       <section className="mp-catalog" aria-label={zh ? '搜索结果' : 'Search results'}>
         <div className="px-summary">
-          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : <>{catalog?.total ?? '–'} {modelsOnly ? (zh ? '个模型版本' : 'model variants')
+          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : <>{catalog?.total ?? '–'} {modelsOnly || (kind && kind !== 'tool') ? (zh ? '个模型版本' : 'model variants')
             : kind === 'tool' ? (zh ? '个工具' : 'tools') : (zh ? '个模型与工具' : 'models & tools')}</>}</span>
           {!mine && <div className="mp-task-shortcuts" aria-label={zh ? '常用预测性质' : 'Common properties'}>
             {suggestions.map(([value, en, cn]) => <button key={value} type="button" aria-pressed={query === value}

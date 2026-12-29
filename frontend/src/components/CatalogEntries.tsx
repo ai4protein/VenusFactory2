@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { isUtility } from '../lib/platformCoverage';
 import { unavailableLabel } from '../lib/capabilityAvailability';
 import { categoryNames, sourceNames, type ModelCard } from '../lib/modelPlatform';
 import { inputLabel, outputLabel, type PlazaGroup } from '../lib/plazaGroups';
@@ -13,10 +14,15 @@ function describe({ model: m, variants }: PlazaGroup, zh: boolean) {
     : m.source !== 'platform' ? sourceNames[m.source]?.[zh ? 1 : 0] || m.source
     : categoryNames[m.category]?.[zh ? 1 : 0] || m.category;
   const action = unavailable ? unavailableLabel(m, zh) : m.category === 'foundation' ? (zh ? '微调模型' : 'Fine-tune model')
-    : m.node_kind === 'tool' ? (zh ? '使用工具' : 'Use tool') : (zh ? '使用模型' : 'Use model');
+    : isUtility(m) ? (zh ? '使用工具' : 'Use tool') : (zh ? '使用模型' : 'Use model');
   const description = m.description && m.description !== m.name ? m.description : outputLabel(m, zh);
-  const backbones = variants.length > 1 ? `${variants.length} ${zh ? '种骨干' : 'backbones'}` : '';
-  return { unavailable, meta, action, description, backbones, input: inputLabel(m, zh) };
+  const sameTask = variants.length > 1;
+  const distinct = new Set(variants.map(v => v.backbone?.name)).size === variants.length;
+  const backbones = !sameTask ? '' : distinct
+    ? `${variants.length} ${zh ? '种骨干' : 'backbones'}`
+    : `${variants.length} ${zh ? '个版本' : 'variants'}`;
+  const label = sameTask && m.training_dataset ? (zh ? '微调数据集 · ' : 'Fine-tuning data · ') + meta : meta;
+  return { unavailable, meta: label, action, description, backbones, input: inputLabel(m, zh) };
 }
 
 function EntryName({ value }: { value: string }) {

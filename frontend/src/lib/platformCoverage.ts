@@ -17,6 +17,16 @@ export function isUtility(entry: Entry) {
   return entry.node_kind === "tool" || entry.model_type === "tool";
 }
 
+export function publicKind(entry: Entry): keyof Omit<Coverage, 'enabled'> {
+  if (entry.source !== 'platform' || entry.visibility !== 'public') throw new Error('Non-public platform entry');
+  if (typeof entry.available !== 'boolean' || typeof entry.predictable !== 'boolean') {
+    throw new Error('Unknown catalog status');
+  }
+  if (isUtility(entry)) return 'tools';
+  if (entry.node_kind !== 'model' || !isModelType(entry.model_type)) throw new Error('Unknown model status');
+  return entry.model_type;
+}
+
 export function inferenceEnabled(entry: Entry) {
   return !isUtility(entry) && entry.model_type !== "foundation"
     && entry.available === true && entry.predictable === true;
@@ -39,24 +49,18 @@ export async function readCoverage(readPage: (path: string) => Promise<CatalogPa
     }
     total = page.total;
     for (const entry of page.items) {
-      const { id, node_kind, model_type } = entry;
-      if (entry.source !== "platform" || entry.visibility !== "public" || typeof id !== "string" || !id || seen.has(id)) {
+      const { id } = entry;
+      if (typeof id !== "string" || !id || seen.has(id)) {
         throw new Error("Unverified catalog entry");
       }
       seen.add(id);
-      if (isUtility(entry)) {
-        counts.tools++;
-        continue;
-      }
-      if (node_kind !== "model" || !isModelType(model_type) || typeof entry.available !== "boolean"
-          || typeof entry.predictable !== "boolean") throw new Error("Unknown model status");
-      counts[model_type]++;
+      counts[publicKind(entry)]++;
       if (inferenceEnabled(entry)) counts.enabled++;
     }
   } while (seen.size < total);
   return counts;
 }
 
-function isModelType(value?: string): value is Exclude<keyof Coverage, "enabled" | "tools"> {
+export function isModelType(value?: string): value is Exclude<keyof Coverage, "enabled" | "tools"> {
   return value === "foundation" || value === "pretrained" || value === "finetuned" || value === "trained";
 }

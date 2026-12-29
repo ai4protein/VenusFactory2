@@ -1,5 +1,5 @@
 import type { Catalog } from "./modelPlatform";
-import { inferenceEnabled, isUtility } from "./platformCoverage";
+import { inferenceEnabled, isUtility, publicKind } from "./platformCoverage";
 
 // Match the browser's maxlength even for a pasted link. Never send half
 // of a UTF-16 surrogate pair as a different character to the server.
@@ -13,22 +13,24 @@ export function incompleteCatalog(catalog: Catalog) {
 
 export function checkedCatalog(result: Catalog) {
   if (!result || !Array.isArray(result.items) || !Number.isSafeInteger(result.total)
-      || result.total < result.items.length || !result.categories || typeof result.categories !== "object"
+      || result.total < result.items.length || !result.categories || Array.isArray(result.categories)
+      || typeof result.categories !== "object" || Object.values(result.categories).some(n => !Number.isSafeInteger(n) || n < 0)
       || !Array.isArray(result.unavailable_sources)
       || (result.unavailable_tools !== undefined && !Array.isArray(result.unavailable_tools))
-      || result.items.some(m => !m || typeof m.id !== "string" || !m.id || typeof m.name !== "string")) {
+      || result.items.some(m => !m || typeof m.id !== "string" || !m.id || typeof m.name !== "string" || !m.name || typeof m.category !== "string" || !m.category)) {
     throw new Error("Invalid catalog response");
   }
   return result;
 }
 
 // The older catalog groups six analysis utilities under node_kind=model.
-// Collect explicit model-only views before grouping, so later batches and
+// Collect explicit catalog views before grouping, so later batches and
 // different backbones for the same task remain reachable on the same page.
 export async function modelView(
   read: (offset: number) => Promise<Catalog>,
   category: string,
   enabled: boolean,
+  selection: { platform: boolean; kind: string } = { platform: false, kind: "model" },
 ): Promise<Catalog> {
   const first = checkedCatalog(await read(0));
   const ids = new Set<string>();
@@ -46,7 +48,12 @@ export async function modelView(
     for (const card of page.items) {
       if (ids.has(card.id)) throw new Error("Catalog changed while loading");
       ids.add(card.id);
-      if (isUtility(card)) continue;
+      if (selection.platform) publicKind(card);
+      if (selection.kind === "model" || selection.kind === "inference") {
+        if (isUtility(card)) continue;
+      } else if (selection.kind === "tool" ? !isUtility(card) : selection.kind && selection.kind !== card.model_type) {
+        throw new Error("Unexpected catalog type");
+      }
       if (enabled && !inferenceEnabled(card)) continue;
       categories[card.category] = (categories[card.category] || 0) + 1;
       if (!category || category === card.category) items.push(card);

@@ -300,3 +300,46 @@ test("empty or fallback markup does not masquerade as a manual chapter", async (
     global.fetch = original;
   }
 });
+
+test("model-backed utilities and registered tools agree across cards and table rows", async () => {
+  const { CatalogCard, CatalogTable } = await vite.ssrLoadModule("/src/components/CatalogEntries.tsx");
+  const { groupModels } = await vite.ssrLoadModule("/src/lib/plazaGroups.ts");
+  const open = () => assert.fail("render must be read only");
+  for (const zh of [false, true]) {
+    for (const node_kind of ["model", "tool"]) {
+      const [group] = groupModels([{
+        name: "Index viewer", id: "index", model_type: "tool", node_kind, category: "analysis",
+        visibility: "public", available: true, source: "platform", input_format: "CSV",
+      }]);
+      for (const html of [
+        renderToStaticMarkup(createElement(CatalogCard, { group, open, zh })),
+        renderToStaticMarkup(createElement(CatalogTable, { groups: [group], open, zh })),
+      ]) {
+        assert.ok(html.includes(zh ? "使用工具" : "Use tool"));
+        assert.ok(!html.includes(zh ? "使用模型" : "Use model"));
+      }
+    }
+  }
+});
+
+test("grouped training datasets distinguish variants with the same backbone", async () => {
+  const { CatalogCard, CatalogTable } = await vite.ssrLoadModule("/src/components/CatalogEntries.tsx");
+  const { groupModels } = await vite.ssrLoadModule("/src/lib/plazaGroups.ts");
+  const open = () => assert.fail("render must be read only");
+  const groups = groupModels(["one", "two"].map(id => ({
+    category: "function", adapter: "function", training_dataset: "Index", name: "Method " + id,
+    id, model_type: "finetuned", visibility: "public", available: true, source: "platform",
+    input_format: "CSV", backbone: { name: "shared" },
+  })));
+  assert.equal(groups.length, 1);
+  for (const zh of [false, true]) {
+    for (const html of [
+      renderToStaticMarkup(createElement(CatalogCard, { group: groups[0], open, zh })),
+      renderToStaticMarkup(createElement(CatalogTable, { groups, open, zh })),
+    ]) {
+      assert.ok(html.includes(zh ? "微调数据集" : "Fine-tuning data"));
+      assert.ok(html.includes(zh ? "2 个版本" : "2 variants"));
+      assert.ok(!html.includes(zh ? "2 种骨干" : "2 backbones"));
+    }
+  }
+});

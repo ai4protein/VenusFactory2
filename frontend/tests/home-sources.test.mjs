@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
+import { groupModels } from "../src/lib/plazaGroups.ts";
 import { catalogQuery, checkedCatalog, incompleteCatalog, modelView } from "../src/lib/catalogSearch.ts";
 import { markFailedRoute, needsPageLoad } from "../src/lib/routeRecovery.ts";
 import { readCoverage, variantCount } from "../src/lib/platformCoverage.ts";
@@ -17,7 +18,7 @@ function page(items, other = {}) {
   return { total: items.length, categories: {}, unavailable_sources: [], items, ...other };
 }
 
-test("count weights once, separate gateways and utilities, require both inference flags", async () => {
+test("count catalog IDs once, separate gateways and utilities, require both inference flags", async () => {
   const cards = [
     entry(1), entry(2, { model_type: "foundation" }), entry(3, { model_type: "tool" }),
     entry(4, { node_kind: "tool", model_type: undefined }),
@@ -113,6 +114,44 @@ test("only explicit revisits to a failed code split get a fresh document", () =>
   assert.equal(needsPageLoad("/en/manual/start"), false);
   assert.equal(needsPageLoad("//example.invalid/en/models"), false);
   assert.equal(needsPageLoad("https://example.invalid/en/models"), false);
+});
+
+test("named public filters reject opaque cards and inconsistent scope or item types", async () => {
+  const select = (card, kind) => modelView(async () => page([card]), "", false, { platform: true, kind });
+  for (const bad of [
+    { source: "personal" }, { visibility: "private" }, { node_kind: "unknown" }, { model_type: "" },
+    { predictable: 1 }, { available: "true" }, { category: "" },
+  ]) await assert.rejects(select(entry(1, bad), "model"));
+  await assert.rejects(select(entry(1, { node_kind: "tool", available: undefined }), "tool"));
+  await assert.rejects(readCoverage(async () => page([entry(1, { model_type: "tool", predictable: undefined })])));
+  for (const kind of ["tool", "foundation", "finetuned"]) await assert.rejects(select(entry(4), kind));
+  for (const categories of [[], { custom: -1 }, { custom: "5" }]) {
+    assert.throws(() => checkedCatalog(page([], { categories })));
+  }
+  for (const card of [entry(1, { model_type: "tool" }), entry(2, { node_kind: "tool" })]) {
+    assert.equal((await select(card, "tool")).total, 1);
+  }
+  assert.equal((await select(entry(3), "")).total, 1);
+});
+
+test("a training dataset can have variants in different server batches", async () => {
+  const cards = Array.from({ length: 101 }, (_, i) => entry(i, {
+    model_type: "finetuned", adapter: "function", backbone: { name: "shared" }, training_dataset: i % 100 === 0 ? "Journal" : String(i),
+    category: i % 100 === 0 ? "function" : "custom",
+  }));
+  const offsets = [];
+  const selected = await modelView(async offset => {
+    offsets.push(offset);
+    return page(cards.slice(offset, offset + 100), { total: cards.length });
+  }, "function", false, { platform: true, kind: "finetuned" });
+  assert.deepEqual(offsets, [0, 100]);
+  assert.deepEqual(selected.items.map(v => v.id), ["0", "100"]);
+  assert.equal(selected.total, 2);
+  assert.equal(selected.categories.custom, 99);
+  const groups = groupModels(selected.items);
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].title, "Journal");
+  assert.deepEqual(groups[0].variants.map(v => v.id), ["0", "100"]);
 });
 
 // Bind the named resources to existing registrations. These checks concern

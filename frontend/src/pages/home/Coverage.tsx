@@ -94,7 +94,7 @@ export function CatalogBreakdown({ lang, counts }: { lang: Lang; counts: Coverag
       </LangLink>
     </li>)}</ul>
     <p>{zh
-      ? `不同骨干和权重版本分别计数。目录中有 ${counts.enabled} 个版本启用了推理，实际运行还需满足依赖和额度要求。`
-      : `Backbones and weight variants count separately. The catalog lists ${counts.enabled} entries enabled for inference. Runs also require dependencies and quota.`}</p>
+      ? `按目录配置计数，同一模型的不同骨干或权重可分别列出。目录中有 ${counts.enabled} 个版本启用了推理，实际运行还需满足依赖和额度要求。`
+      : `Each catalog configuration counts once. A model can have several backbones or sets of weights. The catalog lists ${counts.enabled} entries enabled for inference. Runs also require dependencies and quota.`}</p>
   </div>;
 }
