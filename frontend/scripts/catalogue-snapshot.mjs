@@ -1,6 +1,6 @@
 // Run from the frontend directory with Node 24. Inspect stdout before updating
-// src/lib/hostedCatalog.json. Only anonymous public platform totals are emitted.
-import { readCoverage } from "../src/lib/platformCoverage.ts";
+// src/lib/hostedCatalog.json. Retain only public counts, model names and flags.
+import { readPublicCatalog } from "../src/lib/platformCoverage.ts";
 
 const base = "https://venusfactory.bio/api/model-platform";
 let cookie;
@@ -13,5 +13,5 @@ async function page(path) {
   if (issued.length === 1) cookie = issued[0];
   return response.json();
 }
-const counts = await readCoverage(page);
-console.log(JSON.stringify({ date: new Date().toISOString().slice(0, 10), counts }, null, 2));
+const catalog = await readPublicCatalog(page);
+console.log(JSON.stringify({ date: new Date().toISOString().slice(0, 10), ...catalog }, null, 2));

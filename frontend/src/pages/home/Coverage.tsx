@@ -3,16 +3,15 @@ import { Link } from "react-router-dom";
 import { needsPageLoad } from "../../lib/routeRecovery";
 import { LangLink } from "../../components/LangLink";
 import type { Lang } from "../../lib/i18n";
-import { type Coverage, readCoverage, variantCount } from "../../lib/platformCoverage";
+import { type Coverage, type PublicModels, readPublicCatalog, variantCount } from "../../lib/platformCoverage";
 import { profileCatalog } from "../../profiles/intro";
 import hosted from "../../lib/hostedCatalog.json";
 import { inGroup } from "../../lib/sourceDirectory";
 import { Arrow } from "./Arrow";
 
-type Snapshot = { counts: Coverage; date: string; current?: boolean };
+type Snapshot = { counts: Coverage; models: PublicModels; date: string; current?: boolean };
 
-// Remember only the latest successful aggregate in this tab, never the
-// raw page, session identity or responses from personal workspaces.
+// Keep only the last verified public projection in memory in this tab.
 let verified: Snapshot | undefined;
 
 export function usePlatformCoverage() {
@@ -27,8 +26,8 @@ export function usePlatformCoverage() {
     const deadline = window.setTimeout(() => controller.abort(), 20000);
     try {
       const { platform } = await import("../../lib/modelPlatform");
-      const counts = await readCoverage(path => platform(path, { signal: controller.signal }));
-      verified = { counts, current: true, date: new Date().toISOString().slice(0, 10) };
+      const catalog = await readPublicCatalog(path => platform(path, { signal: controller.signal }));
+      verified = { ...catalog, current: true, date: new Date().toISOString().slice(0, 10) };
       setSnapshot(verified);
       setStatus("done");
     } catch {

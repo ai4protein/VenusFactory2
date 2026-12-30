@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "counts": {
     "foundation": 55,
     "pretrained": 22,
@@ -7,5 +7,594 @@
     "trained": 0,
     "enabled": 88,
     "tools": 25
+  },
+  "models": {
+    "foundation": [
+      {
+        "name": "ProSST-4096 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProSST-2048 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProSST-1024 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProSST-512 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProSST-128 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProSST-20 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM2-8M · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM2-35M · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM2-150M · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM2-650M · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM2-3B · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM2-15B · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM-1b · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM-1v-1 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM-1v-2 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM-1v-3 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM-1v-4 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ESM-1v-5 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtBert-uniref50 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtBert-bfd · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtT5-xl-bfd · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtT5-xl-uniref50 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtT5-xxl-uniref50 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtT5-xxl-bfd · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Ankh-base · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Ankh-large · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtSSN-k10_h512 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtSSN-k10_h768 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtSSN-k10_h1280 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtSSN-k20_h512 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtSSN-k20_h768 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtSSN-k20_h1280 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtSSN-k30_h512 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtSSN-k30_h768 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProtSSN-k30_h1280 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "SaProt_650M_AF2 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "SaProt_650M_PDB · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "SaProt_35M_AF2 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProPrime-690M · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "ProPrime-650M-OGT · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_base · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_BPE_50 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_BPE_100 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_BPE_200 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_BPE_400 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_BPE_800 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_BPE_1600 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_BPE_3200 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_Unigram_50 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_Unigram_100 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_Unigram_200 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_Unigram_400 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_Unigram_800 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_Unigram_1600 · Backbone",
+        "enabled": false
+      },
+      {
+        "name": "Deep_Unigram_3200 · Backbone",
+        "enabled": false
+      }
+    ],
+    "pretrained": [
+      {
+        "name": "ProSST-2048",
+        "enabled": true
+      },
+      {
+        "name": "VenusREM (foldseek-based)",
+        "enabled": true
+      },
+      {
+        "name": "VenusPLM",
+        "enabled": true
+      },
+      {
+        "name": "ProSST-20",
+        "enabled": true
+      },
+      {
+        "name": "ProSST-128",
+        "enabled": true
+      },
+      {
+        "name": "ProSST-512",
+        "enabled": true
+      },
+      {
+        "name": "ProSST-1024",
+        "enabled": true
+      },
+      {
+        "name": "ProSST-4096",
+        "enabled": true
+      },
+      {
+        "name": "ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "ESM-1b",
+        "enabled": true
+      },
+      {
+        "name": "ESM-IF1",
+        "enabled": true
+      },
+      {
+        "name": "ESM-1v",
+        "enabled": true
+      },
+      {
+        "name": "SaProt",
+        "enabled": true
+      },
+      {
+        "name": "MIF-ST",
+        "enabled": true
+      },
+      {
+        "name": "ProtSSN",
+        "enabled": true
+      },
+      {
+        "name": "ProteinMPNN",
+        "enabled": true
+      },
+      {
+        "name": "ADMET-AI",
+        "enabled": true
+      },
+      {
+        "name": "LigandMPNN",
+        "enabled": true
+      },
+      {
+        "name": "AntiBMPNN",
+        "enabled": true
+      },
+      {
+        "name": "BindCraft",
+        "enabled": false
+      },
+      {
+        "name": "BoltzGen",
+        "enabled": false
+      },
+      {
+        "name": "DiffDock",
+        "enabled": true
+      }
+    ],
+    "finetuned": [
+      {
+        "name": "VenusVaccine_VirusBinary · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "ProtSolM · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_Act_MP90 · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_VirusBinary · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "ProtSolM · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_Act_MP90 · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_VirusBinary · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "ProtSolM · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_Act_MP90 · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_VirusBinary · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "ProtSolM · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_BindI_MP90 · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_BacteriaBinary · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_BindI_MP90 · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_BacteriaBinary · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_BindI_MP90 · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_BacteriaBinary · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_Evo_MP90 · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_BacteriaBinary · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_Evo_MP90 · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_TumorBinary · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_Evo_MP90 · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_TumorBinary · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_Motif_MP90 · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_TumorBinary · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_Motif_MP90 · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "VenusVaccine_TumorBinary · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "VenusX_Res_Motif_MP90 · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "DeepSol · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "DeepSoluE · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "DeepSol · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "DeepSoluE · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "DeepSol · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "DeepSoluE · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "DeepSol · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "DeepSoluE · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "DeepLocMulti · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "DeepLocMulti · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "DeepLocMulti · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "DeepLocMulti · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "DeepLocBinary · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "DeepLocBinary · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "DeepLocBinary · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "DeepLocBinary · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "MetalIonBinding · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "MetalIonBinding · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "MetalIonBinding · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "MetalIonBinding · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "Thermostability · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "Thermostability · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "Thermostability · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "Thermostability · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "SortingSignal · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "SortingSignal · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "SortingSignal · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "SortingSignal · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "DeepET_Topt · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "DeepET_Topt · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "DeepET_Topt · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "DeepET_Topt · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "DLKcat · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "DLKcat · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "DLKcat · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "DLKcat · ProtT5-xl-uniref50",
+        "enabled": true
+      },
+      {
+        "name": "EpHod · ESM2-650M",
+        "enabled": true
+      },
+      {
+        "name": "EpHod · Ankh-large",
+        "enabled": true
+      },
+      {
+        "name": "EpHod · ProtBert",
+        "enabled": true
+      },
+      {
+        "name": "EpHod · ProtT5-xl-uniref50",
+        "enabled": true
+      }
+    ],
+    "trained": []
   }
 }

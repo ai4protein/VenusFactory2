@@ -67,8 +67,8 @@
 .landing-brand span, .landing-footer span { font: 600 24px/1.2 var(--vf-display); letter-spacing: -.05em; }
 .landing-brand sup, .landing-footer sup { margin-left: 1px; font-size: .64em; }
 .landing-brand img { object-fit: contain; }
-.landing-nav nav { display: flex; gap: clamp(14px, 2.4vw, 39px); align-items: center; font-size: 15px; font-weight: 500; }
-.landing-nav nav a { display: inline-flex; align-items: center; gap: 5px; min-height: 42px; }
+.landing-nav nav { display: flex; gap: clamp(12px, 1.8vw, 30px); align-items: center; font-size: 15px; font-weight: 500; }
+.landing-nav nav a { white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; min-height: 42px; }
 .landing-nav nav a:hover { color: var(--lp-accent); text-decoration: underline; text-underline-offset: 6px; }
 .landing-menu { display: none; }
 .landing-nav .landing-github { border-radius: 28px; padding-inline: 17px; border: 1px solid var(--lp-line); }
@@ -185,16 +185,22 @@
 .landing-footer-links button { font: inherit; padding: 0; color: inherit; border: 0; background: transparent; min-height: 36px; }
 .landing-footer-links a:last-child { display: grid; place-items: center; width: 36px; height: 36px; transform: rotate(-90deg); }
 
-@media (max-width: 1150px) {
+@media (max-width: 1240px) {
   .landing-wrap { width: 91%; }
   :root { --vf-home-header: 80px; }
   .landing-nav { gap: 14px; }
-  .landing-nav nav { font-size: 14px; gap: 16px; }
+  .landing-nav nav { font-size: 14px; gap: 14px; }
   .landing-brand span { font-size: 22px; }
   .landing-brand { gap: 6px; }
   .landing-nav .landing-github { padding-inline: 10px; }
   .landing-wrap .landing-button { padding-inline: 16px; gap: 10px; font-size: 15px; min-height: 46px; }
   .landing-mode-top { gap: 8px; }
+}
+@media (min-width: 901px) and (max-width: 1020px) {
+  .landing-nav { width: 96%; gap: 8px; }
+  .landing-brand span { font-size: 19px; }
+  .landing-nav nav { font-size: 13px; gap: 10px; }
+  .landing-nav .landing-github { padding-inline: 8px; }
 }
 @media (max-width: 900px) {
   :root { --vf-home-header: 72px; }
@@ -208,10 +214,11 @@
   .landing-nav nav { display: none; }
   .landing-nav nav[data-open=true] {
     position: absolute; inset: 100% 0 auto; background: var(--lp-paper); z-index: 6;
+    max-height: calc(100dvh - var(--vf-home-header) - 6px); overflow-y: auto; overscroll-behavior: contain;
     border-radius: 12px; border: 1px solid var(--lp-line); padding: 12px;
     box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px;
   }
-  .landing-nav nav a { padding-inline: 12px; }
+  .landing-nav nav a { padding-inline: 12px; white-space: normal; }
   .landing-nav .landing-github { border: 0; }
   .landing-hero-copy { padding-bottom: 0; }
   .landing-directory { grid-template-columns: 1fr; }

@@ -41,9 +41,14 @@ export function inferenceEnabled(entry: Entry) {
     && entry.available === true && entry.predictable === true;
 }
 
-// The existing API classifies some analysis utilities as nodes of kind "model".
-// Keep only counts. No titles, user models or per-session catalog are persisted.
-export async function readCoverage(readPage: (path: string) => Promise<CatalogPage>): Promise<Coverage> {
+export type ModelKind = Exclude<keyof Coverage, "enabled" | "tools">;
+export type PublicModels = Record<ModelKind, { name: string; enabled: boolean }[]>;
+type Reader = (path: string) => Promise<CatalogPage>;
+
+// Both the dated snapshot and an explicit refresh pass through the same
+// checks. Project only public display names and flags, never session data.
+export async function readPublicCatalog(readPage: Reader) {
+  const models: PublicModels = { foundation: [], pretrained: [], finetuned: [], trained: [] };
   const counts: Coverage = { foundation: 0, pretrained: 0, finetuned: 0, trained: 0, enabled: 0, tools: 0 };
   const seen = new Set<string>();
   let total: number | undefined;
@@ -63,13 +68,21 @@ export async function readCoverage(readPage: (path: string) => Promise<CatalogPa
         throw new Error("Unverified catalog entry");
       }
       seen.add(id);
-      counts[publicKind(entry)]++;
-      if (inferenceEnabled(entry)) counts.enabled++;
+      const kind = publicKind(entry);
+      counts[kind]++;
+      if (kind === "tools") continue;
+      const enabled = inferenceEnabled(entry);
+      if (enabled) counts.enabled++;
+      models[kind].push({ name: entry.name.trim(), enabled });
     }
   } while (seen.size < total);
-  return counts;
+  return { counts, models };
 }
 
-export function isModelType(value?: string): value is Exclude<keyof Coverage, "enabled" | "tools"> {
+export async function readCoverage(readPage: Reader): Promise<Coverage> {
+  return (await readPublicCatalog(readPage)).counts;
+}
+
+export function isModelType(value?: string): value is ModelKind {
   return value === "foundation" || value === "pretrained" || value === "finetuned" || value === "trained";
 }

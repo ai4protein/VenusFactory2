@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { existsSync, realpathSync, statSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { resolve, sep } from "node:path";
 
 const { chromium } = createRequire(import.meta.url)("playwright-core");
@@ -93,6 +93,79 @@ async function assertDirectoryFocus(page) {
   assert.ok(await section.locator(".source-guide").evaluate(el => el === document.activeElement));
 }
 
+async function assertSupportedModels(page, home) {
+  const hosted = JSON.parse(readFileSync(resolve("src/lib/hostedCatalog.json"), "utf8"));
+  const rows = Object.values(hosted.models).flat();
+  const section = page.locator("#supported-models");
+  const cards = section.locator("#lp-model-list a");
+  const field = section.getByRole("searchbox");
+  const select = section.locator(".lp-model-filters select");
+  let calls = 0;
+  await page.route("**/api/model-platform/catalog?*", async route => {
+    const query = new URL(route.request().url()).searchParams;
+    assert.equal(route.request().method(), "GET");
+    assert.equal(query.get("source"), "platform");
+    assert.equal(query.get("mine"), "false");
+    const first = { ...example, id: "p", name: "Sample index", node_kind: "model", model_type: "pretrained", predictable: true };
+    const items = [first, example];
+    // The first response cannot replace a complete snapshot.
+    if (++calls === 1) first.visibility = "private";
+    await route.fulfill({ json: { items, total: items.length, categories: {}, unavailable_sources: [] } });
+  });
+  await page.goto(home);
+  await page.locator(".landing-masthead").waitFor();
+  if (await page.locator(".landing-menu").isVisible()) await page.locator(".landing-menu").click();
+  await page.locator('#landing-links a[href$="#supported-models"]').click();
+  await page.waitForFunction(() => document.activeElement?.id === "supported-models");
+  assert.equal(new URL(page.url()).hash, "#supported-models");
+  assert.equal(await page.locator("#resource-panel").isHidden(), true);
+  assert.ok(await section.evaluate(el => {
+    const header = document.querySelector(".landing-masthead").getBoundingClientRect();
+    const title = el.querySelector("h2").getBoundingClientRect();
+    const next = document.querySelector("#lp-source-title").getBoundingClientRect();
+    return title.top >= header.bottom - 1 && next.top > title.top && Math.abs(title.left - next.left) <= 1;
+  }));
+  assert.equal(await cards.count(), Math.min(rows.length, 8));
+  const first = new URL(await cards.first().getAttribute("href"), home);
+  assert.equal(first.searchParams.get("source"), "platform");
+  assert.ok(hosted.models[first.searchParams.get("kind")].some(m => m.name === first.searchParams.get("q")));
+  const resources = await page.locator('[data-metric="data"] strong').innerText();
+  const filters = section.locator(".lp-model-filters button");
+  if (await select.isVisible()) await select.selectOption("enabled");
+  else await filters.nth(1).click();
+  await page.waitForFunction(() => document.querySelector(".lp-model-filters select").value === "enabled");
+  assert.equal(await section.locator('[data-enabled="false"]').count(), 0);
+  await field.fill("No model with this name 314159");
+  await section.locator(".supported-empty button").click();
+  assert.equal(await field.inputValue(), "");
+  assert.equal(await select.inputValue(), "all");
+  assert.ok(await field.evaluate(el => el === document.activeElement));
+  const pager = section.locator(".supported-pages button");
+  if (rows.length > 8) {
+    await pager.last().click();
+    await page.waitForFunction(() => document.activeElement?.id === "lp-model-list");
+    assert.notEqual(new URL(await cards.first().getAttribute("href"), home).href, first.href);
+    await pager.first().click();
+    assert.equal(new URL(await cards.first().getAttribute("href"), home).href, first.href);
+  }
+  await field.fill(rows.at(-1).name.toLowerCase());
+  assert.ok((await cards.count()) > 0);
+  assert.equal(await page.locator(".source-search input").inputValue(), "");
+  await field.fill("");
+  assert.equal(calls, 0);
+  await section.locator(".supported-origin button").click();
+  await section.locator(".supported-warning").waitFor();
+  assert.equal(await cards.count(), Math.min(rows.length, 8));
+  assert.ok(!(await section.innerText()).includes("Sample index"));
+  await section.locator(".supported-origin button").click();
+  await section.getByText("Sample index", { exact: true }).waitFor();
+  assert.equal(calls, 2);
+  assert.equal(await cards.count(), 1);
+  assert.equal(await section.locator(".supported-warning").count(), 0);
+  assert.equal(await page.locator('[data-metric="variants"] strong').innerText(), "1");
+  assert.equal(await page.locator('[data-metric="data"] strong').innerText(), resources);
+}
+
 async function check(browser, width, lang, mode) {
   const page = await browser.newPage({
     viewport: { width, height: width <= 390 ? 672 : 900 }, serviceWorkers: "block",
@@ -162,6 +235,7 @@ async function check(browser, width, lang, mode) {
     await page.locator(".workspace-nav button[aria-pressed=false]").click();
     await page.waitForURL(origin + (lang === "zh" ? "/en" : "/zh") + "/models/rsi");
     await assertNavigation(page);
+    await assertSupportedModels(page, home);
     assert.deepEqual(errors, []);
     console.log("PASS", channel, width, lang, mode);
   } finally {

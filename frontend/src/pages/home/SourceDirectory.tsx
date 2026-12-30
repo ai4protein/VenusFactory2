@@ -5,6 +5,7 @@ import { LangLink } from "../../components/LangLink";
 import { type Lang } from "../../lib/i18n";
 import { inGroup, sourceGroups, type SourceView } from "../../lib/sourceDirectory";
 import { Arrow } from "./Arrow";
+import { DirectoryControls } from "./DirectoryControls";
 import "./SourceDirectory.css";
 
 const destinations: Record<SourceView, string> = {
@@ -48,26 +49,11 @@ export function SourceDirectory({ lang, workspace = false }: { lang: Lang; works
         <Heading id="lp-source-title">{workspace && <ResearchMark kind="database" />}{label}</Heading>
         <LangLink className="source-guide" to="/manual/data">{zh ? "检索指南" : "Search guide"}<Arrow /></LangLink>
       </div>
-      <div className="source-toolbar">
-        <p>{zh ? "选择来源访问原站，或在 Agent 中按名称检索已启用的来源。"
-          : "Open a source directly or ask Agent to search an enabled source by name."}</p>
-        <label className="source-search">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            strokeWidth="1.7" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-          <input ref={searchField} type="search" placeholder={placeholder} aria-label={placeholder} aria-controls="lp-source-list"
-            value={query} onChange={event => setQuery(event.target.value)} maxLength={120} />
-        </label>
-      </div>
-      <div className="lp-source-filters" role="group" aria-label={filterLabel}>
-        {options.map(f => <button key={f.id} type="button" aria-controls="lp-source-list"
-          aria-pressed={group === f.id} onClick={() => choose(f.id)}>
-          {f[lang]} <span>{f.count}</span>
-        </button>)}
-        <select aria-label={filterLabel} value={group} aria-controls="lp-source-list"
-          onChange={event => choose(event.target.value as SourceView)}>
-          {options.map(f => <option key={f.id} value={f.id}>{f[lang]} ({f.count})</option>)}
-        </select>
-      </div>
+      <DirectoryControls scope="source" lang={lang} description={zh
+        ? "选择来源访问原站，或在 Agent 中按名称检索已启用的来源。"
+        : "Open a source directly or ask Agent to search an enabled source by name."}
+        placeholder={placeholder} filterLabel={filterLabel} field={searchField}
+        query={query} setQuery={setQuery} group={group} choose={choose} options={options} />
       <span className="source-count" role="status">
         {zh ? `找到 ${visible.length} 个来源` : `${visible.length} ${visible.length === 1 ? "source" : "sources"}`}
       </span>

@@ -18,13 +18,14 @@ import { usePortalReturn } from "./home/usePortalReturn";
 import { Arrow } from "./home/Arrow";
 import { CatalogBreakdown, CatalogStatus, CoverageStrip, usePlatformCoverage } from "./home/Coverage";
 import { PAPER, PlatformCitation } from "./home/Publications";
+import { SupportedModels } from "./home/SupportedModels";
 import { RESOURCE_TARGETS, SourceDirectory } from "./home/SourceDirectory";
 import type { Coverage } from "../lib/platformCoverage";
 import "./HomePage.css";
 import "./home/Resources.css";
 
 const directoryTargets = ["catalog-search", "resources", "tools", "model-access"];
-const ANCHORS = [...directoryTargets, ...RESOURCE_TARGETS, "modes", "catalog", "cite", "top"];
+const ANCHORS = [...directoryTargets, ...RESOURCE_TARGETS, "supported-models", "modes", "catalog", "cite", "top"];
 const GITHUB = "https://github.com/ai4protein/VenusFactory2";
 const HEADLINE = "Self-evolving AI agents for protein";
 
@@ -140,6 +141,9 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
       <nav id="landing-links" data-open={menuOpen} aria-label={t.nav} onClick={() => setMenuOpen(false)}>
         <LangLink to="/models">{t.models}</LangLink>
         <LangLink to="/models/rsi">{t.projects}</LangLink>
+        <Link to="#supported-models" aria-current={hash === "#supported-models" ? "location" : undefined}>
+          {lang === "zh" ? "支持的模型" : "Supported Models"}
+        </Link>
         <Link to="#databases" aria-current={RESOURCE_TARGETS.includes(hash.slice(1)) ? "location" : undefined}>{t.databases}</Link>
         <LangLink to="/manual/index">{t.manual}</LangLink>
         <Link to="#cite">{t.cite}</Link>
@@ -197,6 +201,7 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
           </LangLink>)}
         </div>
       </section>
+      <SupportedModels lang={lang} coverage={coverage} memory={visit.models} />
       <SourceDirectory lang={lang} />
       <PlatformCitation lang={lang} />
     </main>

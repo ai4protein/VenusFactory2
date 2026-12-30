@@ -1,0 +1,48 @@
+.lp-supported .lp-model-list {
+  scroll-margin-block-start: 12px;
+}
+.lp-supported .lp-model-list a { align-content: start; grid-template-rows: auto 1fr auto; }
+.lp-supported .lp-model-list strong { overflow-wrap: anywhere; }
+.lp-supported .variant-type { overflow-wrap: anywhere; }
+.lp-supported .variant-flag {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px;
+  color: var(--lp-muted); font-size: 13px;
+}
+.lp-supported .variant-flag::before {
+  content: ""; width: 7px; height: 7px; flex: none;
+  border: 1px solid currentColor;
+}
+.lp-supported .variant-flag[data-enabled=true]::before { background: #238473; border-color: #238473; }
+.supported-footer, .supported-origin, .supported-pages {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px;
+}
+.supported-footer { margin-top: 20px; justify-content: space-between; }
+.supported-footer, .supported-warning { font-size: 14px; line-height: 1.6; color: var(--lp-muted); }
+.supported-footer button {
+  cursor: pointer; background: transparent; padding: 0; font: inherit;
+  color: var(--lp-accent); border: none; min-height: 40px;
+}
+.supported-origin button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.supported-pages { gap: 8px; font-variant-numeric: tabular-nums; }
+.supported-pages span { margin-inline-end: 8px; }
+.supported-pages button {
+  border: 1px solid var(--lp-line); border-radius: 8px; min-width: 40px;
+  display: grid; place-items: center;
+}
+.supported-pages button:first-of-type svg { transform: rotate(180deg); }
+.supported-pages button:enabled:hover { background: var(--lp-soft); border-color: currentColor; }
+.supported-footer button:disabled { color: var(--lp-muted); opacity: .52; cursor: default; }
+.lp-supported .supported-warning { margin-top: 10px; }
+@media (max-width: 640px) {
+  .supported-footer { margin-top: 14px; gap: 4px; }
+  .supported-origin, .supported-pages { width: 100%; }
+  .supported-origin { justify-content: space-between; }
+  .supported-pages span { margin-inline-end: auto; }
+}
+@media (prefers-color-scheme: dark) {
+  .lp-supported .variant-flag[data-enabled=true]::before { background: #65c9b5; border-color: #65c9b5; }
+}
+@media (forced-colors: active) {
+  .lp-supported .variant-flag[data-enabled=true]::before { background: Highlight; border-color: Highlight; }
+  .supported-pages button { border-color: ButtonText; }
+}
