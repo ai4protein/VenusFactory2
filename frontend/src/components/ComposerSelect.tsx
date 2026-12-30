@@ -10,6 +10,7 @@ export function ComposerSelect({ label, ariaLabel = label, value, items, placeho
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
+  const lastPointer = useRef<{ x: number; y: number } | null>(null);
   const typeahead = useRef({ text: "", at: 0 });
   const [open, setOpen] = useState(false);
   const [highlighted, setHighlighted] = useState<string | null>(null);
@@ -25,6 +26,7 @@ export function ComposerSelect({ label, ariaLabel = label, value, items, placeho
 
   function show() {
     if (unavailable) return;
+    lastPointer.current = null;
     highlight(pickerFocus(items, null, value));
     typeahead.current = { text: "", at: 0 };
     setOpen(true);
@@ -101,8 +103,13 @@ export function ComposerSelect({ label, ariaLabel = label, value, items, placeho
           aria-selected={item.value === value} aria-disabled={item.disabled || undefined} data-index={index}
           className={`composer-picker-option${active === index ? " is-active" : ""}`}
           onMouseMove={event => {
-            // A refresh can move options under a stationary pointer.
-            if (!item.disabled && (event.movementX || event.movementY)) setHighlighted(item.value);
+            // Reordering can trigger mouseenter. A first mousemove can have zero delta.
+            const { clientX: x, clientY: y } = event;
+            const last = lastPointer.current;
+            lastPointer.current = { x, y };
+            if (!item.disabled && (!last || x !== last.x || y !== last.y || event.movementX || event.movementY)) {
+              setHighlighted(item.value);
+            }
           }}
           onMouseDown={event => event.preventDefault()} onClick={() => choose(index)}>
           <span>{item.label}{item.disabled && item.hint && <small>{item.hint}</small>}</span>
