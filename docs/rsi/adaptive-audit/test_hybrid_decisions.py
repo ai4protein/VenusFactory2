@@ -21,6 +21,10 @@ class Combinations(unittest.TestCase):
         cls.args = artificial()
         cls.data = h.compute(*cls.args[:4], False)
 
+    def test_local_discovery(self):
+        from importlib.util import find_spec
+        self.assertEqual(find_spec("test_collection").origin, str(h.ROOT/"test_collection.py"))
+
     def test_rule_members(self):
         x, y = random_rule(151), random_rule(7821)
         for k in range(8):

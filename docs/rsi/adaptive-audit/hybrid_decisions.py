@@ -3,8 +3,14 @@ import base64
 from dataclasses import replace
 import sys
 
-import decision_flow as flow
-from rank_data import ROOT, digest, np, need, p, pack
+# Historical study modules temporarily add sibling directories to resolve their helpers.
+# Contain those changes so that later imports resolve local files with shared names.
+_search = sys.path[:]
+try:
+    import decision_flow as flow
+    from rank_data import ROOT, digest, np, need, p, pack
+finally:
+    sys.path[:] = _search
 
 a, traces = flow.a, flow.tracks
 ARMS = traces.book.ARMS

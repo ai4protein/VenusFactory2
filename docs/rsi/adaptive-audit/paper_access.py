@@ -26,9 +26,10 @@ OPEN = ROOT / "endpoint.lock"
 FINAL = ROOT / "effects.lock"
 EARLY = ("fit", "wave1", "wave2", "wave3", "wave4")
 INFO = ("CAPACITY.md", "capacity.py", "test_capacity.py", "ALLOCATION.md", "assignment.py",
-        "test_assignment.py", "eligibility.lock", "capacity.json", "assignment.lock",
-        "assignment.json", "QUESTIONS.md", "numeric_questions.py", "test_questions.py",
-        "questions.lock", "sealed.json", "rebuilt.json")
+        "test_assignment.py", "eligibility.lock", "assignment.lock", "EXPANSION.md",
+        "extension.lock", "pooled_screen.lock", "pooled_assignment.py", "test_pooled_assignment.py",
+        "pooled_assignment.lock", "pooled_capacity.json", "assignment.json", "QUESTIONS.md",
+        "numeric_questions.py", "test_questions.py", "pooled_questions.lock", "sealed.json", "rebuilt.json")
 DRIVER = ("paper_access.py", "early_release.py", "rank_data.py", "test_access.py")
 PLAN = ("CONTROL.md", "WRITERS.md", "ANALYSIS.md", "policy_contrasts.py",
         "reference_walk.py", "batch_walk.py", "teaching.py", "proposal_book.py",
@@ -84,6 +85,8 @@ def guard(reads=(), writes=(), folder=None, dispatch=None):
         need(plain(folder) == AUTHOR)
 
     def check(path, saving):
+        if path.name.endswith(".keys.json"):
+            raise PermissionError("screening projections are unavailable")
         if not path.is_relative_to(BASE):
             return
         if folder is not None and path.is_relative_to(folder):

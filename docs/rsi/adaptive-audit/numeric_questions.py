@@ -6,7 +6,7 @@ import re
 import secrets
 import sys
 
-import assignment as a
+import pooled_assignment as a
 import calendar_counts as c
 import heading_review as scalar
 import similarity as sim
@@ -14,7 +14,7 @@ from transport import digest, need, pack, write
 
 ROOT, PRIVATE = c.ROOT, c.PRIVATE / "questions"
 PHASES = (*a.PHASES[:-1], "support", "endpoint")
-LOCK = ROOT / "questions.lock"
+LOCK = ROOT / "pooled_questions.lock"
 MANIFEST = ROOT / "sealed.json"
 REVIEW = ROOT / "rebuilt.json"
 SPLIT = 48
@@ -23,7 +23,7 @@ PINS = {
     "citation-feedback/similarity.py": "08136c73ed6744565dfe7238cf589cdecb10024c8bb97361dc9943648b0499f8",
     "citation-feedback/transport.py": "f3b6cfd90b9a1fccb727f9cfbb5fbd6db3d09428cdf82310b58f81c13c85d4ae",
 }
-FILES = ("QUESTIONS.md", "numeric_questions.py", "test_questions.py", "assignment.lock")
+FILES = ("QUESTIONS.md", "numeric_questions.py", "test_questions.py", "pooled_assignment.lock")
 
 
 def hex64(x):
@@ -137,10 +137,10 @@ def build(roster, mapped, name, seed, key, reference):
 
 
 def projected(roster):
-    source = a.c.screen.source
+    source = a.source
     selected = {s for r in roster["rows"] for p in r["panels"] for s in p}
     kept = {}
-    for i, row in a.c.screen.scan(source.public()):
+    for i, row in source.scan(source.public()):
         if i in selected:
             year, authors, tokens, words, _ = row[-1]
             need(i not in kept and authors and 2010 <= year <= 2019)
@@ -230,13 +230,18 @@ def isolate(event, args):
         raise PermissionError("offline projection")
     if event == "open" and isinstance(args[0], (str, bytes, os.PathLike)):
         p = Path(os.path.abspath(os.fsdecode(args[0])))
+        if p.name.endswith(".keys.json") and p.parent not in (c.PRIVATE/"projection", c.PRIVATE/"calendar"):
+            if p.parent != a.source.folder() or p.is_symlink() or p.resolve() != p:
+                raise PermissionError("unknown projection cache")
+            return
         if p.is_relative_to(ROOT.parents[3]):
             allowed = (p in (c.h.PUB/"scope_log.json", c.h.TOPICS)
                        or p.is_relative_to(PRIVATE) or p.is_relative_to(c.PRIVATE / "projection")
                        or (p.parent == ROOT and (p.suffix in (".py", ".md", ".lock") or p.name in {
                            "sealed.json", "assignment.json", "capacity.json", "rebuilt.json",
                            "sample_requests.jsonl", "calendar.json", "collection.json",
-                           "pilot_requests.jsonl"})) or p.is_relative_to(ROOT.parent) and p.suffix == ".py")
+                           "pilot_requests.jsonl", "pooled_capacity.json", "pooled_collection.json",
+                           "eligibility.json", "insufficient.json", "extra_requests.jsonl"})) or p.is_relative_to(ROOT.parent) and p.suffix == ".py")
             if not allowed:
                 raise PermissionError("not a sample input")
 

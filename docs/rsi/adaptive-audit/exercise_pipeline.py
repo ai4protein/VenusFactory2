@@ -23,10 +23,14 @@ STEPS = (
     ("decision_flow.py", "--choose", "support.lock"),
     ("decision_flow.py", "--repeat", "actions.lock"),
     ("decision_flow.py", "--verify", "repeat.lock"),
+    ("hybrid_decisions.py", "--prepare", "verified.lock"),
+    ("hybrid_decisions.py", "--independent", "hybrids.lock"),
     ("decision_flow.py", "--open", "verified.lock"),
     ("outcome_analysis.py", "--compute", "endpoint.lock"),
     ("outcome_analysis.py", "--replay", "effects.lock"),
     ("outcome_analysis.py", "--check", "effects.lock"),
+    ("mechanism_tables.py", "--write", "effects.lock"),
+    ("mechanism_tables.py", "--check", "mechanisms.lock"),
 )
 
 
@@ -39,7 +43,8 @@ def duplicate(source, output):
     root = source.parents[2]
     files = list(source.glob("*.py")) + list(source.glob("*.md"))
     files.extend(source / f for f in (
-        "assignment.lock", "eligibility.lock", "questions.lock", "instructions.txt",
+        "assignment.lock", "eligibility.lock", "extension.lock", "pooled_screen.lock",
+        "pooled_assignment.lock", "pooled_questions.lock", "instructions.txt",
         "version_probe.txt", "synthetic.json", "rehearsal.json"))
     files.append(root / "tests/rsi/test_audit_policy.py")
     files.extend((root / "src/agent/scientist/evidence_lab").glob("*.py"))
@@ -106,7 +111,7 @@ def offline(event, args):
 
 def create():
     import numeric_questions as q
-    import assignment as a
+    import pooled_assignment as a
     import capacity as k
     import paper_access as access
     import local_client as cli
@@ -116,8 +121,8 @@ def create():
     assert q.ROOT == a.ROOT == k.ROOT == ROOT
     cells = [group("fixture"+str(i), i*36, 36 if i < 40 else 0, 0 if i < 40 else 36, i % 3 == 0)
              for i in range(136)]
-    spec = k.measure(cells, dict(flow=dict(eligible=136*36), simulation=True))
-    write(k.CAPACITY, spec)
+    spec = a.measure(cells, dict(flow=dict(eligible=136*36), simulation=True))
+    write(a.CAPACITY, spec)
     index, label = a.choose(spec["alternatives"])
     plan = spec["alternatives"][index]
     assert label == "exploratory" and plan["papers"] == 36
