@@ -23,6 +23,8 @@ _VF_SKILLS_DIR = Path(__file__).resolve().parent / "skills"
 _SAS_SKILLS_DIR = _REPO_ROOT / "src" / "agent" / "skills" / "vendor" / "scientific-agent-skills" / "skills"
 # Back-compat alias used by older callers/tests.
 from agent.rsi.engine.context import get_resources as _get_research_resources
+from agent.skill_intent import suggest_guides
+
 _research_resources = _get_research_resources()
 if _research_resources is not None:
     _VF_SKILLS_DIR = _research_resources.skills
@@ -531,7 +533,8 @@ def build_list_skills_response(query: str = "", limit: int = 10, offset: int = 0
     term = query.casefold().strip()
     groups = _guide_groups(term)
     found = []
-    for item in get_skills_metadata():
+    catalog = get_skills_metadata()
+    for item in catalog:
         name = item["skill_id"]
         description = str(item.get("description", ""))
         if term and name.casefold() == term:
@@ -541,10 +544,15 @@ def build_list_skills_response(query: str = "", limit: int = 10, offset: int = 0
         else:
             score = _guide_score(name, description, groups)
         if score is not None:
-            found.append((score, name, {"skill_id": name, "description": description[:180],
-                                        "source": item.get("source", "venusfactory")}))
-    found.sort(key=lambda row: (row[1].casefold() != term, -row[0], row[1]))
-    page = [row[2] for row in found[offset:offset + limit]]
+            found.append((score, item))
+    if term and not found:
+        found = suggest_guides(query, catalog)
+    found.sort(key=lambda row: (row[1]["skill_id"].casefold() != term, -row[0], row[1]["skill_id"]))
+    page = [
+        {"skill_id": item["skill_id"], "description": str(item.get("description", ""))[:180],
+         "source": item.get("source", "venusfactory")}
+        for _, item in found[offset:offset + limit]
+    ]
     while True:
         ids = [row["skill_id"] for row in page]
         end = offset + len(page)

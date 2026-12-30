@@ -180,6 +180,8 @@ def _bind_loopback(tmp_path, harness, endpoint, free_profile):
 
 
 class DirectoryTurn:
+    query = "文献检索"
+    expected_guide = None
     prompt = "Find local guides and check their pagination."
     requests = 9
     tools = ["search_research_tools"]
@@ -217,16 +219,18 @@ class DirectoryTurn:
             return "describe_tool", {"name": "list_skills"}
         if number == 3:
             assert any("query" in item.get("properties", {}) for item in rows)
-            return "call_tool", {"name": "list_skills", "arguments": {"query": "文献检索", "limit": 1}}
+            return "call_tool", {"name": "list_skills", "arguments": {"query": self.query, "limit": 1}}
         if number == 4:
             page, = [item for item in rows if "items" in item and item.get("success") is True]
             assert len(page["items"]) == 1 and page["total"] > 0
-            expected = skills.build_list_skills_response("文献检索", limit=1)
+            expected = skills.build_list_skills_response(self.query, limit=1)
             assert (page["total"], page["items"]) == (expected["total"], expected["items"])
             assert "content" not in page["items"][0]
             self.total = page["total"]
             self.first = page["items"][0]["skill_id"]
             assert page["available_ids"] == [self.first]
+            if self.expected_guide is not None:
+                assert self.first == self.expected_guide
             return "describe_tool", {"name": "read_skill"}
         if number == 5:
             assert any({"skill_id", "offset", "version"} <= set(item.get("properties", {})) for item in rows)
@@ -394,6 +398,21 @@ def native_chat_driver(tmp_path, monkeypatch):
 def test_native_directory_round_trip(tmp_path, monkeypatch, native_chat_driver, harness, free_profile):
     """Exercise the SDK subprocess, HTTP routes, queue, persistence and visitor isolation."""
     _run_turn(tmp_path, monkeypatch, native_chat_driver, harness, free_profile, DirectoryTurn())
+
+
+@pytest.mark.parametrize("query,expected", [
+    ("As a reviewer, how should I assess this manuscript?", "peer-review"),
+    ("帮我把这份论文的参考文献整理成 BibTeX。", "citation-management"),
+], ids=("peer-review", "references-zh"))
+@pytest.mark.parametrize("free_profile", _profiles())
+@pytest.mark.parametrize("harness", NATIVE)
+def test_native_guide_request(tmp_path, monkeypatch, native_chat_driver, harness, free_profile,
+                              query, expected):
+    """Find an installed guide by task, then read two pages through the native client."""
+    fixture = DirectoryTurn()
+    fixture.prompt = fixture.query = query
+    fixture.expected_guide = expected
+    _run_turn(tmp_path, monkeypatch, native_chat_driver, harness, free_profile, fixture)
 
 
 @pytest.mark.skipif(os.getenv("VENUS_TEST_PUBLIC_CITATION") != "1",
