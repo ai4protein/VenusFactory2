@@ -22,14 +22,14 @@ The [decision specification](CONTROL.md) gives the inputs and arithmetic. The [o
 2. **Question construction.** [Twelve candidates](QUESTIONS.md) come from the same journal. The query identifies its own article through archived subject descriptors. The ordering and numerical matrices are committed before releasing teaching questions. The outcome is the mean reciprocal rank of the recorded title on twelve terminal questions per evaluation journal.
 3. **Revision.** The [writing schedule](WRITERS.md) reserves 156 opportunities across 12 blocks, with at most three simultaneous submissions. [Receipt accounting](DELIVERY.md) records invocation and failure states separately from valid programs. The opportunity limits are equal. Actual token use can differ.
 4. **Decisions.** [Primary replay](REPLAY.md) and [component exchanges](MECHANISMS.md) determine commitments before the evaluation panel is opened. [Decision limits](SUPPORT_LIMITS.md) identify differences that cannot be established from the recorded actions even under favorable outcomes.
-5. **Error analysis.** [Paired decisions](ERROR_TRANSITIONS.md) separate corrected errors from newly introduced ones. Separate counts compare a delayed error flag with the corresponding choice on held questions.
+5. **Error analysis.** [Paired decisions](ERROR_TRANSITIONS.md) separate corrected errors from newly introduced ones. We also compare each delayed error flag with the corresponding choice on held questions.
 6. **Assessment.** Public inputs permit verification of the recorded revisions and the exact decisions, comparison tables and resampling. Reconstructing the original file projections and inspecting complete client receipts require the separate source environment. A commit sequence establishes the order of the recorded files. It cannot certify external custody of the held data.
 
 ## Reproduction
 
-Use a clean environment with Python 3.14.3, NumPy 2.5.5 and LF line endings. Run the study's unit tests from this directory with `python -B -W error -m unittest discover`. The [integration exercise](INTEGRATION.md) supplies artificial data, numerical expected outputs and separate instructions for verification from only the shareable inputs. It needs no service account.
+Use a clean environment with Python 3.14.3, NumPy 2.5.5 and LF line endings. Run the study's unit tests from this directory with `python -B -W error -m unittest discover`. The [integration exercise](INTEGRATION.md) supplies artificial data, numerical expected outputs and separate instructions for verification from only the shareable inputs. It needs no service account. A unit test of the interrupted transfer uses a size-only stand-in for the external heading hierarchy. The real collection check requires the complete hierarchy and verifies its digest.
 
-For a completed study use the SHA-256 digests of the release's `mechanisms.lock`, `limits.lock` `effects.lock` and `corrections.lock`. Supply the four digests in that order as shell variables in the following commands, which start no model requests.
+For a completed study use the SHA-256 digests of the release's `mechanisms.lock`, `limits.lock`, `effects.lock` and `corrections.lock`. Supply the four digests in that order as shell variables in the following commands, which start no model requests.
 
 ```sh
 python -B verify_release.py --study "$MECHANISMS"
