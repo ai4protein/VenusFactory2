@@ -106,6 +106,7 @@ async def _stream_agent(state, text, attachment_paths, *, retry=False, interacti
         status="started",
     )
     state.pop("error", None)
+    state.pop("agent_failure_code", None)
     clear_expert_gates(state)
     for key in ["kimi_pending_question", "kimi_pending_approval", "kimi_context", "approval_prompt", "plan_markdown"]:
         state.pop(key, None)
@@ -185,7 +186,16 @@ async def _stream_agent(state, text, attachment_paths, *, retry=False, interacti
             preparing_context = False
             if gateway_type is EvidenceGateway:
                 from agent.harness.chat_tool_budget import ChatToolBudget
-                relay.chat_tool_budget = ChatToolBudget(profile.budget.tool_calls)
+                from agent.rsi.engine.openrouter_policy import free_model_id, is_openrouter
+                from backend.web_v2.online_visibility import is_online
+
+                relay.chat_tool_budget = ChatToolBudget(
+                    profile.budget.tool_calls,
+                    recover_empty=(
+                        is_online() and is_openrouter(profile.model.base_url)
+                        and free_model_id(profile.model.model)
+                    ),
+                )
             state["agent_context"] = context_info
             # Persist the exact retry input once preparation succeeds. Keep the
             # original working history untouched until an answer completes.
@@ -366,7 +376,9 @@ async def _stream_agent(state, text, attachment_paths, *, retry=False, interacti
         state["agent_last_outcome"] = outcome
         if outcome not in {"completed", "stopped", "waiting_for_input"}:
             from agent.harness.failure_summary import public_failure
-            state["error"] = public_failure(control / "model_requests.jsonl", outcome)["message"]
+            failure = public_failure(control / "model_requests.jsonl", outcome)
+            state["error"] = failure["message"]
+            state["agent_failure_code"] = failure["code"]
         write_json(
             control / "run.json",
             {"status": outcome, "binding_sha256": binding["sha256"], "requests": request_audit, "events": event_audit,
@@ -374,7 +386,6 @@ async def _stream_agent(state, text, attachment_paths, *, retry=False, interacti
         )
         await _session_store.save(sid)
     if outcome not in {"completed", "stopped", "waiting_for_input"}:
-        from agent.harness.failure_summary import public_failure
-        yield f"event: error\ndata: {_to_json(public_failure(control / 'model_requests.jsonl', outcome))}\n\n"
+        yield f"event: error\ndata: {_to_json(failure)}\n\n"
     yield f"event: state\ndata: {_to_json(_snapshot(state))}\n\n"
     yield "event: done\ndata: {}\n\n"

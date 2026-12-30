@@ -37,7 +37,9 @@ def public_failure(path, fallback="runtime_error"):
                 prior.get("call") == call and is_context_limit(prior, status)
                 for prior in rows[:index]
             )
-            if overflow:
+            if status == 200 and row.get("error_type") == "EmptyChatResponse":
+                code = "model_response_empty"
+            elif overflow:
                 code = "context_limit"
             elif status == 429:
                 code = "upstream_rate_limited"

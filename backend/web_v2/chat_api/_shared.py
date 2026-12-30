@@ -356,6 +356,22 @@ def _snapshot_kimi_pending_approval(state: dict[str, Any]) -> dict[str, Any] | N
     }
 
 
+def _agent_failure_code(state: dict[str, Any]) -> str:
+    """Expose a stable category after refresh, never a raw runtime/provider error."""
+    if state.get("status") not in ("failed", "error"):
+        return ""
+    code = state.get("agent_failure_code")
+    if code in (
+        "model_response_empty", "model_response_refused", "upstream_timeout",
+        "upstream_rate_limited", "model_call_budget_exhausted", "context_limit",
+        "model_response_invalid", "model_unavailable", "model_access_401", "model_access_403",
+    ):
+        return code
+    if state.get("error") == "The model returned no answer. Please retry or choose another model.":
+        return "model_response_empty"
+    return "agent_failed"
+
+
 def _snapshot(state: dict[str, Any]) -> dict[str, Any]:
     waiting_for = state.get("waiting_for", "")
     waiting_for_str = waiting_for if isinstance(waiting_for, str) else ""
@@ -372,6 +388,7 @@ def _snapshot(state: dict[str, Any]) -> dict[str, Any]:
         "model_name": (state["agent_execution"]["profile"]["model"]["model"] if is_agent and state.get("agent_execution") else getattr(state.get("llm"), "model_name", "")),
         "execution": public_execution(state) if is_agent else None,
         "agent_last_outcome": state.get("agent_last_outcome", "") if is_agent else "",
+        "agent_failure_code": _agent_failure_code(state) if is_agent else "",
         "agent_context": dict(state.get("agent_context") or {}) if is_agent else None,
         "agent_turn_count": state.get("agent_turn_count", 0) if is_agent else None,
         "created_at": str(state.get("created_at", "")),

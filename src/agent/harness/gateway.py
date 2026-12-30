@@ -63,13 +63,36 @@ class EvidenceGateway(ModelGateway):
             raise ValueError("Unknown request recovery policy")
         from .chat_tool_budget import ChatToolBudget
         self.chat_tool_budget = ChatToolBudget(tool_budget) if tool_budget is not None else None
+        self._chat_lock = asyncio.Lock()
         self.on_text = on_text
         self.stop_on_rate_limit = stop_on_rate_limit
         self._rate_limited = False
         self.request_recovery = request_recovery
         super().__init__(**kwargs)
 
+    def _prepare_payload(self, incoming, local_fields):
+        budget_info = {}
+        if self.chat_tool_budget is not None:
+            incoming, budget_info = self.chat_tool_budget.prepare(
+                incoming, final_call=self.calls >= self.policy.max_calls - 1)
+        payload, metadata = self.policy.apply(incoming)
+        metadata.update(budget_info)
+        if local_fields:
+            metadata['local_only_fields'] = local_fields
+        from .scientist_policy import request_policy_witness
+
+        metadata.update(request_policy_witness(payload))
+        return payload, metadata
+
     async def handle(self, request):
+        # One native run can issue repeated requests. Serialize the online
+        # finalization path so an SDK retry cannot reserve a second repair.
+        if self.chat_tool_budget is not None and self.chat_tool_budget.recover_empty:
+            async with self._chat_lock:
+                return await self._handle(request)
+        return await self._handle(request)
+
+    async def _handle(self, request):
         from .contracts import digest
         from .empty_response_recovery import POLICY as EMPTY_POLICY
         from .empty_response_recovery import eligible, response_shape
@@ -104,17 +127,12 @@ class EvidenceGateway(ModelGateway):
                 incoming.pop(key)
             if self.on_text is not None:
                 incoming = {**incoming, "stream": True}
-            budget_info = {}
-            if self.chat_tool_budget is not None:
-                incoming, budget_info = self.chat_tool_budget.prepare(
-                    incoming, final_call=self.calls >= self.policy.max_calls - 1)
-            payload, metadata = self.policy.apply(incoming)
-            metadata.update(budget_info)
-            if local_fields:
-                metadata['local_only_fields'] = local_fields
-            from .scientist_policy import request_policy_witness
-
-            metadata.update(request_policy_witness(payload))
+            chat = self.chat_tool_budget
+            recover = chat is not None and chat.recover_empty and self.request_recovery == "none"
+            if recover and (chat.empty_terminal or chat.repair_of is not None):
+                self.record({"event": "chat_replay_suppressed"})
+                return web.json_response({"error": "chat answer attempt exhausted"}, status=400)
+            payload, metadata = self._prepare_payload(incoming, local_fields)
         except (ValueError, KeyError, TypeError):
             self.record({"event": "policy_rejected"})
             return web.json_response({"error": "request policy rejected"}, status=400)
@@ -127,7 +145,7 @@ class EvidenceGateway(ModelGateway):
         async with resource_slot('api:'+provider,kind='model-request'):
             deadline = time.monotonic() + self.timeout_s
             logical_call, previous = None, None
-            for attempt in range(1, 3 if self.request_recovery != "none" else 2):
+            for attempt in range(1, 3 if recover or self.request_recovery != "none" else 2):
                 rejected = closed_phase_response(self, scope)
                 if rejected is not None:
                     return rejected
@@ -199,6 +217,16 @@ class EvidenceGateway(ModelGateway):
                                 validation_stage = "free_pricing"
                                 provider_evidence = self.verify_provider_response(bytes(raw), bool(payload.get("stream")))
                                 completed = True
+                                if recover:
+                                    from .chat_tool_budget import empty_chat_stop
+
+                                    if empty_chat_stop(bytes(raw), bool(payload.get("stream"))):
+                                        retry = attempt == 1 and self.calls < self.policy.max_calls
+                                        self.record({"event": "chat_empty_stop", "call": call, "repair": retry})
+                                        if not retry:
+                                            chat.empty_terminal = True
+                                            completed, error_type = False, "EmptyChatResponse"
+                                            return web.json_response({"error": "model_response_empty"}, status=400)
                                 if self.request_recovery == EMPTY_POLICY:
                                     shape = response_shape(bytes(raw), bool(payload.get("stream")))
                                     self.record({"event": "response_shape", "call": call, **shape})
@@ -212,7 +240,9 @@ class EvidenceGateway(ModelGateway):
                                         self.record({'event':'tool_name_normalized','call':call,'aliases':aliases})
                                     if self.chat_tool_budget is not None:
                                         validation_stage = "tool_budget"
-                                        delivered, budget_info = self.chat_tool_budget.deliver(delivered, client_stream)
+                                        delivered, budget_info = self.chat_tool_budget.deliver(
+                                            delivered, client_stream, answer_only=bool(recover and metadata["answer_only"])
+                                        )
                                         self.record({'event': 'chat_tool_budget', 'call': call, **budget_info})
                                     return web.Response(
                                         body=delivered,
@@ -255,6 +285,19 @@ class EvidenceGateway(ModelGateway):
                     )
                 if retry:
                     previous = call
+                    if recover:
+                        # Re-apply the full authorization, free-route, metadata
+                        # and deadline checks. No additional tool is permitted.
+                        chat.repair_of = call
+                        old_key = metadata["request_sha256"]
+                        try:
+                            payload, metadata = self._prepare_payload(incoming, local_fields)
+                            if old_key == metadata["request_sha256"] or payload.get("tools"):
+                                raise ValueError("Expected a distinct text-only request")
+                        except (ValueError, KeyError, TypeError):
+                            self.record({"event": "policy_rejected"})
+                            return web.json_response({"error": "request policy rejected"}, status=400)
+                        continue
                     self.record(
                         {
                             "event": "retry_scheduled",
