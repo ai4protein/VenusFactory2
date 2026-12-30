@@ -56,14 +56,20 @@ def require(ok, message):
 
 
 def read(path):
-    return json.loads(Path(path).read_text())
+    raw = Path(path).read_bytes()
+    try:
+        return json.loads(raw)
+    except UnicodeDecodeError:
+        # Older local Windows installations used the system encoding.
+        import locale
+        return json.loads(raw.decode(locale.getpreferredencoding(False)))
 
 
 def write(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     temp = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
-    temp.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False))
+    temp.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False), encoding='utf-8')
     temp.chmod(0o600)
     os.replace(temp, path)
 
@@ -354,7 +360,8 @@ class Platform:
     def tool(identity):
         require(isinstance(identity, str) and identity.startswith('tool:'), 'Unknown tool')
         from backend.web_v2.plaza_tools import card
-        return card(identity.removeprefix('tool:'))
+        from backend.web_v2.search_readiness import check_source
+        return check_source(card(identity.removeprefix('tool:')))
 
     def visibility(self, owner, identity, visibility):
         m = self.owned('models', identity, owner)
@@ -413,7 +420,11 @@ class Platform:
         require(kind in {'train', 'tool', 'predict'}, 'Unknown job')
         if kind == 'tool':
             from backend.web_v2.plaza_tools import validate_input
-            tool = self.require_available(self.tool(payload['tool_id']))
+            from backend.web_v2.search_readiness import SearchSourceUnavailable
+            details = self.tool(payload['tool_id'])
+            if details.get('disabled_reason') == 'source_unreachable':
+                raise SearchSourceUnavailable()
+            tool = self.require_available(details)
             data = self.owned('datasets', payload['dataset_id'], owner) if payload.get('dataset_id') else None
             validate_input(payload['tool_id'].removeprefix('tool:'), data, payload.get('config'))
         elif kind == 'predict':

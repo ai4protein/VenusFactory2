@@ -311,6 +311,18 @@ def test_online_service_rejects_scientist_before_state_or_execution(tmp_path,mon
     assert not (tmp_path/'goals').exists()
 
 
+@pytest.mark.parametrize("node_gib,expected_mib", [(6, 1024), (32, 2048)])
+def test_online_default_memory_retains_host_reserve(monkeypatch, node_gib, expected_mib):
+    from agent.harness import sandbox_resources as resources
+
+    monkeypatch.setenv("WEBUI_V2_MODE", "online")
+    monkeypatch.delenv("VENUS_SANDBOX_ONLINE_MEMORY_MB", raising=False)
+    monkeypatch.setenv("VENUS_SANDBOX_MEMORY_RESERVE_MB", "4096")
+    monkeypatch.setenv("VENUS_SANDBOX_TOTAL_MEMORY_MB", "16384")
+    monkeypatch.setattr(resources, "memory_ceiling", lambda: node_gib * 1024**3)
+    assert resources.Limits.load().memory == expected_mib * resources.MIB
+
+
 def test_online_sandbox_limits_small_cpu_model_in_queue(tmp_path,monkeypatch):
     import asyncio, json, shutil
     from pathlib import Path
@@ -331,12 +343,15 @@ from sklearn.linear_model import Ridge
 x=np.arange(24).reshape(-1,1);y=x[:,0]*2+1
 model=Ridge(alpha=.01).fit(x,y)
 assert abs(model.predict([[25]])[0]-51)<.1
-assert resource.getrlimit(resource.RLIMIT_AS)[0]==2*1024**3
+soft,hard=resource.getrlimit(resource.RLIMIT_AS)
+assert soft==hard and soft>0
 assert not os.path.exists('/dev/nvidia0')
 assert not os.path.exists(HOST_ENV_PATH)
 assert not os.getenv('DMXAPI_API_KEY')
-print(json.dumps({'trained':True,'prediction':float(model.predict([[25]])[0]),'memory_gib':2}))
+print(json.dumps({'trained':True,'prediction':float(model.predict([[25]])[0]),'memory_bytes':soft}))
 '''.replace('HOST_ENV_PATH', repr(str(Path(__file__).resolve().parents[2] / '.env'))))
     result=asyncio.run(run_python(work,tmp_path/'control','train.py',120))
     assert result['exit_code']==0,result['stderr']
-    assert json.loads(result['stdout'])['trained'] is True
+    observed = json.loads(result['stdout'])
+    assert observed['trained'] is True
+    assert observed['memory_bytes'] == limits.memory

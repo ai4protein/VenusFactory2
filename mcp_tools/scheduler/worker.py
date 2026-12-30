@@ -73,7 +73,7 @@ def main():
     jobs=ToolJobs();identity=os.environ['VENUS_QUEUE_JOB_ID']
     path=Path(sys.argv[1]).resolve()
     if path.parent != (jobs.queue.root/'mcp-inputs').resolve():raise ValueError('Invalid queued input')
-    spec=json.loads(path.read_text())
+    spec=json.loads(path.read_bytes())
     result_path=jobs.queue.files(identity)/'mcp-result.json'
     from backend.web_v2.usage_store import Observation
     observation=Observation('tool',spec['name'],identity='tool:'+identity)

@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, 
 from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
 from backend.web_v2.model_platform import Platform, attachment_outputs
+from backend.web_v2.search_readiness import SearchSourceUnavailable
 
 router = APIRouter(prefix='/api/model-platform', tags=['Model platform'])
 service = Platform()
@@ -18,6 +19,9 @@ def owner(request: Request, response: Response):
 async def call(fn, *args, **kwargs):
     try:
         return await run_in_threadpool(fn, *args, **kwargs)
+    except SearchSourceUnavailable:
+        raise HTTPException(503, 'Search source temporarily unavailable. No job was submitted.',
+                            headers={'X-Venus-Error': 'search-source-unavailable'}) from None
     except FileNotFoundError:
         raise HTTPException(404, 'Item not found')
     except (ValueError, KeyError, TypeError) as exc:

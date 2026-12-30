@@ -96,7 +96,7 @@ class ToolJobs:
         public.update({key: meta[key] for key in ('arguments_sha256', 'parent_job', 'session_id') if key in meta})
         progress = self.queue.files(identity, create=False) / 'mcp-progress.json'
         if progress.is_file():
-            public['progress'] = json.loads(progress.read_text())
+            public['progress'] = json.loads(progress.read_bytes())
         return public
 
     def get(self, identity, owner, *, include_result=True):
@@ -106,7 +106,7 @@ class ToolJobs:
         if include_result and public['status'] in TERMINAL:
             result = self.queue.files(identity, create=False) / 'mcp-result.json'
             if result.is_file():
-                public['result'] = json.loads(result.read_text())
+                public['result'] = json.loads(result.read_bytes())
             elif public['status'] == 'completed':
                 public['result'] = {'is_error': True, 'message': 'Completed tool task has no stored result'}
         return public

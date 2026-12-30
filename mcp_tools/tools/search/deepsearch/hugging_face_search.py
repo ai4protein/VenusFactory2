@@ -57,7 +57,9 @@ def _resource(row, query, kind):
 
 def _catalogues(query, max_results, api_key):
     validate(query, max_results)
-    api = HfApi(token=api_key)
+    # False requests anonymous access. An empty string sends an invalid
+    # Bearer header, while None can pick up a cached operator credential.
+    api = HfApi(token=(api_key or "").strip() or False)
     # The existing limit applies separately to each catalogue.
     return [
         read_page(

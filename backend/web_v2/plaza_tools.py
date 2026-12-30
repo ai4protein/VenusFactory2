@@ -102,11 +102,43 @@ def result_rows(result):
     return [{'result': result}]
 
 
+def _row_parameters(parameters, mapping, row):
+    if not isinstance(row, dict) or any(column not in row for column in mapping.values()):
+        raise ValueError('Missing input columns')
+    return {**parameters, **{key: row[column] for key, column in mapping.items()}}
+
+
+def _search_parameters(tool, params, row):
+    """Apply the very same public schema during admission and execution."""
+    query = params.get('query', row.get('query'))
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError('Enter a non-empty text query or select its column')
+    args = {**params, 'query': query.strip()}
+    for key in ('max_results', 'days'):
+        if isinstance(args.get(key), bool):
+            raise ValueError('Search limits must be whole numbers')
+    try:
+        return tool.args_schema.model_validate(args).model_dump()
+    except ValueError:
+        # Provider diagnostics and input values do not belong in public validation messages.
+        raise ValueError('Check the search settings and result limit') from None
+
+
+def _search_rows(result):
+    from agent.graph.search_results import confirmed_empty, search_outcome
+
+    outcome = search_outcome(result)
+    if not outcome.items and not confirmed_empty(result):
+        raise ValueError('The search provider did not return a complete result. Please retry.')
+    rows = [item if isinstance(item, dict) else {'result': item} for item in outcome.items]
+    return rows, not outcome.ok
+
+
 def validate_input(name, data, config=None):
     """Validate standalone input before a job can reserve resources."""
     metadata = card(name)
     spec = SPECS[name]
-    config = config or {}
+    config = {} if config is None else config
     if not isinstance(config, dict):
         raise ValueError('Tool settings must be an object')
     parameters, mapping = config.get('parameters', {}), config.get('columns', {})
@@ -130,9 +162,11 @@ def validate_input(name, data, config=None):
         raise ValueError('Select input data or enter a search query')
     if len(rows) > 100:
         raise ValueError('Use at most 100 records per tool run')
+    search = registered(name) if spec[0] == 'search' else None
     for row in rows:
-        if any(field not in row for field in mapping.values()):
-            raise ValueError('Missing input columns')
+        args = _row_parameters(parameters, mapping, row)
+        if search is not None:
+            _search_parameters(search, args, row)
         if spec[3] == 'table' and spec[4]:
             sequence = str(row.get(config.get('sequence_column', 'sequence'), '')).strip().upper()
             if not sequence or not set(sequence) <= set('ACDEFGHIKLMNPQRSTVWY'):
@@ -151,17 +185,12 @@ def run(name, data, config, work, progress=None):
     parameters, mapping = config.get('parameters', {}), config.get('columns', {})
     work = Path(work); work.mkdir(parents=True, exist_ok=True, mode=0o700)
     output = []
+    partial = False
     with TemporaryDirectory(prefix='tool_', dir=work) as folder:
         folder = Path(folder)
         for i, row in enumerate(rows):
             if progress: progress(round(i / len(rows) * 100), f'Processing record {i + 1} of {len(rows)}')
-            args = dict(parameters)
-            for key, field in mapping.items():
-                if not isinstance(field, str) or field not in row:
-                    raise ValueError('Missing mapped column: ' + str(field))
-                args[key] = row[field]
-            if spec[4] is None and 'query' not in args and 'query' in row:
-                args['query'] = row['query']
+            args = _row_parameters(parameters, mapping, row)
             if spec[4]:
                 path = folder / (str(i) + ('.pdb' if spec[3] == 'structure' else '.fasta'))
                 if spec[3] == 'structure':
@@ -179,17 +208,27 @@ def run(name, data, config, work, progress=None):
                 args['output_file'] = str(outfile)
             if 'out_dir' in fields:
                 args['out_dir'] = str(folder)
-            if 'max_results' in args:
-                args['max_results'] = min(50, max(1, int(args['max_results'])))
-            checked = tool.args_schema.model_validate(args).model_dump()
+            if spec[0] == 'search':
+                checked = _search_parameters(tool, args, row)
+            else:
+                if 'max_results' in args:
+                    args['max_results'] = min(50, max(1, int(args['max_results'])))
+                checked = tool.args_schema.model_validate(args).model_dump()
             from mcp_tools.tools.runtime_tool_policy import assert_tool_call_allowed
             assert_tool_call_allowed(name, checked)
             from backend.scheduler import run_in_slot
             from mcp_tools.scheduler.catalog import classify
             result = run_in_slot(classify(name, tool.metadata)['resource'], tool.invoke, checked)
-            values = result_rows(result)  # Verify the tool status before consuming any file.
-            if outfile.is_file():
-                values = result_rows(json.loads(outfile.read_text()))
+            if spec[0] == 'search':
+                values, incomplete = _search_rows(result)
+                partial |= incomplete
+            else:
+                values = result_rows(result)  # Verify tool status before consuming a file.
+                if outfile.is_file():
+                    values = result_rows(json.loads(outfile.read_text()))
             output.extend({**row, **value} for value in values)
             if progress: progress(round((i + 1) / len(rows) * 100), f'Processed {i + 1} of {len(rows)} records')
-    return {'kind': 'table', 'rows': output}
+    table = {'kind': 'table', 'rows': output}
+    if partial:
+        table['metadata'] = {'partial': True}
+    return table
