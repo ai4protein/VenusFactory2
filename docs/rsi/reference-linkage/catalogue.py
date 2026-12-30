@@ -74,7 +74,7 @@ class LocalOnlyRedirect(urllib.request.HTTPRedirectHandler):
         raise urllib.error.HTTPError(req.full_url,code,"redirect",headers,fp)
 
 
-def http(url,limit):
+def get_public_bytes(url,limit):
     request=urllib.request.Request(url,headers={
         "User-Agent":"VenusFactory2-Literature-Validation/1.0","Accept-Encoding":"identity"})
     with urllib.request.build_opener(LocalOnlyRedirect).open(request,timeout=50) as answer:
@@ -87,7 +87,7 @@ def http(url,limit):
 
 
 class Session:
-    def __init__(self,path,opener=http,wait=time.sleep):
+    def __init__(self,path,opener=get_public_bytes,wait=time.sleep):
         need(path.resolve()==path)
         self.f=path.open("xb",buffering=0)
         self.fetch=opener
