@@ -1,0 +1,12 @@
+import sys,json
+import journal_client
+from journal_client import launch, study
+meter=study.writers.check_environment()
+guard=launch.Boundary(meter)
+sys.addaudithook(guard)
+pinned=launch.public(launch.LAUNCH)
+actual=launch.probe(meter,guard)
+assert len(pinned)==len(actual)
+diff=sorted(k for k in pinned if actual[k]!=pinned[k])
+assert guard.queries==3 and guard.turns==0 and not guard.can_send
+print(json.dumps(dict(protocol=launch.digest(launch.pack(pinned)),client_label=actual["cli"],fixed_hash=pinned["binary_sha256"],measured_hash=actual["binary_sha256"],probe_count=guard.queries,request_count=guard.turns,differences=diff),sort_keys=True))
