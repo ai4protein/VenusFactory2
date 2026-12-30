@@ -42,7 +42,7 @@
   border-radius: 20px;
   cursor: pointer;
   font-size: 0.84rem;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgb(var(--vf-paper-rgb) / 0.7);
   transition: background 0.15s, border-color 0.15s;
   user-select: none;
 }
@@ -84,7 +84,7 @@
 }
 
 .clarification-submit:hover:not(:disabled) {
-  background: var(--vf-green);
+  background: var(--btn-primary-bg);
   color: var(--vf-paper);
 }
 
@@ -105,7 +105,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgb(var(--vf-paper-rgb) / 0.6);
 }
 
 .plan-editor-step-header {
@@ -141,7 +141,7 @@
   height: 26px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgb(var(--vf-paper-rgb) / 0.7);
   cursor: pointer;
   font-size: 0.82rem;
   display: flex;
@@ -160,7 +160,7 @@
 }
 
 .plan-editor-btn-delete {
-  color: #c0392b;
+  color: var(--danger);
   border-color: rgba(192, 57, 43, 0.3);
 }
 
@@ -211,7 +211,7 @@
 /* Primary recommended: confirm & auto-execute */
 .plan-editor-auto-execute {
   padding: 8px 24px;
-  background: var(--vf-green);
+  background: var(--btn-primary-bg);
   color: #fff;
   border: 1px solid var(--vf-green);
   border-radius: 10px;
@@ -317,7 +317,7 @@
 .step-checkpoint-btn-rewrite { color: var(--accent); }
 .step-checkpoint-btn-abort { color: var(--muted); }
 .step-checkpoint-btn-primary {
-  background: var(--vf-green);
+  background: var(--btn-primary-bg);
   color: #fff !important;
   border-color: var(--vf-green);
 }
@@ -366,7 +366,7 @@
   transition: all 0.15s;
 }
 .report-download-btn:hover:not(:disabled) {
-  background: var(--vf-green);
+  background: var(--btn-primary-bg);
   color: var(--vf-paper);
 }
 .report-download-btn:disabled {

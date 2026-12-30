@@ -64,7 +64,7 @@
 .manual-v2-image-error {
   border: 1px solid rgba(190, 103, 103, 0.45);
   background: rgba(255, 233, 233, 0.88);
-  color: #8f3541;
+  color: var(--danger);
   border-radius: 10px;
   padding: 9px 10px;
   font-size: 0.84rem;
@@ -118,7 +118,7 @@
   .manual-v2-page { display:block; }
   .manual-chapters { position:static; display:flex; align-items:center; gap:14px; padding:15px 20px; height:auto; border:0; border-bottom:1px solid var(--vf-line); }
   .manual-chapters h2 { margin:0; font-size:16px; white-space:nowrap; }
-  .manual-chapters select { display:block; min-width:0; max-width:330px; flex:1; padding:9px; border:1px solid var(--vf-line); border-radius:6px; font:inherit; font-size:14px; background:white; color:var(--vf-green); }
+  .manual-chapters select { display:block; min-width:0; max-width:330px; flex:1; padding:9px; border:1px solid var(--vf-line); border-radius:6px; font:inherit; font-size:14px; background:var(--vf-paper); color:var(--vf-green); }
   .manual-v2-switcher { display:none; }
   .manual-reading { padding:16px 20px; }
 }

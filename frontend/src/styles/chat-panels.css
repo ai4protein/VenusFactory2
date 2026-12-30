@@ -82,7 +82,7 @@
   padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.45);
+  background: rgb(var(--vf-paper-rgb) / 0.45);
   color: var(--muted);
   font-size: 0.8rem;
   font-weight: 600;
@@ -91,7 +91,7 @@
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .session-new-btn:hover {
-  background: #ffffff;
+  background: var(--vf-paper);
   border-color: var(--line-strong);
   color: var(--text);
   transform: none;
@@ -196,14 +196,14 @@
 .chat-thinking-block .chat-msg-body p { margin: 0.25em 0; }
 .chat-thinking-block .chat-msg-body pre {
   font-size: 0.76rem;
-  background: rgba(255,255,255,0.6);
+  background: rgb(var(--vf-paper-rgb) / 0.6);
   padding: 6px 8px;
 }
 
 /* ── Markdown code block: language label + tighter look ── */
 .chat-msg-body pre {
   position: relative;
-  background: #f6f8fa;
+  background: var(--vf-soft);
   border: 1px solid #e1e4e8;
   border-radius: 6px;
   padding: 12px 14px;
@@ -234,9 +234,9 @@
   position: absolute;
   top: 4px;
   right: 6px;
-  background: rgba(255,255,255,0.9);
+  background: rgb(var(--vf-paper-rgb) / 0.9);
   border: 1px solid #d0d7de;
-  color: #57606a;
+  color: var(--vf-muted);
   font-size: 0.72rem;
   padding: 2px 8px;
   border-radius: 4px;
@@ -267,7 +267,7 @@
   white-space: nowrap;
 }
 .md-table-scroll th {
-  background: #f6f8fa;
+  background: var(--vf-soft);
   font-weight: 600;
 }
 .md-table-scroll tr:last-child td { border-bottom: 0; }
@@ -280,7 +280,7 @@
   border: 1px solid rgba(214, 158, 46, 0.45);
   border-radius: 6px;
   font-size: 0.85rem;
-  color: #7c4a00;
+  color: var(--vf-warning);
 }
 .chat-security-banner > summary {
   cursor: pointer;
@@ -297,7 +297,7 @@
   content: "▸";
   display: inline-block;
   width: 1em;
-  color: #d69e2e;
+  color: var(--vf-warning);
   transition: transform 0.15s ease;
 }
 .chat-security-banner[open] > summary::before { transform: rotate(90deg); }
@@ -305,7 +305,7 @@
 .chat-security-body { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
 .chat-security-item {
   padding: 6px 10px;
-  background: rgba(255,255,255,0.55);
+  background: rgb(var(--vf-paper-rgb) / 0.55);
   border: 1px solid rgba(214, 158, 46, 0.3);
   border-radius: 4px;
 }
@@ -319,11 +319,11 @@
   background: transparent;
   padding: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: #6b3a00;
+  color: var(--vf-warning);
   font-weight: 600;
 }
-.chat-security-item-ts { color: #8a6a2a; font-size: 0.75rem; margin-left: auto; }
-.chat-security-item-reason { margin-top: 3px; color: #6b3a00; }
+.chat-security-item-ts { color: var(--vf-warning); font-size: 0.75rem; margin-left: auto; }
+.chat-security-item-reason { margin-top: 3px; color: var(--vf-warning); }
 .chat-security-item-input {
   margin: 4px 0 0;
   padding: 6px 8px;
@@ -334,9 +334,9 @@
   word-break: break-all;
   max-height: 80px;
   overflow-y: auto;
-  color: #5a3000;
+  color: var(--vf-warning);
 }
-.chat-security-more { font-size: 0.78rem; color: #8a6a2a; font-style: italic; }
+.chat-security-more { font-size: 0.78rem; color: var(--vf-warning); font-style: italic; }
 
 /* ── Stop button: prominent while a run is in flight ── */
 .btn-stop { display: inline-flex; align-items: center; gap: 6px; }
@@ -348,13 +348,13 @@
   border-radius: 1px;
 }
 .btn-stop-active {
-  background: #fff1f0 !important;
+  background: var(--vf-error-surface) !important;
   border-color: #ff6b6b !important;
-  color: #c0392b !important;
+  color: var(--danger) !important;
   animation: btn-stop-pulse 1.6s ease-in-out infinite;
 }
 .btn-stop-active:hover:not(:disabled) {
-  background: #ffe2e0 !important;
+  background: var(--vf-error-surface) !important;
   border-color: #e0383d !important;
 }
 @keyframes btn-stop-pulse {
@@ -376,5 +376,5 @@
   opacity: 0.7;
   transition: background 0.12s, color 0.12s, opacity 0.12s;
 }
-.chat-msg-retry-btn:hover { background: rgba(0,0,0,0.05); color: #24292f; opacity: 1; }
+.chat-msg-retry-btn:hover { background: rgba(0,0,0,0.05); color: var(--vf-ink); opacity: 1; }
 .chat-msg-retry-btn:disabled { opacity: 0.3; cursor: default; }

@@ -53,3 +53,39 @@ test('custom job controls distinguish a rejected origin from an upstream error',
     globalThis.fetch = original;
   }
 });
+
+test('an invalid job page cannot turn pagination into a permanent loading state', async () => {
+  const original = globalThis.fetch;
+  const row = { id: 'r', kind: 'tool', title: 'Index', job_number: 'J1', status: 'completed', created: 172800 };
+  const page = { items: [row], active: 3, total: 1, offset: 0, limit: 10 };
+  const filters = { query: '', status: 'completed', kind: '', offset: 0 };
+  let reply = page;
+  const offsets = [];
+  globalThis.fetch = async path => {
+    if (path.includes('/session')) return Response.json({});
+    offsets.push(new URL(path, 'https://fixture.invalid/').searchParams.get('offset'));
+    return Response.json(reply);
+  };
+  try {
+    for (const client of [jobClient(), jobClient('predict')]) {
+      for (const broken of [
+        null, [], {items: [], total: 0}, {...page, limit: 0}, {...page, limit: 1.5},
+        {...page, limit: 101}, {...page, offset: 10}, {...page, active: '1'},
+        {...page, total: -1}, {...page, total: 0}, {...page, items: {}},
+        {...page, total: 2, items: [row, row]}, {...page, items: [null]},
+        ...[{id: ''}, {kind: {}}, {status: []}, {created: 1e40}, {created: null},
+          {job_number: {}}, {title: []}, {queue: {position: []}}]
+          .map(bad => ({...page,items: [{...row, ...bad}]})),
+      ]) {
+        reply = broken;
+        await assert.rejects(client.list(filters), /job history/i);
+      }
+      reply = page;
+      // Active counts include tasks outside the current filter.
+      assert.deepEqual(await client.list(filters), page);
+      reply = {...page, items: [], offset: 10};
+      assert.deepEqual(await client.list({...filters, offset: 10}), reply);
+    }
+    assert.ok(offsets.every(offset => ['0','10'].includes(offset)));
+  } finally { globalThis.fetch = original; }
+});

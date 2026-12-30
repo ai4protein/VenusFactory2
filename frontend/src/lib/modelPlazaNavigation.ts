@@ -1,3 +1,10 @@
+// Keep shared URLs and the active job type stable when switching tasks.
+export const plmDestinations = [
+  ['training', 'Train', '训练'],
+  ['evaluation', 'Evaluation', '评估'],
+  ['predict', 'Custom Prediction', '自定义预测'],
+] as const;
+
 /** Keep model development inside the plaza while retaining old shared links. */
 export function modelPlazaRoute(pathname: string) {
   const page = pathname.toLowerCase().replace(/\/+$/, '').split('/models/')[1] || '';

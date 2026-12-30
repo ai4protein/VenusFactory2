@@ -23,8 +23,8 @@ import type { Coverage } from "../lib/platformCoverage";
 import "./HomePage.css";
 import "./home/Resources.css";
 
-const directoryTargets = ["catalog-search", "resources", "tools", "model-access", ...RESOURCE_TARGETS];
-const ANCHORS = [...directoryTargets, "modes", "catalog", "cite", "top"];
+const directoryTargets = ["catalog-search", "resources", "tools", "model-access"];
+const ANCHORS = [...directoryTargets, ...RESOURCE_TARGETS, "modes", "catalog", "cite", "top"];
 const GITHUB = "https://github.com/ai4protein/VenusFactory2";
 const HEADLINE = "Self-evolving AI agents for protein";
 
@@ -120,6 +120,7 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
   }}>
     <QuotaDialog />
     <button type="button" className="landing-skip" onClick={showSearch}>{t.skip}</button>
+    <div className="landing-masthead">
     <header className="landing-nav landing-wrap" onKeyDown={event => {
       if (event.key === "Escape" && menuOpen) {
         setMenuOpen(false);
@@ -139,13 +140,14 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
       <nav id="landing-links" data-open={menuOpen} aria-label={t.nav} onClick={() => setMenuOpen(false)}>
         <LangLink to="/models">{t.models}</LangLink>
         <LangLink to="/models/rsi">{t.projects}</LangLink>
-        <Link to="#databases" onClick={() => setExpanded(true)}>{t.databases}</Link>
+        <Link to="#databases" aria-current={RESOURCE_TARGETS.includes(hash.slice(1)) ? "location" : undefined}>{t.databases}</Link>
         <LangLink to="/manual/index">{t.manual}</LangLink>
         <Link to="#cite">{t.cite}</Link>
         <a className="landing-github" href={GITHUB} target="_blank" rel="noreferrer">GitHub<Arrow diagonal /></a>
       </nav>
       <LanguageSwitch variant="pill" />
     </header>
+    </div>
 
     <main>
       <section className="landing-hero landing-wrap" aria-labelledby="landing-title">
@@ -171,7 +173,6 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
         </div>
         <ResearchDirectory lang={lang} counts={coverage.snapshot.counts} />
         <ToolCategories lang={lang} />
-        <SourceDirectory lang={lang} />
         <Guides lang={lang} />
         <div className="landing-wrap lp-fold-up">
           <button type="button" onClick={() => {
@@ -196,6 +197,7 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
           </LangLink>)}
         </div>
       </section>
+      <SourceDirectory lang={lang} />
       <PlatformCitation lang={lang} />
     </main>
     <footer className="landing-footer landing-wrap">

@@ -34,7 +34,7 @@
   height: 11px;
 }
 .chat-feedback-buttons .feedback-btn:hover {
-  background: #ffffff;
+  background: var(--vf-paper);
   color: var(--text);
   border-color: var(--line-strong);
   transform: none;
@@ -44,15 +44,15 @@
   opacity: 0.5;
 }
 .chat-feedback-buttons .feedback-like.active {
-  background: #e8f5e9;
+  background: var(--vf-positive-bg);
   border-color: #4caf50;
-  color: #2e7d32;
+  color: var(--success);
   opacity: 1;
 }
 .chat-feedback-buttons .feedback-dislike.active {
-  background: #fce4ec;
+  background: var(--vf-error-surface);
   border-color: #ef5350;
-  color: #c62828;
+  color: var(--danger);
   opacity: 1;
 }
 .chat-feedback-buttons .feedback-btn.active {
@@ -158,18 +158,18 @@
 .agent-gate-card {
   border: 1px solid #e1e4e8;
   border-radius: 8px;
-  background: #fafbfc;
+  background: var(--vf-soft);
   overflow: hidden;
   font-size: 0.88rem;
   animation: expert-reveal-in 0.28s ease-out both;
 }
 .ask-user-card {
   border-color: rgba(9, 105, 218, 0.28);
-  background: linear-gradient(180deg, #f6faff 0%, #fafbfc 100%);
+  background: linear-gradient(180deg, #f6faff 0%, var(--vf-soft) 100%);
 }
 .approval-card {
   border-color: rgba(196, 121, 58, 0.35);
-  background: linear-gradient(180deg, rgba(196, 121, 58, 0.07) 0%, #fafbfc 55%);
+  background: linear-gradient(180deg, rgba(196, 121, 58, 0.07) 0%, var(--vf-soft) 55%);
 }
 .agent-gate-card-header {
   display: flex;
@@ -188,19 +188,19 @@
   font-size: 0.85rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   background: rgba(9, 105, 218, 0.12);
-  color: #0969da;
+  color: var(--vf-blue);
   flex-shrink: 0;
 }
 .approval-card-icon {
   background: rgba(196, 121, 58, 0.16);
-  color: #a15c20;
+  color: var(--vf-warning);
 }
 .agent-gate-card-titles {
   min-width: 0;
 }
 .agent-gate-card-title {
   font-weight: 700;
-  color: #24292f;
+  color: var(--vf-ink);
   font-size: 0.92rem;
   line-height: 1.3;
 }
@@ -232,7 +232,7 @@
 }
 .ask-user-question-text {
   font-weight: 600;
-  color: #24292f;
+  color: var(--vf-ink);
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -249,8 +249,8 @@
 }
 .ask-user-option {
   border: 1px solid #d0d7de;
-  background: #ffffff;
-  color: #24292f;
+  background: var(--vf-paper);
+  color: var(--vf-ink);
   border-radius: 6px;
   padding: 6px 12px;
   font: inherit;
@@ -259,13 +259,13 @@
   transition: background 0.12s, border-color 0.12s;
 }
 .ask-user-option:hover:not(:disabled) {
-  background: #f3f4f6;
+  background: var(--vf-soft);
   border-color: #afb8c1;
 }
 .ask-user-option.selected {
   background: rgba(9, 105, 218, 0.1);
   border-color: rgba(9, 105, 218, 0.45);
-  color: #0969da;
+  color: var(--vf-blue);
   font-weight: 600;
 }
 .ask-user-option:disabled {
@@ -280,7 +280,7 @@
   border-radius: 6px;
   font: inherit;
   font-size: 0.84rem;
-  background: #ffffff;
+  background: var(--vf-paper);
 }
 .approval-tool-row {
   display: flex;
@@ -298,17 +298,17 @@
 .approval-tool-name {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.82rem;
-  background: #ffffff;
+  background: var(--vf-paper);
   border: 1px solid #d0d7de;
   border-radius: 4px;
   padding: 2px 8px;
-  color: #24292f;
+  color: var(--vf-ink);
 }
 .approval-plan {
   margin: 0 14px 10px;
   border: 1px solid #e1e4e8;
   border-radius: 6px;
-  background: #f6f8fa;
+  background: var(--vf-soft);
   overflow: hidden;
 }
 .approval-plan-toggle {
@@ -342,7 +342,7 @@
   padding: 10px 12px;
   max-height: 320px;
   overflow: auto;
-  background: #ffffff;
+  background: var(--vf-paper);
   font-size: 0.84rem;
 }
 .approval-approaches {
@@ -392,12 +392,12 @@
   background: #1a7f37;
 }
 .agent-gate-btn-danger {
-  background: #ffffff;
+  background: var(--vf-paper);
   border-color: #d0d7de;
-  color: #cf222e;
+  color: var(--danger);
 }
 .agent-gate-btn-danger:hover:not(:disabled) {
-  background: #fff1f0;
+  background: var(--vf-error-surface);
   border-color: rgba(207, 34, 46, 0.35);
 }
 
@@ -496,7 +496,7 @@
   border-top-right-radius: 4px;
 }
 .chat-msg.assistant .chat-msg-content {
-  background: rgba(255, 255, 255, 0.62);
+  background: rgb(var(--vf-paper-rgb) / 0.62);
   border-color: var(--vf-rule);
   border-top-left-radius: 4px;
 }
@@ -630,7 +630,7 @@
   line-height: 1.5;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.55);
+  background: rgb(var(--vf-paper-rgb) / 0.55);
   color: var(--text);
   cursor: pointer;
   text-align: left;
@@ -644,7 +644,7 @@
 }
 
 .chat-suggested-btn:hover {
-  background: #ffffff;
+  background: var(--vf-paper);
   border-color: var(--line-strong);
   box-shadow: none;
 }

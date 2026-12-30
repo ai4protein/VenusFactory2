@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLang } from '../lib/i18n';
 import { controlledDialogEvents } from '../lib/controlledDialog';
-import { canRetryJob, isActiveJob, jobClient, type JobPage, type JobSummary } from '../lib/jobs';
+import { canRetryJob, isActiveJob, jobClient, JobHistoryError, type JobPage, type JobSummary } from '../lib/jobs';
 import { JobDetails } from './JobDetails';
 import { JobNumber } from './JobNumber';
 import { QueueState, type QueueStatus } from './QueueState';
@@ -55,12 +55,19 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
         if (validOffset !== offset) { setOffset(validOffset); return; }
         setPage(next); setError(''); setLoading(false);
         delay = jobPollDelay(open, next.active > 0, document.hidden);
-      } catch (e) { if (!controller.signal.aborted) { setError((e as Error).message); setLoading(false); } }
+      } catch (e) {
+        if (controller.signal.aborted) return;
+        setPage(undefined);
+        setLoading(false);
+        setError(e instanceof JobHistoryError || e instanceof SyntaxError
+          ? (zh ? '作业历史数据不完整。' : 'The job history response was incomplete.')
+          : e instanceof Error && e.message ? e.message : (zh ? '无法加载作业历史。' : 'Could not load job history.'));
+      }
       if (!controller.signal.aborted) timer = setTimeout(poll, delay);
     }
     setLoading(true); timer = setTimeout(poll, query ? 250 : 0);
     return () => { controller.abort(); clearTimeout(timer); };
-  }, [client, query, status, kind, offset, revision, open, defer]);
+  }, [client, query, status, kind, offset, revision, open, defer, zh]);
 
   async function action(job: JobSummary, operation: 'cancel' | 'retry') {
     if (pending.includes(job.id)) return;
@@ -86,7 +93,13 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
         <select aria-label={zh ? '作业状态' : 'Job status'} value={status} onChange={e => { setStatus(e.target.value); setOffset(0); }}><option value="">{zh ? '全部状态' : 'All statuses'}</option>{Object.entries(statuses).map(([value, label]) => <option key={value} value={value}>{tr(label)}</option>)}</select>
         {!customTask && <select aria-label={zh ? '作业类型' : 'Job type'} value={kind} onChange={e => { setKind(e.target.value); setOffset(0); }}><option value="">{zh ? '全部类型' : 'All types'}</option>{['predict', 'train', 'tool'].map(value => <option key={value} value={value}>{tr(kinds[value])}</option>)}</select>}
       </div>
-      {error && <p role="alert" className="mp-error">{error}</p>}
+      {error && <div className="job-history-error">
+        <span role="alert" className="mp-error">{error}</span>
+        <button type="button" className="mp-button" disabled={loading} onClick={() => {
+          polling.current?.abort();
+          setRevision(v => v + 1);
+        }}>{zh ? '重试' : 'Retry'}</button>
+      </div>}
       <div className="job-history-list" aria-busy={loading}>{!!page?.items.length && <div className="job-history-columns" aria-hidden="true"><span>{zh ? '名称 / 作业号' : 'Name / job number'}</span><span>{zh ? '类型' : 'Type'}</span><span>{zh ? '状态' : 'Status'}</span><span>{zh ? '提交时间' : 'Submitted'}</span><span>{zh ? '操作' : 'Actions'}</span></div>}{page?.items.map(job => <article key={job.id}>
         <div className="job-history-main"><button className="job-history-title" onClick={() => setSelected(selected === job.id ? '' : job.id)}>{job.title || tr(kinds[job.kind.replace('custom:', '')] || ['Job', '作业'])}</button><JobNumber number={job.job_number}/></div>
         <span className="job-history-kind">{tr(kinds[job.kind.replace('custom:', '')] || ['Job', '作业'])}</span>
@@ -97,7 +110,7 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
           <p role="alert" className="job-history-detail mp-error">{actionError.message}</p>}
         {selected === job.id && <div className="job-history-detail"><button className="job-history-back" onClick={() => setSelected('')}>← {zh ? '返回作业列表' : 'Back to jobs'}</button><JobDetails id={job.id} customTask={customTask} onChange={changed}/></div>}
       </article>)}</div>
-      {!page?.items.length && <p className="job-history-empty" role="status">{loading ? (zh ? '加载作业…' : 'Loading jobs…') : query || status || kind ? (zh ? '没有匹配的作业' : 'No matching jobs') : (zh ? '还没有提交作业' : 'No jobs yet')}</p>}
+      {!error && !page?.items.length && <p className="job-history-empty" role="status">{loading ? (zh ? '加载作业…' : 'Loading jobs…') : query || status || kind ? (zh ? '没有匹配的作业' : 'No matching jobs') : (zh ? '还没有提交作业' : 'No jobs yet')}</p>}
       {!!page?.total && <div className="job-history-pagination"><span>{offset + 1}–{Math.min(offset + page.limit, page.total)} / {page.total}</span><button disabled={!offset || loading} onClick={() => setOffset(v => Math.max(0, v - page.limit))}>{zh ? '上一页' : 'Previous'}</button><button disabled={offset + page.limit >= page.total || loading} onClick={() => setOffset(v => v + page.limit)}>{zh ? '下一页' : 'Next'}</button></div>}
     </>}
   </>;

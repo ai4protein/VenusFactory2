@@ -23,9 +23,14 @@ export function isChatStreamBoundary(status: string | undefined): boolean {
   return !value || value.startsWith("waiting_") || terminalStates.has(value);
 }
 
+// Match the full status emitted by older graph sessions. An answer can
+// legitimately quote any of the same words, in either language.
+const legacyClarification = /^🤔 \*\*Principal Investigator\*\* (?:is preparing clarification questions|正在准备澄清问题)(?:…|\.\.\.)$/i;
+const writingPhases = new Set(["sub_report_writing", "draft_report_writing", "summarizing"]);
+
 function isThinkingPlaceholder(item: ChatHistoryItem): boolean {
   return item.role === "assistant" && (item.kind === "thinking" || item.phase === "thinking"
-    || /preparing clarification|准备澄清/i.test(item.content || ""));
+    || item.phase === "preparing" || legacyClarification.test((item.content || "").trim()));
 }
 
 export function sanitizeChatSnapshot(snapshot: ChatSnapshot): ChatSnapshot {
@@ -40,7 +45,10 @@ export function sanitizeChatSnapshot(snapshot: ChatSnapshot): ChatSnapshot {
 function isTextPlaceholder(item: ChatHistoryItem): boolean {
   if (item.role !== "assistant" || item.kind === "thinking"
       || item.kind === "checkpoint" || item.kind === "compaction" || item.kind === "model_result") return false;
-  return Boolean(item.phase) || /思考中|Thinking|正在设计|designing the pipeline|准备澄清|preparing clarification|撰写|Summarizing|正在总结|汇总|writing sub-report|writing the draft report/i.test(item.content || "");
+  if (isThinkingPlaceholder(item) || item.kind === "status" || writingPhases.has(item.phase || "")) return true;
+  if (/^(?:Thinking|正在总结|writing sub-report)$/i.test((item.content || "").trim())) return true;
+  if (item.kind === "text") return false;
+  return /^(?:(?:🤔|📋|📝) \*\*[^*\n]+\*\* )?(?:(?:is )?thinking|思考中|正在设计流程|(?:is )?designing the pipeline|(?:is )?summarizing the results|正在汇总结果)\s*(?:…|\.\.\.)$/i.test((item.content || "").trim());
 }
 
 type MessageIdentity = Pick<ChatHistoryItem, "turn_id" | "role_id">;

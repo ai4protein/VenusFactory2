@@ -128,7 +128,15 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
       : ['running', 'searching', 'writing', 'revising', 'reviewing'].includes(value) ? (job.status === 'cancelled' ? 'cancelled' : 'interrupted') : value)
     : value;
   const status = (value: string) => ({ deferred: tr('Deferred', '稍后可运行'), collecting: tr('Gathering evidence', '收集证据'), chapters: tr('Writing chapters', '撰写专题'), not_applicable: tr('Input needed', '缺少对应输入'), waiting: tr('Server processing', '服务端处理中'), queued: tr('Queued', '排队中'), running: tr('Researching', '研究中'), completed: tr('Complete', '已完成'), incomplete: tr('Incomplete', '未完成'), pending: tr('Waiting', '等待中'), searching: tr('Searching', '检索中'), writing: tr('Writing', '撰写中'), revising: tr('Revising', '修订中'), reviewing: tr('Reviewing', '综合审阅'), partial: tr('Partial', '部分完成'), unavailable: tr('Unavailable', '暂不可用'), empty: tr('No evidence found', '未找到证据'), failed: tr('Stopped', '已停止'), cancelled: tr('Cancelled', '已取消'), interrupted: tr('Interrupted', '已中断') }[value] || value);
-  async function loadHistory() { const revision = historyRevision.current; const h = await shareRead("research-history", () => request<{ items: Report[] }>('/jobs')); if (revision === historyRevision.current) setHistory(h.items); return h.items; }
+  async function loadHistory(isCurrent: () => boolean = () => true) {
+    const revision = historyRevision.current;
+    const result = await shareRead("research-history", () => request<{ items: Report[] }>('/jobs'));
+    if (!Array.isArray(result?.items) || !result.items.every(row =>
+      typeof row?.id === "string" && typeof row.status === "string" && typeof row.title === "string"
+    )) throw new Error(tr("Could not read research history.", "暂时无法读取研究历史。"));
+    if (isCurrent() && revision === historyRevision.current) setHistory(result.items);
+    return result.items;
+  }
   useEffect(() => {
     if (!active || options) return;
     let alive = true;
@@ -167,8 +175,8 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
   useEffect(() => {
     let alive = true, fetching = false;
     const refresh = async () => {
-      if (fetching) return; fetching = true; const revision = historyRevision.current;
-      try { const h = await shareRead("research-history", () => request<{ items: Report[] }>('/jobs')); if (alive && revision === historyRevision.current) setHistory(h.items); }
+      if (fetching) return; fetching = true;
+      try { await loadHistory(() => alive); }
       catch { /* History will catch up on reconnect. */ }
       finally { fetching = false; }
     };

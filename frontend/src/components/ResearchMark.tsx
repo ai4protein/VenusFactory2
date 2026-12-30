@@ -1,9 +1,17 @@
-type ResearchMarkKind = "catalog" | "library" | "folder" | "project" | "search" | "analytics";
+type ResearchMarkKind = "catalog" | "database" | "library" | "folder" | "project" | "search" | "analytics";
 
 // Keep the same 16-unit grid and ink, teal and amber palette as ChatModeIcon.
 // These marks identify sections. Small controls and data use regular type.
 function Drawing({ kind }: { kind: ResearchMarkKind }) {
   switch (kind) {
+    case "database":
+      return <>
+        <path d="M4 1h8v1h2v1h1v10h-1v1h-2v1H4v-1H2v-1H1V3h1V2h2Z"/>
+        <path fill="#bde8dd" d="M4 2h8v1h2v1h-2v1H4V4H2V3h2Z"/>
+        <path fill="#71b9ae" d="M2 5h2v1h8V5h2v3h-2v1H4V8H2Zm0 4h2v1h8V9h2v3h-2v1H4v-1H2Z"/>
+        <path fill="#fff" d="M4 3h4v1H4zM3 6h1v2H3zM3 10h1v2H3z"/>
+        <path fill="#e5a43b" d="M11 7h2v1h-2zM11 11h2v1h-2z"/>
+      </>;
     case "catalog":
       return <>
         {[8, 5, 2].map((y, i) => <g key={y} transform={`translate(0 ${y})`}>

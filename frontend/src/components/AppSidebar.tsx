@@ -65,6 +65,10 @@ export function AppSidebar({ collapsed, toggle, mode, historyRef, onNavigate }: 
         className={({ isActive }) => `app-sidebar-link${isActive ? " active" : ""}`}>
         <SidebarIcon name="models"/><span>{modelsLabel}</span>
       </LangNavLink>
+      <LangNavLink to="/databases" onClick={onNavigate} title={label("Databases", "数据库")} aria-label={label("Databases", "数据库")}
+        className={({ isActive }) => `app-sidebar-link${isActive ? " active" : ""}`}>
+        <SidebarIcon name="databases"/><span>{label("Databases", "数据库")}</span>
+      </LangNavLink>
       <LangNavLink to="/library" onClick={onNavigate} title={libraryLabel} aria-label={collapsed ? libraryLabel : undefined}
         className={({ isActive }) => `app-sidebar-link${isActive ? " active" : ""}`}>
         <SidebarIcon name="library"/><span>{label("Library", "文件库")}</span>

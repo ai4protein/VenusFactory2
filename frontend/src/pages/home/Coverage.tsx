@@ -69,8 +69,7 @@ export function CoverageStrip({ lang, coverage, expanded, setExpanded, showSearc
       </strong>
       <time dateTime={date} title={origin}>{date}</time>
     </button>
-    {metrics.map(m => <Link to={m.dest} reloadDocument={needsPageLoad(m.dest)} key={m.id} className="lp-metric" data-metric={m.id}
-      onClick={m.dest.startsWith("#") ? () => setExpanded(true) : undefined}>
+    {metrics.map(m => <Link to={m.dest} reloadDocument={needsPageLoad(m.dest)} key={m.id} className="lp-metric" data-metric={m.id}>
       <strong>{m.n}</strong><span>{m.text}</span>
     </Link>)}
     <button type="button" className="lp-find" onClick={showSearch} aria-controls="resource-panel">

@@ -26,7 +26,7 @@
   max-width: var(--conversation-width);
   margin: 0 auto 18px;
   padding: 10px 13px;
-  background: #fff;
+  background: var(--vf-paper);
   border: 1px solid var(--vf-line);
   border-radius: 8px;
   box-shadow: 0 2px 5px #14263b08, 0 8px 28px #14263b0a;
@@ -45,7 +45,7 @@
   display: none;
 }
 .chat-first-layout .chat-page .composer .composer-row .composer-send-btn {
-  background: var(--vf-blue);
+  background: var(--btn-primary-bg);
   color: #fff;
   border-radius: 8px;
 }
@@ -99,7 +99,7 @@
 
 /* File transfer feedback is transient and does not alter composer geometry. */
 .composer.is-file-dragover, .research-revision form.is-file-dragover { position:relative; outline:2px solid var(--vf-focus); outline-offset:-2px; }
-.is-file-dragover::after { content:attr(data-file-drop-label); position:absolute; inset:4px; z-index:10; display:flex; align-items:center; justify-content:center; background:#fffffff2; color:var(--vf-blue); font-size:13px; font-weight:500; pointer-events:none; border-radius:4px; }
+.is-file-dragover::after { content:attr(data-file-drop-label); position:absolute; inset:4px; z-index:10; display:flex; align-items:center; justify-content:center; background:rgb(var(--vf-paper-rgb) / .95); color:var(--vf-blue); font-size:13px; font-weight:500; pointer-events:none; border-radius:4px; }
 
 /* One action group keeps context, attachment and send equally spaced. */
 .chat-first-layout .chat-page .composer-row > .composer-actions {
@@ -168,7 +168,7 @@
 }
 .session-read-error button + button { margin-left: 10px; }
 .session-read-error button:first-of-type {
-  background: var(--vf-blue);
+  background: var(--btn-primary-bg);
   color: var(--vf-paper);
   border-color: var(--vf-blue);
 }

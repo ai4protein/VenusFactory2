@@ -83,7 +83,7 @@ export function ResultTable({ rows, inputColumns = [] }: { rows: Record<string, 
   return <div className="mp-table-scroll" tabIndex={0}><table><thead><tr>{columns.map(c => <th key={c}>{c}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{columns.map(c => <td key={c} title={typeof r[c] === 'object' ? JSON.stringify(r[c]) : String(r[c] ?? '')}>{typeof r[c] === 'object' ? JSON.stringify(r[c]) : typeof r[c] === 'number' ? Number((r[c] as number).toPrecision(6)) : String(r[c] ?? '')}</td>)}</tr>)}</tbody></table></div>;
 }
 
-export function JobProgress({ initial, onChange, inputColumns, showControls = true }: { initial: Job; onChange?: (j: Job) => void; inputColumns?: string[]; showControls?: boolean }) {
+export function JobProgress({ initial, onChange, inputColumns, showControls = true, onLeaveJob }: { initial: Job; onLeaveJob?: () => void; onChange?: (j: Job) => void; inputColumns?: string[]; showControls?: boolean }) {
   const [job, setJob] = useState(initial), [error, setError] = useState('');
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState('');
@@ -137,6 +137,7 @@ export function JobProgress({ initial, onChange, inputColumns, showControls = tr
         setJob(next);
         callback.current?.(next);
         setError('');
+        setUnavailable(false);
         if (next.status !== lastStatus && next.id === job.id) notifyJobs('platform', next);
         lastStatus = next.status;
       },
@@ -145,7 +146,30 @@ export function JobProgress({ initial, onChange, inputColumns, showControls = tr
     monitor.current = current;
     return () => { monitor.current = undefined; current.stop(); };
   }, [job.id]);
-  if (unavailable) return <p role="alert" className="mp-error">{error}</p>;
+  async function recheck() {
+    const active = monitor.current;
+    if (!active || changing) return;
+    setChanging(true);
+    try {
+      // This only reads the existing job. Never repeat a POST on a polling failure.
+      await active.resume();
+    } finally {
+      if (monitor.current === active) setChanging(false);
+    }
+  }
+  if (unavailable) return <section className="mp-job">
+    <JobNumber number={job.job_number}/>
+    <p role="alert" className="mp-error">{error}</p>
+    <p className="mp-muted">{zh ? '无法确认任务状态。原任务可能仍在运行。' : 'Status unknown. The original job may still be running.'}</p>
+    <div className="mp-actions">
+      <button type="button" className="mp-button" disabled={changing} onClick={() => void recheck()}>
+        {zh ? '重新查询状态' : 'Check status again'}
+      </button>
+      {onLeaveJob && <button type="button" className="mp-button" disabled={changing} onClick={onLeaveJob}>
+        {zh ? '返回表单' : 'Back to form'}
+      </button>}
+    </div>
+  </section>;
   return <section className="mp-job" aria-live="polite"><div className="mp-section-heading"><strong>{job.status === 'completed' ? (zh ? '已完成' : 'Completed') : job.status === 'cancelled' || job.status === 'failed' || job.status === 'interrupted' ? (zh ? '未完成' : 'Run stopped') : job.status === 'queued' ? (zh ? '排队中' : 'Queued') : (zh ? '正在运行' : 'Running')}</strong><span>{job.progress}%</span></div>
     <JobNumber number={job.job_number}/>{['queued','running'].includes(job.status) && <QueueState queue={job.queue}/>}<progress max="100" value={job.progress} aria-label={zh ? '运行进度' : 'Run progress'}/>{job.message && job.status !== 'queued' && !['Running','Completed','Cancelled'].includes(job.message) && <p className={job.status === 'failed' ? 'mp-error' : 'mp-muted'}>{job.message}</p>}
     {showControls && <div className="mp-job-controls">{['queued','running'].includes(job.status) && <button className="mp-button" disabled={changing||Boolean(job.queue?.cancel_requested)} onClick={()=>void control('cancel')}>{zh?'取消任务':'Cancel task'}</button>}{['failed','interrupted','cancelled'].includes(job.status) && <button className="mp-button" disabled={changing} onClick={()=>void control('retry')}>{zh?'重试':'Retry'}</button>}</div>}
@@ -153,6 +177,12 @@ export function JobProgress({ initial, onChange, inputColumns, showControls = tr
     {job.result?.model?.metrics && <div className="mp-metrics">{Object.entries(job.result.model.metrics).map(([k,v]) => <div key={k}><span>{k}</span><strong>{v.toFixed(4)}</strong></div>)}</div>}
     {!!job.result?.models?.length && <div className="mp-trained-models">{job.result.models.map(m => <div key={m.id}><strong>{m.name}</strong><span>{zh ? '已保存 · 仅自己' : 'Saved · Private'}</span>{m.metrics && <div className="mp-metrics">{Object.entries(m.metrics).map(([k,v]) => <div key={k}><span>{k}</span><strong>{v.toFixed(4)}</strong></div>)}</div>}<Link className="mp-text-link" to={`/${lang}/models?view=mine`}>{zh ? '在我的模型中查看' : 'View in My models'} →</Link></div>)}</div>}
     {job.result && <>
+      {job.kind === 'tool' && job.result.rows === 0 && <p className="mp-muted" role="status">
+        {zh ? '没有匹配的记录。' : 'No matching records.'}
+      </p>}
+      {job.result.metadata && 'partial' in job.result.metadata && job.result.metadata.partial &&
+        <p className="mp-muted" role="status">{zh ? '仅返回了部分结果。下载文件包含已获取的记录。'
+          : 'Partial results. The download contains the records returned so far.'}</p>}
       {job.result.metadata?.engine === 'ADMET-AI'
         ? <ADMETResults rows={job.result.preview || []} metadata={job.result.metadata} zh={zh}/>
         : <ResultTable rows={job.result.preview || []} inputColumns={inputColumns}/>}
@@ -167,7 +197,9 @@ export function JobProgress({ initial, onChange, inputColumns, showControls = tr
           {zh ? '下载 CSV' : 'Download CSV'}
         </button>}
         <a className="mp-text-link" href={resultPath} download onClick={e => { e.preventDefault(); void download('json'); }}>
-          {job.result.rows ? (zh ? `JSON · ${job.result.rows} 行` : `JSON · ${job.result.rows} rows`) : (zh ? '下载训练报告' : 'Download training report')} ↗
+          {job.kind === 'train' && !job.result.rows
+            ? (zh ? '下载训练报告' : 'Download training report')
+            : (zh ? `JSON · ${job.result.rows} 行` : `JSON · ${job.result.rows} ${job.result.rows === 1 ? 'row' : 'rows'}`)} ↗
         </a>
         {downloading && <span role="status">{zh ? '正在准备…' : 'Preparing…'}</span>}
       </div>

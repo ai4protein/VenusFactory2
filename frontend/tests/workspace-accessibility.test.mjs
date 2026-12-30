@@ -182,10 +182,10 @@ test("both language versions pair every illustrated shortcut with the correspond
 test("the workspace header always exposes the catalog and preserves the selected language", async () => {
   const { WorkspaceNav } = await vite.ssrLoadModule("/src/components/WorkspaceNav.tsx");
   const { LanguageProvider } = await vite.ssrLoadModule("/src/lib/i18n.tsx");
-  for (const lang of ["en", "zh"]) for (const path of ["/models", "/models/rsi", "/manual/index", "/agent/chat"]) {
+  for (const lang of ["en", "zh"]) for (const path of ["/models", "/models/rsi", "/databases", "/manual/index", "/agent/chat"]) {
     const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/" + lang + path },
       createElement(LanguageProvider, null, createElement(WorkspaceNav, { path }))));
-    for (const key of ["/models", "/models/rsi", "/#databases", "/manual/index", "/agent/chat"]) {
+    for (const key of ["/models", "/models/rsi", "/databases", "/manual/index", "/agent/chat"]) {
       assert.ok(html.includes('href="/' + lang + key + '"'), key);
     }
     const current = html.match(/<a [^>]*aria-current="(?:location|page)"[^>]*>/g);
@@ -196,13 +196,15 @@ test("the workspace header always exposes the catalog and preserves the selected
   }
 });
 
-test("a direct link to a database group expands the directory and marks the right filter", async () => {
+test("source links select their own section without opening the unrelated tool catalogue", async () => {
   const { HomePage } = await vite.ssrLoadModule("/src/pages/HomePage.tsx");
   const { LanguageProvider } = await vite.ssrLoadModule("/src/lib/i18n.tsx");
   for (const hash of ["", "#modes", "#databases", "#literature", "#tools", "#catalog-search"]) {
     const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/en" + hash },
       createElement(LanguageProvider, null, createElement(HomePage, { scientistAvailable: false }))));
-    const open = !["", "#modes"].includes(hash);
+    const open = ["#tools", "#catalog-search"].includes(hash);
+    assert.ok(html.indexOf('id="sources"') > html.indexOf('id="modes"'));
+    assert.ok(html.indexOf('id="sources"') < html.indexOf('id="cite"'));
     assert.equal(html.includes('aria-expanded="true" aria-controls="resource-panel"'), open);
     assert.equal(html.includes('id="resource-panel" hidden=""'), !open);
     if (hash === "#databases" || hash === "#literature") {
@@ -218,7 +220,7 @@ test("a direct link to a database group expands the directory and marks the righ
 test("research section marks are distinct, decorative and independent of external images", async () => {
   const { ResearchMark } = await vite.ssrLoadModule("/src/components/ResearchMark.tsx");
   const drawings = new Set();
-  for (const kind of ["catalog", "library", "folder", "project", "search", "analytics"]) {
+  for (const kind of ["catalog", "library", "folder", "project", "search", "analytics", "database"]) {
     const html = renderToStaticMarkup(createElement(ResearchMark, { kind, size: 32 }));
     assert.match(html, /aria-hidden="true"/);
     assert.match(html, /focusable="false"/);
@@ -227,7 +229,7 @@ test("research section marks are distinct, decorative and independent of externa
     assert.doesNotMatch(html, /<image\b|<text\b|aria-label=/);
     drawings.add(html);
   }
-  assert.equal(drawings.size, 6);
+  assert.equal(drawings.size, 7);
 });
 
 test("the catalog table and cards expose the same status, input and grouped backbones", async () => {

@@ -1,0 +1,61 @@
+/* Shared system theme. The public page and the workspace use the same paper,
+   text, accent and divider values, including after a lazy route transition. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --vf-ink-rgb: 237 243 255;
+    --vf-outline-rgb: 157 182 221;
+    --vf-active-rgb: 107 159 233;
+    --vf-selected-rgb: 46 76 122;
+    --vf-tint-rgb: 33 58 96;
+    --vf-wash-rgb: 26 41 63;
+    --vf-panel-rgb: 26 42 66;
+    --vf-blue-rgb: 164 200 255;
+    --vf-paper-rgb: 16 27 45;
+    --vf-muted: #b8c9e3;
+    --vf-line: #354962;
+    --vf-soft: #19283f;
+    --vf-table-heading: #1d304d;
+    --vf-rule: #2d405b;
+    --vf-mint: #1f3555;
+    --vf-focus: #94c7ff;
+    --vf-accent-border: #58769c;
+    --vf-agent: #7bdbcc;
+    --vf-scientist: #ffc774;
+    --vf-researcher: #b9b7ff;
+    --surface-strong: var(--vf-soft);
+    --line-strong: #577499;
+    --accent-ink-soft: #b8d7ff;
+    --danger: #ffaaa7;
+    --success: #86dfb2;
+    --btn-primary-bg: #315fae;
+    --btn-primary-hover: #3867bc;
+    --btn-secondary-bg: var(--vf-soft);
+    --vf-sun: #49361d;
+    --vf-warning: #ffcc83;
+    --vf-positive-bg: #183d37;
+    --vf-error-surface: #3c2830;
+    --shadow: 0 8px 28px rgba(0, 0, 0, .29);
+    --shadow-soft: 0 2px 6px rgba(0, 0, 0, .22);
+  }
+  .chat-first-layout > .app-sidebar {
+    --vf-rail: #142137;
+    --vf-soft: #1f3351;
+  }
+  dialog { color: var(--vf-ink); background: var(--vf-paper); border-color: var(--vf-line); }
+  dialog::backdrop { background: rgb(2 9 20 / .68); }
+  .app-sidebar-brand img { filter: invert(1); }
+  :is(input, textarea)::placeholder { opacity: 1; color: var(--vf-muted); }
+  .vf2-layout :is(.error-box, .session-read-error, .error-message) {
+    background: var(--vf-error-surface);
+    border-color: #884e54;
+    color: var(--danger);
+  }
+  .vf2-layout :is(.chat-panel, .chat-timeline, .composer, .mp-shell) {
+    scrollbar-color: var(--line-strong) var(--vf-paper);
+  }
+  .vf2-layout .app-sidebar-history .chat-panel.left { background: transparent; }
+  .vf2-layout .vf2-main .research-settings-heading button { color: var(--vf-muted); }
+  .vf2-layout .custom-check-slider { background: var(--line-strong); }
+  .vf2-layout input:checked + .custom-check-slider { background: var(--btn-primary-bg); }
+}

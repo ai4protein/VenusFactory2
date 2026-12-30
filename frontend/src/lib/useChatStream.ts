@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
-import type { ChatSnapshot } from "./api";
+import { checkedSession, type ChatSnapshot } from "./api";
 import type { SseEvent } from "./sse";
 import { chatStreamReducer, type ChatDelta, type SnapshotUpdate, type StreamStart } from "./chatStreamState";
 import { ChatTokenQueue } from "./chatTokenQueue";
@@ -26,10 +26,10 @@ export function useChatStream() {
     queue.reset();
     dispatch({ type: "stop" });
   }, [queue]);
-  const updateStream = useCallback(({ event, data }: SseEvent): ChatSnapshot | undefined => {
+  const updateStream = useCallback(({ event, data }: SseEvent, sessionId: string): ChatSnapshot | undefined => {
     if (!data) return;
     if (event === "state") {
-      const snapshot = JSON.parse(data) as ChatSnapshot;
+      const snapshot = checkedSession(JSON.parse(data), sessionId);
       queue.flush();
       dispatch({ type: "state", snapshot });
       return snapshot;
@@ -38,10 +38,13 @@ export function useChatStream() {
       const info = JSON.parse(data) as StreamStart;
       queue.flush();
       dispatch({ type: "start", info });
-    } else if (event === "token") {
-      queue.push(JSON.parse(data) as ChatDelta);
-    } else if (event === "thinking") {
+    } else if (event === "token" || event === "thinking") {
       const delta = JSON.parse(data) as ChatDelta;
+      if (typeof delta?.content !== "string") throw new Error("Unexpected conversation delta");
+      if (event === "token") {
+        queue.push(delta);
+        return;
+      }
       queue.flush();
       dispatch({ type: "thinking", delta });
     }

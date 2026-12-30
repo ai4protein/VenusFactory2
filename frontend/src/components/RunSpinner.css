@@ -1,4 +1,4 @@
-.run-spinner { display:inline-block; width:13px; height:13px; flex:0 0 13px; box-sizing:border-box; border:1.5px solid currentColor; border-right-color:transparent; border-radius:50%; animation:run-spin .9s linear infinite; color:#64766e; vertical-align:middle; }
+.run-spinner { display:inline-block; width:13px; height:13px; flex:0 0 13px; box-sizing:border-box; border:1.5px solid currentColor; border-right-color:transparent; border-radius:50%; animation:run-spin .9s linear infinite; color:var(--vf-muted); vertical-align:middle; }
 @keyframes run-spin { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion:reduce) { .run-spinner { animation:none; } }
 .session-select-btn .run-spinner { margin-right:7px; }

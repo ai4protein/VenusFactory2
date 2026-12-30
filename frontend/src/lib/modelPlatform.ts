@@ -9,7 +9,8 @@ export type Dataset = { id: string; name: string; kind: string; columns: string[
 export type FlowSummary = {kind: string; rows?: number; files?: number; columns?: string[]; column_count?: number; preview?: Record<string, unknown>[]; model?: {id?: string; name?: string; metrics?: Record<string, number>}};
 export type FlowStep = {id: string; status: string; rows?: number; progress?: number; message?: string; model?: ModelCard; started?: number; finished?: number; inputs?: (FlowSummary & {source: string})[]; output?: FlowSummary};
 export type FlowEvent = {seq: number; step_id: string; status: string; time: number; message: string};
-export type Job = { job_number: string; title: string; created: number; queue?: { id:string; resource:string; status:string; position:number; cancel_requested:boolean }; id: string; kind: string; status: string; progress: number; message: string; steps: FlowStep[]; events?: FlowEvent[]; result?: { metadata?: ADMETMetadata; artifacts_download?: string; model?: ModelCard; models?: ModelCard[]; preview: Record<string, unknown>[]; rows: number; download: string } };
+export type SearchMetadata = { partial: boolean; engine?: never };
+export type Job = { job_number: string; title: string; created: number; queue?: { id:string; resource:string; status:string; position:number; cancel_requested:boolean }; id: string; kind: string; status: string; progress: number; message: string; steps: FlowStep[]; events?: FlowEvent[]; result?: { metadata?: ADMETMetadata | SearchMetadata; artifacts_download?: string; model?: ModelCard; models?: ModelCard[]; preview: Record<string, unknown>[]; rows: number; download: string } };
 export type Catalog = { items: ModelCard[]; total: number; registered: number; categories: Record<string, number>; unavailable_sources: string[]; unavailable_tools?: string[] };
 import { COMPUTE_QUOTA_CHANGED, computeQuotaError } from './computeQuota';
 import { ensureJobSession } from './jobSession';
@@ -17,7 +18,10 @@ import { notifyJobs } from './jobUpdates';
 export async function platform<T>(path: string, options?: RequestInit): Promise<T> {
   const request = async (): Promise<T> => {
   const res = await fetch('/api/model-platform' + path, { credentials: 'same-origin', ...options, headers: { ...(options?.method === 'POST' ? { 'Idempotency-Key': browserUuid() } : {}), ...(options?.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }), ...options?.headers } });
-  if (!res.ok) throw Object.assign(new Error(await readResponseError(res, computeQuotaError)), { status: res.status });
+  if (!res.ok) throw Object.assign(new Error(await readResponseError(res, computeQuotaError)), {
+    status: res.status,
+    searchUnavailable: res.status === 503 && res.headers.get('X-Venus-Error') === 'search-source-unavailable',
+  });
   const data = await res.json();
   if (options?.method === 'POST' && (path === '/predict' || path === '/tools/run' || path.endsWith('/retry'))) window.dispatchEvent(new Event(COMPUTE_QUOTA_CHANGED));
   if (options?.method === 'POST' && (path === '/predict' || path === '/train' || path === '/tools/run' || /\/jobs\/[^/]+\/(cancel|retry)$/.test(path))) notifyJobs('platform', data);

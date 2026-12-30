@@ -602,12 +602,13 @@ interface ChatTimelineProps {
   onRetry?: () => void;
   /** When true the retry button is hidden (run still in flight or quota out). */
   retryDisabled?: boolean;
+  failedTurn?: string;
   /** Backend-side security policy denials (kimi tool calls we refused).
    * Rendered as a collapsible warning banner under the timeline. */
   securityEvents?: SecurityEvent[];
 }
 
-export function ChatTimeline({ reviewEnabled, items, streamingIndex = -1, running = false, onSuggestedPrompt, sessionId, onQuoteReply, toolExecutions = [], onRetry, retryDisabled = false, securityEvents = [] }: ChatTimelineProps) {
+export function ChatTimeline({ reviewEnabled, items, streamingIndex = -1, running = false, onSuggestedPrompt, sessionId, onQuoteReply, toolExecutions = [], onRetry, retryDisabled = false, failedTurn, securityEvents = [] }: ChatTimelineProps) {
   const { lang } = useLang();
   const t = useLang().t(TIMELINE_STRINGS);
   const processes = buildConversationProcesses(items, (toolExecutions as ToolExecution[]).filter(tool => !isResearchNoiseTool(tool)), running);
@@ -674,7 +675,7 @@ export function ChatTimeline({ reviewEnabled, items, streamingIndex = -1, runnin
                   {onQuoteReply && (
                     <QuoteButton content={rawContent} onQuote={onQuoteReply} />
                   )}
-                  {onRetry && idx === lastAssistantIdx && (
+                  {onRetry && !failedTurn && idx === lastAssistantIdx && (
                     <button
                       type="button"
                       className="chat-msg-retry-btn"
@@ -719,6 +720,12 @@ export function ChatTimeline({ reviewEnabled, items, streamingIndex = -1, runnin
       )}
     {items.map((item, index) => <Fragment key={index}>{renderProcess(index)}{renderMessage(item, index)}</Fragment>)}
     {renderProcess(items.length)}
+    {failedTurn && !running && <div className="chat-failed-turn">
+      <span role="status">{failedTurn}</span>
+      {onRetry && <button type="button" onClick={onRetry} disabled={retryDisabled}>
+        {lang === "zh" ? "重试上一条消息" : "Retry last message"}
+      </button>}
+    </div>}
     {securityEvents.length > 0 && <SecurityEventsBanner events={securityEvents}/>}
   </div>;
 }

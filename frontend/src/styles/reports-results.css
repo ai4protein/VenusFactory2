@@ -20,7 +20,7 @@
 
 .quick-tools-v2-result-tabs button {
   min-height: 32px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgb(var(--vf-paper-rgb) / 0.7);
   border: 1px solid var(--vf-line);
   color: var(--vf-ink);
 }
@@ -106,7 +106,7 @@
   min-height: 420px;
   border: 1px solid var(--vf-line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--vf-paper);
 }
 
 .quick-tools-v2-heatmap-note {
@@ -149,14 +149,14 @@
   overflow: hidden;
   border: 1px solid rgb(var(--vf-outline-rgb) / 0.25);
   background:
-    linear-gradient(120deg, rgba(255, 255, 255, 0.84), rgb(var(--vf-wash-rgb) / 0.86));
+    linear-gradient(120deg, rgb(var(--vf-paper-rgb) / 0.84), rgb(var(--vf-wash-rgb) / 0.86));
 }
 
 .report-header::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.42) 38%, rgba(255, 255, 255, 0) 72%);
+  background: linear-gradient(115deg, rgb(var(--vf-paper-rgb) / 0) 0%, rgb(var(--vf-paper-rgb) / 0.42) 38%, rgb(var(--vf-paper-rgb) / 0) 72%);
   pointer-events: none;
 }
 
@@ -208,7 +208,7 @@
 }
 
 .report-btn-soft {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgb(var(--vf-wash-rgb) / 0.94));
+  background: linear-gradient(180deg, rgb(var(--vf-paper-rgb) / 0.88), rgb(var(--vf-wash-rgb) / 0.94));
 }
 
 .report-btn-primary {
@@ -250,7 +250,7 @@
   padding: 8px 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.62);
+  background: rgb(var(--vf-paper-rgb) / 0.62);
   color: var(--text);
   cursor: pointer;
   position: relative;
@@ -264,7 +264,7 @@
   height: 15px;
   border-radius: 4px;
   border: 1.5px solid var(--vf-accent-border);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgb(var(--vf-paper-rgb) / 0.85);
   flex: 0 0 auto;
   transition: all 0.2s ease;
 }
@@ -282,7 +282,7 @@
 
 .report-option-item:hover span {
   border-color: var(--line-strong);
-  background: rgba(255, 255, 255, 0.8);
+  background: rgb(var(--vf-paper-rgb) / 0.8);
   transform: translateY(-1px);
 }
 
@@ -306,7 +306,7 @@
   margin-top: 10px;
   border: 1px solid var(--vf-line);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.58);
+  background: rgb(var(--vf-paper-rgb) / 0.58);
   padding: 9px 10px 10px;
 }
 
@@ -344,7 +344,7 @@
   padding: 10px;
   border: 1px solid var(--vf-rule);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgb(var(--vf-paper-rgb) / 0.6);
   font-size: 0.82rem;
   color: var(--muted);
   word-break: break-word;
@@ -369,7 +369,7 @@
   gap: 8px;
   border-bottom: 1px solid var(--vf-line);
   padding: 12px 14px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgb(var(--vf-paper-rgb) / 0.7);
 }
 
 .report-result-header h3 {
@@ -427,12 +427,12 @@
 .report-input-textarea {
   min-height: 190px;
   border: 1px solid var(--vf-line);
-  background: rgba(255, 255, 255, 0.7);
+  background: rgb(var(--vf-paper-rgb) / 0.7);
 }
 
 .report-file-input {
   border: 1px dashed rgb(var(--vf-outline-rgb) / 0.55);
-  background: rgba(255, 255, 255, 0.66);
+  background: rgb(var(--vf-paper-rgb) / 0.66);
   padding: 10px;
 }
 
@@ -474,7 +474,7 @@
 
 .report-ai-box {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgb(var(--vf-panel-rgb) / 0.88));
+    linear-gradient(180deg, rgb(var(--vf-paper-rgb) / 0.8), rgb(var(--vf-panel-rgb) / 0.88));
 }
 
 .report-markdown h1,

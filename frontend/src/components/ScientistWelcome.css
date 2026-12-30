@@ -28,7 +28,7 @@
   gap: 8px;
   min-height: 40px;
   padding: 9px 13px;
-  background: #fff;
+  background: var(--vf-paper);
   border: 1px solid var(--vf-line);
   border-radius: 8px;
   text-align: left;

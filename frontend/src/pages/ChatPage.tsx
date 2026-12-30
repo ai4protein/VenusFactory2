@@ -4,7 +4,7 @@ import { ChatAttachmentUploads } from "../lib/chatAttachmentUploads";
 import { conversationHistory } from "./chat/conversationHistory";
 import { ConversationCheckpoints } from "./chat/ConversationCheckpoints";
 import { checkpointForSession, checkpointPlaceholder } from "./chat/conversationCheckpoint";
-import { chatMessages, friendlyErrorHint } from "./chat/chatMessages";
+import { agentFailureHint, chatMessages, friendlyErrorHint } from "./chat/chatMessages";
 import { useChatStream } from "../lib/useChatStream";
 import { sanitizeChatSnapshot } from "../lib/chatStreamState";
 import { submissionHistoryRow } from "../lib/optimisticHistory";
@@ -14,7 +14,7 @@ import { UnifiedChatHistory } from "../components/UnifiedChatHistory";
 import { claimNewChatDraft, newChatLocation, CHAT_MODE_LABELS, type ResearchHistoryRow } from "../lib/unifiedChatHistory";
 import { manualQuestion } from "../lib/manualCatalog";
 import { moveResearchDraft } from "../lib/researchContinuity";
-import { hasAcceptedTurn, type PendingChatTurn } from "../lib/pendingChatTurn";
+import { hasAcceptedTurn, matchesSubmittedTurn, type PendingChatTurn } from "../lib/pendingChatTurn";
 import { useFileTransfer } from "../lib/useFileTransfer";
 import { mergeFiles } from "../lib/fileTransfer";
 import { validateUploads } from "../lib/uploadLimits";
@@ -105,6 +105,10 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   }, [sessionId]);
   const { snapshot, streamingIdx, setSnapshot, stopStream, discardStream, updateStream } = useChatStream();
   const [message, setMessage] = useState("");
+  // Only a draft restored after an interrupted POST may be reconciled later.
+  const unconfirmedTurn = useRef<{
+    pending: PendingChatTurn; files: File[]; workspaceFiles: WorkspaceFile[];
+  } | null>(null);
   const [files, setFiles] = useState<File[]>([]);
   const [attachmentUploads] = useState(() => new ChatAttachmentUploads());
   const [composerElement, setComposerElement] = useState<HTMLDivElement | null>(null);
@@ -136,7 +140,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   const isLocalMode = chatQuota?.mode === "local";
   const [modelSwitchNotice, setModelSwitchNotice] = useState("");
   const {
-    agentExecution, setAgentExecution, setAgentCatalogReady, agentBlockedReason,
+    agentExecution, setAgentExecution, setAgentPicker, agentBlockedReason,
     getModelRequest, restoreSessionModel, showLocalModelControls, localPicker,
   } = useChatModels({ chatMode, isLocalMode, lang, t });
   const [startingTurn, setStartingTurn] = useState(false);
@@ -356,7 +360,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
 
   async function refreshCurrentSession(
     targetId?: string,
-    opts?: { localMode?: boolean; syncComposer?: boolean; mode?: ChatMode; updateUrl?: boolean; finishedRun?: string }
+    opts?: { localMode?: boolean; syncComposer?: boolean; mode?: ChatMode; updateUrl?: boolean; finishedRun?: string; checkReceipt?: boolean }
   ) {
     const sid = targetId || sessionId;
     const requestedMode = opts?.mode ?? activeModeRef.current;
@@ -382,7 +386,13 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     const reader = abortRef.current;
     const mayApply = () => isCurrentRequest() && (navigation || reader === abortRef.current);
     try {
-      const s = sanitizeChatSnapshot(await getChatSession(sid));
+      const saved = await getChatSession(sid).catch(error => {
+        if (!opts?.checkReceipt || !mayApply() || readFailure(error) !== "unavailable") throw error;
+        // One bounded read retry when the failure also affected the first GET.
+        invalidateChatSessionRead(sid);
+        return getChatSession(sid);
+      });
+      const s = sanitizeChatSnapshot(saved);
       if (!mayApply()) return;
       sessionPreviews.current.remember(s);
       const savedMode = s.chat_mode === "science_expert" ? "science_expert" : "science_agent";
@@ -392,6 +402,15 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
         return;
       }
       setSnapshot(s);
+      snapshotRef.current = s;
+      const restored = unconfirmedTurn.current;
+      if (restored?.pending.sessionId === sid && matchesSubmittedTurn(s.history, restored.pending)) {
+        unconfirmedTurn.current = null;
+        setMessage(current => current === restored.pending.text ? "" : current);
+        setFiles(current => current === restored.files ? [] : current);
+        setWorkspaceFiles(current => current === restored.workspaceFiles ? [] : current);
+        restored.files.forEach(file => attachmentUploads.forget(file, sid));
+      }
       stopStream();
       setSessionId(sid);
       if (syncComposer) setModelSwitchNotice("");
@@ -408,7 +427,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       // A preview cannot stand in for a failed authenticated refresh.
       // A transient background poll must not blank the already loaded chat.
       const reason = readFailure(err);
-      if (navigation || reason !== "unavailable" || /403|404|authentication|forbidden|not found|expired|denied/i.test(msg)) {
+      if (navigation || opts?.checkReceipt || reason !== "unavailable" || /403|404|authentication|forbidden|not found|expired|denied/i.test(msg)) {
         if (requestedMode === "science_agent") setFailedRead({ id: sid, reason });
         sessionPreviews.current.forget(sid);
         setSnapshot(null);
@@ -457,9 +476,9 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
 
   function handleStreamEvent(event: { event: string; data: string }) {
     if (event.event !== "error") {
-      const payload = updateStream(event);
+      const payload = updateStream(event, sessionLoad.current.target);
       if (payload?.execution) setAgentExecution({ harness: payload.execution.harness, model_id: payload.execution.model_id });
-      return;
+      return payload;
     }
     // Interaction ACK failures arrive as SSE frames, not rejected requests.
     if (event.data) {
@@ -503,6 +522,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     const composedText = message;
     if (agentWorking) return;
     if (!message.trim() && files.length === 0 && workspaceFiles.length === 0) return;
+    unconfirmedTurn.current = null;
     const submittedFiles = files;
     const submittedWorkspaceFiles = workspaceFiles;
     let pending: PendingChatTurn = {
@@ -524,6 +544,8 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     const ownsView = () => abortRef.current === controller;
     let activeSessionId = sessionId;
     let accepted = false;
+    let posted = false;
+    let submissionError = "";
     const checkSubmission = () => {
       if (!ownsView() || controller.signal.aborted) throw new DOMException("Aborted", "AbortError");
     };
@@ -591,6 +613,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
       checkSubmission();
 
       if (ownsView()) { setFiles([]); setWorkspaceFiles([]); }
+      posted = true;
       await streamSSEFromPost(
         `/api/chat/sessions/${encodeURIComponent(activeSessionId)}/messages/stream`,
         {
@@ -603,41 +626,58 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
         },
         (event) => {
           if (ownsView() && sessionLoad.current.target === activeSessionId) {
-            if (event.event === "state" && event.data) {
-              const state = JSON.parse(event.data) as ChatSnapshot;
-              if (hasAcceptedTurn(state.history || [], pending)) { accepted = true; setPendingTurn(null); }
+            const state = handleStreamEvent(event);
+            if (state && hasAcceptedTurn(state.history, pending)) {
+              accepted = true;
+              setPendingTurn(null);
             }
-            setStartingTurn(false); handleStreamEvent(event);
+            setStartingTurn(false);
           }
         },
         controller.signal,
         getChatSessionAuthHeaders(activeSessionId)
       );
       void fetchSessions().catch(() => {});
-      if (ownsView()) {
-        const delivered = accepted || hasAcceptedTurn(snapshotRef.current?.history || [], pending);
-        setMessage(delivered ? "" : composedText);
-        setFiles(delivered ? [] : submittedFiles);
-        setWorkspaceFiles(delivered ? [] : submittedWorkspaceFiles);
-      }
     } catch (err) {
       if (!ownsView()) return;
       if (!(err instanceof DOMException && err.name === "AbortError")) {
         const text = err instanceof Error ? err.message : t.errStreamMsg;
-        setError(text.includes("new conversation allowance") || text.includes("quota key is invalid") ? "" : text);
-      }
-      // Restore a rejected draft; an accepted turn must not become a duplicate
-      // message in the composer after a later stream disconnect.
-      if (!accepted && !hasAcceptedTurn(snapshotRef.current?.history || [], pending)) {
-        setMessage(composedText); setFiles(submittedFiles); setWorkspaceFiles(submittedWorkspaceFiles);
+        submissionError = text.includes("new conversation allowance") || text.includes("quota key is invalid") ? "" : text;
       }
     } finally {
       onHistoryActivity(activityKey, null);
-      if (accepted || hasAcceptedTurn(snapshotRef.current?.history || [], pending)) {
-        submittedFiles.forEach(file => attachmentUploads.forget(file, activeSessionId));
+      // Creation, upload, POST and SSE can fail separately. Read the exact
+      // session before restoring a draft. A read must never re-submit a turn.
+      const here = () => ownsView() && sessionLoad.current.target === activeSessionId;
+      const current = () => snapshotRef.current?.session_id === activeSessionId ? snapshotRef.current : null;
+      let rejoin: ChatSnapshot | null = null;
+      if (here() && activeSessionId && !accepted && !controller.signal.aborted) {
+        invalidateChatSessionRead(activeSessionId);
+        await refreshCurrentSession(activeSessionId, {
+          syncComposer: false, mode: "science_agent", checkReceipt: true,
+        }).catch(() => {});
+        const saved = current();
+        if (here() && saved) {
+          const inFlight = saved.active_run?.kind === "agent" && isRunActive(saved.active_run.status);
+          accepted = matchesSubmittedTurn(saved.history, pending) || Boolean(inFlight);
+          if (inFlight) rejoin = saved;
+        }
       }
-      if (!accepted && !pending.previousUsers.length && !hasAcceptedTurn(snapshotRef.current?.history || [], pending)) {
+      if (accepted) {
+        submittedFiles.forEach(file => attachmentUploads.forget(file, activeSessionId));
+      } else if (!pending.previousUsers.length && activeSessionId && here() && current()?.history.length === 0) {
         setSessions(previous => previous.filter(item => item.session_id !== activeSessionId));
+      }
+      if (ownsView() && !accepted) {
+        if (posted && activeSessionId && !controller.signal.aborted) {
+          unconfirmedTurn.current = { pending, files: submittedFiles, workspaceFiles: submittedWorkspaceFiles };
+        }
+        setMessage(current => current || composedText);
+        setFiles(current => current.length ? current : submittedFiles);
+        setWorkspaceFiles(current => current.length ? current : submittedWorkspaceFiles);
+      }
+      if (ownsView() && submissionError && (!accepted || !posted || current()?.status !== "completed" && !rejoin)) {
+        setError(submissionError);
       }
       if (ownsView()) {
         runningRef.current = false;
@@ -645,6 +685,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
         setRunning(false); setStartingTurn(false);
         stopStream();
         abortRef.current = null;
+        if (rejoin) void reconnectRun(rejoin, currentSessionView(activeSessionId));
       }
       await refreshChatQuota();
     }
@@ -780,6 +821,10 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
   const sendDisabled = addingFiles || Boolean((sessionId || routeSessionId) && !snapshot) ||
     goalRunning || Boolean(agentBlockedReason) || isWaitingForInteraction ||
     (!message.trim() && !files.length && !workspaceFiles.length);
+  const failedTurn = agentView && sessionId && snapshot?.session_id === sessionId
+    && !startingTurn && !pendingTurn && !agentWorking && !isWaitingForInteraction
+    && ["error", "failed"].includes(snapshot.status) && snapshot.history.some(item => item.role === "user")
+    ? agentFailureHint(snapshot.agent_failure_code, lang === "zh") : undefined;
   const composerHint = agentBlockedReason || modelSwitchNotice || undefined;
   // Report route IDs are job IDs. Link to an existing chat rather than using a
   // report identifier to read or write a chat notebook.
@@ -811,7 +856,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
           <div className="timeline-column">
             <div className="chat-notice-stack" ref={setNoticeTarget}>
               <QuotaNotice quota={chatQuota} lang={lang} />
-              {error && !isDailyQuotaMessage(error) && <ChatNotice lang={lang} message={/exceeds 10 MB|超过 10 MB|Each file must be 10 MB|turn limit|轮上限|message is too long|消息太长/i.test(error) ? error : friendlyErrorHint(error, t)} onDismiss={dismissError} />}
+              {error && !isDailyQuotaMessage(error) && !(failedTurn && /model returned no answer/i.test(error)) && <ChatNotice lang={lang} message={/exceeds 10 MB|超过 10 MB|Each file must be 10 MB|turn limit|轮上限|message is too long|消息太长/i.test(error) ? error : friendlyErrorHint(error, t)} onDismiss={dismissError} />}
             </div>
             <div className="timeline-wrap" ref={timelineRef} onScroll={rememberScroll}>
             {isNewChat && <NewChatStart scientistIntro={!workspaceEnabled && routeMode === "science_agent" && workspaceParams.get("topic") === "scientist"} scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || browserUuid()), { replace: true })}/>}
@@ -830,6 +875,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
                 && !startingTurn && !pendingTurn && !agentWorking && !isWaitingForInteraction}
               running={running}
               items={visibleHistory}
+              failedTurn={failedTurn}
               streamingIndex={streamingIdx}
               onSuggestedPrompt={isNewChat ? undefined : pickSuggestion}
               sessionId={sessionId}
@@ -838,7 +884,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
               )}
               securityEvents={!researcherMode && snapshot?.security_events || []}
               onRetry={() => void retryLastMessage()}
-              retryDisabled={running || goalRunning || Boolean(agentBlockedReason)}
+              retryDisabled={running || startingTurn || goalRunning || Boolean(agentBlockedReason)}
               onQuoteReply={(text) => {
                 const lines = text.split("\n").slice(0, 3);
                 const quoted = lines.map((l) => `> ${l}`).join("\n");
@@ -858,7 +904,10 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
           {!readFailureReason && (researcherMode || chatMode === "science_agent" || workspaceEnabled) && <div className="composer" ref={setComposerElement} data-science={!researcherMode && chatMode === "science_expert"}>
             <div className="scientist-composer-input" ref={setScienceComposer} />
             {agentView && (
-              <AgentInput value={message} onChange={setMessage} onSend={sendMessage}
+              <AgentInput value={message} onChange={value => {
+                unconfirmedTurn.current = null;
+                setMessage(value);
+              }} onSend={sendMessage}
                 disabled={agentWorking || goalRunning || isWaitingForInteraction}
                 placeholder={isWaitingForInteraction ? composerWaitingText : t.composerPlaceholder} />
             )}
@@ -875,7 +924,8 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
                         if (userInitiated) modeChoiceRevision.current += 1;
                         setAgentExecution(next);
                       }}
-                      lang={lang} onReadyChange={setAgentCatalogReady}
+                      lang={lang} onStatusChange={setAgentPicker}
+                      onNewChat={() => navigate(newChatLocation(lang, "science_agent", browserUuid()))}
                       locked={Boolean(snapshot?.execution) || Boolean(snapshot?.history?.some(h => h.role === "user"))}
                       busy={running || goalRunning || Boolean(sessionId && !snapshot)}
                     />

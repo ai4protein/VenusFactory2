@@ -3,7 +3,7 @@ input[type="file"] {
   border-radius: 999px;
   padding: 4px 10px 4px 6px;
   max-width: 320px;
-  background: rgba(255, 255, 255, 0.86);
+  background: rgb(var(--vf-paper-rgb) / 0.86);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
@@ -36,7 +36,7 @@ input[type="file"]::file-selector-button:hover {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 4px 8px;
-  background: #fff;
+  background: var(--vf-paper);
 }
 
 .workspace-page {
@@ -81,7 +81,7 @@ input[type="file"]::file-selector-button:hover {
   gap: 6px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--vf-paper);
   padding: 6px 12px;
   cursor: pointer;
 }
@@ -106,7 +106,7 @@ input[type="file"]::file-selector-button:hover {
 .session-select-btn:hover {
   transform: none;
   box-shadow: none;
-  background: rgba(255, 255, 255, 0.65);
+  background: rgb(var(--vf-paper-rgb) / 0.65);
 }
 
 .session-select-btn span,
@@ -158,7 +158,7 @@ input[type="file"]::file-selector-button:hover {
   border-radius: 8px;
   padding: 8px 10px;
   font-size: 0.84rem;
-  background: rgba(255, 255, 255, 0.62);
+  background: rgb(var(--vf-paper-rgb) / 0.62);
 }
 
 .workspace-header-row {
@@ -180,7 +180,7 @@ input[type="file"]::file-selector-button:hover {
   padding: 0 10px;
   border: 1px solid rgb(var(--vf-outline-rgb) / 0.34);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgb(var(--vf-paper-rgb) / 0.92);
   color: var(--vf-ink);
   cursor: pointer;
   font-size: 0.8rem;
@@ -193,8 +193,8 @@ input[type="file"]::file-selector-button:hover {
 
 .workspace-row-btn.danger {
   border-color: rgba(177, 117, 117, 0.35);
-  background: #f5ecec;
-  color: #7d3333;
+  background: var(--vf-error-surface);
+  color: var(--danger);
 }
 
 .workspace-row-readonly {
@@ -248,7 +248,7 @@ input[type="file"]::file-selector-button:hover {
   z-index: 56;
   border: 1px solid rgba(91, 151, 109, 0.36);
   background: rgba(216, 242, 223, 0.96);
-  color: #2f6d43;
+  color: var(--success);
   border-radius: 10px;
   padding: 9px 12px;
   box-shadow: 0 10px 20px rgba(76, 120, 88, 0.18);
@@ -280,7 +280,7 @@ input[type="file"]::file-selector-button:hover {
   top: 42px;
   left: 0;
   width: min(540px, 80vw);
-  background: #fff;
+  background: var(--vf-paper);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px;
@@ -329,7 +329,7 @@ input[type="file"]::file-selector-button:hover {
 
 .error-box {
   margin-top: 8px;
-  color: #6b2a36;
+  color: var(--danger);
   background: rgba(255, 237, 241, 0.85);
   border: 1px solid rgba(212, 127, 146, 0.36);
   padding: 10px 12px;
@@ -348,7 +348,7 @@ input[type="file"]::file-selector-button:hover {
   height: 20px;
   border-radius: 50%;
   background: rgba(180, 60, 80, 0.15);
-  color: #a33a4a;
+  color: var(--danger);
   font-size: 0.75rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -364,7 +364,7 @@ input[type="file"]::file-selector-button:hover {
   cursor: pointer;
   font-size: 1.1rem;
   line-height: 1;
-  color: #a33a4a;
+  color: var(--danger);
   opacity: 0.5;
   padding: 0 2px;
   flex-shrink: 0;
@@ -381,12 +381,12 @@ input[type="file"]::file-selector-button:hover {
 }
 .error-box-details summary {
   font-size: 0.75rem;
-  color: #9a5a66;
+  color: var(--danger);
   cursor: pointer;
   user-select: none;
 }
 .error-box-details summary:hover {
-  color: #6b2a36;
+  color: var(--danger);
 }
 .error-box-raw {
   margin: 4px 0 0;
@@ -397,7 +397,7 @@ input[type="file"]::file-selector-button:hover {
   border-radius: 6px;
   white-space: pre-wrap;
   word-break: break-all;
-  color: #7a3040;
+  color: var(--danger);
   max-height: 120px;
   overflow-y: auto;
 }
@@ -464,7 +464,7 @@ input[type="file"]::file-selector-button:hover {
 
 .session-item .session-delete-btn:hover {
   background: rgba(200, 80, 70, 0.1);
-  color: #c85046;
+  color: var(--danger);
   transform: none;
   box-shadow: none;
 }
@@ -498,7 +498,7 @@ input[type="file"]::file-selector-button:hover {
   box-shadow: none;
 }
 .session-copy-btn:hover {
-  background: rgba(255, 255, 255, 0.5);
+  background: rgb(var(--vf-paper-rgb) / 0.5);
   color: var(--text);
   transform: none;
   box-shadow: none;
@@ -527,7 +527,7 @@ input[type="file"]::file-selector-button:hover {
   border: 1px solid rgb(var(--vf-outline-rgb) / 0.34);
   border-radius: 11px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgb(var(--vf-wash-rgb) / 0.9));
+    linear-gradient(180deg, rgb(var(--vf-paper-rgb) / 0.9), rgb(var(--vf-wash-rgb) / 0.9));
   padding: 9px 34px 9px 11px;
   color: var(--vf-ink);
   font-weight: 600;

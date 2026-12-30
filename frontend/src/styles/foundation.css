@@ -17,8 +17,12 @@
   --vf-researcher: #5551b8;
   --vf-accent-border: #b3c7ea;
   --vf-sun: #fbefcb;
+  --vf-warning: #805010;
+  --vf-positive-bg: #edf7f1;
+  --vf-error-surface: #fff4f3;
   --vf-mint: #edf3ff;
-  --vf-paper: #fff;
+  --vf-paper-rgb: 255 255 255;
+  --vf-paper: rgb(var(--vf-paper-rgb));
   --vf-green: var(--vf-blue);
   --vf-muted: #50617a;
   --vf-line: #dae2ef;
@@ -27,10 +31,10 @@
   --vf-soft: #f5f7fb;
   --vf-tint: var(--vf-mint);
   --vf-focus: #245dc4;
-  --bg: #fff;
+  --bg: var(--vf-paper);
   --bg-soft: var(--vf-soft);
-  --surface: #fff;
-  --surface-strong: #fff;
+  --surface: var(--vf-paper);
+  --surface-strong: var(--vf-paper);
   --line: var(--vf-line);
   --line-strong: #a9bbd5;
   --text: var(--vf-ink);
@@ -281,14 +285,14 @@ body {
   font-size: 0.84rem;
   color: var(--vf-ink);
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.84);
+  background: rgb(var(--vf-paper-rgb) / 0.84);
   border-radius: 999px;
   padding: 5px 10px;
   transition: all 0.2s ease;
 }
 
 .chat-header-link:hover {
-  background: #ffffff;
+  background: var(--vf-paper);
   border-color: var(--line-strong);
   transform: translateY(-1px);
 }
@@ -327,7 +331,7 @@ button {
 
 button:hover {
   border-color: var(--line-strong);
-  background: #ffffff;
+  background: var(--vf-paper);
   cursor: pointer;
 }
 

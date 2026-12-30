@@ -40,6 +40,7 @@ const ManualIndexPage = lazy(() => pageLoaders.ManualIndexPage().then(m => ({ de
 const ManualDocPage = lazy(() => pageLoaders.ManualDocPage().then(m => ({ default: m.ManualDocPage })));
 const AgentShellPage = lazy(() => pageLoaders.AgentShellPage().then(m => ({ default: m.AgentShellPage })));
 const WorkspacePage = lazy(() => pageLoaders.WorkspacePage().then(m => ({ default: m.WorkspacePage })));
+const DatabasePage = lazy(() => import("./pages/DatabasePage"));
 const HomePage = lazy(() => pageLoaders.HomePage().then(m => ({ default: m.HomePage })));
 const LeaderboardsPage = lazy(() => pageLoaders.LeaderboardsPage().then(m => ({ default: m.LeaderboardsPage })));
 
@@ -201,6 +202,7 @@ function LocalizedApp() {
             <Route path="chat/:sessionId?" element={<ChatPage runtimeMode={runtimeMode} />} />
             <Route path="workspace" element={<LangNavigate to="/library" replace />} />
           </Route>
+          <Route path="databases" element={<DatabasePage />} />
           <Route path="library" element={runtimeMode === "online" ? <OnlineLibraryPage /> : <WorkspacePage workspaceEnabled={workspaceEnabled} />} />
           <Route path="workspace" element={<LangNavigate to="/library" replace />} />
           <Route path="report" element={<ReportPage workspaceEnabled={workspaceEnabled} />} />

@@ -1,3 +1,4 @@
+import type { AgentPickerStatus } from "../../components/AgentExecutionPicker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AgentExecutionSelection, ChatSnapshot } from "../../lib/api";
 import { isFreeResearchModel } from "../../lib/researchUi";
@@ -28,7 +29,7 @@ export function useChatModels({ chatMode, isLocalMode, lang, t }: ModelView) {
       return Array.isArray(parsed) ? parsed.filter(item => item && item.id && item.modelName && item.baseUrl) : [];
     } catch { return []; }
   });
-  const [agentCatalogReady, setAgentCatalogReady] = useState(false);
+  const [agentPicker, setAgentPicker] = useState<AgentPickerStatus>("loading");
 
   useEffect(() => {
     try {
@@ -183,7 +184,15 @@ export function useChatModels({ chatMode, isLocalMode, lang, t }: ModelView) {
   }, [isLocalMode, selectedModel, customModels, chatMode]);
 
   const nativeUnavailable = registryModels.find(m => isKimiEngineModel(m))?.disabled;
-  const agentBlockedReason = !agentCatalogReady
+  const agentBlockedReason = agentPicker === "unbound"
+    ? (lang === "zh" ? "此对话未保存模型配置。请新建对话。" : "No saved model settings. Start a new chat.")
+    : agentPicker === "retired"
+    ? (lang === "zh" ? "原模型或执行器暂不可用。" : "The original model or harness is unavailable.")
+    : agentPicker === "error"
+    ? (lang === "zh" ? "无法加载模型列表，请重试。" : "Could not load models. Try again.")
+    : agentPicker === "loading"
+    ? (lang === "zh" ? "正在加载模型列表…" : "Loading models…")
+    : agentPicker !== "ready"
     ? (lang === "zh" ? "请选择可用的执行器和模型。" : "Choose an available executor and model.")
     : !isLocalMode ? ""
     : !agentExecution && nativeUnavailable
@@ -202,7 +211,7 @@ export function useChatModels({ chatMode, isLocalMode, lang, t }: ModelView) {
   }
 
   return {
-    agentExecution, setAgentExecution, setAgentCatalogReady, agentBlockedReason,
+    agentExecution, setAgentExecution, setAgentPicker, agentBlockedReason,
     getModelRequest, restoreSessionModel, showLocalModelControls,
     localPicker: { modelOptions, selectedModel, selectedProvider, selectedProviderHasKey, setSelectedModel },
   };

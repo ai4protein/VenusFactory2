@@ -3,14 +3,13 @@ import { useLayoutEffect, useRef } from 'react';
 import { ResearchMark } from './ResearchMark';
 import { JobHistory } from './JobHistory';
 import { useLang } from '../lib/i18n';
-import { modelPlazaRoute } from '../lib/modelPlazaNavigation';
+import { modelPlazaRoute, plmDestinations } from '../lib/modelPlazaNavigation';
 import '../model-platform.css';
 import '../model-plaza-workspace.css';
 
 const sections = [
   ['', 'Explore', '工具与模型'], ['profiles', 'Pfam profiles', 'Pfam 模型库'],
-  ['rsi', 'RSI Plaza', 'RSI 广场'], ['training', 'Train', '训练'],
-  ['evaluation', 'Evaluate', '评估'], ['predict', 'Custom prediction', '自定义预测'],
+  ['rsi', 'RSI Plaza', 'RSI 广场'], ['training', 'Start PLMs', '启动 PLMs'],
   ['leaderboards', 'Leaderboards', '排行榜'],
 ];
 
@@ -45,6 +44,8 @@ export function ModelPlazaLayout({ runtimeMode }: { runtimeMode: RuntimeMode }) 
   const custom = ['evaluation', 'predict'].includes(active);
   const localOnly = runtimeMode === 'online' && custom;
   const task = !localOnly && !tabular && (custom || active === 'training') ? active : undefined;
+  const plms = plmDestinations.some(([key]) => key === active);
+  const section = plms ? 'training' : active;
   const shell = useRef<HTMLElement>(null);
   const nav = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -64,12 +65,18 @@ export function ModelPlazaLayout({ runtimeMode }: { runtimeMode: RuntimeMode }) 
     </header>
     <nav ref={nav} className="mp-section-nav" aria-label={zh ? '模型广场导航' : 'Model plaza navigation'}>
       {sections.map(([path, en, cn]) => <Link key={path} to={`/${lang}/models${path ? '/' + path : ''}`}
-        aria-current={active === path ? 'page' : undefined}>{zh ? cn : en}</Link>)}
+        aria-current={section === path ? 'page' : undefined}>{zh ? cn : en}</Link>)}
     </nav>
-    {active === 'training' && <nav className="mp-training-nav" aria-label={zh ? '训练方式' : 'Training approach'}>
-      <Link to={`/${lang}/models/training`} aria-current={!tabular ? 'page' : undefined}>{zh ? '蛋白模型微调' : 'Protein fine-tuning'}</Link>
-      <Link to={`/${lang}/models/new`} aria-current={tabular ? 'page' : undefined}>{zh ? '实验数据建模' : 'Experimental data'}</Link>
-    </nav>}
+    {plms && <div className="mp-plm-controls">
+      <nav className="mp-plm-tasks" aria-label={zh ? 'PLM 任务' : 'PLM tasks'}>
+        {plmDestinations.map(([path, en, cn]) => <Link key={path} to={`/${lang}/models/${path}`}
+          aria-current={active === path ? 'page' : undefined}>{zh ? cn : en}</Link>)}
+      </nav>
+      {active === 'training' && <nav className="mp-training-nav" aria-label={zh ? '训练方式' : 'Training approach'}>
+        <Link to={`/${lang}/models/training`} aria-current={!tabular ? 'page' : undefined}>{zh ? '蛋白模型微调' : 'Protein fine-tuning'}</Link>
+        <Link to={`/${lang}/models/new`} aria-current={tabular ? 'page' : undefined}>{zh ? '实验数据建模' : 'Experimental data'}</Link>
+      </nav>}
+    </div>}
     {custom && runtimeMode === 'unknown' ? <div aria-busy="true" /> :
       localOnly ? <LocalModelPanel key={active} evaluation={active === 'evaluation'} /> : <Outlet />}
   </section>;

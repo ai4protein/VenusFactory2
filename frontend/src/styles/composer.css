@@ -1,7 +1,7 @@
 .composer {
   border-top: 1px solid rgb(var(--vf-outline-rgb) / 0.14);
   padding: 10px 12px 12px;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgb(var(--vf-paper-rgb) / 0.5);
 }
 
 .composer textarea {
@@ -31,7 +31,7 @@
 
 .chat-quota-pill.exhausted {
   background: rgba(200, 80, 60, 0.12);
-  color: #b8453a;
+  color: var(--danger);
 }
 
 .composer-row {
@@ -70,7 +70,7 @@
   padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.65);
+  background: rgb(var(--vf-paper-rgb) / 0.65);
   color: var(--muted);
   font-size: 0.74rem;
   font-weight: 600;
@@ -85,7 +85,7 @@
 .agent-ctrl-btn.is-active {
   color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
-  background: color-mix(in srgb, var(--accent) 12%, #fff);
+  background: color-mix(in srgb, var(--accent) 12%, var(--vf-paper));
 }
 
 .agent-ctrl-btn:disabled {
@@ -100,16 +100,16 @@
   padding: 4px 8px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.55);
+  background: rgb(var(--vf-paper-rgb) / 0.55);
 }
 
 .agent-context-pill.is-warn {
-  color: #9a6700;
+  color: var(--vf-warning);
   border-color: #e0b040;
 }
 
 .agent-context-pill.is-high {
-  color: #b42318;
+  color: var(--danger);
   border-color: #f3a4a0;
 }
 
@@ -117,7 +117,7 @@
   margin: 0.35rem 0 0.6rem 2.4rem;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgb(var(--vf-paper-rgb) / 0.55);
   padding: 0.35rem 0.7rem 0.5rem;
 }
 
@@ -148,7 +148,7 @@
   gap: 2px;
   border-radius: 11px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.55);
+  background: rgb(var(--vf-paper-rgb) / 0.55);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
@@ -181,7 +181,7 @@
 }
 
 .composer-mode-btn.is-active {
-  background: #ffffff;
+  background: var(--vf-paper);
   color: var(--accent-ink);
   border-color: rgb(var(--vf-outline-rgb) / 0.22);
   box-shadow: var(--shadow-soft);
@@ -251,7 +251,7 @@
   padding: 0 28px 0 11px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.86);
+  background: rgb(var(--vf-paper-rgb) / 0.86);
   color: var(--text);
   font-size: 0.84rem;
   font-weight: 550;
@@ -271,7 +271,7 @@
 .composer-model-select:hover,
 .composer-gateway-select:hover {
   border-color: var(--line-strong);
-  background: #ffffff;
+  background: var(--vf-paper);
 }
 
 .composer-model-select:focus,
@@ -307,7 +307,7 @@
   padding: 0 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.78);
+  background: rgb(var(--vf-paper-rgb) / 0.78);
   font-size: 0.72rem;
   font-weight: 650;
   letter-spacing: 0.01em;
@@ -318,7 +318,7 @@
 
 .model-key-chip:hover:not(:disabled) {
   transform: none;
-  background: #ffffff;
+  background: var(--vf-paper);
   border-color: var(--line-strong);
 }
 
@@ -332,13 +332,13 @@
 }
 
 .model-key-chip.is-ok {
-  color: #2f7a4a;
+  color: var(--success);
   border-color: rgba(58, 159, 103, 0.28);
   background: rgba(58, 159, 103, 0.08);
 }
 
 .model-key-chip.is-missing {
-  color: #9a5b12;
+  color: var(--vf-warning);
   border-color: rgba(200, 168, 107, 0.45);
   background: rgba(232, 201, 138, 0.22);
 }
@@ -352,11 +352,11 @@
 }
 
 .composer-controls .model-key-status.is-ok {
-  color: #2e7d32;
+  color: var(--success);
 }
 
 .composer-controls .model-key-status.is-missing {
-  color: #b26a00;
+  color: var(--vf-warning);
 }
 
 .composer-row button:not(.composer-mode-btn):not(.model-key-chip):not(.composer-icon-btn):not(.file-upload-icon-btn):not(.composer-picker-help) {
@@ -374,7 +374,7 @@
   font-weight: 600;
 }
 .composer-row .btn-primary:hover:not(:disabled) {
-  background: var(--vf-ink);
+  background: var(--btn-primary-hover);
 }
 .composer-row .btn-primary:disabled {
   background: #a89b8a;
@@ -445,7 +445,7 @@
   border-radius: 12px;
   border: 1px solid var(--line);
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.98), rgb(var(--vf-wash-rgb) / 0.96));
+    linear-gradient(160deg, rgb(var(--vf-paper-rgb) / 0.98), rgb(var(--vf-wash-rgb) / 0.96));
   box-shadow:
     0 14px 32px rgb(var(--vf-ink-rgb) / 0.18),
     0 4px 12px rgb(var(--vf-ink-rgb) / 0.1);

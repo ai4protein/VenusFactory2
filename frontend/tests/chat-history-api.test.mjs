@@ -63,9 +63,9 @@ test('retrying a turn retires only the pending snapshot for the current chat', a
   const shared = getChatSession('B');
   await Promise.resolve();
   assert.equal(reads.length, 3);
-  reads[2](Response.json({ session_id: 'A', title: 'new' }));
-  reads[1](Response.json({ session_id: 'B' }));
-  reads[0](Response.json({ session_id: 'A', title: 'old' }));
+  reads[2](Response.json({ session_id: 'A', title: 'new', history: [] }));
+  reads[1](Response.json({ session_id: 'B', history: [] }));
+  reads[0](Response.json({ session_id: 'A', title: 'old', history: [] }));
   assert.equal((await latest).title, 'new');
   assert.equal((await stale).title, 'old');
   assert.equal(await other, await shared);

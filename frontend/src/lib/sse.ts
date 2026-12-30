@@ -58,6 +58,9 @@ async function streamSSE(url: string, body: unknown, onEvent: EventHandler, sign
   const requestKey = browserUuid();
   let cursor = initialCursor, endpoint = url, runId = initialCursor.split(":")[0] || "", attempts = 0;
   let verb = method;
+  // A transport failure before the response can retry the same idempotency
+  // key. Once the server acknowledges the submission, only GET may resume it.
+  let acknowledged = false;
   const managedSubmission = Boolean(body && typeof body === "object" && "execution" in body && body.execution);
   while (true) {
     if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
@@ -68,6 +71,7 @@ async function streamSSE(url: string, body: unknown, onEvent: EventHandler, sign
                    ...(headers || {}), ...(cursor ? { "Last-Event-ID": cursor } : {}) },
         ...(verb === "POST" ? { body: JSON.stringify(body) } : {})
       }));
+      if (verb === "POST") acknowledged = true;
       const returnedRun = response.headers.get("X-Run-ID");
       const resume = response.headers.get("X-Event-Stream");
       if (returnedRun) {
@@ -93,7 +97,13 @@ async function streamSSE(url: string, body: unknown, onEvent: EventHandler, sign
               cursor = event.id;
             }
             receivedFrame = true;
-            onEvent(event); attempts = 0;
+            try {
+              onEvent(event);
+            } catch {
+              // Invalid payloads and consumer failures are not disconnects.
+              throw new ResponseError(submissionHint("stream"));
+            }
+            if (event.id) attempts = 0;
             if (event.event === "done") return;
           }
           if (done) break;
@@ -105,7 +115,8 @@ async function streamSSE(url: string, body: unknown, onEvent: EventHandler, sign
       }
       throw new TypeError("Event stream disconnected");
     } catch (error) {
-      if (signal?.aborted || error instanceof ResponseError || (!runId && !managedSubmission) || attempts >= 7) throw error;
+      if (signal?.aborted || error instanceof ResponseError || (acknowledged && verb === "POST")
+          || (!runId && !managedSubmission) || attempts >= 7) throw error;
       await reconnectDelay(Math.min(500 * 2 ** attempts++, 5000), signal);
     }
   }

@@ -37,3 +37,36 @@ test('lost submission response retries with the same idempotency identity', asyn
     assert.equal(keys.length,2);assert.equal(keys[0],keys[1]);
   } finally {globalThis.fetch=original;}
 });
+
+for (const managed of [true, false]) {
+  test('invalid application frame cannot redeliver a submission, resume headers ' + managed, async t => {
+    let requests = 0;
+    t.mock.method(globalThis, 'fetch', async () => {
+      requests++;
+      if (requests > 1) return new Response('', { status: 409 });
+      return new Response('event: state\ndata: {"session_id":"wrong"}\n\n', {
+        headers: {
+          'Content-Type': 'text/event-stream',
+          ...(managed ? { 'X-Run-ID': 'run', 'X-Event-Stream': '/api/chat/sessions/a/runs/run/events' } : {}),
+        },
+      });
+    });
+    await assert.rejects(streamSSEFromPost('/api/chat/sessions/a/messages/stream', { execution: { harness: 'test' } },
+      () => { throw new Error('unexpected session'); }));
+    assert.equal(requests, 1);
+  });
+}
+
+test('an acknowledged run with no recovery URL does not replay on premature EOF', async t => {
+  let requests = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    requests++;
+    if (requests > 1) return new Response('', { status: 409 });
+    return new Response('event: token\ndata: {"content":"draft"}\n\n', {
+      headers: { 'Content-Type': 'text/event-stream', 'X-Run-ID': 'run' },
+    });
+  });
+  await assert.rejects(streamSSEFromPost('/api/chat/sessions/a/messages/stream', { execution: { harness: 'test' } },
+    () => {}), /disconnected/);
+  assert.equal(requests, 1);
+});

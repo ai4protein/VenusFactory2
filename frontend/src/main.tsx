@@ -10,6 +10,7 @@ import "./conversation.css";
 import "./research-pages.css";
 import "./app-sidebar.css";
 import "./legacy-tools.css";
+import "./styles/theme.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

@@ -134,6 +134,7 @@ export type ChatSnapshot = {
   event_cursor?: string;
   execution?: (AgentExecutionSelection & { provider: string; model: string; profile_sha256: string }) | null;
   agent_last_outcome?: string;
+  agent_failure_code?: string;
   agent_context?: AgentContextInfo | null;
   session_id: string;
   model_name: string;
@@ -373,20 +374,39 @@ export function invalidateChatSessionRead(sessionId: string) {
   invalidateRead(sessionReadKey(sessionId));
 }
 
+// Never interpret a corrupt or unrelated response as an empty, unlocked chat.
+export function checkedSession(snapshot: ChatSnapshot, sessionId: string): ChatSnapshot {
+  const selection = snapshot?.execution;
+  const structuredRows = [snapshot?.tool_executions, snapshot?.security_events, snapshot?.clarification_questions, snapshot?.plan];
+  if (snapshot?.session_id !== sessionId || !Array.isArray(snapshot.history)
+    || !snapshot.history.every(row => typeof row?.role === "string" && row.role.trim() && typeof row.content === "string")
+    || structuredRows.some(rows => rows !== undefined && (!Array.isArray(rows)
+      || !rows.every(row => row !== null && typeof row === "object" && !Array.isArray(row))))
+    || (snapshot.conversation_log !== undefined && !Array.isArray(snapshot.conversation_log))
+    || (snapshot.status !== undefined && typeof snapshot.status !== "string")
+    || (snapshot.active_run != null && (typeof snapshot.active_run.id !== "string"
+      || typeof snapshot.active_run.status !== "string" || typeof snapshot.active_run.kind !== "string"))
+    || (selection != null && (typeof selection.harness !== "string" || !selection.harness.trim()
+      || typeof selection.model_id !== "string" || !selection.model_id.trim()))) {
+    throw new Error("Unexpected conversation response");
+  }
+  return snapshot;
+}
+
 export async function getChatSession(sessionId: string) {
   return shareRead(sessionReadKey(sessionId), async () => {
   const res = await fetch(`${API_ROOT}/api/chat/sessions/${encodeURIComponent(sessionId)}`, {
     // Session state changes while the user is on other pages; never reuse a
     // cached GET or soft-return keeps showing a stale Thinking bubble.
     cache: "no-store",
+    signal: AbortSignal.timeout(15_000),
     headers: getChatSessionAuthHeaders(sessionId)
   });
   if (!res.ok) {
     throw new HttpResponseError(res.status, await readResponseError(res, quotaError));
   }
   const snapshot = await res.json() as ChatSnapshot;
-  if (snapshot?.session_id !== sessionId) throw new Error("Unexpected conversation response");
-  return snapshot;
+  return checkedSession(snapshot, sessionId);
   });
 }
 

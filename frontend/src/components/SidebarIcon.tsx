@@ -1,6 +1,10 @@
 const icons = {
   chat: <path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-6 3v-3.5a2.5 2.5 0 0 1-1-2v-9A2.5 2.5 0 0 1 5.5 4ZM8 11h8" />,
   newChat: <path d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M9 15l.75-3.75L18 3a2.12 2.12 0 0 1 3 3l-8.25 8.25L9 15ZM16 5l3 3" />,
+  databases: <>
+    <ellipse cx="12" cy="5" rx="8" ry="3" />
+    <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" />
+  </>,
   library: <path d="M4 4v16M9 4v16M14 5l4-1 3.5 15-4 1L14 5Z" />,
   settings: <>
     <circle cx="9" cy="7" r="2.5" />

@@ -6,5 +6,5 @@
 .route-unavailable h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.25; margin: 14px 0; }
 .route-unavailable p { color: var(--vf-muted); margin: 16px 0 24px; }
 .route-unavailable nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-.route-unavailable button { background: var(--vf-blue); color: white; cursor: pointer; padding: 10px 18px; border-radius: 6px; border: 0; font: inherit; }
+.route-unavailable button { background: var(--btn-primary-bg); color: white; cursor: pointer; padding: 10px 18px; border-radius: 6px; border: 0; font: inherit; }
 .route-unavailable a { color: var(--vf-blue); text-underline-offset: 4px; }

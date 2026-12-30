@@ -12,6 +12,7 @@ export const chatMessages = {
     errHintRate: "Too many requests. Please try again shortly.",
     errHintServer: "Service unavailable. Please try again shortly.",
     errHintModel: "Model unavailable. Choose another model.",
+    errHintEmpty: "The model returned no answer. Your message is saved. Retry the last message.",
     errHintFile: "File not found. Choose the file again.",
     errHintSession: "Conversation not found. Start a new conversation.",
     errHintGeneric: "Could not complete this action. Please retry.",
@@ -97,6 +98,7 @@ export const chatMessages = {
     errHintRate: "请求过于频繁，请稍后重试。",
     errHintServer: "服务暂不可用，请稍后重试。",
     errHintModel: "模型暂不可用，请选择其他模型。",
+    errHintEmpty: "模型没有返回正文。你的消息已保留，可重试上一条消息。",
     errHintFile: "找不到文件，请重新选择。",
     errHintSession: "未找到会话，请新建会话。",
     errHintGeneric: "操作未完成，请重试。",
@@ -183,6 +185,7 @@ type ErrorHintStrings = {
   errHintRate: string;
   errHintServer: string;
   errHintModel: string;
+  errHintEmpty: string;
   errHintFile: string;
   errHintSession: string;
   errHintGeneric: string;
@@ -191,6 +194,7 @@ type ErrorHintStrings = {
 export function friendlyErrorHint(msg: string, t: ErrorHintStrings): string {
   if (isSubmissionHint(msg)) return msg;
   const m = msg.toLowerCase();
+  if (m.includes("model returned no answer") || m === "model_response_empty") return t.errHintEmpty;
   if (m.includes("quota") || m.includes("limit reached"))
     return t.errHintQuota;
   if (m.includes("timeout") || m.includes("timed out"))
@@ -211,4 +215,23 @@ export function friendlyErrorHint(msg: string, t: ErrorHintStrings): string {
   if (m.includes("session") || m.includes("conversation not found"))
     return t.errHintSession;
   return t.errHintGeneric;
+}
+
+/** Only allowlisted categories appear in a restored turn. A server may still
+ * be on the previous version and provide just status and last outcome. */
+export function agentFailureHint(code: string | undefined, zh: boolean): string {
+  const copy = zh ? chatMessages.zh : chatMessages.en;
+  switch (code) {
+    case "model_response_empty": return zh ? "模型没有返回正文。消息已保留。" : "The model returned no answer. Your message is saved.";
+    case "model_response_refused": return zh ? "模型拒绝了这次请求。" : "The model declined this request.";
+    case "upstream_rate_limited": return copy.errHintRate;
+    case "upstream_timeout": return copy.errHintTimeout;
+    case "model_access_401": return copy.errHintAuth;
+    case "model_access_403": return copy.errHintForbidden;
+    case "model_unavailable": return copy.errHintModel;
+    case "model_call_budget_exhausted": return zh ? "本轮模型调用次数已达上限。" : "This turn reached its model call limit.";
+    case "context_limit": return zh ? "对话超出上下文长度，请缩短输入或新建对话。" : "The conversation is too long. Shorten the input or start a new chat.";
+    case "model_response_invalid": return zh ? "模型的回复不完整。" : "The model returned an incomplete response.";
+    default: return zh ? "本轮未能完成。消息已保留。" : "This turn did not finish. Your message is saved.";
+  }
 }

@@ -19,7 +19,7 @@ export function WorkspaceNav({ path }: { path: string }) {
         <span className="workspace-long">{zh ? "研究项目" : "Research projects"}</span>
         <span className="workspace-short">{zh ? "项目" : "Projects"}</span>
       </LangLink>
-      <LangLink className="workspace-extras" to="/#databases">{zh ? "数据库" : "Databases"}</LangLink>
+      <LangLink className="workspace-extras" to="/databases" aria-current={/^\/databases\/?$/.test(path) ? "page" : undefined}>{zh ? "数据库" : "Databases"}</LangLink>
       <LangLink className="workspace-extras" to="/manual/index" aria-current={path.startsWith("/manual") ? "location" : undefined}>
         {zh ? "使用手册" : "Manual"}
       </LangLink>

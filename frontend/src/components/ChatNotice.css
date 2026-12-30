@@ -13,7 +13,7 @@
 .chat-notice-stack:empty { display: none; }
 .chat-notice-stack > * { flex-shrink: 0; }
 .chat-notice-stack > .chat-quota-notice-slot { position:static; width:100%; }
-.chat-toast { display:flex; align-items:center; gap:9px; width:max-content; max-width:min(620px,100%); box-sizing:border-box; padding:8px 10px 8px 12px; background:rgba(255,255,255,.98); border:1px solid #e5e7eb; border-radius:6px; box-shadow:0 3px 14px #0000000d; color:var(--vf-ink); font:12px/1.5 system-ui; pointer-events:auto; }
+.chat-toast { display:flex; align-items:center; gap:9px; width:max-content; max-width:min(620px,100%); box-sizing:border-box; padding:8px 10px 8px 12px; background:rgb(var(--vf-paper-rgb) / .98); border:1px solid #e5e7eb; border-radius:6px; box-shadow:0 3px 14px #0000000d; color:var(--vf-ink); font:12px/1.5 system-ui; pointer-events:auto; }
 .chat-toast > svg { width:15px; height:15px; flex-shrink:0; color:var(--vf-muted); }
 .chat-toast-message { min-width:0; overflow-wrap:anywhere; }
 .chat-toast > button { display:grid; place-items:center; flex-shrink:0; width:32px; height:32px; padding:0; border:0; border-radius:4px; background:transparent; color:var(--vf-muted); cursor:pointer; font:18px/1 system-ui; }

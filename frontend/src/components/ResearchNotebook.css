@@ -4,7 +4,7 @@
   gap: 6px;
   min-height: 32px;
   padding: 5px 9px;
-  background: white;
+  background: var(--vf-paper);
   color: var(--vf-blue);
   border: 1px solid var(--vf-line);
   border-radius: 7px;
@@ -25,7 +25,7 @@
   overflow: auto;
   overscroll-behavior: contain;
   color: var(--vf-ink);
-  background: white;
+  background: var(--vf-paper);
   border: 1px solid var(--vf-line);
   border-radius: 14px;
   box-shadow: 0 16px 60px #14373025;
@@ -47,7 +47,7 @@
 .research-notebook h2 { font-size: 19px; }
 .research-notebook h3 { font-size: 15px; }
 .research-notebook p { margin: 8px 0; color: var(--vf-muted); white-space: pre-wrap; }
-.research-notebook [role="alert"] { color: #a63f25; }
+.research-notebook [role="alert"] { color: var(--danger); }
 .research-notebook [role="status"]:not(:empty) { margin-top: 12px; color: var(--vf-blue); }
 .notebook-source { font-size: 13px; color: var(--vf-blue); }
 .notebook-fields {
@@ -63,7 +63,7 @@
   color: inherit;
   border: 1px solid var(--vf-line);
   border-radius: 7px;
-  background: white;
+  background: var(--vf-paper);
   padding: 6px 9px;
   font: inherit;
   cursor: pointer;

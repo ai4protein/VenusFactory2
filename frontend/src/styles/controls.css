@@ -31,7 +31,7 @@
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: #ffffff;
+  background: var(--vf-paper);
   border-color: var(--line-strong);
 }
 
@@ -115,7 +115,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 5px 11px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgb(var(--vf-paper-rgb) / 0.7);
   box-shadow: none;
 }
 

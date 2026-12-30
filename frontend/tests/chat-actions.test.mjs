@@ -6,6 +6,8 @@ import { checkpointActions } from '../src/pages/chat/checkpointActions.ts';
 import { watchChatSession } from '../src/pages/chat/useChatRecovery.ts';
 import { chatModelRequest } from '../src/pages/chat/chatModelRequest.ts';
 import { AgentDrafts } from '../src/lib/agentDrafts.ts';
+import { matchesSubmittedTurn } from '../src/lib/pendingChatTurn.ts';
+import { checkedSession } from '../src/lib/api.ts';
 import { ChatAttachmentUploads } from '../src/lib/chatAttachmentUploads.ts';
 import { sessionsForMode } from '../src/lib/chatSessions.ts';
 import { runChatStreamAction, runChatUpdateAction, cancelChatStreamAction } from '../src/lib/chatActions.ts';
@@ -546,7 +548,8 @@ test('retrying a rejected attached message reuses its uploaded path and releases
   const state = { files: [source], message: 'read notes' };
   const memo = new ChatAttachmentUploads();
   const noop = () => {};
-  const kept = { history: [{ role: 'user', content: 'previous' }] };
+  const kept = { session_id: 'first', history: [{ role: 'user', content: 'previous' }] };
+  const reads = [];
   const bindings = {
     sessionId: 'first', routeSessionId: 'first', snapshot: kept, snapshotRef: { current: kept },
     sessionLoad: { current: { target: 'first', revision: 1, pending: false } }, abortRef: { current: null },
@@ -555,11 +558,15 @@ test('retrying a rejected attached message reuses its uploaded path and releases
     workspaceFiles: [], lang: 'en', t: {},
     getModelRequest: () => chatModelRequest({ chatMode: 'science_agent', agentExecution: null, isLocalMode: false }),
     browserUuid: () => crypto.randomUUID(), attachmentUploads: memo, setError: error => errors.push(error),
-    setFiles: value => { state.files = value; }, setMessage: value => { state.message = value; },
+    unconfirmedTurn: { current: null }, matchesSubmittedTurn, invalidateChatSessionRead: noop,
+    isRunActive: () => false, refreshCurrentSession: async id => { reads.push(id); },
+    setFiles: value => { state.files = typeof value === 'function' ? value(state.files) : value; },
+    setMessage: value => { state.message = typeof value === 'function' ? value(state.message) : value; },
     setPendingTurn: noop, setRunning: noop, setStartingTurn: noop,
     setWorkspaceFiles: noop, setSessions: noop, onHistoryActivity: noop, submissionHistoryRow: noop,
     abbreviateSessionTitle: text => text, hasAcceptedTurn: history => history.some(m => m.content === 'read notes'),
-    getChatSessionAuthHeaders: () => ({}), fetchSessions: async () => [], handleStreamEvent: noop,
+    getChatSessionAuthHeaders: () => ({}), fetchSessions: async () => [],
+    handleStreamEvent: frame => checkedSession(JSON.parse(frame.data), 'first'),
     stopStream: noop, refreshChatQuota: async () => {},
     uploadFiles: async (id, files) => {
       uploadCalls.push([id, ...files.map(file => file.name)]);
@@ -570,7 +577,7 @@ test('retrying a rejected attached message reuses its uploaded path and releases
       assert.equal(body.chat_mode, 'science_agent');
       turns.push(body.attachment_paths);
       if (turns.length === 1) throw new Error('403 Forbidden');
-      emit({ event: 'state', data: JSON.stringify({ history: [...kept.history, { role: 'user', content: 'read notes' }] }) });
+      emit({ event: 'state', data: JSON.stringify({ session_id: 'first', history: [...kept.history, { role: 'user', content: 'read notes' }] }) });
     },
   };
   bindings.beginSessionTurn = pageHandler('beginSessionTurn', { ...bindings, invalidateChatSessionRead: noop });
@@ -579,6 +586,7 @@ test('retrying a rejected attached message reuses its uploaded path and releases
   assert.deepEqual(state, { files: [source], message: 'read notes' });
   assert.ok(errors.includes('403 Forbidden'));
   await submit();
+  assert.deepEqual(reads, ['first']);
   assert.deepEqual(turns, [['first/1_notes.txt'], ['first/1_notes.txt']]);
   assert.deepEqual(uploadCalls, [['first', 'notes.txt']]);
   assert.deepEqual(state, { files: [], message: '' });

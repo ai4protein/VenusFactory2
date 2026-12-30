@@ -47,10 +47,10 @@
 .chat-page .chat-notice-header { display:flex; align-items:flex-start; gap:8px; }
 .chat-page .chat-notice-header > span { flex:1; min-width:0; }
 .chat-page .chat-notice-header > button { flex:none; width:24px; height:24px; padding:0; border:0; border-radius:4px; background:transparent; color:inherit; font-size:16px; cursor:pointer; }
-.chat-page .chat-notice-header > button:hover { background:#f3f4f5; }
+.chat-page .chat-notice-header > button:hover { background:var(--vf-soft); }
 .chat-page .chat-notice > details { margin-top:2px; }
 .chat-page .chat-notice summary { cursor:pointer; width:fit-content; font-size:11px; }
-.chat-page .chat-notice pre { max-height:160px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; margin:6px 0 0; padding:8px 10px; border:1px solid var(--line); border-radius:4px; background:#fafafa; color:inherit; font-size:11px; }
+.chat-page .chat-notice pre { max-height:160px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; margin:6px 0 0; padding:8px 10px; border:1px solid var(--line); border-radius:4px; background:var(--vf-soft); color:inherit; font-size:11px; }
 @supports ((background-clip:text) or (-webkit-background-clip:text)) {
   .conversation-process .process-label { background-image:linear-gradient(100deg,#6d716e 0%,#969a96 48%,#6b706d 100%); background-clip:text; -webkit-background-clip:text; color:transparent; }
   .conversation-process.is-active > summary .process-label,
@@ -68,3 +68,15 @@
   .chat-page .chat-timeline .chat-msg.user .chat-msg-content { max-width:94%; padding:10px 13px; }
   .process-body { padding-left:12px; }
 }
+
+.chat-failed-turn {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+  margin: 8px 0; padding: 14px 16px; border: 1px solid var(--vf-line); border-radius: 9px;
+  color: var(--vf-ink); background: var(--vf-soft); font-size: 14px; line-height: 1.55;
+}
+.chat-failed-turn span { flex: 1 1 280px; }
+.chat-failed-turn button {
+  background: var(--vf-paper); color: var(--vf-blue); border: 1px solid var(--vf-accent-border);
+  border-radius: 7px; padding: 8px 12px; min-height: 38px; font: inherit; font-weight: 600;
+}
+.chat-failed-turn button:not(:disabled):hover { border-color: currentColor; }

@@ -1,10 +1,10 @@
 /* The library shares the Model Plaza shell and uses the width of the workspace. */
 .pf-view {
-  --paper: #fff;
+  --paper: var(--vf-paper);
   --tint: var(--vf-soft);
   --focus: var(--vf-focus);
   --accent: var(--vf-green);
-  --warm: #af6009;
+  --warm: var(--vf-scientist);
   --plot: #659a9c;
   --wash: var(--vf-mint);
   --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -156,12 +156,12 @@
 .pf-form label, .pf-view h4 { color: var(--text); font-size: 16px; font-weight: 610; line-height: 1.45; }
 .pf-run { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; margin: 10px 0; }
 .pf-run select { width: 100%; font-variant-numeric: tabular-nums; min-height: 43px; }
-.pf-view .pf-action { background: var(--vf-blue); border: 1px solid var(--vf-blue); padding: 9px 17px; color: white; border-radius: 5px; font-weight: 590; min-height: 43px; }
+.pf-view .pf-action { background: var(--btn-primary-bg); border: 1px solid var(--vf-blue); padding: 9px 17px; color: white; border-radius: 5px; font-weight: 590; min-height: 43px; }
 .pf-view .pf-action:hover { background: var(--btn-primary-hover); }
 .pf-caption { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; overflow-wrap: anywhere; }
 .pf-caption span { color: var(--muted); }
 .pf-form p, .pf-evidence p, .pf-interpret { margin-top: 10px; font-size: 13px; line-height: 1.58; }
-.pf-form [role=alert] { color: #ae331a; }
+.pf-form [role=alert] { color: var(--danger); }
 .pf-output { padding-top: 22px; }
 .pf-output-head, .pf-paper, .pf-references { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
 .pf-output-head { justify-content: space-between; align-items: center; }

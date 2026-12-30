@@ -20,7 +20,7 @@
 
   & .chat-header {
     align-items: center;
-    background: white;
+    background: var(--vf-paper);
     border: 0;
     border-bottom: 1px solid var(--line);
     border-radius: 0;
@@ -30,7 +30,7 @@
   }
   & .chat-header h2 { font-size: 26px; line-height: 1.22; letter-spacing: -.03em; font-weight: 600; }
   & .chat-header p { margin-top: 6px; font-size: 14px; color: var(--muted); }
-  & .run-status-bar { flex: none; border-color: var(--line); background: white; color: var(--accent-ink); }
+  & .run-status-bar { flex: none; border-color: var(--line); background: var(--vf-paper); color: var(--accent-ink); }
   & :is(.quick-tools-v2-grid, .advanced-tools-grid) {
     grid-template-columns: minmax(0, min(46%, 506px)) minmax(0, 1fr);
     gap: 20px;
@@ -44,14 +44,14 @@
     height: auto;
     border: 0;
     border-radius: 0;
-    background: white;
+    background: var(--vf-paper);
     box-shadow: none;
     padding: 0;
     gap: 14px;
   }
   & :is(.custom-section-card, .quick-tools-v2-result-wrap) {
     width: 100%;
-    background: white;
+    background: var(--vf-paper);
     border: 1px solid var(--line);
     border-radius: 9px;
     box-shadow: none;
@@ -81,7 +81,7 @@
     color: var(--muted);
     line-height: 1.5;
   }
-  & .advanced-mode-hint { border: 0; border-radius: 0; background: white; padding: 0; }
+  & .advanced-mode-hint { border: 0; border-radius: 0; background: var(--vf-paper); padding: 0; }
   & .chat-panel :is(input:not([type=checkbox],[type=radio]), select, textarea) {
     width: 100%;
     max-width: 100%;
@@ -89,7 +89,7 @@
     min-height: 38px;
     border: 1px solid var(--line-strong);
     border-radius: 6px;
-    background: white;
+    background: var(--vf-paper);
     color: var(--text);
     font-size: 14px;
     font-weight: 400;
@@ -112,7 +112,7 @@
   }
   & .chat-panel :is(input, select, textarea):focus {
     border-color: var(--accent-ink);
-    background: white;
+    background: var(--vf-paper);
     box-shadow: 0 0 0 3px rgba(8, 105, 95, .1);
   }
   & :is(button, a):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
@@ -120,7 +120,7 @@
     min-width: 0;
     max-width: 100%;
     border-radius: 6px;
-    background: white;
+    background: var(--vf-paper);
     border-color: var(--line);
     color: var(--text);
     box-shadow: none;
@@ -134,13 +134,13 @@
     transform: none;
   }
   & .chat-panel button:is(.active, .custom-btn-primary) { border-color: var(--accent-ink); }
-  & .chat-panel button.custom-btn-primary { background: var(--accent-ink); color: white; font-size: 14px; min-height: 42px; }
+  & .chat-panel button.custom-btn-primary { background: var(--btn-primary-bg); color: white; font-size: 14px; min-height: 42px; }
   & .chat-panel button.custom-btn-primary:enabled:hover { background: var(--btn-primary-hover); color: white; }
   & .chat-panel .advanced-dataset-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
   & .chat-panel .advanced-dataset-item { display: grid; padding: 8px 10px; gap: 3px; }
   & .advanced-dataset-item-status { position: static; font-size: 12px; color: var(--muted); }
   & :is(.quick-ai-toggle-box, .advanced-ai-toggle-box, .quick-tools-checkbox-box, .quick-ai-pill, .advanced-ai-pill) {
-    background: white;
+    background: var(--vf-paper);
     color: var(--muted);
     border-color: var(--line-strong);
     box-shadow: none;
@@ -164,13 +164,13 @@
     gap: 8px;
     border-color: var(--line);
     color: var(--muted);
-    background: white;
+    background: var(--vf-paper);
   }
   & .quick-tools-v2-copy-wrap .quick-tools-v2-text { padding: 14px 86px 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; border: 0; box-shadow: none; }
   & .quick-tools-v2-table-wrap { max-height: 65vh; }
   & .quick-tools-v2-table :is(th, td) { font-size: 13px; border-color: var(--line); color: var(--text); }
   & .quick-tools-v2-table th { background: var(--bg-soft); }
-  & :is(.report-preview, .quick-tools-v2-text) { min-width: 0; max-width: 100%; background: white; color: var(--text); border-color: var(--line); }
+  & :is(.report-preview, .quick-tools-v2-text) { min-width: 0; max-width: 100%; background: var(--vf-paper); color: var(--text); border-color: var(--line); }
   & .chat-footer-note { position: static; flex-wrap: wrap; color: var(--muted); }
   & .chat-footer-note a { color: var(--accent-ink); }
 

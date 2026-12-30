@@ -1,6 +1,6 @@
 .online-library-unavailable {
   width:100%; max-width:1200px; margin:0 auto; padding:10px 16px;
-  color:var(--vf-ink); background:#fff;
+  color:var(--vf-ink); background:var(--vf-paper);
 }
 .online-library-unavailable h1 { margin:0; font-size:26px; letter-spacing:-.03em; font-weight:620; }
 .online-library-unavailable > div {
@@ -11,5 +11,5 @@
 .online-library-unavailable p { color:var(--vf-muted); line-height:1.65; font-size:15px; max-width:48ch; margin:0; }
 .online-library-unavailable div div { display:flex; gap:16px; flex-wrap:wrap; align-items:center; justify-content:center; margin-top:8px; }
 .online-library-unavailable a { font-size:14px; color:var(--vf-green); text-underline-offset:4px; }
-.online-library-unavailable a:first-child { color:#fff; background:var(--vf-blue); border:1px solid transparent; border-radius:var(--radius-md); padding:10px 16px; text-decoration:none; }
+.online-library-unavailable a:first-child { color:#fff; background:var(--btn-primary-bg); border:1px solid transparent; border-radius:var(--radius-md); padding:10px 16px; text-decoration:none; }
 @media(max-width:600px) { .online-library-unavailable { padding:0; } }

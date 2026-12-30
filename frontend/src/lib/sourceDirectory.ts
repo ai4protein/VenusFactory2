@@ -16,7 +16,7 @@ export const resources: readonly Resource[] = [
   { group: "protein", name: "UniProt", url: "https://www.uniprot.org/",
     en: "Protein records and annotations", zh: "蛋白质条目与功能注释" },
   { group: "protein", name: "PDB", url: "https://www.rcsb.org/",
-    en: "Experimental structures · RCSB and PDBe", zh: "实验结构 · RCSB 与 PDBe" },
+    en: "Experimental structures", zh: "实验解析的三维结构" },
   { group: "protein", name: "AlphaFold DB", url: "https://alphafold.ebi.ac.uk/",
     en: "Predicted structure records", zh: "已发布的预测结构" },
   { group: "protein", name: "InterPro", url: "https://www.ebi.ac.uk/interpro/",

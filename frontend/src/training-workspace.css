@@ -3,7 +3,7 @@
 .model-lab-page .custom-advanced-panel > .model-lab-advanced > summary { cursor:pointer; font-weight:500; }
 .model-lab-page .custom-advanced-panel > .model-lab-advanced > .custom-advanced-grid { margin-top:16px; }
 .model-lab-page .custom-dataset-preview-stats-compact { white-space:normal; line-height:1.6; }
-.model-lab-page .custom-actions-inline-status { position:sticky; bottom:0; background:#fff; padding:12px 0 0; border-top:1px solid var(--line); z-index:2; }
+.model-lab-page .custom-actions-inline-status { position:sticky; bottom:0; background:var(--vf-paper); padding:12px 0 0; border-top:1px solid var(--line); z-index:2; }
 .model-lab-page .custom-model-output > .custom-btn-danger { margin-bottom:12px; }
 
 .custom-model-page.model-lab-page.training-page > .chat-header { padding-bottom:18px; }

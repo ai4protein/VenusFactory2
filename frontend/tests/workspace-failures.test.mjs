@@ -17,9 +17,18 @@ test('classify a failed read by HTTP status even if the server returns localized
 });
 
 test('a successful response belongs to the requested conversation before it can be displayed', async t => {
-  const responses = [{}, { session_id: 'different' }, { session_id: 'record' }];
+  const responses = [
+    {}, { session_id: 'different', history: [] }, { session_id: 'record' },
+    ...[null, {}, [null], [{ role: 'assistant', content: 1 }], [{ content: 'no role' }]]
+      .map(history => ({ session_id: 'record', history })),
+    { session_id: 'record', history: [], execution: { model_id: 'example' } },
+    { session_id: 'record', history: [], active_run: {} },
+    { session_id: 'record', history: [], status: {} },
+    ...[{}, [null], [1], ['bad'], [[]]].map(tool_executions => ({ session_id: 'record', history: [], tool_executions })),
+    { session_id: 'record', history: [] },
+  ];
   t.mock.method(globalThis, 'fetch', async () => Response.json(responses.shift()));
-  for (let attempt = 0; attempt < 2; attempt++) {
+  while (responses.length > 1) {
     await assert.rejects(getChatSession('record'), /Unexpected conversation/);
   }
   assert.equal((await getChatSession('record')).session_id, 'record');
