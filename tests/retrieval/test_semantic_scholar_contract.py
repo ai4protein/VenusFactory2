@@ -12,7 +12,7 @@ import requests
 
 def _load(name):
     # Load just the adapter, keeping optional integrations out of these tests.
-    folder = Path(__file__).resolve().parents[1] / "mcp_tools/tools/search/deepsearch"
+    folder = Path(__file__).resolve().parents[2] / "mcp_tools/tools/search/deepsearch"
     spec = importlib.util.spec_from_file_location("_scholar_fixture." + name, folder / (name + ".py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

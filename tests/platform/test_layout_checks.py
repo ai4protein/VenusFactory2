@@ -13,6 +13,16 @@ checks = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checks)
 
 
+def test_legacy_entry_check_uses_exact_case(tmp_path):
+    (tmp_path / "scripts").mkdir()
+    assert checks.exact_entry(tmp_path / "scripts")
+    assert not checks.exact_entry(tmp_path / "Scripts")
+    assert not checks.exact_entry(tmp_path / "missing" / "tools")
+    other = tmp_path / "legacy"
+    (other / "Scripts").mkdir(parents=True)
+    assert checks.exact_entry(other / "Scripts")
+
+
 @pytest.mark.parametrize("source", [
     "events", "session_boundary", "web_native_worker", "dsh_worker", "installation",
     "adapters", "kimi_adapter", "kimi_web_client", "kimi_web_events", "kimi_web_sandbox",

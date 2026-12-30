@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 import pytest
 import requests
 
-ROOT = Path(__file__).resolve().parents[1] / "mcp_tools/tools/search/deepsearch"
+ROOT = Path(__file__).resolve().parents[2] / "mcp_tools/tools/search/deepsearch"
 DETAIL = "private-query-details"
 ROW = {
     "title": "Museum catalogues",

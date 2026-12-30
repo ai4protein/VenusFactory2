@@ -12,7 +12,7 @@ import requests
 
 def load(relative_path, package=""):
     # Isolate these adapters from package initializers for optional integrations.
-    path = Path(__file__).resolve().parents[1] / "mcp_tools" / "tools" / relative_path
+    path = Path(__file__).resolve().parents[2] / "mcp_tools" / "tools" / relative_path
     spec = importlib.util.spec_from_file_location(package + path.stem, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

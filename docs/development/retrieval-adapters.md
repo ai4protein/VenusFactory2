@@ -41,7 +41,7 @@ Check [PubMed title markup](https://dtd.nlm.nih.gov/ncbi/pubmed/doc/out/250101/e
 From the repository root, run the focused tests in the development environment.
 
 ```bash
-python -B -m pytest -q tests/mcp/test_database_responses.py tests/mcp/test_retrieval_contracts.py tests/test_literature_metadata_contracts.py tests/test_search_outcomes.py
+python -B -m pytest -q tests/mcp/test_database_responses.py tests/mcp/test_retrieval_contracts.py tests/retrieval/test_literature_metadata_contracts.py tests/retrieval/test_search_outcomes.py
 ```
 
 These tests check response keys, file sizes, Unicode previews, error handling, registration names and bibliographic request behavior with local fixtures. The cross-layer test reads declarations without importing providers. It cannot verify a running server, remote API availability or live provider quotas. When changing a wrapper, exercise its argument forwarding, denial path and normal result with a local provider double. Check both the public alias and the underlying name.
@@ -59,7 +59,7 @@ During a single search, an exact URL that has already been displayed does not oc
 Run the restricted search and timeline integration tests with the graph dependencies and the async pytest plugin installed.
 
 ```bash
-python -B -m pytest -q tests/rsi/test_scientist_evidence.py tests/test_pi_search_delivery.py
+python -B -m pytest -q tests/rsi/test_scientist_evidence.py tests/retrieval/test_pi_search_delivery.py
 ```
 
 ## Provider and section boundaries
@@ -77,11 +77,11 @@ Exercise these boundaries with the graph and provider dependencies installed. Al
 
 ```bash
 python -B -m pytest -q \
-  tests/test_web_receipts.py tests/test_periodical_receipts.py \
-  tests/test_catalogue_receipts.py tests/test_semantic_scholar_contract.py \
-  tests/test_html_search_receipts.py tests/test_legacy_web_catalogue.py \
-  tests/test_regulatory_receipts.py tests/test_pi_search_delivery.py \
-  tests/test_section_identity.py tests/test_section_search_coverage.py tests/test_search_utf8_delivery.py \
-  tests/test_pi_budget_delivery.py tests/test_report_evidence_status.py \
+  tests/retrieval/test_web_receipts.py tests/retrieval/test_periodical_receipts.py \
+  tests/retrieval/test_catalogue_receipts.py tests/retrieval/test_semantic_scholar_contract.py \
+  tests/retrieval/test_html_search_receipts.py tests/retrieval/test_legacy_web_catalogue.py \
+  tests/retrieval/test_regulatory_receipts.py tests/retrieval/test_pi_search_delivery.py \
+  tests/retrieval/test_section_identity.py tests/retrieval/test_section_search_coverage.py tests/retrieval/test_search_utf8_delivery.py \
+  tests/retrieval/test_pi_budget_delivery.py tests/retrieval/test_report_evidence_status.py \
   tests/agent/test_session_backend_close.py tests/agent/test_session_store_edges.py
 ```
