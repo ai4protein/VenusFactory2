@@ -1,0 +1,17 @@
+# Expansion after the first capacity assessment
+
+Courtesy of the U.S. National Library of Medicine. The [2026 PubMed annual distribution](https://pubmed.ncbi.nlm.nih.gov/download/) is historical. More recent information may be available. No endorsement is implied. See the [NLM terms](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html).
+
+## Result of the first sampling frame
+
+The original [sampling plan](SAMPLE.md) yielded 273,108 preliminary candidates from 2,520,000 records in 84 files. Of these, 58 had ambiguous identity fields, 226,073 shared an available author signature with a previous selection, 358 shared a previous record identity, 186 were identified as duplicates and 15,080 appeared in earlier inventories. These categories use the [first applicable exclusion](ELIGIBILITY.md). The [eligible pool](eligibility.json) contained 15,001 earlier and 16,352 later articles.
+
+At 24 articles per journal, the two periods included 60 and 69 possible journal components before checking for author overlap within this allocation. The [ten allocation attempts](capacity.json) then returned 11 training and 16 evaluation components at 36 articles, or 25 and 50 at 24 articles. Neither met the minimum of 40 and 96 for an exploratory allocation. The assignment procedure [stopped here](insufficient.json). No articles were assigned, no similarity was calculated and no writing opportunity was used. Commit `ba4063ab328aeb0a07d6ffe037f2818a2176b18b` preserves that assessment.
+
+## Decision before additional collection
+
+The initial design sampled one file in each group of four. Add the next two files in every group. Use 661, 662, 665, 666 and so on through 993 and 994. Read these 168 files once in ascending order. Leave the fourth position out everywhere because the calendar pilot used that position. The added frame contributes 5,040,000 input records if collection succeeds. Pool all 252 files, including the first 84, for a planned total of 7,560,000 records. Preserve each original slot, then number the additional slots from 2,520,000 onwards. The 2010–2019 dates, 2015 boundary, language, manual indexing requirement, descriptor tree, source reader, verification, download limits and exclusions remain unchanged.
+
+Recompute identity collisions and journal groups on the entire pool. An article in the initial frame may cease to qualify if a new record duplicates it. Reapply the [same capacity priorities](CAPACITY.md) to the pooled data. Retain all ten candidate sizes and the first qualifying allocation. If none qualifies, stop before scoring and report the shortfall. The extension is an amendment after observing feasibility. It is not an independently selected replication of the initial frame. The [writing budget](WRITERS.md), [decision procedure](CONTROL.md) and [34 primary comparisons](ANALYSIS.md) do not change.
+
+The [collection driver](extend_records.py) accepts a separate empty local cache location for the additional source projections. Set `VF2_AUDIT_AUX` to an absolute directory path with an existing parent. The first call creates the directory. Only compressed screening projections go there. Retain the same location for checks and construction of the numerical questions. The first frame, historical inventories, private author receipts and outcome files retain distinct locations. The public request logs contain source identifiers, checksums, times and counts.
