@@ -1,0 +1,9 @@
+# How precisely can the change at G3 be located?
+
+The [analysis plan](ANALYSIS.md) specifies adjacent changes in the submitted draft, its choices on a common sequence, the program in control and the benefit of correctly assigned memory. This calculation adds descriptive uncertainty to the existing 60 overall rows in `decomposition.csv`. It was specified during source collection, before allocation or model submissions. It adds no test to the 34 primary comparisons. Report every step in all three histories, including increases, decreases and unchanged scores.
+
+For each writer and journal, subtract the preceding generation from the next one. Each score is in units of 1/1,663,200. A change in the benefit of delayed memory is a difference of two changes. The [calculation](step_intervals.py) verifies every total, number of gains and losses and their magnitudes against the signed integer decomposition.
+
+Use the same 50,000 crossed writer and journal draws as the primary estimates. Sum over the sampled journals within each writer, then over the sampled writers. The pair of order statistics at zero-based positions 1,250 and 48,749 gives the individual 95% percentile interval. Four estimates overlap the primary analysis. The matched G2 through G5 changes in memory benefit must agree exactly in numerator, denominator and both interval endpoints. [Tests](test_step_intervals.py) compare against explicit resampling of the paired matrices.
+
+The intervals are conditional on this sample and the realized writer histories. They have no simultaneous coverage guarantee. An interval containing zero can be consistent with deterioration as well as improvement. A change in which program controls the next turn can affect future decisions even when retrieval at the current turn is unchanged. A comparison of contributions by action describes the realized path. It does not identify a causal effect of the generation number.
