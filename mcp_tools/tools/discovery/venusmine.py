@@ -525,7 +525,7 @@ def calculate_representation(model: T5EncoderModel, tokenizer: T5Tokenizer,
                 batch_strs_model.append("<fold2AA>" + " " + " ".join(list(seq)))
 
         # Tokenize sequences
-        ids = tokenizer.batch_encode_plus(
+        ids = tokenizer(
             batch_strs_model, 
             add_special_tokens=True, 
             padding="longest",

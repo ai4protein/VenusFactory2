@@ -115,11 +115,11 @@ def process_sequences(args, tokenizer, plm_model_name):
     
     # Tokenize sequences
     if 'ankh' in plm_model_name:
-        aa_inputs = tokenizer.batch_encode_plus([aa_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
+        aa_inputs = tokenizer([aa_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
         if args.use_foldseek and foldseek_seq:
-            foldseek_inputs = tokenizer.batch_encode_plus([foldseek_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
+            foldseek_inputs = tokenizer([foldseek_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
         if args.use_ss8 and ss8_seq:
-            ss8_inputs = tokenizer.batch_encode_plus([ss8_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
+            ss8_inputs = tokenizer([ss8_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
     else:
         aa_inputs = tokenizer([aa_seq], return_tensors="pt", padding=True, truncation=True)
         if args.use_foldseek and foldseek_seq:
@@ -199,9 +199,9 @@ def process_sequence(args, tokenizer, plm_model_name, aa_seq, foldseek_seq="", s
         if args.use_ss8 and ss8_seq:
             ss8_seq = ss8_seq[:args.max_seq_len]
     if 'ankh' in plm_model_name:
-        aa_inputs = tokenizer.batch_encode_plus([aa_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
-        foldseek_inputs = tokenizer.batch_encode_plus([foldseek_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt") if args.use_foldseek and foldseek_seq else None
-        ss8_inputs = tokenizer.batch_encode_plus([ss8_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt") if args.use_ss8 and ss8_seq else None
+        aa_inputs = tokenizer([aa_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt")
+        foldseek_inputs = tokenizer([foldseek_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt") if args.use_foldseek and foldseek_seq else None
+        ss8_inputs = tokenizer([ss8_seq], add_special_tokens=True, padding=True, is_split_into_words=True, return_tensors="pt") if args.use_ss8 and ss8_seq else None
     else:
         aa_inputs = tokenizer([aa_seq], return_tensors="pt", padding=True, truncation=True)
         foldseek_inputs = tokenizer([foldseek_seq], return_tensors="pt", padding=True, truncation=True) if args.use_foldseek and foldseek_seq else None
