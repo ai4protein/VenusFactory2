@@ -1,5 +1,12 @@
+/* The document scrolls under the sticky navigation. Reserve that space for
+   keyboard focus too. With no :has() support, anchors keep their own offset. */
+:root { --vf-home-header: 92px; }
+:root:has(.landing) {
+  --vf-home-anchor: 0px;
+  scroll-padding-block: var(--vf-home-header) 8px;
+}
 .landing {
-  --masthead-height: 92px;
+  --anchor-offset: var(--vf-home-anchor, var(--vf-home-header));
   --lp-ink: var(--vf-ink);
   --lp-muted: var(--vf-muted);
   --lp-line: var(--vf-line);
@@ -22,8 +29,11 @@
 .landing-wrap h2 { font-size: clamp(24px, 2vw, 30px); font-weight: 600; line-height: 1.25; letter-spacing: -.025em; }
 .landing-wrap :is(h1, h2, h3) { color: var(--lp-ink); }
 .landing-wrap :is(p, a, h1, h2, h3) { overflow-wrap: anywhere; }
+.landing :is(main,footer) :where(a,button,input,textarea,select,[tabindex="0"]) {
+  scroll-margin-top: 8px;
+}
 .landing :is(#catalog, #modes, #catalog-search, #resources, #model-access, #tools, #sources, .lp-marker, #cite) {
-  scroll-margin-top: calc(var(--masthead-height) + 14px);
+  scroll-margin-top: calc(var(--anchor-offset) + 14px);
 }
 .landing-masthead {
   position: sticky; top: 0; z-index: 12; background: var(--lp-paper);
@@ -51,7 +61,7 @@
 
 .landing-nav {
   display: flex; align-items: center; justify-content: space-between;
-  position: relative; gap: clamp(15px, 2.8vw, 54px); min-height: var(--masthead-height);
+  position: relative; gap: clamp(15px, 2.8vw, 54px); min-height: var(--vf-home-header);
 }
 .landing-brand { display: inline-flex; align-items: center; gap: 10px; }
 .landing-brand span, .landing-footer span { font: 600 24px/1.2 var(--vf-display); letter-spacing: -.05em; }
@@ -177,7 +187,7 @@
 
 @media (max-width: 1150px) {
   .landing-wrap { width: 91%; }
-  .landing { --masthead-height: 80px; }
+  :root { --vf-home-header: 80px; }
   .landing-nav { gap: 14px; }
   .landing-nav nav { font-size: 14px; gap: 16px; }
   .landing-brand span { font-size: 22px; }
@@ -187,7 +197,7 @@
   .landing-mode-top { gap: 8px; }
 }
 @media (max-width: 900px) {
-  .landing { --masthead-height: 72px; }
+  :root { --vf-home-header: 72px; }
   .landing-nav { gap: 12px; }
   .landing-nav .vf2-lang { margin-left: auto; }
   .landing-menu {
@@ -224,7 +234,7 @@
 }
 @media (max-width: 540px) {
   .landing-wrap { width: calc(100% - 40px); }
-  .landing { --masthead-height: 64px; }
+  :root { --vf-home-header: 64px; }
   .landing-nav { gap: 8px; }
   .landing-brand span { font-size: 20px; }
   .landing-brand img { width: 29px; height: 29px; }

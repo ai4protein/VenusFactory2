@@ -68,6 +68,31 @@ async function assertNavigation(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 }
 
+async function assertDirectoryFocus(page) {
+  const section = page.locator(".lp-sources");
+  const links = section.locator(".lp-source-list a");
+  const filters = section.locator(".lp-source-filters :is(button,select):visible");
+  const steps = await links.count() + await filters.count() + 2; // Search and guide.
+  await links.last().focus();
+  for (let i = 0; i < steps; i++) {
+    if (i) await page.keyboard.press("Shift+Tab");
+    const info = await section.evaluate(async root => {
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const target = document.activeElement;
+      const box = target.getBoundingClientRect();
+      const header = document.querySelector(".landing-masthead").getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      return {
+        inside: root.contains(target), name: target.tagName, hit: target.contains(hit),
+        clear: box.top >= header.bottom - 1 && box.bottom <= innerHeight + 1,
+        top: box.top, edge: header.bottom,
+      };
+    });
+    assert.ok(info.inside && info.hit && info.clear, "Directory focus " + i + " " + JSON.stringify(info));
+  }
+  assert.ok(await section.locator(".source-guide").evaluate(el => el === document.activeElement));
+}
+
 async function check(browser, width, lang, mode) {
   const page = await browser.newPage({
     viewport: { width, height: width <= 390 ? 672 : 900 }, serviceWorkers: "block",
@@ -111,7 +136,7 @@ async function check(browser, width, lang, mode) {
     }
 
     await page.locator(".lp-find").click();
-    const search = page.getByRole("searchbox");
+    const search = page.locator("#catalog-search");
     await search.fill("A & B");
     await search.press("Enter");
     await page.locator(".mp-shell").waitFor();
@@ -128,6 +153,7 @@ async function check(browser, width, lang, mode) {
     await page.locator('[data-metric="data"]').click();
     await page.locator("#lp-source-list li").first().waitFor();
     assert.equal(new URL(page.url()).hash, "#databases");
+    await assertDirectoryFocus(page);
     await page.locator(".landing-actions .landing-button").click();
     await page.locator(".workspace-nav a[href$='/models']").click();
     await page.locator(".mp-section-nav a[href$='/rsi']").click();

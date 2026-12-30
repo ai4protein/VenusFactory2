@@ -21,7 +21,7 @@
 }
 .lp-marker { position: absolute; inset: 0 auto auto 0; }
 .source-body { container: directory / inline-size; }
-.landing #sources.lp-sources { scroll-margin-top: var(--masthead-height); }
+.landing #sources.lp-sources { scroll-margin-top: var(--anchor-offset); }
 .landing .source-body { border-top: 1px solid var(--lp-line); padding-block: clamp(42px, 4.75vw, 72px); }
 .lp-sources :is(h1,h2,p,ul) { margin: 0; }
 .lp-sources a { color: inherit; text-decoration: none; }
