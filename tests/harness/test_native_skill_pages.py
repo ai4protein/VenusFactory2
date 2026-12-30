@@ -2,14 +2,17 @@
 
 Set VENUS_TEST_NATIVE_SKILLS=1 with managed runtimes and the scientific skill
 submodule installed. Set VENUS_TEST_FREE_PROFILES=1 for each enabled free model
-route, or use -k to run a subset. Upstream requests stay on loopback. Messages
-and token counts are generated here. No provider key or internet access is needed.
+route, or use -k to run a subset. All model responses and token counts use
+loopback fixtures. Only VENUS_TEST_PUBLIC_CITATION=1 enables a public Europe
+PMC metadata lookup. That test requires the local scheduler dependencies.
 """
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import os
+import socket
 import sqlite3
 import uuid
 from contextlib import closing
@@ -177,6 +180,10 @@ def _bind_loopback(tmp_path, harness, endpoint, free_profile):
 
 
 class DirectoryTurn:
+    prompt = "Find local guides and check their pagination."
+    requests = 9
+    tools = ["search_research_tools"]
+
     def __init__(self):
         self.steps = 0
         self.total = None
@@ -253,7 +260,55 @@ class DirectoryTurn:
             return web.json_response({"error": {"message": "fixture mismatch"}}, status=400)
 
 
-def check_usage(db_path, sid, harness):
+class CitationTurn(DirectoryTurn):
+    """Continue the same first two skill pages into a public metadata query."""
+
+    prompt = "Check local guides and retrieve one Europe PMC citation about interrater reliability."
+    requests = 10
+    tools = ["search_tools", "query_europepmc"]
+
+    def decide(self, body, number):
+        if number <= 7:
+            step = super().decide(body, number)
+            if number == 7:
+                return "search_tools", {"category": "literature", "query": "Europe PMC", "limit": 8}
+            return step
+        feedback = [m for m in body["messages"] if m.get("role") == "tool"][-1]["content"]
+        rows = list(_values(feedback))
+        if number == 8:
+            assert any(t["name"] == "query_europepmc" for row in rows for t in row.get("tools", []))
+            return "describe_tool", {"name": "query_europepmc"}
+        if number == 9:
+            assert any({"query", "limit"} <= set(row.get("properties", {})) for row in rows)
+            return "call_tool", {"name": "query_europepmc", "arguments": {
+                "query": "interrater reliability", "limit": 1}}
+        assert number == 10
+        result = next(row for row in rows if "records" in row and "status" in row)
+        assert result["status"] == "completed"
+        record, = result["records"]
+        assert record["id"] and record["title"].strip() and record["source"]
+        assert record["url"] == f"https://europepmc.org/article/{record['source']}/{record['id']}"
+        checksum = hashlib.sha256((record["url"] + record["title"]).encode()).hexdigest()
+        self.reply += " Citation " + checksum[:20]
+        return None, self.reply
+
+
+def _check_child(db, sid, tmp_path):
+    from backend.scheduler import JobQueue
+
+    parent, = db.execute("SELECT DISTINCT run_id FROM usage_events WHERE name != 'query_europepmc'")
+    child, = db.execute("SELECT run_id FROM usage_events WHERE name = 'query_europepmc' AND kind='tool'")
+    queue = JobQueue()
+    assert queue.root == tmp_path / "chat-queue"
+    chat, tool = queue.get(parent[0]), queue.get(child[0])
+    assert chat["owner"] == tool["owner"] and chat["owner"]
+    assert chat["status"] == tool["status"] == "completed"
+    assert tool["metadata"]["parent_job"] == chat["id"]
+    assert chat["metadata"]["session_id"] == tool["metadata"]["session_id"] == sid
+    assert tool["metadata"]["tool"] == "query_europepmc"
+
+
+def check_usage(db_path, sid, harness, fixture):
     # The fixture reports exactly 10 input and 3 output tokens per request.
     # Match the SDK-independent usage ledger against complete gateway receipts.
     with closing(sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True)) as db:
@@ -262,21 +317,121 @@ def check_usage(db_path, sid, harness):
             "FROM usage_events WHERE session_id=? AND mode='agent' AND harness=? "
             "GROUP BY kind, status ORDER BY kind, status", (sid, harness),
         ).fetchall()
-        assert groups == [("model", "completed", 9, 90, 27, 117), ("tool", "completed", 8, None, None, None)]
-        assert db.execute("SELECT count(*), count(DISTINCT run_id) FROM usage_events").fetchone() == (17, 1)
-        tools = db.execute("SELECT name FROM usage_events WHERE kind='tool' ORDER BY name").fetchall()
-        assert [name for name, in tools] == [
-            "describe_tool", "describe_tool", "describe_tool", "list_skills", "read_skill", "read_skill",
-            "search_research_tools", "search_tools",
+        n = fixture.requests
+        tools = [
+            "describe_tool", "describe_tool", "describe_tool", "list_skills",
+            "read_skill", "read_skill", "search_tools", *fixture.tools,
         ]
+        assert groups == [
+            ("model", "completed", n, 10 * n, 3 * n, 13 * n),
+            ("tool", "completed", len(tools), None, None, None),
+        ]
+        child = "query_europepmc" in tools
+        assert db.execute("SELECT count(*), count(DISTINCT run_id) FROM usage_events").fetchone() == (
+            n + len(tools), 2 if child else 1,
+        )
+        names = db.execute("SELECT name FROM usage_events WHERE kind='tool' ORDER BY name").fetchall()
+        assert [name for name, in names] == sorted(tools)
+        if child:
+            _check_child(db, sid, db_path.parent)
+
+
+@pytest.fixture
+def native_chat_driver(tmp_path, monkeypatch):
+    """Run the real worker against this test's private queue and in-memory app.
+
+    The shared HTTP fixture exercises a synthetic stream. This integration
+    test must go through the real worker, including its terminal event filter
+    and the owner inherited by child jobs.
+    """
+    from backend.web_v2 import chat_runs
+    from backend.web_v2.chat_api import _hooks_runtime
+
+    monkeypatch.setenv("VENUS_JOB_QUEUE_ROOT", str(tmp_path / "chat-queue"))
+    monkeypatch.setenv("VENUS_WORKER_AUTOSTART", "0")
+    original = chat_runs.response
+    active = {}
+
+    async def run(queue, identity, owner, sid):
+        row = queue.get(identity)
+        assert row["owner"] == owner
+        claim = queue.claim_next(row["namespace"], "api")
+        assert claim and claim["id"] == identity
+        lease = claim["lease"]
+
+        async def renew():
+            while True:
+                queue.heartbeat(identity, lease)
+                await asyncio.sleep(0.2)
+
+        task = asyncio.create_task(renew())
+        status = "failed"
+        try:
+            with monkeypatch.context() as env:
+                env.setenv("VENUS_QUEUE_JOB_ID", identity)
+                env.setenv("VENUS_QUEUE_LEASE_TOKEN", lease)
+                env.setenv("VENUS_QUEUE_OWNER", owner)
+                if await chat_runs.worker(sid) == 0:
+                    status = "completed"
+        finally:
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+            queue.finish(identity, status, lease=lease)
+
+    def response(queue, identity, owner, sid, cursor=""):
+        if identity not in active:
+            active[identity] = asyncio.create_task(run(queue, identity, owner, sid))
+        return original(queue, identity, owner, sid, cursor)
+
+    def install(store):
+        monkeypatch.setattr(_hooks_runtime, "_session_store", store)
+        monkeypatch.setattr(chat_runs, "response", response)
+    return install
 
 
 @pytest.mark.parametrize("free_profile", _profiles())
 @pytest.mark.parametrize("harness", NATIVE)
-def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver, harness, free_profile):
+def test_native_directory_round_trip(tmp_path, monkeypatch, native_chat_driver, harness, free_profile):
     """Exercise the SDK subprocess, HTTP routes, queue, persistence and visitor isolation."""
+    _run_turn(tmp_path, monkeypatch, native_chat_driver, harness, free_profile, DirectoryTurn())
+
+
+@pytest.mark.skipif(os.getenv("VENUS_TEST_PUBLIC_CITATION") != "1",
+                    reason="A real Europe PMC metadata lookup requires explicit opt-in")
+@pytest.mark.parametrize("harness", NATIVE)
+def test_native_citation_round_trip(tmp_path, monkeypatch, native_chat_driver, harness):
+    """Attach an isolated scheduler and check the chat-to-tool owner and usage chain."""
+    from backend.scheduler import JobQueue, process_token, stop_process_tree
+    from mcp_tools.scheduler import service
+
+    assert JobQueue().root == tmp_path / "chat-queue"
+    monkeypatch.setenv("WEBUI_V2_MODE", "online")
+    monkeypatch.setenv("VENUS_RUNTIME_ROOT", str(tmp_path / "runtime"))
+    monkeypatch.setenv("VENUS_ACCESS_DB", str(tmp_path / "access.db"))
+    monkeypatch.setenv("VENUS_USAGE_DB", str(tmp_path / "usage.db"))
+    monkeypatch.setenv("TEMP_OUTPUTS_DIR", str(tmp_path / "outputs"))
+    assert service.control_dir().resolve().is_relative_to(tmp_path)
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(128)
+        monkeypatch.setenv("MCP_HTTP_PORT", str(listener.getsockname()[1]))
+        state = service.ensure_service(listener=listener, scheduler_only=True, env_overrides={
+            "VENUS_WORKER_AUTOSTART": "1", "VENUS_WORKER_IDLE_TIMEOUT": "1",
+            "VENUS_WORKERS_CPU": "1", "VENUS_WORKERS_API": "1", "VENUS_WORKERS_GPU": "1",
+        })
+    path = service.control_dir() / "process.json"
+    assert path.resolve() == path and path.is_relative_to(tmp_path)
+    own = json.loads(path.read_bytes())
+    assert own["pid"] == state["pid"] and own["token"] == process_token(own["pid"])
+    try:
+        _run_turn(tmp_path, monkeypatch, native_chat_driver, harness, None, CitationTurn())
+    finally:
+        stop_process_tree(own["pid"], own["token"])
+        assert process_token(own["pid"]) != own["token"]
+
+
+def _run_turn(tmp_path, monkeypatch, native_chat_driver, harness, free_profile, fixture):
     async def exercise():
-        fixture = DirectoryTurn()
         server = web.Application()
         server.router.add_post("/v1/chat/completions", fixture.upstream)
         server.router.add_post("/v1/responses", fixture.upstream)
@@ -310,7 +465,7 @@ def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver,
             store = SessionStore(
                 backend=SqliteBackend(str(tmp_path / "sessions.db")), ensure_runtime_fn=lambda state: state,
             )
-            durable_chat_driver(store, use_worker=True)
+            native_chat_driver(store)
             for module in (sessions, _shared, _stream_agent):
                 monkeypatch.setattr(module, "_session_store", store)
             sid = uuid.uuid4().hex
@@ -327,13 +482,13 @@ def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver,
                 started = await client.post("/api/chat/sessions", json={"chat_mode": "science_agent"})
                 assert started.status_code == 200 and started.json()["session_id"] == sid
                 response = await client.post(url + "/messages/stream", json={
-                    "text": "Find local guides and check their pagination.", "chat_mode": "science_agent",
+                    "text": fixture.prompt, "chat_mode": "science_agent",
                     "execution": selection,
                 })
                 assert response.status_code == 200
                 assert not fixture.failures
                 assert response.text.splitlines().count("event: done") == 1
-                assert fixture.steps == 9 and fixture.reply in response.text
+                assert fixture.steps == fixture.requests and fixture.reply in response.text
                 store._mem.clear()
                 restored = (await client.get(url)).json()
                 assert restored["status"] == "completed" and not restored["agent_failure_code"]
@@ -346,8 +501,8 @@ def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver,
                 assert evidence["events"]["tool_errors"] == 0
                 received = [record for record in map(json.loads, requests.read_text().splitlines())
                             if record["event"] == "response"]
-                assert len(received) == 9 and all(r.get("completed") is True for r in received)
-                check_usage(tmp_path / "usage.db", sid, harness)
+                assert len(received) == fixture.requests and all(r.get("completed") is True for r in received)
+                check_usage(tmp_path / "usage.db", sid, harness, fixture)
                 async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://test") as other:
                     assert (await other.get(url)).status_code in (403, 404)
         finally:
