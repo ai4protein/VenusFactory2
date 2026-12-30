@@ -68,6 +68,55 @@ async function assertNavigation(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 }
 
+async function assertChat(page, lang, mode, slug) {
+  const chat = page.locator(".chat-page");
+  await chat.waitFor();
+  assert.equal(await page.locator(".workspace-nav").count(), 0);
+  assert.equal(await page.locator(".vf2-lang").count(), 0);
+  assert.ok(await page.locator(".vf2-main").evaluate(el =>
+    Math.abs(el.getBoundingClientRect().top) <= 1 && el.clientHeight >= innerHeight - 2));
+  assert.equal(await chat.locator(".composer-picker-help, .has-help").count(), 0);
+  const scientist = page.getByRole("radio", { name: "Scientist", exact: true });
+  await scientist.waitFor();
+  assert.equal(await scientist.isDisabled(), mode === "online");
+  if (mode === "online") {
+    const tip = page.getByRole("tooltip");
+    await scientist.hover();
+    await tip.waitFor({ state: "visible" });
+    assert.equal(await tip.innerText(), lang === "zh" ? "仅限本地" : "Local only");
+    assert.equal(await tip.getAttribute("id"), await scientist.getAttribute("aria-describedby"));
+    assert.ok(await tip.evaluate(el => {
+      const title = el.closest(".new-chat-start").querySelector("h1");
+      return el.getBoundingClientRect().top >= title.getBoundingClientRect().bottom;
+    }));
+    await page.keyboard.press("Escape");
+    await tip.waitFor({ state: "hidden" });
+    await page.mouse.move(0, 0);
+  } else assert.equal(await chat.locator(".new-chat-local-tip").count(), 0);
+  const settings = page.locator(".app-sidebar-footer > button");
+  await settings.click({ trial: true });
+  if (slug !== "agent") return;
+  const entry = new URL(page.url());
+  const field = chat.locator(".composer textarea:visible").first();
+  await field.fill("Example draft");
+  await settings.click();
+  const langButtons = page.locator("#sidebar-settings-menu .vf2-lang-btn");
+  assert.equal(await langButtons.count(), 2);
+  for (const next of [lang === "zh" ? "en" : "zh", lang]) {
+    await page.locator("#sidebar-settings-menu .vf2-lang-btn[aria-pressed=false]").click();
+    await page.waitForURL(url => url.pathname === "/" + next + "/agent/chat" && url.search === entry.search);
+    await page.waitForFunction(next =>
+      document.documentElement.lang.startsWith(next) &&
+      document.querySelector("#sidebar-settings-menu .vf2-lang-btn.active")?.innerText === (next === "en" ? "EN" : "中"), next);
+    assert.equal(await field.inputValue(), "Example draft");
+    assert.equal(await page.locator(".workspace-nav").count(), 0);
+  }
+  await page.keyboard.press("Escape");
+  await page.locator("#sidebar-settings-menu").waitFor({ state: "detached" });
+  assert.ok(await settings.evaluate(el => el === document.activeElement));
+  await field.fill("");
+}
+
 async function assertDirectoryFocus(page) {
   const section = page.locator(".lp-sources");
   const links = section.locator(".lp-source-list a");
@@ -125,29 +174,43 @@ async function assertSupportedModels(page, home) {
     const next = document.querySelector("#lp-source-title").getBoundingClientRect();
     return title.top >= header.bottom - 1 && next.top > title.top && Math.abs(title.left - next.left) <= 1;
   }));
-  assert.equal(await cards.count(), Math.min(rows.length, 8));
-  const first = new URL(await cards.first().getAttribute("href"), home);
-  assert.equal(first.searchParams.get("source"), "platform");
-  assert.ok(hosted.models[first.searchParams.get("kind")].some(m => m.name === first.searchParams.get("q")));
+  const count = () => cards.evaluateAll(links => links.reduce((sum, x) => sum + Number(x.dataset.count), 0));
+  assert.equal(await count(), rows.length);
+  assert.equal(await cards.count(), await section.locator("li[data-task]").count());
+  assert.ok(await cards.evaluateAll(links => links.every(a => {
+    const params = new URL(a.href).searchParams;
+    return params.get("source") === "platform" && params.get("kind") === "model" &&
+      params.get("task") === a.parentElement.dataset.task && !params.has("model") &&
+      a.querySelector("span")?.textContent.trim().length > 5;
+  })));
   const resources = await page.locator('[data-metric="data"] strong').innerText();
-  const filters = section.locator(".lp-model-filters button");
-  if (await select.isVisible()) await select.selectOption("enabled");
-  else await filters.nth(1).click();
-  await page.waitForFunction(() => document.querySelector(".lp-model-filters select").value === "enabled");
-  assert.equal(await section.locator('[data-enabled="false"]').count(), 0);
+  const choose = async id => {
+    if (await select.isVisible()) await select.selectOption(id);
+    else {
+      const idx = await select.evaluate((el, id) => [...el.options].findIndex(option => option.value === id), id);
+      await section.locator(".lp-model-filters button").nth(idx).click();
+    }
+    assert.equal(await select.inputValue(), id);
+  };
+  await choose("enabled");
+  assert.equal(await count(), hosted.counts.enabled);
+  assert.ok(await cards.evaluateAll(links => links.every(a => new URL(a.href).searchParams.get("kind") === "inference")));
   await field.fill("No model with this name 314159");
   await section.locator(".supported-empty button").click();
   assert.equal(await field.inputValue(), "");
   assert.equal(await select.inputValue(), "all");
   assert.ok(await field.evaluate(el => el === document.activeElement));
+  await choose("foundation");
   const pager = section.locator(".supported-pages button");
-  if (rows.length > 8) {
+  if (hosted.counts.foundation > 8) {
+    const first = await cards.first().getAttribute("href");
     await pager.last().click();
     await page.waitForFunction(() => document.activeElement?.id === "lp-model-list");
-    assert.notEqual(new URL(await cards.first().getAttribute("href"), home).href, first.href);
+    assert.notEqual(await cards.first().getAttribute("href"), first);
     await pager.first().click();
-    assert.equal(new URL(await cards.first().getAttribute("href"), home).href, first.href);
+    assert.equal(await cards.first().getAttribute("href"), first);
   }
+  await choose("all");
   await field.fill(rows.at(-1).name.toLowerCase());
   assert.ok((await cards.count()) > 0);
   assert.equal(await page.locator(".source-search input").inputValue(), "");
@@ -155,15 +218,27 @@ async function assertSupportedModels(page, home) {
   assert.equal(calls, 0);
   await section.locator(".supported-origin button").click();
   await section.locator(".supported-warning").waitFor();
-  assert.equal(await cards.count(), Math.min(rows.length, 8));
+  assert.equal(await count(), rows.length);
   assert.ok(!(await section.innerText()).includes("Sample index"));
   await section.locator(".supported-origin button").click();
+  await section.locator('li[data-task="other"]').waitFor();
+  await field.fill("Sample index");
   await section.getByText("Sample index", { exact: true }).waitFor();
   assert.equal(calls, 2);
   assert.equal(await cards.count(), 1);
   assert.equal(await section.locator(".supported-warning").count(), 0);
   assert.equal(await page.locator('[data-metric="variants"] strong').innerText(), "1");
   assert.equal(await page.locator('[data-metric="data"] strong').innerText(), resources);
+  // Selecting a task opens the same filtered list in the workspace, without running a model.
+  await field.fill("");
+  await section.locator('li[data-task="other"] a').click();
+  await page.locator(".mp-grid .px-name strong").first().waitFor();
+  assert.equal(await page.locator(".mp-mobile-category").inputValue(), "other");
+  assert.deepEqual(await page.locator(".mp-grid .px-name strong").allTextContents(), ["Sample index"]);
+  assert.ok(await page.locator(".px-task-purpose").isVisible());
+  assert.equal(await page.getByRole("dialog").count(), 0);
+  await page.goBack();
+  await section.locator('li[data-task="other"] a').waitFor();
 }
 
 async function check(browser, width, lang, mode) {
@@ -204,7 +279,7 @@ async function check(browser, width, lang, mode) {
         await page.getByRole("radio", { name: "Researcher", exact: true }).click();
         await page.locator(".new-chat-local").waitFor({ state: "detached" });
       }
-      await assertNavigation(page);
+      await assertChat(page, lang, mode, slug);
       await page.goto(home);
     }
 
@@ -228,7 +303,8 @@ async function check(browser, width, lang, mode) {
     assert.equal(new URL(page.url()).hash, "#databases");
     await assertDirectoryFocus(page);
     await page.locator(".landing-actions .landing-button").click();
-    await page.locator(".workspace-nav a[href$='/models']").click();
+    await page.locator(".chat-page").waitFor();
+    await page.locator(".app-sidebar-primary a[href$='/models']").click();
     await page.locator(".mp-section-nav a[href$='/rsi']").click();
     await page.locator(".rsi-plaza").waitFor();
     await assertNavigation(page);

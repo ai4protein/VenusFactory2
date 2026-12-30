@@ -17,7 +17,6 @@ import { marked } from 'marked';
 import { ChatNotice, useDismissibleError } from "./ChatNotice";
 import { modelName, preferredReadyModel, reportResumeModels } from "../lib/researchUi";
 import { ComposerSelect } from './ComposerSelect';
-import { modelResponseHint } from '../lib/pickerNavigation';
 import { ResearchReportReader } from './ResearchReportReader';
 import { ReviewLens } from './ReviewLens';
 import { ResearchActivity, PredictionResults, type Prediction } from './ResearchActivity';
@@ -350,7 +349,9 @@ export const ResearcherPanel = forwardRef<ResearcherPanelHandle, {
   const label = protein ? `${proteinLabel(protein)} · ${protein.organism}` : sequences[chain] ? `${fileName} · ${sequences[chain].length} aa` : '';
   const visibleMatches = matches.length ? matches : protein ? [protein] : [];
   return <>
-    {toolbarTarget && createPortal(<ComposerSelect label={job?.resumable ? tr('Writer & reviewer', '撰写与审阅') : tr('Model', '模型')} ariaLabel={job?.resumable ? tr('Resume writing and review model', '续写和审阅模型') : tr('Research model', '研究模型')} helpText={job?.resumable ? tr('Choose a free model to continue writing and reviewing from the saved report.', '选择免费模型，从已保存的报告继续撰写和审阅。') : modelResponseHint(zh)} value={job?.resumable ? replacement || '' : job?.model_id || model}
+    {toolbarTarget && createPortal(<ComposerSelect label={job?.resumable ? tr('Writer & reviewer', '撰写与审阅') : tr('Model', '模型')} ariaLabel={job?.resumable ? tr('Resume writing and review model', '续写和审阅模型') : tr('Research model', '研究模型')}
+      note={job?.resumable ? tr('Choose a free model to continue writing and reviewing from the saved report.', '选择免费模型，从已保存的报告继续撰写和审阅。') : undefined}
+      value={job?.resumable ? replacement || '' : job?.model_id || model}
       disabled={busy || Boolean(job && !job.resumable) || !modelItems.length}
       onChange={id => job?.resumable ? setResumeSelection({ jobId: job.id, modelId: id }) : setModel(id)}
       placeholder={!options ? tr('Loading…', '加载中…') : modelItems.length ? tr('Choose a model', '选择模型') : tr('No models available', '暂无可用模型')}

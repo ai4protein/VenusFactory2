@@ -42,11 +42,11 @@ export function inferenceEnabled(entry: Entry) {
 }
 
 export type ModelKind = Exclude<keyof Coverage, "enabled" | "tools">;
-export type PublicModels = Record<ModelKind, { name: string; enabled: boolean }[]>;
+export type PublicModels = Record<ModelKind, { name: string; category: string; enabled: boolean }[]>;
 type Reader = (path: string) => Promise<CatalogPage>;
 
 // Both the dated snapshot and an explicit refresh pass through the same
-// checks. Project only public display names and flags, never session data.
+// checks. Expose only public names, categories and inference flags.
 export async function readPublicCatalog(readPage: Reader) {
   const models: PublicModels = { foundation: [], pretrained: [], finetuned: [], trained: [] };
   const counts: Coverage = { foundation: 0, pretrained: 0, finetuned: 0, trained: 0, enabled: 0, tools: 0 };
@@ -73,7 +73,9 @@ export async function readPublicCatalog(readPage: Reader) {
       if (kind === "tools") continue;
       const enabled = inferenceEnabled(entry);
       if (enabled) counts.enabled++;
-      models[kind].push({ name: entry.name.trim(), enabled });
+      const category = entry.category.trim();
+      if (!/^[a-z][a-z0-9_-]{0,63}$/.test(category)) throw new Error("Invalid public category");
+      models[kind].push({ name: entry.name.trim(), category, enabled });
     }
   } while (seen.size < total);
   return { counts, models };

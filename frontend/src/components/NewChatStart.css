@@ -14,7 +14,7 @@
   width: 100%;
   overflow: visible;
   /* Anchor the switch across modes, regardless of the examples below it. */
-  margin-top: clamp(0px, 50dvh - 446px, 104px);
+  margin-top: clamp(0px, 30dvh - 166px, 150px);
   padding: 0;
 }
 .chat-first-layout .chat-page[data-new-chat="true"] .timeline-wrap {
@@ -89,7 +89,7 @@
   .new-chat-emblem { display: none; }
 }
 .new-chat-start h1 {
-  margin: 0 0 20px;
+  margin: 0 0 29px;
   color: var(--vf-ink);
   font-family: inherit;
   font-size: clamp(23px, 2.3vw, 31px);
@@ -131,6 +131,22 @@
 }
 .new-chat-mode-options .chat-mode-icon { width: 16px; height: 16px; flex: none; }
 .new-chat-mode-options button:disabled { color: var(--vf-muted); opacity: 1; cursor: not-allowed; }
+.new-chat-disabled { position: relative; display: grid; min-width: 0; cursor: not-allowed; }
+.new-chat-local-tip {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 2px 8px;
+  border: 1px solid var(--vf-ink);
+  border-radius: 6px;
+  background: var(--vf-ink);
+  color: var(--vf-paper);
+  font: 500 12px/1.35 var(--vf-display);
+}
+.new-chat-local-tip::after { content: ""; position: absolute; inset: 100% 0 -8px; }
 .new-chat-mode-options button:enabled:hover { color: var(--vf-ink); background: var(--vf-soft); }
 .new-chat-mode-options button[aria-checked="true"]:enabled {
   background: color-mix(in srgb, var(--mode-color) 7%, var(--vf-paper));
@@ -185,9 +201,8 @@
 @media (max-width: 620px) {
   /* Leave room for the floating file toolbar above the welcome heading. */
   .chat-first-layout .chat-page[data-new-chat="true"] .chat-panel.center { padding-block: 48px 16px; }
-  .chat-first-layout .chat-page[data-new-chat="true"] .timeline-column { margin-top: clamp(0px, 18dvh - 140px, 42px); }
+  .chat-first-layout .chat-page[data-new-chat="true"] .timeline-column { margin-top: clamp(0px, 26dvh - 155px, 94px); }
   .new-chat-start { margin-bottom: 18px; }
-  .new-chat-start h1 { margin-bottom: 16px; }
   .new-chat-start p { font-size: 13px; margin-top: 11px; }
   .new-chat-mode-options button { min-height: 40px; gap: 5px; font-size: 13px; }
   .new-chat-mode-options button { padding-inline: 2px; }
@@ -207,6 +222,6 @@
 @media (max-height: 580px) {
   .chat-first-layout .chat-page[data-new-chat="true"] .chat-panel.center { padding-bottom: 12px; }
   .new-chat-start { margin-bottom: 12px; }
-  .new-chat-start h1 { margin-bottom: 10px; font-size: 22px; }
+  .new-chat-start h1 { font-size: 22px; }
   .new-chat-start p { margin-top: 8px; }
 }

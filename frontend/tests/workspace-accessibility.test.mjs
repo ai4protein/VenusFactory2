@@ -19,6 +19,7 @@ test("mode selection has one keyboard stop and no duplicate accessible icon labe
   const { NewChatStart } = await vite.ssrLoadModule("/src/components/NewChatStart.tsx");
   for (const [mode, label, lang, scientistAvailable] of [
     ["science_agent", "Agent", "zh", false],
+    ["researcher", "Researcher", "en", false],
     ["science_expert", "Scientist", "en", true],
     ["researcher", "Researcher", "zh", true],
   ]) {
@@ -31,6 +32,9 @@ test("mode selection has one keyboard stop and no duplicate accessible icon labe
     assert.deepEqual(controls.filter(control => control.includes('tabindex="0"')), selected);
     const scientist = controls.find(control => control.includes('aria-label="Scientist"'));
     assert.equal(scientist.includes("disabled="), !scientistAvailable);
+    assert.equal(html.includes('role="tooltip"'), !scientistAvailable);
+    assert.equal(scientist.includes("aria-describedby="), !scientistAvailable);
+    if (!scientistAvailable) assert.ok(html.includes(lang === "zh" ? "仅限本地" : "Local only"));
     assert.doesNotMatch(html, /role="img"/);
   }
 });

@@ -48,7 +48,7 @@ const COPY = {
   en: {
     searchLabel: "Search models and tools", search: "Search", examples: "Examples", guides: "User guides",
     skip: "Skip to search", cite: "Cite", projects: "Research projects", databases: "Databases",
-    lede: "Explore protein models, trace evidence to papers and databases, and compare research methods across revisions.",
+    lede: "Explore protein properties with open-source and task-specific models. Search databases and the literature to check predictions against published evidence.",
     academic: "Free for academic use", credit: "Request extra credits", maintained: "Shanghai Jiao Tong University · Shanghai Innovation Institute",
     nav: "Main navigation", models: "Model Plaza", manual: "Manual", start: "Enter workspace",
     modes: "Three research modes", local: "Local only",
@@ -57,7 +57,7 @@ const COPY = {
   zh: {
     searchLabel: "搜索模型与工具", search: "检索", examples: "示例", guides: "使用指南",
     skip: "跳到检索", cite: "引用", projects: "研究项目", databases: "数据库",
-    lede: "检索蛋白质模型，核对文献与数据库记录，查阅研究方案、对照结果和每轮修订。",
+    lede: "使用开源模型和针对具体任务训练的模型研究蛋白质性质，检索数据库与文献，核对预测结果与已有证据。",
     academic: "学术免费使用", credit: "申请额外额度", maintained: "上海交通大学 · 上海创智学院",
     nav: "主导航", models: "模型广场", manual: "使用手册", start: "进入工作台",
     modes: "三种研究模式", local: "仅本地运行",
@@ -139,10 +139,9 @@ export function HomePage({ scientistAvailable }: { scientistAvailable: boolean }
         </svg>
       </button>
       <nav id="landing-links" data-open={menuOpen} aria-label={t.nav} onClick={() => setMenuOpen(false)}>
-        <LangLink to="/models">{t.models}</LangLink>
         <LangLink to="/models/rsi">{t.projects}</LangLink>
         <Link to="#supported-models" aria-current={hash === "#supported-models" ? "location" : undefined}>
-          {lang === "zh" ? "支持的模型" : "Supported Models"}
+          {t.models}
         </Link>
         <Link to="#databases" aria-current={RESOURCE_TARGETS.includes(hash.slice(1)) ? "location" : undefined}>{t.databases}</Link>
         <LangLink to="/manual/index">{t.manual}</LangLink>

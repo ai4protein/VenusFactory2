@@ -33,6 +33,7 @@
 .px-refine { display:grid; gap:9px; padding-top:15px; border-top:1px solid var(--vf-line); margin-top:14px }
 .mp-explore-page .px-refine select, .mp-explore-page .mp-mobile-filters select { color:var(--vf-muted); font-size:13px }
 .mp-explore-page .mp-catalog { container-type:inline-size; min-width:0 }
+.px-task-purpose { margin:0 0 18px; font-size:14px; line-height:1.55; color:var(--vf-muted) }
 .px-summary { display:flex; align-items:center; flex-wrap:wrap; gap:9px 16px; margin:0 0 16px; min-height:30px }
 .px-summary>span { color:var(--vf-muted); font-size:13px; font-variant-numeric:tabular-nums }
 .px-summary .mp-task-shortcuts { margin:0; gap:6px }
@@ -55,7 +56,7 @@
 .mp-catalog .mp-card .px-name strong { text-wrap:balance; font-size:16px; font-weight:610; line-height:1.3; margin:0; letter-spacing:-.25px }
 .px-purpose { font-size:14px; color:var(--vf-muted); line-height:1.5; overflow-wrap:anywhere; overflow:hidden;
   display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2 }
-.mp-grid .px-purpose { margin-bottom:auto }
+.mp-grid .px-purpose { margin-bottom:auto; display:block; overflow:visible }
 .px-card-foot { overflow-wrap:anywhere; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; border-top:1px solid var(--vf-line);
   padding-top:12px; color:var(--vf-muted); font-size:12px; line-height:1.4 }
 .px-variants { font-weight:550; color:var(--vf-green) }

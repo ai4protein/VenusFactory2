@@ -1,5 +1,5 @@
 // Run from the frontend directory with Node 24. Inspect stdout before updating
-// src/lib/hostedCatalog.json. Retain only public counts, model names and flags.
+// src/lib/hostedCatalog.json. Retain public counts, names, categories and flags.
 import { readPublicCatalog } from "../src/lib/platformCoverage.ts";
 
 const base = "https://venusfactory.bio/api/model-platform";

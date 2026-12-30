@@ -4,6 +4,19 @@
 .lp-supported .lp-model-list a { align-content: start; grid-template-rows: auto 1fr auto; }
 .lp-supported .lp-model-list strong { overflow-wrap: anywhere; }
 .lp-supported .variant-type { overflow-wrap: anywhere; }
+.lp-supported .task-examples {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px;
+  font-size: 13px; line-height: 1.45; overflow-wrap: anywhere;
+}
+.lp-supported .task-examples b { color: var(--lp-accent); font-weight: 550; white-space: nowrap; }
+@container directory (width >= 960px) {
+  .lp-supported .lp-model-list[data-view="tasks"]:is([data-group="protein"],[data-group="sequence"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lp-supported .lp-model-list[data-view="tasks"][data-group="molecule"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .lp-supported .variant-flag {
   display: flex; align-items: center; gap: 8px; margin-top: 8px;
   color: var(--lp-muted); font-size: 13px;

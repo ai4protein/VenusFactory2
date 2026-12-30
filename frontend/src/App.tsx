@@ -5,7 +5,7 @@ import { PageLoading } from "./components/PageLoading";
 import { initializeGoogleAnalytics, type AnalyticsRuntimeConfig } from "./lib/googleAnalytics";
 import { QuotaDialog } from "./components/QuotaDialog";
 import { ModelPlazaLayout, LegacyModelRedirect } from "./components/ModelPlazaLayout";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { matchPath, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { LangNavigate } from "./components/LangLink";
 import { readDefaultLang, langFromPath } from "./lib/i18n";
@@ -133,6 +133,7 @@ function LocalizedApp() {
   const localFeaturesEnabled = runtimeMode === "local";
   const workspaceEnabled = localFeaturesEnabled;
   const isLanding = pathBeyondLang === "/" || pathBeyondLang === "";
+  const isChat = pathBeyondLang === "/chat" || pathBeyondLang === "/agent" || !!matchPath("/agent/chat/*", pathBeyondLang);
   const closeOnNarrow = () => { if (window.matchMedia("(max-width: 900px)").matches) setSidebarCollapsed(true); };
   useEffect(() => {
     const query = window.matchMedia("(max-width: 900px)");
@@ -192,7 +193,7 @@ function LocalizedApp() {
       <AppSidebar collapsed={sidebarCollapsed} toggle={() => setSidebarCollapsed(v => !v)} mode={runtimeMode}
         historyRef={setSidebarTarget} onNavigate={closeOnNarrow}/>
       {!sidebarCollapsed && <button className="app-sidebar-backdrop" aria-label="Close sidebar" onClick={() => setSidebarCollapsed(true)}/>}
-      <WorkspaceNav path={pathBeyondLang} />
+      {!isChat && <WorkspaceNav path={pathBeyondLang} />}
       <main className="vf2-main">
         <Suspense fallback={<PageLoading/>}><Routes>
           <Route path="" element={<LangNavigate to="/agent/chat" replace />} />

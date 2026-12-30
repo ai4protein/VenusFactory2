@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { isTask, plazaByTask, tasks } from '../lib/modelTasks';
 import { useCatalogParams } from '../lib/useCatalogParams';
 import { useLang } from '../lib/i18n';
 import { unavailableLabel } from '../lib/capabilityAvailability';
@@ -38,10 +39,15 @@ export function ModelPlazaPage() {
   const platformOnly = !mine && source === 'platform';
   // The unfiltered public list can also split one family between two server pages.
   const collect = modelsOnly || platformOnly || kind === 'finetuned' || (!mine && !source && !kind);
-  const filterKey = JSON.stringify([query, category, source, mine, kind]);
+  // Tasks split several server categories. Apply them only to a complete
+  // collection. Existing category URLs and paged personal views stay intact.
+  const byTask = !mine && !category && collect && (platformOnly || (!source && !kind)) && kind !== 'tool';
+  const task = byTask ? params.get('task') || '' : '';
+  const requestFilters = JSON.stringify([query, category, source, mine, kind]);
+  const filterKey = JSON.stringify([requestFilters, task]);
   const [position, setPosition] = useState({ filterKey, page: 0, batch: 0 });
   const { page, batch } = position.filterKey === filterKey ? position : { page: 0, batch: 0 };
-  const requestKey = filterKey + '/' + batch;
+  const requestKey = requestFilters + '/' + batch;
   const [response, setResponse] = useState<{ key: string; data?: Catalog; error?: string }>();
   // A failed or pending request must never display another query's results,
   // especially when switching from the shared catalog to private models.
@@ -59,6 +65,7 @@ export function ModelPlazaPage() {
 
   function change(values: Record<string, string>, replace = false, state?: unknown) {
     const next = new URLSearchParams(params);
+    if ('source' in values || 'kind' in values || 'category' in values) next.delete('task');
     for (const [key, value] of Object.entries(values)) value ? next.set(key, value) : next.delete(key);
     setParams(next, { replace, state });
   }
@@ -107,7 +114,8 @@ export function ModelPlazaPage() {
     return () => window.removeEventListener('focus', refresh);
   }, []);
 
-  const groups = useMemo(() => groupModels(catalog?.items || []), [catalog]);
+  const taskView = useMemo(() => byTask ? plazaByTask(catalog?.items ?? [], task) : undefined, [byTask, catalog, task]);
+  const groups = useMemo(() => groupModels(taskView?.visible ?? catalog?.items ?? []), [catalog, taskView]);
   const activeGroup = selectedId ? groups.find(g => g.variants.some(m => m.id === selectedId)) : undefined;
   const known = activeGroup?.variants.find(m => m.id === selectedId);
   const selected = known || (linked?.id === selectedId ? linked : undefined);
@@ -150,7 +158,7 @@ export function ModelPlazaPage() {
   const activePage = Math.max(0, Math.min(page, Math.ceil(groups.length / pageSize) - 1));
   const hasNext = !collect && (batch + 1) * batchSize < (catalog?.total || 0);
   const visibleGroups = groups.slice(activePage * pageSize, (activePage + 1) * pageSize);
-  const hasFilters = !!(query || category || source || kind);
+  const hasFilters = !!(query || category || task || source || kind);
   function turnPage(direction: number) {
     const next = activePage + direction;
     if (next < 0 || next * pageSize >= groups.length) {
@@ -158,8 +166,24 @@ export function ModelPlazaPage() {
     } else setPosition({ filterKey, batch, page: next });
     top.current?.scrollIntoView({ block: 'start' });
   }
-  const categoryLabel = (key: string) => key ? categoryNames[key]?.[i] || key : zh ? '全部功能' : 'All functions';
-  const count = (key: string) => !catalog || partial ? '–' : key ? catalog.categories[key] ?? 0 : Object.values(catalog.categories).reduce((a, b) => a + b, 0);
+  const currentGroup = byTask ? task : category;
+  const groupIds = ['', ...(taskView?.keys ?? plazaCategories)];
+  function categoryLabel(key: string) {
+    if (!key) return zh ? '全部功能' : 'All functions';
+    if (!byTask) return categoryNames[key]?.[i] || key;
+    if (isTask(key)) return tasks[key].label[i];
+    if (key === 'shared') return zh ? '其他来源' : 'Other sources';
+    const categoryId = key.slice('tools-'.length);
+    if (key.startsWith('tools-')) return (zh ? '工具 · ' : 'Tools · ') + (categoryNames[categoryId]?.[i] || categoryId);
+    return zh ? '未知功能' : 'Unknown task';
+  }
+  const chooseGroup = (key: string) => change(byTask ? { task: key } : { category: key });
+  const count = (key: string) => {
+    if (!catalog || partial) return '–';
+    if (taskView) return taskView.count(key);
+    return key ? catalog.categories[key] ?? 0 : Object.values(catalog.categories).reduce((a, b) => a + b, 0);
+  };
+  const total = catalog && (taskView?.visible.length ?? catalog.total);
   const filters = <>
     <select aria-label={zh ? '来源' : 'Source'} value={source} onChange={e => change({ source: e.target.value })}>
       <option value="">{zh ? '全部来源' : 'All sources'}</option>
@@ -175,7 +199,7 @@ export function ModelPlazaPage() {
   </>;
   const clear = () => change({ q: '', category: '', source: '', kind: '' });
   const activeFilters = [
-    { key: 'category', label: category && categoryLabel(category) },
+    { key: byTask ? 'task' : 'category', label: currentGroup && categoryLabel(currentGroup) },
     { key: 'source', label: sourceNames[source]?.[i] || source },
     { key: 'kind', label: kind === 'model' ? (zh ? '模型版本' : 'Model variants')
       : kind === 'inference' ? (zh ? '已启用推理' : 'Inference enabled') : modelTypeNames[kind]?.[i] || kind },
@@ -205,34 +229,35 @@ export function ModelPlazaPage() {
       </div>
     </div>
     <div className="mp-mobile-filters">
-      <select className="mp-mobile-category" aria-label={zh ? '功能分类' : 'Function category'} value={category} onChange={e => change({ category: e.target.value })}>
-        {['', ...plazaCategories].map(k => <option key={k} value={k}>{categoryLabel(k)} · {count(k)}</option>)}
+      <select className="mp-mobile-category" aria-label={zh ? '功能分类' : 'Function category'} value={currentGroup} onChange={e => chooseGroup(e.target.value)}>
+        {groupIds.map(k => <option key={k} value={k}>{categoryLabel(k)} · {count(k)}</option>)}
       </select>
       {filters}
     </div>
     <div className="mp-explore">
       <aside className="mp-filters" aria-label={zh ? '筛选模型与工具' : 'Filter models and tools'}>
         <div className="mp-filter-label">{zh ? '功能分类' : 'Function'}</div>
-        {['', ...plazaCategories].map(k => <button key={k} aria-pressed={category === k} className={category === k ? 'active' : ''}
-          onClick={() => change({ category: k })}><span>{categoryLabel(k)}</span><small>{count(k)}</small></button>)}
+        {groupIds.map(k => <button key={k} aria-pressed={currentGroup === k} className={currentGroup === k ? 'active' : ''}
+          onClick={() => chooseGroup(k)}><span>{categoryLabel(k)}</span><small>{count(k)}</small></button>)}
         <div className="px-refine">{filters}</div>
       </aside>
       <section className="mp-catalog" aria-label={zh ? '搜索结果' : 'Search results'}>
         <div className="px-summary">
-          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : resultCount(catalog?.total, kind, zh)}</span>
-          {!mine && <div className="mp-task-shortcuts" aria-label={zh ? '常用预测性质' : 'Common properties'}>
+          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : resultCount(total, kind, zh)}</span>
+          {!mine && !task && <div className="mp-task-shortcuts" aria-label={zh ? '常用预测性质' : 'Common properties'}>
             {suggestions.map(([value, en, cn]) => <button key={value} type="button" aria-pressed={query === value}
               onClick={() => change({ q: query === value ? '' : value })}>{zh ? cn : en}</button>)}
           </div>}
           {hasFilters && <button className="px-clear" onClick={clear}>{zh ? '重置' : 'Reset'}</button>}
         </div>
-        {!mine && !category && !source && !kind && query && <ProfileMatches term={query} />}
+        {!mine && !task && !category && !source && !kind && query && <ProfileMatches term={query} />}
         {activeFilters.length > 0 && <div className="px-active-filters">
           {activeFilters.map(({ key, label }) => <button key={key} type="button"
             aria-label={(zh ? '移除筛选条件 ' : 'Remove filter ') + label} onClick={() => change({ [key]: '' })}>
             {label} <span aria-hidden="true">×</span>
           </button>)}
         </div>}
+        {isTask(task) && <p className="px-task-purpose">{tasks[task].purpose[i]}</p>}
         {(error || partial) ? <p role="alert" className="mp-error">
           {error ? (zh ? '目录加载失败，请检查连接后重试' : 'Unable to load the catalog. Check your connection and try again.')
             : (zh ? '部分来源暂时无法加载' : 'Some sources could not be loaded')} · <button disabled={loading} onClick={() => setRevision(r => r + 1)}>{zh ? '重试' : 'Retry'}</button>

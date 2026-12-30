@@ -3,7 +3,6 @@ import { getAgentExecutionOptions, type AgentExecutionOptions, type AgentExecuti
 import { preferredModel, modelAvailability } from "../lib/researchUi";
 import { executionModelItems } from "./ExecutionModelOptions";
 import { ComposerSelect } from "./ComposerSelect";
-import { modelResponseHint } from "../lib/pickerNavigation";
 
 export type AgentPickerStatus = "loading" | "ready" | "unavailable" | "unbound" | "retired" | "error";
 
@@ -75,7 +74,7 @@ export function AgentExecutionPicker({ value, onChange, onStatusChange, onNewCha
       items={[...(locked && value?.harness === "langgraph" ? [{ value: "langgraph", label: "LangGraph" }] : []),
         ...(options?.harnesses || []).map(h => ({ value: h.id, label: h.label, disabled: !h.ready, hint: zh ? "未配置" : "Not configured" }))]}
       onChange={next => onChange({ harness: next, model_id: preferredModel(options?.combinations || [], options?.models || [], next, value?.model_id, options?.shared_default_model) })}/>}
-    {value && <ComposerSelect label={zh ? "模型" : "Model"} ariaLabel="Agent LLM" value={value.model_id} helpText={modelResponseHint(zh)}
+    {value && <ComposerSelect label={zh ? "模型" : "Model"} ariaLabel="Agent LLM" value={value.model_id}
       disabled={locked || busy || !options} disabledHint={locked ? (zh ? "在新对话中更换" : "Start a new chat to change") : undefined}
       placeholder={modelItems.some(m => !m.disabled) ? (zh ? "选择模型" : "Choose a model") : (zh ? "暂无可用模型" : "No models available")}
       items={modelItems}

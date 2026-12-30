@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { isUtility } from '../lib/platformCoverage';
+import { publicTask, tasks, taskPurpose } from '../lib/modelTasks';
 import { unavailableLabel } from '../lib/capabilityAvailability';
 import { categoryNames, sourceNames, type ModelCard } from '../lib/modelPlatform';
 import { inputLabel, outputLabel, type PlazaGroup } from '../lib/plazaGroups';
@@ -10,18 +11,20 @@ type EntryProps = { zh: boolean; open: (model: ModelCard) => void };
 // Both views describe and open the same representative variant of each family.
 function describe({ model: m, variants }: PlazaGroup, zh: boolean) {
   const unavailable = m.available === false;
+  const task = publicTask(m);
   const meta = m.visibility === 'private' ? (zh ? '仅自己' : 'Private')
     : m.source !== 'platform' ? sourceNames[m.source]?.[zh ? 1 : 0] || m.source
+    : task && task !== 'other' ? tasks[task].label[zh ? 1 : 0]
     : categoryNames[m.category]?.[zh ? 1 : 0] || m.category;
   const action = unavailable ? unavailableLabel(m, zh) : m.category === 'foundation' ? (zh ? '微调模型' : 'Fine-tune model')
     : isUtility(m) ? (zh ? '使用工具' : 'Use tool') : (zh ? '使用模型' : 'Use model');
-  const description = m.description && m.description !== m.name ? m.description : outputLabel(m, zh);
+  const description = taskPurpose(m, zh) ?? (m.description && m.description !== m.name ? m.description : outputLabel(m, zh));
   const sameTask = variants.length > 1;
   const distinct = new Set(variants.map(v => v.backbone?.name)).size === variants.length;
   const backbones = !sameTask ? '' : distinct
     ? `${variants.length} ${zh ? '种骨干' : 'backbones'}`
     : `${variants.length} ${zh ? '个版本' : 'variants'}`;
-  const label = sameTask && m.training_dataset ? (zh ? '微调数据集 · ' : 'Fine-tuning data · ') + meta : meta;
+  const label = sameTask && m.training_dataset && (!task || task === 'other') ? (zh ? '微调数据集 · ' : 'Fine-tuning data · ') + meta : meta;
   return { unavailable, meta: label, action, description, backbones, input: inputLabel(m, zh) };
 }
 
