@@ -159,6 +159,7 @@ def summarize_slot(options, chosen, label):
         if best - selected >= threshold:
             result[tag + "errors"] = 1
             result[tag + "error_" + chosen] = 1
+            result[tag + "regret_" + chosen] = best - selected
         if -delta >= threshold:
             result[tag + "harm_" + chosen] = 1
             result[tag + "loss_" + chosen] = -delta

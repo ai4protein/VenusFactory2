@@ -16,6 +16,25 @@ class TestAudit(unittest.TestCase):
         ]
         self.utilities = [82, 77, 74, 82, 82]
 
+    def test_regret_in_both_threshold_buckets(self):
+        # A missed opportunity has regret even when the incumbent was kept.
+        cutoff = r.DEN // 200
+        for action in r.ACTIONS:
+            for gap in (0, 1, cutoff - 1, cutoff, cutoff + 1):
+                with self.subTest(action=action, gap=gap):
+                    options = {k: cutoff * 2 for k in r.ACTIONS}
+                    options[action] -= gap
+                    slot = r.summarize_slot(options, action, action)
+                    self.assertEqual(slot["regret_" + action], gap)
+                    self.assertEqual(slot["any_regret_" + action], gap)
+                    self.assertEqual(slot["material_regret_" + action], gap if gap >= cutoff else 0)
+                    for other in set(r.ACTIONS) - {action}:
+                        self.assertEqual(slot["any_regret_" + other], 0)
+                        self.assertEqual(slot["material_regret_" + other], 0)
+                    penalty = 0 if action == "keep" else gap
+                    self.assertEqual(slot["any_loss_" + action], penalty)
+                    self.assertEqual(slot["material_loss_" + action], penalty if gap >= cutoff else 0)
+
     def test_previous_means_previous_install(self):
         seq, choices = r.trace(self.path, self.utilities)
         self.assertEqual(seq, [82, 77, 77, 82, 82])
