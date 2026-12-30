@@ -24,16 +24,23 @@ from mcp_tools.tools.database._responses import (
 from mcp_tools.tools.path_sanitizer import to_client_file_path
 
 try:
-    from .kegg_rest import kegg_request, _join_ids, BASE_URL
+    from .kegg_rest import KeggRequestError, kegg_png, kegg_request, _join_ids, BASE_URL
 except ImportError:
     _dir = Path(__file__).resolve().parent
     if _dir.name == "kegg" and str(_dir.parents[3]) not in sys.path:
         sys.path.insert(0, str(_dir.parents[3]))
-    from mcp_tools.tools.database.kegg.kegg_rest import kegg_request, _join_ids, BASE_URL
+    from mcp_tools.tools.database.kegg.kegg_rest import KeggRequestError, kegg_png, kegg_request, _join_ids, BASE_URL
 
 
 _PREVIEW_LEN = 500
 _SOURCE_KEGG = "KEGG"
+
+
+def _failure(kind: str, exc: Exception, suggestion: str) -> str:
+    # A transport outage does not imply the search input is wrong.
+    if isinstance(exc, KeggRequestError):
+        return _error_response(kind, str(exc))
+    return _error_response(kind, str(exc), suggestion=suggestion)
 
 
 def _download_success_response(
@@ -77,7 +84,7 @@ def query_kegg_info_by_database(database: str) -> str:
         meta = {"database": database}
         return _query_success_response(content, content_preview=content, biological_metadata=meta, query_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("QueryError", str(e), suggestion="Check KEGG database name (e.g. pathway, compound, gene).")
+        return _failure("QueryError", e, suggestion="Check KEGG database name (e.g. pathway, compound, gene).")
 
 
 def query_kegg_list_by_database(database: str, org_or_ids: Optional[Union[str, list]] = None) -> str:
@@ -94,7 +101,7 @@ def query_kegg_list_by_database(database: str, org_or_ids: Optional[Union[str, l
         meta = {"database": database, "org_or_ids": org_or_ids}
         return _query_success_response(content, content_preview=content, biological_metadata=meta, query_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("QueryError", str(e), suggestion="Check KEGG database and organism/ID.")
+        return _failure("QueryError", e, suggestion="Check KEGG database and organism/ID.")
 
 
 def query_kegg_find_by_database(database: str, query: str, option: Optional[str] = None) -> str:
@@ -110,7 +117,7 @@ def query_kegg_find_by_database(database: str, query: str, option: Optional[str]
         meta = {"database": database, "query": query, "option": option}
         return _query_success_response(content, content_preview=content, biological_metadata=meta, query_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("QueryError", str(e), suggestion="Check KEGG database and query string.")
+        return _failure("QueryError", e, suggestion="Check KEGG database and query string.")
 
 
 def query_kegg_entry_by_id(entry_id: Union[str, List[str]], format: Optional[str] = None) -> str:
@@ -127,7 +134,7 @@ def query_kegg_entry_by_id(entry_id: Union[str, List[str]], format: Optional[str
         meta = {"entry_id": eid, "format": format}
         return _query_success_response(content, content_preview=content, biological_metadata=meta, query_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("QueryError", str(e), suggestion="Check KEGG entry ID (e.g. hsa:7535, C00001).")
+        return _failure("QueryError", e, suggestion="Check KEGG entry ID (e.g. hsa:7535, C00001).")
 
 
 def query_kegg_conv_by_id(target_db: str, source_id: Union[str, List[str]]) -> str:
@@ -141,7 +148,7 @@ def query_kegg_conv_by_id(target_db: str, source_id: Union[str, List[str]]) -> s
         meta = {"target_db": target_db, "source_id": sid}
         return _query_success_response(content, content_preview=content, biological_metadata=meta, query_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("QueryError", str(e), suggestion="Check target database and source IDs.")
+        return _failure("QueryError", e, suggestion="Check target database and source IDs.")
 
 
 def query_kegg_link_by_id(target_db: str, source_id: Union[str, List[str]]) -> str:
@@ -155,7 +162,7 @@ def query_kegg_link_by_id(target_db: str, source_id: Union[str, List[str]]) -> s
         meta = {"target_db": target_db, "source_id": sid}
         return _query_success_response(content, content_preview=content, biological_metadata=meta, query_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("QueryError", str(e), suggestion="Check target database and source IDs.")
+        return _failure("QueryError", e, suggestion="Check target database and source IDs.")
 
 
 def query_kegg_ddi_by_id(drug_id: Union[str, List[str]]) -> str:
@@ -169,7 +176,7 @@ def query_kegg_ddi_by_id(drug_id: Union[str, List[str]]) -> str:
         meta = {"drug_id": did}
         return _query_success_response(content, content_preview=content, biological_metadata=meta, query_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("QueryError", str(e), suggestion="Check KEGG drug ID (e.g. D00001).")
+        return _failure("QueryError", e, suggestion="Check KEGG drug ID (e.g. D00001).")
 
 
 # ---------- download_*: save to file, return JSON with success + file_path ----------
@@ -187,7 +194,7 @@ def download_kegg_info_by_database(database: str, out_path: str) -> str:
         meta = {"database": database}
         return _download_success_response(out_path, content_preview=_read_preview(out_path), biological_metadata=meta, download_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("DownloadError", str(e), suggestion="Check KEGG database name.")
+        return _failure("DownloadError", e, suggestion="Check KEGG database name.")
 
 
 def download_kegg_list_by_database(database: str, out_path: str, org_or_ids: Optional[Union[str, list]] = None) -> str:
@@ -206,7 +213,7 @@ def download_kegg_list_by_database(database: str, out_path: str, org_or_ids: Opt
         meta = {"database": database, "org_or_ids": org_or_ids}
         return _download_success_response(out_path, content_preview=_read_preview(out_path), biological_metadata=meta, download_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("DownloadError", str(e), suggestion="Check KEGG database and organism/ID.")
+        return _failure("DownloadError", e, suggestion="Check KEGG database and organism/ID.")
 
 
 def download_kegg_find_by_database(database: str, query: str, out_path: str, option: Optional[str] = None) -> str:
@@ -224,7 +231,7 @@ def download_kegg_find_by_database(database: str, query: str, out_path: str, opt
         meta = {"database": database, "query": query, "option": option}
         return _download_success_response(out_path, content_preview=_read_preview(out_path), biological_metadata=meta, download_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("DownloadError", str(e), suggestion="Check KEGG database and query string.")
+        return _failure("DownloadError", e, suggestion="Check KEGG database and query string.")
 
 
 def download_kegg_entry_by_id(entry_id: Union[str, List[str]], out_path: str, format: Optional[str] = None) -> str:
@@ -232,18 +239,20 @@ def download_kegg_entry_by_id(entry_id: Union[str, List[str]], out_path: str, fo
     t0 = time.perf_counter()
     try:
         eid = _join_ids(entry_id) if isinstance(entry_id, list) else str(entry_id).strip()
-        if format:
-            text = kegg_request("get", eid, format)
+        if format == "image":
+            data = kegg_png(eid)
+            preview = f"PNG image ({len(data)} bytes)"
         else:
-            text = kegg_request("get", eid)
+            text = kegg_request("get", eid, format) if format else kegg_request("get", eid)
+            data = text.encode("utf-8")
+            preview = text[:_PREVIEW_LEN]
         Path(out_path).parent.mkdir(parents=True, exist_ok=True)
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(text)
+        Path(out_path).write_bytes(data)
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
         meta = {"entry_id": eid, "format": format}
-        return _download_success_response(out_path, content_preview=_read_preview(out_path), biological_metadata=meta, download_time_ms=elapsed_ms)
+        return _download_success_response(out_path, content_preview=preview, biological_metadata=meta, download_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("DownloadError", str(e), suggestion="Check KEGG entry ID.")
+        return _failure("DownloadError", e, suggestion="Check KEGG entry ID.")
 
 
 def download_kegg_conv_by_id(target_db: str, source_id: Union[str, List[str]], out_path: str) -> str:
@@ -259,7 +268,7 @@ def download_kegg_conv_by_id(target_db: str, source_id: Union[str, List[str]], o
         meta = {"target_db": target_db, "source_id": sid}
         return _download_success_response(out_path, content_preview=_read_preview(out_path), biological_metadata=meta, download_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("DownloadError", str(e), suggestion="Check target database and source IDs.")
+        return _failure("DownloadError", e, suggestion="Check target database and source IDs.")
 
 
 def download_kegg_link_by_id(target_db: str, source_id: Union[str, List[str]], out_path: str) -> str:
@@ -275,7 +284,7 @@ def download_kegg_link_by_id(target_db: str, source_id: Union[str, List[str]], o
         meta = {"target_db": target_db, "source_id": sid}
         return _download_success_response(out_path, content_preview=_read_preview(out_path), biological_metadata=meta, download_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("DownloadError", str(e), suggestion="Check target database and source IDs.")
+        return _failure("DownloadError", e, suggestion="Check target database and source IDs.")
 
 
 def download_kegg_ddi_by_id(drug_id: Union[str, List[str]], out_path: str) -> str:
@@ -291,7 +300,7 @@ def download_kegg_ddi_by_id(drug_id: Union[str, List[str]], out_path: str) -> st
         meta = {"drug_id": did}
         return _download_success_response(out_path, content_preview=_read_preview(out_path), biological_metadata=meta, download_time_ms=elapsed_ms)
     except Exception as e:
-        return _error_response("DownloadError", str(e), suggestion="Check KEGG drug ID.")
+        return _failure("DownloadError", e, suggestion="Check KEGG drug ID.")
 
 
 # Backward-compat aliases (tools_agent and others use kegg_info, kegg_find, kegg_get)
