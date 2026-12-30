@@ -1,4 +1,6 @@
 import os
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -9,6 +11,17 @@ from test_method_order import offers,questions
 
 
 class Flow(unittest.TestCase):
+    def test_lazy_imports_under_guard(self):
+        code="""import policy_flow as flow
+import sys
+sys.addaudithook(flow.guard([],[]))
+np=flow.m.np
+assert np.unique(np.array([1,0,1],dtype=np.int16)).tolist()==[0,1]
+assert np.isin(np.array([1,3]),[2,3]).tolist()==[False,True]
+"""
+        opts=["-S"] if sys.flags.no_site else []
+        subprocess.run([sys.executable,"-B",*opts,"-W","error","-c",code],cwd=f.HERE,check=True)
+
     def test_access(self):
         for stage in ("--plan","--choose","--repeat","--check"):
             read,write=f.permitted(stage)

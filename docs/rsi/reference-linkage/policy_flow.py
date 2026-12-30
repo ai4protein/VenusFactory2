@@ -4,6 +4,9 @@ import os
 from pathlib import Path
 import sys
 
+# NumPy loads masked arrays on the first unique call. No imports after the file guard.
+import numpy.ma  # noqa: F401
+
 import catalogue as c
 import journal_scores as score
 import method_order as m
