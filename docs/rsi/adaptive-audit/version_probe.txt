@@ -1,0 +1,12 @@
+import local_client as c
+import sys
+m=c.runtime()
+g=c.Gate(m)
+a=c.a
+a.clear((a.LAUNCH,a.AUTHOR,a.WRITING,a.ARCHIVE))
+sys.addaudithook(a.guard(c.DEPS,(a.LAUNCH,),None,g.process))
+obj=g.probe()
+a.write(a.LAUNCH,obj)
+assert a.read(a.LAUNCH)==obj and not g.started and not g.allowed
+print("CLI",obj["cli"],"queries",obj["probes"],"turns",obj["turns"],"binary",obj["executable"])
+print("preflight",a.fp(a.LAUNCH))
