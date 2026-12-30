@@ -28,7 +28,8 @@ providers = [openalex, arxiv, biorxiv, pubmed]
 
 
 @pytest.fixture(autouse=True)
-def offline(monkeypatch):
+def offline(monkeypatch, tmp_path):
+    monkeypatch.setenv("VENUS_ARXIV_RATE_DIR", str(tmp_path / "arxiv"))
     def block(*args, **kwargs):
         pytest.fail("test attempted an unmocked HTTP request")
 

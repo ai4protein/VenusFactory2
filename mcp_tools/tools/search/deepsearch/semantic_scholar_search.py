@@ -1,13 +1,11 @@
 import json
 import logging
-import math
 import os
 import random
 import re
 import sys
 import time
-from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -22,12 +20,12 @@ except ImportError:
             self.metadata = metadata or {}
 
 try:
-    from .response_utils import error_response, query_success_response
+    from .response_utils import error_response, query_success_response, retry_after_seconds
 except ImportError:
     _dir = Path(__file__).resolve().parent
     if _dir.name == "deepsearch" and str(_dir.parents[3]) not in sys.path:
         sys.path.insert(0, str(_dir.parents[3]))
-    from mcp_tools.tools.search.deepsearch.response_utils import error_response, query_success_response
+    from mcp_tools.tools.search.deepsearch.response_utils import error_response, query_success_response, retry_after_seconds
 
 from mcp_tools.tools.search.provider_status import provider_failed
 
@@ -43,24 +41,10 @@ class _RateLimited(RuntimeError):
 def _retry_delay(response) -> int | None:
     """Respect delay-seconds and HTTP-date without sleeping longer than the job allows."""
     raw = (getattr(response, "headers", None) or {}).get("Retry-After")
-    if not isinstance(raw, str):
-        return 1
-    raw = raw.strip()
-    if raw.isascii() and raw.isdigit():
-        digits = raw.lstrip("0") or "0"
-        # Reject arbitrarily large integers before conversion.
-        if len(digits) > len(str(_MAX_RETRY_WAIT)):
-            return None
-        return max(1, int(digits))
-    if len(raw) <= 64:
-        try:
-            when = parsedate_to_datetime(raw)
-            if when.tzinfo is None:
-                when = when.replace(tzinfo=timezone.utc)
-            return max(1, math.ceil((when - datetime.now(timezone.utc)).total_seconds()))
-        except (ValueError, TypeError, OverflowError):
-            pass
-    return 1
+    delay = retry_after_seconds(raw)
+    if delay is not None and delay > _MAX_RETRY_WAIT:
+        return None
+    return max(1, delay or 1)
 
 
 class SemanticScholarAPIWrapper:

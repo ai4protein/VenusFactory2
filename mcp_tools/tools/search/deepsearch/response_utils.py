@@ -1,4 +1,7 @@
 import json
+import math
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from typing import Any, Dict
 
 try:
@@ -12,6 +15,25 @@ except ModuleNotFoundError as exc:
 
     _responses = Path(__file__).resolve().parents[2] / "database" / "_responses.py"
     error_response = run_path(str(_responses))["error_response"]
+
+
+def retry_after_seconds(value: str | None) -> int | None:
+    """Parse a Retry-After for manual requests. Remember at most one day."""
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if value.isascii() and value.isdigit():
+        digits = value.lstrip("0") or "0"
+        return min(int(digits), 86400) if len(digits) <= 5 else 86400
+    if len(value) > 64:
+        return None
+    try:
+        when = parsedate_to_datetime(value)
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=timezone.utc)
+        return min(86400, max(0, math.ceil((when - datetime.now(timezone.utc)).total_seconds())))
+    except (ValueError, TypeError, OverflowError):
+        return None
 
 
 def element_text(element):

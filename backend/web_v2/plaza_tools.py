@@ -134,7 +134,10 @@ def _search_rows(result):
         except (ValueError, RecursionError):
             payload = None
         error = payload.get('error') if isinstance(payload, dict) else None
-        if isinstance(error, dict) and error.get('code') == 'rate_limited':
+        code = error.get('code') if isinstance(error, dict) else None
+        if code == 'source_timeout':
+            raise ValueError('Search provider timed out. Retry later or choose another source.')
+        if code == 'rate_limited':
             raise ValueError('Search provider rate limit reached. Retry later or choose another source.')
         raise ValueError('The search provider did not return a complete result. Please retry.')
     rows = [item if isinstance(item, dict) else {'result': item} for item in outcome.items]

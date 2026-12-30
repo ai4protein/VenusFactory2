@@ -5,8 +5,11 @@ No LangChain dependency; returns list of dicts compatible with literature_search
 from __future__ import annotations
 
 import json
+import os
+import sqlite3
 import sys
 import time
+from contextlib import closing
 from pathlib import Path
 from typing import Any, List
 from xml.etree import ElementTree as ET
@@ -15,13 +18,13 @@ import requests
 
 try:
     from .response_utils import element_text as _text
-    from .response_utils import error_response, query_success_response
+    from .response_utils import error_response, query_success_response, retry_after_seconds
 except ImportError:
     _dir = Path(__file__).resolve().parent
     if _dir.name == "deepsearch" and str(_dir.parents[3]) not in sys.path:
         sys.path.insert(0, str(_dir.parents[3]))
     from mcp_tools.tools.search.deepsearch.response_utils import element_text as _text
-    from mcp_tools.tools.search.deepsearch.response_utils import error_response, query_success_response
+    from mcp_tools.tools.search.deepsearch.response_utils import error_response, query_success_response, retry_after_seconds
 
 
 ATOM_NS = "http://www.w3.org/2005/Atom"
@@ -43,6 +46,59 @@ def _arxiv_search(
         return []
 
 
+class _RateLimited(RuntimeError):
+    """A provider wait is active. There is no evidence of an empty search."""
+
+
+def _rate_directory() -> Path:
+    explicit = os.getenv("VENUS_ARXIV_RATE_DIR")
+    if explicit:
+        return Path(explicit)
+    configured = os.getenv("VENUS_RUNTIME_ROOT")
+    root = Path(configured) if configured else Path.home() / ".cache" / "venusfactory"
+    if root.name in {"local", "online"} and root.parent.name == "runtime":
+        root = root.parent
+    return root / "rate-limits"
+
+
+def _request(params):
+    """Serialize requests across workers sharing this directory.
+
+    https://info.arxiv.org/help/api/tou.html specifies one connection and
+    three seconds between requests. This dedicated lock never holds the job
+    queue. Only the next permitted start time is stored.
+    """
+    directory = _rate_directory()
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with closing(sqlite3.connect(directory / "arxiv.db", timeout=45)) as gate:
+        gate.execute("BEGIN IMMEDIATE")
+        gate.execute("CREATE TABLE IF NOT EXISTS schedule (slot INTEGER PRIMARY KEY, available REAL NOT NULL)")
+        row = gate.execute("SELECT available FROM schedule WHERE slot=1").fetchone()
+        if row:
+            delay = row[0] - time.time()
+            if delay > 3:
+                raise _RateLimited()
+            if delay > 0:
+                time.sleep(delay)
+        available = time.time() + 3
+        try:
+            reply = requests.get(
+                "https://export.arxiv.org/api/query", params=params, timeout=(6, 30),
+                headers={"User-Agent": "VenusFactory2 (https://venusfactory.bio)"}, allow_redirects=False,
+            )
+            if reply.status_code == 429:
+                wait = retry_after_seconds(reply.headers.get("Retry-After"))
+                available = max(available, time.time() + (wait if wait is not None else 3))
+                raise _RateLimited()
+            reply.raise_for_status()
+            if reply.status_code in (301, 302, 303, 307, 308):
+                raise ValueError("Unexpected arXiv response")
+            return reply
+        finally:
+            gate.execute("INSERT OR REPLACE INTO schedule VALUES (1, ?)", (available,))
+            gate.commit()
+
+
 def _lookup_arxiv(
     query: str,
     max_results: int = 5,
@@ -62,18 +118,13 @@ def _lookup_arxiv(
     """
     if max_results < 1 or max_content_length < 0:
         raise ValueError("Invalid search limits")
-    resp = requests.get(
-        "https://export.arxiv.org/api/query",
-        params={
-            "search_query": f"all:{query}",
-            "start": 0,
-            "max_results": max_results,
-            "sortBy": "relevance",
-            "sortOrder": "descending",
-        },
-        timeout=15,
-    )
-    resp.raise_for_status()
+    resp = _request({
+        "search_query": f"all:{query}",
+        "start": 0,
+        "max_results": max_results,
+        "sortBy": "relevance",
+        "sortOrder": "descending",
+    })
     root = ET.fromstring(resp.content)
     if root.tag != _tag("feed"):
         raise ValueError("Unexpected arXiv document")
@@ -148,6 +199,16 @@ def query_arxiv(
         content = json.dumps(payload, ensure_ascii=False)
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
         return query_success_response(content, query_time_ms=elapsed_ms, source="arxiv")
+    except requests.Timeout:
+        return error_response(
+            "QueryError", "The arXiv search timed out.",
+            suggestion="Retry later or choose another literature source.", code="source_timeout",
+        )
+    except _RateLimited:
+        return error_response(
+            "QueryError", "arXiv is temporarily rate limited.",
+            suggestion="Retry later or choose another literature source.", code="rate_limited",
+        )
     except Exception:
         return error_response(
             "QueryError", "The arXiv search could not be completed.",
@@ -165,4 +226,3 @@ if __name__ == "__main__":
     print(f"=== query_arxiv(query='{args.query}', max_results={args.max_results}) ===")
     res = query_arxiv(args.query, max_results=args.max_results)
     print(res)
-

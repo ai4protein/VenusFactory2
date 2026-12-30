@@ -38,7 +38,7 @@ def durable_chat_driver(monkeypatch, tmp_path):
     monkeypatch.setenv('VENUS_JOB_QUEUE_ROOT', str(tmp_path / 'chat-queue'))
     original_response = chat_runs.response
 
-    def install(store, stream=None):
+    def install(store, stream=None, *, use_worker=False):
         monkeypatch.setattr(_hooks_runtime, '_session_store', store)
         async def execute(q, identity, sid):
             row = q.get(identity)
@@ -52,6 +52,13 @@ def durable_chat_driver(monkeypatch, tmp_path):
             heartbeat = asyncio.create_task(keep_lease())
             lock = await _hooks_runtime._get_lock(sid)
             try:
+                if use_worker:
+                    with monkeypatch.context() as env:
+                        env.setenv('VENUS_QUEUE_JOB_ID', identity)
+                        env.setenv('VENUS_QUEUE_LEASE_TOKEN', lease)
+                        rc = await chat_runs.worker(sid)
+                    q.finish(identity, 'failed' if rc else 'completed', lease=lease)
+                    return
                 async with lock:
                     state = await store.get(sid)
                     data = row['metadata']['agent_input']
@@ -60,6 +67,9 @@ def durable_chat_driver(monkeypatch, tmp_path):
                     fn = stream or messages._stream_agent
                     async for frame in fn(state, data['text'], data['paths'], retry=data['retry'], **({'interaction_response':data['interaction_response']} if data.get('interaction_response') else {})):
                         q.heartbeat(identity, lease)
+                        # As in chat_runs.worker, only event_stream emits the terminal event.
+                        if frame.startswith('event: done\n'):
+                            continue
                         q.append_frame(identity, frame, lease)
                     if state.get('status') == 'running': state['status'] = 'completed'
                     await store.save(sid)

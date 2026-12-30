@@ -14,6 +14,7 @@ from __future__ import annotations
 import functools
 import hashlib
 import json
+import re
 from pathlib import Path, PureWindowsPath
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -450,35 +451,99 @@ def build_read_skill_response(
     return page(lo)
 
 
-# Skill discovery vocabulary is deliberately separate from executable-tool matching.
+# These phrases rank documentation only. They never grant access to tools.
+_PAPERS = ("literature", "article", "articles", "paper", "papers", "bibliographic", "manuscript",
+           "manuscripts", "scholarly works", "abstracts", "文献", "论文", "稿件", "文稿")
+_DATABASES = ("database", "databases", "数据库")
+# The shared tool matcher omits platform-wide terms from compound tasks.
+# When one is the entire subject of a guide lookup, match real metadata.
+_TOPICS = (("protein", "proteins", "蛋白", "蛋白质"),
+           ("model", "models", "模型"), ("tool", "tools", "工具"), ("scientist", "科学家"))
 _SKILL_ALIASES = (
-    ("citation", "bibliography", "reference", "引用", "参考文献"),
-    ("literature", "article", "paper", "bibliographic", "文献检索", "检索文献", "搜文献",
-     "查文献", "找文献", "文献", "查论文", "找论文", "搜论文", "论文"),
-    ("database", "databases", "数据库检索", "数据库"),
-    ("figure", "chart", "plotting", "visualization", "绘制图表", "可视化", "绘图", "图表", "作图"),
-    ("writing", "写作", "撰写"),
-    ("polishing", "proofreading", "润色"),
+    ("literature review", "literature-review", "systematic review", "systematic literature review",
+     "系统综述", "系统性综述", "文献综述", "系统评价"),
+    ("peer review", "peer-review", "同行评审", "同行评议"),
+    ("citation", "citations", "bibliography", "bibliographies", "reference", "references",
+     "引用", "引文", "参考文献", "参考书目"),
+    ("figure", "figures", "chart", "charts", "plotting", "visualization", "可视化", "绘图", "图表", "作图", "插图"),
+    ("writing", "write", "drafting", "写作", "撰写"),
+    ("polishing", "polish", "proofreading", "proofread", "润色", "校对"),
+    _DATABASES, _PAPERS,
 )
+
+# Remove request framing while keeping content words as required constraints.
+# In particular, a miss on a named source must not be silently broadened.
+_REQUEST = re.compile(
+    r"\b(?:find|look up|search(?: for)?|please|help|my|using|from|into)\b"
+    r"|请问|帮我|请|能否|一下|查找|搜寻|检索|查阅|搜索|一篇|一份|相关|(?:从|在)(?=\s*[a-zA-Z])"
+    r"|(?<=[a-z0-9])\s*(?:中的?|里的?|的)(?=\s|帮|查|找|搜|文献|论文|相关|$)"
+    r"|[查找搜](?=\s*(?:(?:一篇|一份|相关)\s*)*(?:论文|文献|资料))"
+)
+_ACTIVITY = (
+    (r"引用|引文|参考文献|\b(?:references?|citations?|bibliograph\w*)\b",
+     r"整理|管理|检查|核对|格式化|\b(?:format|manage|management|check|verify|validate)\b"),
+    (r"图|\b(?:figures?|charts?|plots?)\b",
+     r"绘制|画|制作|一张|一幅|\b(?:draw|create|make)\b"),
+)
+
+
+def _guide_groups(query):
+    from mcp_tools.tools.discovery.matching import query_groups
+
+    text = query.casefold().strip()
+    if re.fullmatch(r"[a-z0-9][a-z0-9_.-]*", text) and any(s in text for s in "_-."):
+        return [(text,)]
+    text = _REQUEST.sub(" ", text)
+    text = re.sub(r"\b(?:research|academic)\s+(?=(?:papers?|articles?)\b)", " ", text)
+    for trigger, modifiers in _ACTIVITY:
+        if re.search(trigger, text):
+            text = re.sub(modifiers, " ", text)
+    text = re.sub(r"(?<!\S)图(?!\S)", " 图表 ", text)
+    text = re.sub(r"(?:公共)?数据库(?:查询)?|\b(?:query\s+(?:a\s+)?)?(?:public\s+)?databases?\b",
+                  " database ", text)
+    text = re.sub(r"(?:科研|科学|英文)(?=论文|插图|稿件|文稿)", "", text)
+    text = re.sub(r"做(?=\s*(?:文献综述|系统综述))", " ", text)
+    text = text if text.strip() else query
+    groups = query_groups(text, extra_aliases=_SKILL_ALIASES)
+    return groups or query_groups(text, extra_aliases=_TOPICS)
+
+
+def _guide_score(name, description, groups):
+    from mcp_tools.tools.discovery.matching import relevance
+
+    title = name.casefold().replace("-", " ").replace("_", " ")
+    score = relevance(groups, title, f"{name} {title} {description}")
+    if score is None:
+        return None
+    # Prefer a named source over a guide mentioning that source in its summary.
+    if any(title in group for group in groups):
+        score += 8
+    if groups in ([_PAPERS], [_DATABASES]) and "lookup" in title.split() and score >= 4:
+        score += 4
+    return score
 
 
 def build_list_skills_response(query: str = "", limit: int = 10, offset: int = 0) -> Dict[str, Any]:
     """One summary per result. Resume at the returned offset, even for byte-limited pages."""
-    from mcp_tools.tools.discovery.matching import query_groups, relevance
-
     if (not isinstance(query, str) or len(query) > 200 or type(limit) is not int
             or not 1 <= limit <= 30 or type(offset) is not int or offset < 0):
         return {"success": False, "error": "Use query up to 200 characters, limit 1–30 and a nonnegative offset."}
-    groups = query_groups(query, extra_aliases=_SKILL_ALIASES)
+    term = query.casefold().strip()
+    groups = _guide_groups(term)
     found = []
     for item in get_skills_metadata():
         name = item["skill_id"]
         description = str(item.get("description", ""))
-        score = relevance(groups, name, name + " " + description)
+        if term and name.casefold() == term:
+            score = 0
+        elif term and not groups:
+            continue
+        else:
+            score = _guide_score(name, description, groups)
         if score is not None:
             found.append((score, name, {"skill_id": name, "description": description[:180],
                                         "source": item.get("source", "venusfactory")}))
-    found.sort(key=lambda row: (-row[0], row[1]))
+    found.sort(key=lambda row: (row[1].casefold() != term, -row[0], row[1]))
     page = [row[2] for row in found[offset:offset + limit]]
     while True:
         ids = [row["skill_id"] for row in page]
@@ -486,6 +551,9 @@ def build_list_skills_response(query: str = "", limit: int = 10, offset: int = 0
         # Retain the two legacy ID views without duplicating descriptions.
         result = {"success": True, "items": page, "skills": "\n".join(ids), "available_ids": ids,
                   "total": len(found), "next_offset": end if end < len(found) else None}
+        if term and not found:
+            result["next_step"] = ("No matching guide. Try a shorter keyword or check the tool "
+                                   "directory for an executable search.")
         if _response_size(result) <= _MAX_PAGE_BYTES:
             return result
         if len(page) < 2:
