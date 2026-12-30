@@ -80,7 +80,9 @@ def download_biorxiv_by_doi(
     except ValueError:
         return _error_response("ParseError", f"non-JSON response: {resp.text[:300]}")
 
-    collection = body.get("collection") or []
+    collection = body.get("collection") if isinstance(body, dict) else None
+    if not isinstance(collection, list):
+        return _error_response("ParseError", "Missing or invalid preprint collection.")
     if not collection:
         return _error_response(
             "NotFound",
@@ -88,10 +90,27 @@ def download_biorxiv_by_doi(
             suggestion="Verify the DOI; try the other server (medrxiv vs biorxiv).",
         )
 
-    # Pick the most recent version (last entry typically newest)
-    paper = collection[-1]
+    for entry in collection:
+        if not isinstance(entry, dict) or not isinstance(entry.get("title"), str) or not entry["title"].strip():
+            return _error_response("ParseError", "Missing or invalid preprint title.")
+        if entry.get("authors") is not None and not isinstance(entry["authors"], str):
+            return _error_response("ParseError", "Invalid preprint authors.")
+        if "doi" in entry and str(entry["doi"]).strip().casefold() != doi.casefold():
+            return _error_response("ParseError", "Preprint DOI does not match the request.")
+
+    # Preserve API order for the history. Apply the output option to *every*
+    # version, without mutating a provider response that might be cached.
     if not include_abstract:
-        paper.pop("abstract", None)
+        collection = [{k: v for k, v in entry.items() if k != "abstract"} for entry in collection]
+
+    # Use numeric revisions when available. Older records without revision
+    # numbers retain the original last-in-collection convention.
+    versions = [str(entry.get("version", "")).strip() for entry in collection]
+    if all(1 <= len(v) <= 9 and v.isdecimal() for v in versions):
+        latest = max(range(len(collection)), key=lambda i: (int(versions[i]), i))
+        paper = collection[latest]
+    else:
+        paper = collection[-1]
 
     safe_doi = doi.replace("/", "_").replace(":", "_")
     out_path = os.path.join(out_dir, f"{server}_{safe_doi}.json")

@@ -7,6 +7,7 @@ Adapted from google-deepmind/science-skills (Apache-2.0):
 - skills/literature_search_arxiv/scripts/{download_paper.py, download_paper_source.py}
 """
 import os
+import re
 import time
 from pathlib import Path
 from typing import Any, Dict
@@ -61,9 +62,12 @@ def download_arxiv_paper_by_id(
     ID (`2106.04559v2`), or an old-style category id (`hep-th/9510017`).
     """
     t0 = time.perf_counter()
-    arxiv_id = (arxiv_id or "").strip().lstrip("arxiv:").lstrip("arXiv:")
+    # lstrip would remove letters from legacy categories such as astro-ph.
+    arxiv_id = re.sub(r"^arxiv:\s*", "", (arxiv_id or "").strip(), flags=re.IGNORECASE)
     if not arxiv_id:
         return _error_response("ValidationError", "empty arxiv_id")
+    if not re.fullmatch(r"(?:[0-9]{4}\.[0-9]{4,5}|[A-Za-z][A-Za-z0-9.-]{0,63}/[0-9]{7})(?:v[1-9][0-9]*)?", arxiv_id):
+        return _error_response("ValidationError", "Expected an arXiv identifier with an optional version.")
     fmt = (format or "").strip().lower()
     if fmt not in _VALID_FORMATS:
         return _error_response("ValidationError", f"format must be one of {sorted(_VALID_FORMATS)}; got {fmt!r}")
@@ -93,9 +97,13 @@ def download_arxiv_paper_by_id(
     if resp.status_code != 200:
         return _error_response("DownloadError", f"arXiv {resp.status_code}: {resp.text[:300]}")
 
-    # Sanity: PDF should start with %PDF
-    if fmt == "pdf" and not resp.content.startswith(b"%PDF"):
-        return _error_response("DownloadError", "response is not a PDF (arXiv may have served an HTML error page)", suggestion="Try a different arxiv_id; check whether the abstract page exists.")
+    if fmt == "pdf" and (
+        not resp.content.startswith(b"%PDF-") or b"%%EOF" not in resp.content[-4096:]
+    ):
+        return _error_response(
+            "DownloadError", "Received an incomplete or invalid PDF.",
+            suggestion="Retry later or check the abstract page.",
+        )
 
     safe_id = arxiv_id.replace("/", "_")
     out_path = os.path.join(out_dir, f"arxiv_{safe_id}.{_EXT[fmt]}")

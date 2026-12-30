@@ -6,8 +6,41 @@ import os
 import time
 import argparse
 import requests
+import xml.etree.ElementTree as ET
 from tqdm import tqdm
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+
+def _pubmed_record(text: str, requested: str) -> bool:
+    """Distinguish PubMed error envelopes from legitimate titles containing Error."""
+    if "<!ENTITY" in text.upper():
+        return False
+    try:
+        root = ET.fromstring(text)
+    except (ET.ParseError, ValueError):
+        return False
+    if root.tag != "PubmedArticleSet" or root.find(".//ERROR") is not None:
+        return False
+    expected = {part.strip() for part in requested.split(",") if part.strip()}
+    found = set()
+    for item in root:
+        if item.tag == "PubmedArticle":
+            record = item.find("MedlineCitation")
+            title = item.find("MedlineCitation/Article/ArticleTitle")
+        elif item.tag == "PubmedBookArticle":
+            record = item.find("BookDocument")
+            title = item.find("BookDocument/ArticleTitle")
+            if title is None:
+                title = item.find("BookDocument/Book/BookTitle")
+        else:
+            return False
+        if record is None or title is None or not "".join(title.itertext()).strip():
+            return False
+        pmid = (record.findtext("PMID") or "").strip()
+        if not pmid or pmid in found:
+            return False
+        found.add(pmid)
+    return bool(found) and found == expected
 
 
 def query_ncbi_meta(ncbi_id: str, db: str = "protein", rettype: str = "gb") -> str:
@@ -19,9 +52,13 @@ def query_ncbi_meta(ncbi_id: str, db: str = "protein", rettype: str = "gb") -> s
         time.sleep(0.4)
         if response.status_code != 200:
             return json.dumps({"success": False, "ncbi_id": ncbi_id, "error": f"HTTP {response.status_code}"})
-        if not response.text or "Error" in response.text:
+        text = response.text.strip()
+        if db.casefold() == "pubmed" and retmode == "xml":
+            if not _pubmed_record(text, ncbi_id):
+                return json.dumps({"success": False, "ncbi_id": ncbi_id, "error": "Invalid or incomplete PubMed record"})
+        elif not text or "Error" in text:
             return json.dumps({"success": False, "ncbi_id": ncbi_id, "error": "ID not found or invalid"})
-        return response.text.strip()
+        return text
     except requests.RequestException as e:
         return json.dumps({"success": False, "ncbi_id": ncbi_id, "error": str(e)})
 
