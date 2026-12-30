@@ -70,6 +70,15 @@ def web_tool_name(name, harness):
     return name[:limit] + "_" + suffix
 
 
+async def invoke_inline(tool, arguments, session_id, mapping):
+    config = {"configurable": {"session_id": session_id}}
+    if tool.name != "search_research_tools":
+        return await tool.ainvoke(arguments, config=config)
+    from mcp_tools.tools.discovery.service import session_catalog
+    with session_catalog(mapping):
+        return await tool.ainvoke(arguments, config=config)
+
+
 class _ObservedRelay:
     """Credentials and a host-only live counter; absent observation is unknown."""
     def __init__(self, base_url, token, counter):
@@ -423,7 +432,7 @@ async def run(request, *, tools=None, event_sink=None, checkpoint_handoff=None, 
                         from backend.compute.admission import inline_prediction
                         inline_prediction(os.getenv('VENUS_QUEUE_OWNER') or 'chat:'+str(request.get('session_id')), canonical_name, classification['category'])
                         scientific_attempt = record_scientific_attempt(canonical_name, call_id, classification)
-                        value = await tool.ainvoke(args, config={"configurable": {"session_id": request.get("session_id")}})
+                        value = await invoke_inline(tool, args, request.get("session_id"), mapping)
                     if canonical_name == "read_session_file" and reference in reference_hashes:
                         if not isinstance(value, dict) or value.get("file_sha256") != reference_hashes[reference]:
                             raise ValueError("Research context reference changed while reading; its content is unavailable")

@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
-import { matchPickerItem, nextPickerItem, pickerPlacement, type PickerItem } from "../lib/pickerNavigation";
+import { matchPickerItem, nextPickerItem, pickerFocus, pickerPlacement, type PickerItem } from "../lib/pickerNavigation";
 import "./ComposerSelect.css";
 
 export function ComposerSelect({ label, ariaLabel = label, value, items, placeholder, disabled = false, disabledHint, note, onChange }: {
@@ -12,15 +12,20 @@ export function ComposerSelect({ label, ariaLabel = label, value, items, placeho
   const menu = useRef<HTMLDivElement>(null);
   const typeahead = useRef({ text: "", at: 0 });
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(-1);
+  const [highlighted, setHighlighted] = useState<string | null>(null);
   const [placement, setPlacement] = useState<CSSProperties>({});
   const selected = items.find(item => item.value === value);
   const unavailable = disabled || !items.length;
+  const active = open ? pickerFocus(items, highlighted, value) : -1;
+  const focusedValue = items[active]?.value ?? null;
+
+  function highlight(index: number) {
+    setHighlighted(items[index]?.value ?? null);
+  }
 
   function show() {
     if (unavailable) return;
-    const index = items.findIndex(item => item.value === value && !item.disabled);
-    setActive(index < 0 ? nextPickerItem(items, -1, 1) : index);
+    highlight(pickerFocus(items, null, value));
     typeahead.current = { text: "", at: 0 };
     setOpen(true);
   }
@@ -35,9 +40,11 @@ export function ComposerSelect({ label, ariaLabel = label, value, items, placeho
     if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
       event.preventDefault();
       if (!open) show();
-      else setActive(nextPickerItem(items, event.key === "Home" ? -1 : event.key === "End" ? 0 : active, event.key === "ArrowUp" || event.key === "End" ? -1 : 1));
+      else highlight(nextPickerItem(items, event.key === "Home" ? -1 : event.key === "End" ? 0 : active, event.key === "ArrowUp" || event.key === "End" ? -1 : 1));
     } else if (open && ["Enter", " "].includes(event.key)) {
-      event.preventDefault(); choose(active);
+      event.preventDefault();
+      if (active < 0) setOpen(false);
+      else choose(active);
     } else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && event.key !== " ") {
       event.preventDefault();
       if (!open) show();
@@ -45,12 +52,17 @@ export function ComposerSelect({ label, ariaLabel = label, value, items, placeho
       const text = now - typeahead.current.at < 700 ? typeahead.current.text + event.key : event.key;
       typeahead.current = { text, at: now };
       const index = matchPickerItem(items, text, text.length > 1 ? active - 1 : active);
-      if (index >= 0) setActive(index);
+      if (index >= 0) highlight(index);
     }
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (unavailable) setOpen(false);
-  }, [unavailable]);
+    else if (open && highlighted !== focusedValue) {
+      // Commit a fallback so that a returning option cannot steal focus.
+      setHighlighted(focusedValue);
+      typeahead.current = { text: "", at: 0 };
+    }
+  }, [unavailable, open, highlighted, focusedValue]);
   useLayoutEffect(() => {
     const anchor = trigger.current;
     if (!open || !anchor) return;
@@ -68,7 +80,7 @@ export function ComposerSelect({ label, ariaLabel = label, value, items, placeho
     document.addEventListener("pointerdown", outside);
     return () => { observer.disconnect(); window.removeEventListener("resize", update); window.removeEventListener("scroll", update, true); document.removeEventListener("pointerdown", outside); };
   }, [open]);
-  useEffect(() => { if (open) menu.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" }); }, [open, active]);
+  useEffect(() => { if (open) menu.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" }); }, [open, active, focusedValue]);
 
   return <>
     <span className="composer-picker-wrap">
@@ -88,7 +100,11 @@ export function ComposerSelect({ label, ariaLabel = label, value, items, placeho
         {items.map((item, index) => <div key={item.value} id={`${id}-${index}`} role="option"
           aria-selected={item.value === value} aria-disabled={item.disabled || undefined} data-index={index}
           className={`composer-picker-option${active === index ? " is-active" : ""}`}
-          onMouseEnter={() => { if (!item.disabled) setActive(index); }} onMouseDown={event => event.preventDefault()} onClick={() => choose(index)}>
+          onMouseMove={event => {
+            // A refresh can move options under a stationary pointer.
+            if (!item.disabled && (event.movementX || event.movementY)) setHighlighted(item.value);
+          }}
+          onMouseDown={event => event.preventDefault()} onClick={() => choose(index)}>
           <span>{item.label}{item.disabled && item.hint && <small>{item.hint}</small>}</span>
           {item.value === value && <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>}
         </div>)}

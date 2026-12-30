@@ -1,7 +1,8 @@
 """Native Web Agent checks over a loopback model and the actual skill index.
 
 Set VENUS_TEST_NATIVE_SKILLS=1 with managed runtimes and the scientific skill
-submodule installed. Use -k to run only a selected native client. Model messages
+submodule installed. Set VENUS_TEST_FREE_PROFILES=1 for each enabled free model
+route, or use -k to run a subset. Upstream requests stay on loopback. Messages
 and token counts are generated here. No provider key or internet access is needed.
 """
 from __future__ import annotations
@@ -12,6 +13,8 @@ import os
 import sqlite3
 import uuid
 from contextlib import closing
+from dataclasses import replace
+from pathlib import Path
 
 import httpx
 import pytest
@@ -92,6 +95,87 @@ def _reply(body, step, operation, arguments):
     return web.Response(text=text, content_type="text/event-stream")
 
 
+def _response_tools(body):
+    for block in body["tools"]:
+        if block["type"] == "function":
+            yield block, None
+        elif block["type"] == "namespace":
+            assert block["name"] == "mcp__venusfactory"
+            for child in block["tools"]:
+                assert child["type"] == "function"
+                yield child, block["name"]
+
+
+def _response_api(body, step, operation, arguments):
+    from agent.harness.responses_bridge import response_sse
+    identity = f"fixture_{step}"
+    call = operation is not None
+    if call:
+        choices = [(t["name"], namespace) for t, namespace in _response_tools(body) if
+                   t.get("name") == operation or t.get("name", "").endswith("__" + operation)]
+        assert len(choices) == 1
+        item = dict(id="fc_" + identity, type="function_call", call_id="call_" + identity,
+                    name=choices[0][0], arguments=json.dumps(arguments), status="completed")
+        if choices[0][1]:
+            item["namespace"] = choices[0][1]
+    else:
+        item = dict(id="msg_" + identity, type="message", role="assistant", status="completed",
+                    content=[dict(type="output_text", text=arguments, annotations=[])])
+    answer = dict(id="resp_" + identity, object="response", model=body["model"], status="completed",
+                  output=[item], usage=dict(input_tokens=10, output_tokens=3, total_tokens=13))
+    if not body.get("stream"):
+        return web.json_response(answer)
+    return web.Response(body=response_sse(answer), content_type="text/event-stream")
+
+
+def _normalized(body):
+    return {"tools": [{"function": t} for t, _ in _response_tools(body)],
+            "messages": [{"role": "tool", "content": x["output"]} for x in body["input"]
+                         if x.get("type") == "function_call_output"]}
+
+
+def _profiles():
+    if os.getenv("VENUS_TEST_FREE_PROFILES") != "1":
+        return [None]
+    path = Path(__file__).resolve().parents[2] / "configs/harness/free_execution_catalog.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))["models"]
+    enabled = [(row["id"], row["binding"]["model"]) for row in rows if row["enabled"]]
+    assert enabled
+    return [pytest.param(pair, id=pair[0]) for pair in enabled]
+
+
+def _bind_loopback(tmp_path, harness, endpoint, free_profile):
+    """Choose a real free profile when requested. No request can use the public endpoint."""
+    if free_profile is None:
+        profile = Profile(
+            mode="science_agent", harness=harness,
+            model=ModelBinding(provider="test", model="test-glm", base_url=endpoint,
+                               credential_env="TEST_INDEX_KEY"),
+            budget=Budget(wall_seconds=145, request_seconds=28, model_calls=11, tool_calls=11,
+                          output_tokens=4096, thinking="disabled"),
+        )
+        selection = {"harness": harness, "model_id": "profile-default"}
+        return ExecutionCatalog(tmp_path, profile), profile, selection
+
+    model_id, expected = free_profile
+    registered = agent_execution.catalog()
+    selection = {"harness": harness, "model_id": model_id}
+    chosen, selected = registered.select(selection)
+    assert selected.id == model_id and agent_execution.free_model(chosen.model)
+    assert chosen.model.model == expected
+    assert chosen.model.protocol == ("responses" if harness == "codex" else "chat_completions")
+    local = replace(chosen.model, base_url=endpoint, credential_env="TEST_INDEX_KEY")
+    profile = replace(chosen, model=local, budget=replace(chosen.budget, wall_seconds=145,
+                      request_seconds=28, model_calls=11, tool_calls=11))
+    assert profile.budget.output_tokens == 4096
+
+    def select(request):
+        assert request == selection
+        return profile, replace(selected, binding=local, credential_toml=None)
+    registered.select = select
+    return registered, profile, selection
+
+
 class DirectoryTurn:
     def __init__(self):
         self.steps = 0
@@ -111,6 +195,15 @@ class DirectoryTurn:
         assert tools
         feedback = tools[-1]["content"]
         rows = list(_values(feedback))
+        if number == 8:
+            assert any({"query", "kind"} <= set(item.get("properties", {})) for item in rows)
+            return "call_tool", {"name": "search_research_tools", "arguments": {
+                "kind": "tools", "query": "unzip_archive"}}
+        if number == 9:
+            item, = [item for item in rows if "matching_tools" in item]
+            assert item["success"] and item["available_tools"] > 0
+            assert item["matching_tools"] == 0 and item["results"] == []
+            return None, self.reply
         if number == 2:
             names = [x["name"] for r in rows for x in r.get("tools", [])]
             assert "list_skills" in names and "read_skill" in names
@@ -143,13 +236,17 @@ class DirectoryTurn:
         assert page["version"] == self.page["version"]
         assert self.page["content"] + page["content"] == skills.get_skill_content(self.first)[:160]
         self.reply = f"Index verified {self.total} {self.page['next_offset']} {page['next_offset']}"
-        return None, self.reply
+        return "describe_tool", {"name": "search_research_tools"}
 
     async def upstream(self, request):
         self.steps += 1
         try:
             body = await request.json()
-            assert body["model"] == "test-glm"
+            assert body["model"] == self.model
+            if self.protocol == "responses":
+                assert request.path == "/v1/responses"
+                return _response_api(body, self.steps, *self.decide(_normalized(body), self.steps))
+            assert request.path == "/v1/chat/completions"
             return _reply(body, self.steps, *self.decide(body, self.steps))
         except Exception as exc:
             self.failures.append((self.steps, exc))
@@ -165,21 +262,24 @@ def check_usage(db_path, sid, harness):
             "FROM usage_events WHERE session_id=? AND mode='agent' AND harness=? "
             "GROUP BY kind, status ORDER BY kind, status", (sid, harness),
         ).fetchall()
-        assert groups == [("model", "completed", 7, 70, 21, 91), ("tool", "completed", 6, None, None, None)]
-        assert db.execute("SELECT count(*), count(DISTINCT run_id) FROM usage_events").fetchone() == (13, 1)
+        assert groups == [("model", "completed", 9, 90, 27, 117), ("tool", "completed", 8, None, None, None)]
+        assert db.execute("SELECT count(*), count(DISTINCT run_id) FROM usage_events").fetchone() == (17, 1)
         tools = db.execute("SELECT name FROM usage_events WHERE kind='tool' ORDER BY name").fetchall()
         assert [name for name, in tools] == [
-            "describe_tool", "describe_tool", "list_skills", "read_skill", "read_skill", "search_tools",
+            "describe_tool", "describe_tool", "describe_tool", "list_skills", "read_skill", "read_skill",
+            "search_research_tools", "search_tools",
         ]
 
 
+@pytest.mark.parametrize("free_profile", _profiles())
 @pytest.mark.parametrize("harness", NATIVE)
-def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver, harness):
+def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver, harness, free_profile):
     """Exercise the SDK subprocess, HTTP routes, queue, persistence and visitor isolation."""
     async def exercise():
         fixture = DirectoryTurn()
         server = web.Application()
         server.router.add_post("/v1/chat/completions", fixture.upstream)
+        server.router.add_post("/v1/responses", fixture.upstream)
         runner = web.AppRunner(server)
         await runner.setup()
         try:
@@ -187,29 +287,24 @@ def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver,
             await site.start()
             port = site._server.sockets[0].getsockname()[1]
             endpoint = f"http://127.0.0.1:{port}/v1"
-            profile = Profile(
-                mode="science_agent", harness=harness,
-                model=ModelBinding(
-                    provider="test", model="test-glm", base_url=endpoint, credential_env="TEST_INDEX_KEY",
-                ),
-                budget=Budget(wall_seconds=145, request_seconds=28, model_calls=9, tool_calls=9,
-                              output_tokens=4096, thinking="disabled"),
-            )
+            monkeypatch.setenv("WEBUI_V2_MODE", "online")
+            monkeypatch.setenv("VENUS_RUNTIME_ROOT", str(tmp_path / "runtime"))
+            catalog, profile, selection = _bind_loopback(tmp_path, harness, endpoint, free_profile)
+            fixture.model = profile.model.model
+            fixture.protocol = profile.model.protocol
 
             def authorize_loopback(**binding):
-                assert binding == {"model": "test-glm", "base_url": endpoint, "protocol": "chat_completions",
+                assert binding == {"model": fixture.model, "base_url": endpoint, "protocol": fixture.protocol,
                                    "output_tokens": 4096}
                 return {"policy_id": "loopback-test", "scope": "offline_integration"}
 
             monkeypatch.setattr(live_model_gateway, "authorize_model", authorize_loopback)
             monkeypatch.setenv("TEST_INDEX_KEY", "unit-test-key")
-            monkeypatch.setenv("WEBUI_V2_MODE", "online")
             monkeypatch.setenv("WEBUI_V2_ONLINE_DAILY_CHAT_LIMIT", "3")
-            monkeypatch.setenv("VENUS_RUNTIME_ROOT", str(tmp_path / "runtime"))
             monkeypatch.setenv("VENUS_ACCESS_DB", str(tmp_path / "access.db"))
             monkeypatch.setenv("VENUS_USAGE_DB", str(tmp_path / "usage.db"))
-            monkeypatch.setattr(agent_execution, "catalog", lambda: ExecutionCatalog(tmp_path, profile))
-            monkeypatch.setattr(agent_execution, "free_model", lambda binding: binding.provider == "test")
+            monkeypatch.setattr(agent_execution, "catalog", lambda: catalog)
+            monkeypatch.setattr(agent_execution, "free_model", lambda binding: binding == profile.model)
             root = tmp_path / "evidence"
             monkeypatch.setattr(_stream_agent, "EVIDENCE_ROOT", root)
             store = SessionStore(
@@ -227,7 +322,6 @@ def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver,
             app.add_middleware(VisitorMiddleware)
             app.include_router(messages.router, prefix="/api/chat")
             app.include_router(sessions.router, prefix="/api/chat")
-            selection = {"harness": harness, "model_id": "profile-default"}
             url = f"/api/chat/sessions/{sid}"
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://test") as client:
                 started = await client.post("/api/chat/sessions", json={"chat_mode": "science_agent"})
@@ -239,7 +333,7 @@ def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver,
                 assert response.status_code == 200
                 assert not fixture.failures
                 assert response.text.splitlines().count("event: done") == 1
-                assert fixture.steps == 7 and fixture.reply in response.text
+                assert fixture.steps == 9 and fixture.reply in response.text
                 store._mem.clear()
                 restored = (await client.get(url)).json()
                 assert restored["status"] == "completed" and not restored["agent_failure_code"]
@@ -252,7 +346,7 @@ def test_native_directory_round_trip(tmp_path, monkeypatch, durable_chat_driver,
                 assert evidence["events"]["tool_errors"] == 0
                 received = [record for record in map(json.loads, requests.read_text().splitlines())
                             if record["event"] == "response"]
-                assert len(received) == 7 and all(r.get("completed") is True for r in received)
+                assert len(received) == 9 and all(r.get("completed") is True for r in received)
                 check_usage(tmp_path / "usage.db", sid, harness)
                 async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://test") as other:
                     assert (await other.get(url)).status_code in (403, 404)

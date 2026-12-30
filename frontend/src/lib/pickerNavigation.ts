@@ -1,8 +1,18 @@
 export type PickerItem = { value: string; label: string; disabled?: boolean; hint?: string };
 
+// A refreshed menu can reorder, remove or pause a model while it is open.
+export function pickerFocus(items: PickerItem[], highlighted: string | null, selected: string): number {
+  const enabled = (value: string | null) => items.findIndex(item => item.value === value && !item.disabled);
+  const current = enabled(highlighted);
+  if (current >= 0) return current;
+  const fallback = enabled(selected);
+  return fallback >= 0 ? fallback : items.findIndex(item => !item.disabled);
+}
+
 export function nextPickerItem(items: PickerItem[], current: number, direction: 1 | -1): number {
+  const start = current < 0 && direction === -1 ? 0 : current;
   for (let offset = 1; offset <= items.length; offset++) {
-    const index = (current + direction * offset + items.length) % items.length;
+    const index = (start + direction * offset + items.length) % items.length;
     if (!items[index].disabled) return index;
   }
   return -1;

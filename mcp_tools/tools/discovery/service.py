@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import logging
+from contextlib import contextmanager
+from contextvars import ContextVar
 from itertools import islice, zip_longest
 
 from mcp_tools.models.catalog_snapshot import catalog_snapshot
@@ -50,6 +52,45 @@ def _argument_hints(schema):
     return hints
 
 
+# The hub can serve more than one client. A web turn may expose a subset
+# and the native client may shorten names. Never change the global registry.
+_SESSION = ContextVar("research_search_handles", default=None)
+SESSION_PAGE_BYTES = 8192
+
+
+@contextmanager
+def session_catalog(mapping):
+    """Limit a nested LangChain lookup to tools mounted on this turn."""
+    names = {tool.name: handle for handle, tool in mapping.items()}
+    token = _SESSION.set(names)
+    try:
+        yield
+    finally:
+        _SESSION.reset(token)
+
+
+def _session_page(result, names, offset):
+    """Use the caller's handles and advance only by the complete rows returned."""
+    rows = result["results"]
+    for row in rows:
+        if row["kind"] == "tool":
+            row["name"] = names[row["name"]]
+        else:
+            row["tools"] = [names[t] for t in row["tools"]]
+
+    # Match tools_agent's UTF-8 JSON. Cutting the serialized text loses the
+    # cursor, whereas dropping the tail keeps every omitted row reachable.
+    def fits():
+        return len(json.dumps(result, ensure_ascii=False).encode("utf-8")) <= SESSION_PAGE_BYTES
+
+    while not fits():
+        if len(rows) <= 1:
+            return {"success": False, "error": "Entry exceeds the preview limit. Use search_tools instead."}
+        rows.pop()
+        result["next_offset"] = offset + len(rows)
+    return result
+
+
 def available_tools():
     # Import after the hub has registered this tool to avoid a circular import.
     from mcp_tools.tools.runtime_tool_policy import filter_tools
@@ -81,8 +122,9 @@ def search(query="", kind="all", stage="", limit=10, offset=0, *, tool_catalog=N
     from mcp_tools.scheduler.catalog import tool_family
     from mcp_tools.tools.runtime_tool_policy import is_tool_allowed
     native = {}
+    names = _SESSION.get() if tool_catalog is None else None
     if tool_catalog is None:
-        native = {tool.name: tool for tool in available_tools()}
+        native = {tool.name: tool for tool in available_tools() if names is None or tool.name in names}
         tool_catalog = [
             {"name": name, "description": tool.description, "metadata": tool.metadata,
              "model_family": tool_family(name, tool)}
@@ -93,7 +135,8 @@ def search(query="", kind="all", stage="", limit=10, offset=0, *, tool_catalog=N
     for tool in tools.values() if kind != "models" else []:
         name = tool["name"]
         description = tool.get("description") or ""
-        score = relevance(groups, name.replace("_", " "), name + " " + description)
+        handle = names[name] if names is not None else name
+        score = relevance(groups, name.replace("_", " "), name + " " + handle + " " + description)
         if score is None:
             continue
         from mcp_tools.scheduler.catalog import classify
@@ -127,7 +170,7 @@ def search(query="", kind="all", stage="", limit=10, offset=0, *, tool_catalog=N
             name = row["name"]
             schema = native[name].tool_call_schema.model_json_schema() if name in native else tools[name]["parameters"]
             row.update(_argument_hints(schema))
-    return {
+    result = {
         "success": True,
         "query": query,
         "kind": kind,
@@ -142,3 +185,4 @@ def search(query="", kind="all", stage="", limit=10, offset=0, *, tool_catalog=N
         "next_offset": offset + limit if offset + limit < total else None,
         "model_usage": "Describe the selected entry and follow its input contract. Preserve supplied record IDs and values. RSI cases are downloadable repositories in RSI Plaza, not callable tools. Ask for missing inputs. Published protein models are callable scientific tools, separate from the chat language-model selector.",
     }
+    return _session_page(result, names, offset) if names is not None else result
