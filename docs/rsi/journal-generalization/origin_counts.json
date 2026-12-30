@@ -1,0 +1,186 @@
+{
+  "archive": "c1f5bd685588cbcec0e76ca993471008915334a002453731166dd20407e79017",
+  "counts": {
+    "absent": {
+      "attempted": 32,
+      "effort_confirmations": 0,
+      "missing_cost": 32,
+      "model_confirmations": 0,
+      "reconnects": 128,
+      "status": {
+        "valid": 32
+      },
+      "totals": {
+        "cached_input_tokens": 26368,
+        "input_tokens": 567058,
+        "output_tokens": 276778,
+        "reasoning_output_tokens": 262073,
+        "total_tokens": 843836
+      },
+      "waves": [
+        {
+          "attempts": 8,
+          "generation": 1,
+          "tokens": 179488,
+          "valid": 8
+        },
+        {
+          "attempts": 8,
+          "generation": 2,
+          "tokens": 204592,
+          "valid": 8
+        },
+        {
+          "attempts": 8,
+          "generation": 3,
+          "tokens": 226663,
+          "valid": 8
+        },
+        {
+          "attempts": 8,
+          "generation": 4,
+          "tokens": 233093,
+          "valid": 8
+        }
+      ]
+    },
+    "all": {
+      "attempted": 96,
+      "effort_confirmations": 0,
+      "missing_cost": 96,
+      "model_confirmations": 0,
+      "reconnects": 384,
+      "status": {
+        "invalid_expression": 4,
+        "valid": 92
+      },
+      "totals": {
+        "cached_input_tokens": 79104,
+        "input_tokens": 1703115,
+        "output_tokens": 1079659,
+        "reasoning_output_tokens": 1035361,
+        "total_tokens": 2782774
+      },
+      "waves": [
+        {
+          "attempts": 24,
+          "generation": 1,
+          "tokens": 605510,
+          "valid": 24
+        },
+        {
+          "attempts": 24,
+          "generation": 2,
+          "tokens": 685101,
+          "valid": 24
+        },
+        {
+          "attempts": 24,
+          "generation": 3,
+          "tokens": 729283,
+          "valid": 24
+        },
+        {
+          "attempts": 24,
+          "generation": 4,
+          "tokens": 762880,
+          "valid": 20
+        }
+      ]
+    },
+    "matched": {
+      "attempted": 32,
+      "effort_confirmations": 0,
+      "missing_cost": 32,
+      "model_confirmations": 0,
+      "reconnects": 128,
+      "status": {
+        "invalid_expression": 2,
+        "valid": 30
+      },
+      "totals": {
+        "cached_input_tokens": 39552,
+        "input_tokens": 568128,
+        "output_tokens": 395178,
+        "reasoning_output_tokens": 380574,
+        "total_tokens": 963306
+      },
+      "waves": [
+        {
+          "attempts": 8,
+          "generation": 1,
+          "tokens": 212257,
+          "valid": 8
+        },
+        {
+          "attempts": 8,
+          "generation": 2,
+          "tokens": 242101,
+          "valid": 8
+        },
+        {
+          "attempts": 8,
+          "generation": 3,
+          "tokens": 246837,
+          "valid": 8
+        },
+        {
+          "attempts": 8,
+          "generation": 4,
+          "tokens": 262111,
+          "valid": 6
+        }
+      ]
+    },
+    "reassigned": {
+      "attempted": 32,
+      "effort_confirmations": 0,
+      "missing_cost": 32,
+      "model_confirmations": 0,
+      "reconnects": 128,
+      "status": {
+        "invalid_expression": 2,
+        "valid": 30
+      },
+      "totals": {
+        "cached_input_tokens": 13184,
+        "input_tokens": 567929,
+        "output_tokens": 407703,
+        "reasoning_output_tokens": 392714,
+        "total_tokens": 975632
+      },
+      "waves": [
+        {
+          "attempts": 8,
+          "generation": 1,
+          "tokens": 213765,
+          "valid": 8
+        },
+        {
+          "attempts": 8,
+          "generation": 2,
+          "tokens": 238408,
+          "valid": 8
+        },
+        {
+          "attempts": 8,
+          "generation": 3,
+          "tokens": 255783,
+          "valid": 8
+        },
+        {
+          "attempts": 8,
+          "generation": 4,
+          "tokens": 267676,
+          "valid": 6
+        }
+      ]
+    }
+  },
+  "invalid": [
+    "transfer-1-matched-4",
+    "transfer-2-reassigned-4",
+    "transfer-4-matched-4",
+    "transfer-5-reassigned-4"
+  ]
+}
