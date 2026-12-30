@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 try:
     from agent.skills import build_read_skill_response
 except ImportError:
-    def build_read_skill_response(skill_id: str, relative_path: Optional[str] = None):
+    def build_read_skill_response(*args, **kwargs):
         return {
             "success": False,
             "error": "Skills middleware unavailable",
@@ -34,20 +34,28 @@ class ReadSkillInput(BaseModel):
             "Path traversal (..) is rejected."
         ),
     )
+    offset: int = Field(0, ge=0, strict=True, description="Character position from next_offset.")
+    limit: int = Field(6000, ge=1, le=6000, strict=True, description="Maximum characters to read.")
+    version: Optional[str] = Field(None, description="Pass the prior page version when continuing.")
 
 
 @tool("read_skill", args_schema=ReadSkillInput)
-def read_skill_tool(skill_id: str, relative_path: Optional[str] = None) -> str:
+def read_skill_tool(
+    skill_id: str, relative_path: Optional[str] = None, offset: int = 0,
+    limit: int = 6000, version: Optional[str] = None,
+) -> str:
     """
     Read a platform or scientific-agent-skills package. Default is SKILL.md.
     Use when the Computational Biologist or the plan asks you to follow a skill.
     skill_id must match Available skills. Upstream collisions use sas_<id>.
     For progressive disclosure (nature_figure / nature_writing / nature_polishing, or thick database skills),
     call again with relative_path to load manifest.yaml, static/, or references/ files.
-    Returns JSON: success, skill_id, relative_path, content, source. Use list_skills for discovery.
+    Read up to 6000 characters within the response byte budget. For more of
+    this file, pass offset=next_offset and version from the prior response.
+    Stop at a null next_offset. Use list_skills to find other guides.
     """
     return json.dumps(
-        build_read_skill_response(skill_id, relative_path),
+        build_read_skill_response(skill_id, relative_path, offset, limit, version),
         ensure_ascii=False,
     )
 

@@ -2,7 +2,7 @@
 Human Protein Atlas (HPA) REST API client.
 
 Public API, no authentication required.
-Docs: https://www.proteinatlas.org/about/help/api
+Docs: https://www.proteinatlas.org/about/help/dataaccess
 
 The main search endpoint returns a JSON list of matching gene entries.
 Each entry has fields like Gene, Ensembl, Uniprot, Gene description,

@@ -5,13 +5,17 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Union
 
 
-def error_response(error_type: str, message: str, suggestion: Optional[str] = None) -> str:
+def error_response(
+    error_type: str, message: str, suggestion: Optional[str] = None, *, code: Optional[str] = None,
+) -> str:
     """Keep the legacy JSON envelope, including a null file_info on errors."""
     out: Dict[str, Any] = {
         "status": "error",
         "error": {"type": error_type, "message": message},
         "file_info": None,
     }
+    if code:
+        out["error"]["code"] = code
     if suggestion:
         out["error"]["suggestion"] = suggestion
     return json.dumps(out, ensure_ascii=False)

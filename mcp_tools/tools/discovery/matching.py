@@ -34,7 +34,7 @@ STOP = frozenset(
 ZH_FILLERS = ("有哪些", "有什么", "可以", "能够", "可用", "查询", "列出", "帮我", "请", "模型", "工具", "蛋白质", "蛋白", "新建", "生成", "创造", "自进化")
 
 
-def query_groups(query):
+def query_groups(query, *, extra_aliases=()):
     remaining = query.casefold().strip()
     # Keep compound IDs intact, but let hyphenated known descriptors such as
     # sequence-analysis follow the same AND matching as sequence analysis.
@@ -44,7 +44,7 @@ def query_groups(query):
             any(separator in remaining for separator in "_.") or ('-' in remaining and not descriptor_phrase)):
         return [(remaining,)]
     groups = []
-    for aliases in ALIASES:
+    for aliases in (*extra_aliases, *ALIASES):
         hits = []
         for alias in sorted(aliases, key=len, reverse=True):
             pattern = re.escape(alias)

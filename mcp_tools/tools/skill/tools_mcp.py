@@ -16,7 +16,10 @@ mcp = FastMCP("Venus_Skill_MCP")
 
 
 @mcp.tool(name="read_skill")
-def mcp_read_skill(skill_id: str, relative_path: Optional[str] = None) -> str:
+def mcp_read_skill(
+    skill_id: str, relative_path: Optional[str] = None, offset: int = 0,
+    limit: int = 6000, version: Optional[str] = None,
+) -> str:
     """Read a platform or scientific-agent-skills package file (default SKILL.md).
 
     Use the public ID from ``list_skills``: native and upstream packages share
@@ -28,10 +31,12 @@ def mcp_read_skill(skill_id: str, relative_path: Optional[str] = None) -> str:
     ``manifest.yaml``, ``references/legacy_guide.md``, or
     ``_shared_nature/core/ethics.md``.
 
-    Returns JSON: success, skill_id, relative_path, content, source. Use list_skills for discovery.
+    Read up to 6000 characters within the response byte budget. For more of
+    this file, pass offset=next_offset and version from the prior response.
+    Stop at a null next_offset. Use list_skills to find other guides.
     """
     return json.dumps(
-        build_read_skill_response(skill_id, relative_path),
+        build_read_skill_response(skill_id, relative_path, offset, limit, version),
         ensure_ascii=False,
     )
 

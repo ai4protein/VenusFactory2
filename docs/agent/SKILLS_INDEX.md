@@ -27,6 +27,24 @@ generated `.kimi-code/skills/` links using the same IDs. Online uses MCP reads
 instead of unrestricted built-in filesystem access. Reading a skill never
 automatically executes its scripts or enables a disabled computation tool.
 
+### Reading in small steps
+
+The native chat prompt starts with a discovery hint. Older graph planners
+get a bounded index of IDs for their existing checks. Discovery reads
+front matter only, up to 16 KiB per guide. Both tools cap the JSON payload
+at 8 KiB of UTF-8, before transport wrapping.
+
+1. Search with `list_skills(query="文献检索", limit=5)`. Descriptions appear
+   once in `items`. The compatibility fields `available_ids` and `skills`
+   carry IDs. Use `next_offset` for another page of matches.
+2. Call `read_skill(skill_id=...)` for the chosen guide. Use `relative_path`
+   for one referenced file. The optional `limit` is 1–6000 Unicode characters.
+3. Only if more text is needed, repeat the same ID and path with the returned
+   `next_offset` as `offset` and the returned `version`. The offset counts
+   Unicode characters, not bytes. The version checks the content of that
+   file. If it changes, discard earlier pages and restart without a version.
+   A null `next_offset` marks the last page. Concatenate without separators.
+
 ### Code ownership
 
 | Layer | Paths | Responsibility |

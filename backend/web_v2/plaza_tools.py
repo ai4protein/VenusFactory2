@@ -129,6 +129,13 @@ def _search_rows(result):
 
     outcome = search_outcome(result)
     if not outcome.items and not confirmed_empty(result):
+        try:
+            payload = json.loads(result) if isinstance(result, str) else result
+        except (ValueError, RecursionError):
+            payload = None
+        error = payload.get('error') if isinstance(payload, dict) else None
+        if isinstance(error, dict) and error.get('code') == 'rate_limited':
+            raise ValueError('Search provider rate limit reached. Retry later or choose another source.')
         raise ValueError('The search provider did not return a complete result. Please retry.')
     rows = [item if isinstance(item, dict) else {'result': item} for item in outcome.items]
     return rows, not outcome.ok

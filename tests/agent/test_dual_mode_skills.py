@@ -125,6 +125,38 @@ def test_online_mcp_read_skill_trusted_when_allowlisted():
     assert d.allowed is True
 
 
+@pytest.mark.asyncio
+async def test_skill_pagination_through_mcp_client_and_langchain():
+    from fastmcp import Client
+    from agent.skills import get_skill_content
+    from mcp_tools.tools.skill.tools_agent import list_skills_tool, read_skill_tool
+    from mcp_tools.tools.skill.tools_mcp import mcp
+
+    async with Client(mcp) as client:
+        async def call(name, args, other):
+            reply = await client.call_tool(name, args)
+            raw = reply.content[0].text
+            assert len(raw.encode()) <= 8192
+            assert json.loads(raw) == json.loads(await other.ainvoke(args))
+            return json.loads(raw)
+
+        listed = await call("list_skills", {"query": "绘制图表", "limit": 5}, list_skills_tool)
+        assert listed["success"] and listed["total"] > 0
+        resource = {"skill_id": "nature_figure", "limit": 1024}
+        pieces = []
+        while True:
+            page = await call("read_skill", resource, read_skill_tool)
+            assert page["success"] and page["content"]
+            pieces.append(page["content"])
+            if page["next_offset"] is None:
+                break
+            assert page["next_offset"] == sum(map(len, pieces))
+            resource.update(offset=page["next_offset"], version=page["version"])
+        assert len(pieces) > 1 and "".join(pieces) == get_skill_content("nature_figure")
+        stale = await call("read_skill", {**resource, "version": "0" * 64}, read_skill_tool)
+        assert not stale["success"] and "content" not in stale
+
+
 def test_mcp_server_mounts_skill_mcp():
     import mcp_tools.mcp_server as mcp_server
 

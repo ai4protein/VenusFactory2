@@ -1,11 +1,13 @@
 import json
 import logging
+import math
 import os
 import random
 import re
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +32,36 @@ except ImportError:
 from mcp_tools.tools.search.provider_status import provider_failed
 
 logger = logging.getLogger(__name__)
+
+_MAX_RETRY_WAIT = 5
+
+
+class _RateLimited(RuntimeError):
+    """The provider refused this request. The search has no result count."""
+
+
+def _retry_delay(response) -> int | None:
+    """Respect delay-seconds and HTTP-date without sleeping longer than the job allows."""
+    raw = (getattr(response, "headers", None) or {}).get("Retry-After")
+    if not isinstance(raw, str):
+        return 1
+    raw = raw.strip()
+    if raw.isascii() and raw.isdigit():
+        digits = raw.lstrip("0") or "0"
+        # Reject arbitrarily large integers before conversion.
+        if len(digits) > len(str(_MAX_RETRY_WAIT)):
+            return None
+        return max(1, int(digits))
+    if len(raw) <= 64:
+        try:
+            when = parsedate_to_datetime(raw)
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            return max(1, math.ceil((when - datetime.now(timezone.utc)).total_seconds()))
+        except (ValueError, TypeError, OverflowError):
+            pass
+    return 1
+
 
 class SemanticScholarAPIWrapper:
     """Wrapper for Semantic Scholar API."""
@@ -112,42 +144,25 @@ class SemanticScholarAPIWrapper:
 
     def request_api(self, path: str, params: dict) -> Any:
         """Make a request to the Semantic Scholar API."""
-        max_retries = 2
-        retry_delay = 1
-        max_wait = 5
-
-        for attempt in range(max_retries):
+        api_key = self.get_api_key()
+        headers = {"x-api-key": api_key} if api_key else {}
+        url = f"{self.SEMANTIC_BASE_URL}/{path}"
+        for attempt in range(2):
             try:
-                api_key = self.get_api_key()
-                headers = {"x-api-key": api_key} if api_key else {}
-                url = f"{self.SEMANTIC_BASE_URL}/{path}"
                 response = self.session.get(url, params=params, headers=headers, timeout=15)
-
-                if response.status_code == 429:
-                    if attempt < max_retries - 1:
-                        wait_time = min(retry_delay * (2 ** attempt), max_wait)
-                        logger.warning(f"Rate limited (429). Waiting {wait_time} seconds before retry {attempt + 1}/{max_retries}")
-                        time.sleep(wait_time)
-                        continue
-                    else:
-                        logger.error(f"Rate limited (429) after {max_retries} attempts.")
-                        return None
-
-                response.raise_for_status()
-                if not 200 <= response.status_code < 300:
+                if response.status_code != 429:
+                    response.raise_for_status()
+                    return response.json() if 200 <= response.status_code < 300 else None
+            except requests.exceptions.RequestException as exc:
+                response = getattr(exc, "response", None)
+                if getattr(response, "status_code", None) != 429:
+                    logger.warning("Semantic Scholar request failed.")
                     return None
-                return response.json()
 
-            except requests.exceptions.RequestException as e:
-                if getattr(getattr(e, "response", None), "status_code", None) == 429 and attempt < max_retries - 1:
-                    wait_time = min(retry_delay * (2 ** attempt), max_wait)
-                    logger.warning(f"Rate limited (429). Waiting {wait_time} seconds before retry {attempt + 1}/{max_retries}")
-                    time.sleep(wait_time)
-                    continue
-                logger.error("Semantic Scholar request failed.")
-                return None
-
-        return None
+            delay = _retry_delay(response)
+            if attempt or delay is None or delay > _MAX_RETRY_WAIT:
+                raise _RateLimited()
+            time.sleep(delay)
 
     def search(self, query: str, max_results: int = 5) -> list[dict[str, Any]]:
         """Keep the list-returning interface for legacy aggregators."""
@@ -246,6 +261,11 @@ def query_semantic_scholar(query: str, max_results: int = 5) -> str:
         elapsed_ms = int((time.perf_counter() - t0) * 1000)
         return query_success_response(json.dumps(payload, ensure_ascii=False),
                                       query_time_ms=elapsed_ms, source="semantic_scholar")
+    except _RateLimited:
+        return error_response(
+            "QueryError", "Semantic Scholar is temporarily rate limited.",
+            suggestion="Retry later or choose another literature source.", code="rate_limited",
+        )
     except Exception:
         return error_response(
             "QueryError", "The Semantic Scholar search could not be completed.",

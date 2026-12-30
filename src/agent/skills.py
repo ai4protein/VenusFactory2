@@ -12,6 +12,8 @@ registered as ``sas_<dirname>`` so the full upstream library stays addressable.
 from __future__ import annotations
 
 import functools
+import hashlib
+import json
 from pathlib import Path, PureWindowsPath
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -237,15 +239,38 @@ def resolve_skill_path(skill_id: str, relative_path: Optional[str] = None) -> Op
     return _contained_file(root, root / relative)
 
 
-def _read_skill_file(path: Path) -> str | None:
-    # Anchor the actual read to a configured root. A package/resource swapped
-    # for a symlink after resolution is rejected by openat(O_NOFOLLOW), not read.
-    from utils.scoped_files import read_bytes
+def _read_frontmatter(stream) -> bytes:
+    """Read only the optional header when building the index."""
+    lines = []
+    remaining = 16 * 1024
+    while remaining:
+        line = stream.readline(remaining)
+        if not line:
+            break
+        remaining -= len(line)
+        if not lines and not line.strip():
+            continue
+        if not lines and line.strip() != b"---":
+            break
+        lines.append(line)
+        if len(lines) > 1 and line.strip() == b"---":
+            return b"".join(lines)
+    # A guide without a complete, bounded header is still searchable by ID.
+    return b""
+
+
+def _read_skill_file(path: Path, *, header_only: bool = False) -> str | None:
+    # Both the index and the selected guide use the same scoped, no-follow read.
+    from utils.scoped_files import open_file, read_bytes
 
     for _, root in _skill_roots():
         if path.is_relative_to(root):
             try:
-                return read_bytes(root, path.relative_to(root).as_posix(), max_bytes=_MAX_SKILL_BYTES).decode("utf-8")
+                relative = path.relative_to(root).as_posix()
+                if header_only:
+                    with open_file(root, relative, max_bytes=_MAX_SKILL_BYTES) as stream:
+                        return _read_frontmatter(stream).decode("utf-8")
+                return read_bytes(root, relative, max_bytes=_MAX_SKILL_BYTES).decode("utf-8")
             except (OSError, ValueError, RuntimeError, UnicodeError):
                 return None
     return None
@@ -284,7 +309,7 @@ def get_skills_metadata() -> List[Dict[str, Any]]:
     for skill_id, pkg in sorted(id_map.items(), key=lambda kv: kv[0]):
         skill_md = pkg / "SKILL.md"
         path = resolve_skill_path(skill_id)
-        raw = _read_skill_file(path) if path is not None else None
+        raw = _read_skill_file(path, header_only=True) if path is not None else None
         if raw is None:
             continue
         meta = _parse_frontmatter(raw)
@@ -310,61 +335,31 @@ def get_skills_metadata() -> List[Dict[str, Any]]:
     return result
 
 
-def _format_skills_metadata_string(
-    *,
-    max_desc: int = 800,
-    sources: Optional[List[str]] = None,
-    max_desc_by_source: Optional[Dict[str, int]] = None,
-) -> str:
-    items = get_skills_metadata()
-    if sources is not None:
-        allow = set(sources)
-        items = [s for s in items if s.get("source") in allow]
-    if not items:
-        return "(No skills loaded.)"
-    lines = []
-    for s in items:
-        sid = s.get("skill_id", "")
-        desc = (s.get("description") or "")
-        src = s.get("source") or "venusfactory"
-        cap = max_desc
-        if max_desc_by_source and src in max_desc_by_source:
-            cap = max_desc_by_source[src]
-        if cap > 0 and len(desc) > cap:
-            desc = desc[: cap - 3] + "..."
-        ver = s.get("version") or ""
-        ver_bit = f" v{ver}" if ver else ""
-        src_bit = " [scientific]" if src == "scientific" else ""
-        lines.append(f"- **{sid}**{ver_bit}{src_bit} (skill_id: `{sid}`): {desc}")
-    return "\n".join(lines)
-
-
 @functools.lru_cache(maxsize=1)
 def get_skills_metadata_string() -> str:
-    """Format skills metadata for Expert CB/MLS prompts.
-
-    VF2 skills get longer descriptions; scientific reference skills stay compact
-    so the prompt does not explode with ~150 packages.
-    """
-    vf = _format_skills_metadata_string(sources=["venusfactory"], max_desc=800)
-    sas = _format_skills_metadata_string(sources=["scientific"], max_desc=120)
-    if sas.startswith("(No skills"):
-        return vf
-    return (
-        "## VenusFactory2 skills (tool-bound; prefer these for execution)\n"
-        f"{vf}\n\n"
-        "## Scientific-agent-skills reference (read-only knowledge; "
-        "use `read_skill`; upstream scripts/uv are NOT auto-executed)\n"
-        f"{sas}"
-    )
+    """Keep the legacy planner's ID check without putting descriptions in prompts."""
+    items = get_skills_metadata()
+    if not items:
+        return "(No skills loaded.)"
+    lines = [get_skills_catalog_for_agent()]
+    remaining = 6144 - len(lines[0].encode())
+    # The legacy skill-first check recognizes these literal skill_id markers.
+    for item in sorted(items, key=lambda row: row.get("source") != "venusfactory"):
+        line = "skill_id: `" + item["skill_id"] + "`"
+        cost = 1 + len(line.encode())
+        if cost > remaining:
+            break
+        remaining -= cost
+        lines.append(line)
+    return "\n".join(lines)
 
 
 @functools.lru_cache(maxsize=1)
 def get_skills_catalog_for_agent() -> str:
     """Discover skills on demand instead of embedding the reference library."""
-    return ("Skills are reference workflows, not proof that a tool is executable. "
-            "Search list_skills(query=task, limit=10), then read_skill(skill_id) for the selected guide. "
-            "Use relative_path only for a needed reference. Check live tool availability separately.")
+    return ("Skills are reference workflows. Check tool access. Use list_skills(query=task) "
+            "then read_skill(skill_id). To continue, reuse relative_path and version "
+            "with offset=next_offset until null.")
 
 
 def get_skill_content(skill_id: str, relative_path: Optional[str] = None) -> Optional[str]:
@@ -383,11 +378,29 @@ def list_skill_ids() -> List[str]:
     return [m["skill_id"] for m in get_skills_metadata()]
 
 
+_MAX_PAGE_BYTES = 8192
+_MAX_PAGE_CHARS = 6000
+
+
+def _response_size(response: Dict[str, Any]) -> int:
+    """Measure the same UTF-8 JSON payload both tool adapters send."""
+    return len(json.dumps(response, ensure_ascii=False).encode("utf-8"))
+
+
 def build_read_skill_response(
     skill_id: str,
     relative_path: Optional[str] = None,
+    offset: int = 0,
+    limit: int = _MAX_PAGE_CHARS,
+    version: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Shared JSON envelope for Expert (LangChain) and Agent (MCP) read_skill."""
+    """Return a resumable, byte-bounded page with Unicode character offsets."""
+    if (type(offset) is not int or not 0 <= offset <= _MAX_SKILL_BYTES
+            or type(limit) is not int or not 1 <= limit <= _MAX_PAGE_CHARS
+            or (version is not None and (not isinstance(version, str) or len(version) != 64))):
+        return {"success": False, "error": "Use a nonnegative offset, limit 1–6000 and the returned version."}
+    if relative_path is not None and (not isinstance(relative_path, str) or len(relative_path) > 1024):
+        return {"success": False, "error": "Use a relative resource path up to 1024 characters."}
     root = _package_root(skill_id)
     if root is None:
         return {
@@ -396,43 +409,88 @@ def build_read_skill_response(
             "next_step": "Search list_skills(query=task, limit=10), then read the selected skill_id.",
         }
     content = get_skill_content(skill_id, relative_path)
-    rel = relative_path or "SKILL.md"
     if content is None:
         return {
             "success": False,
             "error": "Could not read the requested skill resource.",
             "skill_id": skill_id,
-            "relative_path": rel,
             "next_step": "Use a relative resource path from the selected guide, or search list_skills.",
         }
+    current = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    if version is not None and version != current:
+        return {"success": False, "error": "Guide changed. Restart at offset 0 without a version."}
+    if offset > len(content):
+        return {"success": False, "error": "Offset exceeds the length of the selected resource."}
+
     sas = _scientific_skills_dir()
-    return {
-        "success": True,
-        "skill_id": skill_id,
-        "relative_path": rel,
-        "content": content,
+    result = {
+        "success": True, "skill_id": skill_id, "relative_path": relative_path or "SKILL.md",
         "source": "scientific" if sas is not None and root.is_relative_to(sas) else "venusfactory",
+        "version": current, "offset": offset, "total_chars": len(content),
     }
+
+    def page(end: int) -> Dict[str, Any]:
+        return {**result, "next_offset": end if end < len(content) else None, "content": content[offset:end]}
+
+    end = min(offset + limit, len(content))
+    candidate = page(end)
+    if _response_size(candidate) <= _MAX_PAGE_BYTES:
+        return candidate
+    # Escapes, punctuation and multi-byte characters cost different amounts.
+    # Split only at character boundaries and never return an empty continuation.
+    lo, hi = offset, end - 1
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if _response_size(page(mid)) <= _MAX_PAGE_BYTES:
+            lo = mid
+        else:
+            hi = mid - 1
+    if lo == offset:
+        return {"success": False, "error": "Use a shorter resource path."}
+    return page(lo)
+
+
+# Skill discovery vocabulary is deliberately separate from executable-tool matching.
+_SKILL_ALIASES = (
+    ("citation", "bibliography", "reference", "引用", "参考文献"),
+    ("literature", "article", "paper", "bibliographic", "文献检索", "检索文献", "搜文献",
+     "查文献", "找文献", "文献", "查论文", "找论文", "搜论文", "论文"),
+    ("database", "databases", "数据库检索", "数据库"),
+    ("figure", "chart", "plotting", "visualization", "绘制图表", "可视化", "绘图", "图表", "作图"),
+    ("writing", "写作", "撰写"),
+    ("polishing", "proofreading", "润色"),
+)
 
 
 def build_list_skills_response(query: str = "", limit: int = 10, offset: int = 0) -> Dict[str, Any]:
-    """Bounded bilingual skill index; file contents are read only on selection."""
+    """One summary per result. Resume at the returned offset, even for byte-limited pages."""
     from mcp_tools.tools.discovery.matching import query_groups, relevance
-    if not isinstance(query, str) or len(query) > 200 or type(limit) is not int or not 1 <= limit <= 30 or type(offset) is not int or offset < 0:
+
+    if (not isinstance(query, str) or len(query) > 200 or type(limit) is not int
+            or not 1 <= limit <= 30 or type(offset) is not int or offset < 0):
         return {"success": False, "error": "Use query up to 200 characters, limit 1–30 and a nonnegative offset."}
-    groups = query_groups(query)
+    groups = query_groups(query, extra_aliases=_SKILL_ALIASES)
     found = []
     for item in get_skills_metadata():
         name = item["skill_id"]
         description = str(item.get("description", ""))
         score = relevance(groups, name, name + " " + description)
         if score is not None:
-            found.append((score, name, {"skill_id": name, "description": description[:180], "source": item.get("source", "venusfactory")}))
+            found.append((score, name, {"skill_id": name, "description": description[:180],
+                                        "source": item.get("source", "venusfactory")}))
     found.sort(key=lambda row: (-row[0], row[1]))
-    page = [row[2] for row in found[offset:offset+limit]]
-    return {"success": True, "items": page, "skills": "\n".join(row["skill_id"] + ": " + row["description"] for row in page),
-            "available_ids": [row["skill_id"] for row in page], "total": len(found),
-            "next_offset": offset + limit if offset + limit < len(found) else None}
+    page = [row[2] for row in found[offset:offset + limit]]
+    while True:
+        ids = [row["skill_id"] for row in page]
+        end = offset + len(page)
+        # Retain the two legacy ID views without duplicating descriptions.
+        result = {"success": True, "items": page, "skills": "\n".join(ids), "available_ids": ids,
+                  "total": len(found), "next_offset": end if end < len(found) else None}
+        if _response_size(result) <= _MAX_PAGE_BYTES:
+            return result
+        if len(page) < 2:
+            return {"success": False, "error": "Skill metadata is too large for one page."}
+        page.pop()
 
 
 def invalidate_skills_cache() -> None:
