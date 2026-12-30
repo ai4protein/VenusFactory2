@@ -1,6 +1,10 @@
 const isChinese = () => globalThis.location?.pathname.startsWith("/zh/");
 
 const submissionHints = {
+  provider: {
+    en: "The model provider is rate limiting requests. Try again shortly. Your allowance is unchanged.",
+    zh: "模型服务正在限流，请稍后重试。本次未扣减对话额度。",
+  },
   origin: {
     en: "Could not verify this page’s origin. Open the workspace directly and try again.",
     zh: "无法验证此页面的来源。请直接打开本站工作区后重试。",
@@ -67,5 +71,6 @@ export async function readResponseError(response: Response, quota?: (payload: un
   } catch {
     return response.headers.get("Content-Type")?.includes("json") ? fallback : text.trim();
   }
+  if (response.status === 429 && data?.detail?.code === "AGENT_MODEL_RATE_LIMIT") return submissionHint("provider");
   return quota?.(data) || apiMessage(data?.detail) || apiMessage(data?.error) || apiMessage(data) || fallback;
 }

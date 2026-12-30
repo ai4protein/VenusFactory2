@@ -42,6 +42,7 @@ class SessionStateResponse(BaseModel):
     kimi_plan_mode: bool = False
     execution: dict[str, Any] | None = None
     agent_last_outcome: str = ""
+    agent_failure_code: str = ""
     agent_context: dict[str, Any] | None = None
     active_run: dict[str, Any] | None = None
     event_cursor: str = ""

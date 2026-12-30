@@ -186,6 +186,8 @@ export function useChatModels({ chatMode, isLocalMode, lang, t }: ModelView) {
   const nativeUnavailable = registryModels.find(m => isKimiEngineModel(m))?.disabled;
   const agentBlockedReason = agentPicker === "unbound"
     ? (lang === "zh" ? "此对话未保存模型配置。请新建对话。" : "No saved model settings. Start a new chat.")
+    : agentPicker === "paused"
+    ? (lang === "zh" ? "模型服务限流，稍后自动检查可用性。" : "Rate limited. Availability will refresh shortly.")
     : agentPicker === "retired"
     ? (lang === "zh" ? "原模型或执行器暂不可用。" : "The original model or harness is unavailable.")
     : agentPicker === "error"

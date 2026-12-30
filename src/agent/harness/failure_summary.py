@@ -7,6 +7,21 @@ from pathlib import Path
 from .context_limit_error import is_context_limit
 
 
+PUBLIC_FAILURE_MESSAGES = {
+    "context_limit": "The model request exceeded its context window.",
+    "model_call_budget_exhausted": "This run reached its model request limit.",
+    "upstream_rate_limited": "Model provider returned 429 (rate limited). Please try again later.",
+    "upstream_timeout": "Model response timed out. Please retry.",
+    "model_unavailable": "Model temporarily unavailable. Choose another model or retry later.",
+    "model_access_401": "Model provider authentication failed (401).",
+    "model_access_403": "Model provider access denied (403).",
+    "model_response_invalid": "Model returned an incomplete response. Please retry.",
+    "model_response_empty": "The model returned no answer. Please retry or choose another model.",
+    "model_response_refused": "The model declined this request.",
+    "model_protocol_incompatible": "Model request is incompatible with the selected harness.",
+}
+
+
 def public_failure(path, fallback="runtime_error"):
     code = fallback
     try:
@@ -58,20 +73,7 @@ def public_failure(path, fallback="runtime_error"):
         if row.get("event") == "policy_rejected":
             code = "model_protocol_incompatible"
             break
-    messages = {
-        "context_limit": "The model request exceeded its context window.",
-        "model_call_budget_exhausted": "This run reached its model request limit.",
-        "upstream_rate_limited": "Model provider returned 429 (rate limited). Please try again later.",
-        "upstream_timeout": "Model response timed out. Please retry.",
-        "model_unavailable": "Model temporarily unavailable. Choose another model or retry later.",
-        "model_access_401": "Model provider authentication failed (401).",
-        "model_access_403": "Model provider access denied (403).",
-        "model_response_invalid": "Model returned an incomplete response. Please retry.",
-        "model_response_empty": "The model returned no answer. Please retry or choose another model.",
-        "model_response_refused": "The model declined this request.",
-        "model_protocol_incompatible": "Model request is incompatible with the selected harness.",
-    }
-    return {"code": code, "message": messages.get(code, "Agent turn did not complete: " + fallback)}
+    return {"code": code, "message": PUBLIC_FAILURE_MESSAGES.get(code, "Agent turn did not complete: " + fallback)}
 
 
 def research_failure(path, error):

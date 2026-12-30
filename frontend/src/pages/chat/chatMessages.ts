@@ -224,7 +224,8 @@ export function agentFailureHint(code: string | undefined, zh: boolean): string 
   switch (code) {
     case "model_response_empty": return zh ? "模型没有返回正文。消息已保留。" : "The model returned no answer. Your message is saved.";
     case "model_response_refused": return zh ? "模型拒绝了这次请求。" : "The model declined this request.";
-    case "upstream_rate_limited": return copy.errHintRate;
+    case "upstream_rate_limited": return zh ? "模型服务限制了这次请求。可在此对话重试，或新建对话选择其他模型。" : "The model provider rate limited this request. Retry here or choose another model in a new chat.";
+    case "model_protocol_incompatible": return zh ? "模型与执行器不兼容，请新建对话更换模型。" : "The model and harness are incompatible. Start a new chat to change models.";
     case "upstream_timeout": return copy.errHintTimeout;
     case "model_access_401": return copy.errHintAuth;
     case "model_access_403": return copy.errHintForbidden;

@@ -70,10 +70,18 @@ export function sessionMatches(query: string, ...fields: Array<string | undefine
 }
 
 
-export type ExecutionChoice = { harness: string; model_id: string; ready: boolean; reasons: string[] };
+export type ExecutionChoice = { harness: string; model_id: string; ready: boolean; reasons: string[]; retry_after?: number };
+
+export function modelPause(choice?: ExecutionChoice): number {
+  if (!choice || choice.ready || choice.reasons.length !== 1 || choice.reasons[0] !== "upstream_rate_limited") return 0;
+  const seconds = choice.retry_after ?? 0;
+  return Number.isInteger(seconds) && seconds > 0 && seconds <= 3600 ? seconds : 0;
+}
+
 export function modelAvailability(choices: ExecutionChoice[], harness: string, modelId: string, zh: boolean) {
   const choice = choices.find(c => c.harness === harness && c.model_id === modelId);
   if (choice?.ready) return { ready: true, label: "" };
+  if (modelPause(choice)) return { ready: false, label: zh ? "模型服务限流" : "Rate limited" };
   const reasons = choice?.reasons || [];
   const label = reasons.includes("credential_unavailable") ? (zh ? "未配置 Key" : "No API key")
     : reasons.includes("free_model_required") ? (zh ? "付费模型" : "Paid model")
@@ -116,8 +124,8 @@ export function modelName(model: { label?: string; model?: string; id?: string }
 export function visibleExecutionModels<T extends { id: string }>(models: T[], choices: ExecutionChoice[], harness: string, online: boolean): T[] {
   return models.filter(model => {
     const pair = choices.find(c => c.harness === harness && c.model_id === model.id);
-    // Local menus reflect configured credentials; online menus show usable pairs only.
-    return Boolean(pair && (online ? pair.ready : !pair.reasons.includes('credential_unavailable')));
+    // Keep a temporary pause visible. Never expose an unconfigured online route.
+    return Boolean(pair && (online ? pair.ready || modelPause(pair) > 0 : !pair.reasons.includes('credential_unavailable')));
   });
 }
 

@@ -119,3 +119,100 @@ def test_admitted_session_uses_original_release_after_activation(client, monkeyp
     assert ask("second").status_code == 200
     assert states["second"]["agent_execution"]["runtime"]["version"] == "2.0.0"
     assert "paths" not in agent_execution.public_execution(states["first"])
+
+
+@pytest.mark.parametrize("code", [
+    "upstream_rate_limited", "upstream_timeout", "model_response_empty",
+    "model_access_401", "model_access_403", "model_unavailable", "model_response_invalid",
+])
+def test_public_failure_survives_worker_to_http_reload(code, tmp_path):
+    from agent.harness.failure_summary import public_failure
+    from agent.session_store import SqliteBackend, persistable_state
+    from backend.web_v2.chat_api._shared import _agent_failure_code
+
+    state = {"status": "error", "agent_failure_code": code}
+    path = str(tmp_path / "sessions.db")
+
+    def close(store):
+        if hasattr(store, "close"):
+            store.close()
+        else:
+            store._get_conn().close()
+            store._conn.close()
+
+    writer = SqliteBackend(path)
+    writer.upsert("unit", "fixture", persistable_state(state))
+    close(writer)
+    reader = SqliteBackend(path)
+    try:
+        assert _agent_failure_code(reader.load("unit")) == code
+    finally:
+        close(reader)
+    assert _agent_failure_code({**state, "status": "completed"}) == ""
+    # Jobs completed by earlier workers persisted the public message alone.
+    message = public_failure(tmp_path / "absent.jsonl", code)["message"]
+    assert _agent_failure_code({"status": "error", "error": message}) == code
+    assert _agent_failure_code({"status": "error", "error": message + " more"}) == "agent_failed"
+    assert _agent_failure_code({"status": "error", "agent_failure_code": "untrusted"}) == "agent_failed"
+
+
+def test_throttle_stops_new_admission_but_preserves_replay_and_bound_retry(client, monkeypatch):
+    http, states = client
+    catalog = "/api/chat/agent-execution-options"
+    options = http.get(catalog).json()
+    selected = options["default"]
+    model = selected["model_id"]
+    assert next(m["free"] for m in options["models"] if m["id"] == model)
+    url = "/api/chat/sessions/old/messages/stream"
+    retry = "/api/chat/sessions/old/messages/retry/stream"
+    payload = {"text": "Check the local index", "execution": selected}
+    headers = {"Idempotency-Key": "first-request"}
+    assert http.post(url, json=payload, headers=headers).status_code == 200
+    binding = states["old"]["agent_execution"]
+    assert http.get("/api/quota").json()["used"] == 1
+    clock = [10_000.]
+    monkeypatch.setattr(agent_execution, "_clock", lambda: clock[0])
+    agent_execution.note_rate_limit(binding)
+    limited = http.get(catalog).json()
+    unavailable = [row for row in limited["combinations"] if row["model_id"] == model]
+    assert len(unavailable) == 4
+    assert all(not c["ready"] and c["retry_after"] == 60
+               and "upstream_rate_limited" in c["reasons"] for c in unavailable)
+    assert not next(m["ready"] for m in limited["models"] if m["id"] == model)
+    assert limited["default"]["model_id"] != model
+    assert next(m["free"] and m["ready"] for m in limited["models"]
+                if m["id"] == limited["default"]["model_id"])
+    assert http.post(url, json=payload, headers=headers).status_code == 200
+    assert http.post(retry).status_code == 429
+    clock[0] += 1.5
+    second = "/api/chat/sessions/second/messages/stream"
+    blocked = http.post(second, json=payload)
+    assert blocked.status_code == 429
+    assert blocked.headers["retry-after"] == "59"
+    assert blocked.json()["detail"]["code"] == "AGENT_MODEL_RATE_LIMIT"
+    assert "agent_execution" not in states["second"]
+    assert http.get("/api/quota").json()["used"] == 1
+    assert http.post(second, json={**payload, "execution": limited["default"]}).status_code == 200
+    assert http.post(url, json={**payload, "execution": limited["default"]}).status_code == 409
+    clock[0] += 58.5
+    assert http.get(catalog).json()["default"] == selected
+    assert http.post(retry).status_code == 200
+    assert states["old"]["agent_execution"] == binding
+    assert http.get("/api/quota").json()["used"] == 2
+
+
+def test_cooldown_is_online_only_and_all_models_may_be_limited(client, monkeypatch):
+    http, _ = client
+    url = "/api/chat/agent-execution-options"
+    opts = http.get(url).json()
+    for model in opts["models"]:
+        if model["ready"]:
+            assert model["free"]
+            selected = {**opts["default"], "model_id": model["id"]}
+            binding, _ = agent_execution.admit({}, selected)
+            agent_execution.note_rate_limit(binding)
+    assert not any(pair["ready"] for pair in http.get(url).json()["combinations"])
+    assert http.get("/api/quota").json()["used"] == 0
+    monkeypatch.setenv("WEBUI_V2_MODE", "local")
+    assert agent_execution.active_rate_limits() == {}
+    assert any(c["ready"] for c in http.get(url).json()["combinations"])

@@ -58,7 +58,7 @@ import { AttachedFiles, ComposerFilePicker, type AttachmentPanel } from "./chat/
 import { type WorkspaceFile } from "../lib/workspaceApi";
 import { persistChatMode, type ChatMode } from "../lib/useModelRegistry";
 import { useChatTimeline } from "./chat/useChatTimeline";
-import { readFailure } from "../lib/responseError";
+import { readFailure, submissionHint } from "../lib/responseError";
 import { SessionReadError } from "./chat/SessionReadError";
 import { useChatRecovery } from "./chat/useChatRecovery";
 import { useChatQuota } from "./chat/useChatQuota";
@@ -825,6 +825,9 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
     && !startingTurn && !pendingTurn && !agentWorking && !isWaitingForInteraction
     && ["error", "failed"].includes(snapshot.status) && snapshot.history.some(item => item.role === "user")
     ? agentFailureHint(snapshot.agent_failure_code, lang === "zh") : undefined;
+  const providerPaused = Boolean(failedTurn && snapshot?.agent_failure_code === "upstream_rate_limited");
+  const sameFailure = (failedTurn && /model returned no answer/i.test(error))
+    || (providerPaused && /model provider returned 429/i.test(error));
   const composerHint = agentBlockedReason || modelSwitchNotice || undefined;
   // Report route IDs are job IDs. Link to an existing chat rather than using a
   // report identifier to read or write a chat notebook.
@@ -856,7 +859,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
           <div className="timeline-column">
             <div className="chat-notice-stack" ref={setNoticeTarget}>
               <QuotaNotice quota={chatQuota} lang={lang} />
-              {error && !isDailyQuotaMessage(error) && !(failedTurn && /model returned no answer/i.test(error)) && <ChatNotice lang={lang} message={/exceeds 10 MB|超过 10 MB|Each file must be 10 MB|turn limit|轮上限|message is too long|消息太长/i.test(error) ? error : friendlyErrorHint(error, t)} onDismiss={dismissError} />}
+              {error && !isDailyQuotaMessage(error) && !sameFailure && <ChatNotice lang={lang} message={/exceeds 10 MB|超过 10 MB|Each file must be 10 MB|turn limit|轮上限|message is too long|消息太长/i.test(error) ? error : friendlyErrorHint(error, t)} onDismiss={dismissError} />}
             </div>
             <div className="timeline-wrap" ref={timelineRef} onScroll={rememberScroll}>
             {isNewChat && <NewChatStart scientistIntro={!workspaceEnabled && routeMode === "science_agent" && workspaceParams.get("topic") === "scientist"} scientistAvailable={workspaceEnabled} mode={routeMode} lang={lang} onChange={next => navigate(newChatLocation(lang, next, freshDraftId || browserUuid()), { replace: true })}/>}
@@ -920,6 +923,7 @@ function ChatWorkspace({ workspaceEnabled }: { workspaceEnabled: boolean }) {
                   <div className="agent-execution-controls" hidden={researcherMode || chatMode !== "science_agent"}>
                     <AgentExecutionPicker
                       online={!isLocalMode} value={agentExecution}
+                      rateLimited={providerPaused || error === submissionHint("provider")}
                       onChange={(next, userInitiated = true) => {
                         if (userInitiated) modeChoiceRevision.current += 1;
                         setAgentExecution(next);

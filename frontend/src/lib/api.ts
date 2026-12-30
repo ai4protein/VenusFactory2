@@ -7,7 +7,7 @@ export type AgentExecutionSelection = { harness: string; model_id: string };
 export type AgentExecutionOptions = {
   default: AgentExecutionSelection;
   shared_default_model: string;
-  combinations: Array<{ harness: string; model_id: string; ready: boolean; reasons: string[] }>;
+  combinations: Array<{ harness: string; model_id: string; ready: boolean; reasons: string[]; retry_after?: number }>;
   models: Array<{ id: string; label: string; provider: string; model: string; ready: boolean; free?: boolean }>;
   harnesses: Array<{ id: string; label: string; ready: boolean; reason?: string; model_catalog: string }>;
 };
@@ -32,7 +32,9 @@ export async function getAgentExecutionOptions(signal?: AbortSignal): Promise<Ag
       || !Array.isArray(data.models) || !data.models.every(item => record(item)
         && [item.id, item.label, item.provider, item.model].every(value => typeof value === "string") && typeof item.ready === "boolean")
       || !Array.isArray(data.combinations) || !data.combinations.every(item => record(item)
-        && typeof item.harness === "string" && typeof item.model_id === "string" && typeof item.ready === "boolean" && strings(item.reasons))) {
+        && typeof item.harness === "string" && typeof item.model_id === "string" && typeof item.ready === "boolean" && strings(item.reasons)
+        && (item.retry_after === undefined || (typeof item.retry_after === "number" && Number.isInteger(item.retry_after)
+          && item.retry_after >= 1 && item.retry_after <= 3600)))) {
       throw new Error("Invalid model options response");
     }
     return data as AgentExecutionOptions;

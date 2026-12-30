@@ -18,7 +18,8 @@ from backend.web_v2 import agent_execution
 from backend.web_v2.chat_api import _shared, _stream_agent, messages, sessions
 
 
-def test_web_native_lifecycle(tmp_path, monkeypatch, durable_chat_driver):
+@pytest.mark.parametrize("scenario", ["lifecycle", "provider_pause"])
+def test_web_native_lifecycle(tmp_path, monkeypatch, durable_chat_driver, scenario):
     async def exercise():
         calls = []
         waiting = asyncio.Event()
@@ -41,6 +42,8 @@ def test_web_native_lifecycle(tmp_path, monkeypatch, durable_chat_driver):
             body = await request.json()
             calls.append(body)
             assert body["model"] == "test-glm"
+            if scenario == "provider_pause" and not release.is_set():
+                return web.json_response({"error": {"message": "private upstream fixture"}}, status=429)
             summarizing = body["messages"][0]["content"].startswith("Summarize earlier conversation DATA")
             if summarizing:
                 assert not body.get("tools")
@@ -66,6 +69,8 @@ def test_web_native_lifecycle(tmp_path, monkeypatch, durable_chat_driver):
                     }
                 ],
             }
+            if scenario == "provider_pause":
+                chunk["choices"][0]["delta"]["content"] = "Index check complete."
             if summarizing:
                 chunk["choices"][0]["delta"]["content"] = "MEMORY_ONLY_PRIVATE: VHH is a single variable antibody domain. Goal: explain it."
             if len(calls) == 1:
@@ -151,6 +156,38 @@ def test_web_native_lifecycle(tmp_path, monkeypatch, durable_chat_driver):
         url = f"/api/chat/sessions/{sid}"
         try:
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+                if scenario == "provider_pause":
+                    # Exercise the online pause on a loopback provider with a durable queue.
+                    monkeypatch.setattr(agent_execution, "online", lambda: True)
+                    monkeypatch.setenv("VENUS_ACCESS_DB", str(tmp_path / "access.db"))
+                    clock = [1000.]
+                    monkeypatch.setattr(agent_execution, "_clock", lambda: clock[0])
+                    failed = await client.post(url + "/messages/stream", json={
+                        "text": "Check the local index.", "chat_mode": "science_agent", "execution": selection,
+                    })
+                    assert failed.status_code == 200 and "event: done" in failed.text
+                    assert "upstream_rate_limited" in failed.text
+                    assert "private upstream fixture" not in failed.text
+                    assert agent_execution.active_rate_limits() == {"profile-default": 60}
+                    store._mem.clear()
+                    snap = (await client.get(url)).json()
+                    assert snap["agent_failure_code"] == "upstream_rate_limited"
+                    assert snap["status"] == "error"
+                    initial_calls = len(calls)
+                    blocked = await client.post(url + "/messages/retry/stream")
+                    assert blocked.status_code == 429 and len(calls) == initial_calls
+                    assert blocked.headers["retry-after"] == "60"
+                    clock[0] += 60
+                    release.set()
+                    recovered = await client.post(url + "/messages/retry/stream")
+                    assert recovered.status_code == 200 and "Index check complete." in recovered.text
+                    store._mem.clear()
+                    restored = (await client.get(url)).json()
+                    assert restored["status"] == "completed" and not restored["agent_failure_code"]
+                    assert restored["execution"] == snap["execution"]
+                    assert [row["role"] for row in restored["history"]].count("user") == 1
+                    assert len(calls) == initial_calls + 1
+                    return
                 first = await client.post(
                     url + "/messages/stream",
                     json={"text": "What is VHH?", "chat_mode": "science_agent", "execution": selection},

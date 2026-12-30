@@ -360,16 +360,14 @@ def _agent_failure_code(state: dict[str, Any]) -> str:
     """Expose a stable category after refresh, never a raw runtime/provider error."""
     if state.get("status") not in ("failed", "error"):
         return ""
+    from agent.harness.failure_summary import PUBLIC_FAILURE_MESSAGES
+
     code = state.get("agent_failure_code")
-    if code in (
-        "model_response_empty", "model_response_refused", "upstream_timeout",
-        "upstream_rate_limited", "model_call_budget_exhausted", "context_limit",
-        "model_response_invalid", "model_unavailable", "model_access_401", "model_access_403",
-    ):
+    if isinstance(code, str) and code in PUBLIC_FAILURE_MESSAGES:
         return code
-    if state.get("error") == "The model returned no answer. Please retry or choose another model.":
-        return "model_response_empty"
-    return "agent_failed"
+    # Older workers saved only the public message. Match whole messages only.
+    return next((key for key, text in PUBLIC_FAILURE_MESSAGES.items()
+                 if text == state.get("error")), "agent_failed")
 
 
 def _snapshot(state: dict[str, Any]) -> dict[str, Any]:

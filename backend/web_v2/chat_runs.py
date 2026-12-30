@@ -58,7 +58,7 @@ def response(q, identity, owner, sid, cursor=''):
 async def submit(state, request, payload=None, *, retry=False, interaction=None):
     from .chat_api._hooks_runtime import _get_lock, _session_store, _set_cancel
     from .chat_api._shared import _consume_online_chat_quota_or_429, _extract_client_ip, _session_owner_key_for_request
-    from .agent_execution import admit
+    from .agent_execution import admit, check_rate_limit
     from .agent_context import ContextPolicy, ContextLimit, check_admission
     from .science_goals import service
     if payload and payload.chat_mode not in (None,'science_agent'):raise HTTPException(422,'Agent execution cannot be selected for Scientist mode')
@@ -99,6 +99,7 @@ async def submit(state, request, payload=None, *, retry=False, interaction=None)
             binding,_=await asyncio.to_thread(admit,state,selection)
             profile=binding['profile']
             check_admission(state,text,ContextPolicy.load(),profile['model']['context_tokens'],profile['budget']['output_tokens'],retry=retry or bool(interaction),lang=lang)
+            await asyncio.to_thread(check_rate_limit, binding)
             await _consume_online_chat_quota_or_429(request,sid)
             await _set_cancel(sid,False)
             state.update(agent_execution=binding,client_ip=_extract_client_ip(request),owner_key=owner,user_lang=lang,status='queued')

@@ -80,6 +80,7 @@ class AccessStore:
             CREATE TABLE IF NOT EXISTS admins(id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, active INTEGER NOT NULL, created REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS admin_sessions(token_hash TEXT PRIMARY KEY, admin_id TEXT NOT NULL, expires REAL NOT NULL);
             CREATE TABLE IF NOT EXISTS attempts(subject TEXT NOT NULL, at REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS agent_model_pauses(model_id TEXT PRIMARY KEY, expires REAL NOT NULL);
             CREATE INDEX IF NOT EXISTS attempts_at ON attempts(subject,at);
             CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY, at REAL NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS science_slots(scope TEXT PRIMARY KEY, ip TEXT NOT NULL, visitor TEXT NOT NULL, grant_id TEXT, expires REAL NOT NULL);
@@ -186,6 +187,19 @@ class AccessStore:
             bucket = 'base' if status['base_remaining'] > 0 else 'extra'
             c.execute('INSERT INTO admissions VALUES(?,?,?,?,?,?,?,?)',(scope,day,ip,visitor,grant['id'] if grant else None,bucket,mode,now))
             return True
+
+    def pause_agent_model(self, model_id, now, duration):
+        """Share a short pause across the API and workers that use the same free catalog."""
+        with self.connect(True) as c:
+            c.execute('DELETE FROM agent_model_pauses WHERE expires<=?', (now,))
+            c.execute('''INSERT INTO agent_model_pauses(model_id,expires) VALUES (?,?)
+                         ON CONFLICT(model_id) DO UPDATE SET expires=MAX(expires,excluded.expires)''',
+                      (model_id, now + duration))
+
+    def agent_model_pauses(self, now):
+        with self.connect() as c:
+            rows = c.execute('SELECT model_id,expires FROM agent_model_pauses WHERE expires>?', (now,))
+            return {row['model_id']: math.ceil(row['expires'] - now) for row in rows}
 
     def science_slot(self, scope, ip, visitor, address='', key=''):
         with self.connect(True) as c:

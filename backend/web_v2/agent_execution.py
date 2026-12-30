@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
+import sqlite3
+from time import time as _clock
 from dataclasses import replace
 from pathlib import Path
 
@@ -35,6 +38,47 @@ def runtime_paths():
     return default_runtimes(ROOT)
 
 
+# A local backoff window, independent of the visitor's daily conversation allowance.
+_MODEL_PAUSE_SECONDS = 60
+
+
+def note_rate_limit(binding):
+    """Record only the admitted model alias on an observed online provider 429."""
+    if not online():
+        return
+    from .online_access import AccessStore
+    try:
+        AccessStore().pause_agent_model(binding["selection"]["model_id"], _clock(), _MODEL_PAUSE_SECONDS)
+    except (OSError, sqlite3.Error):
+        # The original failure and the user's text must still reach session storage.
+        logging.getLogger(__name__).warning("Unable to record Agent provider backoff")
+
+
+def active_rate_limits():
+    if not online():
+        return {}
+    from .online_access import AccessStore
+    try:
+        return AccessStore().agent_model_pauses(_clock())
+    except (OSError, sqlite3.Error):
+        logging.getLogger(__name__).warning("Unable to read Agent provider backoff")
+        return {}
+
+
+def check_rate_limit(binding):
+    """Check a submitted binding only. A replay of the same request can still attach."""
+    if not online():
+        return
+    delay = active_rate_limits().get(binding["selection"]["model_id"])
+    if delay:
+        from fastapi import HTTPException
+        raise HTTPException(429, {
+            "code": "AGENT_MODEL_RATE_LIMIT",
+            "message": f"Model provider rate limit. Retry in {delay} seconds.",
+            "retry_after": delay,
+        }, headers={"Retry-After": str(delay)})
+
+
 def options():
     cat = catalog()
     public = cat.public(runtime_paths())
@@ -45,6 +89,11 @@ def options():
         "claude-code": "Claude Code",
     }
     combinations = [c for c in public["combinations"] if c["harness"] in names]
+    pauses = active_rate_limits()
+    for pair in combinations:
+        delay = pauses.get(pair["model_id"])
+        if delay and pair["ready"]:
+            pair.update(ready=False, reasons=["upstream_rate_limited"], retry_after=delay)
     harnesses = []
     for name, label in names.items():
         if cat.enabled_harnesses is not None and name not in cat.enabled_harnesses:

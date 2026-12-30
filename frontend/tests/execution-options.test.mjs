@@ -78,3 +78,48 @@ test('a stalled options endpoint times out and the next load succeeds', async t 
   globalThis.fetch = async () => Response.json(catalog);
   assert.deepEqual(await getAgentExecutionOptions(), catalog);
 });
+
+test('only a provider pause allows a disabled online model to remain visible', async () => {
+  const { modelAvailability, preferredModel, visibleExecutionModels, modelPause } = await import('../src/lib/researchUi.ts');
+  const models = [{ id: 'first', free: true }, { id: 'other', free: true }, { id: 'off', free: true }];
+  const pair = { harness: 'codex', model_id: 'first', ready: false, reasons: ['upstream_rate_limited'], retry_after: 42 };
+  const choices = [pair, { ...pair, model_id: 'other', ready: true, reasons: [], retry_after: undefined },
+    { ...pair, model_id: 'off', reasons: ['credential_unavailable', 'upstream_rate_limited'] }];
+  assert.deepEqual(visibleExecutionModels(models, choices, 'codex', true).map(m => m.id), ['first', 'other']);
+  assert.equal(modelAvailability(choices, 'codex', 'first', false).ready, false);
+  assert.match(modelAvailability(choices, 'codex', 'first', true).label, /限流/);
+  assert.match(modelAvailability(choices, 'codex', 'first', false).label, /rate limit/i);
+  assert.equal(preferredModel(choices, models, 'codex', '', 'first'), 'other');
+  assert.equal(modelPause(pair), 42);
+  assert.equal(modelPause(choices[1]), 0);
+  assert.equal(modelPause(choices[2]), 0);
+  assert.equal(modelPause(undefined), 0);
+  assert.equal(modelPause({...pair, retry_after: 0}), 0);
+  assert.equal(modelPause({...pair, ready: true}), 0);
+});
+
+test('a blocked start does not open the daily quota dialog or forward upstream text', async () => {
+  const { readResponseError, submissionHint, isSubmissionHint } = await import('../src/lib/responseError.ts');
+  const error = Response.json({detail: {code: 'AGENT_MODEL_RATE_LIMIT', message: 'private upstream text'}}, {status: 429});
+  const message = await readResponseError(error, () => { throw Error('daily quota handler'); });
+  assert.equal(message, submissionHint('provider'));
+  assert.ok(isSubmissionHint(message));
+  assert.match(message, /provider/i);
+  assert.doesNotMatch(message, /private/);
+  const { agentFailureHint } = await import('../src/pages/chat/chatMessages.ts');
+  assert.match(agentFailureHint('upstream_rate_limited', false), /provider.*retry/i);
+  assert.match(agentFailureHint('upstream_rate_limited', true), /模型服务.*重试/);
+  assert.doesNotMatch(agentFailureHint('upstream_rate_limited', true), /用户|每日/);
+});
+
+test('model options verify pause duration before scheduling any refresh', async t => {
+  const body = structuredClone(catalog);
+  const pair = body.combinations[0];
+  Object.assign(pair, {ready: false, reasons: ['upstream_rate_limited'], retry_after: 38});
+  t.mock.method(globalThis, 'fetch', async () => Response.json(body));
+  assert.deepEqual(await getAgentExecutionOptions(), body);
+  for (const invalid of [null, '2', -1, 0, 1.2, 3601]) {
+    pair.retry_after = invalid;
+    await assert.rejects(getAgentExecutionOptions(), /Invalid model options/);
+  }
+});

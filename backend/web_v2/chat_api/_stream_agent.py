@@ -379,6 +379,9 @@ async def _stream_agent(state, text, attachment_paths, *, retry=False, interacti
             failure = public_failure(control / "model_requests.jsonl", outcome)
             state["error"] = failure["message"]
             state["agent_failure_code"] = failure["code"]
+            if failure["code"] == "upstream_rate_limited":
+                from backend.web_v2.agent_execution import note_rate_limit
+                await asyncio.to_thread(note_rate_limit, binding)
         write_json(
             control / "run.json",
             {"status": outcome, "binding_sha256": binding["sha256"], "requests": request_audit, "events": event_audit,
