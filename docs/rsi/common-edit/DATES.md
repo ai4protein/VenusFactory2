@@ -1,0 +1,5 @@
+# Publication year in a returned search translation
+
+The first retrieval stopped when checking the [2016 search](FRAME.md). The local decoder expected the four digits of the year before the publication date tag. PubMed rendered the expression as `2016/01/01:2016/12/31[Date - Publication]`. The stored response has SHA-256 `92e90b1a29c177a67027a0780d9afadefc7efb1d8be2c88e7a9dbcb3ff943855`. The failed execution log has SHA-256 `d63d8baf6e85d9246493872fd0de7bf5b859f45217fd12a2aa9ae3bdcd70dd53`.
+
+The [date check](more_search.py) requires precisely January 1 through December 31 of the requested year, inclusive, on the publication date field. It then checks the other operators, fields and counts with the original reader. The archived translation is preserved. The first reply must match the recorded digest and is never requested again. Identifiers, queries, sampling order, article count limits and all exclusions are unchanged. Tests cover partial years, another date field, incorrect language, another year and altered operators.
