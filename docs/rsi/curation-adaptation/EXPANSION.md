@@ -1,0 +1,22 @@
+# Additional article sources for an indexing experiment
+
+The [initial identity check](CAPACITY.md) left very few external articles. We next examine two additional human annotation projects. This is a new assessment of the capacity of the published corpora. No model is requested and no program is evaluated during article screening.
+
+* [GENIA 3.02](https://www.nactem.ac.uk/GENIA/current/GENIA-corpus/Term/GENIAcorpus3.02.tgz) contains 2,000 article elements, 1,999 distinct MEDLINE identifiers and 1,999 distinct ASCII titles. The [GENIA publication](https://doi.org/10.1093/bioinformatics/btg1023) describes the original annotation project. Corpus annotations (c) GENIA Project. See the licence in the distribution. These legacy MEDLINE identifiers cannot serve as PubMed identifiers.
+* [ProGene 1.1](https://doi.org/10.5281/zenodo.3698568) has 3,308 annotation projects. The [corpus paper](https://aclanthology.org/2020.lrec-1.564/) describes several constituent samples. Use only the released corpus. Do not load the authors' training splits, predictions, implementations, embeddings or models.
+
+## Identity before analysis
+
+Work with the title and bibliographic metadata. Retain publication year, journal and available author information for assessing dependence. Never use annotations, model performance or corpus difficulty for inclusion or exclusion. Single-source records without a reliable link to an indexed paper are ineligible. No approximate title matching is permitted. Check ambiguous and repeated matches across the entire frame. Do not select a single representative of an ambiguous group.
+
+Use [Europe PMC](https://www.ebi.ac.uk/europepmc/webservices/rest/) to link the public citation text to indexed metadata. Seek exact agreement of at least six normalised title words and the entire indexed title. If the corpus has a title boundary require that boundary. In unsegmented text require the indexed title at the start, and a unique index match. When a PubMed identifier is provided require exact agreement as well. Recover identifiers through independent checks where possible. Do not use partial prefixes, a bare filename or a nonunique normalisation as sufficient evidence. Retain failures, missing fields and ambiguous matches in the flow.
+
+Index both the source and the indexed variants of a title. Exclude repeated keys within and across the new samples, all keys in the previous intake of 697 articles and all contributions matched by the [historical checks](COVERAGE.md). Include known aliases of records that could not be fully resolved when checking for duplicates. No retroactive change to earlier screens or comparison groups.
+
+Publish aggregate counts and file digests. Archive the corpus, restricted metadata and accession crosswalk locally only. Keep archival failures separate from science or software failures. All model work, if undertaken, will use only anonymised numerical features. No model is given an article, biological string, database identifier, publication, journal name or contributor identity.
+
+## Acquisition checks and restrictions
+
+Only the [ProGene deposit](https://zenodo.org/records/3698568) directory and its contiguous `progene/progene_corpus/` region were used. An initial read of the last 65,536 bytes could not resolve the absolute ZIP64 locator. Reading the directory at the position indicated by that locator resolved the error. We verified all 66,202 member entries in this region and checked payloads with their ZIP checksums. The archive is 24,926,113,383 bytes. We verified only the specified regions and make no claim of whole-archive verification. The distribution includes 298 IOB files in one group for which the README reports 296. Use the file inventory and disclose duplicates and exclusions. The catalogue lists CC BY 4.0. The internal corpus licence explicitly designates annotations as CC BY-NC 4.0, credited to JULIE Lab at Friedrich Schiller University Jena. Restrict use to this academic evaluation. Keep text, labels and derived per-record materials out of the public repository and production platform. Neither corpus's terms for annotation supersede rights in the original articles.
+
+An earlier metadata request for the GENIA parent directory returned HTTP 403. The direct [GENIA distribution](https://www.nactem.ac.uk/GENIA/current/GENIA-corpus/Term/GENIAcorpus3.02.tgz) was accessible and includes the terms for crediting the GENIA Project. The FSU-PRGE landing page and the Zenodo metadata were checked separately. Only the versioned ProGene deposit is selected.
