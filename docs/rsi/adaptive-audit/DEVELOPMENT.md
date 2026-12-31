@@ -1,0 +1,7 @@
+# Development checks
+
+The [synthetic comparison](synthetic_check.py) uses NumPy 2.5.5 to generate numerical inputs from fixed seeds. It compares the [single-journal procedure](reference_walk.py) with a [separate batched implementation](batch_walk.py). The two paths share numerical rank construction and the submitted polynomials. The order calculations, observation schedule, credit assignment and transitions are implemented separately. The test exercises three acquisition policies, three delayed feedback conditions and two decision settings on 64 simulated journals. Run `python synthetic_check.py --check` in this directory with the stated NumPy version.
+
+The [record](synthetic.json) covers 1,152 histories of five steps. Each step contains the submitted controller index, three available method positions, the audit position, three immediate ranks, the chosen action, three delayed ranks and two state variables. Unavailable methods are encoded as −1 and their unobserved ranks as 0. The controller index records the nominal authority, including when a gate ablation overrides the decision. The 80,640 scalar entries agreed. There were 2,128 retentions, 2,146 installations and 1,486 restorations in this exercise.
+
+One local documentation link check initially failed while reading a UTF-8 document with the system's GBK default. Explicit UTF-8 decoding verified the seven documents available at that point, including their 25 local and external link references. The check verified that relative targets existed. This affected no ranking, assignment or request.
