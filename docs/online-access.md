@@ -2,26 +2,31 @@
 
 Agent and Researcher share online admission. The default pool is **three new conversations per calendar day**, using `Asia/Shanghai` as the day boundary. A draft, an upload or a mode switch does not consume a conversation. The first accepted submission does. Agent follow-ups and retries reuse the same admission. A new Researcher report is a new conversation; its stable request ID deduplicates retries across `/jobs`, `/generate` and `/generate/stream`. Deleting a conversation does not refund it. Admission survives server restarts and uses a SQLite write transaction, so simultaneous requests cannot exceed the allowance.
 
-Anonymous users share the free allowance for their IP and retain a separate browser identity. Both checks must pass. IPv6 addresses are grouped by /64. This approximates a person without requiring registration; it cannot prove a real person's identity, and people behind the same institution NAT share the free pool. A person who changes both network and browser cannot be reliably identified without login/verification.
+The free daily allowance belongs to a browser visitor, identified by a persistent cookie. Visitors on the same network have separate daily balances. Changing networks does not reset a visitor’s balance. A separate per-IP limit controls bursts of new conversations. If it is reached, the server returns a retry interval without using a daily credit.
 
-An administrator can issue one email-bound key with **additional** daily conversations, an expiry, recipient details and notes. The email/key's total is shared across devices; rotation, revocation or changing the allowance does not erase usage. Extra allowance can still be used when an institution's free IP pool is exhausted. Example: `extra=7` permits at most ten daily conversations for that key, with the anonymous IP/browser pool still applying to the three free slots. Unused allowance does not roll over. Keys are random bearer credentials: keep them private.
+Administrators can issue an email-bound key for additional daily conversations. The key’s total is shared across devices. With the default base allowance and seven extra slots, at most ten conversations can be started with that key in one day. The free portion still depends on the visitor’s unused base allowance. Rotation, revocation and allowance changes retain usage records. Unused slots expire at the daily reset. Keep the key private.
 
-Settings → Extra allowance validates and saves the email and key in this browser's local storage, as requested. Only same-origin quota/chat/report requests carry these credentials; they are never included in model prompts. Clear saved key removes the browser copy. Expired/revoked keys cannot start new work. Existing admitted conversations remain accessible under their existing ownership checks.
+Use **Settings → Extra allowance** to validate and save a key in this browser. **Clear saved key** removes the browser copy. Expired or revoked keys cannot start new work. Access to earlier conversations still depends on session ownership.
 
-The quota dialog includes an application form (institution, name, email, contact, requested amount and purpose). **Compose request email** opens a draft addressed to `tanyang.august@sjtu.edu.cn`; the person sends it in their email application. There is no SMTP delivery claim or background email transmission.
+The application form collects the institution, name, email, contact, requested amount and purpose. **Compose request email** opens a draft in your email application. Review and send it there.
 
 ## Administrator setup
+
+Run the bootstrap command once for the intended deployment. Compare the path shown by `--check` with the default in the example first. Substitute the effective path if you use a custom runtime directory.
 
 The direct routes `/admin`, `/en/admin`, `/zh/admin` are deliberately absent from normal navigation. The API requires an authenticated administrator regardless of how the URL was discovered.
 
 ```bash
-conda activate venus
-python scripts/admin_access.py bootstrap --email tanyang.august@sjtu.edu.cn
+# From the repository root, for the default online service
+.venv/bin/python scripts/serve.py --mode online --check
+read -r -p "Administrator email: " admin_email
+VENUS_ACCESS_DB="$PWD/runtime/online/state/access.sqlite3" \
+  .venv/bin/python -m scripts.admin_access bootstrap --email "$admin_email"
 ```
 
-The command prompts for a password and never resets an existing administrator. No default password is embedded in code. Passwords use salted scrypt; random quota keys and opaque administrator session tokens are stored as hashes. Administrator cookies are HttpOnly, SameSite=Strict, and Secure under HTTPS; sessions expire after eight hours. Password changes and account disable/delete revoke existing sessions. Login attempts are throttled by IP and account. Mutating management endpoints require same-origin requests plus a non-simple application header. Administrators can create/edit/disable/delete other administrators; deleting or disabling the signed-in administrator or the last active administrator is rejected. Key deletion is revocation: a disabled record is retained to preserve usage and operational history. Reissuing a key invalidates the previous key immediately.
+Use your own administrator email and the path printed for `VENUS_ACCESS_DB`. The bootstrap command prompts for a password and leaves an existing administrator unchanged. No default password is embedded in code. Passwords use salted scrypt; random quota keys and opaque administrator session tokens are stored as hashes. Administrator cookies are HttpOnly, SameSite=Strict, and Secure under HTTPS; sessions expire after eight hours. Password changes and account disable/delete revoke existing sessions. Login attempts are throttled by IP and account. Mutating management endpoints require same-origin requests plus a non-simple application header. Administrators can create/edit/disable/delete other administrators; deleting or disabling the signed-in administrator or the last active administrator is rejected. Key deletion is revocation: a disabled record is retained to preserve usage and operational history. Reissuing a key invalidates the previous key immediately.
 
-The database defaults to `~/.local/share/venusfactory/access/<checkout-hash>/access.sqlite3` (directory mode 0700, file mode 0600). Back it up with the service state; **do not delete it on redeploy**, because it contains users and current/historical admission records. Set `VENUS_ACCESS_DB` to a stable absolute path when deploying another checkout; do not copy credentials via tracked files. If running multiple API processes, point them at this same database on local storage. SQLite is not a multi-host distributed quota backend.
+The [service launcher](../scripts/serve.py) sets a separate database for each mode under `runtime/<mode>/state/access.sqlite3` by default. The standalone administration command falls back to `~/.local/share/venusfactory/access/<checkout-hash>/access.sqlite3` when `VENUS_ACCESS_DB` is unset. Check the effective path with the same launch arguments and `--check`. Use that database for both the administrator command and the intended service. Keep the database and its backups outside version control. API workers for one service need the same database on local storage.
 
 ## Reverse proxy and configuration
 
@@ -32,9 +37,10 @@ Relevant environment settings:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `WEBUI_V2_MODE` | existing deployment setting | `online` enforces admission and disables Scientist execution |
-| `WEBUI_V2_ONLINE_DAILY_CHAT_LIMIT` | `3` | Shared free new-conversation pool |
+| `WEBUI_V2_ONLINE_DAILY_CHAT_LIMIT` | `3` | Daily new conversations per browser visitor across Agent and Researcher |
+| `VENUS_ONLINE_IP_STARTS_PER_MINUTE` | `30` | New conversations per IP address in a rolling minute |
 | `VENUS_QUOTA_TIMEZONE` | `Asia/Shanghai` | Calendar day boundary |
-| `VENUS_ACCESS_DB` | checkout-scoped path above | Persistent credentials and ledger |
+| `VENUS_ACCESS_DB` | Mode-specific path under the service launcher | Persistent credentials and ledger |
 | `VENUS_TRUSTED_PROXIES` | empty | Proxies allowed to supply forwarded client addresses |
 
 ## Scientist runs locally

@@ -1,19 +1,39 @@
 {
-  "captured": "2026-12-12",
+  "captured": "2026-12-31",
   "viewport": [
-    1280,
-    720
+    1440,
+    714
   ],
   "images": [
     {
+      "file": "home.jpg",
+      "sha256": "c637ebd79b912b4a4e6c51b87a1f550a87f4c63ba1c98043c6b84cc693f43be9",
+      "bytes": 152291
+    },
+    {
       "file": "chat-workspace.jpg",
-      "sha256": "4647f25239bec9047a502178a54d59225b1cb086bd74b4c3ecd4eef3b3e95307",
-      "bytes": 47120
+      "sha256": "ad17080fa453a96206a95a7cc241e6fa6af8f8c9643b732e3e3f5ebc3268f081",
+      "bytes": 75724
     },
     {
       "file": "model-plaza.jpg",
-      "sha256": "2bd5720323112e10ece90206a81477732141a23f5cb7e936d52d345dd869819f",
-      "bytes": 93772
+      "sha256": "f6bd6d3685ca8f3b4381d5f4c373b1ee09fb112406e564aa0114f4e65a1ae32e",
+      "bytes": 189345
+    },
+    {
+      "file": "home-zh.jpg",
+      "sha256": "5ef8307a2f872a5eb7e90051f6fda2f2bb4b3d2eb4fa381ca006d4a8cc3397b3",
+      "bytes": 149535
+    },
+    {
+      "file": "chat-workspace-zh.jpg",
+      "sha256": "3ed162736cf4a203de13c9309d74bfe69afa1318a1d7ee0b9b72c35c1333cf93",
+      "bytes": 71667
+    },
+    {
+      "file": "model-plaza-zh.jpg",
+      "sha256": "0c84f9afb593b678085068b776852b50049db7ff8e411009c0c73f191dc713b8",
+      "bytes": 164928
     }
   ]
 }

@@ -1,140 +1,128 @@
 # VenusFactory2
 
-**Recursive Self-improvement AI Agents for Protein Engineering**
+[Open the workspace](https://venusfactory.bio/en/agent/chat) · [Model Plaza](https://venusfactory.bio/en/models) · [Databases](https://venusfactory.bio/en/databases) · [Manual](docs/wiki/Home.md) · [Install locally](docs/installation.md) · [中文](README_CN.md)
 
-[Web server](https://venusfactory.bio/) · [Tutorials](docs/wiki/Home.md) · [Installation](docs/installation.md) · [中文](README_CN.md)
+VenusFactory2 brings protein records, published evidence and predictive models into one workspace.
+Ask a question in **Agent**, develop and evaluate a method in **Scientist**, or assemble a literature report in **Researcher**.
 
-VenusFactory2 brings protein research into a conversational workspace. Ask a
-question, upload experimental data, or start with a protein of interest to explore
-the literature, run predictions and develop models for your research.
+[![VenusFactory2 homepage with the three research modes and the structure of green fluorescent protein](docs/images/home.jpg)](https://venusfactory.bio/en)
 
-- **Ask and analyse.** Find protein information, use scientific tools and interpret results.
-- **Develop from your data.** Turn a research goal and measurements into model code, tests and a research report.
-- **Investigate a protein.** Bring literature, database records and predictions together in a report with sources.
-- **Explore research cases.** Preview Scientist projects, read their reports and download reproducible code from RSI Plaza.
+## Start with a protein
 
-![VenusFactory2 conversation workspace](docs/images/chat-workspace.jpg)
+Open [Agent](https://venusfactory.bio/en/agent/chat?mode=agent) and try this without uploading a file.
 
-## Start with a question
+> Look up PDB 1GFL. Which protein and organism does the entry describe? Give me the PDB link, the associated UniProt accession and the paper that reported the structure.
 
-Click **New Chat**, choose a mode and describe what you want to learn. Agent is
-selected by default. You can paste a sequence or attach files, including structures,
-measurements and papers.
+Follow up in the same chat to save the records as a table. For a longer investigation, choose the mode that fits the output you need.
 
-| Mode | Example request | What you get |
+| Mode | A question to try | What to inspect |
 | --- | --- | --- |
-| **Agent · Ask and analyse** | “Find homologues of this protein and explain its annotated domains.” | An answer supported by searches, tool results and downloadable files |
-| **Scientist · Develop and improve (local only)** | “Use my solubility measurements to develop and evaluate a predictor.” | A project with code, test and evaluation results, a report, and model artifacts when trained |
-| **Researcher · Investigate a protein** | “Investigate this enzyme, focusing on substrate specificity and engineering opportunities.” | A multi-section report combining literature, protein information and predictions |
+| [Agent](docs/manual/en/agent.md) | Which annotations agree across UniProt and InterPro? | Source records, tool results and files from the conversation |
+| [Scientist](docs/manual/en/scientist.md) · **local only** | Compare keyword ranking methods on my protein literature collection. Hold out entire journals and retain failed attempts. | The baseline, code revisions, evaluation results and project ZIP |
+| [Researcher](docs/manual/en/researcher.md) | Review the evidence for the structure of green fluorescent protein. Separate experimental observations from predictions. | A report by topic, references, source excerpts and supporting files in a research package |
 
-To explore first, use Agent's suggested questions or open a **completed example**
-in Scientist or Researcher. Completed examples include results you can read and
-download without starting a new run. You can also ask Agent how to use the platform;
-it reads the same tutorials as the Manual.
+<details>
+<summary>Preview the workspace and choose a language model</summary>
 
-### How Scientist works
+![A new Agent conversation with the mode, harness and language model selectors](docs/images/chat-workspace.jpg)
 
-Scientist uses recursive self-improvement (RSI): it develops a solution, tests it,
-uses the feedback to revise the approach, and repeats within the research budget.
-A PI (research lead) coordinates the work:
+The **harness** runs the agent. The **language model** handles the conversation.
+Choose a supported combination below the message box. Protein models are available through tools and Model Plaza.
+To switch languages inside the workspace, open **Settings** at the bottom left.
 
-**Goal and data → PI and plan → Develop and experiment ↔ Critique and revise → Review → Deliver**
+</details>
 
-Follow the plan, intermediate files and progress in the conversation. The final
-project and report can be downloaded as a ZIP. A useful result may be a new analysis
-tool, a fitted machine-learning model or a method for your experimental setting.
-Scientist outputs stay private. To share a model, email its project and test report to
-[tanyang.august@sjtu.edu.cn](mailto:tanyang.august@sjtu.edu.cn). The platform operator
-selects reviewed cases for RSI Plaza; each published entry displays the author email. RSI models are not added to Agent or Researcher tools.
-See [operator publication](docs/development/model-publication.md) for local registration.
+## Find a model or a source
 
-Scientist delivers a selected model or method with a README, runnable interface,
-examples and a test report. Experiments and earlier versions stay in the research
-topic; they do not each become another default tool. See the
-[Scientist guide](docs/manual/en/scientist.md) for using and downloading results.
+[Browse by function](https://venusfactory.bio/en#supported-models) to find a task such as solubility or cellular localization.
+A single model card can group several backbones. For example, [DLKcat](https://venusfactory.bio/en/models?q=DLKcat)
+groups models trained by Factory on the DLKcat dataset. Open a version to check its data source and backbone.
 
-## Choose models for your experiment
+<!-- catalog:start -->
 
-**Model Plaza** groups models by biological function. Open a model to run a
-prediction, or use **Train**, **Evaluate** and **Predict** with your own dataset.
-Open **RSI Plaza** within Model Plaza to browse research repositories, read their README and reports, and download a project ZIP.
+| Resource | Count | Coverage |
+| --- | ---: | --- |
+| [Server model variants](https://venusfactory.bio/en/models?source=platform&kind=model) | **145** | 68 fine-tuned, 22 pretrained, 55 backbones |
+| [Inference enabled](https://venusfactory.bio/en/models?source=platform&kind=inference) | **88** | Subset of the variants above marked ready for inference on 2026-12-30 |
+| [Analysis and search tools](https://venusfactory.bio/en/models?source=platform&kind=tool) | **25** | Listed separately from model variants |
+| [Pfam profiles](https://venusfactory.bio/en/models/profiles) | **871** | 12 fixed panels covering 1,164 human UniProt records |
+| [Data resources](https://venusfactory.bio/en#databases) | **16** | Includes UniProt, PDB, InterPro and Open Targets |
+| [Literature sources](https://venusfactory.bio/en#literature) | **6** | PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, bioRxiv |
 
-| Research task | Example tools and models |
-| --- | --- |
-| Find related proteins and annotate function | NCBI BLAST, Foldseek, InterProScan |
-| Rank mutations | VenusREM, ProSST, ProtSSN |
-| Design sequences | ProteinMPNN, LigandMPNN |
-| Predict protein properties | ProtSolM, VenusX, VenusVaccine and Factory-trained models |
-| Study small molecules | ADMET prediction and Vina docking |
-| Build a model for your experiment | Custom model training and reviewed Scientist models |
+<!-- catalog:end -->
 
-![Model Plaza: models organised by research task](docs/images/model-plaza.jpg)
+Server counts come from the [hosted catalog snapshot](frontend/src/lib/hostedCatalog.json).
+To see what an installation currently offers, expand **Resource directory** on the [homepage](https://venusfactory.bio/en#catalog)
+and select **Check models & tools**. Agent can query enabled sources by name. RCSB and PDBe count as one PDB archive.
 
-The catalog brings together established tools, Factory-trained models and reviewed
-Scientist contributions. Available tools depend on the installation and administrator
-settings; the model page shows what can run.
+- **Pfam profiles** score fixed reference panels in your browser. Each profile has its own parameters. Scores are in bits, and this view accepts no custom sequences. [Scoring and provenance](docs/development/pfam-browser-library.md) · [CSV](https://venusfactory.bio/assets/pfam.csv) · [JSON](https://venusfactory.bio/assets/pfam.json)
+- **[Start PLMs](https://venusfactory.bio/en/models/training)** groups Train, Evaluation and Custom Prediction. Use the local app to load your own checkpoint.
+- **[RSI Plaza](https://venusfactory.bio/en/models/rsi)** shows projects after an operator publishes them. Each published case offers a report and code for download. Agent and Researcher cannot invoke these cases as tools.
+
+<details>
+<summary>Preview the Model Plaza filters and model cards</summary>
+
+![Model Plaza showing tasks, model cards and backbone choices](docs/images/model-plaza.jpg)
+
+</details>
+
+## How Scientist uses feedback
+
+Give Scientist a research question, data and a budget. It sets a baseline, runs a proposed method
+and uses evaluation results and failures to plan the next revision. Inspect the parent experiment and
+scores for each revision. An independent review checks a proposed release and its reproducibility.
+A run can stop at a checkpoint without a reviewed result. [Project review and publication](docs/development/model-publication.md)
+
+We study **recursive self-improvement (RSI)** by testing whether feedback leads to better decisions on new tasks.
+In one [controlled study](docs/rsi/feedback-influence/RESULTS.md), ranking improved for subject headings and declined
+for citation contexts. Neither assessment established sustained improvement in review decisions.
+The study includes the [comparison design](docs/rsi/adaptive-audit/ANALYSIS.md) and the [writing protocol](docs/rsi/adaptive-audit/WRITERS.md).
+
+## Online or local?
+
+| Capability | [Web server](https://venusfactory.bio/en) | Local installation |
+| --- | --- | --- |
+| Research modes | Agent and Researcher share a daily allowance | Agent, Scientist and Researcher |
+| Language models | Free routes enabled by the operator | Configured providers and compatible harnesses |
+| File uploads | Up to 10 MB per file | No application limit per file |
+| Protein language model fine-tuning | ESM2-8M within the online budget | Installed backbones and available hardware |
+| Evaluate or predict with your own weights | Local only | Supported |
+| File library | Local only | Browse uploaded and generated files |
+
+The default [allowance](docs/online-access.md) is three new conversations per browser visitor per day. Follow-ups in the same Agent chat use no additional slots. Check the workspace for your remaining balance.
 
 ## Run locally
 
-Use Linux or WSL2 with Git and Python 3.10+ to run the installer; it prepares a
-Python 3.12 runtime for the platform. This setup installs the web platform,
-built-in search and protein services, and one agent backend:
+Start with Linux or WSL2, Git, Python 3.10+ and outbound HTTPS. The plan command previews the
+installation. The next command prepares Python 3.12, the web interface, built-in search and
+DeepSeek Harness. Optional protein model runtimes and weights are installed separately.
 
 ```bash
 git clone --depth 1 https://github.com/ai4protein/VenusFactory2.git
 cd VenusFactory2
+python3 install_full.py plan --components harnesses --harnesses deepseek-harness
 python3 install_full.py --components harnesses --harnesses deepseek-harness
 .venv/bin/python scripts/serve.py --mode local --port 7861
 ```
 
-Open **http://localhost:7861**. In **Settings → Administration**, configure a
-language-model API and enable the tools you need. Use DMXAPI or OpenRouter free
-models, or configure your own OpenAI, Claude, Grok, GLM, MiniMax and other provider
-APIs in local mode. See [API configuration](docs/model-providers.md). Web search
-can use Tavily or SerpAPI; public protein and literature databases are built in.
+Open [127.0.0.1:7861](http://127.0.0.1:7861). In **Administration → Environment → LLMs**, configure a provider
+and an accessible model ID. Restart the backend and workers, then open a new conversation.
+The [provider guide](docs/model-providers.md) covers the default free routes, private APIs and
+compatibility with Codex, Kimi Code, DeepSeek Harness and Claude Code.
 
-The installer detects the environment, prepares dependencies and shows download
-progress. Model packages and weights can be added later. For example:
-
-```bash
-python3 initialize.py install --tools proteinmpnn,ligandmpnn
-```
-
-Each runtime gets its own Python environment and model directory. Optional
-structure and design runtimes include AlphaFold2, Protenix, Mol-1, RFD4-Proteina,
-RFantibody, ESMFold and ESMFold2-Fast, alongside BindCraft and BoltzGen. See the
-[runtime guide](docs/model-runtimes.md) for versions, installation and validation.
-
-For a full installation, use `python3 install_full.py`. Some components require a
-GPU or a separate license. See the [installation guide](docs/installation.md) for
-hardware requirements, component selection and health checks, and the
-[service guide](docs/architecture/services.md) for online or multi-process deployment.
-
-For PBS clusters, see [online/local deployment](docs/deployment-pbs.md). The job supervises both services, keeps their data separate and cleans up its processes on exit.
-For local research, connect a [PBS or Slurm cluster](docs/local-clusters.md) through the Scientist CLI.
-
-### Online or local?
-
-Use the web server to get started without installation. Run locally when you need
-your own datasets, a larger training model or additional compute-intensive tools.
-The two modes share the same interface.
-
-| | Online | Local |
-| --- | --- | --- |
-| Conversations | Shared daily allowance across all three modes | Your own API and resource settings |
-| File uploads | Up to 10 MB per file | No platform file-size limit |
-| Custom model training | ESM2 8M | Installed models and available hardware |
-| Library | Unavailable | Browse uploaded and generated files |
-
-## Learn more
-
-- [Tutorials and examples](docs/wiki/Home.md): Chat, Model Plaza, RSI Plaza and working with your data.
-- [Installation](docs/installation.md): add models, weights and agent backends as needed.
-- [Developer guide](docs/development.md): repository layout, model integration, services and checks.
+[Installation and checks](docs/installation.md) · [Model runtimes](docs/model-runtimes.md) · [PBS or Slurm](docs/local-clusters.md) · [Developer guide](docs/development.md)
 
 ## License and citation
 
-VenusFactory2 is available for non-commercial use under the [project license](LICENSE).
-Individual tools and models retain their own licenses. Please use the
-[published citations](docs/CITATION.md) when referring to the platform and its methods.
-For questions, contact [tanyang.august@sjtu.edu.cn](mailto:tanyang.august@sjtu.edu.cn).
+The [project license](LICENSE) permits non-commercial use. Individual models and tools retain their own licenses.
+For questions, contact [the maintainers](mailto:tanyang.august@sjtu.edu.cn).
+See [all project citations](docs/CITATION.md) or copy the [VenusFactory2 preprint](https://arxiv.org/abs/2603.27303) entry below.
+
+```bibtex
+@article{tan2026venusfactory2,
+  title={Self-evolving AI agents for protein discovery and directed evolution},
+  author={Tan, Yang and Zhang, Lingrong and Li, Mingchen and Yu, Yuanxi and Zhong, Bozitao and Zhou, Bingxin and Dong, Nanqing and Hong, Liang},
+  journal={arXiv preprint arXiv:2603.27303},
+  year={2026}
+}
+```

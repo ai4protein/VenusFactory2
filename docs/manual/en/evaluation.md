@@ -6,7 +6,7 @@ Provide labeled sequences that were not used to fit or select the model. Match t
 
 ## Run an evaluation
 
-1. Open custom model Evaluation from Model Plaza.
+1. In the local app, open **Model Plaza → Start PLMs → Evaluation**. The online page previews the settings only.
 2. Select the checkpoint and its matching configuration, then supply the evaluation data and required columns.
 3. Choose metrics appropriate to the task and submit a queued job.
 4. Review the metrics and per-sample predictions together. Inspect failed rows, sample counts and label balance.

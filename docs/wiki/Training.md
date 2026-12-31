@@ -16,11 +16,11 @@ This example shows a file format, not enough data to train a useful model. Keep 
 
 ## Submit training
 
-1. Open the custom model Training entry in Model Plaza.
+1. Open **Model Plaza → Start PLMs → Train → Protein fine-tuning**.
 2. Upload data and select the sequence/label columns or dataset fields shown by the form.
 3. Choose the backbone and training method. Review epochs, batch size, learning rate and any method-specific settings.
 4. Submit the job. Training is queued along with other compute work; follow its job status and logs instead of submitting again.
-5. Open the resulting checkpoint, configuration and metrics, then [evaluate](./Evaluation.md) and [predict](./Prediction.md).
+5. Save the checkpoint, configuration and metrics. Use the local app for [evaluation](./Evaluation.md) and [custom prediction](./Prediction.md) with your own weights.
 
 ## Online and local
 

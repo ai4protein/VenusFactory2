@@ -4,7 +4,7 @@
 
 ## 选择入口
 
-平台预测器从[模型广场](./Models_CN.md)卡片进入。自己的训练模型从自定义模型 Prediction 进入，选择匹配的 checkpoint 和配置。Scientist 产物应先查看注册时的输入接口和生物适用范围。
+平台预测器从[模型广场](./Models_CN.md)的卡片进入。使用自己的权重和配置时，在本地版打开**启动 PLMs → 自定义预测**。已发布的 Scientist 项目在 [RSI 广场](./RSIPlaza_CN.md)中单独展示。
 
 ## 准备输入
 

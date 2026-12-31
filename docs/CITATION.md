@@ -1,6 +1,6 @@
-# Published citations
+# Project citations
 
-These preserve the bibliographic titles already recorded by the project; the current working-project title is shown in the README.
+Cite the VenusFactory2 preprint for this repository. The conference paper describes the earlier VenusFactory demonstration.
 
 ```bibtex
 @article{tan2026venusfactory2,

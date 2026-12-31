@@ -22,9 +22,9 @@ Enter 发送，Shift+Enter 换行。可以用上传按钮、拖拽或粘贴文�
 ## 找到需要的功能
 
 - **Chat**：[Agent](manual:agent)、[Scientist](manual:scientist)、[Researcher](manual:researcher) 各自保留历史记录。
-- **Model Plaza**：按功能浏览工具模型，直接预测，进入自定义训练、评估及排行榜。
+- **模型广场**按功能展示工具和模型，在**启动 PLMs** 中可找到训练、评估和自定义预测。
 - **RSI 广场**：预览 Scientist 案例仓库并下载研究项目。
-- **Library**：浏览有权访问的文件；在线版与当前保留的对话关联。
+- **文件库**仅在本地版可用。在线版请打开原对话的文件面板，或到模型广场的**我的作业**下载结果。
 - **Settings**：语言、手册、线上额外额度；本地部署还提供 Administration 入口。
 
 ## 看教程或问 Agent

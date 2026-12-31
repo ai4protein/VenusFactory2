@@ -14,7 +14,7 @@ Click the file icon at the upper right of Chat. Search by name and filter by typ
 
 ## Browse Library
 
-Library is available in local mode. In online mode, it opens an empty page marked “Unavailable in online mode”. Use the Files panel within each conversation to view and download that conversation's materials and results.
+Library is available locally. Online, open **Files** in the original chat to download conversation materials. For prediction results, open **Model Plaza → My jobs**.
 
 ## Reuse data
 

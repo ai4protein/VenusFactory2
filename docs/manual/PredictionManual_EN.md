@@ -4,7 +4,7 @@
 
 ## Choose the right entry
 
-For a platform predictor, open its card in [Model Plaza](./en/models.md). For your trained model, open custom model Prediction and select the matching checkpoint/configuration. For a Scientist capability, inspect its registered input contract and biological scope first.
+Open a platform predictor from its [Model Plaza](./en/models.md) card. To load your own checkpoint and configuration, use **Start PLMs → Custom Prediction** in the local app. Published Scientist projects are available separately in [RSI Plaza](./en/rsi-plaza.md).
 
 ## Prepare inputs
 

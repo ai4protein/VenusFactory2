@@ -24,9 +24,9 @@ Enter sends a message; Shift+Enter adds a line. The upload button, drag-and-drop
 ## Find your way around
 
 - **Chat**: [Agent](./Agent.md), [Scientist](./Scientist.md) and [Researcher](./Researcher.md) have separate histories.
-- **Model Plaza**: browse tools by function, use prediction forms, open custom training/evaluation and leaderboards.
+- **Model Plaza** groups tools by function. Open **Start PLMs** for training, evaluation and custom prediction.
 - **RSI Plaza**: preview Scientist repositories and download research packages.
-- **Library**: browse files you can access. In online mode it follows your remaining conversations.
+- **Library** is local only. Online, use Files in the original chat or **My jobs** in Model Plaza.
 - **Settings**: language, Manual and online credit entry; local deployments also provide an Administration entry.
 
 ## Read a tutorial or ask Agent

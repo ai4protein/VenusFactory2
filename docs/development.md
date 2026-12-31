@@ -9,6 +9,24 @@ Implementation and deployment details are organised below:
 - See [Retrieval adapters](development/retrieval-adapters.md) for tool registration, database responses and offline contract checks.
 - [Installation](installation.md): dependencies, optional components, model weights and health checks.
 
+## Keep the repository front page current
+
+Edit `README.md` and `README_CN.md` together when the supported modes, default
+installation, model access or navigation changes. The two catalog tables use the
+same server snapshot, Pfam statistics and source groups as the homepage. After
+updating those inputs, run the following with Node 24 from the repository root.
+
+```bash
+node frontend/scripts/sync-readme.mjs --write
+node frontend/scripts/sync-readme.mjs --check
+```
+
+Only the content between the two catalog comments is generated. The script
+works offline and leaves examples and instructions alone. The frontend tests
+also check the links to repository files, both installation examples, the
+preprint entry in `docs/CITATION.md` and [screenshot hashes](images/README.md).
+A change to the live deployment alone does not refresh the repository snapshot.
+
 ## Maintain the tutorials
 
 The in-app Manual and Agent use the canonical tutorials in `docs/manual/en/` and

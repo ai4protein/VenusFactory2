@@ -30,7 +30,7 @@ Disabled cards remain visible online. Their availability hint explains why they 
 
 ## Custom models and RSI cases
 
-Use the training, prediction and evaluation entries for your own models. A private model does not become public just because training finishes. Public release requires operator approval after an email application; the model records the author email.
+**Start PLMs** groups Train, Evaluation and Custom Prediction. Loading your own weights for evaluation or prediction requires the local app. Trained models stay private until approved for publication.
 
 Ask Agent to find an enabled platform model and inspect its scope. Open [RSI Plaza](./en/rsi-plaza.md) to preview Scientist case repositories and download their project packages.
 
