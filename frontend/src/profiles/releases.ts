@@ -5,6 +5,12 @@ import panel2 from "./panels/panel-02.json" with { type: "json" };
 import panel3 from "./panels/panel-03.json" with { type: "json" };
 import panel4 from "./panels/panel-04.json" with { type: "json" };
 import panel5 from "./panels/panel-05.json" with { type: "json" };
+import panel6 from "./panels/panel-06.json" with { type: "json" };
+import panel7 from "./panels/panel-07.json" with { type: "json" };
+import panel8 from "./panels/panel-08.json" with { type: "json" };
+import panel9 from "./panels/panel-09.json" with { type: "json" };
+import panel10 from "./panels/panel-10.json" with { type: "json" };
+import panel11 from "./panels/panel-11.json" with { type: "json" };
 
 export const releases: { key: string; registry: typeof base; asset: URL }[] = [
   { key: "original", registry: base, asset: new URL("./panel.bin", import.meta.url) },
@@ -13,4 +19,10 @@ export const releases: { key: string; registry: typeof base; asset: URL }[] = [
   { key: "panel-03", registry: panel3, asset: new URL("./panels/panel-03.bin", import.meta.url) },
   { key: "panel-04", registry: panel4, asset: new URL("./panels/panel-04.bin", import.meta.url) },
   { key: "panel-05", registry: panel5, asset: new URL("./panels/panel-05.bin", import.meta.url) },
+  { key: "panel-06", registry: panel6, asset: new URL("./panels/panel-06.bin", import.meta.url) },
+  { key: "panel-07", registry: panel7, asset: new URL("./panels/panel-07.bin", import.meta.url) },
+  { key: "panel-08", registry: panel8, asset: new URL("./panels/panel-08.bin", import.meta.url) },
+  { key: "panel-09", registry: panel9, asset: new URL("./panels/panel-09.bin", import.meta.url) },
+  { key: "panel-10", registry: panel10, asset: new URL("./panels/panel-10.bin", import.meta.url) },
+  { key: "panel-11", registry: panel11, asset: new URL("./panels/panel-11.bin", import.meta.url) },
 ];

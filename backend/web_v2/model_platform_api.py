@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, Request, Response, 
 from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
 from backend.web_v2.model_platform import Platform, attachment_outputs
+from backend.web_v2 import profile_registry
 from backend.web_v2.search_readiness import SearchSourceUnavailable
 
 router = APIRouter(prefix='/api/model-platform', tags=['Model platform'])
@@ -19,6 +20,8 @@ def owner(request: Request, response: Response):
 async def call(fn, *args, **kwargs):
     try:
         return await run_in_threadpool(fn, *args, **kwargs)
+    except profile_registry.IndexUnavailable:
+        raise HTTPException(503, 'Pfam profile index temporarily unavailable') from None
     except SearchSourceUnavailable:
         raise HTTPException(503, 'Search source temporarily unavailable. No job was submitted.',
                             headers={'X-Venus-Error': 'search-source-unavailable'}) from None
@@ -41,9 +44,15 @@ def compute_allowance(who=Depends(owner)):
 
 @router.get('/catalog')
 async def plaza_catalog(query: str = Query('', max_length=200), category: str = '', source: str = '', mine: bool = False,
-                        kind: str = Query('', pattern='^(|model|tool)$'), offset: int = Query(0, ge=0),
-                        limit: int = Query(24, ge=1, le=100), model_type: str = Query('', pattern='^(|foundation|pretrained|finetuned|trained|tool)$'), who=Depends(owner)):
+                        kind: str = Query('', pattern='^(|model|tool|profile)$'), offset: int = Query(0, ge=0),
+                        limit: int = Query(24, ge=1, le=100), model_type: str = Query('', pattern='^(|foundation|pretrained|finetuned|trained|tool|profile)$'), who=Depends(owner)):
     return await call(service.plaza_catalog, who, query, category, source, mine, kind, offset, limit, model_type)
+
+
+@router.get('/profiles/{identity}')
+async def profile(identity: str):
+    """Public metadata for a fixed-reference browser model. No prediction job is created."""
+    return await call(profile_registry.detail, identity)
 
 
 @router.get('/models')

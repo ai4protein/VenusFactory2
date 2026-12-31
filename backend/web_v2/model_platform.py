@@ -314,6 +314,10 @@ class Platform:
 
     @catalog_snapshot
     def plaza_catalog(self, owner, query='', category='', source='', mine=False, kind='', offset=0, limit=24, model_type=''):
+        if kind == 'profile' or model_type == 'profile' or source == 'pfam':
+            from backend.web_v2 import profile_registry
+            return profile_registry.catalog(query, category, source, mine, kind, offset, limit, model_type)
+
         from backend.web_v2.plaza_tools import catalog
         base = self.catalog(owner, mine=mine, limit=100000)
         tools, unavailable = ([], []) if mine else catalog(detail=False)

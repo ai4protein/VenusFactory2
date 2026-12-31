@@ -60,6 +60,11 @@ test("all public names, revisions, PMIDs and human cross-references are searchab
   for (const entry of manifest.profiles) {
     const model = profiles.get(entry.id);
     assert.equal(entry.version, model.version);
+    assert.equal(entry.parameterSha256, model.parameterSha256);
+    assert.deepEqual(entry.crossReferences, model.references.map(id => {
+      const row = examples.get(id);
+      return { id, gene: row.gene, label: row.label.split(" [Cleaved into:", 1)[0] };
+    }));
     assert.equal(entry.zh, profileTitle(model, true));
     assert.equal(entry.label, profileTitle(model, false));
     assert.equal(entry.panel, panelFor(entry.id).key);

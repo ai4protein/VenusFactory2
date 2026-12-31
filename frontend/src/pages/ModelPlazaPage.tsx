@@ -247,7 +247,7 @@ export function ModelPlazaPage() {
       </aside>
       <section className="mp-catalog" aria-label={zh ? '搜索结果' : 'Search results'}>
         <div className="px-summary">
-          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : plazaCount(total, kind, zh, showProfiles ? matches?.count : undefined)}</span>
+          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : plazaCount(total, kind, zh, showProfiles ? matches?.count : undefined, groups)}</span>
           {!mine && !task && <div className="mp-task-shortcuts" aria-label={zh ? '常用预测性质' : 'Common properties'}>
             {suggestions.map(([value, en, cn]) => <button key={value} type="button" aria-pressed={query === value}
               onClick={() => change({ q: query === value ? '' : value })}>{zh ? cn : en}</button>)}

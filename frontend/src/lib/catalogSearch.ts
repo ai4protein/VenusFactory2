@@ -1,4 +1,5 @@
 import type { Catalog } from "./modelPlatform";
+import type { PlazaGroup } from "./plazaGroups";
 import { inferenceEnabled, isUtility, publicKind, validCategories } from "./platformCoverage";
 
 // Match the browser's maxlength even for a pasted link. Never send half
@@ -15,13 +16,35 @@ export function resultCount(total: number | undefined, kind: string, zh: boolean
   return zh ? value + " 个模型与工具" : value + " models & tools";
 }
 
+// Several backbones for the same task share one result. Only describe
+// the grouping if every server entry in the current filter is present.
+function groupedCount(total: number | undefined, kind: string, zh: boolean, groups?: readonly PlazaGroup[]) {
+  const fallback = resultCount(total, kind, zh);
+  if (!total || !groups?.length) return fallback;
+  let tools = 0, models = 0;
+  for (const { variants } of groups) {
+    for (const entry of variants) {
+      if (isUtility(entry)) tools++;
+      else models++;
+    }
+  }
+  if (models + tools !== total) return fallback;
+  const parts = [];
+  if (models) parts.push(resultCount(models, "model", zh));
+  if (tools) parts.push(resultCount(tools, "tool", zh));
+  const entries = parts.join(zh ? "、" : ", ");
+  if (groups.length === total) return entries;
+  const label = groups.length + (zh ? " 组" : groups.length === 1 ? " group" : " groups");
+  return label + (zh ? "（" + entries + "）" : " (" + entries + ")");
+}
+
 // Browser matches never change the server count, filters or page offsets.
-export function plazaCount(total: number | undefined, kind: string, zh: boolean, hits?: number) {
-  const server = resultCount(total, kind, zh);
+export function plazaCount(total: number | undefined, kind: string, zh: boolean, hits?: number, groups?: readonly PlazaGroup[]) {
+  const server = groupedCount(total, kind, zh, groups);
   if (!hits) return server;
   const browser = zh ? hits + " 个 Pfam 模型" : hits + (hits === 1 ? " Pfam profile" : " Pfam profiles");
   if (!total) return browser;
-  return server + (zh ? "（服务端） · " : " on server · ") + browser;
+  return zh ? "服务端 " + server + " · " + browser : server + " on server · " + browser;
 }
 
 export function incompleteCatalog(catalog: Catalog) {

@@ -21,8 +21,8 @@ count some proteins twice. A gene symbol may identify multiple records.
 The catalog counts distinct UniProt accessions.
 
 <!-- profile-counts -->
-**471 models** cover **820 distinct records**. The numerical check
-compared 69,829 browser scores with the native implementation. All
+**871 models** cover **1,164 distinct records**. The numerical check
+compared 96,244 browser scores with the native implementation. All
 scores agreed exactly in this release.
 
 | Panel | Models | Records | Scores checked | Bundle bytes | Citation snapshot |
@@ -33,6 +33,12 @@ scores agreed exactly in this release.
 | panel-03 | 68 | 116 | 7,888 | 1,116,652 | 2026-12-31 |
 | panel-04 | 68 | 105 | 7,140 | 1,069,268 | 2026-12-31 |
 | panel-05 | 66 | 89 | 5,874 | 1,038,908 | 2026-12-31 |
+| panel-06 | 62 | 64 | 3,968 | 1,068,812 | 2026-12-31 |
+| panel-07 | 62 | 67 | 4,154 | 978,892 | 2026-12-31 |
+| panel-08 | 54 | 50 | 2,700 | 822,216 | 2026-12-31 |
+| panel-09 | 55 | 51 | 2,805 | 701,056 | 2026-12-31 |
+| panel-10 | 86 | 79 | 6,794 | 1,202,076 | 2026-12-31 |
+| panel-11 | 81 | 74 | 5,994 | 1,227,180 | 2026-12-31 |
 <!-- /profile-counts -->
 
 ## Selection for the additional panels
@@ -62,6 +68,40 @@ available and retained every cross-reference within the resulting panel.
 Every model was compared against all records on its own panel. Neither
 selection nor ranking used a test of predictive accuracy. The six topic
 labels are navigation aids.
+
+## Read-only registry API
+
+The [browser catalog](../../frontend/public/assets/pfam.json) and the registry
+API describe the same release. Choose the scope explicitly. The default
+Model Plaza catalog keeps its server model and tool counts.
+
+| Request | Response |
+| --- | --- |
+| [All profiles](https://venusfactory.bio/api/model-platform/catalog?kind=profile&limit=100) | First page, topic counts and the index digest |
+| [One accession](https://venusfactory.bio/api/model-platform/catalog?kind=profile&query=PF00041) | The matching model and a link to its published revision |
+| [Profile details](https://venusfactory.bio/api/model-platform/profiles/PF00041) | Source and parameter digests, panel metadata and linked reference accessions |
+| [Server variants](https://venusfactory.bio/api/model-platform/catalog?kind=model) | Separate server catalog, including models trained on the DLKcat data set |
+
+Send GET requests with an `offset` starting at zero and a `limit` from
+1 to 100. Use `category` to choose a topic, such as `enzymes`. Search
+by accession, version, InterPro entry, related PMID, English or Chinese
+name, or a linked reference. Category counts reflect the query before
+the topic filter. To collect a consistent snapshot, compare
+`index_sha256` on every page with the SHA-256 of the downloaded JSON.
+Restart from offset zero if the value changes between requests.
+
+Follow each card's `detail_url` for its exact version. An unknown or
+superseded revision returns 404. An unavailable index returns 503.
+Browser profiles have `execution=browser`, `input_kind=fixed_reference`
+and `predictable=false`. Follow `page` to score the fixed panel in the
+browser. The detail route never launches a server prediction job.
+The list of linked records is a subset of the panel. Unlisted pairs
+have no established negative label.
+
+The [HTTP tests](../../tests/web/test_profile_registry.py) check the
+index, filters, version selection, handling of incomplete data and
+separation from user models. Run them from the project root with
+`python -m pytest tests/web/test_profile_registry.py`.
 
 ## Verification
 

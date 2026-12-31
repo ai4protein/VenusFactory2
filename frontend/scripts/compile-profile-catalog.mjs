@@ -50,8 +50,12 @@ for (const [i, name] of ["registry.json", ...extra].entries()) {
   imports.push('import ' + symbol + ' from "./' + file + '" with { type: "json" };');
   entries.push('  { key: "' + panel + '", registry: ' + symbol + ', asset: new URL("./' + binary + '", import.meta.url) },');
   const current = new Set();
+  const records = new Map();
   for (const record of data.examples) {
     unique(current, record.id);
+    records.set(record.id, {
+      id: record.id, gene: record.gene, label: record.label.split(" [Cleaved into:", 1)[0],
+    });
     const identity = [record.gene, record.length, record.recordSha256].join("/");
     if (!references.has(record.id)) references.set(record.id, identity);
     assert.equal(references.get(record.id), identity);
@@ -70,6 +74,7 @@ for (const [i, name] of ["registry.json", ...extra].entries()) {
       id: row.id, version: row.version, name: row.name, label: row.label, zh: names[row.id],
       kind: row.kind, group: topicOf(row), panel, interpro: row.interpro, relatedPmid: row.article,
       matchStates: row.width, seedSequences: row.alignmentSize, weightSha256: row.weightSha256,
+      parameterSha256: row.parameterSha256, crossReferences: row.references.map(id => records.get(id)),
       page: "/models/profiles?profile=" + row.id,
     });
   }

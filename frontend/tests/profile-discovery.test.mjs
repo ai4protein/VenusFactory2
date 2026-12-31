@@ -6,11 +6,26 @@ import { panelFor, profiles, topicOf, matchProfiles } from "../src/profiles/coll
 import { plazaCount } from "../src/lib/catalogSearch.ts";
 import { readTopic, profileTopics, topicLabel } from "../src/profiles/topics.ts";
 
+test("complete results distinguish groups, variants and tools without inferring across pages", () => {
+  const family = { variants: ["ESM2", "Ankh", "ProtBert", "ProtT5"].map(id => ({ id, node_kind: "model" })) };
+  const utility = { variants: [{ id: "utility", node_kind: "tool" }] };
+  const legacy = { variants: [{ id: "old-tool", node_kind: "model", model_type: "tool" }] };
+  assert.equal(plazaCount(4, "", true, 0, [family]), "1 组（4 个模型版本）");
+  assert.equal(plazaCount(4, "", false, undefined, [family]), "1 group (4 model variants)");
+  assert.equal(plazaCount(1, "", false, 0, [utility]), "1 tool");
+  assert.equal(plazaCount(6, "", false, 0, [family, utility, legacy]), "3 groups (4 model variants, 2 tools)");
+  assert.equal(plazaCount(5, "", true, 3, [family, utility]), "服务端 2 组（4 个模型版本、1 个工具） · 3 个 Pfam 模型");
+  assert.equal(plazaCount(5, "", false, 1, [family, utility]), "2 groups (4 model variants, 1 tool) on server · 1 Pfam profile");
+  assert.equal(plazaCount(9, "", false, 0, [family]), "9 models & tools");
+  assert.equal(plazaCount(undefined, "", false, 2, [family]), "2 Pfam profiles");
+  assert.equal(plazaCount(0, "", true, 4, []), "4 个 Pfam 模型");
+});
+
 test("a browser match never displays as an empty server result", () => {
   assert.equal(plazaCount(0, "", false, 1), "1 Pfam profile");
   assert.equal(plazaCount(undefined, "", true, 3), "3 个 Pfam 模型");
   assert.equal(plazaCount(2, "", false, 5), "2 models & tools on server · 5 Pfam profiles");
-  assert.equal(plazaCount(1, "", true, 2), "1 条结果（服务端） · 2 个 Pfam 模型");
+  assert.equal(plazaCount(1, "", true, 2), "服务端 1 条结果 · 2 个 Pfam 模型");
   assert.equal(plazaCount(1, "tool", false), "1 tool");
   assert.equal(plazaCount(0, "model", true, 0), "0 个模型版本");
 });

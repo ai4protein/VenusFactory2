@@ -33,5 +33,47 @@
     "weights": "e786aa50a58e01aecebb0dc3c21aa337121612a6d93097a3369d0d651d004a2d",
     "metadata": "bf1664408b22a23f54b55d440e9e9ff1fd3dff905e3a4ea58b753cec900953c8",
     "oracle": "69002a4c93cb9bed2f89ba484152440e6950e6163109d261cd3a0797326f7258"
+  },
+  "panel-06": {
+    "profiles": 62,
+    "references": 64,
+    "weights": "d00789777618d984e02be0dd6dbafb4013e1f269d680f69559420cd91696de41",
+    "metadata": "56db24fee72a7133b87e6d561c97d2b9d0f8136bc18eaa0609be7c93b39746df",
+    "oracle": "de6052d872bfed09bb8795addd25a3618c8621b96d7bf24e1500ae6f2064fed5"
+  },
+  "panel-07": {
+    "profiles": 62,
+    "references": 67,
+    "weights": "5abb0dbb09c17d9d5a557820fc1b21ac7a6fc6f12649832783723c8208716ebd",
+    "metadata": "208983dba1cfd124d140314146b864b4162e78f004616dd31e1d2e1ac1a966c3",
+    "oracle": "20a1962dc624eee6990c47481c906c2850d0ad352c3c0abf26583b78a0c0e23e"
+  },
+  "panel-08": {
+    "profiles": 54,
+    "references": 50,
+    "weights": "b0f160f1fb07c7825d9e8d0da7e54022ebe740b4b9cba3db24235ab4d3e26222",
+    "metadata": "94ad6c490ce7bc9a52794fb955066aa80d591596f523ac96791850517ecd9272",
+    "oracle": "990e60336edd0ec4661bbdb9cc8a1947217042541c04a6602e3e088cff8db041"
+  },
+  "panel-09": {
+    "profiles": 55,
+    "references": 51,
+    "weights": "02d2831c2fdf1484d248fad730a359a1f51278fcd521c819d2df210e6e2c12b5",
+    "metadata": "8123a7330827838c79d43d38a170d4385516bfc80cf0de12b866ab87d1de90c8",
+    "oracle": "f86dd7169781ef286b314ce66aac05af1904aabde928af9ec514528abcd1d394"
+  },
+  "panel-10": {
+    "profiles": 86,
+    "references": 79,
+    "weights": "6ca2bfddbebbbe0e47024ac7b2dfd5610336f74106521f4954479c790223f67b",
+    "metadata": "a6db81a6c541c17ac6b409f42c0eea8e720281468af4d42c2ec2dd2fb3a63d29",
+    "oracle": "9926f345042cab557ade81f89857406070ea6625b12d509bf43924381afbd9fd"
+  },
+  "panel-11": {
+    "profiles": 81,
+    "references": 74,
+    "weights": "19badd71d14fd3c63b3ec4b925aa14849e723e5730f43d17fd0a9cd3d8d80d84",
+    "metadata": "e9e3ba6e01703b43de13f00c29bbbf0dadcfbbab8c791c8bbc5c8e9b0f5aa900",
+    "oracle": "1c9ee75ec97a6abf7055003283ce5d9e855bd6191d1bb78ada112a915e23f6a5"
   }
 }

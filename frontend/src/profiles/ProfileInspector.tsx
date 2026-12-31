@@ -24,6 +24,9 @@ function Evidence({ model }: { model: Profile }) {
     <div className="pf-references">
       <a href={`https://www.ebi.ac.uk/interpro/entry/pfam/${model.id}/`} target="_blank" rel="noreferrer">Pfam · {model.version}{"\u00a0"}↗</a>
       <a href={`https://www.ebi.ac.uk/interpro/entry/InterPro/${model.interpro}/`} target="_blank" rel="noreferrer">InterPro · {model.interpro}{"\u00a0"}↗</a>
+      <a href={`/api/model-platform/profiles/${model.version}`} target="_blank" rel="noreferrer">
+        {zh ? "登记信息" : "Registry record"} · JSON{"\u00a0"}↗
+      </a>
     </div>
     <div className="pf-paper">
       <a href={`https://europepmc.org/article/MED/${model.article}`} target="_blank" rel="noreferrer">

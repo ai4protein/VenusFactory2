@@ -257,6 +257,7 @@ jobs:
           tests/harness/test_research_handoff.py tests/harness/test_research_checkpoint_budget.py
           tests/models/test_design_docking_contracts.py tests/mcp/test_external_mcp_dispatch.py tests/models/test_external_models.py
           tests/web/test_model_plaza_performance.py tests/rsi/test_feedback_verification_scope.py
+          tests/web/test_model_plaza_catalog.py tests/web/test_profile_registry.py
           tests/web/test_plaza_tools.py tests/web/test_workflow_removed.py tests/web/test_rsi_plaza.py
           tests/web/test_advanced_batch_stream.py tests/models/test_custom_dataset_preview.py tests/models/test_custom_training_policy.py
           tests/web/test_api_startup.py tests/web/test_optional_kimi.py tests/web/test_http_workflow_responsiveness.py tests/web/test_blocking_workflow.py tests/mcp/test_mcp_service_health.py
