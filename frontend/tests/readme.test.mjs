@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { updatedReadme } from "../scripts/sync-readme.mjs";
 
@@ -55,4 +55,27 @@ test("README screenshots use the archived bytes and the matching language", () =
   }
   assert.ok(included.size > 0);
   assert.deepEqual(included, new Set(manifest.keys()));
+});
+
+test("the Scientist study directory leads to every documented study folder", () => {
+  const home = new URL("docs/rsi/", root);
+  const documented = readdirSync(home, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && readdirSync(new URL(entry.name + "/", home))
+      .some(name => name.endsWith(".md")))
+    .map(entry => entry.name)
+    .sort();
+  const indexed = new Set();
+  for (const name of ["README.md", "STUDIES.md"]) {
+    const text = read("docs/rsi/" + name);
+    for (const [, path] of text.matchAll(/\]\(([^\s)]+)\)/g)) {
+      if (/^(?:https?:|mailto:|#)/.test(path)) continue;
+      const target = new URL(path, home);
+      assert.ok(existsSync(target), name + " has a broken link to " + path);
+      if (name === "STUDIES.md" && path.includes("/")) indexed.add(path.split("/")[0]);
+    }
+  }
+  assert.deepEqual([...indexed].sort(), documented);
+  for (const [, name] of editions) {
+    assert.ok(read(name).includes("](docs/rsi/README.md)"), name + " needs the study guide");
+  }
 });

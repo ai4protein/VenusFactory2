@@ -1,4 +1,51 @@
-# Research protocols
+# Scientist experiments and research protocols
+
+Can an agent learn from earlier mistakes when it decides to keep a rule,
+accept a proposal or restore the previous version? We measure the quality of a
+proposal separately from the decisions that determine which rule is used on
+a new article. The [study directory](STUDIES.md) groups experiments by question
+and includes studies that stopped before evaluation.
+
+## Evidence from protein literature
+
+| Question | Finding | Methods and checks |
+| --- | --- | --- |
+| Did the same approach help with two retrieval tasks? | [Subject headings and citations](feedback-influence/RESULTS.md) · Ranking improved on subject headings and declined on citation contexts. | [Study design](adaptive-audit/ANALYSIS.md) · [Writing](adaptive-audit/WRITERS.md) · [Replay](feedback-influence/README.md) |
+| Did the agent get better at choosing who should review the next proposal? | [Five generations on curated abstracts](curation-adaptation/RESULTS.md) · Neither assessment established a consistent benefit of correctly paired feedback over displaced feedback. | [Decision rules](curation-adaptation/DECISIONS.md) · [Public checks](curation-adaptation/READBACK.md) |
+| Were there enough examples of harmful reversals to teach a new editor? | [First teaching sample](common-edit/RESULTS.md) · Only one of 24 article pairs contained this mistake. The study stopped before any request for an edit. | [Requirements](common-edit/EDITS.md) · [Counts](common-edit/return_counts.json) |
+
+These experiments measure retrieval and indexing on published descriptions.
+They do not assess protein properties or laboratory outcomes.
+The online service keeps its existing policy.
+
+For everyday use, see the [Scientist tutorial](../manual/en/scientist.md),
+[model integration guide](../architecture/model-integration.md),
+[service guide](../architecture/services.md) and
+[repository layout](../architecture/repository-layout.md).
+
+## Reproduce the indexing results and stopping decision
+
+Use a checkout with LF line endings. Git preserves the published records in a
+fresh checkout. If an older working copy converted a source file to CRLF, extract
+the source ZIP for the same revision into a new folder. Keep the original hashes.
+
+From the repository root, run either command. The first uses the Python
+standard library. The second also reconstructs 50,000 paired resamples per
+analysis and requires NumPy.
+
+```bash
+python -B -S scripts/rsi/evaluation/audit_indexing.py
+python -B scripts/rsi/evaluation/audit_indexing.py --resample
+```
+
+The [reader](../../scripts/rsi/evaluation/audit_indexing.py) checks the published
+assignments, token counts, decision summaries and stopping rule. It counts all
+156 writing opportunities, including three failed deliveries. None of the 64
+comparisons met every requirement. The next study used zero calls. A successful
+check means the published numbers agree. These commands use no private article
+archive and make no model requests.
+
+## Earlier studies and local protocols
 
 In the [five-generation trial study](action-credit/README.md), Scientist
 proposed new ways to learn from past decisions on protein literature.
@@ -18,26 +65,20 @@ later review screening using decisions from the preceding study as history.
 The [Scientist review screening study](REVIEW_STUDY.md) reports the paired
 cross-domain evaluation of strategy updates, refusals and reversals.
 
-The active acquisition plan is the [property-first RSI programme](RESEARCH_PROJECT_MODELS_10000.md).
-New breadth-oriented cohorts use its property policy and report unfilled coverage explicitly.
+The [property-first acquisition plan](RESEARCH_PROJECT_MODELS_10000.md) records
+the criteria for model collections and how to count unfilled coverage.
+The [manual ranking guide](MANUAL_LEARNING.md) describes review of help queries,
+rejection of unsuitable changes and restoration of an earlier ranking.
 
-This directory contains reusable experiment protocols and scientific contracts.
-The [local manual ranking guide](MANUAL_LEARNING.md) describes how to review help
-queries, run a batch, inspect rejected changes and restore a previous ranking.
-
-For the running software, use the [repository layout](../architecture/repository-layout.md),
-[model integration guide](../architecture/model-integration.md),
-[Scientist tutorial](../manual/en/scientist.md) and
-[service guide](../architecture/services.md).
-
-Dated work logs, revision backups and machine-specific experiment profiles are
-preserved locally under ignored `archive/research-notes/`. Measurement tables,
-frozen cases and run evidence belong in ignored `research_runs/`; they are not
-part of a source installation or a claim about current scientific performance.
+Published study directories contain their protocols, numerical tables and
+verification commands when available. Keep raw inputs and private receipts outside
+the checkout. Local run data belong in ignored `research_runs/`. Machine-specific
+profiles, dated work logs and revision backups stay under ignored
+`archive/research-notes/`.
 
 The host-admitted computation registry `configs/rsi/paper_steps.json` is local
 configuration. Start from `paper_steps.example.json` when needed. New definitions
-are stored in `research_runs/case_definitions/` and verified by checksum; legacy
+are stored in `research_runs/case_definitions/` and verified by checksum. Legacy
 `configs/rsi/paper_step_definitions/` entries remain readable for existing sites.
 
 ## Rechecking a closed evaluation
@@ -55,7 +96,7 @@ For a comparison on unseen tasks, check task overlap against the project history
 report the common starting library and total costs, and retain every assigned task.
 A failed replay leaves the corresponding efficacy comparison unresolved.
 
-## Testing whether an agent gets better at updating itself
+## Earlier work on weather and period estimation
 
 The [Scientist climate runner](CLIMATE_SCIENTIST.md) learns forecasting programs,
 exploration and decision rules from past errors. Its [registered comparison](CLIMATE_RQ3.md)

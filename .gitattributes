@@ -13,5 +13,26 @@ mcp_tools/common/llm_helpers.py whitespace=-blank-at-eol,blank-at-eof,space-befo
 mcp_tools/common/report_fragments.py whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 mcp_tools/tools/discovery/workflow.py whitespace=-blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 
+# Keep the published study inputs byte-for-byte on checkout. Their hashes
+# include line endings. Only the referenced Python sources need explicit LF.
+docs/rsi/curation-adaptation/** -text
+docs/rsi/common-edit/** -text
+docs/rsi/adaptive-audit/local_client.py text eol=lf
+docs/rsi/adaptive-audit/paper_access.py text eol=lf
+docs/rsi/adaptive-audit/proposal_book.py text eol=lf
+docs/rsi/adaptive-audit/rank_data.py text eol=lf
+docs/rsi/adaptive-audit/reference_walk.py text eol=lf
+docs/rsi/adaptive-audit/request_log.py text eol=lf
+docs/rsi/adaptive-audit/teaching.py text eol=lf
+docs/rsi/bibliography-review/metering.py text eol=lf
+docs/rsi/bibliography-review/tally.py text eol=lf
+docs/rsi/catalog-review/access.py text eol=lf
+docs/rsi/catalog-review/adapter.py text eol=lf
+docs/rsi/citation-feedback/transport.py text eol=lf
+docs/rsi/decision-updaters/provenance.py text eol=lf
+docs/rsi/version-links/delivery.py text eol=lf
+src/agent/scientist/evidence_lab/audit_policy.py text eol=lf
+src/agent/scientist/evidence_lab/review_authority.py text eol=lf
+
 # Maintainer metadata is unnecessary in source release archives.
 .github export-ignore

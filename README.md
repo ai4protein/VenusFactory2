@@ -73,10 +73,13 @@ and uses evaluation results and failures to plan the next revision. Inspect the 
 scores for each revision. An independent review checks a proposed release and its reproducibility.
 A run can stop at a checkpoint without a reviewed result. [Project review and publication](docs/development/model-publication.md)
 
-We study **recursive self-improvement (RSI)** by testing whether feedback leads to better decisions on new tasks.
-In one [controlled study](docs/rsi/feedback-influence/RESULTS.md), ranking improved for subject headings and declined
-for citation contexts. Neither assessment established sustained improvement in review decisions.
-The study includes the [comparison design](docs/rsi/adaptive-audit/ANALYSIS.md) and the [writing protocol](docs/rsi/adaptive-audit/WRITERS.md).
+We study **recursive self-improvement (RSI)** by testing whether feedback improves later decisions on new tasks.
+In a [five-generation indexing study](docs/rsi/curation-adaptation/RESULTS.md), Scientist proposed rules for
+selecting words from protein abstracts. With correctly paired feedback, the last proposal matched more
+annotated words on average than the first in both assessments. The rule actually used at the end trailed
+the last proposal in both. Neither assessment established sustained improvement in the review decisions.
+
+[Research guide and numerical checks](docs/rsi/README.md) · [Earlier study of headings and citations](docs/rsi/feedback-influence/RESULTS.md)
 
 ## Online or local?
 

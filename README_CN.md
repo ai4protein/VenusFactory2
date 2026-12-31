@@ -65,7 +65,9 @@ VenusFactory2 把蛋白质数据库、文献和预测模型放在同一个科研
 
 给出研究问题、数据和预算后，Scientist 建立基线，执行候选方案，再根据评估结果和失败原因决定下一轮如何修改。可以逐轮查看修订前的实验和对应分数。独立复核会检查拟交付成果及其可复现性。预算用尽时，课题可能只留下进度记录，尚无通过复核的成果。[项目复核与发布](docs/development/model-publication.md)
 
-我们通过新任务检验历史反馈能否改善后续决策，以此研究**递归自我改进（RSI）**。在一项[对照研究](docs/rsi/feedback-influence/RESULTS.md)中，主题词排序表现提高，引用语境排序表现下降。两项评估均未证实评审决策能力持续提升。仓库保留了[对照设计](docs/rsi/adaptive-audit/ANALYSIS.md)和[程序生成方案](docs/rsi/adaptive-audit/WRITERS.md)。
+我们通过新任务检验历史反馈能否改善后续决策，以此研究**递归自我改进（RSI）**。在[五代文献标引实验](docs/rsi/curation-adaptation/RESULTS.md)中，Scientist 提出从蛋白质文献摘要中选词的规则。反馈与原任务正确配对时，两组评估中第五代候选的平均命中率都高于第一代，最终采用的规则却都落后于第五代候选。两组结果均未证实评审决策能力持续提升。
+
+[研究指南与数值复核](docs/rsi/README.md) · [主题词与引用语境的对照研究](docs/rsi/feedback-influence/RESULTS.md)
 
 ## 在线使用还是本地运行？
 
