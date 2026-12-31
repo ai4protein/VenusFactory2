@@ -1,0 +1,23 @@
+# Learning from reversals on a larger independent intake
+
+## Why change the sample?
+
+The [earlier study](../common-edit/RESULTS.md) stopped before any editing. A return to a worse ranker occurred on only one of 24 teaching pairs. Among 1,061 turns with an available predecessor, the two recorded losses were from that same pair. More permutations of the same articles would leave the number of independent pairs unchanged.
+
+The new study asks whether an editor trained to prioritize informative decisions can use histories containing mistakes of all three kinds to make two better edits. It changes the size and source of the teaching sample. The reviewer, available information, acceptance and reversal rules, five offers, number of writing opportunities and number of examples actually shown are fixed as in the [earlier protocol](../common-edit/EDITS.md). Do not artificially induce a return, discard a quiet journal, supply a preferred answer, or train on earlier assessment results.
+
+Use 384 pairs for the first teaching wave and a different 384 pairs for the second. This is a sixteenfold increase per wave. It is a planning choice following a failed feasibility check. One event in 24 pairs supplies little information about the frequency in another collection. There is no assurance that the larger sample will meet the original requirement. Keep all first-wave minima of six distinct pairs from three journal groups per decision type. Keep the original requirements for different numerical examples across editors and unchanged thresholds for the [120 comparisons](../common-edit/OUTCOMES.md). Use all twelve writing blocks and every historical assignment regardless of the results in the earlier writing study.
+
+## New source and outcome
+
+Use the MED subset of [Europe PMC](https://www.ebi.ac.uk/training/online/courses/embl-ebi-programmatically/europe-pmc-programmatically/). Restrict the frame to journal records with English abstracts that contain the word protein or proteins. These two words will be excluded from the matching reference in addition to the previous list of common function words. The first task is exact recurrence of an abstract word in the record's keyword list. The second uses the article title. Both assess bibliographic indexing. The indexed keyword list may have a different origin or coverage from publisher keywords identified explicitly in PubMed XML. We do not claim the two definitions agree.
+
+Retain the distinction between the article whose labels supply immediate and delayed information and the other article whose unobserved matches will grade an edit. In addition to all earlier article checks, exclude every one of the previous 8,000 intake articles and their known aliases, including unassigned records. Exclude journals of all 495 assigned pairs and all 301 pairs in the earlier writing series from both assessments. Use all articles of both earlier assignments for the author sensitivity. Earlier publications and the previous numerical outcomes are not a source of new worked examples.
+
+The keyword and title assessments must each reach 48 pairs and 24 journals. Both must also retain at least 24 pairs and 12 journals after the planned exclusion for overlap of author keys with teaching or either preceding assignment. Fit the two supervised controls only on 15 fitting pairs. Separate journal components for fitting, both teaching waves, and each assessment. Full source checks, pairing, measurement and projection rules precede any measurement on the new intake.
+
+## Boundaries
+
+Only the selection mechanism learned in the [original five-generation study](../curation-adaptation/FEEDBACK.md) can transfer. The current writer starts again from the same program for all nine conditions per block. No prior target outcome may be used to admit, remove, initialize or rank an editor. Use a separate schedule, private receipts and analysis records. The permitted budget is at most two calls per condition and writing block. The failed intake used no calls and supplies no extra budget. Both editing rounds must use the same restricted local Codex client, the requested model `gpt-6.3-astra` and reasoning effort `ultra`. Stop if these conditions cannot be met.
+
+A subsequent study can investigate why this one fails. It may not amend this study's requirements in response to its scores. Article identities, abstracts, titles, keyword lists and author names remain private. Only numerical measurements are eligible for an editing request. There are no biological interventions, predictions about individual proteins, changes to the production policy or requests to modify a deployed model.
