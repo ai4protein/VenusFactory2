@@ -10,7 +10,9 @@ import audit_journals as replay
 import metadata_fields as fields
 
 PAST = "117140ac06a8e11215179173954e5b3018f7f6b87118e7f1540266029440a572"
-LOCK = HERE / "sampling.lock"
+ORIGINAL = "02ea166ef5af4431d135748fdb486c7c65942e2b1f05c62cb9321f4f1b9424f5"
+LOCK = HERE / "sampling_keywords.lock"
+ADDITIONS = ("KEYWORDS.md", "test_keyword_entries.py", "matrix_review.py")
 TABLE = HERE / "sampling.json"
 FILES = ("PAIRING.md", "split_journals.py", "audit_journals.py", "test_split_journals.py",
          "text_fields.py", "test_text_fields.py", "screen_records.py", "test_screen_records.py",
@@ -30,8 +32,16 @@ def specification(key):
     sample = source.frame(opening["enumeration"])
     need(read(source.LOCK) == source.spec(opening["enumeration"], sample))
     need(info["located"] + info["missing"] == info["requested"] == len(sample))
-    return pack(dict(previous=PAST, complete=key, sources={f: sha(read(HERE / f)) for f in FILES},
-                     removal_order=screen.STEPS))
+    original = document(HERE / "sampling.lock", ORIGINAL)
+    need(original["previous"] == PAST and original["complete"] == key)
+    need(original["removal_order"] == list(screen.STEPS))
+    files = {f: sha(read(HERE / f)) for f in FILES}
+    need(files.keys() == original["sources"].keys())
+    changed = {name for name in files if files[name] != original["sources"][name]}
+    need(changed == {"metadata_fields.py", "study_sample.py"})
+    additions = {name: sha(read(HERE / name)) for name in ADDITIONS}
+    return pack(dict(previous=PAST, complete=key, sources=files, additions=additions,
+                     removal_order=screen.STEPS, original=ORIGINAL))
 
 
 def assemble(rows, previous, aliases, received):

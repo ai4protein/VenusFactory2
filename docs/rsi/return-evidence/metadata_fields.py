@@ -38,7 +38,9 @@ def words(item, group, field):
 
 
 def keywords(item):
-    names = words(item, "keywordList", "keyword")
+    entries = elements(item, "keywordList", "keyword")
+    need(all(k is None or isinstance(k, str) for k in entries))
+    names = [k.strip() for k in entries if k is not None and k.strip()]
     return [v for k in names if (v := text.clean(k))]
 
 

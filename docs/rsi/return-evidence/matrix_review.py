@@ -29,7 +29,7 @@ def marks(record, role, words, selected, exclude):
         raw = [record.get("title", "")]
     else:
         raw = record.get("keywordList", {}).get("keyword", [])
-        need(type(raw) is list)
+        need(type(raw) is list and all(x is None or type(x) is str for x in raw))
     lines = [" ".join(text.fragments(q)) for q in raw if q]
     need(any(s.strip() for s in lines))
     terms = set(map(normal, wordlist(lines)))
@@ -83,7 +83,7 @@ def stage(key, label=None):
     sample = document(HERE / "sampling.json", lock["sample"])
     need(sample["sample"]["capacity"] is True)
     pairs = document(home() / "allocation.json", sample["private"])["roster"]
-    origin = document(HERE / "sampling.lock", sample["plan"])["complete"]
+    origin = document(HERE / "sampling_keywords.lock", sample["plan"])["complete"]
     fresh = readback(pairs, source.verified(origin), label)
     if label is not None:
         return fresh
