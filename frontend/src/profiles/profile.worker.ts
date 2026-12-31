@@ -1,5 +1,5 @@
 /** The worker accepts only a registered profile ID. It cannot submit a job. */
-import { profiles } from "./collection";
+import { panelFor, profiles } from "./collection";
 import { openPanel } from "./scoring";
 
 export type ProfileResponse = { id: string; scores: number[] } | { id?: string; failure: true };
@@ -8,14 +8,12 @@ function reply(message: ProfileResponse) {
   self.postMessage(message);
 }
 
-let session: ReturnType<typeof openPanel> | undefined;
-
-async function start() {
-  const response = await fetch(new URL("./panel.bin", import.meta.url), {
+async function start(id: string) {
+  const response = await fetch(panelFor(id).asset, {
     credentials: "omit", mode: "same-origin", redirect: "error",
   });
   if (!response.ok) throw Error("Profile bundle unavailable");
-  return openPanel(await response.arrayBuffer());
+  return openPanel(await response.arrayBuffer(), id);
 }
 
 self.onmessage = async (event: MessageEvent<unknown>) => {
@@ -25,11 +23,9 @@ self.onmessage = async (event: MessageEvent<unknown>) => {
     return;
   }
   try {
-    session ??= start();
-    const evaluate = await session;
+    const evaluate = await start(id);
     reply({ id, scores: evaluate(id) });
   } catch {
-    session = undefined;
     reply({ id, failure: true });
   }
 };

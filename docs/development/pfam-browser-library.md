@@ -2,9 +2,110 @@
 
 [Open the library](https://venusfactory.bio/en/models/profiles) ·
 [中文手册](../manual/zh/models.md) · [English guide](../manual/en/models.md) ·
-[Registry](../../frontend/src/profiles/registry.json)
+[All profiles (CSV)](../../frontend/public/assets/pfam.csv) ·
+[Machine-readable catalog](../../frontend/public/assets/pfam.json)
 
-## Scope and counting
+## Current library
+
+Each entry has a distinct Pfam accession, revision, model digest, numerical
+parameter digest and InterPro entry. All entries use the same single-domain
+scoring procedure. The home page reports these profiles independently of
+server model variants, tools, inference status and user quotas. In Model
+Plaza, search results link to the relevant profile and reference set.
+
+Each score compares one profile to one of its reviewed human references.
+The browser downloads the relevant parameter bundle when scoring starts.
+The library accepts no uploaded sequences. Compare ranks within the same
+profile and panel. Reference sets overlap, so adding their sizes would
+count some proteins twice. A gene symbol may identify multiple records.
+The catalog counts distinct UniProt accessions.
+
+<!-- profile-counts -->
+**471 models** cover **820 distinct records**. The numerical check
+compared 69,829 browser scores with the native implementation. All
+scores agreed exactly in this release.
+
+| Panel | Models | Records | Scores checked | Bundle bytes | Citation snapshot |
+| --- | ---: | ---: | ---: | ---: | --- |
+| original | 100 | 229 | 22,900 | 1,237,668 | 2026-12-29 |
+| panel-01 | 84 | 153 | 12,852 | 1,230,852 | 2026-12-31 |
+| panel-02 | 85 | 155 | 13,175 | 1,322,792 | 2026-12-31 |
+| panel-03 | 68 | 116 | 7,888 | 1,116,652 | 2026-12-31 |
+| panel-04 | 68 | 105 | 7,140 | 1,069,268 | 2026-12-31 |
+| panel-05 | 66 | 89 | 5,874 | 1,038,908 | 2026-12-31 |
+<!-- /profile-counts -->
+
+## Selection for the additional panels
+
+The candidate list was curated from Pfam references in reviewed human
+UniProtKB records. Candidates with missing, inconsistent or unsupported
+metadata were excluded. Inspection of each selected model required the
+name, versioned accession and amino acid alphabet in the Pfam file to
+agree with the source record. Profiles have 20–360 match states and
+at least 10 seed sequences.
+
+For each additional panel, the paper linked to an entry had to appear in
+InterPro, carry a PMID and journal name, have been published by 2021 and have
+at least 100 citations in Europe PMC on the date recorded in the catalog.
+Records flagged for correction, retraction or related notices were excluded.
+Eligible associations were matched within each batch to retain distinct
+InterPro entries and PMIDs, excluding earlier selections. Preference was
+given to papers also listed in Pfam, then higher citation count, earlier
+publication date and lower PMID. Citation counts describe related papers.
+They cannot establish use or accuracy of a profile.
+
+Panels were defined before scoring. For each model we first sought a
+distinct reviewed human accession with the corresponding Pfam reference.
+The selection favored lengths near 350 residues, with ties broken by
+accession. We included the two closest eligible references per model when
+available and retained every cross-reference within the resulting panel.
+Every model was compared against all records on its own panel. Neither
+selection nor ranking used a test of predictive accuracy. The six topic
+labels are navigation aids.
+
+## Verification
+
+The [panel metadata](../../frontend/src/profiles/panels/) and
+[reference checksums](../../frontend/tests/fixtures/structural/panels.json)
+bind each additional profile to the numerical parameters, ordered reference
+accessions and native score matrix. Two native runs were required to agree
+before adding each panel. The browser computes the scores on demand.
+The test matrices are excluded from the browser distribution.
+
+From `frontend/` with Node 24 and lockfile dependencies installed, run
+
+```sh
+node scripts/compile-profile-catalog.mjs
+npm test
+npm run build
+node --import ./tests/register-ts.mjs scripts/check-structural-profiles.mjs
+node scripts/check-profile-ui.mjs chrome --all
+node scripts/check-profile-ui.mjs msedge
+node scripts/export-profile-catalog.mjs profiles.csv
+```
+
+The first command verifies the generated imports, counts and both public
+downloads against the source panels. Its `--write` option refreshes these
+files for a new release. The separate export command refuses to overwrite
+an existing file. The CSV preserves the original column order and appends
+two topic labels and a reference panel key.
+
+Browser checks use an installed browser and `playwright-core` outside the
+application bundle. They serve the finished build on loopback. They test
+keyboard navigation across pages, bilingual filtering, deep links, manual
+compatibility, checksum failures, retries and downloads. With `--all`, the
+test also opens each accession, runs its worker and compares displayed
+values and every exported score to the native fixture. See the
+[original model registry](../../frontend/src/profiles/registry.json) and
+[initial fixture](../../frontend/tests/fixtures/structural/native-bits.json)
+for the unchanged first panel.
+
+## Original panel
+
+The remaining selection statistics and checksums refer to the initial
+100 models. They describe this panel alone.
+
+### Scope and counting
 
 The browser library contains 100 individually parameterized Pfam profile
 hidden Markov models. They use one scoring method. Each entry has its own
@@ -22,7 +123,7 @@ parameters and calculates the scores on request. Neither the worker nor
 the site accepts user sequences for this feature. The reference score
 matrix is a test fixture and is absent from the deployed bundle.
 
-## Provenance and selection
+### Provenance and selection
 
 The selection was fixed before calculating the panel scores. It starts
 with a curated list of entries associated with the human reference records.
@@ -54,7 +155,7 @@ appear on the corresponding Pfam entries. The range of 129–7,047 citations
 describes the related papers. These counts cannot establish model usage,
 independence of evidence, prediction quality or individual model citations.
 
-## Sources, credit and changes
+### Sources, credit and changes
 
 - [Pfam](https://pfam-docs.readthedocs.io/en/latest/pfam.html) provides
   the profiles under CC0. See the [family modelling guide](https://www.ebi.ac.uk/training/online/courses/pfam-creating-protein-families/modelling-in-pfam/)
@@ -80,7 +181,7 @@ independence of evidence, prediction quality or individual model citations.
   implementation and compiled numerical tables. The public UI does not
   require HMMER, Python or a third-party inference service.
 
-## Interpretation
+### Interpretation
 
 The score is the log odds of a single best local path against the
 length-matched background, in bits. The reference uses the generic
@@ -100,32 +201,7 @@ P24043, scores 81.57 bits. The panel was selected using known annotations
 and these descriptive counts are unsuitable for estimating predictive
 accuracy.
 
-## Release checks
-
-Run from `frontend/` with the project's pinned Node major and installed
-lockfile dependencies. The optional browser checks use a separately
-installed `playwright-core` (verified with 1.57.0) and an installed browser.
-Keep browser tooling out of the production bundle.
-
-```sh
-npm test
-npm run build
-node --import ./tests/register-ts.mjs scripts/check-structural-profiles.mjs
-node scripts/check-profile-ui.mjs chrome
-node scripts/check-profile-ui.mjs msedge
-node scripts/export-profile-catalog.mjs profiles.csv
-```
-
-The full comparison checks 100 × 229 scores against
-[the native fixture](../../frontend/tests/fixtures/structural/native-bits.json)
-in registry order. It reports nonidentical scores and the largest absolute
-difference, with an acceptance limit of 0.00001 bits. In the original audit both
-native runs agreed, and the Node comparison reported no numerical
-differences. The browser check serves only a local build, tests keyboard
-and URL synchronization, rejects a truncated package, retries with the
-original bytes and verifies all 229 downloaded rows for PF00041. It
-also checks the model chapter against a separately hosted older manual.
-The catalog export refuses to overwrite an existing file.
+### Original checksums
 
 | Item | SHA-256 |
 | --- | --- |

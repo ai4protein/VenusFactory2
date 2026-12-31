@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useLang } from "../lib/i18n";
-import { registry, scoreFile, scoreSummary, type Profile } from "./collection";
+import { panelFor, scoreFile, scoreSummary, type Profile } from "./collection";
 
 function exportTable(model: Profile, scores: number[]) {
   const blob = new Blob([scoreFile(model, scores)], { type: "text/csv;charset=utf-8" });
@@ -16,9 +16,10 @@ function exportTable(model: Profile, scores: number[]) {
 
 export function ProfileResult({ model, scores, entry }: { model: Profile; scores: number[]; entry: string }) {
   const zh = useLang().lang === "zh";
+  const { registry } = panelFor(model.id);
   const target = registry.examples.findIndex(x => x.id === entry);
   const label = registry.examples[target].gene;
-  const summary = useMemo(() => scoreSummary(scores, target), [scores, target]);
+  const summary = useMemo(() => scoreSummary(scores, target, registry.examples.length), [scores, target, registry]);
   const { score, median, rank, ties, min, max, bins, active } = summary;
   const largest = Math.max(...bins);
   const marker = ((score - min) / (max - min || 1)) * 100;

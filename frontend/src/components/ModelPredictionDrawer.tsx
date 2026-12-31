@@ -1,4 +1,5 @@
 import { ModalDialog } from './ModalDialog';
+import { isFactoryKcat } from '../lib/modelProvenance';
 import { isUtility } from '../lib/platformCoverage';
 import { inputLabel, outputLabel } from '../lib/plazaGroups';
 import { publicationEmail } from '../lib/publicationEmail';
@@ -88,6 +89,14 @@ export function ModelPredictionDrawer({ model, variants = [], onVariant, onClose
           </option>)}
         </select>
       </label>}
+      {isFactoryKcat(detail) && <p className="mp-muted mp-model-source">
+        {zh
+          ? "本版本使用 DLKcat 数据集训练，基于所选的蛋白质语言模型估计周转数。原论文的方法还需要底物结构。"
+          : "This Factory model uses the selected protein language model to estimate turnover. It was trained on the DLKcat dataset. The published method also uses substrate structure."}{" "}
+        <a href="https://doi.org/10.1038/s41929-022-00798-z" target="_blank" rel="noreferrer">
+          {zh ? "原始研究" : "Original study"} ↗
+        </a>
+      </p>}
       <ComputeAllowance only="prediction"/>
       {detail.model_type && <details className="mp-details px-lineage">
         <summary>{utility ? (zh ? '工具信息' : 'Tool information') : (zh ? '模型信息' : 'Model information')}</summary>

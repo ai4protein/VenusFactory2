@@ -6,7 +6,7 @@
  * State order and units follow the public HMMER Plan7 interface. The recurrence
  * uses three columns of running state, updated in place. See the model card.
  */
-import { profiles, registry } from "./collection";
+import { panelFor, profiles, registry as original } from "./collection";
 
 const NEXT = 8;
 const WIDTH = NEXT + 20;
@@ -17,7 +17,8 @@ function check(condition: unknown): asserts condition {
   if (!condition) throw Error("Inconsistent structural profile library");
 }
 
-export async function openPanel(buffer: ArrayBuffer) {
+export async function openPanel(buffer: ArrayBuffer, id?: string) {
+  const registry = id === undefined ? original : panelFor(id).registry;
   // Reject truncation, a stale release and injected input before interpreting offsets.
   check(registry.schema === 1 && registry.engine === "plan7-unilocal-viterbi");
   check(buffer.byteLength === registry.bytes && crypto.subtle);

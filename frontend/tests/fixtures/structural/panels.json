@@ -1,0 +1,37 @@
+{
+  "panel-01": {
+    "profiles": 84,
+    "references": 153,
+    "weights": "582770b6c6f0754a1a88188ecb848f36871c17be416d63305ce32621d97becb8",
+    "metadata": "421979826b7da821c281852c10a2f7f9d0e828a7e2758e8830ce166d1dab712b",
+    "oracle": "0788250006e59f57f7f8dc9c6178be9899700f306da4a7f20009fb68bf2c6cc6"
+  },
+  "panel-02": {
+    "profiles": 85,
+    "references": 155,
+    "weights": "d850c5d9bf02bd680983a106d4a3f9977ea1f135b0363b2ae8f9996819d15419",
+    "metadata": "de5fb784990219c9c97d71d4fb78e3ff34d4822b21c432fe24fe6800249953ab",
+    "oracle": "3723be7bb11a54db675d7c56c335e55fcb283d48c4d9c66367e3c8cf028eb49a"
+  },
+  "panel-03": {
+    "profiles": 68,
+    "references": 116,
+    "weights": "ea9ad5510310980f1264ae03c33c39d02b2340fbedc39d7fa993764926b8583b",
+    "metadata": "212989b1c68acc455068137d6092061ce40e539974a44fbb585e76a4247baac8",
+    "oracle": "781d0111d43c75976a0addf51ac5d3632dcc7b97b37db018aba87b45b68fc64f"
+  },
+  "panel-04": {
+    "profiles": 68,
+    "references": 105,
+    "weights": "3d4f3f697a1a3a441954a671f1a92aac5e43bef7c0892fdb98e462c375fe2d29",
+    "metadata": "b8cd1ba0b8a0ce410813c3c5b195aa18f0b2852200666d001087554faed676c4",
+    "oracle": "a808bfc62267987058335ce91237d992b7931eda2cc1e4699c1ef5183a5d1f3f"
+  },
+  "panel-05": {
+    "profiles": 66,
+    "references": 89,
+    "weights": "e786aa50a58e01aecebb0dc3c21aa337121612a6d93097a3369d0d651d004a2d",
+    "metadata": "bf1664408b22a23f54b55d440e9e9ff1fd3dff905e3a4ea58b753cec900953c8",
+    "oracle": "69002a4c93cb9bed2f89ba484152440e6950e6163109d261cd3a0797326f7258"
+  }
+}

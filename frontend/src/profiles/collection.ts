@@ -1,13 +1,43 @@
-/** One published, immutable family-profile library. No arbitrary sequence inputs. */
+/** Index published, immutable profile panels. No arbitrary sequence inputs. */
 import source from "./registry.json" with { type: "json" };
 import { catalogQuery } from "../lib/catalogSearch";
+import { releases } from "./releases";
+import { profileTopics, topicOf } from "./topics";
+export { topicOf } from "./topics";
 import labels from "./names.zh.json" with { type: "json" };
 
 export const registry = source;
 export type Profile = (typeof registry.profiles)[number];
 export type Example = (typeof registry.examples)[number];
-export const profiles = new Map(registry.profiles.map(row => [row.id, row]));
-export const examples = new Map(registry.examples.map(row => [row.id, row]));
+// An accession occurs in exactly one release. A human record can occur
+// in multiple panels, at different offsets, with the same UniProt identity.
+export type Registry = typeof registry;
+type Panel = { key: string; registry: Registry; asset: URL; references: ReadonlyMap<string, Example> };
+export const panels: Panel[] = releases.map(({ key, registry, asset }) => ({
+  key, registry, asset, references: new Map(registry.examples.map(row => [row.id, row] as const)),
+}));
+const index = new Map<string, Panel>();
+export const profiles = new Map<string, Profile>();
+export const examples = new Map<string, Example>();
+for (const panel of panels) {
+  for (const model of panel.registry.profiles) {
+    if (index.has(model.id)) throw Error("Duplicate Pfam accession");
+    index.set(model.id, panel);
+    profiles.set(model.id, model);
+  }
+  for (const entry of panel.registry.examples) {
+    const other = examples.get(entry.id);
+    if (other && (other.gene !== entry.gene || other.recordSha256 !== entry.recordSha256))
+      throw Error("Inconsistent UniProt identity");
+    examples.set(entry.id, entry);
+  }
+}
+
+export function panelFor(id: string): Panel {
+  const panel = index.get(id);
+  if (!panel) throw Error("Inconsistent structural profile library");
+  return panel;
+}
 
 export const profileTypes: Record<string, [string, string]> = {
   domain: ["Domain", "结构域"],
@@ -55,19 +85,25 @@ export function listPosition(key: string, index: number, size: number) {
   if (key === "ArrowUp") return Math.max(index - 1, 0);
 }
 
-const prepared = registry.profiles.map(model => {
+const prepared = Array.from(profiles.values(), model => {
+  const topic = topicOf(model);
   const terms = exactTerms(model).map(clean);
-  const proteins = model.references.map(k => examples.get(k)!).flatMap(x => [x.gene, x.id]);
-  const target = clean([...terms, model.label, chinese[model.id], ...proteins, ...profileTypes[model.kind],
+  const proteins = model.references.map(k => examples.get(k)!).flatMap(x => [x.gene, x.id, referenceName(x)]);
+  const target = clean([...terms, model.label, chinese[model.id], ...proteins, ...profileTypes[model.kind], ...profileTopics[topic],
     "Pfam", "HMM", "隐马尔可夫模型"].join(" "));
-  return { model, terms, target };
+  return { model, terms, target, topic };
 });
 
-export function matchProfiles(query: string, kind = ""): Profile[] {
-  const term = clean(catalogQuery(query));
+export function matchProfiles(query: string, kind = "", topic = ""): Profile[] {
+  const raw = catalogQuery(query).normalize("NFKC").trim();
+  const term = clean(raw);
+  // Reserved names and separator-only searches must not fall through to
+  // "proto" (which can match proton transport) or an unfiltered list.
+  if (raw && (!term || /^__.*__$/.test(raw))) return [];
   const words = term.split(" ");
-  const found = prepared.filter(x => (!kind || x.model.kind === kind)
-    && words.every(w => x.target.includes(w)));
+  const accession = /^(?:pf\d{5}(?:\.\d+)?|ipr\d{6})$/.test(term);
+  const found = prepared.filter(x => (!kind || x.model.kind === kind) && (!topic || x.topic === topic)
+    && (accession ? x.terms.includes(term) : words.every(w => x.target.includes(w))));
   const order = (x: (typeof prepared)[number]) => {
     if (!term) return 0;
     if (x.terms.includes(term)) return 0;
@@ -85,8 +121,8 @@ export function profileLink(query: string, selected?: string, ref?: string) {
   return "/models/profiles" + (p.size ? "?" + p : "");
 }
 
-export function scoreSummary(values: number[], selected: number) {
-  if (!Array.isArray(values) || values.length !== examples.size || !Number.isInteger(selected)
+export function scoreSummary(values: number[], selected: number, panelSize = registry.examples.length) {
+  if (!Array.isArray(values) || values.length !== panelSize || !Number.isInteger(selected)
     || selected < 0 || selected >= values.length) throw Error("Invalid results");
   for (const value of values) if (!Number.isFinite(value)) throw Error("Invalid score");
   const score = values[selected];
@@ -104,7 +140,8 @@ export function scoreSummary(values: number[], selected: number) {
 }
 
 export function scoreFile(profile: Profile, scores: number[]): string {
-  scoreSummary(scores, 0);
+  const { registry } = panelFor(profile.id);
+  scoreSummary(scores, 0, registry.examples.length);
   const lines = [["profile", "uniprot", "gene", "score_bits", "pfam_cross_reference", "panel_sha256"]];
   registry.examples.forEach((x, i) => {
     if (!/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(x.gene)) throw Error("Unsafe reference label");

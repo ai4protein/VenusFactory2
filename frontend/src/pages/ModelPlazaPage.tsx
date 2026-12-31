@@ -7,13 +7,14 @@ import { unavailableLabel } from '../lib/capabilityAvailability';
 import { Catalog, ModelCard, plazaCategories, categoryNames, platform, sourceNames, modelTypeNames } from '../lib/modelPlatform';
 import { familyKey, groupModels } from '../lib/plazaGroups';
 import { modelWorkspaceRoute } from '../lib/modelPlazaNavigation';
-import { catalogQuery, checkedCatalog, incompleteCatalog, modelView, resultCount } from '../lib/catalogSearch';
+import { publicCatalogTerm } from '../lib/modelProvenance';
+import { catalogQuery, checkedCatalog, incompleteCatalog, modelView, plazaCount } from '../lib/catalogSearch';
 import { ModalDialog } from '../components/ModalDialog';
 import { CatalogCard, CatalogTable } from '../components/CatalogEntries';
 import { ResearchMark } from '../components/ResearchMark';
 import '../model-platform.css';
 import './PlazaExplore.css';
-import { ProfileMatches } from '../profiles/ProfileMatches';
+import { ProfileMatches, useProfileSearch } from '../profiles/ProfileMatches';
 
 const RegisteredToolDrawer = lazy(() => import('../components/RegisteredToolDrawer').then(m => ({ default: m.RegisteredToolDrawer })));
 const ModelDrawer = lazy(() => import('../components/ModelPredictionDrawer').then(m => ({ default: m.ModelPredictionDrawer })));
@@ -43,6 +44,9 @@ export function ModelPlazaPage() {
   // collection. Existing category URLs and paged personal views stay intact.
   const byTask = !mine && !category && collect && (platformOnly || (!source && !kind)) && kind !== 'tool';
   const task = byTask ? params.get('task') || '' : '';
+  const showProfiles = !mine && !task && !category && !source && !kind;
+  const matches = useProfileSearch(showProfiles ? query : undefined);
+  const waitForProfiles = showProfiles && !!query && !matches;
   const requestFilters = JSON.stringify([query, category, source, mine, kind]);
   const filterKey = JSON.stringify([requestFilters, task]);
   const [position, setPosition] = useState({ filterKey, page: 0, batch: 0 });
@@ -86,7 +90,7 @@ export function ModelPlazaPage() {
   useEffect(() => {
     let alive = true;
     const filters = new URLSearchParams({
-      query: query.trim(), category: collect ? '' : category, source, mine: String(mine),
+      query: publicCatalogTerm(query, mine), category: collect ? '' : category, source, mine: String(mine),
       kind: modelsOnly ? 'model' : '', model_type: modelsOnly ? '' : kind, limit: String(batchSize),
     });
     const fetchBatch = (offset: number) => {
@@ -230,7 +234,7 @@ export function ModelPlazaPage() {
     </div>
     <div className="mp-mobile-filters">
       <select className="mp-mobile-category" aria-label={zh ? '功能分类' : 'Function category'} value={currentGroup} onChange={e => chooseGroup(e.target.value)}>
-        {groupIds.map(k => <option key={k} value={k}>{categoryLabel(k)} · {count(k)}</option>)}
+        {groupIds.map(k => <option key={k} value={k}>{categoryLabel(k)}{(k || !matches?.count) && <> · {count(k)}</>}</option>)}
       </select>
       {filters}
     </div>
@@ -238,19 +242,19 @@ export function ModelPlazaPage() {
       <aside className="mp-filters" aria-label={zh ? '筛选模型与工具' : 'Filter models and tools'}>
         <div className="mp-filter-label">{zh ? '功能分类' : 'Function'}</div>
         {groupIds.map(k => <button key={k} aria-pressed={currentGroup === k} className={currentGroup === k ? 'active' : ''}
-          onClick={() => chooseGroup(k)}><span>{categoryLabel(k)}</span><small>{count(k)}</small></button>)}
+          onClick={() => chooseGroup(k)}><span>{categoryLabel(k)}</span>{(k || !matches?.count) && <small>{count(k)}</small>}</button>)}
         <div className="px-refine">{filters}</div>
       </aside>
       <section className="mp-catalog" aria-label={zh ? '搜索结果' : 'Search results'}>
         <div className="px-summary">
-          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : resultCount(total, kind, zh)}</span>
+          <span role="status">{partial ? (zh ? '部分结果' : 'Partial results') : plazaCount(total, kind, zh, showProfiles ? matches?.count : undefined)}</span>
           {!mine && !task && <div className="mp-task-shortcuts" aria-label={zh ? '常用预测性质' : 'Common properties'}>
             {suggestions.map(([value, en, cn]) => <button key={value} type="button" aria-pressed={query === value}
               onClick={() => change({ q: query === value ? '' : value })}>{zh ? cn : en}</button>)}
           </div>}
           {hasFilters && <button className="px-clear" onClick={clear}>{zh ? '重置' : 'Reset'}</button>}
         </div>
-        {!mine && !task && !category && !source && !kind && query && <ProfileMatches term={query} />}
+        {showProfiles && <ProfileMatches term={query} result={matches} />}
         {activeFilters.length > 0 && <div className="px-active-filters">
           {activeFilters.map(({ key, label }) => <button key={key} type="button"
             aria-label={(zh ? '移除筛选条件 ' : 'Remove filter ') + label} onClick={() => change({ [key]: '' })}>
@@ -270,7 +274,7 @@ export function ModelPlazaPage() {
               {visibleGroups.map(g => <CatalogCard key={g.key} group={g} zh={zh} open={chooseModel}/>)}
             </div>}
         </div>
-        {!loading && !error && !partial && !groups.length && <div className="mp-empty">
+        {!loading && !error && !partial && !groups.length && !waitForProfiles && !matches?.count && <div className="mp-empty">
           <ResearchMark kind={mine && !hasFilters ? 'catalog' : 'search'} size={48}/>
           {mine && !hasFilters ? <><h2>{zh ? '从你的数据开始' : 'Start with your data'}</h2>
             <Link className="mp-button primary" to={'/' + lang + '/models/new'}>{zh ? '创建模型' : 'Create a model'}</Link></>

@@ -317,11 +317,16 @@ class Platform:
         from backend.web_v2.plaza_tools import catalog
         base = self.catalog(owner, mine=mine, limit=100000)
         tools, unavailable = ([], []) if mine else catalog(detail=False)
-        cards = [{**m, 'node_kind': 'tool' if m['adapter'] == 'capability' else 'model'} for m in base['items']] + tools
+        # Use the registered type for filtering. Keep the existing adapter
+        # for execution, including tools implemented by built-in adapters.
+        def is_tool(card):
+            return card.get('model_type') == 'tool' or card['adapter'] == 'capability'
+
+        cards = [{**m, 'node_kind': 'tool' if is_tool(m) else 'model'} for m in base['items']] + tools
         words = query.casefold().split()
         matching = [m for m in cards if (not source or m['source'] == source)
                     and (not kind or m['node_kind'] == kind)
-                    and (not model_type or m.get('model_type', 'tool') == model_type)
+                    and (not model_type or ('tool' if m['node_kind'] == 'tool' else m.get('model_type')) == model_type)
                     and all(w in json.dumps(m, ensure_ascii=False).casefold() for w in words)]
         counts = {c: sum(m['category'] == c for m in matching) for c in [*CATEGORIES, 'processing', 'search']}
         found = [m for m in matching if not category or m['category'] == category]

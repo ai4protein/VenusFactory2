@@ -5,6 +5,14 @@
   border-left: 3px solid currentColor; line-height: 1.5; overflow-wrap: anywhere;
 }
 .mp-catalog .px-profile-hit:hover { text-decoration: underline; text-underline-offset: 3px; }
+.px-profile-results { display: grid; gap: 5px; margin: 0 0 14px; }
+.px-profile-results .px-profile-hit { margin: 0; }
+.px-profile-results .px-profile-hit > span:first-child { min-width: 0; }
+.px-profile-results .px-profile-hit strong { color: var(--mp-ink); font-weight: 600; }
+.px-profile-results code { color: var(--mp-green); font-size: 13px; margin-right: 6px; }
+.px-profile-results small { display: block; color: var(--mp-muted); font-size: 13px; margin-top: 4px; font-weight: 400; }
+.px-profile-all { justify-self: start; padding: 8px 0; color: var(--mp-green); font-weight: 550; }
+.px-profile-all:hover { text-decoration: underline; }
 
 /* Discovery uses the available pane width, including when the sidebar is open. */
 .mp-page.mp-explore-page {

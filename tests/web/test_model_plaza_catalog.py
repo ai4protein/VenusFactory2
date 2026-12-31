@@ -38,6 +38,53 @@ def test_function_source_type_and_search_filters(setup):
     assert not p.plaza_catalog(owner, query='PubMed', kind='model')['items']
 
 
+def test_http_model_and_tool_filters_partition_the_catalog(setup, monkeypatch):
+    """A built-in tool keeps its execution adapter in both its detail and list views."""
+    p, owner = setup
+    monkeypatch.setattr(api, 'service', p)
+    app = FastAPI()
+    app.include_router(api.router)
+    with TestClient(app) as client:
+        def collect(**criteria):
+            rows = {}
+            total = None
+            while total is None or len(rows) < total:
+                response = client.get('/api/model-platform/catalog',
+                                      params=dict(offset=len(rows), limit=37, **criteria))
+                assert response.status_code == 200
+                page = response.json()
+                if total is None:
+                    total = page['total']
+                assert page['total'] == total == sum(page['categories'].values())
+                assert page['items'] or total == 0
+                for card in page['items']:
+                    assert card['id'] not in rows
+                    rows[card['id']] = card
+            assert len(rows) == total
+            return rows
+
+        entries = collect()
+        models = collect(kind='model')
+        tools = collect(kind='tool')
+        assert tools == collect(model_type='tool')
+        assert not collect(kind='model', model_type='tool')
+        assert not (models.keys() & tools.keys()) and entries == {**models, **tools}
+        assert all(m['node_kind'] == 'model' and m.get('model_type') != 'tool' for m in models.values())
+        assert all(t['node_kind'] == 'tool' for t in tools.values())
+        assert any(t['adapter'] == 'registered-tool' for t in tools.values())
+        assert {t['adapter'] for t in tools.values()} >= {'discovery', 'descriptors', 'structure-property'}
+        assert [t['name'] for t in collect(query='VenusMine', kind='tool').values()] == ['VenusMine']
+        assert not collect(query='VenusMine', kind='model')
+        official = {c['id']: c for c in p.catalog(owner, limit=100000)['items']}
+        for key, card in entries.items():
+            if key in official:
+                assert card['adapter'] == official[key]['adapter']
+                assert card['predictable'] == official[key]['predictable']
+                assert card['available'] == official[key]['available']
+                assert (key in tools) == (official[key].get('model_type') == 'tool'
+                                          or official[key]['adapter'] == 'capability')
+
+
 def test_private_models_stay_owner_scoped_and_mine_excludes_tools(setup):
     p, owner = setup
     identity = 'a' * 32

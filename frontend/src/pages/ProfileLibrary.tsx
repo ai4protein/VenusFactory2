@@ -4,9 +4,12 @@ import { useLang } from "../lib/i18n";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { catalogQuery } from "../lib/catalogSearch";
 import {
-  examples, initialReference, listPosition, matchProfiles, profiles,
-  profileTitle, profileTypes, registry, typeLabel,
+  examples, initialReference, listPosition, matchProfiles, panelFor, profiles,
+  profileTitle, profileTypes, typeLabel,
 } from "../profiles/collection";
+import { browseProfiles, profilePage } from "../profiles/browse";
+import { profileTopics, readTopic, topicLabel, type ProfileTopic } from "../profiles/topics";
+import { profileCatalog } from "../profiles/intro";
 import { ProfileInspector } from "../profiles/ProfileInspector";
 import "./ProfileLibrary.css";
 
@@ -19,8 +22,10 @@ export function ProfileLibrary() {
   const kind = Object.prototype.hasOwnProperty.call(profileTypes, rawKind) ? rawKind : "";
   const rawId = params.get("profile");
   const rawEntry = params.get("entry");
-  const rows = useMemo(() => matchProfiles(q, kind), [q, kind]);
-  const current = rawId === null ? rows[0] : rows.find(m => m.id === rawId);
+  const topic = readTopic(params.get("topic"));
+  const { rows, kinds, topics } = useMemo(() => browseProfiles(q, kind, topic), [q, kind, topic]);
+  const { current, page, start, previous, next } = profilePage(rows, rawId);
+  const keyboardMove = useRef(false);
   const invalid = rawId !== null && !current;
   const entry = rawEntry ?? (current && initialReference(current, q));
   const search = useRef<HTMLInputElement>(null);
@@ -58,9 +63,13 @@ export function ProfileLibrary() {
     const host = list.current;
     const item = host?.querySelector<HTMLElement>('button[aria-pressed="true"]');
     if (!host || !item) return;
+    if (keyboardMove.current) {
+      item.focus({ preventScroll: true });
+      keyboardMove.current = false;
+    }
     const a = item.getBoundingClientRect(), b = host.getBoundingClientRect();
     if (a.top < b.top || a.bottom > b.bottom) host.scrollTop += a.top - b.top;
-  }, [q, kind, current?.id]);
+  }, [q, kind, topic, current?.id]);
 
   useEffect(() => {
     if (!moving || moving.id !== current?.id || !detail.current || !list.current) return;
@@ -80,10 +89,17 @@ export function ProfileLibrary() {
       <div>
         <h2 id="profile-heading">{zh ? "Pfam 模型库" : "Pfam profile library"}</h2>
         <p>{zh
-          ? `用 ${profiles.size} 个隐马尔可夫模型比对 ${examples.size} 条经 UniProt 审阅的人类蛋白记录。`
-          : `Compare one of ${profiles.size} profile hidden Markov models with ${examples.size} reviewed human proteins from UniProt.`}</p>
+          ? `收录 ${profiles.size} 个家族与结构域模型，参考集共覆盖 ${examples.size} 条经 UniProt 审阅的人类蛋白记录。每个模型使用固定参考集。`
+          : `Explore ${profiles.size} family and domain profiles. Each uses a fixed panel drawn from ${examples.size} reviewed human proteins in UniProt.`}</p>
       </div>
-      <span className="pf-local"><i aria-hidden="true"/>{zh ? "浏览器内计算 · 不消耗额度" : "Runs in your browser · No quota"}</span>
+      <div className="pf-meta">
+        <span className="pf-local"><i aria-hidden="true"/>{zh ? "浏览器内计算 · 不消耗额度" : "Runs in your browser · No quota"}</span>
+        <span className="pf-downloads">
+          {zh ? "下载模型清单" : "Download catalog"}
+          <a href={profileCatalog.csv} download="venusfactory-pfam.csv">CSV ↓</a>
+          <a href={profileCatalog.index} download="venusfactory-pfam.json">JSON ↓</a>
+        </span>
+      </div>
     </div>
     <div className="pf-grid">
       <section className="pf-index" aria-label={zh ? "模型列表" : "Profile list"}>
@@ -95,7 +111,7 @@ export function ProfileLibrary() {
             onKeyDown={e => {
               if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
               const term = catalogQuery(e.currentTarget.value);
-              const selected = term === q ? current : matchProfiles(term, kind)[0];
+              const selected = term === q ? current : matchProfiles(term, kind, topic)[0];
               if (!selected) return;
               change({ q: term, profile: selected.id, entry: "" });
               setMoving({ id: selected.id, keyboard: true });
@@ -105,26 +121,31 @@ export function ProfileLibrary() {
             value={q} onChange={e => change({ q: e.target.value, profile: "", entry: "" }, true)}/>
         </div>
         <div className="pf-controls">
+          <select className="pf-topic" value={topic} aria-label={zh ? "功能分类" : "Functional group"}
+            onChange={e => change({ topic: e.target.value, profile: "", entry: "" }, true)}>
+            <option value="">{zh ? "全部功能分类" : "All functional groups"}</option>
+            {(Object.keys(profileTopics) as ProfileTopic[]).map(key =>
+              <option value={key} key={key}>{topicLabel(key, zh)} · {topics.get(key) ?? 0}</option>)}
+          </select>
           <select value={kind} aria-label={zh ? "条目类型" : "Entry type"}
             onChange={e => change({ type: e.target.value, profile: "", entry: "" }, true)}>
             <option value="">{zh ? "所有类型" : "All types"}</option>
             {Object.keys(profileTypes).map(k =>
-              <option value={k} key={k}>{typeLabel(k, zh)} · {registry.profiles.filter(m => m.kind === k).length}</option>)}
+              <option value={k} key={k}>{typeLabel(k, zh)} · {kinds.get(k) ?? 0}</option>)}
           </select>
           <span role="status">{rows.length} / {profiles.size}</span>
-          {(q || kind || invalid) && <button className="pf-link" onClick={reset}>{zh ? "重置" : "Reset"}</button>}
+          {(q || kind || topic || invalid || (current && rawEntry !== null && !panelFor(current.id).references.has(rawEntry))) && <button className="pf-link" onClick={reset}>{zh ? "重置" : "Reset"}</button>}
         </div>
         <div className="pf-list" ref={list} role="group"
           aria-label={zh ? "用上下方向键选择模型，回车进入参考记录" : "Use arrow keys to select a profile and Enter to choose a reference"}>
-          {rows.map((row, i) => <button key={row.id} aria-pressed={current?.id === row.id}
+          {page.map((row, i) => <button key={row.id} aria-pressed={current?.id === row.id}
             tabIndex={(current || rows[0]).id === row.id ? 0 : -1}
             onKeyDown={event => {
               if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-              const next = listPosition(event.key, i, rows.length);
+              const next = listPosition(event.key, start + i, rows.length);
               if (next === undefined) return;
               event.preventDefault();
-              const button = list.current?.querySelectorAll("button")[next];
-              button?.focus({ preventScroll: true });
+              keyboardMove.current = rows[next].id !== current?.id;
               change({ profile: rows[next].id, entry: "" }, true);
             }}
             onClick={e => choose(row.id, e.detail === 0)}>
@@ -132,9 +153,18 @@ export function ProfileLibrary() {
             <span className="pf-row-name">{profileTitle(row, zh)}</span>
           </button>)}
         </div>
+        {(previous || next) && <nav className="pf-pagination" aria-label={zh ? "模型分页" : "Profile pages"}>
+          <button type="button" disabled={!previous} onClick={() => previous && change({ profile: previous, entry: "" })}>
+            <span aria-hidden="true">← </span>{zh ? "上一页" : "Prev"}
+          </button>
+          <span aria-live="polite">{start + 1}–{start + page.length} / {rows.length}</span>
+          <button type="button" disabled={!next} onClick={() => next && change({ profile: next, entry: "" })}>
+            {zh ? "下一页" : "Next"}<span aria-hidden="true"> →</span>
+          </button>
+        </nav>}
       </section>
       <div ref={detail} className="pf-detail" tabIndex={-1}>
-        {current && entry && examples.has(entry)
+        {current && entry && panelFor(current.id).references.has(entry)
           ? <ProfileInspector key={current.id} profile={current} entry={entry}
               select={id => change({ entry: id, profile: current.id }, true)}/>
           : <div className="pf-unavailable" role="status">

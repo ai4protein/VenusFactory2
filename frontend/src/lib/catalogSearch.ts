@@ -15,6 +15,15 @@ export function resultCount(total: number | undefined, kind: string, zh: boolean
   return zh ? value + " 个模型与工具" : value + " models & tools";
 }
 
+// Browser matches never change the server count, filters or page offsets.
+export function plazaCount(total: number | undefined, kind: string, zh: boolean, hits?: number) {
+  const server = resultCount(total, kind, zh);
+  if (!hits) return server;
+  const browser = zh ? hits + " 个 Pfam 模型" : hits + (hits === 1 ? " Pfam profile" : " Pfam profiles");
+  if (!total) return browser;
+  return server + (zh ? "（服务端） · " : " on server · ") + browser;
+}
+
 export function incompleteCatalog(catalog: Catalog) {
   return Boolean(catalog.unavailable_sources?.length || catalog.unavailable_tools?.length);
 }

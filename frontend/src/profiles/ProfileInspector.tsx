@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLang } from "../lib/i18n";
 import sourcePapers from "./papers.json" with { type: "json" };
-import { examples, profileTitle, referenceName, registry, typeLabel, type Example, type Profile } from "./collection";
+import { panelFor, profileTitle, referenceName, topicOf, typeLabel, type Example, type Profile } from "./collection";
 import type { ProfileResponse } from "./profile.worker";
+import { topicLabel } from "./topics";
 import { ProfileResult } from "./ProfileResult";
 
 type Props = { profile: Profile; entry: string; select: (value: string) => void };
@@ -14,6 +15,7 @@ function byGene(a: Example, b: Example) {
 
 function Evidence({ model }: { model: Profile }) {
   const zh = useLang().lang === "zh";
+  const { registry } = panelFor(model.id);
   const papers: Record<string, { journal: string; pfamListed: boolean }> = sourcePapers;
   const paper = papers[model.article];
   const count = model.citations.toLocaleString(zh ? "zh-CN" : "en-US");
@@ -59,12 +61,13 @@ export function ProfileInspector({ profile, entry, select }: Props) {
   const [session, setSession] = useState<Session>("idle");
   const instance = useRef<Worker | null>(null);
   const timer = useRef<number | undefined>(undefined);
+  const { registry, references: examples } = panelFor(profile.id);
   const example = examples.get(entry)!;
   const linked = profile.references.includes(entry);
   const groups = useMemo(() => [
     profile.references.map(k => examples.get(k)!).sort(byGene),
     registry.examples.filter(x => !profile.references.includes(x.id)).sort(byGene),
-  ], [profile]);
+  ], [profile, registry, examples]);
 
   function stop() {
     window.clearTimeout(timer.current);
@@ -101,7 +104,7 @@ export function ProfileInspector({ profile, entry, select }: Props) {
 
   return <section aria-labelledby="pf-title">
     <div className="pf-identity">
-      <p className="pf-accession"><code>{profile.version}</code><span>{profile.name}</span><span>{typeLabel(profile.kind, zh)}</span></p>
+      <p className="pf-accession"><code>{profile.version}</code><span>{profile.name}</span><span>{typeLabel(profile.kind, zh)}</span><span>{topicLabel(topicOf(profile), zh)}</span></p>
       <h3 id="pf-title">{profileTitle(profile, zh)}</h3>
       {zh && <p lang="en">{profile.label}</p>}
       <dl className="pf-stats">

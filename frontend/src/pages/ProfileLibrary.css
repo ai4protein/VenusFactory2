@@ -47,6 +47,9 @@
 }
 .pf-header h2 { font-size: 23px; font-weight: 630; letter-spacing: -.025em; }
 .pf-header p { margin-top: 4px; text-wrap: pretty; color: var(--muted); max-width: 70ch; }
+.pf-meta { display: grid; justify-items: end; flex: none; gap: 7px; font-size: 13px; }
+.pf-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+.pf-downloads a { padding-block: 5px; font-weight: 600; }
 .pf-local {
   flex: none;
   display: flex;
@@ -109,6 +112,29 @@
   font: inherit;
   text-overflow: ellipsis;
 }
+.pf-controls select.pf-topic { flex-basis: 100%; width: 100%; margin-bottom: 4px; }
+.pf-controls > span { white-space: nowrap; }
+.pf-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 4px 8px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pf-pagination button {
+  border: 0;
+  padding: 0 6px;
+  color: var(--accent);
+  min-height: 36px;
+  background: transparent;
+  font-weight: 560;
+}
+.pf-pagination button:disabled { color: var(--muted); opacity: .6; cursor: default; }
+.pf-pagination button:enabled:hover { text-decoration: underline; text-underline-offset: 3px; }
 .pf-list { max-height: clamp(425px, 61vh, 732px); overflow-y: auto; scrollbar-width: thin; }
 .pf-list button {
   display: block; width: 100%; border-radius: 0; text-align: left;
@@ -202,6 +228,7 @@
   .pf-stats, .pf-scores { gap: 10px; }
 }
 @container (max-width: 710px) {
+  .pf-meta { justify-items: start; }
   .pf-grid { display: block; }
   .pf-list { max-height: 184px; }
   .pf-list button { padding-block: 9px; }

@@ -1,10 +1,12 @@
+import stats from "./stats.json" with { type: "json" };
 import { catalogQuery } from "../lib/catalogSearch";
 
 /** Keep the landing page independent of the model bundle.
  * Counts are checked against the actual registry at test time. */
 export const profileCatalog = {
-  count: 100,
-  references: 229,
+  ...stats,
+  index: "/assets/pfam.json",
+  csv: "/assets/pfam.csv",
   route: "/models/profiles",
 } as const;
 

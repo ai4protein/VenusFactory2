@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
-  examples, initialReference, listPosition, matchProfiles, profileLink, profiles,
+  examples as allReferences, initialReference, listPosition, matchProfiles, profileLink, profiles as allProfiles,
   profileTitle, profileTypes, referenceName, registry, scoreFile, scoreSummary, typeLabel,
 } from "../src/profiles/collection.ts";
 import { profileCatalog, profileDestination } from "../src/profiles/intro.ts";
@@ -19,6 +19,10 @@ const oracle = readFileSync(new URL("./fixtures/structural/native-bits.json", im
 const native = JSON.parse(oracle);
 const digest = value => createHash("sha256").update(value).digest("hex");
 const load = () => openPanel(Uint8Array.from(data).buffer);
+// Keep the original 100-model release pinned. The full library is
+// checked independently by profile-releases.test.mjs.
+const profiles = new Map(registry.profiles.map(x => [x.id, x]));
+const examples = new Map(registry.examples.map(x => [x.id, x]));
 const first = profiles.get("PF00125");
 const fn3 = profiles.get("PF00041");
 const count = examples.size;
@@ -41,10 +45,10 @@ test("the plaza uses the right count and unit for each model filter", () => {
 
 test("public counts agree with the profile library and keep server variants separate", () => {
   assert.equal(profiles.size, 100);
-  assert.equal(profiles.size, profileCatalog.count);
+  assert.equal(allProfiles.size, profileCatalog.count);
   assert.equal(registry.profiles.length, profiles.size);
   assert.equal(count, 229);
-  assert.equal(profileCatalog.references, count);
+  assert.equal(profileCatalog.references, allReferences.size);
   assert.equal(registry.examples.length, count);
   assert.equal(profileCatalog.route, profileLink(""));
   assert.equal(modelPlazaSection("/zh" + profileCatalog.route), "profiles");
@@ -69,9 +73,9 @@ test("the release contains distinct Pfam accessions, revisions and parameter set
 test("entry type facets form a partition and both languages have names", () => {
   const counts = { domain: 71, family: 15, repeat: 11, coiled_coil: 2, conserved_site: 1 };
   assert.deepEqual(Object.keys(profileTypes).sort(), Object.keys(counts).sort());
-  assert.deepEqual(Object.keys(labels).sort(), [...profiles.keys()].sort());
+  assert.deepEqual(Object.keys(labels).sort(), [...allProfiles.keys()].sort());
   for (const [type, n] of Object.entries(counts)) {
-    const rows = matchProfiles("", type);
+    const rows = matchProfiles("", type).filter(p => profiles.has(p.id));
     assert.equal(rows.length, n);
     assert.notEqual(typeLabel(type, true), typeLabel(type, false));
     for (const p of rows) {
@@ -88,7 +92,7 @@ test("citation links refer to papers, with separately recorded Pfam listings", (
   assert.equal(registry.method, "33125078");
   assert.equal(registry.interpro, "111.0");
   assert.equal(registry.uniprot, "2026_04");
-  assert.deepEqual(Object.keys(papers).sort(), registry.profiles.map(p => p.article).sort());
+  assert.deepEqual(Object.keys(papers).sort(), [...allProfiles.values()].map(p => p.article).sort());
   for (const p of profiles.values()) {
     assert.match(p.article, /^[1-9]\d*$/);
     assert(p.year <= 2021 && p.year > 1800);
@@ -96,7 +100,7 @@ test("citation links refer to papers, with separately recorded Pfam listings", (
     assert(papers[p.article].journal.trim());
     assert.equal(typeof papers[p.article].pfamListed, "boolean");
   }
-  assert.equal(Object.values(papers).filter(p => p.pfamListed).length, 24);
+  assert.equal(registry.profiles.filter(p => papers[p.article].pfamListed).length, 24);
 });
 
 test("public example labels are safe, short and distinct by accession", () => {
@@ -150,7 +154,7 @@ test("an exact reference search opens that record inside matching profiles", () 
 });
 
 test("unknown queries cannot silently select a similar entry", () => {
-  for (const q of ["PF99999", "PF00041.999", "constructor", "__proto__", "IPR999999"]) {
+  for (const q of ["PF99999", "PF00041.999", "constructor", "__proto__", "  ＿＿ＰＲＯＴＯ＿＿  ", "----", "IPR999999"]) {
     assert.equal(matchProfiles(q).length, 0);
   }
   assert.equal(matchProfiles("PF00041", "repeat").length, 0);
@@ -297,7 +301,7 @@ test("CSV binds each score to its original accession, cross-reference state and 
   });
 });
 
-test("an older stock guide receives exactly the browser chapter and keeps local edits", () => {
+test("an older stock guide receives exactly the browser chapter and keeps local edits", async () => {
   for (const lang of ["en", "zh"]) {
     const body = readFileSync(new URL("../../docs/manual/" + lang + "/models.md", import.meta.url), "utf8");
     const guide = body.replaceAll("\r\n", "\n");
@@ -307,12 +311,18 @@ test("an older stock guide receives exactly the browser chapter and keeps local 
     assert(start > 0 && end > start);
     const previous = guide.slice(0, start) + guide.slice(end + 1);
     assert(!previous.includes("PF00041"));
-    assert.equal(includeProfileGuide(previous, guide), guide);
-    assert.equal(includeProfileGuide(previous.replaceAll("\n", "\r\n"), guide), guide);
-    assert.equal(includeProfileGuide(guide, guide), guide);
-    for (const other of ["", "Custom", previous + "\nUpdated", guide + "Extra"]) {
-      assert.equal(includeProfileGuide(other, guide), other);
+    assert.equal(await includeProfileGuide(previous, guide), guide);
+    assert.equal(await includeProfileGuide(previous.replaceAll("\n", "\r\n"), guide), guide);
+    assert.equal(await includeProfileGuide(guide, guide), guide);
+    const oldGuide = readFileSync(new URL("./fixtures/structural/manual-" + lang + ".md", import.meta.url), "utf8").replaceAll("\r\n", "\n");
+    assert.equal(await includeProfileGuide(oldGuide, guide), guide);
+    assert.equal(await includeProfileGuide(oldGuide.replaceAll("\n", "\r\n"), guide), guide);
+    const otherLang = lang === "en" ? "zh" : "en";
+    const otherEdition = readFileSync(new URL("../../docs/manual/" + otherLang + "/models.md", import.meta.url), "utf8");
+    assert.equal(await includeProfileGuide(oldGuide, otherEdition), oldGuide);
+    for (const other of ["", "Custom", previous + "\nUpdated", oldGuide.replace("229", "230"), oldGuide + "Updates", guide + "Extra"]) {
+      assert.equal(await includeProfileGuide(other, guide), other);
     }
-    assert.equal(includeProfileGuide(previous, "## No matching section"), previous);
+    assert.equal(await includeProfileGuide(previous, "## No matching section"), previous);
   }
 });
