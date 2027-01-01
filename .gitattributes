@@ -44,3 +44,4 @@ src/agent/scientist/evidence_lab/__init__.py text eol=lf
 
 # Maintainer metadata is unnecessary in source release archives.
 .github export-ignore
+docs/rsi/assessment-changes/** -text
