@@ -1,0 +1,9 @@
+# Article metadata and the sampling frame
+
+[Date enumeration](CALENDAR.md) and [number validation](IDENTIFIERS.md) precede this step. Use only the numbers in the committed enumeration. Keep the calendar order and take consecutive batches of at most 72. A shorter batch is allowed only at the end. For each batch obtain the Europe PMC core records with a single MED search restricted to these external IDs. Use cursor `*` and a page size equal to the batch size. No other records or related papers are requested.
+
+Reconstruct the sampled numbers from the date replies before generating the manifest. Bind the batches by their order, size, input and query digests. Check the manifest and the sealed original sample at acquisition and again in offline replay. Match every response to the echoed query, MED source, selected record numbers and declared hit count. Each row must have an ID and an equal PMID. Do not base selection or inclusion on a result position. Return the rows in the preassigned order.
+
+The index can change between the listing and metadata requests. A missing number on an otherwise complete page is an attrition event. Count it and omit it without replacement. Require at least 99.5% of the listed sample to have corresponding metadata. Stop on unsolicited or repeated records, incomplete pages, service errors or a changed echo. Preserve the response history for review. The [original rate, retry and stop conditions](CALENDAR.md) apply. Each attempt is followed by a durable receipt. Keep original metadata private. Publication identifiers in query strings and URLs are never copied into the public report.
+
+The acquisition step checks identity and coverage alone. It neither compares the abstracts to title or keyword lists nor counts reference matches. A separate plan is required for exclusions and study roles. The earlier training screen stays closed regardless of these results.

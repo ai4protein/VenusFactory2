@@ -1,0 +1,11 @@
+# Do the editors receive different evidence?
+
+Require [teaching eligibility](TEACHING.md) and a complete record of the [original writing study](../curation-adaptation/TOOL_EVENTS.md) before comparing selectors. Validate the original case order, assignments, missing responses, token summaries and client settings with the public readers. Use all 156 opportunities and retain each original block number. The [nine conditions](../common-edit/EDITS.md) and [predefined separation checks](../common-edit/match_editors.py) are unchanged. No graded result is an input.
+
+Only the selector crosses from the earlier series. At any missing historical submission, retain the last valid selector in that history, using the initial one when there is no earlier submission. Compare each condition's six numerical examples with those from paired5 as multisets. For histories shared and paired2 to paired5 also check each adjacent change in the multiset. The [sustained gain criterion](../common-edit/OUTCOMES.md) needs at least one changed example in six writing blocks at each transition, in addition to the outcome comparisons. Keep equal messages and record the number of identical histories. The randomized order and byte limit do not permit a larger example budget.
+
+## What an example discloses
+
+Use the same [example counts](select_evidence.py) for both edits. Count a missed opportunity when the reviewer kept the current ranking and the disclosed option would have improved target hits. Count a harmful installation or a harmful return only when that particular option was chosen and lost to keeping. Put all other comparisons in a fourth category. Thus a comparison involving a different alternative at a turn with a harmful reversal may supply no direct example of that error. Each row of six counts concerns only what the editor could see. It is distinct from the number of errors among all available cases. Record the number of distinct numerical examples and teaching journals for each selection at edit one. These are descriptive checks with no new enrollment or outcome criteria.
+
+If a separation check fails, retain the records and stop. If it passes, require a separate locked client and independent message reconstruction before requesting edits. The selection report supplies no estimate of whether a changed example helps the writer.
