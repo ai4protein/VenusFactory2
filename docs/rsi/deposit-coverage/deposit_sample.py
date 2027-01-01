@@ -9,14 +9,16 @@ import deposit_service as service
 import verify_deposit_records as check
 from deposit_service import HERE, STUDY, document, home, need, pack, put, read, sha
 import access_admission as earlier
-import access_opportunities as source
+import deposit_history as source
 import access_records as med
 from verify_journals import _parts, _serials
 
 HISTORICAL = "02cce48633dec9788e9989c99da71736243eeab20d50970cd4a51277a91fd313"
 SAMPLE = HERE / "sample.json"
-LOCK = HERE / "allocation.lock"
-FILES = ("deposit_sample.py", "deposit_records.py", "verify_deposit_records.py", "test_deposit_records.py")
+ORIGINAL = HERE / "allocation.lock"
+LOCK = HERE / "allocation_readers.lock"
+FILES = ("deposit_sample.py", "deposit_records.py", "verify_deposit_records.py", "test_deposit_records.py",
+         "deposit_history.py", "test_deposit_history.py", "READERS.md")
 DEPENDENCIES = ("access_admission.py", "availability.py", "access_records.py", "verify_journals.py",
                 "pages.py", "access_opportunities.py")
 
@@ -26,8 +28,13 @@ def setup(key):
     intake.verify_data(report, report["plan"])
     protocol = document(earlier.LOCK, document(earlier.REPORT, HISTORICAL)["plan"])
     need(read(earlier.LOCK) == earlier.protocol(protocol["collection"]))
-    return pack(dict(collected=key, previous=HISTORICAL, local={k: sha(read(HERE/k)) for k in FILES},
-                     previous_code={k: sha(read(STUDY/k)) for k in DEPENDENCIES}))
+    frozen = "9192b37d2513c0d8facf36189f04423c767fcbe6cf8e3e99dd2142df9b823c83"
+    old = document(ORIGINAL, frozen)
+    files = {k: sha(read(HERE/k)) for k in FILES}
+    prior = {k: sha(read(STUDY/k)) for k in DEPENDENCIES}
+    need(old["collected"] == key and old["previous"] == HISTORICAL and old["previous_code"] == prior)
+    need({k for k, digest in old["local"].items() if files[k] != digest} == {"deposit_sample.py"})
+    return pack(dict(collected=key, previous=HISTORICAL, local=files, previous_code=prior, original=frozen))
 
 
 def med_entry(row, clean, tags):
