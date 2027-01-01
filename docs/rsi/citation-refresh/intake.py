@@ -9,9 +9,10 @@ from versions import HERE, digest, fetch, pack, publish, read, require, vault
 PREVIOUS = HERE.parent / "return-evidence"
 IMPORTS = "e9c9eff568f91d5ac461bfa923f996114f67c11f8f9db2a206276962360f2f33"
 SAMPLE = "d0318f6ff2a332a3510398ade11014aa4ce91460ae100d7b0a7090591ee6fecc"
-PREP = HERE / "intake.lock"
+PREP = HERE / "intake_names.lock"
 COUNT = HERE / "intake.json"
-CODE = ("INTAKE.md", "source.json", "versions.py", "version_check.py", "intake.py", "test_intake.py")
+CODE = ("INTAKE.md", "source.json", "versions.py", "version_check.py", "intake.py", "test_intake.py",
+        "INVENTORIES.md", "test_inventory.py")
 EARLIER = ("allocate_records.py", "study_sample.py", "prior_pool.py", "archive_client.py")
 
 
@@ -44,7 +45,9 @@ def inventory(current, prev, stage, reader, rows):
     data = prev.old()
     need = ("identities", "expanded", "additional", "web", "common_edit")
     require(set(data) == set(need) | {"venues", "people"}, "Prior coverage")
-    prior = {k: set(data[k]) for k in need}
+    names = prev.screen.SOURCE
+    require(len(names) == len(need) and set(names.values()) == set(need), "Previous aliases")
+    prior = {public: set(data[key]) for public, key in names.items()}
     prior["previous_intake"] = {k for r in rows for k in r["keys"]}
     # The older catalogues index titles, publication links and MED identifiers
     # separately. Only the earlier intake contains observed MED identifiers.
