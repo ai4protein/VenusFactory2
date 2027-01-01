@@ -41,7 +41,7 @@ VenusFactory2 把蛋白质数据库、文献和预测模型放在同一个科研
 | --- | ---: | --- |
 | [服务端模型版本](https://venusfactory.bio/zh/models?source=platform&kind=model) | **145** | 68 个微调模型、22 个预训练模型、55 个基础模型 |
 | [已启用推理](https://venusfactory.bio/zh/models?source=platform&kind=inference) | **88** | 已计入服务端模型总数（官网快照 2026-12-30） |
-| [分析与检索工具](https://venusfactory.bio/zh/models?source=platform&kind=tool) | **25** | 工具单独计数 |
+| [分析与检索工具](https://venusfactory.bio/zh/models?source=platform&kind=tool) | **25** | 工具单独计数，含仅限本地的 [VenusMine](docs/manual/zh/settings.md) |
 | [Pfam 家族模型](https://venusfactory.bio/zh/models/profiles) | **871** | 12 组固定参考集，共 1,164 条人类 UniProt 记录 |
 | [数据库与数据服务](https://venusfactory.bio/zh#databases) | **16** | 包括 UniProt、PDB、InterPro 和 Open Targets |
 | [文献来源](https://venusfactory.bio/zh#literature) | **6** | PubMed、Europe PMC、OpenAlex、Semantic Scholar、arXiv、bioRxiv |
@@ -65,11 +65,18 @@ VenusFactory2 把蛋白质数据库、文献和预测模型放在同一个科研
 
 给出研究问题、数据和预算后，Scientist 建立基线，执行候选方案，再根据评估结果和失败原因决定下一轮如何修改。可以逐轮查看修订前的实验和对应分数。独立复核会检查拟交付成果及其可复现性。预算用尽时，课题可能只留下进度记录，尚无通过复核的成果。[项目复核与发布](docs/development/model-publication.md)
 
-我们通过新任务检验历史反馈能否改善后续决策，以此研究**递归自我改进（RSI）**。在[五代文献标引实验](docs/rsi/curation-adaptation/RESULTS.md)中，Scientist 提出从蛋白质文献摘要中选词的规则。反馈与原任务正确配对时，两组评估中第五代候选的平均命中率都高于第一代，最终采用的规则却都落后于第五代候选。两组结果均未证实评审决策能力持续提升。
+在蛋白质文献研究中，我们把**递归自我改进（RSI）**拆成两个问题。智能体能否用相同数量的新观测学得更好？它能否更准确地判断何时接受、拒绝或回滚修订？
 
-[后续实验](docs/rsi/return-evidence/RESULTS.md)进一步检验如何从历史错误中挑选示例。各代规则为第一次修订选取示例，初始程序相同，每组均有两次修订机会。在 1,048 对新文章上，两项任务中第五代的最终排序均未优于第一代。可查看[第三代后哪些选词发生了变化](docs/rsi/return-evidence/AFTER_G3.md)。
+| 研究任务 | 主要发现 |
+| --- | --- |
+| [从摘要中选取标引词](docs/rsi/curation-adaptation/RESULTS.md) | 在反馈正确配对时，两组评估中第五代候选的平均命中率都高于第一代。最终采用的规则却都落后于第五代候选。 |
+| [为下一次修订挑选错误示例](docs/rsi/return-evidence/RESULTS.md) | 在 1,048 对新文章上，两项任务的第五代规则都未让最终排序优于第一代。 |
+| [预测 Europe PMC 全文和补充材料标记](docs/rsi/evidence-availability/RESULTS.md) | 五代对照中，完整流程在全文标记上的预测更准，在补充材料标记上更差。给评审相同选项时，两个任务都未显示决策能力持续提高。 |
+| [迁移到 Crossref 文本挖掘链接标记](docs/rsi/deposit-coverage/RESULTS.md) | 在 143 个新期刊组中，第五代流程优于第一代，仍落后于简单的经验贝叶斯更新。与无反馈组相比，尚无法确认历史反馈带来增益。 |
 
-[研究指南与数值复核](docs/rsi/README.md) · [主题词与引用语境的对照研究](docs/rsi/feedback-influence/RESULTS.md)
+这些实验评估文献检索和记录覆盖情况，未检验蛋白质性质预测或实验室效果。线上决策策略未变。
+
+[研究指南与离线复核](docs/rsi/README.md) · [研究索引与主要发现](docs/rsi/STUDIES.md) · [第三代后发生的变化](docs/rsi/evidence-availability/AFTER_G3.md) · [错误如何影响下一次选择](docs/rsi/evidence-availability/CREDIT.md) · [逐步查看一次评审](docs/rsi/evidence-availability/READBACK.md)
 
 ## 在线使用还是本地运行？
 

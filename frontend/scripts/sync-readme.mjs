@@ -28,7 +28,7 @@ export function catalogTable(lang) {
     row(filter + "inference", zh ? "已启用推理" : "Inference enabled", counts.enabled,
       zh ? `已计入服务端模型总数（官网快照 ${date}）` : `Subset of the variants above marked ready for inference on ${date}`),
     row(filter + "tool", zh ? "分析与检索工具" : "Analysis and search tools", counts.tools,
-      zh ? "工具单独计数" : "Listed separately from model variants"),
+      zh ? "工具单独计数，含仅限本地的 [VenusMine](docs/manual/zh/settings.md)" : "Counted separately. [VenusMine](docs/manual/en/settings.md) requires a local installation."),
     row("/models/profiles", zh ? "Pfam 家族模型" : "Pfam profiles", profiles.count,
       zh ? `${profiles.panels} 组固定参考集，共 ${profiles.references.toLocaleString("en-US")} 条人类 UniProt 记录`
         : `${profiles.panels} fixed panels covering ${profiles.references.toLocaleString("en-US")} human UniProt records`),

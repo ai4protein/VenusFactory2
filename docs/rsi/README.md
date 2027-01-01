@@ -15,7 +15,7 @@ and includes studies that stopped before evaluation.
 | Were there enough examples of harmful reversals to teach a new editor? | [First teaching sample](common-edit/RESULTS.md) · Only one of 24 article pairs contained this mistake. The study stopped before any request for an edit. | [Requirements](common-edit/EDITS.md) · [Counts](common-edit/return_counts.json) |
 | Did later generations select more useful mistakes for a new editor? | [Two edits per condition](return-evidence/RESULTS.md) · On 1,048 new article pairs, the final ranking beat three simple choices on both tasks. It trailed the original example selector and the quadratic ridge fit. | [Sample](return-evidence/SAMPLE.md) · [Bounds before scoring](return-evidence/BEFORE_SCORING.md) · [Changes after G3](return-evidence/AFTER_G3.md) |
 
-These experiments measure retrieval and indexing on published descriptions.
+The studies here measure retrieval, indexing and coverage of published records.
 They do not assess protein properties or laboratory outcomes.
 The online service keeps its existing policy.
 
@@ -23,6 +23,74 @@ For everyday use, see the [Scientist tutorial](../manual/en/scientist.md),
 [model integration guide](../architecture/model-integration.md),
 [service guide](../architecture/services.md) and
 [repository layout](../architecture/repository-layout.md).
+
+## Does experience improve decisions on new journals?
+
+[Europe PMC coverage](evidence-availability/RESULTS.md) uses a sequence of four
+lookups in a journal to forecast the flags on four other citations. The
+writer received feedback about supplements. It could change the initial
+forecast, its correction after a lookup, the scores for installing and
+returning, the credit update and the choice of examples for its next edit.
+The [five rounds](evidence-availability/PROGRAMS.md) compare correctly
+paired feedback with displaced and withheld feedback. Both control groups
+can revise their programs. The full procedure improved on full-text flags and deteriorated on supplements. On identical options, mean decision loss rose slightly in both assessments. The [function exchanges](evidence-availability/AFTER_G3.md) separate the changes after G3. [Replaying one error](evidence-availability/CREDIT.md) separates the explicit error code from the size and direction of a gain.
+
+The [external test](deposit-coverage/RESULTS.md) uses the same writing histories
+on a separate sample of 2026 Crossref records. In 141 of 143 assessment journals, all eight flags were identical. The active procedure improved from the first generation to the fifth. It trailed a fitted empirical Bayes update and had no clear advantage over the condition without feedback.
+[Sampling](deposit-coverage/SAMPLE_PLAN.md) allowed a single page per
+interval. All 12 intervals covering days 1–5 reached the limit.
+[The transfer criteria](deposit-coverage/TRANSFER.md) account for shared
+depositing organizations. The year, service and journals changed together.
+
+| Sample and resampling unit | Groups | Learning from lookups | Decisions on common options | Procedure in use |
+| --- | ---: | ---: | ---: | ---: |
+| Europe PMC supplements | 82 | 1/19 | 5/9 | 2/9 |
+| Europe PMC full text | 133 | 7/19 | 3/9 | 5/9 |
+| Crossref by journal | 143 | 8/19 | 4/9 | 4/9 |
+| Crossref by member | 29 | 7/19 | 4/9 | 4/9 |
+
+The two Crossref rows use the same observations. The second resamples whole
+Crossref members, preserving each member’s journals.
+Each fraction counts requirements met within one family. The
+[decision rule](evidence-availability/COMPARISONS.md) requires every comparison
+in that family. The same observations can enter several comparisons. [Limits computed before scoring](evidence-availability/ATTAINABLE.md)
+test whether the forecasts could differ enough even under favorable outcomes.
+
+| New writing experiment | Valid programs / requests | Tokens | Accounting |
+| --- | ---: | ---: | --- |
+| Coverage | 156 / 156 | 5,042,387 | [By round and condition](evidence-availability/USAGE.md) |
+
+The shared first draft in each of the 12 blocks counts once. Each condition
+received 48 further requests under the same limits. Token use varied.
+The [local Codex client](evidence-availability/BUDGET.md) requested
+`gpt-6.3-astra` with `ultra` effort. No reply confirmed the model, effort
+or price. Crossref required no new drafts.
+
+An [earlier preprint study](citation-refresh/SAMPLE.md)
+retained 1,213 works against a minimum of 1,280. It stopped before any
+writing or outcome analysis. See [entry requirements](citation-refresh/INTAKE.md)
+and [earlier inventories](citation-refresh/INVENTORIES.md).
+
+### Inspect a decision and check the release
+
+Run from the repository root. The first two commands use only the
+Python standard library. The last replays all paths and repeats the
+uncertainty calculations with NumPy.
+
+```bash
+python -B -S scripts/rsi/evaluation/trace_coverage.py supplements
+python -B -S scripts/rsi/evaluation/audit_coverage.py
+python -B scripts/rsi/evaluation/audit_coverage.py --paths --resample
+```
+
+The [trace](../../scripts/rsi/evaluation/trace_coverage.py) shows what
+was known before each choice and its immediate and terminal costs. The
+[audit](../../scripts/rsi/evaluation/audit_coverage.py) checks the tables and can
+reconstruct every journal path. See the [file guide](evidence-availability/READBACK.md)
+for individual commands and [the error experiment](evidence-availability/ERRORS.md)
+for how we measure a mistake’s effect on the next decision. The commands
+make no model calls and cannot independently verify the original source
+records or a provider’s execution.
 
 ## Reproduce the indexing results and stopping decision
 
@@ -138,3 +206,25 @@ For an ordered series of three or more versions, run
 The [offline date example](FRAMEWORK_HISTORY.md#follow-three-or-more-versions)
 demonstrates how to keep the middle report fixed across comparisons and
 account for shared costs.
+
+## Keeping the research guide current
+
+When a study adds a folder with Markdown documentation, add one row to
+[the directory](STUDIES.md). Link to its result or stopping record first.
+Use the second column to say what changed or why the study stopped.
+When several folders use the same decisions, describe their distinct roles.
+An additional analysis of a result does not supply another independent sample.
+
+If a finding changes the project overview, update [English](../../README.md)
+and [Chinese](../../README_CN.md) together. Use the same evidence links.
+Run this check at the repository root with Node 24 after installing the
+frontend dependencies.
+
+```bash
+node --test frontend/tests/readme.test.mjs
+```
+
+The check compares the two editions, verifies each study entry and checks
+the summary counts for journal coverage against the numerical release.
+The [developer guide](../development.md#keep-the-repository-front-page-current)
+explains how to refresh the catalog separately.

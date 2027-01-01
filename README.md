@@ -44,7 +44,7 @@ groups models trained by Factory on the DLKcat dataset. Open a version to check 
 | --- | ---: | --- |
 | [Server model variants](https://venusfactory.bio/en/models?source=platform&kind=model) | **145** | 68 fine-tuned, 22 pretrained, 55 backbones |
 | [Inference enabled](https://venusfactory.bio/en/models?source=platform&kind=inference) | **88** | Subset of the variants above marked ready for inference on 2026-12-30 |
-| [Analysis and search tools](https://venusfactory.bio/en/models?source=platform&kind=tool) | **25** | Listed separately from model variants |
+| [Analysis and search tools](https://venusfactory.bio/en/models?source=platform&kind=tool) | **25** | Counted separately. [VenusMine](docs/manual/en/settings.md) requires a local installation. |
 | [Pfam profiles](https://venusfactory.bio/en/models/profiles) | **871** | 12 fixed panels covering 1,164 human UniProt records |
 | [Data resources](https://venusfactory.bio/en#databases) | **16** | Includes UniProt, PDB, InterPro and Open Targets |
 | [Literature sources](https://venusfactory.bio/en#literature) | **6** | PubMed, Europe PMC, OpenAlex, Semantic Scholar, arXiv, bioRxiv |
@@ -73,17 +73,21 @@ and uses evaluation results and failures to plan the next revision. Inspect the 
 scores for each revision. An independent review checks a proposed release and its reproducibility.
 A run can stop at a checkpoint without a reviewed result. [Project review and publication](docs/development/model-publication.md)
 
-We study **recursive self-improvement (RSI)** by testing whether feedback improves later decisions on new tasks.
-In a [five-generation indexing study](docs/rsi/curation-adaptation/RESULTS.md), Scientist proposed rules for
-selecting words from protein abstracts. With correctly paired feedback, the last proposal matched more
-annotated words on average than the first in both assessments. The rule actually used at the end trailed
-the last proposal in both. Neither assessment established sustained improvement in the review decisions.
+We study **recursive self-improvement (RSI)** on protein literature. Can an agent learn more
+from the same number of new observations? Does it improve at accepting, declining or
+reversing a revision?
 
-A [follow-up study](docs/rsi/return-evidence/RESULTS.md) tested which mistakes to show the next editor.
-Each rule guided the first of two edits to the same starting program. Across 1,048 new article pairs, the fifth generation
-failed to improve the final ranking over the first on either task. See [what changed after G3](docs/rsi/return-evidence/AFTER_G3.md).
+| Task | Finding |
+| --- | --- |
+| [Select indexing terms from abstracts](docs/rsi/curation-adaptation/RESULTS.md) | With correctly paired feedback, the fifth proposal beat the first on average in both assessments. The rule actually used trailed the fifth proposal in both. |
+| [Choose mistakes to show the next editor](docs/rsi/return-evidence/RESULTS.md) | On 1,048 new article pairs, the fifth generation failed to improve the final ranking over the first on either task. |
+| [Forecast Europe PMC full-text and supplement flags](docs/rsi/evidence-availability/RESULTS.md) | Across five generations, the full procedure improved on full-text flags and lost accuracy on supplements. Reviewers did not reliably improve when given the same options. |
+| [Transfer to Crossref text-mining link flags](docs/rsi/deposit-coverage/RESULTS.md) | On 143 new journal groups, the fifth generation beat the first but trailed a simple empirical Bayes update. The benefit of feedback over receiving no report remained uncertain. |
 
-[Research guide and numerical checks](docs/rsi/README.md) · [Earlier study of headings and citations](docs/rsi/feedback-influence/RESULTS.md)
+The experiments measure literature retrieval and record coverage. They leave protein
+property prediction and laboratory outcomes untested. The online policy is unchanged.
+
+[Research guide and offline checks](docs/rsi/README.md) · [Studies and findings](docs/rsi/STUDIES.md) · [Changes after G3](docs/rsi/evidence-availability/AFTER_G3.md) · [Learning from mistakes](docs/rsi/evidence-availability/CREDIT.md) · [Inspect a review step by step](docs/rsi/evidence-availability/READBACK.md)
 
 ## Online or local?
 

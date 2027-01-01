@@ -1,3 +1,6 @@
+import { marked } from "marked";
+import { matchPath } from "react-router-dom";
+import ts from "typescript";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -64,19 +67,28 @@ test("the Scientist study directory leads to every documented study folder", () 
       .some(name => name.endsWith(".md")))
     .map(entry => entry.name)
     .sort();
-  const indexed = new Set();
   for (const name of ["README.md", "STUDIES.md"]) {
     const text = read("docs/rsi/" + name);
     for (const [, path] of text.matchAll(/\]\(([^\s)]+)\)/g)) {
       if (/^(?:https?:|mailto:|#)/.test(path)) continue;
       const target = new URL(path, home);
       assert.ok(existsSync(target), name + " has a broken link to " + path);
-      if (name === "STUDIES.md" && path.includes("/")) indexed.add(path.split("/")[0]);
     }
   }
-  assert.deepEqual([...indexed].sort(), documented);
+  const indexed = new Map();
+  const tables = marked.lexer(read("docs/rsi/STUDIES.md")).filter(token => token.type === "table");
+  for (const row of tables.flatMap(table => table.rows)) {
+    const page = row[0].tokens.find(token => token.type === "link")?.href;
+    assert.ok(page && page.includes("/"), "Every study row needs a local source");
+    const folder = page.split("/")[0];
+    assert.ok(!indexed.has(folder), "Duplicate study row for " + folder);
+    assert.ok(row[1]?.text.trim(), "Missing finding or scope for " + folder);
+    indexed.set(folder, row[1].text);
+  }
+  assert.deepEqual([...indexed.keys()].sort(), documented);
   for (const [, name] of editions) {
     assert.ok(read(name).includes("](docs/rsi/README.md)"), name + " needs the study guide");
+    assert.ok(read(name).includes("](docs/rsi/STUDIES.md)"), name + " needs the study directory");
   }
 });
 
@@ -87,7 +99,178 @@ test("English and Chinese README editions point to the same Scientist evidence",
   assert.deepEqual(links[0], links[1]);
   const studies = read("docs/rsi/STUDIES.md");
   for (const path of links[0]) {
-    if (path === "docs/rsi/README.md") continue;
+    if (path === "docs/rsi/README.md" || path === "docs/rsi/STUDIES.md") continue;
     assert.ok(studies.includes("](" + path.slice("docs/rsi/".length) + ")"), "Study index is missing " + path);
   }
+});
+
+
+test("the Scientist guide links methods, outcomes, stopped studies and offline checks", () => {
+  const base = "docs/rsi/";
+  const links = path => new Set([...read(path).matchAll(/\]\(([^)\s#]+)\)/g)].map(m => m[1]));
+  const guide = read(base + "README.md");
+  const index = links(base + "STUDIES.md");
+  const fromGuide = links(base + "README.md");
+  const available = [
+    ["citation-refresh", "SAMPLE.md", "INTAKE.md", "INVENTORIES.md"],
+    ["evidence-availability", "RESULTS.md", "COMPARISONS.md", "USAGE.md"],
+    ["deposit-coverage", "RESULTS.md", "TRANSFER.md", "SAMPLE_PLAN.md"],
+  ];
+  for (const [directory, summary, method, record] of available) {
+    const finding = directory + "/" + summary;
+    assert.ok(fromGuide.has(finding) && index.has(finding), "Missing study summary " + finding);
+    const related = links(base + finding);
+    for (const name of [method, record]) {
+      const target = directory + "/" + name;
+      assert.ok(related.has(name) || fromGuide.has(target), "No route to " + target);
+      assert.ok(existsSync(new URL(base + target, root)), "Missing " + target);
+    }
+  }
+  for (const check of ["audit_coverage", "audit_indexing"]) {
+    const path = "scripts/rsi/evaluation/" + check + ".py";
+    assert.ok(guide.includes("python -B -S " + path + "\n"), "Missing standard library command for " + check);
+    assert.ok(fromGuide.has("../../" + path), "Missing source link for " + check);
+    assert.ok(existsSync(new URL(path, root)), "Missing " + path);
+  }
+  const trace = "scripts/rsi/evaluation/trace_coverage.py";
+  assert.ok(guide.includes("python -B -S " + trace + " supplements\n"), "Missing decision example");
+  assert.ok(fromGuide.has("../../" + trace) && existsSync(new URL(trace, root)));
+  for (const [, name] of editions) {
+    const evidence = links(name);
+    for (const target of ["RESULTS.md", "AFTER_G3.md", "CREDIT.md", "READBACK.md"]) {
+      const path = "evidence-availability/" + target;
+      assert.ok(evidence.has(base + path) && index.has(path), name + " needs " + path);
+    }
+  }
+});
+
+test("the publication table distinguishes tools with local access only", () => {
+  for (const [lang, file] of editions) {
+    const section = read(file).split("<!-- catalog:start -->")[1].split("<!-- catalog:end -->")[0];
+    const rows = section.split("\n").filter(row => row.includes("kind=tool)"));
+    assert.equal(rows.length, 1);
+    const manual = "docs/manual/" + lang + "/settings.md";
+    assert.ok(rows[0].includes("[VenusMine](" + manual + ")"));
+    assert.match(rows[0], lang === "zh" ? /仅限本地/ : /local installation/);
+    assert.ok(read(manual).includes("VenusMine"));
+  }
+});
+
+test("study summaries reflect the published attempts and every decision criterion", () => {
+  const base = "docs/rsi/";
+  const guide = read(base + "README.md");
+  const proof = (folder, file, checksum) => {
+    const text = read(base + folder + "/" + file);
+    if (checksum) assert.equal(createHash("sha256").update(text).digest("hex"), checksum, file);
+    return JSON.parse(text);
+  };
+  const original = "evidence-availability";
+  const deposit = "deposit-coverage";
+  const completion = proof(original, "completion.lock");
+  const usage = proof(original, "usage.json", completion.usage).aggregate;
+  const recorded = proof(original, "statistics.lock");
+  const primary = proof(original, "statistics.json", recorded.results["statistics.json"]);
+  const checked = (label, groups, result) => {
+    const values = ["learning", "decisions", "procedure"].map(key => {
+      const { met, required } = result.families[key];
+      return met + "/" + required;
+    });
+    const expected = "| " + [label, groups, ...values].join(" | ") + " |";
+    assert.equal(guide.split("\n").filter(row => row === expected).length, 1, "Missing or stale " + expected);
+  };
+  const expectedCost = usage.valid + " / " + usage.n + " | " + usage.total.total_tokens.toLocaleString("en-US");
+  assert.ok(guide.includes("| " + expectedCost + " |"), "Check the writing budget in the research guide");
+  const [model] = Object.keys(usage.requested);
+  const [effort] = Object.keys(usage.effort);
+  assert.equal(usage.requested[model], usage.n);
+  assert.equal(usage.effort[effort], usage.n);
+  assert.ok(guide.includes("`" + model + "` with `" + effort + "` effort"));
+  assert.deepEqual([usage.confirmed_model, usage.confirmed_effort, usage.missing.cost_usd], [0, 0, usage.n]);
+  assert.match(guide, /No reply confirmed the model, effort\s+or price\./);
+  checked("Europe PMC supplements", primary.tasks.supplements.groups, primary.tasks.supplements);
+  checked("Europe PMC full text", primary.tasks.text.groups, primary.tasks.text);
+  const plan = proof(deposit, "transfer.lock");
+  assert.equal(plan.writing, completion.signature);
+  assert.equal(plan.slots, 0);
+  const report = proof(deposit, "statistics.lock");
+  const { transfer } = proof(deposit, "statistics.json", report.files["statistics.json"]);
+  checked("Crossref by journal", transfer.journals, transfer.analysis.journal);
+  checked("Crossref by member", transfer.sizes.length, transfer.analysis.member);
+});
+
+
+// Read nested route declarations without starting the app or its network clients.
+function pageRoutes() {
+  const src = ts.createSourceFile("App.tsx", read("frontend/src/App.tsx"), ts.ScriptTarget.Latest);
+  const routes = [];
+  function visit(node, prefix = "") {
+    const tag = ts.isJsxElement(node) ? node.openingElement : node;
+    if ((ts.isJsxOpeningElement(tag) || ts.isJsxSelfClosingElement(tag)) && tag.tagName.getText(src) === "Route") {
+      const attr = key => tag.attributes.properties.find(p => p.name?.getText(src) === key)?.initializer;
+      const path = attr("path")?.text;
+      const target = attr("element")?.expression?.tagName?.getText(src);
+      if (path) prefix += "/" + path;
+      if (target && !prefix.includes("*") && !ts.isJsxElement(node)) routes.push([prefix || "/", target]);
+      if (ts.isJsxElement(node)) node.children.forEach(child => visit(child, prefix));
+      return;
+    }
+    ts.forEachChild(node, child => visit(child, prefix));
+  }
+  visit(src);
+  return routes;
+}
+
+test("both README editions lead to the same localized pages, filters and resources", () => {
+  const routes = pageRoutes();
+  const home = file => read("frontend/src/pages/home/" + file + ".tsx");
+  const sources = home("SourceDirectory");
+  const targets = ["catalog", "supported-models", "databases", "literature"];
+  assert.match(home("Coverage"), /id="catalog"/);
+  assert.match(home("SupportedModels"), /id="supported-models"/);
+  assert.match(sources, /data:\s*"databases"/);
+  assert.match(sources, /literature:\s*"literature"/);
+  const { models } = JSON.parse(read("frontend/src/lib/hostedCatalog.json"));
+  const names = Object.values(models).flat().map(item => item.name.split(" · ")[0]);
+  const pages = new Map([
+    ["/", "HomePage"], ["/agent/chat", "ChatPage"], ["/databases", "DatabasePage"],
+    ["/models", "ModelPlazaPage"], ["/models/profiles", "ProfileLibrary"],
+    ["/models/training", "CustomModelTrainingPage"], ["/models/rsi", "RSIPlazaPage"],
+  ]);
+  const links = editions.map(([lang, file]) => {
+    const found = new Set();
+    const markdown = read(file);
+    for (const mode of ["agent", "scientist", "researcher"]) {
+      assert.ok(markdown.includes("](docs/manual/" + lang + "/" + mode + ".md)"), file + " needs " + mode);
+    }
+    marked.walkTokens(marked.lexer(markdown), token => {
+      if (token.type !== "link" || !/^https?:\/\//.test(token.href)) return;
+      const url = new URL(token.href);
+      if (url.hostname !== "venusfactory.bio") return;
+      assert.equal(url.origin, "https://venusfactory.bio");
+      if (url.pathname.startsWith("/assets/")) {
+        assert.ok(existsSync(new URL("frontend/public" + url.pathname, root)), url.href);
+        found.add(url.pathname);
+        return;
+      }
+      assert.equal(url.pathname.split("/")[1], lang, file + " links to " + url.href);
+      const path = url.pathname.slice(lang.length + 1) || "/";
+      const match = routes.find(([pattern, page]) => page === pages.get(path) && matchPath(pattern, path));
+      assert.ok(match, file + " links to an unknown page " + path);
+      if (url.hash) {
+        assert.equal(match[1], "HomePage");
+        assert.ok(targets.includes(url.hash.slice(1)), url.href);
+      }
+      if (url.searchParams.has("q")) {
+        assert.equal(match[1], "ModelPlazaPage");
+        assert.ok(names.includes(url.searchParams.get("q")), "Example missing from catalog " + url.href);
+      }
+      found.add(path + url.search + url.hash);
+    });
+    const filters = ["model", "tool", "inference"].map(kind => "/models?source=platform&kind=" + kind);
+    for (const page of [...pages.keys(), "/agent/chat?mode=agent", ...filters, ...targets.map(id => "/#" + id)]) {
+      assert.ok(found.has(page), file + " is missing " + page);
+    }
+    return found;
+  });
+  assert.deepEqual(links[0], links[1]);
 });
