@@ -9,6 +9,20 @@ When a literature alert quotes an editor's assessment, which records should we r
 | What distinguishes better forecasts from improved learning? | [Comparisons](HYPOTHESES.md) · [Prediction replay](EVALUATION.md) · [Limits of the comparisons](SEPARATION.md) |
 | How are observations and errors counted? | [Statistical calculations and file guide](STATISTICS.md) |
 
+## What would count as learning?
+
+A better forecast can come from a better starting rule or from using earlier observations more effectively. On each manuscript, compare the same program before and after four observations. Then compare these gains across revisions. For decisions, give different reviewers the same options. A second experiment lets an accepted version review the next proposal, so a good final result can depend on an earlier choice of reviewer.
+
+The [main criteria](HYPOTHESES.md) were fixed before any model call. We also prepared three explanatory comparisons during writing, before computing the later outcomes. They use the same forecasts and do not add independent manuscripts.
+
+| If the program improves… | A check on that interpretation |
+| --- | --- |
+| Did the four observed outcomes help? | [Average over all 16 combinations](OBSERVATIONS.md) to keep corrections available without observing those outcomes. |
+| Did its most recent mistake change the next choice? | [Remove just the error code](LAST_ERROR.md), then the outcome signals in the credit update. Hold the earlier actions and the options fixed. |
+| Could readers obtain the improvement with the same token allowance? | [Compare the last affordable drafts](TOKEN_BUDGETS.md) under common limits for total tokens and for output tokens. |
+
+The [separation check](SEPARATION.md) asks which criteria the committed predictions could possibly meet under any assignment of later outcomes. A feasible criterion may still lack statistical precision.
+
 ## Run the examples
 
 Start in this directory. The following checks use simulated inputs, no article archive and no model requests. Use a Python interpreter with assertions enabled. These two commands use only the standard library.
@@ -49,6 +63,7 @@ The examples cover same-day ties, missing positions in the fitting sample, all f
 | Import order | Loading an earlier client first could select a different study's input reader. The dispatcher restores the prior import path. [The test](test_consumption.py) checks both orders in new interpreters. |
 | Linux reproduction | Importing the simulated client required NumPy via an earlier study. Installing NumPy alone left one cold import test failing because its child starts with `-S`. The example runner explicitly supplies the installed path. |
 | Windows checkout | Two files used by the design check lacked a line-ending rule. [Git attributes](../../../.gitattributes) preserve LF for the reviewer and its test. A fresh checkout with automatic CRLF conversion reproduced the design digest. |
+| Order of opportunities | The all-invalid simulated series initially supplied the public table order to the primary forecaster, which rejected it. The [test](test_conditional_gain.py) now checks both rejection of an out-of-order series and the fallback in the scheduled order. |
 
 ## Reproducing the input screen
 
