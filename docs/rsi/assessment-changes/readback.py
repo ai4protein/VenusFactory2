@@ -15,6 +15,7 @@ import estimands
 import evaluation_gate as gate
 import evidence_tests
 import monthly
+import last_events
 import resource_use
 import terminal_cost
 
@@ -127,7 +128,21 @@ def check(data, description, changed, findings, trajectories, switches, scores):
     return total
 
 
-def audit(statistics, usage, separation):
+def last_memory(cost, bounds, published):
+    proof = document(HERE/"signal_cost.lock", cost)
+    recorded = document(HERE/"signals.lock", proof["signals"])
+    need(proof["outcomes"] == published["outcomes"])
+    need(recorded["replay"] == bounds["replay"] and recorded["predictions"] == bounds["predictions"])
+    need(recorded["manuscripts"] == 230)
+    for name, digest in recorded["scripts"].items():
+        path = e.ROOT/name
+        need(path.resolve().parent in (HERE, e.OLDER))
+        read(path, digest)
+    data = read(HERE/"signals.csv", proof["table"])
+    need(last_events.verify(data, recorded["counts"]) == proof["rows"] == 528)
+
+
+def audit(statistics, usage, separation, cost):
     sample, changed, bill = receipts(statistics, usage)
     results = document(HERE/"statistics.json")
     scores = document(HERE/"trajectories.json")
@@ -143,4 +158,5 @@ def audit(statistics, usage, separation):
         need(path.resolve().is_relative_to(HERE))
         read(path, digest)
     check_separation.compare(bounds, results)
+    last_memory(cost, bounds, document(HERE/"statistics.lock", statistics))
     return changed, bill, scores, results["families"]
