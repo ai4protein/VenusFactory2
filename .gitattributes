@@ -17,6 +17,7 @@ mcp_tools/tools/discovery/workflow.py whitespace=-blank-at-eol,blank-at-eof,spac
 # include line endings. Only the referenced Python sources need explicit LF.
 docs/rsi/curation-adaptation/** -text
 docs/rsi/common-edit/** -text
+docs/rsi/return-evidence/** -text
 docs/rsi/adaptive-audit/local_client.py text eol=lf
 docs/rsi/adaptive-audit/paper_access.py text eol=lf
 docs/rsi/adaptive-audit/proposal_book.py text eol=lf

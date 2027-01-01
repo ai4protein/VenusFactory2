@@ -79,6 +79,10 @@ selecting words from protein abstracts. With correctly paired feedback, the last
 annotated words on average than the first in both assessments. The rule actually used at the end trailed
 the last proposal in both. Neither assessment established sustained improvement in the review decisions.
 
+A [follow-up study](docs/rsi/return-evidence/RESULTS.md) tested which mistakes to show the next editor.
+Each rule guided the first of two edits to the same starting program. Across 1,048 new article pairs, the fifth generation
+failed to improve the final ranking over the first on either task. See [what changed after G3](docs/rsi/return-evidence/AFTER_G3.md).
+
 [Research guide and numerical checks](docs/rsi/README.md) · [Earlier study of headings and citations](docs/rsi/feedback-influence/RESULTS.md)
 
 ## Online or local?

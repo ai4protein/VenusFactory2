@@ -13,6 +13,7 @@ and includes studies that stopped before evaluation.
 | Did the same approach help with two retrieval tasks? | [Subject headings and citations](feedback-influence/RESULTS.md) · Ranking improved on subject headings and declined on citation contexts. | [Study design](adaptive-audit/ANALYSIS.md) · [Writing](adaptive-audit/WRITERS.md) · [Replay](feedback-influence/README.md) |
 | Did the agent get better at choosing who should review the next proposal? | [Five generations on curated abstracts](curation-adaptation/RESULTS.md) · Neither assessment established a consistent benefit of correctly paired feedback over displaced feedback. | [Decision rules](curation-adaptation/DECISIONS.md) · [Public checks](curation-adaptation/READBACK.md) |
 | Were there enough examples of harmful reversals to teach a new editor? | [First teaching sample](common-edit/RESULTS.md) · Only one of 24 article pairs contained this mistake. The study stopped before any request for an edit. | [Requirements](common-edit/EDITS.md) · [Counts](common-edit/return_counts.json) |
+| Did later generations select more useful mistakes for a new editor? | [Two edits per condition](return-evidence/RESULTS.md) · On 1,048 new article pairs, the final ranking beat three simple choices on both tasks. It trailed the original example selector and the quadratic ridge fit. | [Sample](return-evidence/SAMPLE.md) · [Bounds before scoring](return-evidence/BEFORE_SCORING.md) · [Changes after G3](return-evidence/AFTER_G3.md) |
 
 These experiments measure retrieval and indexing on published descriptions.
 They do not assess protein properties or laboratory outcomes.
@@ -39,11 +40,22 @@ python -B scripts/rsi/evaluation/audit_indexing.py --resample
 ```
 
 The [reader](../../scripts/rsi/evaluation/audit_indexing.py) checks the published
-assignments, token counts, decision summaries and stopping rule. It counts all
-156 writing opportunities, including three failed deliveries. None of the 64
-comparisons met every requirement. The next study used zero calls. A successful
-check means the published numbers agree. These commands use no private article
-archive and make no model requests.
+assignments, token counts, decision summaries and stopping rule. It covers 372
+writing opportunities, 369 valid programs and 7,906,635 measured tokens.
+
+| Study | Valid programs / opportunities | Tokens | Comparisons meeting every requirement |
+| --- | ---: | ---: | --- |
+| [Five generations](curation-adaptation/READBACK.md) | 153 / 156 | 2,790,030 | 0 of 64 |
+| [Teaching sample stopped at intake](common-edit/RESULTS.md) | 0 / 0 | 0 | No assessment |
+| [Selection of examples](return-evidence/USAGE.md) | 216 / 216 | 5,116,605 | 6 of 120, no complete group |
+
+The [paired comparisons](return-evidence/contrasts.csv) report gains between
+edits and differences between generations separately.
+The [information checks](return-evidence/MECHANISM_CHECKS.md) follow decisions
+when the available delayed scores change. A successful check means the released
+numbers agree. These commands make no model requests. Reconstructing the
+[original article selection](return-evidence/REPLAY.md) requires the retained
+source data.
 
 ## Earlier studies and local protocols
 

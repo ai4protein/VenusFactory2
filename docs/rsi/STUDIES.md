@@ -7,6 +7,7 @@ of the same decisions. Their number does not measure independent replication.
 
 ## Indexing studies and transfers
 
+- [Selecting examples for two new edits on protein literature](return-evidence/RESULTS.md) · [Usage](return-evidence/USAGE.md) · [Public checks](return-evidence/REPLAY.md) · [Changes after G3](return-evidence/AFTER_G3.md)
 - [Five generations of proposals and review decisions on curated abstracts](curation-adaptation/RESULTS.md) · [Limits before grading](curation-adaptation/BEFORE_SCORING.md)
 - [A teaching sample with too few harmful returns](common-edit/RESULTS.md) · [Entry criteria](common-edit/EDITS.md)
 - [How much of the improvement came from better review?](feedback-influence/RESULTS.md) · [Execution](feedback-influence/EXECUTION.md)

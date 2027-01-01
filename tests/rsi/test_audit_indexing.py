@@ -93,3 +93,88 @@ class ReadPublishedRecords(unittest.TestCase):
                 self.assertEqual("verify_inference.py" in scripts, flag)
                 self.assertIn("verify_usage.py", scripts)
                 self.assertIn("delayed_checks.py", scripts)
+
+    def test_larger_intake_and_example_requirements(self):
+        root = audit.HOME / "return-evidence"
+        data = audit.packet(root)
+        comparisons = data["comparisons.json"]
+        with redirect_stdout(io.StringIO()):
+            audit.intake(root, data)
+            self.assertTrue(audit.teaching(root, data))
+            self.assertTrue(audit.selection(root, data))
+            with patch.dict(comparisons, persistence_possible=False), self.assertRaises(ValueError):
+                audit.selection(root, data)
+            change = comparisons["adjacent"]["paired4"]
+            with patch.dict(change, changed=0), self.assertRaises(ValueError):
+                audit.selection(root, data)
+            block = comparisons["experience"][0]
+            with patch.dict(block["counts"], other=7), self.assertRaises(ValueError):
+                audit.selection(root, data)
+            with patch.dict(comparisons, experience=[block] * 108), self.assertRaises(ValueError):
+                audit.selection(root, data)
+            with patch.dict(comparisons["gaps"]["shared"], sufficient=0), self.assertRaises(ValueError):
+                audit.selection(root, data)
+
+    def test_source_check_rejects_missing_groups(self):
+        root = audit.HOME / "return-evidence"
+        records = audit.packet(root)
+        follow = audit.linked
+
+        def altered(folder, name, pin):
+            data = follow(folder, name, pin)
+            if name == "sampling.json":
+                data["sample"]["roles"]["title"]["retained_journals"] = 0
+            return data
+
+        with patch.object(audit, "linked", side_effect=altered), self.assertRaises(ValueError):
+            audit.intake(root, records)
+
+    def test_both_rounds_and_independent_checks(self):
+        root = audit.HOME / "return-evidence"
+        counts = dict(initial=dict(identical=12), shared=dict(identical=2))
+        inputs = dict(keyword=counts, title=counts)
+        for flag in (True, False):
+            with patch.object(audit, "run", return_value=inputs) as run, redirect_stdout(io.StringIO()):
+                self.assertEqual(audit.editing(root, flag), (216, 216, 5_116_605))
+                calls = run.call_args_list
+                scripts = [c.args[1] for c in calls]
+                self.assertEqual([c.args[3] for c in calls if c.args[1] == "meter_reader.py"], ["one", "two"])
+                self.assertEqual("read_effects.py" in scripts, flag)
+                self.assertEqual("history_coverage.py" in scripts, flag)
+                for name in ("read_signal.py", "read_information.py", "read_paired.py", "read_repeats.py",
+                             "read_exchanges.py"):
+                    self.assertEqual(scripts.count(name), 1)
+                self.assertEqual(sum(c.kwargs.get("numpy", False) for c in calls), 2 * int(flag))
+        with patch.object(audit, "run", return_value=inputs), redirect_stdout(io.StringIO()):
+            with patch.dict(counts["initial"], identical=11), self.assertRaises(ValueError):
+                audit.editing(root, False)
+            with patch.dict(counts["shared"], identical=12), self.assertRaises(ValueError):
+                audit.editing(root, False)
+            sealed = audit.packet(root)
+            with patch.object(audit, "packet", return_value=sealed):
+                with patch.dict(sealed["information_results.lock"], grades=""), self.assertRaises(ValueError):
+                    audit.editing(root, False)
+
+    def test_bounds_exclude_claims_before_target_grading(self):
+        root = audit.HOME / "return-evidence"
+        seals = audit.packet(root)
+        scoring = seals["results.lock"]
+        record = audit.linked(root, "decisions.lock", scoring["decisions"])
+        data = audit.linked(root, "opportunities.json", record["agreement"])
+        reports = audit.linked(root, "estimates.json", scoring["public"]["estimates.json"])
+        for panel in reports["panels"]:
+            table = data["endpoints"][panel["endpoint"]]
+            limits = table["limits"]
+            tests = panel["tests"]
+            audit.check_limits(tests, limits)
+            self.assertEqual({k for k, d in limits.items() if not d["meets_minimum"] or d["reduced_high"] == 0},
+                             {"J2_vs_shared", "L2_vs_shared", "N_vs_no_review_return"})
+            self.assertFalse(panel["all_passed"]["judgment"])
+            item = next(v for v in tests if v["name"] == "J2_vs_shared")
+            self.assertLess(limits[item["name"]]["high"], 0.005)
+            with patch.dict(item, estimate=0.005), self.assertRaisesRegex(ValueError, "outside"):
+                audit.check_limits(tests, limits)
+            with patch.dict(item["checks"], effect=True), self.assertRaisesRegex(ValueError, "Unattainable"):
+                audit.check_limits(tests, limits)
+            with patch.dict(limits["L2_vs_shared"], meets_minimum=True), self.assertRaises(ValueError):
+                audit.check_limits(tests, limits)

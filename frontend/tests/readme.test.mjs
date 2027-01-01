@@ -79,3 +79,15 @@ test("the Scientist study directory leads to every documented study folder", () 
     assert.ok(read(name).includes("](docs/rsi/README.md)"), name + " needs the study guide");
   }
 });
+
+test("English and Chinese README editions point to the same Scientist evidence", () => {
+  const links = editions.map(([, name]) =>
+    [...read(name).matchAll(/\]\((docs\/rsi\/[^)#]+\.md)\)/g)].map(match => match[1]).sort(),
+  );
+  assert.deepEqual(links[0], links[1]);
+  const studies = read("docs/rsi/STUDIES.md");
+  for (const path of links[0]) {
+    if (path === "docs/rsi/README.md") continue;
+    assert.ok(studies.includes("](" + path.slice("docs/rsi/".length) + ")"), "Study index is missing " + path);
+  }
+});

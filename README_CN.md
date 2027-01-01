@@ -67,6 +67,8 @@ VenusFactory2 把蛋白质数据库、文献和预测模型放在同一个科研
 
 我们通过新任务检验历史反馈能否改善后续决策，以此研究**递归自我改进（RSI）**。在[五代文献标引实验](docs/rsi/curation-adaptation/RESULTS.md)中，Scientist 提出从蛋白质文献摘要中选词的规则。反馈与原任务正确配对时，两组评估中第五代候选的平均命中率都高于第一代，最终采用的规则却都落后于第五代候选。两组结果均未证实评审决策能力持续提升。
 
+[后续实验](docs/rsi/return-evidence/RESULTS.md)进一步检验如何从历史错误中挑选示例。各代规则为第一次修订选取示例，初始程序相同，每组均有两次修订机会。在 1,048 对新文章上，两项任务中第五代的最终排序均未优于第一代。可查看[第三代后哪些选词发生了变化](docs/rsi/return-evidence/AFTER_G3.md)。
+
 [研究指南与数值复核](docs/rsi/README.md) · [主题词与引用语境的对照研究](docs/rsi/feedback-influence/RESULTS.md)
 
 ## 在线使用还是本地运行？
