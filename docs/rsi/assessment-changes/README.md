@@ -1,17 +1,42 @@
-# Offline assessment study
+# Forecasting changes in editorial assessments
 
-See the [question](QUESTION.md), [time split](COHORT.md) and [admission decision](DESIGN.md). The routines in this directory are for an offline retrospective study. They do not connect to a provider, fetch publisher data or change Scientist's service settings.
+When a literature alert quotes an editor's assessment, which records should we recheck after revision? This retrospective study asks whether Scientist can learn from earlier errors on that task. The outcome is a change in the strength-of-evidence term between two eLife Reviewed Preprints.
 
-## Public checks
+| Question | Where to look |
+| --- | --- |
+| Which articles qualify and what was known at the cutoff? | [Question](QUESTION.md) · [Cohort and chronology](COHORT.md) · [Development sample](ADMISSION.md) |
+| How did Scientist propose, judge and undo revisions? | [Methods](DESIGN.md) · [Feedback and budget](WRITING.md) · [Writer instructions](writer.md) |
+| What distinguishes better forecasts from improved learning? | [Comparisons](HYPOTHESES.md) · [Prediction replay](EVALUATION.md) · [Limits of the comparisons](SEPARATION.md) |
+| How are observations and errors counted? | [Statistical calculations and file guide](STATISTICS.md) |
 
-Use an unoptimized interpreter from the repository checkout, starting in this directory. The following commands use the Python standard library. They require no article archive.
+## Run the examples
+
+Start in this directory. The following checks use simulated inputs, no article archive and no model requests. Use a Python interpreter with assertions enabled. These two commands use only the standard library.
 
 ```sh
-python -B -S -m unittest -q test_admission
+python -B -S -m unittest -q test_admission test_writing test_terminal test_forecast_ledger test_resource_use
 (cd source && python -B -S -m unittest discover -q)
 ```
 
-The admission tests include synthetic dates with same-day ties, a missing initial position in the fitting sample, all four offer orders, alternative prefixes and differences at the opportunity boundary. The source tests exercise the XML readers and date allocation. Two tests originally stopped before any real outcomes were read. At a cold start the crosscheck tried to add a float from an empty sum to a decimal. It now uses an exact rational residual, including for an empty sequence. The initial version of the crosscheck had SHA-256 `679e8a1841ccb6ce0962a3e52f8a8b270ca661871d2abed0a87232582c9eb4e6`.
+For the full suite, use the repository Python environment with NumPy. The optional `--resample` flag also checks the bounds on all 50 criteria using 50,000 simulated draws. The figures printed by this command concern artificial examples.
+
+```sh
+python -B check_examples.py --resample
+```
+
+[The example runner](check_examples.py) passes the NumPy directory to its child interpreters. It excludes the private assessment directories and the Codex executable setting. [The original request dispatcher](dispatch.py) can contact a provider when explicitly asked to issue a new experiment. Reproduction does not require running that command. The study leaves the online policy unchanged.
+
+## Implementation checks
+
+The examples cover same-day ties, missing positions in the fitting sample, all four offer orders and rounding at the opportunity threshold. The following problems surfaced during verification.
+
+| Check | Observation and correction |
+| --- | --- |
+| Admission | Two tests failed before reading any outcomes. A floating-point zero from an empty sum could not be added to a decimal. The [independent fit](independent.py) now uses an exact fraction for this residual. The first file had SHA-256 `679e8a1841ccb6ce0962a3e52f8a8b270ca661871d2abed0a87232582c9eb4e6`. |
+| Empty offers | A test expected an installation at a slot with no offer. The [reviewer tests](../../../tests/rsi/test_dated_review.py) check the empty slot before supplying an offer. |
+| Import order | Loading an earlier client first could select a different study's input reader. The dispatcher restores the prior import path. [The test](test_consumption.py) checks both orders in new interpreters. |
+| Linux reproduction | Importing the simulated client required NumPy via an earlier study. Installing NumPy alone left one cold import test failing because its child starts with `-S`. The example runner explicitly supplies the installed path. |
+| Windows checkout | Two files used by the design check lacked a line-ending rule. [Git attributes](../../../.gitattributes) preserve LF for the reviewer and its test. A fresh checkout with automatic CRLF conversion reproduced the design digest. |
 
 ## Reproducing the input screen
 
