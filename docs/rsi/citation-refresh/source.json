@@ -1,0 +1,37 @@
+{
+  "url": "https://zenodo.org/records/17992421/files/PreprintToPaper_MultipleVersions.csv?download=1",
+  "doi": "10.5281/zenodo.17992421",
+  "license": "CC-BY-4.0",
+  "start": "2027-01-01T00:28:11.304752+00:00",
+  "expected": 36471178,
+  "md5": "c1d29a564f85c7d0b9f46f1faa75cc89",
+  "contents": "version metadata only",
+  "attempt": 1,
+  "bytes": 36471178,
+  "finished": "2027-01-01T00:29:06.038484+00:00",
+  "sha256": "21ca39c6b37f4139a68d9785d3ea16ae91faf853c35d22b054aebbd99cc96a0b",
+  "status": "received",
+  "http": 200,
+  "file": "PreprintToPaper_MultipleVersions.csv",
+  "creator": "Badalova, Mayr and Sienkiewicz",
+  "release": "2.0.0",
+  "readme_sha256": "9b2413be51a45cde9282d67e5546f715e8269d945ff32b8ae3ee311c4f2bd2fb",
+  "field_count": 12,
+  "rows": 86083,
+  "version_one": 35993,
+  "calendar_valid_mdy": 86083,
+  "day_field_above_12": 52160,
+  "errors": [
+    [
+      "utf-8",
+      3589,
+      "invalid continuation byte"
+    ],
+    [
+      "cp1252",
+      9136,
+      "character maps to <undefined>"
+    ]
+  ],
+  "mapping": "one byte per code point, no inferred character encoding"
+}
