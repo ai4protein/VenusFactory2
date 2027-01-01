@@ -62,6 +62,7 @@ class ReviewArchiveTests(unittest.TestCase):
 
     def test_reject_corruption_and_respect_denials(self):
         refused = HTTPError(archive.URL, 403, "access denied", {}, None)
+        self.addCleanup(refused.close)
         with patch.object(archive, "urlopen", side_effect=refused) as call:
             with self.assertRaises(HTTPError):
                 archive.fetch(self.folder)
@@ -124,6 +125,7 @@ class ReviewArchiveTests(unittest.TestCase):
         self.path.write_bytes(raw)
         first = {str(i): f"Item {i}" for i in range(1, 151)}
         failure = HTTPError(archive.api.HOST, 403, "test interruption", {}, None)
+        self.addCleanup(failure.close)
         with (patch.object(archive.api, "urlopen", side_effect=[reply(first), failure]) as calls,
               patch.object(archive.time, "sleep")):
             with self.assertRaises(HTTPError):
