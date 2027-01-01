@@ -1,14 +1,26 @@
-# Online conversations and administration
+# Online allowances and administration
 
 Agent and Researcher share online admission. The default pool is **three new conversations per calendar day**, using `Asia/Shanghai` as the day boundary. A draft, an upload or a mode switch does not consume a conversation. The first accepted submission does. Agent follow-ups and retries reuse the same admission. A new Researcher report is a new conversation; its stable request ID deduplicates retries across `/jobs`, `/generate` and `/generate/stream`. Deleting a conversation does not refund it. Admission survives server restarts and uses a SQLite write transaction, so simultaneous requests cannot exceed the allowance.
 
 The free daily allowance belongs to a browser visitor, identified by a persistent cookie. Visitors on the same network have separate daily balances. Changing networks does not reset a visitor’s balance. A separate per-IP limit controls bursts of new conversations. If it is reached, the server returns a retry interval without using a daily credit.
 
-Administrators can issue an email-bound key for additional daily conversations. The key’s total is shared across devices. With the default base allowance and seven extra slots, at most ten conversations can be started with that key in one day. The free portion still depends on the visitor’s unused base allowance. Rotation, revocation and allowance changes retain usage records. Unused slots expire at the daily reset. Keep the key private.
+## Model predictions
 
-Use **Settings → Extra allowance** to validate and save a key in this browser. **Clear saved key** removes the browser copy. Expired or revoked keys cannot start new work. Access to earlier conversations still depends on session ownership.
+Each browser visitor also has **20 model predictions per day** by default. Model Plaza, Agent and Researcher draw from the same prediction balance. For example, a follow-up in Agent that runs two separately metered predictions uses two prediction credits and no new conversation credit.
 
-The application form collects the institution, name, email, contact, requested amount and purpose. **Compose request email** opens a draft in your email application. Review and send it there.
+The [admission code](../backend/compute/admission.py) reserves prediction credits for a queued request before submission. A child tool covered by the parent prediction's reservation costs no extra credit. An idempotent retry reuses the original job. A failed enqueue releases its reservation. Some operations, such as computing descriptors, do not reserve a prediction. The number of metered requests determines the cost. A file can contain several sequences.
+
+## File uploads
+
+The [online upload limit](../backend/web_v2/upload_limits.py) is 10 MiB per file. In both deployments, [Researcher](../backend/web_v2/report_api.py) accepts up to 12 [supporting files](../backend/web_v2/research_materials.py) per report, in addition to the target protein. The report uses extracted text. Check the extraction details when a long document or workbook may have been truncated.
+
+## Extra allowance
+
+Administrators can issue an email-bound key for additional daily conversations or predictions. Each extra allowance is shared across devices. With the default base allowance and seven extra conversation slots, at most ten conversations can be started with that key in one day. The free portion still depends on the visitor’s unused base allowance. Rotation, revocation and allowance changes retain usage records. Unused slots expire at the daily reset. Keep the key private.
+
+Open **Settings → Extra allowance (Feedback)** to check both balances. Choose **Use a key**, enter the email and quota key, then select **Save key**. **Remove saved key** disconnects this browser. Expired or revoked keys cannot start new work. Access to earlier conversations still depends on session ownership.
+
+To request extra credits, choose **Request allowance**. Enter your contact details, extra conversations and predictions per day, and feedback. **Request by email** opens a draft in your email application. Review and send it there.
 
 ## Administrator setup
 
@@ -38,7 +50,9 @@ Relevant environment settings:
 | --- | --- | --- |
 | `WEBUI_V2_MODE` | existing deployment setting | `online` enforces admission and disables Scientist execution |
 | `WEBUI_V2_ONLINE_DAILY_CHAT_LIMIT` | `3` | Daily new conversations per browser visitor across Agent and Researcher |
+| `WEBUI_V2_ONLINE_DAILY_PREDICTION_LIMIT` | `20` | Daily model predictions per browser visitor across Model Plaza, Agent and Researcher |
 | `VENUS_ONLINE_IP_STARTS_PER_MINUTE` | `30` | New conversations per IP address in a rolling minute |
+| `VENUS_ONLINE_IP_COMPUTE_STARTS_PER_MINUTE` | `30` | Metered requests per IP address in a rolling minute |
 | `VENUS_QUOTA_TIMEZONE` | `Asia/Shanghai` | Calendar day boundary |
 | `VENUS_ACCESS_DB` | Mode-specific path under the service launcher | Persistent credentials and ledger |
 | `VENUS_TRUSTED_PROXIES` | empty | Proxies allowed to supply forwarded client addresses |
@@ -48,5 +62,7 @@ Relevant environment settings:
 Start or resume Scientist studies in a local deployment. Online access to existing studies and artifacts remains subject to session ownership. Online users can start Agent conversations and Researcher reports.
 
 ## Verification
+
+[Deployment tests](../tests/platform/test_deployment_services.py) compare the documented defaults with the backend. [Compute tests](../tests/jobs/test_compute_access.py) cover shared prediction balances, day rollover, concurrency, retries, reservation rollback and local execution.
 
 `tests/web/test_online_access.py` exercises atomic concurrent admission, shared modes and aliases, retry idempotency, calendar reset, IP/browser identity, email key sharing, expiration/rotation/revocation, administrator authentication/CSRF/throttling and online admission enforcement. It does not call external models. Existing report, Scientist supervisor and Agent transport regressions must also pass before publishing a preview.

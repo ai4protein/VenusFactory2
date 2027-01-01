@@ -40,6 +40,24 @@ test("both READMEs match the homepage catalog, local links and preprint", () => 
   assert.equal(commands[0], commands[1]);
 });
 
+test("online balances have a visible settings path in both languages", () => {
+  const sidebar = read("frontend/src/components/AppSidebar.tsx");
+  const dialog = read("frontend/src/components/QuotaDialog.tsx");
+  for (const [lang, name] of editions) {
+    const title = lang === "zh" ? "额外额度（反馈）" : "Extra allowance (Feedback)";
+    const settings = lang === "zh" ? "设置" : "Settings";
+    const html = marked.parse(read(name));
+    assert.ok(sidebar.includes(title) && dialog.includes(title), title);
+    assert.ok(html.includes(`<strong>${settings} → ${title}</strong>`), name);
+    // A closing bracket next to Chinese text can leave Markdown markers visible.
+    assert.doesNotMatch(html.replace(/<code\b[^>]*>[\s\S]*?<\/code>/g, ""), /\*\*[^*\n]+\*\*/, name);
+  }
+  const manual = marked.parse(read("docs/online-access.md"));
+  for (const button of ["Use a key", "Save key", "Remove saved key", "Request allowance", "Request by email"]) {
+    assert.ok(dialog.includes(button) && manual.includes(`<strong>${button}</strong>`), button);
+  }
+});
+
 test("README screenshots use the archived bytes and the matching language", () => {
   const { images } = JSON.parse(read("docs/images/manifest.json"));
   const manifest = new Map(images.map(entry => [entry.file, entry]));

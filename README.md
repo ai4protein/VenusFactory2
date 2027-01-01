@@ -21,6 +21,8 @@ Follow up in the same chat to save the records as a table. For a longer investig
 | [Scientist](docs/manual/en/scientist.md) · **local only** | Compare keyword ranking methods on my protein literature collection. Hold out entire journals and retain failed attempts. | The baseline, code revisions, evaluation results and project ZIP |
 | [Researcher](docs/manual/en/researcher.md) | Review the evidence for the structure of green fluorescent protein. Separate experimental observations from predictions. | A report by topic, references, source excerpts and supporting files in a research package |
 
+In Researcher, you can attach up to 12 supporting files per report. Upload a paper (PDF), table (CSV, TSV or XLSX) or notes (TXT, MD or JSON) alongside the target protein.
+
 <details>
 <summary>Preview the workspace and choose a language model</summary>
 
@@ -91,16 +93,20 @@ property prediction and laboratory outcomes untested. The online policy is uncha
 
 ## Online or local?
 
+The [online defaults](docs/online-access.md) below apply per browser visitor. Both daily allowances reset at midnight in `Asia/Shanghai`. To check your balance, open **Settings → Extra allowance (Feedback)**.
+
 | Capability | [Web server](https://venusfactory.bio/en) | Local installation |
 | --- | --- | --- |
-| Research modes | Agent and Researcher share a daily allowance | Agent, Scientist and Researcher |
+| Research modes | Agent and Researcher | Agent, Scientist and Researcher |
+| New conversations | 3 per day across Agent and Researcher | No daily platform limit |
+| Model predictions | 20 per day across Model Plaza, Agent and Researcher | No daily platform limit |
 | Language models | Free routes enabled by the operator | Configured providers and compatible harnesses |
-| File uploads | Up to 10 MB per file | No application limit per file |
+| File uploads | Up to 10 MiB per file | No application limit per file |
 | Protein language model fine-tuning | ESM2-8M within the online budget | Installed backbones and available hardware |
 | Evaluate or predict with your own weights | Local only | Supported |
 | File library | Local only | Browse uploaded and generated files |
 
-The default [allowance](docs/online-access.md) is three new conversations per browser visitor per day. Follow-ups in the same Agent chat use no additional slots. Check the workspace for your remaining balance.
+Starting a Researcher report counts as one new conversation. A follow-up in an Agent chat uses no extra conversation credit. Both can use prediction credits when they run metered models.
 
 ## Run locally
 

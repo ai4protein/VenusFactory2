@@ -27,6 +27,15 @@ also check the links to repository files, both installation examples, the
 preprint entry in `docs/CITATION.md` and [screenshot hashes](images/README.md).
 A change to the live deployment alone does not refresh the repository snapshot.
 
+When changing online limits, update the two comparison tables and the
+[access guide](online-access.md) together. Verify the default conversation
+and prediction allowances, reset time, upload size and Researcher attachment
+limit with the platform Python environment.
+
+```bash
+python -m pytest -q tests/platform/test_deployment_services.py -k documented_
+```
+
 ## Maintain the tutorials
 
 The in-app Manual and Agent use the canonical tutorials in `docs/manual/en/` and
