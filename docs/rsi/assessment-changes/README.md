@@ -26,6 +26,18 @@ python -B check_examples.py --resample
 
 [The example runner](check_examples.py) passes the NumPy directory to its child interpreters. It excludes the private assessment directories and the Codex executable setting. [The original request dispatcher](dispatch.py) can contact a provider when explicitly asked to issue a new experiment. Reproduction does not require running that command. The study leaves the online policy unchanged.
 
+## Rehearse the entire comparison
+
+[The full example](worked_example.py) constructs all 230 fictional targets and the 180 illustrative programs, including missing drafts. It checks both forecast implementations, calculates the ranges of attainable effects, removes [individual error signals](LAST_ERROR.md) at the last update, then calculates losses and verifies the public tables. It uses the same probability, review and scoring code as the study. The calendar, papers, feedback and policies in this example are artificial.
+
+With NumPy installed, pass a writable temporary directory outside the checkout with at least 100 MB of free space. The command takes several minutes. On Linux, for example, run the following.
+
+```sh
+python -B worked_example.py /tmp
+```
+
+The program removes its own temporary ledger and prints a SHA-256 digest of the simulated tables. It does not write trial reports to the checkout.
+
 ## Implementation checks
 
 The examples cover same-day ties, missing positions in the fitting sample, all four offer orders and rounding at the opportunity threshold. The following problems surfaced during verification.
