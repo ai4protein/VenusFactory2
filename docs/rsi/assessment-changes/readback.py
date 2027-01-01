@@ -10,6 +10,7 @@ import math
 import editions as e
 from editions import HERE, need, document, read
 import action_changes
+import check_separation
 import estimands
 import evaluation_gate as gate
 import evidence_tests
@@ -126,11 +127,20 @@ def check(data, description, changed, findings, trajectories, switches, scores):
     return total
 
 
-def audit(statistics, usage):
+def audit(statistics, usage, separation):
     sample, changed, bill = receipts(statistics, usage)
     results = document(HERE/"statistics.json")
     scores = document(HERE/"trajectories.json")
     need(results["verification"] == dict(draws=50000, contrasts=103, sensitivity=18, transitions=27))
     check(read(HERE/"cells.csv"), sample, changed, results, scores, document(HERE/"transitions.json"),
           read(HERE/"scores.csv"))
+    bounds = document(HERE/"separation.lock", separation)
+    need(bounds["replay"] == document(gate.REVEALED)["replay"])
+    need(bounds["analysis"] == document(HERE/"statistics.lock", statistics)["method"])
+    need(bounds["predictions"] == gate.certified(bounds["replay"])["projection"]["sha256"])
+    for name, digest in bounds["scripts"].items():
+        path = e.ROOT/name
+        need(path.resolve().is_relative_to(HERE))
+        read(path, digest)
+    check_separation.compare(bounds, results)
     return changed, bill, scores, results["families"]
