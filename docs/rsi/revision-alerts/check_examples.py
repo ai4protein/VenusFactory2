@@ -17,13 +17,13 @@ alert_aggregate.py alert_budget.py alert_contrasts.py alert_evaluate.py alert_in
 alert_intervals.py alert_ledger.py alert_paths.py alert_protocol.py alert_readback.py
 alert_recompute.py alert_summary.py alias_bridge.py balance.py baselines.py calendar_roles.py
 collection_audit.py crosschecks.py identity.py intake_readback.py issue.py matched_values.py
-prompt_rules.py receipts.py rehearsal.json rehearse_alerts.py routing.py schema.py screen.py
-simulation.json source.py split_check.py study_runtime.py test_alert_aggregate.py
+prompt_rules.py receipts.py rehearsal_followup.json rehearse_alerts.py routing.py schema.py screen.py
+simulation_followup.json source.py split_check.py study_runtime.py test_alert_aggregate.py
 test_alert_budget.py test_alert_evaluate.py test_alert_paths.py test_alert_readback.py
 test_alert_statistics.py test_alert_summary.py test_alias_bridge.py test_baselines.py
 test_collection_audit.py test_delivery.py test_identity.py test_intake_readback.py test_packs.py
 test_routing.py test_source.py trial_packs.py usage.py writer.md
-POSSIBLE.md possible.py test_possible.py
+POSSIBLE.md possible.py test_possible.py first_frame.py first_frame.json first_collection.json
 """.split()
 EXTRA = ("src/agent/scientist/evidence_lab/forecast_feedback.py", "tests/rsi/test_review_forecast_feedback.py")
 
@@ -49,8 +49,9 @@ def stage(destination):
         raise ValueError("Include all local tests")
     for name in INPUTS:
         if (Path(name).name != name or not (name.endswith((".py", ".md"))
-                or name in {"simulation.json", "rehearsal.json"})):
-            raise ValueError("Only methods and invented examples are allowed")
+                or name in {"simulation_followup.json", "rehearsal_followup.json",
+                            "first_frame.json", "first_collection.json"})):
+            raise ValueError("Use methods, stopped intake counts and invented examples only")
     for path in [*(HERE/name for name in INPUTS), *(ROOT/name for name in EXTRA)]:
         if path.resolve(strict=True) != path or not path.is_file():
             raise ValueError("Unexpected simulation input")
@@ -87,7 +88,7 @@ def main():
         run("balance.py", "--check")
         if args.replay:
             test = run("rehearse_alerts.py", str(args.replay), stdout=subprocess.PIPE, text=True)
-            record = json.loads((folder/"rehearsal.json").read_bytes())
+            record = json.loads((folder/"rehearsal_followup.json").read_bytes())
             fields = test.stdout.split()
             if fields[:3] != ["synthetic", record["digest"], str(record["bytes"])]:
                 raise ValueError("Different simulated predictions")

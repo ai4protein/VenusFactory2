@@ -30,7 +30,7 @@ CHECKED = AREA/"replay.lock"
 SCORED = AREA/"outcomes.lock"
 METHODS = ("EVALUATION.md", "alert_inputs.py", "alert_paths.py", "alert_ledger.py", "alert_aggregate.py",
            "alert_evaluate.py", "test_alert_paths.py", "test_alert_aggregate.py", "test_alert_evaluate.py",
-           "rehearse_alerts.py", "rehearsal.json")
+           "rehearse_alerts.py", "rehearsal_followup.json")
 EARLIER = ("terminal_paths.py", "verify_terminal.py", "forecast_ledger.py", "observation_response.py",
            "terminal_cost.py", "verify_cost.py")
 
@@ -75,7 +75,7 @@ def check_closure(design, last):
     programs, _ = usage.earlier(6, design, last, settings)
     require(len(programs) == 153 and all(r["usage"]["total_tokens"] is not None for r in programs))
     alert_paths.histories(programs)
-    summary = s.read(AREA/"rehearsal.json")
+    summary = s.read(AREA/"rehearsal_followup.json")
     require(summary["synthetic"] is True and summary["requests"] == 0 and summary["independent"] is True)
     require(summary["targets"] == 600 and summary["histories"] == 91800)
     info = s.read(AREA/"partitions.json", settings["partition"])

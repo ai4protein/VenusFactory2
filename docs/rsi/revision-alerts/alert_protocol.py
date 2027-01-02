@@ -7,20 +7,25 @@ if __name__ == "__main__":
 
 from source import AREA, REPO, SUBJECTS, require, encoded, sha
 from study_runtime import editions as e, CODE, SERIES
+import first_frame
+import intake_readback
 import routing
 import plan as previous
 
 
 INHERITED = "21b813f1902144f1773654ec9c4be3096d0c6d3c2f985d2b391279853e22a4b0"
 LOCK = AREA/"design.lock"
-PRACTICE = AREA/"simulation.json"
+PRACTICE = AREA/"simulation_followup.json"
+STOPPED = "d901310b129386c3c0bf6f9748d29bba9b4069d65390516741a3893201b23284"
 FILES = (
     "SAMPLING.md", "PRIOR.md", "ADMISSION.md", "HYPOTHESES.md", "WRITING.md", "writer.md",
     "source.py", "receipts.py", "identity.py", "schema.py", "split_check.py", "screen.py",
     "calendar_roles.py", "study_runtime.py", "baselines.py", "matched_values.py", "crosschecks.py",
     "routing.py", "prompt_rules.py", "trial_packs.py", "alert_protocol.py", "issue.py", "usage.py",
     "balance.py", "test_source.py", "test_identity.py", "test_baselines.py", "test_packs.py",
-    "test_routing.py", "test_delivery.py",
+    "test_routing.py", "test_delivery.py", "first_frame.py", "first_collection.json", "first_frame.json",
+    "alias_bridge.py", "collection_audit.py", "test_alias_bridge.py", "test_collection_audit.py",
+    "intake_readback.py", "test_intake_readback.py",
 )
 
 
@@ -30,6 +35,8 @@ def home():
 
 def sources():
     require(previous.HERE == SERIES and e.ROOT == REPO)
+    first_frame.verify(e.document(AREA/"first_collection.json", first_frame.COLLECTION),
+                       e.document(AREA/"first_frame.json", STOPPED))
     base = previous.locked(INHERITED)
     require((base["requested"], base["effort"]) == ("gpt-6.3-astra", "ultra"))
     require((base["batch"], base["seconds"], base["input_bytes"], base["reply_chars"])
@@ -53,7 +60,8 @@ def admission(pin):
     for name, digest in selection["methods"].items():
         require(Path(name).name == name)
         e.read(AREA/name, digest)
-    require(len(selection["linkage"]["hits"]) == 22)
+    hits = selection["linkage"]["hits"]
+    require(len(hits) == 23 and "window" in hits)
     allocation = selection["allocation"]
     require(allocation["sufficient"] is True and allocation["failures"] == [])
     sizes = [allocation["fit"], allocation["bank"], *allocation["teaching"]]
@@ -78,6 +86,8 @@ def admission(pin):
 
 def protocol(trial, entry):
     partition = admission(entry)
+    collection = sha(e.read(AREA/"collection.json"))
+    intake_readback.audit(collection, e.document(AREA/"partitions.json", partition)["eligibility"])
     demo = e.document(PRACTICE, routing.digest(trial))
     pins = sources()
     require(pins == demo["sources"] and demo["synthetic"] is True and demo["requests"] == 0)
@@ -87,6 +97,7 @@ def protocol(trial, entry):
     require(sizes == [9, 36, 36, 36, 36] and sum(sizes) == 153 == routing.COUNT)
     require([v["assignments"] for v in demo["waves"]] == sizes)
     return dict(inputs=pins, admission=entry, partition=partition, practice=trial, order=order,
+                collection=collection,
                 blocks=routing.BLOCKS, slots=routing.COUNT, requested="gpt-6.3-astra",
                 effort="ultra", seconds=1200, batch=3, input_bytes=24000, reply_chars=8000)
 

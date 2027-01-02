@@ -49,7 +49,7 @@ for. This note describes the checks between writing and scoring.
 
 ## What the rehearsal checks
 
-[The synthetic run](rehearsal.json) uses 600 invented papers and 153
+[The synthetic run](rehearsal_followup.json) uses 600 invented papers and 153
 histories. It exercises fallback rules as well as accepted proposals.
 A complete readback must reproduce all 91,800 pairs of paper and history.
 The counts refer to software tests. The number of programs calling an
