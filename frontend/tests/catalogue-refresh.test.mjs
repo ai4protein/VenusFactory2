@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
 import { fetchSnapshot } from "../scripts/catalogue-snapshot.mjs";
 import { catalogDifferences } from "../scripts/sync-readme.mjs";
 
@@ -66,4 +67,18 @@ test("an unavailable, incomplete or non-public listing cannot confirm the snapsh
   await assert.rejects(fetchSnapshot(get(page([record(2), record(2)]))), /Unverified catalog/);
   await assert.rejects(fetchSnapshot(get(page([{ ...record(1), visibility: "private" }]))), /Non-public/);
   await assert.rejects(fetchSnapshot(get(page([{ ...record(1), predictable: null }]))), /Unknown catalog status/);
+});
+
+test("both catalog tables lead to the same read-only verification instructions", () => {
+  const read = name => readFileSync(new URL("../../" + name, import.meta.url), "utf8");
+  const guide = read("docs/development.md");
+  const heading = "Keep the repository front page current";
+  assert.ok(guide.includes("## " + heading));
+  const part = guide.split("## " + heading)[1].split(/\r?\n## /)[0];
+  assert.ok(part.includes("node frontend/scripts/sync-readme.mjs --check-live"));
+  const route = "](docs/development.md#" + heading.toLowerCase().replaceAll(" ", "-") + ")";
+  for (const file of ["README.md", "README_CN.md"]) {
+    const afterTable = read(file).split("<!-- catalog:end -->")[1];
+    assert.ok(afterTable.split(/\r?\n## /)[0].includes(route), file);
+  }
 });
