@@ -35,11 +35,16 @@ class Intake(TestCase):
             row[key] = old
 
     def test_overlapping_prior_and_ambiguous_exclusions(self):
-        data = dict(works=410, components=396, direct=20, hits={str(i): 1 for i in range(22)},
-                    statuses={"candidate": 360, "off_topic": 50},
-                    eligible=360, linked=20, ambiguous=8, both=2, retained=334)
+        data = dict(works=410, components=396, direct=20, hits={**{str(i): 1 for i in range(22)}, "window": 1},
+                    unique_pairs=514, extra_rows=3, repeated_pairs=2, repeated_works=1,
+                    repeat_component=2, excluded_for_repeat=1,
+                    statuses={"candidate": 361, "off_topic": 49},
+                    eligible=361, linked=20, ambiguous=8, both=2, retained=334)
         check.verify_linkage(data, allocation())
-        for key, change in (("both", 0), ("direct", 23), ("works", 409), ("retained", 333), ("direct", True)):
+        for key, change in (("both", 0), ("direct", 24), ("works", 409), ("retained", 333), ("direct", True),
+                            ("unique_pairs", 409), ("repeated_pairs", 4), ("repeated_works", 0),
+                            ("extra_rows", 1), ("repeat_component", 0), ("excluded_for_repeat", 0),
+                            ("hits", {str(k): 1 for k in range(23)})):
             self.assertRaises(ValueError, check.verify_linkage, {**data, key: change}, allocation())
 
     def test_partial_groups_and_observation_counts(self):

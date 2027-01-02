@@ -42,7 +42,7 @@ def decode(raw, pin):
 def project(keys, inventories):
     """Keep the intersection with each inventory, checking work-level counts independently."""
     current = digest(indexing(keys))
-    need(len(inventories) == 22)
+    need(len(inventories) == 23)
     words = set().union(*keys.values())
     selected = {}
     for name, older in inventories.items():

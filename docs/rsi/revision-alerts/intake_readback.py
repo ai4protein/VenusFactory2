@@ -59,12 +59,21 @@ def verify_linkage(data, roster):
     works = count(data["works"])
     require(counts(data["statuses"]) == works and 0 < count(data["components"]) <= works)
     frequencies = data["hits"]
-    require(len(frequencies) == 22 and count(data["direct"]) <= min(works, counts(frequencies)))
+    require(len(frequencies) == 23 and "window" in frequencies)
+    require(count(data["direct"]) <= min(works, counts(frequencies)))
     require(max(frequencies.values()) <= data["direct"])
     n, p, m, b = (count(data[k]) for k in ("eligible", "linked", "ambiguous", "both"))
     require(n == data["statuses"].get("candidate", 0))
     require(b <= min(p, m) and max(p, m) <= n)
-    require(n-(p+m-b) == count(data["retained"]) == count(roster["used"])+count(roster["unused"]))
+    unique, copies, pairs, affected = (count(data[k]) for k in
+                                       ("unique_pairs", "extra_rows", "repeated_pairs", "repeated_works"))
+    require(works <= unique and affected <= works and affected <= pairs <= min(copies, unique))
+    require((affected == 0) == (pairs == 0) == (copies == 0))
+    repeated = count(data["repeat_component"])
+    extra = count(data["excluded_for_repeat"])
+    require(extra <= repeated <= n and repeated-extra <= p+m-b)
+    require(affected or not repeated)
+    require(n-(p+m-b)-extra == count(data["retained"]) == count(roster["used"])+count(roster["unused"]))
 
 
 def verify_totals(roster):
@@ -98,14 +107,15 @@ def audit(source_pin, screen_pin):
     selection = read(AREA/"eligibility.json", screen_pin)
     require(data["manifest"] == selection["source"])
     names = {"identity.py", "source.py", "receipts.py", "schema.py", "split_check.py",
-             "screen.py", "PRIOR.md", "SAMPLING.md"}
+             "screen.py", "PRIOR.md", "SAMPLING.md", "alias_bridge.py", "collection_audit.py",
+             "first_frame.py", "first_frame.json", "first_collection.json"}
     require(set(selection["methods"]) == names)
     for name in names:
         require(sha((AREA/name).read_bytes()) == selection["methods"][name])
     require(data["source"] == {k: selection["methods"][k] for k in ("SAMPLING.md", "receipts.py", "source.py")})
     summary = verify_pages(data)
     roster, links = selection["allocation"], selection["linkage"]
-    require(links["works"] <= data["versions"])
+    require(count(links["unique_pairs"])+count(links["extra_rows"]) == data["versions"])
     require(selection["first_topic"].keys() <= set(SUBJECTS))
     require(counts(selection["first_topic"]) <= links["retained"])
     verify_linkage(links, roster)

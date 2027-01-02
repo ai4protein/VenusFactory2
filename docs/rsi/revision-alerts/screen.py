@@ -9,11 +9,26 @@ import source as s
 import split_check
 
 
-SAMPLING = "f125348fc5cfab81582c407c6db18fca004b17f059091e3cc48cce25e7e0b564"
-DESIGN = "c46c863b0c745190c51cc78bb1e692f6de5ef8c901420174f224114aafd81145"
+SAMPLING = "87e5e9df829ef5a89a3f17640ee936b62b480152c3c288b77112ca74407f4b89"
+DESIGN = "f0161de870897d0ed5d45877e18d9e9e327321bcd5b6debe0714b4ad461f5d81"
 
 
-def population(root):
+def unique(pages, repeated):
+    """Combine copies only for linkage. Members of repeated works cannot be retained."""
+    seen = {}
+    for field, name, rows in pages:
+        for row in rows:
+            key = row["work"], row["version"]
+            fingerprint = (field, name, s.sha(s.encoded(row)))
+            if key in seen:
+                s.require(seen[key] == fingerprint, "incompatible or cross-page version")
+                repeated[key] += 1
+            else:
+                seen[key] = fingerprint
+                yield field, row
+
+
+def pages(root):
     """Return version keys for the mechanical eligibility screen, without scoring any target."""
     s.check_directory(root)
     manifest = s.read(root/"complete.json")
@@ -29,15 +44,30 @@ def population(root):
             s.require(file.parent == root)
             page = s.read(file, pin)["page"]
             s.require(page["cursor"] == n and page["total"] == section["count"])
-            for raw in page["rows"]:
-                s.require(start <= raw["date"] <= end)
-                yield field, raw
-                n += 1
+            rows = page["rows"]
+            s.require(all(start <= row["date"] <= end for row in rows))
+            yield field, name, rows
+            n += len(rows)
         s.require(n == section["count"])
 
 
-def primary(records, keys, previous):
-    keep, counts = identity.screen(records, keys, previous)
+def population(root):
+    """Return one row per pair to build the cross-inventory alias query."""
+    return unique(pages(root), Counter())
+
+
+def frame(root):
+    repeated = Counter()
+    data, keys = identity.gather(unique(pages(root), repeated))
+    return data, keys, repeated
+
+
+def primary(records, keys, previous, repeated):
+    works = {k for k, _ in repeated}
+    keep, counts = identity.screen(records, keys, previous, works)
+    s.require(keep.isdisjoint(works))
+    counts.update(repeated_pairs=len(repeated), extra_rows=sum(repeated.values()),
+                  repeated_works=len(works), unique_pairs=sum(len(v) for v in records.values()))
     table = schema.first_only(records, keep)
     roles, admission = schema.allocate(table)
     split_check.verify(table, roles, admission)
@@ -50,13 +80,15 @@ def primary(records, keys, previous):
 def complete(directory, tables, *, save):
     s.check_directory(directory)
     root = directory/"pages"
-    s.require(len(tables) == 22 and all(isinstance(v, set) for v in tables.values()))
-    papers, keys = identity.gather(population(root))
-    private, result = primary(papers, keys, tables)
+    s.require(len(tables) == 23 and "window" in tables and all(isinstance(v, set) for v in tables.values()))
+    papers, keys, repeated = frame(root)
+    private, result = primary(papers, keys, tables, repeated)
     inputs = s.sha((root/"complete.json").read_bytes())
     code = {p.name: s.sha(p.read_bytes()) for p in
             (s.AREA/name for name in ("identity.py", "source.py", "receipts.py", "schema.py",
-                                      "split_check.py", "screen.py", "PRIOR.md", "SAMPLING.md"))}
+                                      "split_check.py", "screen.py", "PRIOR.md", "SAMPLING.md",
+                                      "alias_bridge.py", "collection_audit.py", "first_frame.json",
+                                      "first_collection.json", "first_frame.py"))}
     data = dict(source=inputs, methods=code, split=s.sha(s.encoded(private)), **result)
     items = {"roster.local": private, "eligibility.json": data}
     for path, obj in items.items():

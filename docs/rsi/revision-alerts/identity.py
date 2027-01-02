@@ -93,8 +93,8 @@ def reason(versions):
     return "candidate"
 
 
-def screen(data, keys, sources):
-    require(set(data) == set(keys) and data and sources)
+def screen(data, keys, sources, repeated=frozenset()):
+    require(set(data) == set(keys) and data and sources and repeated <= set(data))
     partition = components(keys)
     require(partition == traverse(keys))
     links = defaultdict(set)
@@ -114,7 +114,7 @@ def screen(data, keys, sources):
         unions.update(terms.intersection(links))
     status = {k: reason(rows) for k, rows in data.items()}
     candidates = {k for k in keys if status[k] == "candidate"}
-    prior, multiple, keep = set(), set(), set()
+    prior, multiple, flagged, keep = set(), set(), set(), set()
     for part in partition:
         relevant = part.intersection(candidates)
         if relevant:
@@ -122,13 +122,27 @@ def screen(data, keys, sources):
                 prior.update(relevant)
             if len(relevant) > 1:
                 multiple.update(relevant)
-            if len(relevant) == 1 and direct.isdisjoint(part):
+            if not repeated.isdisjoint(part):
+                flagged.update(relevant)
+            if len(relevant) == 1 and direct.isdisjoint(part) and repeated.isdisjoint(part):
                 keep.update(relevant)
-    require(keep == candidates - prior - multiple)
+    # Reconstruct the excluded neighbourhood without using the component labels.
+    neighbours = set(repeated)
+    todo = list(repeated)
+    seen_aliases = set()
+    while todo:
+        for tag in keys[todo.pop()] - seen_aliases:
+            seen_aliases.add(tag)
+            todo.extend(links[tag] - neighbours)
+            neighbours.update(links[tag])
+    require(flagged == candidates & neighbours)
+    additional = flagged - prior - multiple
+    require(keep == candidates - prior - multiple - neighbours)
     require(all(unions.isdisjoint(keys[w]) for w in keep))
     report = dict(works=len(data), components=len(partition), direct=len(direct),
                   statuses=dict(Counter(status.values())), hits=counts,
                   eligible=len(candidates), linked=len(prior), ambiguous=len(multiple),
-                  both=len(prior & multiple), retained=len(keep))
-    require(len(keep) == len(candidates)-len(prior)-len(multiple)+len(prior & multiple))
+                  both=len(prior & multiple), repeat_component=len(flagged),
+                  excluded_for_repeat=len(additional), retained=len(keep))
+    require(len(keep) == len(candidates)-len(prior | multiple)-len(additional))
     return keep, report

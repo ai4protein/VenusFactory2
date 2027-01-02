@@ -1,17 +1,19 @@
 """Test disjoint admission using invented calendars. No outcomes are needed."""
+from collections import Counter
 from copy import deepcopy
 from datetime import date, timedelta
 from unittest import TestCase
 
 import identity as links
 import schema as setup
+import screen
 import source as s
 import split_check as second
 
 
 def sample(i, edition=1):
     row = dict(doi="10.1101/fictitious-"+str(i), title="About a protein "+str(i),
-               version=edition, abstract="A summary", category="biochemistry",
+               version=edition, abstract="A summary", category="molecular biology",
                server="bioRxiv", date="2020-03-01", published="NA")
     return s.project(row, next(s.periods()))
 
@@ -37,10 +39,10 @@ class Identities(TestCase):
     def test_duplicate_version_disallows_an_incomplete_frame(self):
         paper = sample(8)
         with self.assertRaisesRegex(ValueError, "duplicate"):
-            links.gather([("biochemistry", paper), ("biophysics", paper)])
+            links.gather([("molecular_biology", paper), ("cell_biology", paper)])
         later = sample(8, 2)
         later["date"] = "2020-01-18"
-        frames, _ = links.gather([("biochemistry", item) for item in (later, paper)])
+        frames, _ = links.gather([("molecular_biology", item) for item in (later, paper)])
         self.assertEqual(links.reason(frames[paper["work"]]), "reversed_dates")
 
     def test_conservative_history_union(self):
@@ -48,7 +50,7 @@ class Identities(TestCase):
         bridge = sample(4, 2)
         b["titles"] = a["titles"]
         bridge["titles"] = c["titles"]
-        feed = [("biochemistry", row) for row in (a, b, c, d, bridge)]
+        feed = [("molecular_biology", row) for row in (a, b, c, d, bridge)]
         registry, aliases = links.gather(feed)
         matched = {"old": {bridge["ids"][0], a["ids"][1]}}
         keep, result = links.screen(registry, aliases, matched)
@@ -62,7 +64,7 @@ class Identities(TestCase):
         entry["titles"] = ["title text"]
         with self.assertRaises(ValueError):
             links.aliases(entry)
-        row = ("biochemistry", date(2020, 1, 1), (8, 0, 1, 0))
+        row = ("molecular_biology", date(2020, 1, 1), (8, 0, 1, 0))
         self.assertEqual(links.reason({1: row}), "incomplete")
 
 
@@ -80,7 +82,7 @@ class Allocation(TestCase):
         used = set(plan["fit"]+plan["bank"])
         for wave in plan["waves"]:
             used.update(k for k, _ in wave)
-        self.assertEqual({self.records[k].field for k in used}, {"biochemistry"})
+        self.assertEqual({self.records[k].field for k in used}, {"molecular_biology"})
         for field, rows in plan["fields"].items():
             self.assertEqual(report["evaluation"][field]["targets"], 300)
             self.assertEqual(len(rows), 90)
@@ -102,12 +104,12 @@ class Allocation(TestCase):
         second.verify(records, plan, report)
         self.assertFalse(report["sufficient"])
         self.assertIn("teaching wave 4", report["failures"])
-        self.assertIn("biophysics support", report["failures"])
-        self.assertEqual(plan["fields"]["biochemistry"][0][1], [])
+        self.assertIn("cell_biology support", report["failures"])
+        self.assertEqual(plan["fields"]["molecular_biology"][0][1], [])
 
     def test_replay_detects_swapped_targets_and_changed_admission(self):
         plan = deepcopy(self.plan)
-        row = plan["fields"]["biophysics"][0][0]
+        row = plan["fields"]["cell_biology"][0][0]
         row[0], row[1] = row[1], row[0]
         with self.assertRaises(ValueError):
             second.verify(self.records, plan, self.receipt)
@@ -116,11 +118,59 @@ class Allocation(TestCase):
 
     def test_no_same_day_information(self):
         day = date(2024, 10, 1)
-        pool = {n: setup.Initial("biophysics", day-timedelta(days=n), 17, 190, 1)
+        pool = {n: setup.Initial("cell_biology", day-timedelta(days=n), 17, 190, 1)
                 for n in (0, 179, 180, 181, 182, 183, 184)}
         self.assertEqual(setup.match(pool, set(pool)-{0}, [0], False), [184, 183, 182, 181])
 
     def test_strata_include_boundaries(self):
-        values = [setup.Initial("biochemistry", date(2022, 1, 1), 15, n, flag).stratum
+        values = [setup.Initial("molecular_biology", date(2022, 1, 1), 15, n, flag).stratum
                   for flag in (0, 1) for n in (124, 125, 199, 200)]
         self.assertEqual(values, [0, 1, 1, 2, 3, 4, 4, 5])
+
+
+class RepeatedPages(TestCase):
+    def test_incompatible_or_separate_occurrences_stop_the_intake(self):
+        base = sample(7)
+        first, other = s.SUBJECTS
+        rows = [(first, "p", [base])]
+        for field, name, row in (
+            (first, "p", dict(base, titles=sample(6)["titles"])),
+            (first, "p", dict(base, date="2020-03-02")),
+            (first, "p", dict(base, first=(2, 4, 1, 1))),
+            (first, "p", dict(base, ids=base["ids"][:1])),
+            (first, "p2", base), (other, "p", base),
+        ):
+            with self.subTest(field=field, page=name), self.assertRaisesRegex(ValueError, "cross-page"):
+                list(screen.unique(rows+[(field, name, [row])], Counter()))
+
+    def test_repeated_ineligible_edition_linked_through_an_unselected_paper(self):
+        clean, linked = sample(8), sample(9)
+        missing = sample(10, 2)
+        bridge = sample(11, 3)
+        bridge["titles"] = missing["titles"]+linked["titles"]
+        row = [clean, linked, bridge, missing, deepcopy(missing), deepcopy(missing)]
+        repeated = Counter()
+        records, tags = links.gather(screen.unique([(s.SUBJECTS[0], "page", row)], repeated))
+        self.assertEqual(repeated, {(missing["work"], 2): 2})
+        for prior in (False, True):
+            old = {"window": {bridge["ids"][0]} if prior else set()}
+            private, report = screen.primary(records, tags, old, repeated)
+            self.assertEqual(set(private["metadata"]), {clean["work"]})
+            stats = report["linkage"]
+            self.assertEqual((stats["repeat_component"], stats["excluded_for_repeat"]), (1, int(not prior)))
+            self.assertEqual(stats["unique_pairs"]+stats["extra_rows"], len(row))
+            self.assertEqual((stats["repeated_pairs"], stats["repeated_works"]), (1, 1))
+            self.assertEqual(stats["linked"], int(prior))
+
+    def test_two_repeated_pairs_can_refer_to_one_work(self):
+        clean, a, b, c = sample(1), sample(2), sample(2, 2), sample(3)
+        c["titles"] = b["titles"]
+        repeated = Counter()
+        page = (s.SUBJECTS[0], "p", [a, b, clean, c, a, b])
+        records, tags = links.gather(screen.unique([page], repeated))
+        data, summary = screen.primary(records, tags, {"window": set()}, repeated)
+        self.assertEqual(set(data["metadata"]), {clean["work"]})
+        counts = summary["linkage"]
+        self.assertEqual((counts["repeated_pairs"], counts["repeated_works"]), (2, 1))
+        self.assertEqual((counts["repeat_component"], counts["excluded_for_repeat"]), (2, 0))
+        self.assertEqual(counts["ambiguous"], 2)

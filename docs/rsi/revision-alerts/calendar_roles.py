@@ -89,7 +89,13 @@ def prepare(folder, eligibility, new):
     initial = parse(roster["metadata"])
     prior, report = schema.allocate(initial)
     require(s.encoded(prior) == s.encoded(roster["roles"]) and report == approved["allocation"])
-    packets = partition(roster, screen.identity.gather(screen.population(folder/"pages"))[0])
+    papers, links, repeated = screen.frame(folder/"pages")
+    bad = {work for work, _ in repeated}
+    for component in screen.identity.traverse(links):
+        require(not component.intersection(bad) or component.isdisjoint(initial))
+    require(len(repeated) == approved["linkage"]["repeated_pairs"])
+    require(sum(repeated.values()) == approved["linkage"]["extra_rows"])
+    packets = partition(roster, papers)
     summary = dict(eligibility=eligibility, contents={n: s.sha(s.encoded(v)) for n, v in packets.items()})
     for name, obj in {**packets, "partitions.json": summary}.items():
         path = folder/name
