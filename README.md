@@ -91,8 +91,9 @@ reversing a revision?
 | [Transfer to Crossref text-mining link flags](docs/rsi/deposit-coverage/RESULTS.md) | On 143 new journal groups, the fifth generation beat the first but trailed a simple empirical Bayes update. The benefit of feedback over receiving no report remained uncertain. |
 | [Predict changes in eLife assessments](docs/rsi/assessment-changes/RESULTS.md) · [Forecast adjustments](docs/rsi/assessment-changes/corrections/README.md) | On 230 later papers, the gain from four observations fell from the first to the fifth draft. The fifth reviewer beat a simple rule based on past errors. Its advantage over the first reviewer remained uncertain. |
 | [Forecast preprint revisions](docs/rsi/revision-alerts/RESULTS.md) | The independence check excluded all 194 revisions among 1,093 development candidates. The study stopped before fitting. |
+| [Revisit the forecast in two new fields](docs/rsi/revision-transfer/RESULTS.md) | Development checks passed. Three reservations failed before a model turn started. All 960 test papers remain unscored. |
 
-These studies cover literature retrieval, record coverage and changes in editorial assessments.
+These studies cover literature retrieval, record coverage, editorial assessments and preprint revisions.
 They leave protein property prediction and laboratory outcomes untested. The online policy is unchanged.
 
 [Research guide and offline checks](docs/rsi/README.md) · [Studies and findings](docs/rsi/STUDIES.md) · [Europe PMC after G3](docs/rsi/evidence-availability/AFTER_G3.md) · [Learning from mistakes](docs/rsi/evidence-availability/CREDIT.md) · [Inspect a review step by step](docs/rsi/evidence-availability/READBACK.md)

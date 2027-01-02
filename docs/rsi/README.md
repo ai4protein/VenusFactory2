@@ -15,7 +15,7 @@ and includes studies that stopped before evaluation.
 | Were there enough examples of harmful reversals to teach a new editor? | [First teaching sample](common-edit/RESULTS.md) · Only one of 24 article pairs contained this mistake. The study stopped before any request for an edit. | [Requirements](common-edit/EDITS.md) · [Counts](common-edit/return_counts.json) |
 | Did later generations select more useful mistakes for a new editor? | [Two edits per condition](return-evidence/RESULTS.md) · On 1,048 new article pairs, the final ranking beat three simple choices on both tasks. It trailed the original example selector and the quadratic ridge fit. | [Sample](return-evidence/SAMPLE.md) · [Bounds before scoring](return-evidence/BEFORE_SCORING.md) · [Changes after G3](return-evidence/AFTER_G3.md) |
 
-These studies measure retrieval, indexing, record coverage and changes in editorial assessments.
+These studies measure retrieval, indexing, coverage, editorial assessments and preprint revisions.
 They leave protein properties and laboratory outcomes untested.
 The online service keeps its existing policy.
 
@@ -85,6 +85,18 @@ from the repository root without additional dependencies.
 
 ```bash
 python -B -S scripts/rsi/evaluation/audit_alerts.py
+```
+
+The [next comparison](revision-transfer/RESULTS.md) used bioinformatics
+and cancer biology. Changing the [sampling calendar](revision-transfer/SAMPLING.md)
+yielded enough teaching errors to pass admission. The first three
+reservations failed before the client could launch a model turn.
+Token use was unreported. The remaining 150 slots were never reserved.
+All 960 later targets remain unscored. The [offline reader](../../scripts/rsi/evaluation/audit_transfer.py)
+checks the intake, schedule, failure records and missing usage.
+
+```bash
+python -B -S scripts/rsi/evaluation/audit_transfer.py
 ```
 
 ## Does experience improve decisions on new journals?
@@ -288,6 +300,6 @@ node --test frontend/tests/readme.test.mjs
 ```
 
 The check compares the two editions, verifies each study entry and checks
-the summary counts for journal coverage against the numerical release.
+the coverage, assessment and revision summaries against their numerical records.
 The [developer guide](../development.md#keep-the-repository-front-page-current)
 explains how to refresh the catalog separately.

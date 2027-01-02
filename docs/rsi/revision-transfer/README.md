@@ -1,5 +1,9 @@
 # Learning when to revise a forecast
 
+**[Outcome and verification](RESULTS.md)** · The development sample
+passed admission. The first three reservations failed before a model
+turn started. All 960 later targets remain unscored.
+
 A literature service may need to revisit a preprint when its authors
 post a new version. This study asks whether Scientist can learn from
 errors on earlier papers to improve two decisions about later papers.
@@ -45,7 +49,7 @@ from other information.
 | Displaced | The matched format with case outcomes rotated within the teaching wave |
 | Withheld | Earlier drafts without grades |
 
-All histories share one first draft in each of nine blocks. Five
+The protocol shares one first draft across histories in each of nine blocks. Five
 generations therefore require 9 + 4 × 4 × 9 = 153 slots. Each slot has
 the same input, output and time limits. Actual token use can differ.
 The [writing protocol](../revision-alerts/WRITING.md) describes the
@@ -72,7 +76,7 @@ supplies the teaching waves. Cancer biology tests transfer. The fields
 share an index, a calendar, fitted reference forecasts and writing
 histories. A transfer claim requires support in both fields.
 
-The admission checks precede all requests. When writing is complete,
+The admission checks precede all requests. For a completed study,
 an independent implementation must reproduce the predictions before
 any target is scored. All decisions in this study are offline and leave
 the deployed policy unchanged.

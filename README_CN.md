@@ -79,8 +79,9 @@ VenusFactory2 把蛋白质数据库、文献和预测模型放在同一个科研
 | [迁移到 Crossref 文本挖掘链接标记](docs/rsi/deposit-coverage/RESULTS.md) | 在 143 个新期刊组中，第五代流程优于第一代，仍落后于简单的经验贝叶斯更新。与无反馈组相比，尚无法确认历史反馈带来增益。 |
 | [预测 eLife 证据强度用词是否变化](docs/rsi/assessment-changes/RESULTS.md) · [预测调整分析](docs/rsi/assessment-changes/corrections/README.md) | 在 230 篇后续论文上，第五代从四条新观察中获得的收益低于第一代。第五代评审优于按历史误差选方案的简单规则，相对第一代的优势仍不确定。 |
 | [预测预印本是否修订](docs/rsi/revision-alerts/RESULTS.md) | 在 1,093 篇开发期候选文献中，全部 194 篇按期修订的预印本都曾出现在历史清单中。排除这些记录后，研究在拟合前停止。 |
+| [在两个新学科复核修订预测](docs/rsi/revision-transfer/RESULTS.md) | 开发集通过准入检查。首批三个名额均在模型启动前失败，960 篇测试文献均未评分。 |
 
-这些实验评估文献检索、记录覆盖和编辑对证据强度的评价变化。蛋白质性质预测和实验室效果仍待验证。线上决策策略未变。
+这些实验涉及文献检索、记录覆盖、编辑评价变化和预印本修订。蛋白质性质预测和实验室效果仍待验证。线上决策策略未变。
 
 [研究指南与离线复核](docs/rsi/README.md) · [研究索引与主要发现](docs/rsi/STUDIES.md) · [Europe PMC 第三代后的变化](docs/rsi/evidence-availability/AFTER_G3.md) · [错误如何影响下一次选择](docs/rsi/evidence-availability/CREDIT.md) · [逐步查看一次评审](docs/rsi/evidence-availability/READBACK.md)
 

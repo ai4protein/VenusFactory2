@@ -130,6 +130,7 @@ test("the Scientist guide links methods, outcomes, stopped studies and offline c
   const index = links(base + "STUDIES.md");
   const fromGuide = links(base + "README.md");
   const available = [
+    ["revision-transfer", "RESULTS.md", "SAMPLING.md", "ADMISSION.md"],
     ["assessment-changes", "RESULTS.md", "HYPOTHESES.md", "USAGE.md"],
     ["citation-refresh", "SAMPLE.md", "INTAKE.md", "INVENTORIES.md"],
     ["revision-alerts", "RESULTS.md", "ADMISSION.md", "FIRST.md"],
@@ -146,7 +147,7 @@ test("the Scientist guide links methods, outcomes, stopped studies and offline c
       assert.ok(existsSync(new URL(base + target, root)), "Missing " + target);
     }
   }
-  for (const check of ["audit_assessment", "audit_coverage", "audit_indexing", "audit_alerts"]) {
+  for (const check of ["audit_transfer", "audit_assessment", "audit_coverage", "audit_indexing", "audit_alerts"]) {
     const path = "scripts/rsi/evaluation/" + check + ".py";
     assert.ok(guide.includes("python -B -S " + path + "\n"), "Missing standard library command for " + check);
     assert.ok(fromGuide.has("../../" + path), "Missing source link for " + check);
@@ -434,4 +435,34 @@ test("revision alert summaries distinguish a stopped study from a model evaluati
   assert.deepEqual(numbers(tables[0]), [...Object.values(trace.periods), trace.total].map(item =>
     [item.papers, item.events, item.no_direct_contact, item.events_without_contact]));
   assert.deepEqual(numbers(tables[1]).map(row => row.slice(0, 2)), gate.events.map(([yes, no]) => [yes + no, yes]));
+});
+
+test("both guides distinguish a failed reservation from zero token usage", () => {
+  const folder = "docs/rsi/revision-transfer/";
+  const sha = raw => createHash("sha256").update(raw).digest("hex");
+  const raw = read(folder + "interruption.json");
+  const stop = JSON.parse(raw);
+  const gate = JSON.parse(read(folder + "admission.json"));
+  const allocation = JSON.parse(read(folder + "eligibility.json")).allocation;
+  const targets = Object.values(allocation.evaluation).reduce((n, row) => n + row.targets, 0);
+  assert.ok(read("scripts/rsi/evaluation/audit_transfer.py").includes(sha(raw)));
+  assert.equal(sha(read(folder + "design.lock")), stop.design);
+  assert.equal(sha(read(folder + "packet_g1.lock")), stop.packet);
+  assert.equal(gate.admitted, true);
+  assert.equal(stop.reserved + stop.unreserved, stop.scheduled);
+  assert.equal(stop.rows.length, stop.reserved);
+  assert.equal(stop.rows.length, stop.charges.missing.total_tokens);
+  assert.equal(stop.charges.totals.total_tokens, null);
+  assert.deepEqual([stop.launched, stop.scored], [0, 0]);
+  assert.deepEqual(stop.events[1].started, []);
+  for (const [, name] of editions) {
+    const line = read(name).split("\n").find(x => x.includes("](" + folder + "RESULTS.md)"));
+    assert.ok(line?.includes(String(targets)), name);
+  }
+  const tables = marked.lexer(read(folder + "RESULTS.md")).filter(t => t.type === "table");
+  const values = table => table.rows.map(r => r.slice(1).map(cell => Number(cell.text.replaceAll(",", ""))));
+  assert.deepEqual(values(tables[1]), gate.events.map(([yes, no]) => [yes + no, yes]));
+  const waves = gate.counts.map(r => [r.install_mistake, r.return_mistake, r.keep_mistake]);
+  const sum = waves.reduce((a, v) => a.map((x, i) => x + v[i]), [0, 0, 0]);
+  assert.deepEqual(values(tables[2]), [...waves, sum]);
 });

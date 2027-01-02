@@ -114,7 +114,7 @@ claim. A stop before assessment leaves that question open.
 
 | Question and materials | Scope or finding |
 | --- | --- |
-| [How does a reviewer learn from earlier preprint forecasts?](revision-transfer/README.md) · [Sample](revision-transfer/SAMPLING.md) · [Changes after G3](revision-transfer/PACE.md) · [Offline checks](revision-transfer/REPRODUCE.md) | The protocol compares four feedback histories in bioinformatics and tests transfer to cancer biology. The rehearsal uses invented papers and responses. |
+| [How does a reviewer learn from earlier preprint forecasts?](revision-transfer/RESULTS.md) · [Guide](revision-transfer/README.md) · [Sampling](revision-transfer/SAMPLING.md) · [Changes after G3](revision-transfer/PACE.md) · [Offline checks](revision-transfer/REPRODUCE.md) | The intake passed. Three reservations failed before launch. All 960 later targets remain unscored. |
 | [Forecast preprint revisions](revision-alerts/RESULTS.md) · [Guide](revision-alerts/README.md) · [First intake](revision-alerts/FIRST.md) · [Admission](revision-alerts/ADMISSION.md) | Repeated version keys stopped the first intake. In the second, all 194 revisions in the development windows matched previously encountered papers. Neither intake reached model evaluation. |
 | [Citation counts](attention-review/README.md) | The third population fell short at the count stage. No forecasts were collected. |
 | [Coverage of new journals](catalog-review/README.md) | Neither sample qualified. The second provided 43 scoring journals against a minimum of 80. |
