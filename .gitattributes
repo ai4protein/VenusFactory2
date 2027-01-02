@@ -48,3 +48,5 @@ src/agent/scientist/evidence_lab/__init__.py text eol=lf
 .github export-ignore
 docs/rsi/assessment-changes/** -text
 docs/rsi/revision-alerts/** -text
+src/agent/scientist/evidence_lab/forecast_feedback.py text eol=lf
+tests/rsi/test_review_forecast_feedback.py text eol=lf
