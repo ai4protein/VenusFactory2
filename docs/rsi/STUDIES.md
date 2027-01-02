@@ -114,6 +114,7 @@ claim. A stop before assessment leaves that question open.
 
 | Question and materials | Scope or finding |
 | --- | --- |
+| [Can a reviewer learn from harmful changes and missed opportunities?](revision-external/README.md) · [Sample](revision-external/SAMPLING.md) · [Exclusions](revision-external/PRIOR.md) | The design compares four feedback histories on immunology and plant biology index records. The example data are synthetic. |
 | [How does a reviewer learn from earlier preprint forecasts?](revision-transfer/README.md) · [Sample](revision-transfer/SAMPLING.md) · [Changes after G3](revision-transfer/PACE.md) · [Offline checks](revision-transfer/REPRODUCE.md) | The protocol compares four feedback histories in bioinformatics and tests transfer to cancer biology. The rehearsal uses invented papers and responses. |
 | [Forecast preprint revisions](revision-alerts/RESULTS.md) · [Guide](revision-alerts/README.md) · [First intake](revision-alerts/FIRST.md) · [Admission](revision-alerts/ADMISSION.md) | Repeated version keys stopped the first intake. In the second, all 194 revisions in the development windows matched previously encountered papers. Neither intake reached model evaluation. |
 | [Citation counts](attention-review/README.md) | The third population fell short at the count stage. No forecasts were collected. |
