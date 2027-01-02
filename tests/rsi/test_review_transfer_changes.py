@@ -149,6 +149,51 @@ class TestRevisionPace(TestCase):
         self.assertTrue(np.all(m.sum(1) == 30) and np.all(b.sum(1) == 9))
         self.assertTrue(np.all(m[:, (3, 17)]*9 == n) and np.all(n > 0))
 
+    def test_independent_fraction_reader_and_tampered_component(self):
+        # Write a small release with invented inputs and exercise only the
+        # public reader. Recalculate hashes after changing an estimate.
+        from hashlib import sha256
+        import json
+
+        spec = spec_from_file_location("fraction_reader", FOLDER/"read_pace.py")
+        other = module_from_spec(spec)
+        spec.loader.exec_module(other)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+
+            def put(name, obj):
+                raw = obj if isinstance(obj, bytes) else json.dumps(obj).encode()
+                (root/name).write_bytes(raw)
+                return sha256(raw).hexdigest()
+
+            tables, panels = {}, {}
+            original = table()
+            for field in pace.FIELDS:
+                raw = original.replace(pace.FIELDS[0].encode(), field.encode())
+                panels[field] = pace.read_months(raw, field)
+                tables[field+"_months.csv"] = put(field+"_months.csv", raw)
+            counts = {k: 240 for k in panels}
+            outcomes = put("outcomes.lock", {"statistics": tables, "totals": {k: {"n": n} for k, n in counts.items()}})
+            ev = put("evidence.json", {"resampling": {"omitted": 0}})
+            pin = put("statistics.lock", {"outcomes": outcomes, "outputs": {"evidence.json": ev}})
+            values, radius, n = pace.summarize(panels)
+            self.assertEqual(n, 50_000)
+            payload = pace.render(values, radius)
+            meta = dict(statistics=pin, method=sha256((FOLDER/"pace.py").read_bytes()).hexdigest(),
+                        plan=pace.PROTOCOL, targets=counts, seed=361701, resamples=50000, retained=50000,
+                        discarded=0, rows=168, joint_contrasts=24, radius=pace.decimal(radius),
+                        table=put("pace.csv", payload))
+            done = other.verify(root, pin, put("pace.lock", meta))
+            self.assertEqual((done["estimates"], done["simultaneous"]), (168, 24))
+            lines = payload.decode("ascii").splitlines()
+            names = lines[0].split(",")
+            changed = lines[1].split(",")
+            changed[names.index("initial")] = "0.998"
+            lines[1] = ",".join(changed)
+            meta["table"] = put("pace.csv", ("\n".join(lines)+"\n").encode())
+            with self.assertRaises(AssertionError):
+                other.verify(root, pin, put("pace.lock", meta))
+
     def test_fingerprint_before_reading_aggregates(self):
         self.assertEqual(pace.digest((FOLDER/"PACE.md").read_bytes()), pace.PROTOCOL)
         with TemporaryDirectory() as tmp:
