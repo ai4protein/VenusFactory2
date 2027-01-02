@@ -16,14 +16,14 @@ PIN = s.sha((s.AREA/"SAMPLING.md").read_bytes())
 def make(**updates):
     item = {"server": "bioRxiv", "date": "2020-01-01", "doi": "10.1101/example",
             "title": "A protein — fold", "abstract": "Fake data", "version": "1",
-            "published": "NA", "category": "biochemistry", "authors": "Discard this"}
+            "published": "NA", "category": "molecular biology", "authors": "Discard this"}
     item.update(updates)
     return item
 
 
 def raw(cursor=0, total=2, records=None):
     rows = records if records is not None else [make(doi=f"10.1101/example{cursor}")]
-    return s.encoded(dict(messages=[dict(category=SPAN[0], status="ok", cursor=cursor,
+    return s.encoded(dict(messages=[dict(category=SPAN[0].replace("_", " "), status="ok", cursor=cursor,
                                          count=len(rows), total=total)], collection=rows))
 
 
@@ -33,6 +33,11 @@ class Interface(TestCase):
         self.assertEqual(len(spans), 44)
         self.assertEqual(spans[0][1:], ("2020-01-01", "2020-03-31"))
         self.assertEqual(spans[-1][1:], ("2025-04-01", "2025-06-30"))
+        self.assertTrue(s.url(spans[0], 0).endswith("?category=molecular_biology"))
+        self.assertTrue(s.url(spans[1], 0).endswith("?category=cell_biology"))
+        with self.assertRaises(ValueError):
+            s.project(make(category="molecular_biology"), spans[0])
+        self.assertTrue(s.project(make(category="cell biology"), spans[1])["work"])
         for cursor in (-1, True, 5000):
             with self.assertRaises(ValueError):
                 s.url(SPAN, cursor)
@@ -58,7 +63,7 @@ class Interface(TestCase):
 
     def test_reject_malformed_records(self):
         for issue in (dict(version="0"), dict(date="2020-04-01"), dict(server="other"),
-                      dict(category="biophysics"), dict(doi="unusable"), dict(published="123")):
+                      dict(category="cell biology"), dict(doi="unusable"), dict(published="123")):
             with self.assertRaises(ValueError):
                 s.project(make(**issue), SPAN)
         for value in [raw(1), raw(total=0), raw(records=[]), b"x"*(s.PAGE_LIMIT+1)]:

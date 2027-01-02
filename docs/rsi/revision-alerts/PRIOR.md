@@ -1,10 +1,12 @@
 # Allocation and eligibility for a revision alert
 
-This is the second part of the [sampling plan](SAMPLING.md). It fixes
-the allocation and admission requirements during collection, before
-forming the earlier-contact table or scoring any outcomes. The requests
-so far have established the response schema, page counts and timing.
-No authoring request depends on a scoring label.
+This is the second part of the [sampling plan](SAMPLING.md).
+The calendar, allocation, size and accuracy requirements are unchanged
+from the [stopped intake](FIRST.md). Keep the same ordering keys, writing
+limits, [decision criteria](HYPOTHESES.md) and [range calculation](POSSIBLE.md).
+The writer has no teaching or evaluation outcomes from the new subjects
+when this plan is set. The shared ordering prefix is retained to keep
+the allocation and launch rules comparable across intakes.
 
 ## Contact screen
 
@@ -16,6 +18,13 @@ both the supplied string and a form stripped of markup. The three title
 and two DOI key conventions follow the [earlier check](../reference-linkage/HISTORY.md).
 Neither study membership nor absence from the prior screen establishes
 that a model has or has not seen an article.
+
+Include the complete rejected first intake as the 23rd inventory.
+If a page repeats the same projection, retain its aliases but mark
+the whole work and all connected works as excluded. Count the extra
+exclusions after earlier contact and ambiguous components so that no
+candidate is subtracted twice. Check these counts by direct set equality
+and by following shared aliases independently.
 
 Check all quarters for missing pages, duplicate DOI and version pairs,
 changed page totals and out-of-range dates. Fail the frame on unresolved
@@ -34,7 +43,7 @@ Use the SHA-256 digest of the compact ASCII JSON array
 within a role. The key is the local paper digest. Use the key to break
 ties. Use the field and first posting date from version one.
 
-| Date of first version | Biochemistry | Biophysics |
+| Date of first version | Molecular biology | Cell biology |
 | --- | --- | --- |
 | Jan–Jun 2020 | Fit and teaching examples | Unused |
 | Jul–Dec 2020 | Prior observations for evaluation | Prior observations for evaluation |

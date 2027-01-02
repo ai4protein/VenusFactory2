@@ -42,7 +42,7 @@ least 0.001. The within-episode update uses the sign of any such difference.
 
 ## What changes between histories
 
-Use the four biochemistry waves in chronological order. Every history in
+Use the four molecular biology waves in chronological order. Every history in
 a block receives the same first draft. Before G2 through G5 the newly
 completed wave is evaluated using that history's earlier proposals.
 The common path grades the last effective reviewer. The teaching

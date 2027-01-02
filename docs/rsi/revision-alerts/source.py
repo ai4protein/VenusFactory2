@@ -12,7 +12,7 @@ import unicodedata
 
 AREA = Path(__file__).resolve().parent
 REPO = AREA.parents[2]
-SUBJECTS = ("biochemistry", "biophysics")
+SUBJECTS = ("molecular_biology", "cell_biology")
 TOPIC = frozenset(("protein", "proteins"))
 ORIGIN = "https://api.biorxiv.org/details/biorxiv/"
 PAGE_LIMIT = 2_000_000
@@ -101,7 +101,7 @@ def identifiers(primary, edition, journal):
 
 def project(item, span):
     category, start, end = span
-    require(item["server"].casefold() == "biorxiv" and item["category"].casefold() == category,
+    require(item["server"].casefold() == "biorxiv" and item["category"].casefold() == category.replace("_", " "),
             "different subject or server")
     stamp = item["date"]
     require(date.fromisoformat(stamp).isoformat() == stamp and start <= stamp <= end, "outside quarter")
@@ -122,7 +122,7 @@ def parse(raw, span, cursor, expected=None):
     data = json.loads(raw)
     info, = data["messages"]
     records = data["collection"]
-    require(info["status"] == "ok" and info["category"].casefold() == span[0], "bad response")
+    require(info["status"] == "ok" and info["category"].casefold() == span[0].replace("_", " "), "bad response")
     require(number(info["cursor"]) == cursor)
     count = number(info["count"])
     total = number(info["total"])
