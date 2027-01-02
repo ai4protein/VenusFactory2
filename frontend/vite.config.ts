@@ -11,14 +11,19 @@ export default defineConfig({
   build: {
     manifest: true,
     chunkSizeWarningLimit: 3000,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        onlyExplicitManualChunks: true,
-        manualChunks(id) {
-          // React uses the CommonJS interop helper during startup. Keep its chunk independent of the app entry.
-          if (id === "\0commonjsHelpers.js") return "react-vendor";
-          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react-vendor";
-          if (id.includes("node_modules/molstar")) return "molstar";
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          // Keep Mol* on its natural dynamic import boundaries. Its modules depend on initialization order.
+          groups: [
+            { name: "react-vendor", test: /node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\// },
+            {
+              name: "shared-browser",
+              test: /src\/lib\/(onlineQuota|modelPlatform)\.ts$/,
+              includeDependenciesRecursively: true,
+            },
+          ],
         },
       },
     },

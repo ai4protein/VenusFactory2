@@ -241,6 +241,32 @@ async function assertSupportedModels(page, home) {
   await section.locator('li[data-task="other"] a').waitFor();
 }
 
+async function checkViewerImport(browser) {
+  const manifest = JSON.parse(readFileSync(resolve(dist, ".vite/manifest.json"), "utf8"));
+  const entries = Object.entries(manifest).filter(([key]) =>
+    key.endsWith("molstar/lib/mol-plugin-ui/index.js"));
+  assert.equal(entries.length, 1, "Expected a separate Mol* UI entry");
+  const file = entries[0][1].file;
+  const page = await browser.newPage({ serviceWorkers: "block" });
+  const errors = [], requests = [];
+  try {
+    await intercept(page, "online", errors);
+    page.on("request", request => requests.push(new URL(request.url()).pathname));
+    await page.goto(origin);
+    await page.locator(".landing").waitFor();
+    assert.ok(!requests.includes("/" + file), "The homepage should defer the structure viewer");
+    // Import the built module to catch initialization failures across chunks.
+    // The browser only needs the bundle, no structures or remote data.
+    const exports = await page.evaluate(async path => Object.keys(await import(path)), "/" + file);
+    assert.ok(exports.length > 0);
+    assert.ok(requests.includes("/" + file));
+    assert.deepEqual(errors, []);
+    console.log("PASS", channel, "on-demand structure viewer import");
+  } finally {
+    await page.close();
+  }
+}
+
 async function check(browser, width, lang, mode) {
   const page = await browser.newPage({
     viewport: { width, height: width <= 390 ? 672 : 900 }, serviceWorkers: "block",
@@ -321,6 +347,7 @@ async function check(browser, width, lang, mode) {
 
 const browser = await chromium.launch({ channel, headless: true });
 try {
+  await checkViewerImport(browser);
   for (const args of [[320, "en", "online"], [390, "zh", "local"], [768, "en", "online"], [1366, "zh", "local"]]) {
     await check(browser, ...args);
   }

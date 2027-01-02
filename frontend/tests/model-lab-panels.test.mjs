@@ -4,7 +4,7 @@ import { registerHooks } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import ts from 'typescript';
+import ts from 'typescript-compiler-api';
 
 // The regular Node test loader strips .ts types but does not handle JSX.
 const source = new URL('../src/components/ModelLabPanels.tsx', import.meta.url);

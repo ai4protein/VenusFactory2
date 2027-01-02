@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import ts from "typescript";
+import ts from "typescript-compiler-api";
 import { buildConversationProcesses, isProcessItem } from "../src/lib/conversationProcess.ts";
 import { goalRunStatus } from "../src/lib/scienceGoalFeed.ts";
 import { isRunActive } from "../src/lib/runProgress.ts";

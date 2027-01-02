@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import ts from 'typescript';
+import ts from 'typescript-compiler-api';
 import { checkpointActions } from '../src/pages/chat/checkpointActions.ts';
 import { watchChatSession } from '../src/pages/chat/useChatRecovery.ts';
 import { chatModelRequest } from '../src/pages/chat/chatModelRequest.ts';

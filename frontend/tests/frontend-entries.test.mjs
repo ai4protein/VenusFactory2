@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import ts from 'typescript-compiler-api';
 
 test('app entry imports every source module, including lazy routes', () => {
   const root = fileURLToPath(new URL('../', import.meta.url));
