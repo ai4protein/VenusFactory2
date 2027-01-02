@@ -50,7 +50,9 @@ VenusFactory2 把蛋白质数据库、文献和预测模型放在同一个科研
 
 <!-- catalog:end -->
 
-服务端统计来自[官网目录快照](frontend/src/lib/hostedCatalog.json)。要查看当前部署的可用情况，在[首页](https://venusfactory.bio/zh#catalog)展开**资源目录**，点击**核对模型与工具**。在 Agent 里可以指定已启用的来源进行检索。RCSB 与 PDBe 共享 PDB 档案，合计为一个来源。
+[官网目录快照](frontend/src/lib/hostedCatalog.json)按服务端模型版本计数，每个版本只计一次。推理状态来自该版本的配置。要查看当前列表，在[首页](https://venusfactory.bio/zh#catalog)展开**资源目录**，点击**核对模型与工具**。也可以[对照模型广场核验中英文 README 的资源表](docs/development.md#keep-the-repository-front-page-current)，核验时不会调用预测服务。
+
+在 Agent 里可以指定已启用的来源进行检索。RCSB 与 PDBe 共享 PDB 档案，合计为一个来源。
 
 - **Pfam 模型库**在浏览器中为固定参考集打分。各模型使用独立参数，分数以比特为单位。该页面不接受自定义序列。[评分方法与来源](docs/development/pfam-browser-library.md) · [CSV 目录](https://venusfactory.bio/assets/pfam.csv) · [JSON 目录](https://venusfactory.bio/assets/pfam.json)
 - **[启动 PLMs](https://venusfactory.bio/zh/models/training)** 集中提供训练、评估和自定义预测。加载自己的模型权重需要本地版。

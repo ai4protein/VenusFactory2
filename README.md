@@ -53,9 +53,13 @@ groups models trained by Factory on the DLKcat dataset. Open a version to check 
 
 <!-- catalog:end -->
 
-Server counts come from the [hosted catalog snapshot](frontend/src/lib/hostedCatalog.json).
-To see what an installation currently offers, expand **Resource directory** on the [homepage](https://venusfactory.bio/en#catalog)
-and select **Check models & tools**. Agent can query enabled sources by name. RCSB and PDBe count as one PDB archive.
+The [hosted catalog snapshot](frontend/src/lib/hostedCatalog.json) counts each server variant once.
+An inference flag records the configuration of that version. To see the current list,
+expand **Resource directory** on the [homepage](https://venusfactory.bio/en#catalog) and select **Check models & tools**.
+You can also [check both README tables against Model Plaza](docs/development.md#keep-the-repository-front-page-current)
+without running a prediction.
+
+Agent can query enabled sources by name. RCSB and PDBe count as one PDB archive.
 
 - **Pfam profiles** score fixed reference panels in your browser. Each profile has its own parameters. Scores are in bits, and this view accepts no custom sequences. [Scoring and provenance](docs/development/pfam-browser-library.md) · [CSV](https://venusfactory.bio/assets/pfam.csv) · [JSON](https://venusfactory.bio/assets/pfam.json)
 - **[Start PLMs](https://venusfactory.bio/en/models/training)** groups Train, Evaluation and Custom Prediction. Use the local app to load your own checkpoint.
