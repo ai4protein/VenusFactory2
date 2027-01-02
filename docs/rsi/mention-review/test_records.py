@@ -8,7 +8,7 @@ import random
 import unittest
 
 from acquire import encoded
-import allocation as a
+import mention_split as a
 import linkage as graph
 import records as r
 
