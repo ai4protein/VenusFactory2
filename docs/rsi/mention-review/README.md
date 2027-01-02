@@ -1,5 +1,12 @@
 # Reviewing repeated names in an abstract
 
+**[Study status](stop.json)** · The [source experiment](https://github.com/ai4protein/VenusFactory2/blob/8d3d2e7339c93c718eca61ef0be35a6e19571885/docs/rsi/revision-transfer/interruption.json)
+stopped before its first model turn. No five-generation history was
+available for independent replay. We did not acquire the two article
+archives, transfer any rules, request further drafts or score any
+articles for this study. The numerical examples below use invented
+records. They cannot answer the transfer question.
+
 A curator reaches a sixth marked name in a paper. Does it refer to
 an identifier already indexed in the same paper? A repeated string
 can be a useful clue. The same identifier can also have more than
@@ -41,7 +48,7 @@ separation of the final answer. The two readers must agree on every
 counterfactual probability, choice and credit value, including when
 unused parts of a transferred draft change.
 
-The [collector](acquire.py) requires a separate admission record from
+The [collector](acquire.py) was designed to require an admission record from
 the writing study and explicit network opt-in. In the
 [identity check](mention_intake.py), the full index of both sources is
 projected before interpreting any label. A separate reader must supply
@@ -81,7 +88,7 @@ They require no API key, corpus download or model call. The control
 tests projection, scoring and inference. It does not recreate a writer's
 response or the historical exclusion procedure.
 
-## Order of an empirical analysis
+## Planned order of analysis
 
 1. Check the [source delivery records](policies.py) and the identity
    and eligibility records for both corpora. A prediction run needs
