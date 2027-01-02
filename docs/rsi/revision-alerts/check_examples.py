@@ -21,7 +21,7 @@ prompt_rules.py receipts.py rehearsal_followup.json rehearse_alerts.py routing.p
 simulation_followup.json source.py split_check.py study_runtime.py test_alert_aggregate.py
 test_alert_budget.py test_alert_evaluate.py test_alert_paths.py test_alert_readback.py
 test_alert_statistics.py test_alert_summary.py test_alias_bridge.py test_baselines.py
-test_collection_audit.py test_delivery.py test_identity.py test_intake_readback.py test_packs.py
+test_collection_audit.py test_delivery.py test_identity.py test_intake_flow.py test_intake_readback.py test_packs.py
 test_routing.py test_source.py trial_packs.py usage.py writer.md
 POSSIBLE.md possible.py test_possible.py first_frame.py first_frame.json first_collection.json
 """.split()
