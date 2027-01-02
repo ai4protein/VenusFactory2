@@ -55,7 +55,7 @@ For the full suite, use the repository Python environment with NumPy. The option
 python -B check_examples.py --resample
 ```
 
-[The example runner](check_examples.py) passes the NumPy directory to its child interpreters. It excludes the private assessment directories and the Codex executable setting. [The original request dispatcher](dispatch.py) can contact a provider when explicitly asked to issue a new experiment. Reproduction does not require running that command. The study leaves the online policy unchanged.
+[The example runner](check_examples.py) stages the [original simulation inputs](example_inputs.json) in a new temporary directory. It passes the NumPy directory to its child interpreters and excludes the private assessment directories and the Codex executable setting. Use this runner for the full suite. Direct discovery in a directory containing real receipts causes the original reservation test to reject an occupied slot. The [release tests](../../../tests/rsi/test_assessment_release.py) check the separate environments and the public reader. [The original request dispatcher](dispatch.py) can contact a provider when explicitly asked to issue a new experiment. Reproduction does not require running that command. The study leaves the online policy unchanged.
 
 ## Rehearse the entire comparison
 
@@ -91,6 +91,16 @@ The examples cover same-day ties, missing positions in the fitting sample, all f
 | Linux reproduction | Importing the simulated client required NumPy via an earlier study. Installing NumPy alone left one cold import test failing because its child starts with `-S`. The example runner explicitly supplies the installed path. |
 | Windows checkout | Two files used by the design check lacked a line-ending rule. [Git attributes](../../../.gitattributes) preserve LF for the reviewer and its test. A fresh checkout with automatic CRLF conversion reproduced the design digest. |
 | Order of opportunities | The all-invalid simulated series initially supplied the public table order to the primary forecaster, which rejected it. The [test](test_conditional_gain.py) now checks both rejection of an out-of-order series and the fallback in the scheduled order. |
+
+## Checking a released copy
+
+The first complete package reproduced the results and intervals, then failed the simulated reservation test on Linux. The Windows simulation command also failed. The original test supplied an empty private directory but could still see the published G1 reservation. The runner now copies the files used in the earlier rehearsal without the later trial outputs. The original test and the check against replaying a real request are unchanged. The first release test matched source names containing `_g` as well as numbered receipts. The corrected test requires a generation number.
+
+When adding a simulation test, list it in `example_inputs.json`. Missing tests stop the rehearsal. From the repository root, the following command checks the reader without NumPy, exercises isolation and verifies rejection of invalid paths.
+
+```sh
+python -I -S -B -m unittest discover -s tests/rsi -p test_assessment_release.py
+```
 
 ## Reproducing the input screen
 
