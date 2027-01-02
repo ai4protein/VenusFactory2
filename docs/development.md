@@ -25,7 +25,27 @@ Only the content between the two catalog comments is generated. The script
 works offline and leaves examples and instructions alone. The frontend tests
 also check the links to repository files, both installation examples, the
 preprint entry in `docs/CITATION.md` and [screenshot hashes](images/README.md).
-A change to the live deployment alone does not refresh the repository snapshot.
+
+To check both README tables and compare their server snapshot with the public
+Model Plaza, run this read-only check.
+It needs network access and is separate from the offline test suite.
+
+```bash
+node frontend/scripts/sync-readme.mjs --check-live
+```
+
+It compares the server counts and each model's public name, category and
+inference flag. A change in order or date alone has no effect. Tools enter
+the snapshot as a count. The check does not run predictions. If the service
+reports an incomplete catalog, repeat the check once the service recovers.
+
+When the catalog changes, inspect the output of
+`node frontend/scripts/catalogue-snapshot.mjs` before replacing
+[`hostedCatalog.json`](../frontend/src/lib/hostedCatalog.json). Keep the
+last verified snapshot until the new listing is complete. Then run
+`--write` and `--check-live` with `sync-readme.mjs` and review both tables
+in the diff. Pfam panels, database groups and literature sources still
+come from the local homepage files.
 
 For changes to the quick start, check the installation and launch commands
 against the actual argument parsers. Keep the [English](installation.md#skip-the-third-party-skills-library)

@@ -1,5 +1,7 @@
 /** Keep the two public catalog tables in step with the homepage. Requires Node 24. */
 import { readFileSync, writeFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
+import { fetchSnapshot } from "./catalogue-snapshot.mjs";
 import { variantCount } from "../src/lib/platformCoverage.ts";
 import { inGroup } from "../src/lib/sourceDirectory.ts";
 import hosted from "../src/lib/hostedCatalog.json" with { type: "json" };
@@ -50,10 +52,29 @@ export function updatedReadme(source, lang) {
   return parts[0] + start + newline + newline + table + newline + newline + end + tail[1];
 }
 
+// The snapshot records no model IDs. Compare the public fields as multisets,
+// retaining duplicate display names and ignoring pagination order and date.
+export function catalogDifferences(snapshot, live) {
+  const differences = [];
+  for (const [key, count] of Object.entries(live.counts)) {
+    if (snapshot.counts[key] !== count) {
+      differences.push(`${key} count ${snapshot.counts[key]} → ${count}`);
+    }
+  }
+  const rows = entries => entries.map(({ name, category, enabled }) =>
+    JSON.stringify([name, category, enabled])).sort();
+  for (const [key, entries] of Object.entries(live.models)) {
+    if (!isDeepStrictEqual(rows(snapshot.models[key]), rows(entries))) {
+      differences.push(key + " model names, categories or inference flags changed");
+    }
+  }
+  return differences;
+}
+
 if (import.meta.main) {
   const flag = process.argv[2];
-  if (process.argv.length !== 3 || !["--check", "--write"].includes(flag)) {
-    throw new Error("Use node frontend/scripts/sync-readme.mjs --check or --write");
+  if (process.argv.length !== 3 || !["--check", "--check-live", "--write"].includes(flag)) {
+    throw new Error("Use node frontend/scripts/sync-readme.mjs --check, --check-live or --write");
   }
   // Validate both sets of markers before touching either file.
   const changes = ["en", "zh"].map(lang => {
@@ -64,12 +85,22 @@ if (import.meta.main) {
   });
   for (const { name, file, source, result } of changes) {
     if (source === result) continue;
-    if (flag === "--check") {
+    if (flag !== "--write") {
       console.error(name + " is stale. Run node frontend/scripts/sync-readme.mjs --write");
       process.exitCode = 1;
     } else {
       writeFileSync(file, result);
       console.log("Updated " + name);
+    }
+  }
+  if (flag === "--check-live") {
+    const live = await fetchSnapshot();
+    const differences = catalogDifferences(hosted, live);
+    if (differences.length) {
+      console.error("Check frontend/src/lib/hostedCatalog.json for changes in " + differences.join(", "));
+      process.exitCode = 1;
+    } else if (!process.exitCode) {
+      console.log(`Both README tables are current. The ${hosted.date} snapshot matches the public catalog on ${live.date}.`);
     }
   }
 }
