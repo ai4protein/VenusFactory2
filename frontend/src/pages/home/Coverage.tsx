@@ -1,4 +1,4 @@
-import { type RefObject, useState } from "react";
+import { type Ref, useState } from "react";
 import { Link } from "react-router-dom";
 import { needsPageLoad } from "../../lib/routeRecovery";
 import { LangLink } from "../../components/LangLink";
@@ -42,7 +42,7 @@ export function usePlatformCoverage() {
 type Props = { lang: Lang; coverage: ReturnType<typeof usePlatformCoverage> };
 
 type StripProps = Props & {
-  button: RefObject<HTMLButtonElement>;
+  button: Ref<HTMLButtonElement>;
   expanded: boolean;
   setExpanded: (open: boolean) => void;
   showSearch: () => void;

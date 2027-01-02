@@ -21,7 +21,7 @@ export function JobHistory({ customTask, defer = false, presentation = 'inline' 
 
   const [actionError, setActionError] = useState<{ id: string; status: string; message: string }>();
   const dialog = useRef<HTMLDialogElement>(null), trigger = useRef<HTMLButtonElement>(null);
-  const polling = useRef<AbortController>();
+  const polling = useRef<AbortController | undefined>(undefined);
   useEffect(() => {
     const refresh = () => { if (!document.hidden) { polling.current?.abort(); setRevision(v => v + 1); } };
     const changed = (event: Event) => {

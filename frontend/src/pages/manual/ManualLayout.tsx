@@ -71,7 +71,7 @@ export function ManualLayout() {
             </div>
           ))}
         </div>
-        <select aria-label={t.indexLabel} value={canonicalPath ? canonicalPath.split('/').at(-1) : ''}
+        <select aria-label={t.indexLabel} value={canonicalPath ? canonicalPath.split('/').pop() : ''}
           onChange={event => navigate(`/${lang}/manual/${event.target.value}`)}>
           {!canonicalPath && <option value="" disabled>{zh ? '选择章节' : 'Choose a guide'}</option>}
           {chapters.map(tab => <option key={tab.path} value={tab.path}>{tab.label}</option>)}

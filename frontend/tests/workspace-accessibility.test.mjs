@@ -279,9 +279,12 @@ test("portal search, documentation, entries and preprint citation are valid in b
   for (const lang of ["zh", "en"]) {
     const html = renderToStaticMarkup(createElement(StaticRouter, { location: "/" + lang + "/" },
       createElement(LanguageProvider, null, createElement(HomePage, { scientistAvailable: false }))));
-    assert.ok(html.includes('action="/' + lang + '/models"'));
-    assert.match(html, /role="search"/);
-    assert.match(html, /type="search" name="q"/);
+    const search = html.match(/<form\b[^>]*\srole="search"[^>]*>[\s\S]*?<\/form>/g) ?? [];
+    assert.equal(search.length, 1);
+    assert.ok(search[0].includes('action="/' + lang + '/models"'));
+    const queries = (search[0].match(/<input\b[^>]*>/g) ?? []).filter(tag => /\sname="q"/.test(tag));
+    assert.equal(queries.length, 1);
+    assert.match(queries[0], /\stype="search"/);
     assert.match(html, /1\.90 Å/);
     assert.ok(html.includes(lang === "zh" ? "平台预印本" : "Platform preprint"));
     const links = Array.from(html.matchAll(/href="\/(?:zh|en)\/manual\/([a-z-]+)"/g), match => match[1]);
