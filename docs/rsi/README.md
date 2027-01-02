@@ -15,14 +15,50 @@ and includes studies that stopped before evaluation.
 | Were there enough examples of harmful reversals to teach a new editor? | [First teaching sample](common-edit/RESULTS.md) · Only one of 24 article pairs contained this mistake. The study stopped before any request for an edit. | [Requirements](common-edit/EDITS.md) · [Counts](common-edit/return_counts.json) |
 | Did later generations select more useful mistakes for a new editor? | [Two edits per condition](return-evidence/RESULTS.md) · On 1,048 new article pairs, the final ranking beat three simple choices on both tasks. It trailed the original example selector and the quadratic ridge fit. | [Sample](return-evidence/SAMPLE.md) · [Bounds before scoring](return-evidence/BEFORE_SCORING.md) · [Changes after G3](return-evidence/AFTER_G3.md) |
 
-The studies here measure retrieval, indexing and coverage of published records.
-They do not assess protein properties or laboratory outcomes.
+These studies measure retrieval, indexing, record coverage and changes in editorial assessments.
+They leave protein properties and laboratory outcomes untested.
 The online service keeps its existing policy.
 
 For everyday use, see the [Scientist tutorial](../manual/en/scientist.md),
 [model integration guide](../architecture/model-integration.md),
 [service guide](../architecture/services.md) and
 [repository layout](../architecture/repository-layout.md).
+
+## Do later drafts learn more from new observations?
+
+[The assessment study](assessment-changes/RESULTS.md) followed 230 papers
+whose initial eLife Reviewed Preprint appeared after the teaching cutoff.
+The forecast concerned a change in the editor's strength-of-evidence term
+on the next version. All 12 writing blocks showed a smaller gain from four
+observations at G5 than at G1. The mean difference was −0.007256 Brier
+units (95% interval −0.010609 to −0.003848). The G5 reviewer beat a rule
+that chose the lowest earlier loss. The improvement over G1 on identical
+options remained uncertain.
+
+| Papers | Months | Changes | Learning | Decisions | Program in use | Credit | Report order |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 230 | 22 | 94 | 0/20 | 3/10 | 4/16 | 0/2 | 0/2 |
+
+The fractions count [requirements met](assessment-changes/HYPOTHESES.md)
+within each question. Each requires all its comparisons. A [change in
+feedback order](assessment-changes/DECISIONS.md) after G3 did not establish
+a persistent effect. [Replaying 16 possible outcomes](assessment-changes/FEEDBACK.md)
+separates the contribution of the four observations from adjustments
+available without knowing their values.
+
+| Experiment | Valid programs / requests | Measured tokens | Record |
+| --- | ---: | ---: | --- |
+| Assessments | 180 / 180 | 6,075,288 | [Costs by round and history](assessment-changes/USAGE.md) |
+
+Run the [assessment reader](../../scripts/rsi/evaluation/audit_assessment.py)
+from the repository root. The second command adds the 50,000 paired resamples
+and requires NumPy. Both work offline. [The study guide](assessment-changes/README.md)
+explains which checks require the original archive.
+
+```bash
+python -B -S scripts/rsi/evaluation/audit_assessment.py
+python -B scripts/rsi/evaluation/audit_assessment.py --resample
+```
 
 ## Does experience improve decisions on new journals?
 

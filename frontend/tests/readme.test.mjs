@@ -130,6 +130,7 @@ test("the Scientist guide links methods, outcomes, stopped studies and offline c
   const index = links(base + "STUDIES.md");
   const fromGuide = links(base + "README.md");
   const available = [
+    ["assessment-changes", "RESULTS.md", "HYPOTHESES.md", "USAGE.md"],
     ["citation-refresh", "SAMPLE.md", "INTAKE.md", "INVENTORIES.md"],
     ["evidence-availability", "RESULTS.md", "COMPARISONS.md", "USAGE.md"],
     ["deposit-coverage", "RESULTS.md", "TRANSFER.md", "SAMPLE_PLAN.md"],
@@ -144,7 +145,7 @@ test("the Scientist guide links methods, outcomes, stopped studies and offline c
       assert.ok(existsSync(new URL(base + target, root)), "Missing " + target);
     }
   }
-  for (const check of ["audit_coverage", "audit_indexing"]) {
+  for (const check of ["audit_assessment", "audit_coverage", "audit_indexing"]) {
     const path = "scripts/rsi/evaluation/" + check + ".py";
     assert.ok(guide.includes("python -B -S " + path + "\n"), "Missing standard library command for " + check);
     assert.ok(fromGuide.has("../../" + path), "Missing source link for " + check);
@@ -216,6 +217,55 @@ test("study summaries reflect the published attempts and every decision criterio
   checked("Crossref by member", transfer.sizes.length, transfer.analysis.member);
 });
 
+test("assessment summaries agree with the archived sample, generations and writing costs", () => {
+  const folder = "docs/rsi/assessment-changes/";
+  const guide = read("docs/rsi/README.md");
+  const audit = read("scripts/rsi/evaluation/audit_assessment.py");
+  const checksum = field => {
+    const found = audit.match(new RegExp("^" + field + ' = "([a-f0-9]{64})"$', "m"));
+    assert.ok(found, "The public reader needs the " + field + " digest");
+    return found[1];
+  };
+  const verified = (file, digest) => {
+    const raw = read(folder + file);
+    assert.equal(createHash("sha256").update(raw).digest("hex"), digest, file);
+    return JSON.parse(raw);
+  };
+  const stats = verified("statistics.lock", checksum("STATISTICS"));
+  const result = verified("statistics.json", stats.files["statistics.json"]);
+  const labels = verified("outcomes.lock", stats.outcomes);
+  const { unique, groups, paths } = verified("usage.json", checksum("RESOURCES"));
+  assert.equal(labels.changed + labels.stable, result.targets);
+  assert.equal(result.months.reduce((a, b) => a + b, 0), result.targets);
+  assert.equal(Object.values(groups).reduce((n, batch) => n + batch.n, 0), unique.n);
+  assert.equal(groups.shared.n, result.blocks);
+  assert.equal(unique.n, 15 * result.blocks);
+  for (const path of Object.values(paths)) assert.equal(path.n, 5 * result.blocks);
+  const scores = ["learning", "decisions", "procedure", "credit", "order"].map(name => {
+    const { met, required, criteria } = result.families[name];
+    assert.equal(Object.values(criteria).filter(Boolean).length, met);
+    assert.equal(Object.keys(criteria).length, required);
+    return met + "/" + required;
+  });
+  const summary = [result.targets, result.months.length, labels.changed, ...scores].join(" | ");
+  assert.ok(guide.includes("| " + summary + " |"), "Check the assessment sample and criteria");
+  const tokens = unique.tokens.total_tokens.total.toLocaleString("en-US");
+  const counts = [unique.status.valid ?? 0, unique.n].join(" / ");
+  assert.ok(guide.includes("| Assessments | " + counts + " | " + tokens + " |"));
+  const findings = read(folder + "RESULTS.md");
+  const curves = verified("trajectories.json", stats.files["trajectories.json"]);
+  for (let g = 1; g <= 5; g++) {
+    const row = curves["paired.G" + g];
+    const values = ["C", "D", "A", "J", "E"].map(k => row.scores[k].toFixed(6));
+    const expected = "| G" + g + " | " + values.join(" | ") + " |";
+    assert.equal(findings.split("\n").filter(s => s === expected).length, 1, expected);
+  }
+  for (const [, file] of editions) {
+    const items = read(file).split("\n").filter(row => row.includes("](" + folder + "RESULTS.md)"));
+    assert.equal(items.length, 1);
+    assert.ok(items[0].includes(result.targets.toString()), file + " needs the number of later papers");
+  }
+});
 
 // Read nested route declarations without starting the app or its network clients.
 function pageRoutes() {

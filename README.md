@@ -85,9 +85,10 @@ reversing a revision?
 | [Choose mistakes to show the next editor](docs/rsi/return-evidence/RESULTS.md) | On 1,048 new article pairs, the fifth generation failed to improve the final ranking over the first on either task. |
 | [Forecast Europe PMC full-text and supplement flags](docs/rsi/evidence-availability/RESULTS.md) | Across five generations, the full procedure improved on full-text flags and lost accuracy on supplements. Reviewers did not reliably improve when given the same options. |
 | [Transfer to Crossref text-mining link flags](docs/rsi/deposit-coverage/RESULTS.md) | On 143 new journal groups, the fifth generation beat the first but trailed a simple empirical Bayes update. The benefit of feedback over receiving no report remained uncertain. |
+| [Predict changes in eLife assessments](docs/rsi/assessment-changes/RESULTS.md) | On 230 later papers, the gain from four observations fell from the first to the fifth draft. The fifth reviewer beat a simple rule based on past errors. Its advantage over the first reviewer remained uncertain. |
 
-The experiments measure literature retrieval and record coverage. They leave protein
-property prediction and laboratory outcomes untested. The online policy is unchanged.
+These studies cover literature retrieval, record coverage and changes in editorial assessments.
+They leave protein property prediction and laboratory outcomes untested. The online policy is unchanged.
 
 [Research guide and offline checks](docs/rsi/README.md) · [Studies and findings](docs/rsi/STUDIES.md) · [Changes after G3](docs/rsi/evidence-availability/AFTER_G3.md) · [Learning from mistakes](docs/rsi/evidence-availability/CREDIT.md) · [Inspect a review step by step](docs/rsi/evidence-availability/READBACK.md)
 

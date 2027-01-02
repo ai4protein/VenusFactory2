@@ -2,6 +2,23 @@
 
 When a literature alert quotes an editor's assessment, which records should we recheck after revision? This retrospective study asks whether Scientist can learn from earlier errors on that task. The outcome is a change in the strength-of-evidence term between two eLife Reviewed Preprints.
 
+[Results](RESULTS.md) · [Decision changes](DECISIONS.md) · [Value of observations](FEEDBACK.md) · [Writing costs](USAGE.md)
+
+In 230 later papers, the reduction in loss from four observations declined by 0.007256 Brier units between the first and fifth drafts. A fifth-generation reviewer outperformed selection by earlier loss on identical options. The comparison with the first reviewer remained inconclusive.
+
+## Check the published results
+
+Run these commands from the repository root. The first uses the standard library. The second also requires NumPy and recomputes the 50,000 paired resamples. Both work without a language model, network access or an article archive.
+
+```sh
+python -B -S scripts/rsi/evaluation/audit_assessment.py
+python -B scripts/rsi/evaluation/audit_assessment.py --resample
+```
+
+The [public reader](../../../scripts/rsi/evaluation/audit_assessment.py) verifies the chain from the scheduled requests to the summary tables. It checks the point estimates, denominators, decision criteria and previously computed bounds. The extended check recomputes the intervals, including the comparisons of correction gains and token allowances. Neither command can reconstruct the original provider calls or match the individual manuscripts from the public tables.
+
+[Monthly observations](observations.lock) cover 22 months. The last contains one manuscript. Each month is represented by its ordered position. The loss totals in a group of one can reveal the binary change for that group. The tables omit names, identifiers, article text, full dates and mappings to source articles. They support arithmetic checks without promising anonymity.
+
 | Question | Where to look |
 | --- | --- |
 | Which articles qualify and what was known at the cutoff? | [Question](QUESTION.md) · [Cohort and chronology](COHORT.md) · [Development sample](ADMISSION.md) |
@@ -52,6 +69,16 @@ python -B worked_example.py /tmp
 
 The program removes its own temporary ledger and prints a SHA-256 digest of the simulated tables. It does not write trial reports to the checkout.
 
+## Order of evaluation
+
+The original [development checks](ADMISSION.md) and [writing protocol](WRITING.md) precede the five generations. [The last writing receipt](verified_g5.lock) closes all 180 requests. The [specification](evaluation.lock) and [analysis plan](analysis.lock) identify the methods and inputs used in the following steps.
+
+1. Build the [earlier observations](observations.lock) from eligible dates and initial versions. Save [predictions](prediction.lock) for every strategy. Require a second implementation to agree on every intermediate choice and probability in the [replay](replay.lock).
+2. Before comparing the target assessments, seal the [attainable ranges](separation.lock), [last-update decisions](signals.lock) and [forecasts under all 16 outcome patterns](response.lock). The last two are additional explanatory comparisons. The original criteria remain fixed.
+3. Count [later changes](outcomes.lock) and calculate [primary scores](statistics.lock), [error consequences](signal_cost.lock), [the two components of the correction gain](conditional.lock) and [cost comparisons](budget.lock). The scripts verify a previous record without replacement using `--check`.
+
+These steps required the original local archive. See [evaluation](EVALUATION.md) for the primary calculations and [the statistical guide](STATISTICS.md) for units. A digest is a check on the contents of a file. Reproducing the complete allocation also requires the earlier records of manuscript overlap.
+
 ## Implementation checks
 
 The examples cover same-day ties, missing positions in the fitting sample, all four offer orders and rounding at the opportunity threshold. The following problems surfaced during verification.
@@ -88,4 +115,4 @@ The first command creates `development.local` and `admission.json` in the cache,
 
 [The first reader](intake.py) counts words with a Unicode regular expression and [a second projection](source/second_fields.py) groups consecutive alphanumerics. Count `referee-report` and `author-comment` roles only among immediate sub-articles of version one. In the [fitted reference](reference.py), shrink towards the unrounded pooled rate. Round position rates before the sequential updates and regressions before the average. [The numerical check](independent.py) refits with 48-digit decimal arithmetic, reassigns neighbours by day and replays the comparison path. For the two named alternatives, count an error of commission only when that alternative is chosen and loses to keeping by at least 0.001. Count a refusal only when the reviewer keeps and the alternative would gain at least 0.001. The count of erroneous keeps is the union of the two refusals. A poor choice between two beneficial alternatives can have regret even when it does not meet these error definitions.
 
-The Git commits in this series establish an order of computation. They do not constitute independent registration. Never publish the individual records, anonymous-key mapping, private caches, manuscript content or system logs as part of this checkout.
+The Git commits in this series establish an order of computation. They do not constitute independent registration. Keep the source records, key mapping, private caches, manuscript content and system logs outside the public checkout.

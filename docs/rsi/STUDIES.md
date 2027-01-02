@@ -10,6 +10,12 @@ in mean performance alone need not imply an increased ability to learn.
 The linked reports specify the comparisons, sample and uncertainty for each
 claim. A stop before assessment leaves that question open.
 
+## Changes in published assessments
+
+| Question and materials | Scope or finding |
+| --- | --- |
+| [Forecast changes in eLife assessments](assessment-changes/RESULTS.md) · [Study guide](assessment-changes/README.md) · [Comparisons](assessment-changes/HYPOTHESES.md) · [Changes after G3](assessment-changes/DECISIONS.md) · [Value of feedback](assessment-changes/FEEDBACK.md) · [Usage](assessment-changes/USAGE.md) | On 230 later manuscripts, the gain from four observations fell from G1 to G5. The fifth reviewer outperformed selection by earlier loss, with an uncertain advantage over the first reviewer. |
+
 ## Estimating coverage from a few records
 
 | Question and materials | Scope or finding |
