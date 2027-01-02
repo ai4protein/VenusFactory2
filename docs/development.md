@@ -63,14 +63,15 @@ PYTHONPATH=src python -m pytest -q tests/platform/test_incremental_install.py te
 ```
 
 For Scientist results, check the [study guide](rsi/README.md) against the
-published tables. The `model-registry` job runs the three standard-library
-readers, two of them through their release tests. To repeat the numerical
+published tables. The `model-registry` job checks the four standard-library
+readers directly or through their release tests. To repeat the numerical
 checks locally, run these commands from the repository root.
 
 ```bash
 python -B -S scripts/rsi/evaluation/audit_indexing.py
 python -B -S scripts/rsi/evaluation/audit_coverage.py
 python -B -S scripts/rsi/evaluation/audit_assessment.py
+python -B -S scripts/rsi/evaluation/audit_alerts.py
 ```
 
 These checks require no private archives, model calls or provider accounts.

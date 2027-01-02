@@ -66,6 +66,27 @@ python -B -S scripts/rsi/evaluation/audit_assessment.py
 python -B scripts/rsi/evaluation/audit_assessment.py --resample
 ```
 
+## Why did revision forecasting stop?
+
+The [first intake](revision-alerts/FIRST.md) in biochemistry and biophysics
+contained ten repeated DOI and version pairs. In [two new subject feeds](revision-alerts/RESULTS.md)
+we reserved 476 molecular biology and 480 cell biology papers. Of 1,093
+papers in the development windows, 194 had a second version within 180 days.
+All 194 appeared in an earlier inventory of papers with multiple versions.
+After the independence check, none of the 345 papers assigned to development
+had a revision. The fitting set and four teaching waves failed
+[admission](revision-alerts/ADMISSION.md).
+
+Both studies stopped without model requests, model tokens or target scores.
+They provide no estimate of learning or decision quality. The [study guide](revision-alerts/README.md)
+distinguishes the retrospective explanation from the planned comparisons.
+Run the [public count checks](../../scripts/rsi/evaluation/audit_alerts.py)
+from the repository root without additional dependencies.
+
+```bash
+python -B -S scripts/rsi/evaluation/audit_alerts.py
+```
+
 ## Does experience improve decisions on new journals?
 
 [Europe PMC coverage](evidence-availability/RESULTS.md) uses a sequence of four

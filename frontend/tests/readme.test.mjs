@@ -132,6 +132,7 @@ test("the Scientist guide links methods, outcomes, stopped studies and offline c
   const available = [
     ["assessment-changes", "RESULTS.md", "HYPOTHESES.md", "USAGE.md"],
     ["citation-refresh", "SAMPLE.md", "INTAKE.md", "INVENTORIES.md"],
+    ["revision-alerts", "RESULTS.md", "ADMISSION.md", "FIRST.md"],
     ["evidence-availability", "RESULTS.md", "COMPARISONS.md", "USAGE.md"],
     ["deposit-coverage", "RESULTS.md", "TRANSFER.md", "SAMPLE_PLAN.md"],
   ];
@@ -145,7 +146,7 @@ test("the Scientist guide links methods, outcomes, stopped studies and offline c
       assert.ok(existsSync(new URL(base + target, root)), "Missing " + target);
     }
   }
-  for (const check of ["audit_assessment", "audit_coverage", "audit_indexing"]) {
+  for (const check of ["audit_assessment", "audit_coverage", "audit_indexing", "audit_alerts"]) {
     const path = "scripts/rsi/evaluation/" + check + ".py";
     assert.ok(guide.includes("python -B -S " + path + "\n"), "Missing standard library command for " + check);
     assert.ok(fromGuide.has("../../" + path), "Missing source link for " + check);
@@ -394,4 +395,43 @@ test("the forecast adjustment tables match the released per-generation data", ()
   for (const [, name] of editions) assert.ok(read(name).includes("](" + folder + "README.md)"));
   assert.ok(read("docs/rsi/README.md").includes("](assessment-changes/corrections/README.md)"));
   assert.ok(read("docs/rsi/assessment-changes/README.md").includes("](corrections/README.md)"));
+});
+
+test("revision alert summaries distinguish a stopped study from a model evaluation", () => {
+  const folder = "docs/rsi/revision-alerts/";
+  const stopText = read(folder + "stop.json");
+  const stop = JSON.parse(stopText);
+  const digest = text => createHash("sha256").update(text).digest("hex");
+  assert.ok(read("scripts/rsi/evaluation/audit_alerts.py").includes(digest(stopText)));
+  const evidence = name => {
+    const text = read(folder + name);
+    assert.equal(digest(text), stop.records[name]);
+    return JSON.parse(text);
+  };
+  const trace = evidence("development_trace.json");
+  const gate = evidence("admission.json");
+  const allocation = evidence("eligibility.json").allocation;
+  assert.equal(gate.admitted, false);
+  assert.deepEqual(gate.events, trace.allocated);
+  assert.equal(trace.total.events, trace.primary.by_membership[1][1]);
+  assert.equal(trace.total.events_without_contact, 0);
+  assert.deepEqual([stop.requests, stop.scored, stop.model_tokens], [0, 0, 0]);
+  for (const [key, row] of Object.entries(allocation.evaluation)) {
+    assert.equal(stop.reserved[key], row.targets);
+  }
+  const assigned = gate.events.reduce((n, [events, rest]) => n + events + rest, 0);
+  const guide = read("docs/rsi/README.md");
+  assert.ok(guide.includes(String(assigned) + " papers assigned to development"));
+  for (const [, name] of editions) {
+    const row = read(name).split("\n").find(line => line.includes("](" + folder + "RESULTS.md)"));
+    assert.ok(row, name);
+    for (const n of [trace.total.papers, trace.total.events]) {
+      assert.ok(row.includes(n.toLocaleString("en-US")), name);
+    }
+  }
+  const tables = marked.lexer(read(folder + "RESULTS.md")).filter(item => item.type === "table");
+  const numbers = table => table.rows.map(row => row.slice(1).map(cell => Number(cell.text.replace(/[*,]/g, ""))));
+  assert.deepEqual(numbers(tables[0]), [...Object.values(trace.periods), trace.total].map(item =>
+    [item.papers, item.events, item.no_direct_contact, item.events_without_contact]));
+  assert.deepEqual(numbers(tables[1]).map(row => row.slice(0, 2)), gate.events.map(([yes, no]) => [yes + no, yes]));
 });
