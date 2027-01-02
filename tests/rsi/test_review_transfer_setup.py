@@ -90,6 +90,28 @@ rejected("empty", prepare.stage, target)
 assert sentinel.read_bytes() == b"keep" and len(list(target.iterdir())) == 1
 """)
 
+    def test_workflow_needs_disposable_inputs_and_no_client(self):
+        self.check("""
+from unittest.mock import patch
+import os
+import check_pipeline as pipe
+
+area = target/prepare.STUDY
+cache = target.parent/"fictional"
+area.mkdir(parents=True)
+cache.mkdir()
+with patch.dict(os.environ, {}, clear=True):
+    rejected("Wrong cache", pipe.check_workspace, area, target)
+    marker = target.parent/pipe.INDICATOR
+    marker.write_text("unmarked", encoding="ascii")
+    rejected("marker", pipe.check_workspace, area, cache)
+    marker.write_text(pipe.MARK, encoding="ascii")
+    pipe.check_workspace(area, cache)
+    for name in ("CODEX_APP_RUNTIME_CLI_PATH", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
+        with patch.dict(os.environ, {name: "placeholder"}):
+            rejected("client", pipe.check_workspace, area, cache)
+""")
+
     def test_check_replay_bytes_and_counts(self):
         self.check("""
 receipt = json.loads(prepare.checked(prepare.HERE/"rehearsal_followup.json", examples.REPLAY))
