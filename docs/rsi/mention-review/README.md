@@ -55,3 +55,47 @@ share the parsers and independently compute the features and support
 flags. The [strategy reader](policies.py) follows the source study's
 independent replay back through the five delivery records to the original
 writing budget. Passing these checks does not establish transfer.
+
+## A control with no difference between histories
+
+With NumPy installed, run these commands from the repository root.
+
+```sh
+python -I -B -X utf8 docs/rsi/mention-review/check_inference.py
+python -I -B -X utf8 docs/rsi/mention-review/check_transfer.py
+```
+
+The [numerical checks](check_inference.py) compare the weighted bootstrap
+with direct indexing, including the joint bands and decisions at the
+specified margins. The [negative control](check_transfer.py) gives
+matched and latest-only histories identical rules at every checkpoint.
+It constructs 120 fitting records and two groups of 50 and 120 test
+records. Five expressions are missing, one at the shared start and four
+in a third history. Both readers must agree on 26,010 decisions before
+scoring. In all 50,000 paired draws the difference between the two
+identical histories must remain zero. Any claim of an advantage over
+all controls or of acceleration fails this check.
+
+These exercises use generated records and hand-written expressions.
+They require no API key, corpus download or model call. The control
+tests projection, scoring and inference. It does not recreate a writer's
+response or the historical exclusion procedure.
+
+## Order of an empirical analysis
+
+1. Check the [source delivery records](policies.py) and the identity
+   and eligibility records for both corpora. A prediction run needs
+   the complete source replay even if the source study finds no gain.
+2. The [forecast script](mention_forecast.py) reads the fitting set,
+   support flags and covariates. A second invocation with the first
+   forecast digest checks every prediction using a separate evaluator.
+   Keep the forecast and verification records in separate files.
+3. After both passes agree, the [scoring script](mention_scores.py)
+   can recover the final flag. It accounts for the cost of each
+   action and compares the first and third checkpoints with the last.
+   The [analysis script](mention_inference.py) computes intervals
+   separately for the two corpora. A shared set of block draws keeps
+   their dependence on the same writing histories intact.
+
+Recalculating the intervals needs the paired decisions by article and
+writing block. Means by generation alone cannot recover them.
