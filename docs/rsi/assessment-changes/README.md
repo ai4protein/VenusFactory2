@@ -1,17 +1,69 @@
-# Offline assessment study
+# Forecasting changes in editorial assessments
 
-See the [question](QUESTION.md), [time split](COHORT.md) and [admission decision](DESIGN.md). The routines in this directory are for an offline retrospective study. They do not connect to a provider, fetch publisher data or change Scientist's service settings.
+When a literature alert quotes an editor's assessment, which records should we recheck after revision? This retrospective study asks whether Scientist can learn from earlier errors on that task. The outcome is a change in the strength-of-evidence term between two eLife Reviewed Preprints.
 
-## Public checks
+| Question | Where to look |
+| --- | --- |
+| Which articles qualify and what was known at the cutoff? | [Question](QUESTION.md) · [Cohort and chronology](COHORT.md) · [Development sample](ADMISSION.md) |
+| How did Scientist propose, judge and undo revisions? | [Methods](DESIGN.md) · [Feedback and budget](WRITING.md) · [Writer instructions](writer.md) |
+| What distinguishes better forecasts from improved learning? | [Comparisons](HYPOTHESES.md) · [Prediction replay](EVALUATION.md) · [Limits of the comparisons](SEPARATION.md) |
+| How are observations and errors counted? | [Statistical calculations and file guide](STATISTICS.md) |
 
-Use an unoptimized interpreter from the repository checkout, starting in this directory. The following commands use the Python standard library. They require no article archive.
+## What would count as learning?
+
+A better forecast can come from a better starting rule or from using earlier observations more effectively. On each manuscript, compare the same program before and after four observations. Then compare these gains across revisions. For decisions, give different reviewers the same options. A second experiment lets an accepted version review the next proposal, so a good final result can depend on an earlier choice of reviewer.
+
+The [main criteria](HYPOTHESES.md) were fixed before any model call. We also prepared three explanatory comparisons during writing, before computing the later outcomes. They use the same forecasts and do not add independent manuscripts.
+
+| If the program improves… | A check on that interpretation |
+| --- | --- |
+| Did the four observed outcomes help? | [Average over all 16 combinations](OBSERVATIONS.md) to keep corrections available without observing those outcomes. |
+| Did its most recent mistake change the next choice? | [Remove just the error code](LAST_ERROR.md), then the outcome signals in the credit update. Hold the earlier actions and the options fixed. |
+| Could readers obtain the improvement with the same token allowance? | [Compare the last affordable drafts](TOKEN_BUDGETS.md) under common limits for total tokens and for output tokens. |
+
+The [separation check](SEPARATION.md) asks which criteria the committed predictions could possibly meet under any assignment of later outcomes. A feasible criterion may still lack statistical precision.
+
+## Run the examples
+
+Start in this directory. The following checks use simulated inputs, no article archive and no model requests. Use a Python interpreter with assertions enabled. These two commands use only the standard library.
 
 ```sh
-python -B -S -m unittest -q test_admission
+python -B -S -m unittest -q test_admission test_writing test_terminal test_forecast_ledger test_resource_use
 (cd source && python -B -S -m unittest discover -q)
 ```
 
-The admission tests include synthetic dates with same-day ties, a missing initial position in the fitting sample, all four offer orders, alternative prefixes and differences at the opportunity boundary. The source tests exercise the XML readers and date allocation. Two tests originally stopped before any real outcomes were read. At a cold start the crosscheck tried to add a float from an empty sum to a decimal. It now uses an exact rational residual, including for an empty sequence. The initial version of the crosscheck had SHA-256 `679e8a1841ccb6ce0962a3e52f8a8b270ca661871d2abed0a87232582c9eb4e6`.
+For the full suite, use the repository Python environment with NumPy. The optional `--resample` flag also checks the bounds on all 50 criteria using 50,000 simulated draws. The figures printed by this command concern artificial examples.
+
+```sh
+python -B check_examples.py --resample
+```
+
+[The example runner](check_examples.py) passes the NumPy directory to its child interpreters. It excludes the private assessment directories and the Codex executable setting. [The original request dispatcher](dispatch.py) can contact a provider when explicitly asked to issue a new experiment. Reproduction does not require running that command. The study leaves the online policy unchanged.
+
+## Rehearse the entire comparison
+
+[The full example](worked_example.py) constructs all 230 fictional targets and the 180 illustrative programs, including missing drafts. It checks both forecast implementations, calculates the ranges of attainable effects, removes [individual error signals](LAST_ERROR.md) at the last update, then calculates losses and verifies the public tables. It uses the same probability, review and scoring code as the study. The calendar, papers, feedback and policies in this example are artificial.
+
+With NumPy installed, pass a writable temporary directory outside the checkout with at least 100 MB of free space. The command takes several minutes. On Linux, for example, run the following.
+
+```sh
+python -B worked_example.py /tmp
+```
+
+The program removes its own temporary ledger and prints a SHA-256 digest of the simulated tables. It does not write trial reports to the checkout.
+
+## Implementation checks
+
+The examples cover same-day ties, missing positions in the fitting sample, all four offer orders and rounding at the opportunity threshold. The following problems surfaced during verification.
+
+| Check | Observation and correction |
+| --- | --- |
+| Admission | Two tests failed before reading any outcomes. A floating-point zero from an empty sum could not be added to a decimal. The [independent fit](independent.py) now uses an exact fraction for this residual. The first file had SHA-256 `679e8a1841ccb6ce0962a3e52f8a8b270ca661871d2abed0a87232582c9eb4e6`. |
+| Empty offers | A test expected an installation at a slot with no offer. The [reviewer tests](../../../tests/rsi/test_dated_review.py) check the empty slot before supplying an offer. |
+| Import order | Loading an earlier client first could select a different study's input reader. The dispatcher restores the prior import path. [The test](test_consumption.py) checks both orders in new interpreters. |
+| Linux reproduction | Importing the simulated client required NumPy via an earlier study. Installing NumPy alone left one cold import test failing because its child starts with `-S`. The example runner explicitly supplies the installed path. |
+| Windows checkout | Two files used by the design check lacked a line-ending rule. [Git attributes](../../../.gitattributes) preserve LF for the reviewer and its test. A fresh checkout with automatic CRLF conversion reproduced the design digest. |
+| Order of opportunities | The all-invalid simulated series initially supplied the public table order to the primary forecaster, which rejected it. The [test](test_conditional_gain.py) now checks both rejection of an out-of-order series and the fallback in the scheduled order. |
 
 ## Reproducing the input screen
 
