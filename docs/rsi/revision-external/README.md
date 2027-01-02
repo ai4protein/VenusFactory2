@@ -30,6 +30,7 @@ of opportunities and the same ceilings. Actual consumption can differ.
 | Does the reviewer make better decisions? | [RQ4](../revision-alerts/HYPOTHESES.md) evaluates advice on common options and tracks missed changes, harmful installations and harmful returns. |
 | Does improvement continue past G3? | [Early and late gains](../revision-transfer/PACE.md) compare consecutive intervals. They cannot substitute for the primary tests. |
 | How much history is useful? | [Shorter histories](../revision-alerts/observations/METHOD.md) restrict each reviewer to one, two, three or four earlier observations. |
+| What changed at a particular step? | [Decision costs](COSTS.md) distinguish mistaken decisions to retain from harmful changes, then omit one month or writing block at a time. |
 | Can results transfer? | Both fields must meet the prespecified criteria. They share an index and writing histories. |
 
 ## How to inspect the study
