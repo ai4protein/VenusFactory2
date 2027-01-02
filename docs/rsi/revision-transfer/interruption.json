@@ -1,0 +1,220 @@
+{
+  "arguments": "44c09de034a9d0947c3e4d563c00b9c3267deb517e72ca5026f2efa763395da5",
+  "charges": {
+    "confirmed_effort": 0,
+    "confirmed_model": 0,
+    "errors": {
+      "transport_exception": 3
+    },
+    "exits": {
+      "None": 3
+    },
+    "measured": {
+      "cached_input_tokens": null,
+      "cost_usd": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "reconnects": 0,
+      "seconds": 0.117287,
+      "total_tokens": null
+    },
+    "missing": {
+      "cached_input_tokens": 3,
+      "cost_usd": 3,
+      "input_tokens": 3,
+      "output_tokens": 3,
+      "reasoning_output_tokens": 3,
+      "reconnects": 0,
+      "seconds": 0,
+      "total_tokens": 3
+    },
+    "n": 3,
+    "response_status": {
+      "failed_delivery": 3
+    },
+    "sources": {
+      "unknown": 3
+    },
+    "totals": {
+      "cached_input_tokens": null,
+      "cost_usd": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "reconnects": 0,
+      "seconds": 0.117287,
+      "total_tokens": null
+    },
+    "versions": {
+      "missing": 3
+    }
+  },
+  "contact": {
+    "aliases": 289468,
+    "inventory": "4a5fa16795c2884182bb228fcb9ae3973c9c5ea6d7286e13328746d0bd8db068",
+    "query": "de1de2fcff096c1cb6e996946f2e8eafb713aa72f5a4f8dcd146144fa0061fe3",
+    "works": 33157
+  },
+  "design": "4eee36c04cdc3ac5cf70d751dbe36ca2cf03a793bfe20f09761fdd1d7cd3bea0",
+  "diagnostics": [
+    {
+      "exception_type": "PermissionError",
+      "finished": "2027-01-02T09:08:41.108971+00:00",
+      "id": "alert36-02-shared-1",
+      "started": "2027-01-02T09:08:41.069235+00:00"
+    },
+    {
+      "exception_type": "PermissionError",
+      "finished": "2027-01-02T09:08:41.108773+00:00",
+      "id": "alert36-08-shared-1",
+      "started": "2027-01-02T09:08:41.069896+00:00"
+    },
+    {
+      "exception_type": "PermissionError",
+      "finished": "2027-01-02T09:08:41.107953+00:00",
+      "id": "alert36-00-shared-1",
+      "started": "2027-01-02T09:08:41.069451+00:00"
+    }
+  ],
+  "events": [
+    {
+      "cases": [
+        [
+          "alert36-02-shared-1",
+          "4c640c06f8f22b4bf547fea21e775b774c07502a5b3ac0273a83374863f8fd09"
+        ],
+        [
+          "alert36-08-shared-1",
+          "4c640c06f8f22b4bf547fea21e775b774c07502a5b3ac0273a83374863f8fd09"
+        ],
+        [
+          "alert36-00-shared-1",
+          "4c640c06f8f22b4bf547fea21e775b774c07502a5b3ac0273a83374863f8fd09"
+        ]
+      ],
+      "event": "reserved",
+      "executable": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+      "index": 0,
+      "plan": "ae90fa230fd655f034f662b229ca2141157d650558d8355e878e68ac1b728f1a",
+      "utc": "2027-01-02T09:08:40.957164+00:00"
+    },
+    {
+      "event": "terminal",
+      "executable": "fec77e622ad6f7f56da64dfc0cfc52adc0b5e2d86fe05c70460c2ec1c3d2c330",
+      "index": 0,
+      "plan": "ae90fa230fd655f034f662b229ca2141157d650558d8355e878e68ac1b728f1a",
+      "responses": [
+        "04b800f620822cdb7dc9afc1439a646e6ac7d8c46be9ee34788ab236445fe60b",
+        "bb5abfa8a9f5932ac5f3a7403c058dd510cbe807d5fdf60a8b935a3b56bf18a6",
+        "b65b8d281b9a0d260cf9e2542baf7a9986e9ec3127df4ee6cdd134e18d56d503"
+      ],
+      "started": [],
+      "utc": "2027-01-02T09:08:41.768540+00:00"
+    }
+  ],
+  "generation": 1,
+  "launched": 0,
+  "ledger": "d84da90e476740b75c53698796b4e02896e967c3d87b0192c9cc94bd0f08a5e1",
+  "packet": "ae90fa230fd655f034f662b229ca2141157d650558d8355e878e68ac1b728f1a",
+  "reserved": 3,
+  "rows": [
+    {
+      "case": "alert36-02-shared-1",
+      "confirmed_effort": false,
+      "confirmed_model": false,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit_code": null,
+      "input_bytes": 10181,
+      "interruption": null,
+      "issues": [
+        "transport_exception"
+      ],
+      "pending": null,
+      "receipt": "febcdabcb63680bc27971af84ffc5c19c6a70e16e6a51b255578c02a6e17527b",
+      "reconnects": 0,
+      "request": "4c640c06f8f22b4bf547fea21e775b774c07502a5b3ac0273a83374863f8fd09",
+      "requested": "gpt-6.3-astra",
+      "response_chars": null,
+      "rule": null,
+      "seconds": 0.039778,
+      "source": "unknown",
+      "status": "failed_delivery",
+      "usage": {
+        "cached_input_tokens": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "total_tokens": null
+      },
+      "version": null
+    },
+    {
+      "case": "alert36-08-shared-1",
+      "confirmed_effort": false,
+      "confirmed_model": false,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit_code": null,
+      "input_bytes": 10181,
+      "interruption": null,
+      "issues": [
+        "transport_exception"
+      ],
+      "pending": null,
+      "receipt": "9182a69ef9cd52ae95bb1ba7a32f91f6fa946c547ddc7663af515575d7e8d1f0",
+      "reconnects": 0,
+      "request": "4c640c06f8f22b4bf547fea21e775b774c07502a5b3ac0273a83374863f8fd09",
+      "requested": "gpt-6.3-astra",
+      "response_chars": null,
+      "rule": null,
+      "seconds": 0.038962,
+      "source": "unknown",
+      "status": "failed_delivery",
+      "usage": {
+        "cached_input_tokens": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "total_tokens": null
+      },
+      "version": null
+    },
+    {
+      "case": "alert36-00-shared-1",
+      "confirmed_effort": false,
+      "confirmed_model": false,
+      "cost_usd": null,
+      "effort": "ultra",
+      "exit_code": null,
+      "input_bytes": 10181,
+      "interruption": null,
+      "issues": [
+        "transport_exception"
+      ],
+      "pending": null,
+      "receipt": "ee7b2c8a0bf1cb68389b5671d07c538de863347956c3067af82832f941f2bcac",
+      "reconnects": 0,
+      "request": "4c640c06f8f22b4bf547fea21e775b774c07502a5b3ac0273a83374863f8fd09",
+      "requested": "gpt-6.3-astra",
+      "response_chars": null,
+      "rule": null,
+      "seconds": 0.038547,
+      "source": "unknown",
+      "status": "failed_delivery",
+      "usage": {
+        "cached_input_tokens": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "total_tokens": null
+      },
+      "version": null
+    }
+  ],
+  "scheduled": 153,
+  "scored": 0,
+  "status": "stopped before first model launch",
+  "unreserved": 150
+}
