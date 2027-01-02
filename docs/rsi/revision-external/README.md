@@ -50,3 +50,7 @@ individual responses, papers or evaluation labels. The [example
 record](simulation_followup.json) describes a synthetic test with one
 deliberately invalid expression in each generation. Its counts cannot
 measure improvement on real papers.
+
+[Reproduce the checks](REPRODUCE.md) to compare two forecast
+implementations on 600 invented targets and trace decisions through
+all five generations without a model account.
