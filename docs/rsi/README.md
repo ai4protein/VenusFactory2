@@ -46,6 +46,12 @@ a persistent effect. [Replaying 16 possible outcomes](assessment-changes/FEEDBAC
 separates the contribution of the four observations from adjustments
 available without knowing their values.
 
+A [post hoc analysis of forecast adjustments](assessment-changes/corrections/README.md)
+separates changes in the starting error, the size of each adjustment and
+its alignment with that error. The largest drop in benefit came at the
+first revision. From G3 to G5 the interval for the change in benefit
+included zero.
+
 | Experiment | Valid programs / requests | Measured tokens | Record |
 | --- | ---: | ---: | --- |
 | Assessments | 180 / 180 | 6,075,288 | [Costs by round and history](assessment-changes/USAGE.md) |

@@ -342,3 +342,56 @@ test("both README editions lead to the same localized pages, filters and resourc
   });
   assert.deepEqual(links[0], links[1]);
 });
+
+test("the forecast adjustment tables match the released per-generation data", () => {
+  const folder = "docs/rsi/assessment-changes/corrections/";
+  const rows = read(folder + "README.md").split("\n");
+  const manifest = JSON.parse(read(folder + "sources.json"));
+  const csv = name => {
+    const content = read(folder + name);
+    assert.equal(createHash("sha256").update(content).digest("hex"), manifest.outputs[name]);
+    const [header, ...body] = content.trimEnd().split("\n");
+    const fields = header.split(",");
+    assert.equal(body.length, manifest.counts[name]);
+    return body.map(line => {
+      const values = line.split(",");
+      assert.equal(values.length, fields.length);
+      return Object.fromEntries(fields.map((key, i) => [key, values[i]]));
+    });
+  };
+  const table = (name, numbers) => {
+    const entry = "| " + [name, ...numbers].join(" | ") + " |";
+    assert.equal(rows.filter(line => line === entry).length, 1, "Check " + entry);
+  };
+  const levels = csv("levels.csv");
+  const changes = csv("differences.csv");
+  const intervals = csv("uncertainty.csv");
+  const displayed = ["shared.G1", "paired.G2", "paired.G3", "paired.G4", "paired.G5"];
+  const value = number => {
+    assert.ok(number !== "" && Number.isFinite(Number(number)));
+    return Number(number).toFixed(6);
+  };
+  for (const group of displayed) {
+    const item = levels.find(r => r.group === group && r.reference === "C" && r.alternative === "D");
+    const keys = ["before", "move_rms", "alignment", "gain", "midpoint_gain"];
+    table(group.split(".")[1], keys.map(key => value(item[key])));
+  }
+  const label = group => group === "swapped.G5" ? "exchanged" :
+    displayed.includes(group) ? group.split(".")[1] : group.split(".")[0];
+  for (const item of changes.filter(row => row.reference === "C")) {
+    const keys = ["gain_change", "start_term", "size_term", "alignment_term"];
+    table(label(item.to_group) + " − " + label(item.from_group), keys.map(key => value(item[key])));
+  }
+  for (const row of levels.filter(r => r.group === "paired.G5" && r.alternative !== "D")) {
+    const limits = intervals.find(r => r.sampling === "months" && r.quantity === "gain"
+      && r.to_group === row.group && r.reference === row.reference && r.alternative === row.alternative);
+    const cutoff = Number(row.move_rms) / (2 * Number(row.start_rmse));
+    table(row.reference + " → " + row.alternative, [
+      value(row.move_rms), value(row.alignment), value(cutoff), value(row.gain),
+      "[" + value(limits.lower95) + ", " + value(limits.upper95) + "]",
+    ]);
+  }
+  for (const [, name] of editions) assert.ok(read(name).includes("](" + folder + "README.md)"));
+  assert.ok(read("docs/rsi/README.md").includes("](assessment-changes/corrections/README.md)"));
+  assert.ok(read("docs/rsi/assessment-changes/README.md").includes("](corrections/README.md)"));
+});

@@ -6,6 +6,8 @@ When a literature alert quotes an editor's assessment, which records should we r
 
 In 230 later papers, the reduction in loss from four observations declined by 0.007256 Brier units between the first and fifth drafts. A fifth-generation reviewer outperformed selection by earlier loss on identical options. The comparison with the first reviewer remained inconclusive.
 
+[Why did the gain fall?](corrections/README.md) A post hoc analysis examines how far each probability moved and whether the adjustment pointed towards the eventual outcome. The decline was largest at the first revision. The later difference between G3 and G5 remained uncertain.
+
 ## Check the published results
 
 Run these commands from the repository root. The first uses the standard library. The second also requires NumPy and recomputes the 50,000 paired resamples. Both work without a language model, network access or an article archive.
