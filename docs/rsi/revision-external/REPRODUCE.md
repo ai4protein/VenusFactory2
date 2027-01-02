@@ -1,7 +1,7 @@
 # Reproducing the decision experiment on invented records
 
 The tests use no article archive, provider account or API key. Use a
-full checkout with Git line endings respected, Python 3.11 or 3.12 and
+full checkout with Git line endings respected, Python 3.12 or 3.14 and
 NumPy installed in that interpreter. Run these commands from the
 repository root. Temporary storage must be outside the repository.
 
@@ -50,3 +50,14 @@ checking the tools. The method manifest has SHA-256
 test establishes a benefit of historical feedback on fresh papers.
 The [sampling plan](SAMPLING.md) specifies the independent criteria
 for making that assessment.
+
+## Rehearsal history
+
+The first Windows pipeline at `b860ed67be35` stopped during
+fixture setup. Importing the builder in the child had already loaded
+a module called `intake`. The older forecast code expected a different
+module of the same name and could not import `Point`. No trial slots
+were used. The log has SHA-256
+`2e0de279d1a3fb169b60fdf1ecb81996f7367309351447d5d4ab7c490899fb61`.
+The builder now loads in the parent only. A clean interpreter checks
+that the child starts without either module in its import cache.

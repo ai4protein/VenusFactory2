@@ -73,6 +73,22 @@ extra.unlink()
 test.assertRaises(ValueError, checks.export, work, True)
 """)
 
+    def test_child_starts_without_builder_modules(self):
+        self.isolated("""
+import subprocess
+checks.export(work)
+code = (
+    "import sys; sys.path.insert(0, sys.argv[1]); import check_pipeline as trial; "
+    "assert trial.STUDY.as_posix() == sys.argv[2]; "
+    "assert not {'intake', 'prepare', 'check_examples'}.intersection(sys.modules)"
+)
+subprocess.run(
+    [sys.executable, "-B", "-I", "-S", "-W", "error", "-c", code,
+     str(work), prepare.STUDY.as_posix()],
+    check=True, cwd=work, stdin=subprocess.DEVNULL,
+)
+""")
+
     def test_replay_is_synthetic(self):
         self.isolated("""
 record = json.loads(prepare.read(prepare.HERE/"rehearsal_followup.json", checks.REPLAY))

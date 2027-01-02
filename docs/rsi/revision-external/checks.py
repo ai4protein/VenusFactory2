@@ -46,11 +46,19 @@ def script(name):
         text = once(text, "prepare.checked(", "prepare.read(")
     if name == "check_pipeline.py":
         text = once(text, "VF2_TRANSFER_CACHE", prepare.REPORT, 2)
-        text = once(text, "from prepare import HERE, STUDY, need",
-                    "import prepare\nfrom prepare import STUDY, need\nHERE = Path(__file__).resolve().parent")
-        text = once(text, "sys.path.insert(0, sys.argv[1])", "sys.path[:0] = sys.argv[1:3]")
-        text = once(text, "check_pipeline.child(sys.argv[2])", "check_pipeline.child(sys.argv[3])")
-        text = once(text, "str(HERE), name)", "str(HERE), str(prepare.HERE), name)")
+        # The builder and the older forecast library each have an intake.py.
+        # Keep all builder imports in the parent. The child must start with
+        # only the helper folder and the assembled study on its search path.
+        header = (
+            "HERE = Path(__file__).resolve().parent\n"
+            f"STUDY = Path({prepare.STUDY.as_posix()!r})\n\n\n"
+            "def need(condition, reason):\n"
+            "    if not condition:\n"
+            "        raise ValueError(reason)"
+        )
+        text = once(text, "import check_examples\nfrom prepare import HERE, STUDY, need", header)
+        text = once(text, "def run(parent, workers):",
+                    "def run(parent, workers):\n    import check_examples\n")
     ast.parse(text, filename=name)
     return text.encode("utf8")
 
