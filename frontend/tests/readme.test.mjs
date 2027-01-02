@@ -1,6 +1,6 @@
 import { marked } from "marked";
 import { matchPath } from "react-router-dom";
-import ts from "typescript";
+import ts from "typescript-compiler-api";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";

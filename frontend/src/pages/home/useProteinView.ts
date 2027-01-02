@@ -18,8 +18,8 @@ export function useProteinView() {
   const [reading, setReading] = useState(false);
   const slide = illustrations[index];
   const pose = useRef<View>(slide.pose);
-  const grab = useRef<Drag>();
-  const paint = useRef<() => void>();
+  const grab = useRef<Drag | undefined>(undefined);
+  const paint = useRef<(() => void) | undefined>(undefined);
   const running = playing && ready && shown && !blocked && !reading && !unavailable;
 
   const choose = useCallback((target: number, manual = true) => {

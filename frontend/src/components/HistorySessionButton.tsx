@@ -8,7 +8,7 @@ export function HistorySessionButton({ date, lang, label, children, ...props }: 
   date: string | number; lang: string; label: string;
 }) {
   const id = useId(); const button = useRef<HTMLButtonElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [placement, setPlacement] = useState<CSSProperties | null>(null);
   const time = historyTime(date, lang);
   function hide() { clearTimeout(timer.current); setPlacement(null); }

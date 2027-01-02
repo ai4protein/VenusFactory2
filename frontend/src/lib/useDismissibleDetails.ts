@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from "react";
 
 /** Dismiss a nonmodal disclosure without stealing focus from an outside click. */
-export function useDismissibleDetails(ref: RefObject<HTMLDetailsElement>, visible = true) {
+export function useDismissibleDetails(ref: RefObject<HTMLDetailsElement | null>, visible = true) {
   useEffect(() => {
     if (!visible && ref.current) ref.current.open = false;
     function pointer(event: PointerEvent) {

@@ -19,7 +19,7 @@ export function canonicalManualPath(pathname: string, lang: Lang): string | null
   const parts = pathname.slice(base.length).split('/').filter(Boolean);
   const sections = parts.map(part => part === 'index' ? 'index' : getManualSection(part)?.key);
   if (sections.some(section => !section)) return null;
-  return `${base}/${sections.at(-1) ?? 'index'}`;
+  return `${base}/${sections[sections.length - 1] ?? 'index'}`;
 }
 export function manualQuestion(key: string | null, lang: Lang): string {
   const section = key ? getManualSection(key) : null;

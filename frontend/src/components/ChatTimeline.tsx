@@ -453,7 +453,7 @@ function SecurityEventsBanner({ events }: { events: SecurityEvent[] }) {
 
 /** A quiet progress label; reasoning remains expandable when available. */
 function ConversationProcessView({ process, detailsRef }: {
-  process: ConversationProcess; detailsRef?: React.RefObject<HTMLDetailsElement>;
+  process: ConversationProcess; detailsRef?: React.Ref<HTMLDetailsElement>;
 }) {
   const { lang } = useLang();
   const zh = lang === "zh";

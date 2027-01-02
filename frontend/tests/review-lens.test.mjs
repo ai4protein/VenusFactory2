@@ -5,7 +5,7 @@ import test from "node:test";
 import * as React from "react";
 import * as runtime from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
-import ts from "typescript";
+import ts from "typescript-compiler-api";
 import * as journal from "../src/lib/reviewJournal.ts";
 import * as learning from "../src/lib/reviewLearning.ts";
 

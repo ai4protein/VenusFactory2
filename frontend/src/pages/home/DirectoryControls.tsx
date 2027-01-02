@@ -1,4 +1,4 @@
-import type { RefObject } from "react";
+import type { Ref } from "react";
 import type { Lang } from "../../lib/i18n";
 
 type Controls<K extends string> = {
@@ -7,7 +7,7 @@ type Controls<K extends string> = {
   description: string;
   placeholder: string;
   filterLabel: string;
-  field: RefObject<HTMLInputElement>;
+  field: Ref<HTMLInputElement>;
   query: string;
   setQuery: (value: string) => void;
   group: K;
