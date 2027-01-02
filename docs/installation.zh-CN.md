@@ -31,7 +31,7 @@ Tavily/SerpAPI 的 key、InterProScan 联系邮箱在 Administration 配置；�
 | `harnesses` | Kimi Code、DeepSeek Harness、Codex、Claude Code |
 
 ```bash
-# 只安装核心平台及内置能力
+# 核心平台和科学技能，不安装可选模型与 Harness
 python3 install_full.py --components none
 # 核心平台 + 选择的工具和 Harness
 python3 install_full.py --components external,harnesses --tools proteinmpnn,ligandmpnn --harnesses codex
@@ -43,6 +43,16 @@ python3 install_full.py --components factory,rsi --rsi-library /path/to/reviewed
 首次 RSI 库可为空；模型由 Scientist 产出或接入已有库，仍经过现有独立审核和证据校验后发布。
 新部署默认库在 `runtime/local/models/rsi/library`，已有研究库与显式
 `VENUS_SCIENTIST_MODEL_LIBRARY` 配置保留。`--rsi-library` 挂接现有库，不复制全部模型权重。
+
+### 跳过第三方科学技能库
+
+`install_full.py` 即使指定 `--components none`，默认也会执行 `skills` 阶段。在 Git 仓库中，这一步会初始化固定版本的科学技能子模块。要按[首页说明](../README_CN.md#本地运行)启动工作台并跳过这次下载，请把安装命令换成下面这条。如需先预览，在 `install_full.py` 后插入 `plan`。
+
+```bash
+python3 install_full.py --components harnesses --harnesses deepseek-harness --stages environment,builtins,frontend,harnesses
+```
+
+该方案保留网页界面、内置检索和 DeepSeek Harness，其他依赖仍需联网安装。以后可用 `python3 initialize.py install --stages skills` 补装技能库。
 
 ## 推荐用法
 
@@ -69,9 +79,8 @@ python3 initialize.py install --factory-preset demo
 python3 initialize.py install --stages skills
 ```
 
-完整平台依赖目前仍包含 Torch/PyG，只有显式选择才安装。大型模型和依赖可能占用数十 GB；
-计划中的 Factory 大小只包含所选垂类权重，不虚报所有上游依赖的总大小。
-新克隆建议 `git clone --depth 1`，不加 `--recurse-submodules`；第三方技能后续单独安装。
+完整平台依赖包含 Torch/PyG。大型模型和依赖可能占用数十 GB。预览计划中的 Factory 大小只统计所选任务权重，底座和其他依赖另计。
+新克隆建议使用 `git clone --depth 1`，无需添加 `--recurse-submodules`。子模块由 `skills` 阶段初始化。
 下载内容进入忽略目录，不混进源代码。脚本不会重写已有 Git 历史、提交或推送。
 
 自动选择会优先复用 uv，其次复用 Conda，两者都没有才引导安装 uv；也可显式指定

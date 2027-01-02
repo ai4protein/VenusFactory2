@@ -111,9 +111,11 @@ Starting a Researcher report counts as one new conversation. A follow-up in an A
 
 ## Run locally
 
-Start with Linux or WSL2, Git, Python 3.10+ and outbound HTTPS. The plan command previews the
-installation. The next command prepares Python 3.12, the web interface, built-in search and
-DeepSeek Harness. Optional protein model runtimes and weights are installed separately.
+Use Linux or WSL2, Git, Python 3.10+ and outbound HTTPS. After cloning, run `plan` to
+preview the installation. The next command sets up Python 3.12, the web interface,
+built-in search and DeepSeek Harness. It also downloads a pinned library of third-party
+scientific skills. The [installation guide](docs/installation.md#skip-the-third-party-skills-library)
+explains how to skip that download. Install protein model runtimes and weights separately as needed.
 
 ```bash
 git clone --depth 1 https://github.com/ai4protein/VenusFactory2.git

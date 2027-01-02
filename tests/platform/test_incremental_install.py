@@ -15,6 +15,62 @@ from scripts.bootstrap.common import Runner, atomic_json
 MANIFEST = {'profiles': {'minimal': [], 'standard': ['proteinmpnn']}, 'tools': {'proteinmpnn': {}, 'ligandmpnn': {}}}
 
 
+@pytest.mark.parametrize("page, guide, heading, section", [
+    ("README.md", "docs/installation.md", "Skip the third-party skills library", "Run locally"),
+    ("README_CN.md", "docs/installation.zh-CN.md", "跳过第三方科学技能库", "本地运行"),
+])
+def test_documented_quick_start_matches_install_and_launcher(page, guide, heading, section, monkeypatch):
+    """Parse the published arguments without executing any command from Markdown."""
+    import re
+    import shlex
+
+    import install_full
+    # The launcher adds its checkout to sys.path on import.
+    monkeypatch.setattr(sys, "path", sys.path.copy())
+    from scripts import serve
+
+    root = Path(__file__).resolve().parents[2]
+    manifest = json.loads((root / "configs/bootstrap.json").read_text(encoding="utf8"))
+    document = (root / page).read_text(encoding="utf8")
+    blocks = re.findall(r"^```bash\n(.*?)^```$", document, re.M | re.S)
+    example, = [block for block in blocks if "install_full.py" in block]
+    commands = [shlex.split(line) for line in example.splitlines() if line.strip() and not line.startswith("#")]
+    clone, enter, preview, setup, launch = commands
+    assert clone == ["git", "clone", "--depth", "1", "https://github.com/ai4protein/VenusFactory2.git"]
+    assert enter == ["cd", "VenusFactory2"]
+    assert preview[:3] == ["python3", "install_full.py", "plan"]
+    assert setup[:2] == preview[:2] and setup[2:] == preview[3:]
+
+    def parse(words):
+        return cli.parser().parse_args(install_full.arguments(words[2:]))
+
+    plan, actual = parse(preview), parse(setup)
+    assert (plan.command, actual.command) == ("plan", "install")
+    assert vars(plan) == dict(vars(actual), command="plan")
+    assert actual.profile == "full" and actual.components == "harnesses"
+    assert harnesses.names(actual.harnesses) == ["deepseek-harness"]
+    base = ["environment", "builtins", "frontend", "harnesses"]
+    assert cli.selection(actual, manifest)[0] == [*base, "skills"]
+    assert f"## {section}\n" in document
+    paragraph = document.split(f"## {section}\n", 1)[1].split("```", 1)[0]
+    assert ("scientific skills" if page == "README.md" else "科学技能") in paragraph
+    assert f"]({guide}#{heading.lower().replace(' ', '-')})" in paragraph
+
+    assert launch[:2] == [f"{actual.environment}/bin/python", "scripts/serve.py"]
+    service = serve.arguments(launch[2:])
+    assert service.mode == "local" and service.component == "all" and not service.check
+    assert service.host == "127.0.0.1" and service.port
+    assert f"](http://{service.host}:{service.port})" in document
+
+    manual = (root / guide).read_text(encoding="utf8")
+    assert f"### {heading}\n" in manual
+    paragraph = manual.split(f"### {heading}\n", 1)[1].split("\n##", 1)[0]
+    assert f"](../{page}#{section.lower().replace(' ', '-')})" in paragraph
+    variant, = [shlex.split(line) for line in paragraph.splitlines() if line.startswith("python3 install_full.py ")]
+    assert variant[:-2] == setup and variant[-2] == "--stages"
+    assert cli.selection(parse(variant), manifest)[0] == base
+
+
 def test_default_does_not_select_models_or_full_platform():
     args = cli.parser().parse_args(['install'])
     assert args.profile == 'minimal'

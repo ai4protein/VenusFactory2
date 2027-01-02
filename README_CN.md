@@ -100,7 +100,7 @@ VenusFactory2 把蛋白质数据库、文献和预测模型放在同一个科研
 
 ## 本地运行
 
-准备 Linux 或 WSL2、Git、Python 3.10+ 和可用的 HTTPS 网络。带 `plan` 的命令可先预览安装范围。下一条命令会准备 Python 3.12、网页界面、内置检索和 DeepSeek Harness。蛋白质模型运行环境与权重可以按需另装。
+准备 Linux 或 WSL2、Git、Python 3.10+ 和可用的 HTTPS 网络。克隆仓库后，用 `plan` 预览安装范围。下一条命令会准备 Python 3.12、网页界面、内置检索和 DeepSeek Harness，并下载固定版本的第三方科学技能库。需要跳过技能库下载时，请参考[安装指南](docs/installation.zh-CN.md#跳过第三方科学技能库)。蛋白质模型运行环境和权重可按需另装。
 
 ```bash
 git clone --depth 1 https://github.com/ai4protein/VenusFactory2.git

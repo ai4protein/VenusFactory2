@@ -27,14 +27,35 @@ also check the links to repository files, both installation examples, the
 preprint entry in `docs/CITATION.md` and [screenshot hashes](images/README.md).
 A change to the live deployment alone does not refresh the repository snapshot.
 
-When changing online limits, update the two comparison tables and the
-[access guide](online-access.md) together. Verify the default conversation
+For changes to the quick start, check the installation and launch commands
+against the actual argument parsers. Keep the [English](installation.md#skip-the-third-party-skills-library)
+and [Chinese](installation.zh-CN.md#跳过第三方科学技能库) instructions for skipping
+the skills download in sync with the default installation. The tests parse
+the examples as data without running shell commands from Markdown.
+
+When changing online limits, update both comparison tables and the
+[access guide](online-access.md). The same check covers the conversation
 and prediction allowances, reset time, upload size and Researcher attachment
-limit with the platform Python environment.
+limit. Run it at the repository root in the platform Python environment.
 
 ```bash
-python -m pytest -q tests/platform/test_deployment_services.py -k documented_
+PYTHONPATH=src python -m pytest -q tests/platform/test_incremental_install.py tests/platform/test_deployment_services.py -k documented_
 ```
+
+For Scientist results, check the [study guide](rsi/README.md) against the
+published tables. The `model-registry` job runs the three standard-library
+readers, two of them through their release tests. To repeat the numerical
+checks locally, run these commands from the repository root.
+
+```bash
+python -B -S scripts/rsi/evaluation/audit_indexing.py
+python -B -S scripts/rsi/evaluation/audit_coverage.py
+python -B -S scripts/rsi/evaluation/audit_assessment.py
+```
+
+These checks require no private archives, model calls or provider accounts.
+They verify published calculations. Follow the linked study guide for the
+separate resampling and source checks.
 
 ## Maintain the tutorials
 

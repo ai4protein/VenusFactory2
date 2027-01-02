@@ -199,6 +199,8 @@ jobs:
           python -m pytest -q tests/rsi/test_linear_inference.py tests/rsi/test_linear_recovery.py
           python -m pytest -q tests/rsi/test_climate_*.py
           python -m pytest -q tests/rsi/test_review_*.py
+          python -B -m pytest -q tests/rsi/test_audit_indexing.py tests/rsi/test_audit_coverage.py tests/rsi/test_dated_review.py tests/rsi/test_assessment_release.py
+          python -B -S scripts/rsi/evaluation/audit_indexing.py
           python -m pytest -q tests/rsi/test_protein_literature_*.py
           python -m pytest -q tests/rsi/test_literature_fallback_*.py
           python -m scripts.rsi.evaluation.framework_history run "$RUNNER_TEMP/framework"

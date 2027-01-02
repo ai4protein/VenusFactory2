@@ -44,7 +44,7 @@ Installing an adapter does not establish remote-service credentials or availabil
 | `harnesses` | Kimi Code, DeepSeek Harness, Codex and Claude Code |
 
 ```bash
-# Built-in platform only; no optional model/Harness families.
+# Platform and scientific skills without optional models or Harnesses.
 python3 install_full.py --components none
 # Core + selected families and selected members of each family.
 python3 install_full.py --components external,harnesses --tools proteinmpnn,ligandmpnn --harnesses codex
@@ -59,6 +59,22 @@ existing independent review/evidence checks; attachment does not auto-publish en
 The default new library is `runtime/local/models/rsi/library`; existing research
 libraries and `VENUS_SCIENTIST_MODEL_LIBRARY` configuration retain precedence.
 An explicit `--rsi-library` attaches an existing library without copying model assets.
+
+### Skip the third-party skills library
+
+`install_full.py` includes the `skills` stage even with `--components none`. In a Git
+checkout, that stage initializes the scientific skills submodule at the pinned
+revision. To follow the [quick start](../README.md#run-locally) without that
+download, replace the installation command with the one below. To preview
+this selection first, insert `plan` immediately after `install_full.py`.
+
+```bash
+python3 install_full.py --components harnesses --harnesses deepseek-harness --stages environment,builtins,frontend,harnesses
+```
+
+The web interface, built-in search and DeepSeek Harness remain available.
+The installation still needs network access for its dependencies. You can add
+the library later with `python3 initialize.py install --stages skills`.
 
 ## Start here
 
@@ -88,11 +104,10 @@ python3 initialize.py install --stages skills
 ```
 
 The complete Web dependency set still includes Torch/PyG; select it explicitly.
-Large models may require tens of GiB. The plan reports exact Factory artifact
-bytes, not an invented total for all upstream dependencies. Source remains
-separate from ignored runtime assets. For a new Git checkout use `--depth 1`
-without `--recurse-submodules`; download vendor skills only when requested.
-Existing Git history is not rewritten by this installer.
+Large models may require tens of GiB. The plan counts Factory task weights
+separately from other dependencies and backbones. Use `git clone --depth 1`
+without `--recurse-submodules`. The `skills` stage handles the submodule.
+The installer keeps runtime assets separate and preserves Git history.
 
 Automatic manager selection reuses **uv**, then **Conda**, when available;
 otherwise it bootstraps uv. You can override it with `--manager uv/conda`.
