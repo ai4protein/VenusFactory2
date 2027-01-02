@@ -343,3 +343,83 @@ def test_public_pair_must_be_ready_but_local_may_still_be_warming(tmp_path, monk
                      "--frp-executable", str(tmp_path / "frpc"), "--frp-config", str(tmp_path / "private.ini")])
     assert events.count("frp") == 1
     assert events[-4:] == ["frp", 47003, 47003, "all ready"]
+
+
+def test_documented_online_defaults_match_backend(monkeypatch):
+    """Read the public tables against a deployment with no quota overrides."""
+    import re
+    from datetime import date, datetime, time, timedelta, timezone
+
+    from backend.compute.admission import ComputeStore
+    from backend.web_v2 import online_access, upload_limits
+
+    root = Path(__file__).resolve().parents[2]
+    monkeypatch.setenv("WEBUI_V2_MODE", "online")
+    chat = "WEBUI_V2_ONLINE_DAILY_CHAT_LIMIT"
+    prediction = "WEBUI_V2_ONLINE_DAILY_PREDICTION_LIMIT"
+    zone = "VENUS_QUOTA_TIMEZONE"
+    for key in (chat, prediction, zone):
+        monkeypatch.delenv(key, raising=False)
+
+    # A Windows checkout need not have the IANA database installed.
+    zones = []
+
+    def capture_zone(name):
+        zones.append(name)
+        return timezone.utc
+
+    monkeypatch.setattr(online_access, "ZoneInfo", capture_zone)
+    today, reset = online_access.AccessStore.day()
+    midnight = datetime.fromisoformat(reset)
+    assert midnight.date() == date.fromisoformat(today) + timedelta(days=1)
+    assert midnight.time() == time.min
+    conversations = online_access.AccessStore.limit()
+    predictions = ComputeStore.limit("prediction")
+    file_limit = upload_limits.upload_limit()
+    monkeypatch.setenv("WEBUI_V2_MODE", "local")
+    assert upload_limits.upload_limit() is None
+
+    def online_cell(path, label):
+        rows = (root / path).read_text(encoding="utf-8").splitlines()
+        cells = [line.split("|")[2].strip() for line in rows if line.startswith(f"| {label} |")]
+        assert len(cells) == 1, (path, label)
+        return cells[0]
+
+    for key, expected in ((chat, conversations), (prediction, predictions), (zone, zones[0])):
+        assert online_cell("docs/online-access.md", f"`{key}`") == f"`{expected}`"
+    for path, starts, runs, files in (
+        ("README.md", "New conversations", "Model predictions", "File uploads"),
+        ("README_CN.md", "新对话", "模型预测", "文件上传"),
+    ):
+        for row, expected in ((starts, conversations), (runs, predictions)):
+            assert re.findall(r"\d+", online_cell(path, row)) == [str(expected)], (path, row)
+        limits = re.findall(r"(\d+) MiB", online_cell(path, files))
+        assert [int(size) * 1024**2 for size in limits] == [file_limit], path
+        assert f"`{zones[0]}`" in (root / path).read_text(encoding="utf-8")
+    guide = (root / "docs/online-access.md").read_text(encoding="utf-8")
+    assert re.findall(r"(\d+) MiB per file", guide) == [str(file_limit // 1024**2)]
+    assert re.findall(r"(\d+) model predictions per day", guide) == [str(predictions)]
+
+
+def test_documented_researcher_attachments_match_report_limit(tmp_path, monkeypatch):
+    import re
+
+    from backend.web_v2 import research_materials
+
+    def resolve(root, owner, identity):
+        return dict(id=identity, name="example.md", bytes=1, sha256="a" * 64, extraction={}, text="x"), None
+
+    monkeypatch.setattr(research_materials, "resolve", resolve)
+    root = Path(__file__).resolve().parents[2]
+    for path, pattern in (
+        ("README.md", r"(\d{1,3}) supporting files per report"),
+        ("README_CN.md", r"每份报告最多可附 (\d{1,3}) 份材料"),
+        ("docs/online-access.md", r"(\d{1,3}) \[supporting files\]"),
+    ):
+        counts = re.findall(pattern, (root / path).read_text(encoding="utf-8"))
+        assert len(counts) == 1, path
+        count = int(counts[0])
+        inputs = [f"{i:032x}" for i in range(count + 1)]
+        assert len(research_materials.sources(tmp_path, "visitor", inputs[:-1], "job")) == count
+        with pytest.raises(ValueError, match="distinct materials"):
+            research_materials.sources(tmp_path, "visitor", inputs, "job")
