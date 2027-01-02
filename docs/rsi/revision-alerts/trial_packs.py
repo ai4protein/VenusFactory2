@@ -75,7 +75,7 @@ def load_past(plan, g, previous):
 
 
 def run(args):
-    import release
+    import alert_protocol as release
     import usage
 
     require(len(args) == 4 and args[0] in ("--record", "--check") and args[1] in tuple("12345"))
